@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sequence Alignment That Knows When to Stop | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Sequence Alignment That Knows When to Stop (SQUINT)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-13-squint.html">
+    <meta name="twitter:description" content="SQUINT reformulates sequence alignment as lossless compression, stopping automatically at zero bits saved (ΔL = 0). One rule separates rigid cores, clade-specific exons, liquid-like loops, and evolutionary switches—fixing alignment artifacts and revealing hidden human disease &amp; kinase biology.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/squint_mechanism.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="Sequence Alignment That Knows When to Stop (SQUINT)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-13-squint.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/squint_mechanism.png">
+    <meta property="og:description" content="Lossless compression resolves multi-scale homology: one zero-bit stopping rule (ΔL = 0) replaces forced rectangular grids across vertebrate genomes, viruses, flexible protein condensates, and human disease variants.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 3rem;
+            line-height: 1.1;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.16rem;
+            color: var(--text-muted);
+            margin-bottom: 1.75rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.79rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.58rem;
+            margin-top: 3rem;
+            margin-bottom: 1.1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.16rem;
+            margin-top: 1.85rem;
+            margin-bottom: 0.65rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.3rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.55rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.87em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        pre {
+            background: #111827;
+            color: #f9fafb;
+            padding: 1.15rem 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.4rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            line-height: 1.55;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.3rem 1.45rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.55rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .equation-card {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.6rem 0;
+            text-align: center;
+        }
+
+        .equation-main {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.28rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.45rem;
+        }
+
+        .equation-sub {
+            font-size: 0.9rem;
+            color: #475569;
+            margin: 0;
+        }
+
+        .figure-container {
+            margin: 2.15rem -28px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.9rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.25rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.9rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        .regime-tag {
+            display: inline-block;
+            padding: 1px 8px;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.84rem;
+        }
+
+        .tag-core { background: #dbeafe; color: #1e3a8a; }
+        .tag-clade { background: #ccfbf1; color: #0f766e; }
+        .tag-bubble { background: #fef3c7; color: #92400e; }
+        .tag-switch { background: #fee2e2; color: #991b1b; }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.75rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 10px 11px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 9px 11px;
+            vertical-align: top;
+        }
+
+        .sq-widget {
+            background: #f8fafc;
+            border: 2px solid #0f172a;
+            border-radius: 12px;
+            padding: 1.35rem 1.45rem;
+            margin: 2rem 0;
+            box-shadow: 5px 5px 0px #0f172a;
+        }
+
+        .sq-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .sq-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 7px 11px;
+            border-radius: 6px;
+            border: 1.5px solid #0f172a;
+            background: #ffffff;
+            color: #0f172a;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .sq-btn[data-active-color="core"].active {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff;
+        }
+
+        .sq-btn[data-active-color="clade"].active {
+            background: var(--clade-teal);
+            border-color: var(--clade-teal);
+            color: #ffffff;
+        }
+
+        .sq-btn[data-active-color="bubble"].active {
+            background: var(--bubble-ochre);
+            border-color: var(--bubble-ochre);
+            color: #ffffff;
+        }
+
+        .sq-btn[data-active-color="switch"].active {
+            background: var(--switch-terracotta);
+            border-color: var(--switch-terracotta);
+            color: #ffffff;
+        }
+
+        .sq-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .sq-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .sq-card-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .sq-card-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .sq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .sq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sq-subbox {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .sq-subbox-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+
+        .cta-banner {
+            background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+            border: 2px solid var(--core-indigo);
+            border-radius: 12px;
+            padding: 1.35rem 1.5rem;
+            margin: 2.25rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 4px 4px 0px var(--core-indigo);
+        }
+
+        .cta-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: var(--core-indigo);
+            color: #ffffff !important;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none !important;
+            display: inline-block;
+            transition: transform 0.12s ease, background 0.12s ease;
+        }
+
+        .cta-btn:hover {
+            background: var(--core-indigo-deep);
+            transform: translateY(-1px);
+        }
+
+        footer.blog-footer {
+            margin-top: 4.5rem;
+            padding: 2.4rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #64748b;">
+                    bioRxiv 10.64898/2026.12.11.773213v1
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 13, 2026 &middot; Preprint Explainer &middot; Comparative Genomics &amp; Information Theory</div>
+        <h1 class="post-title">Sequence Alignment That Knows When to Stop</h1>
+        <p class="lead">
+            For fifty years, comparative sequence alignment has tried to squeeze evolving genes onto a single flat table.
+            In a <a href="https://www.biorxiv.org/content/10.64898/2026.12.11.773213v1" target="_blank" rel="noopener">new bioRxiv preprint</a>,
+            we show that treating alignment as <strong>lossless data compression</strong> gives us an exact stopping rule&mdash;and reveals hidden adaptation, vaccine elements, and human disease biology that standard pipelines erase or scramble.
+        </p>
+
+        <div class="pill-row">
+            <a href="https://www.biorxiv.org/content/10.64898/2026.12.11.773213v1" target="_blank" rel="noopener" class="link-pill link-pill-primary">Read bioRxiv Preprint</a>
+            <a href="https://veg.github.io/squint/" target="_blank" rel="noopener" class="link-pill">Interactive Workbench (WASM)</a>
+            <a href="https://github.com/veg/squint" target="_blank" rel="noopener" class="link-pill">GitHub: veg/squint</a>
+            <a href="https://doi.org/10.57967/hf/12194" target="_blank" rel="noopener" class="link-pill">19,946 Mammal Archives</a>
+            <a href="https://doi.org/10.5281/zenodo.24884497" target="_blank" rel="noopener" class="link-pill">Zenodo Replication</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">TL;DR &mdash; Three Questions in 30 Seconds</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>What problem are we solving?</strong> Standard aligners force every gene across species into a single rectangular grid of columns. Real proteins do not work like that: they mix rigid folded cores, branch-specific coding modules, and liquid-like flexible loops that cannot share one-to-one positions.</li>
+                <li><strong>What is our main innovation?</strong> <strong>SQUINT</strong> reframes alignment as lossless compression. It aligns positions <em>if and only if</em> a joint evolutionary encoding beats compressing each sequence on its own (including local repeats), stopping cleanly at zero bits saved (<code>&Delta;L = 0</code>) and saving four natural homology regimes into a tree-indexed <code>.hdb</code> archive.</li>
+                <li><strong>What does it get you?</strong> Five practical shifts: (1) trustworthy columns without destructive trimming, (2) a built-in evolutionary timeline showing <em>when</em> new gene modules emerged, (3) the ability to measure natural selection inside &ldquo;unalignable&rdquo; flexible loops via bulk physics rather than column coordinates, (4) clinical variant and signaling insight in disordered regions where structure-based AI goes blind, and (5) one lossless archive that still plugs directly into existing FASTA pipelines.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 1: THE PROBLEM -->
+        <h2>1. The Problem: Evolution Does Not Write Genes Onto a Rectangular Grid</h2>
+
+        <p>
+            First, a quick distinction that often trips readers up across genomics subfields. In clinical sequencing, a &ldquo;read aligner&rdquo; (or mapper) takes short reads from one human patient and pins them onto a single reference genome. That problem is local and linear. <strong>Comparative multiple sequence alignment (MSA)</strong> is completely different: it asks which individual nucleotides or amino acids across dozens or thousands of species descended from the exact same ancestral residue, often separated by hundreds of millions of years.
+        </p>
+        <p>
+            Almost every comparative aligner built since the 1970s answers that question with the same shape: one flat rectangular table where every row is a species and every column is a shared ancestral position. That single flat table breaks on real biology because proteins and viral genomes are composite materials made of three distinct physical states:
+        </p>
+        <ul>
+            <li><strong>Crystal-like folded cores:</strong> Every residue sits in a tightly packed 3D scaffold. One-to-one positional columns really do exist from fish to humans.</li>
+            <li><strong>Lineage-specific modules:</strong> One branch invents or remodels an exon or coding insert. Inside that branch, positions align cleanly 1-to-1; outside it, those positions simply do not exist.</li>
+            <li><strong>Liquid-like flexible loops (intrinsically disordered regions):</strong> Anchored at both ends by folded domains, the chain inside slides, repeats, and scrambles over evolutionary time. Individual positions lose meaning, even while evolution actively guards bulk chemistry&mdash;net charge, aromatic &ldquo;stickers,&rdquo; or glycosylation tags.</li>
+        </ul>
+
+        <p>
+            Forcing all three states onto a flat grid traps biologists in a no-win <strong>double bind</strong>. Leave the whole matrix intact, and unrelated residues or tandem repeats get dragged into hallucinated columns&mdash;triggering <code>p &lt; 10<sup>&minus;30</sup></code> false-positive selection alarms or merging completely unrelated human repeat proteins <code>62.5%</code> of the time. Run an automated trimmer (like <code>trimAl</code> or <code>ClipKIT</code>) to hide the mess, and you amputate both genuine lineage-specific adaptation and the bulk chemistry of flexible loops.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison between a forced flat rectangular alignment and SQUINT multi-scale homology">
+                <rect x="0" y="0" width="760" height="278" rx="8" fill="#ffffff"/>
+
+                <!-- Left panel: Forced Flat Grid -->
+                <rect x="12" y="12" width="356" height="254" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+                <text x="26" y="34" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Forced Flat Grid (MAFFT + Trimmer)</text>
+                <text x="26" y="50" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">Squeezes folded core, branch insert, and liquid loop into one table</text>
+
+                <!-- Column region headers -->
+                <text x="116" y="72" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">Core</text>
+                <text x="200" y="72" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">Mammal Exon</text>
+                <text x="303" y="72" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Liquid Loop</text>
+
+                <!-- Species labels -->
+                <text x="26" y="99" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#334155">Fish</text>
+                <text x="26" y="131" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#334155">Bird</text>
+                <text x="26" y="163" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#334155">Mouse</text>
+                <text x="26" y="195" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#334155">Human</text>
+
+                <!-- Folded core aligned ok -->
+                <g fill="#dbeafe" stroke="#1e40af" stroke-width="1">
+                    <rect x="82" y="83" width="68" height="22" rx="3"/>
+                    <rect x="82" y="115" width="68" height="22" rx="3"/>
+                    <rect x="82" y="147" width="68" height="22" rx="3"/>
+                    <rect x="82" y="179" width="68" height="22" rx="3"/>
+                </g>
+                <g font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1e3a8a" text-anchor="middle">
+                    <text x="116" y="98">RVTRRS</text>
+                    <text x="116" y="130">RVTRRS</text>
+                    <text x="116" y="162">RVTRRS</text>
+                    <text x="116" y="194">RVTRRS</text>
+                </g>
+
+                <!-- Contaminated clade exon -->
+                <g fill="#fee2e2" stroke="#b91c1c" stroke-width="1" stroke-dasharray="3,2">
+                    <rect x="156" y="83" width="88" height="22" rx="3"/>
+                    <rect x="156" y="115" width="88" height="22" rx="3"/>
+                </g>
+                <g fill="#ccfbf1" stroke="#0f766e" stroke-width="1">
+                    <rect x="156" y="147" width="88" height="22" rx="3"/>
+                    <rect x="156" y="179" width="88" height="22" rx="3"/>
+                </g>
+                <g font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">
+                    <text x="200" y="98" fill="#991b1b">--P-Q---</text>
+                    <text x="200" y="130" fill="#991b1b">A---L--K</text>
+                    <text x="200" y="162" fill="#0f766e" font-weight="700">LQPKSREV</text>
+                    <text x="200" y="194" fill="#0f766e" font-weight="700">LQPKSREV</text>
+                </g>
+
+                <!-- Shredded loop + trimmer scissor line -->
+                <g fill="#fef3c7" stroke="#d97706" stroke-width="1" stroke-dasharray="2,2">
+                    <rect x="250" y="83" width="106" height="22" rx="3"/>
+                    <rect x="250" y="115" width="106" height="22" rx="3"/>
+                    <rect x="250" y="147" width="106" height="22" rx="3"/>
+                    <rect x="250" y="179" width="106" height="22" rx="3"/>
+                </g>
+                <g font-family="JetBrains Mono, monospace" font-size="9" fill="#92400e" text-anchor="middle">
+                    <text x="303" y="98">G-S--G-Y-Q</text>
+                    <text x="303" y="130">-S-G-Q--G-</text>
+                    <text x="303" y="162">G-Q-Y-S--G</text>
+                    <text x="303" y="194">-Y--G-G-Q-</text>
+                </g>
+
+                <!-- Red trimmer delete bracket -->
+                <rect x="154" y="210" width="204" height="22" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+                <text x="256" y="224" font-family="Inter, sans-serif" font-size="9.8" font-weight="700" fill="#991b1b" text-anchor="middle">Fake columns → or trimmer deletes both</text>
+                <text x="26" y="252" font-family="Inter, sans-serif" font-size="10" fill="#64748b">Result: false positives or lost adaptation</text>
+
+                <!-- Right panel: Multi-Scale SQUINT -->
+                <rect x="392" y="12" width="356" height="254" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+                <text x="406" y="34" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Multi-Scale Reality (SQUINT .hdb)</text>
+                <text x="406" y="50" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">Aligns only where ΔL &gt; 0; keeps tree-indexed modules intact</text>
+
+                <text x="518" y="72" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">Universal Core</text>
+                <text x="602" y="72" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">Clade Block</text>
+                <text x="694" y="72" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">Bubble (ψ)</text>
+
+                <!-- Mini Tree on left side of right panel -->
+                <g stroke="#64748b" stroke-width="1.5" fill="none">
+                    <path d="M 404,146 L 414,146 L 414,94 L 442,94"/>
+                    <path d="M 414,146 L 414,158 L 426,158"/>
+                    <path d="M 426,126 L 442,126"/>
+                    <path d="M 426,126 L 426,174 L 438,174"/>
+                    <path d="M 438,158 L 442,158"/>
+                    <path d="M 438,158 L 438,190 L 442,190"/>
+                </g>
+                <circle cx="438" cy="174" r="3.5" fill="#0f766e"/>
+                <text x="447" y="98" font-family="JetBrains Mono, monospace" font-size="10" fill="#334155">Fish</text>
+                <text x="447" y="130" font-family="JetBrains Mono, monospace" font-size="10" fill="#334155">Bird</text>
+                <text x="447" y="162" font-family="JetBrains Mono, monospace" font-size="10" fill="#334155">Mouse</text>
+                <text x="447" y="194" font-family="JetBrains Mono, monospace" font-size="10" fill="#334155">Human</text>
+
+                <!-- Core aligned -->
+                <g fill="#dbeafe" stroke="#1e40af" stroke-width="1">
+                    <rect x="488" y="83" width="60" height="22" rx="3"/>
+                    <rect x="488" y="115" width="60" height="22" rx="3"/>
+                    <rect x="488" y="147" width="60" height="22" rx="3"/>
+                    <rect x="488" y="179" width="60" height="22" rx="3"/>
+                </g>
+                <g font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">
+                    <text x="518" y="98">RVTRRS</text>
+                    <text x="518" y="130">RVTRRS</text>
+                    <text x="518" y="162">RVTRRS</text>
+                    <text x="518" y="194">RVTRRS</text>
+                </g>
+
+                <!-- Absent in fish/bird, aligned cleanly in mammal clade -->
+                <text x="602" y="98" font-family="Inter, sans-serif" font-size="9.5" fill="#94a3b8" text-anchor="middle">— absent —</text>
+                <text x="602" y="130" font-family="Inter, sans-serif" font-size="9.5" fill="#94a3b8" text-anchor="middle">— absent —</text>
+                <g fill="#ccfbf1" stroke="#0f766e" stroke-width="1.2">
+                    <rect x="558" y="147" width="88" height="22" rx="3"/>
+                    <rect x="558" y="179" width="88" height="22" rx="3"/>
+                </g>
+                <g font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">
+                    <text x="602" y="162">LQPKSREV</text>
+                    <text x="602" y="194">LQPKSREV</text>
+                </g>
+
+                <!-- Anchored bubble: intact sequences inside unaligned cloud -->
+                <rect x="652" y="81" width="84" height="124" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,2"/>
+                <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#92400e" text-anchor="middle">
+                    <text x="694" y="99">GSGYQGG</text>
+                    <text x="694" y="131">SGQGSYG</text>
+                    <text x="694" y="163">GQYSGYG</text>
+                    <text x="694" y="195">YGGQSSG</text>
+                </g>
+
+                <rect x="488" y="210" width="248" height="22" rx="4" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.2"/>
+                <text x="612" y="224" font-family="Inter, sans-serif" font-size="9.8" font-weight="700" fill="#065f46" text-anchor="middle">100% lossless • No fake columns • Loops kept intact</text>
+                <text x="406" y="252" font-family="Inter, sans-serif" font-size="10" fill="#64748b">Each region scored at the resolution evolution preserved</text>
+            </svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Why one flat grid breaks on real proteins.</strong> Standard pipelines force folded scaffolds, lineage-specific exons, and liquid-like disordered loops into a single table (left), either contaminating clade exons with gaps or deleting flexible biology. SQUINT (right) aligns individual columns only when compression supports positional ancestry, keeping clade modules scoped to their branch and flexible loops intact inside anchored bubbles.
+            </figcaption>
+        </figure>
+
+        <!-- SECTION 2: THE INNOVATION -->
+        <h2>2. The Main Innovation: One Exact Stopping Rule (&Delta;L = 0)</h2>
+
+        <p>
+            Instead of tuning arbitrary gap penalties or amino-acid substitution tables, <strong>SQUINT</strong> asks a single information-theoretic question grounded in Minimum Description Length (MDL): <em>Does claiming common ancestry actually compress the data?</em>
+        </p>
+
+        <div class="equation-card">
+            <div class="equation-main">&Delta;L = L<sub>ind</sub> &minus; L<sub>joint</sub></div>
+            <p class="equation-sub">
+                Align positions <strong>if and only if &Delta;L &gt; 0</strong>. Stop automatically at <strong>&Delta;L = 0</strong>.
+            </p>
+        </div>
+
+        <p>
+            Two pieces make this simple rule razor-sharp in practice:
+        </p>
+        <ol>
+            <li>
+                <strong>A repeat-aware independent baseline (<code>L<sub>ind</sub></code>):</strong> Before ever comparing species, SQUINT compresses each sequence <em>on its own</em> using its local letter composition plus an exact and fuzzy local tandem-repeat encoder (<code>1&ndash;12</code> residues). In the human phase-separating protein <strong>FUS</strong> (<code>526</code> amino acids across <code>33</code> vertebrates), a well-folded RRM domain costs <code>4.4 bits/aa</code> to describe alone, whereas the repetitive RGG1 tail compresses down to <code>2.5 bits/aa</code> by itself. Because the null baseline knows about repeats, low-complexity tails cannot trick the aligner into creating fake columns.
+            </li>
+            <li>
+                <strong>A first-principles joint encoder (<code>L<sub>joint</sub></code>):</strong> To test shared ancestry, SQUINT encodes residues jointly along a guide tree using a biophysical chemistry / codon-aware model with explicit reading-frame shifts&mdash;never an empirical <code>BLOSUM</code> or <code>LG08</code> matrix trained exclusively on globular crystal structures.
+            </li>
+        </ol>
+        <p>
+            When a region shares genuine positional ancestry, <code>L<sub>joint</sub></code> saves many bits per column (<code>&Delta;L &gt; 0</code>) and SQUINT locks those positions. The instant evolution scrambles positions past recognition, positional encoding costs more bits than self-compression (<code>&Delta;L &le; 0</code>). Rather than dropping data or guessing columns, SQUINT hits the exact zero-bit boundary and hands the stretch off to its native regime inside a lossless, tree-indexed archive (<code>.hdb</code>).
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three compression outcomes under SQUINT delta L rule">
+                <rect x="0" y="0" width="760" height="236" rx="8" fill="#ffffff"/>
+
+                <!-- Card 1: Folded Core -->
+                <rect x="12" y="14" width="234" height="208" rx="8" fill="#eff6ff" stroke="#1e40af" stroke-width="1.5"/>
+                <text x="129" y="38" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Folded Core (FUS RRM)</text>
+                <text x="129" y="54" font-family="Inter, sans-serif" font-size="10.2" fill="#475569" text-anchor="middle">Conserved 3D positions</text>
+
+                <!-- Bars -->
+                <text x="26" y="82" font-family="JetBrains Mono, monospace" font-size="10" fill="#334155">L_ind (alone):</text>
+                <rect x="26" y="88" width="170" height="16" rx="4" fill="#94a3b8"/>
+                <text x="202" y="100" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">4.4 b/aa</text>
+
+                <text x="26" y="122" font-family="JetBrains Mono, monospace" font-size="10" fill="#1e3a8a" font-weight="700">L_joint (tree):</text>
+                <rect x="26" y="128" width="66" height="16" rx="4" fill="#1e40af"/>
+                <text x="98" y="140" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1e3a8a">&lt; 2.0 b/aa</text>
+
+                <rect x="26" y="158" width="206" height="50" rx="6" fill="#ffffff" stroke="#1e40af" stroke-width="1"/>
+                <text x="129" y="177" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1e40af" text-anchor="middle">ΔL &gt;&gt; 0 (Bits saved!)</text>
+                <text x="129" y="196" font-family="Inter, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a" text-anchor="middle">→ Lock 1-to-1 columns</text>
+
+                <!-- Card 2: Flexible Loop -->
+                <rect x="263" y="14" width="234" height="208" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+                <text x="380" y="38" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">2. Flexible Loop (FUS RGG1)</text>
+                <text x="380" y="54" font-family="Inter, sans-serif" font-size="10.2" fill="#475569" text-anchor="middle">Tandem repeats between anchors</text>
+
+                <text x="277" y="82" font-family="JetBrains Mono, monospace" font-size="10" fill="#334155">L_ind (repeat-aware):</text>
+                <rect x="277" y="88" width="98" height="16" rx="4" fill="#d97706"/>
+                <text x="381" y="100" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#92400e">2.5 b/aa</text>
+
+                <text x="277" y="122" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">L_joint (forced grid):</text>
+                <rect x="277" y="128" width="146" height="16" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                <text x="429" y="140" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#475569">Costly</text>
+
+                <rect x="277" y="158" width="206" height="50" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+                <text x="380" y="177" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">ΔL ≤ 0 (Horizon reached)</text>
+                <text x="380" y="196" font-family="Inter, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a" text-anchor="middle">→ Keep as Anchored Bubble</text>
+
+                <!-- Card 3: Unrelated Repeat Decoy -->
+                <rect x="514" y="14" width="234" height="208" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+                <text x="631" y="38" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">3. Unrelated Repeat Decoy</text>
+                <text x="631" y="54" font-family="Inter, sans-serif" font-size="10.2" fill="#475569" text-anchor="middle">Shared low-complexity bias</text>
+
+                <text x="528" y="82" font-family="JetBrains Mono, monospace" font-size="10" fill="#334155">L_ind (alone):</text>
+                <rect x="528" y="88" width="84" height="16" rx="4" fill="#475569"/>
+                <text x="618" y="100" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">Cheap</text>
+
+                <text x="528" y="122" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">L_joint (no true tree fit):</text>
+                <rect x="528" y="128" width="152" height="16" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                <text x="686" y="140" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#475569">Worse</text>
+
+                <rect x="528" y="158" width="206" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+                <text x="631" y="177" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">ΔL ≤ 0 Everywhere</text>
+                <text x="631" y="196" font-family="Inter, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a" text-anchor="middle">→ Reject (12.5× fewer false merges)</text>
+            </svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | The zero-bit horizon in action.</strong> Because SQUINT's independent baseline <code>L<sub>ind</sub></code> models local repeats (dropping repetitive loops like FUS RGG1 down to <code>2.5 bits/aa</code>), only genuine positional homology achieves <code>&Delta;L &gt; 0</code>. Unrelated human proteins sharing low-complexity tails drop from <code>62.5%</code> false merges in standard aligners down to <code>5.0%</code> (<code>0%</code> on viral decoys).
+            </figcaption>
+        </figure>
+
+        <h3>Four Natural Homology Regimes</h3>
+        <p>
+            Applying that single rule along the guide tree partitions any gene family into four clean regimes&mdash;illustrated below on <strong>FUS</strong> across <code>33</code> vertebrates (<code>450 million years</code> of evolution):
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SQUINT four-regime anatomy on human FUS across 33 vertebrates">
+                <rect x="0" y="0" width="760" height="220" rx="8" fill="#ffffff"/>
+                <text x="16" y="28" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Human FUS (526 aa, 33 Vertebrates, 450 Myr) — Automatically Partitioned From Sequence Alone</text>
+
+                <!-- Domain bar -->
+                <rect x="16" y="48" width="166" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                <text x="99" y="69" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">QGSY (Bubble)</text>
+
+                <rect x="186" y="48" width="122" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                <text x="247" y="69" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">RGG1</text>
+                <!-- Land-vertebrate switch overlay bar -->
+                <rect x="206" y="75" width="84" height="10" rx="3" fill="#b91c1c"/>
+
+                <rect x="312" y="48" width="144" height="34" rx="5" fill="#1e40af"/>
+                <text x="384" y="69" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">RRM (100% Core)</text>
+
+                <rect x="460" y="48" width="94" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                <text x="507" y="69" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">RGG2</text>
+
+                <rect x="558" y="48" width="74" height="34" rx="5" fill="#1e40af"/>
+                <text x="595" y="69" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">ZnF</text>
+
+                <rect x="636" y="48" width="108" height="34" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+                <text x="690" y="69" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">Mammal PY-NLS</text>
+
+                <!-- Switch callout -->
+                <line x1="248" y1="86" x2="248" y2="108" stroke="#b91c1c" stroke-width="1.5"/>
+                <rect x="132" y="108" width="236" height="24" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+                <text x="250" y="124" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#991b1b" text-anchor="middle">Land-vertebrate RGG1 biophysical switch</text>
+
+                <!-- Legend / regime summary strip -->
+                <rect x="16" y="148" width="174" height="58" rx="6" fill="#eff6ff" stroke="#1e40af" stroke-width="1.1"/>
+                <circle cx="30" cy="165" r="5.5" fill="#1e40af"/>
+                <text x="41" y="169" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">Universal Core</text>
+                <text x="26" y="185" font-family="Inter, sans-serif" font-size="9.8" fill="#334155">1-to-1 columns in all species</text>
+                <text x="26" y="198" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#1e40af">ΔL &gt; 0 at root</text>
+
+                <rect x="200" y="148" width="174" height="58" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.1"/>
+                <circle cx="214" cy="165" r="5.5" fill="#0f766e"/>
+                <text x="225" y="169" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Clade-Restricted Block</text>
+                <text x="210" y="185" font-family="Inter, sans-serif" font-size="9.8" fill="#334155">1-to-1 inside one clade only</text>
+                <text x="210" y="198" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#0f766e">ΔL &gt; 0 on clade branch</text>
+
+                <rect x="384" y="148" width="174" height="58" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.1"/>
+                <circle cx="398" cy="165" r="5.5" fill="#d97706"/>
+                <text x="409" y="169" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#92400e">Compositional Bubble</text>
+                <text x="394" y="185" font-family="Inter, sans-serif" font-size="9.8" fill="#334155">Anchored; chemistry conserved</text>
+                <text x="394" y="198" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#b45309">ΔL ≤ 0; tested via ψ</text>
+
+                <rect x="568" y="148" width="176" height="58" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.1"/>
+                <circle cx="582" cy="165" r="5.5" fill="#b91c1c"/>
+                <text x="593" y="169" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#991b1b">Biophysical Switch</text>
+                <text x="578" y="185" font-family="Inter, sans-serif" font-size="9.8" fill="#334155">Bubble jumps chemical state</text>
+                <text x="578" y="198" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#991b1b">Clade-locked shift</text>
+            </svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Four natural homology regimes resolved on human FUS.</strong> Without seeing a crystal structure, SQUINT locks <code>100%</code> of the folded RRM and ZnF domains into universal cores (indigo), scopes mammalian nuclear-localization motifs as clade blocks (teal), preserves the QGSY and RGG flexible loops as intact anchored bubbles (ochre), and detects a land-vertebrate biophysical switch inside RGG1 (terracotta).
+            </figcaption>
+        </figure>
+
+        <!-- Interactive 4-regime explorer -->
+        <div class="sq-widget" aria-label="Interactive explorer for SQUINT's four homology regimes">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.65rem;">
+                Interactive Explorer &mdash; Click Any Regime to Inspect Rule &amp; Biology
+            </div>
+            <div class="sq-btn-group" id="sq-regime-buttons">
+                <button type="button" class="sq-btn active" data-regime="core" data-active-color="core">1. Universal Core</button>
+                <button type="button" class="sq-btn" data-regime="clade" data-active-color="clade">2. Clade Block</button>
+                <button type="button" class="sq-btn" data-regime="bubble" data-active-color="bubble">3. Compositional Bubble</button>
+                <button type="button" class="sq-btn" data-regime="switch" data-active-color="switch">4. Biophysical Switch</button>
+            </div>
+            <div id="sq-regime-panel" class="sq-card"></div>
+        </div>
+
+        <h3>Measuring Natural Selection Without Positional Columns (&psi;)</h3>
+        <p>
+            Once SQUINT stops aligning positions inside a flexible loop, it does <strong>not</strong> throw the loop away. Because the loop is safely bracketed between two aligned anchor columns, we can test whether evolution is conserving or diversifying its <em>bulk physical properties</em> (net charge, aromatic &ldquo;sticker&rdquo; fraction, length, or glycosylation motifs). We calibrate observed chemical drift across the bubble against expected neutral drift measured directly from silent (synonymous) codon mutations in the flanking rigid anchors:
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The silent-codon-calibrated selection ratio psi">
+                <rect x="0" y="0" width="760" height="124" rx="8" fill="#ffffff"/>
+                <text x="16" y="24" font-family="Inter, sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">ψ = Observed chemical drift inside bubble ÷ Neutral drift calibrated from silent mutations in flanking anchors</text>
+
+                <!-- Scale bar -->
+                <defs>
+                    <linearGradient id="psiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#1e40af"/>
+                        <stop offset="50%" stop-color="#94a3b8"/>
+                        <stop offset="100%" stop-color="#b91c1c"/>
+                    </linearGradient>
+                </defs>
+                <rect x="30" y="42" width="700" height="12" rx="6" fill="url(#psiGrad)"/>
+                <line x1="380" y1="36" x2="380" y2="62" stroke="#0f172a" stroke-width="2"/>
+
+                <text x="34" y="76" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e40af">ψ &lt; 1 — Purifying Conservation</text>
+                <text x="34" y="92" font-family="Inter, sans-serif" font-size="10" fill="#334155">Vertebrate bubble net charge (median ψ = 0.29)</text>
+                <text x="34" y="106" font-family="Inter, sans-serif" font-size="10" fill="#334155">Aromatics (0.21) • CoV N-linker charge (0.004)</text>
+
+                <text x="380" y="76" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">ψ ≈ 1 — Neutral</text>
+                <text x="380" y="92" font-family="Inter, sans-serif" font-size="10" fill="#475569" text-anchor="middle">AA identity drifts at 76–77%</text>
+                <text x="380" y="106" font-family="Inter, sans-serif" font-size="10" fill="#475569" text-anchor="middle">even in conserved condensates</text>
+
+                <text x="726" y="76" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#991b1b" text-anchor="end">ψ &gt; 1 — Diversifying Selection</text>
+                <text x="726" y="92" font-family="Inter, sans-serif" font-size="10" fill="#334155" text-anchor="end">HIV-1 Env V1–V5 glycans (ψ = 2.0–2.7)</text>
+                <text x="726" y="106" font-family="Inter, sans-serif" font-size="10" fill="#334155" text-anchor="end">Coronavirus S1/S2 furin loop (ψ = 9.4)</text>
+            </svg>
+        </figure>
+
+        <!-- SECTION 3: WHAT IT GETS YOU -->
+        <h2>3. What Does It Get You?</h2>
+
+        <p>
+            Stopping positional alignment at <code>&Delta;L = 0</code> is not just a cleaner way to build the same old matrix. It changes <em>what questions you can ask</em> of sequence data. Once an alignment stops forcing crystal scaffolds, branch-specific modules, and liquid-like loops into one uniform mold, five conceptual capabilities open up immediately.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conceptual shift from flat-grid assumptions to multi-scale compression capabilities">
+                <rect x="0" y="0" width="760" height="296" rx="8" fill="#ffffff"/>
+
+                <!-- Header bar -->
+                <rect x="14" y="10" width="320" height="24" rx="5" fill="#f1f5f9"/>
+                <text x="174" y="26" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Flat Grid Assumption</text>
+                <text x="352" y="27" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">→</text>
+                <rect x="370" y="10" width="376" height="24" rx="5" fill="#0f172a"/>
+                <text x="558" y="26" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">What Multi-Scale Compression Unlocks</text>
+
+                <!-- Row 1: Indigo — Trust & Calibration -->
+                <rect x="14" y="42" width="320" height="54" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="26" y="61" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" fill="#475569">Forced columns + heuristic trimmers</text>
+                <text x="26" y="79" font-family="Inter, sans-serif" font-size="10" fill="#64748b">Either chase artifacts or cut away real biology</text>
+
+                <text x="352" y="73" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">→</text>
+
+                <rect x="370" y="42" width="376" height="54" rx="6" fill="#eff6ff" stroke="#1e40af" stroke-width="1.3"/>
+                <rect x="370" y="42" width="6" height="54" rx="3" fill="#1e40af"/>
+                <text x="386" y="61" font-family="Inter, sans-serif" font-size="11.4" font-weight="700" fill="#1e3a8a">Abstention as Calibration</text>
+                <text x="386" y="79" font-family="Inter, sans-serif" font-size="10" fill="#1e293b">Columns earn their keep; frameshifts are fixed, not misread</text>
+
+                <!-- Row 2: Teal — Evolutionary Time -->
+                <rect x="14" y="104" width="320" height="54" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="26" y="123" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" fill="#475569">One flat depth across all species</text>
+                <text x="26" y="141" font-family="Inter, sans-serif" font-size="10" fill="#64748b">Ancient cores and young exons smashed into one table</text>
+
+                <text x="352" y="135" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">→</text>
+
+                <rect x="370" y="104" width="376" height="54" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3"/>
+                <rect x="370" y="104" width="6" height="54" rx="3" fill="#0f766e"/>
+                <text x="386" y="123" font-family="Inter, sans-serif" font-size="11.4" font-weight="700" fill="#0f766e">Evolutionary Stratigraphy</text>
+                <text x="386" y="141" font-family="Inter, sans-serif" font-size="10" fill="#1e293b">Every module ties to its origin branch — see when traits arose</text>
+
+                <!-- Row 3: Ochre — Disordered Biology -->
+                <rect x="14" y="166" width="320" height="54" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="26" y="185" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" fill="#475569">“Unalignable” = unmeasurable</text>
+                <text x="26" y="203" font-family="Inter, sans-serif" font-size="10" fill="#64748b">Flexible loops, repeats &amp; condensates scrambled or dropped</text>
+
+                <text x="352" y="197" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#d97706" text-anchor="middle">→</text>
+
+                <rect x="370" y="166" width="376" height="54" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+                <rect x="370" y="166" width="6" height="54" rx="3" fill="#d97706"/>
+                <text x="386" y="185" font-family="Inter, sans-serif" font-size="11.4" font-weight="700" fill="#92400e">Selection on Bulk Physics (ψ)</text>
+                <text x="386" y="203" font-family="Inter, sans-serif" font-size="10" fill="#1e293b">Measure charge conservation, diversification &amp; clade switches</text>
+
+                <!-- Row 4: Terracotta — Disease & Signaling -->
+                <rect x="14" y="228" width="320" height="54" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="26" y="247" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" fill="#475569">Structure-only blind spot</text>
+                <text x="26" y="265" font-family="Inter, sans-serif" font-size="10" fill="#64748b">3D predictors score flexible loops &amp; shifted motifs benign</text>
+
+                <text x="352" y="259" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="middle">→</text>
+
+                <rect x="370" y="228" width="376" height="54" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/>
+                <rect x="370" y="228" width="6" height="54" rx="3" fill="#b91c1c"/>
+                <text x="386" y="247" font-family="Inter, sans-serif" font-size="11.4" font-weight="700" fill="#991b1b">Clinical &amp; Motif Insight Beyond Rigid Folds</text>
+                <text x="386" y="265" font-family="Inter, sans-serif" font-size="10" fill="#1e293b">Spot disease variants that break loop chemistry or sliding sites</text>
+            </svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | What knowing when to stop unlocks conceptually.</strong> Each shift replaces a workaround forced by rectangular grids with a direct biological measurement&mdash;all stored inside one lossless archive.
+            </figcaption>
+        </figure>
+
+        <h3>1. Trustworthy Columns Without the Trimmer Trade-Off</h3>
+        <p>
+            In a flat pipeline, abstaining from aligning a confusing stretch looks like missing data. Under SQUINT, <strong>abstention is calibration</strong>. Every positional column that survives has proven it compresses evolutionary change better together than apart, and explicit frameshift handling stops sequencing or assembly hiccups in draft genomes from masquerading as bursts of positive selection. You stop wasting compute and human attention chasing false hits&mdash;and you never have to run a blunt trimmer that blindly amputates real lineage biology alongside the noise.
+        </p>
+
+        <h3>2. Evolutionary Stratigraphy: Reading a Gene&rsquo;s Timeline</h3>
+        <p>
+            When lineage-specific modules are scoped strictly to the branch that carries them instead of being smeared across outgroup gaps, an alignment stops looking like a static spreadsheet and starts acting like a <strong>geological cross-section of evolutionary time</strong>. You can separate ancient, deeply conserved cores from young, rapidly adapting coding inventions in a single view, and even track functional elements that physically relocated to a new neighborhood in a genome&mdash;such as the mammal-specific adaptive exon in <em>LRRC41</em> or the relocated <code>cre5</code> RNA element engineered into the <code>nOPV2</code> polio vaccine, both mangled or erased by flat reference grids.
+        </p>
+
+        <h3>3. Making the &ldquo;Unalignable&rdquo; Proteome Measurable</h3>
+        <p>
+            Flexible loops in nuclear condensates and hypervariable envelopes on viruses were long treated as evolutionary static simply because residue positions fail to align. Keeping those stretches intact inside anchored bubbles reveals that they follow a different grammar: <strong>conserving bulk physical state rather than fixed addresses</strong>. With <code>&psi;</code> calibrated against silent codon changes in flanking anchors, you can cleanly distinguish loops that clamp net charge or aromatic &ldquo;sticker&rdquo; density despite rapid amino-acid turnover (like condensate regulators <em>FUS</em> and <em>NPM1</em>), surface loops locked in diversifying immune arms races (like HIV-1 Env glycans or coronavirus cleavage loops), and <strong>clade-locked biophysical switches</strong> where one evolutionary branch flips a loop to a new chemical regime.
+        </p>
+
+        <h3>4. Seeing Disease and Signaling Where Structure-Based AI Goes Blind</h3>
+        <p>
+            Structure-trained variant predictors like <code>AlphaMissense</code> perform remarkably well inside crystal folds, because evolutionary and geometric constraints align there. Outside rigid cores, they frequently score deleterious mutations as benign. SQUINT restores two kinds of lost context: <strong>homology age</strong> cleanly stratifies which parts of a human gene tolerate variation versus which are intolerant, while <strong>intact compositional bubbles</strong> expose mutations that look harmless at single positions yet break a loop&rsquo;s conserved charge balance or erase a regulatory phosphorylation site (as in <code>AlphaFold Kinome</code>) that simply slid a few residues along the chain.
+        </p>
+
+        <h3>5. One Lossless Archive Instead of Ten Fragile Files</h3>
+        <p>
+            Practically, you stop maintaining separate, lossy FASTA derivatives for trees, selection tests, and loop inspections. One compact, tree-indexed <code>.hdb</code> archive preserves the entire multi-scale hierarchy: you can project out drop-in FASTA slices of universal cores or clade blocks for HyPhy and IQ-TREE on demand, without ever discarding the unaligned loops needed for biophysical and clinical analysis.
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th style="width: 24%;">Question</th>
+                    <th style="width: 38%;">Flat-Grid Mindset</th>
+                    <th style="width: 38%;">Multi-Scale Mindset (SQUINT)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>What do gaps mean?</strong></td>
+                    <td>Ambiguous mix of real deletions, assembly errors, and missing exons.</td>
+                    <td>Explicitly separated into frameshifts, branch-origin modules, and unaligned bubbles.</td>
+                </tr>
+                <tr>
+                    <td><strong>How is evolution dated?</strong></td>
+                    <td>All columns share one flattened table regardless of when modules appeared.</td>
+                    <td>Every module attaches to its origin node on the tree (built-in stratigraphy).</td>
+                </tr>
+                <tr>
+                    <td><strong>What about disordered loops?</strong></td>
+                    <td>Scrambled into false columns or deleted altogether by trimmers.</td>
+                    <td>Kept intact between rigid anchors; selection measured directly on bulk chemistry (<code>&psi;</code>).</td>
+                </tr>
+                <tr>
+                    <td><strong>How does it help human genetics?</strong></td>
+                    <td>Forces discordant pairs into columns; blind outside rigid 3D folds.</td>
+                    <td>Grades risk by homology depth and exposes loop charge &amp; motif lesions missed by 3D AI.</td>
+                </tr>
+                <tr>
+                    <td><strong>What do downstream tools see?</strong></td>
+                    <td>One fragile FASTA per analysis step.</td>
+                    <td>One lossless <code>.hdb</code> archive projecting clean core/clade FASTAs on demand.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size: 0.95rem; color: var(--text-muted);">
+            For the full benchmark numbers, statistical tests, and dataset tables across every vertebrate, viral, and human genetics analysis, see the <a href="https://www.biorxiv.org/content/10.64898/2026.12.11.773213v1" target="_blank" rel="noopener">bioRxiv preprint</a>.
+        </p>
+
+        <!-- SECTION 4: TRY IT RIGHT NOW -->
+        <h2>4. Try It Right Now (Browser Workbench &amp; Drop-In CLI)</h2>
+
+        <p>
+            You do not need to rewrite your entire downstream pipeline to benefit. SQUINT writes a compact, self-contained <code>.hdb</code> archive and exports standard FASTA matrices on demand&mdash;either clean universal cores or clade-specific sub-alignments&mdash;so existing tools like HyPhy and IQ-TREE run with zero modifications, while the bubble archive keeps every skipped loop ready for <code>&psi;</code> and variant analysis.
+        </p>
+
+        <div class="cta-banner">
+            <div style="flex: 1; min-width: 240px;">
+                <div style="font-weight: 700; font-size: 1.05rem; color: #0f172a; margin-bottom: 4px;">
+                    Explore 19,946 Human&ndash;Mammal Genes Live in Your Browser
+                </div>
+                <div style="font-size: 0.9rem; color: #475569;">
+                    Zero install (Rust compiled to WebAssembly). Inspect
+                    <a href="https://veg.github.io/squint/?toga=FUS" target="_blank" rel="noopener"><strong>FUS</strong></a>,
+                    <a href="https://veg.github.io/squint/?toga=LRRC41" target="_blank" rel="noopener"><strong>LRRC41</strong></a>, or
+                    <a href="https://veg.github.io/squint/?toga=BRCA1" target="_blank" rel="noopener"><strong>BRCA1</strong></a> directly.
+                </div>
+            </div>
+            <a href="https://veg.github.io/squint/?toga=LRRC41" target="_blank" rel="noopener" class="cta-btn">Open LRRC41 in SQUINT &rarr;</a>
+        </div>
+
+<pre># 1. Build a lossless multi-scale homology archive (.hdb) from sequences + tree
+squint genes.fasta --tree species.nwk -o genes.hdb
+
+# 2. Export a clean FASTA slice (universal core or clade block) for HyPhy / IQ-TREE
+squint subset genes.hdb --regime core -o genes_core.fasta
+
+# 3. Classify and map a newly sequenced gene or draft transcript onto an existing .hdb
+squint search --archive genes.hdb --query candidate.fasta -o search_report.json</pre>
+
+        <h3>Links &amp; Citation</h3>
+        <ul>
+            <li><strong>bioRxiv Preprint:</strong> <a href="https://www.biorxiv.org/content/10.64898/2026.12.11.773213v1" target="_blank" rel="noopener"><em>Lossless compression resolves a multi-scale hierarchy of sequence homology</em></a> (<code>doi:10.64898/2026.12.11.773213</code>)</li>
+            <li><strong>Source Code &amp; Rust CLI:</strong> <a href="https://github.com/veg/squint" target="_blank" rel="noopener"><code>github.com/veg/squint</code></a></li>
+            <li><strong>Zero-Install Browser Workbench:</strong> <a href="https://veg.github.io/squint/" target="_blank" rel="noopener"><code>veg.github.io/squint</code></a></li>
+            <li><strong>19,946 Human&ndash;862-Mammal <code>.hdb</code> Atlas:</strong> <a href="https://doi.org/10.57967/hf/12194" target="_blank" rel="noopener"><code>doi:10.57967/hf/12194</code></a></li>
+            <li><strong>Replication Package (Zenodo):</strong> <a href="https://doi.org/10.5281/zenodo.24884497" target="_blank" rel="noopener"><code>doi:10.5281/zenodo.24884497</code></a></li>
+        </ul>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <strong>Sergei L. Kosakovsky Pond</strong><br>
+                    Institute for Genomics and Evolutionary Medicine (iGEM), Temple University
+                </div>
+                <div>
+                    <a href="../index.html" class="back-link">&larr; Return to CV.js</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const REGIMES = {
+                core: {
+                    title: "Universal Core &mdash; Rigid 3D Folded Scaffolds",
+                    pill: "ΔL > 0 across root",
+                    pillBg: "#dbeafe",
+                    pillFg: "#1e3a8a",
+                    rule: "Joint tree compression beats independent self-compression across the full phylogeny. Every column maps 1-to-1 from root to tip.",
+                    wrong: "Standard aligners use static substitution matrices tuned on cores, but struggle below ~15% identity or get poisoned by neighboring repeats.",
+                    squint: "First-principles biophysical encoding keeps 99.7% structural precision (85.5% below 15% identity) and isolates FUS RRM/ZnF 100% intact.",
+                    example: "Human FUS RRM &amp; ZnF domains; 18/18 structural cysteines in HIV-1 Env; strict human cores carry 39.0% ClinVar missense pathogenicity (MAPS +0.057)."
+                },
+                clade: {
+                    title: "Clade-Restricted Block &mdash; Modular Branch Innovations",
+                    pill: "ΔL > 0 inside subtree only",
+                    pillBg: "#ccfbf1",
+                    pillFg: "#0f766e",
+                    rule: "Positional encoding saves bits only within a specific clade and returns ΔL ≤ 0 outside it. Alignment stops cleanly at the clade origin node.",
+                    wrong: "Flat grids drag non-carrier species into fake gap-riddled columns (76.1% cell error in LRRC41), or trimmers delete the entire exon.",
+                    squint: "Aligns the module exclusively inside the carrier branch, keeping sister species clean while preserving exact codon frames for dN/dS.",
+                    example: "LRRC41 (aa 316–339) placental-mammal module; across 574 tetrapod genes, clade blocks show 3.1× higher dN/dS (6.2× in young mammals); nOPV2 relocated cre5 (36/36 kept)."
+                },
+                bubble: {
+                    title: "Compositional Bubble &mdash; Liquid-Like Anchored Loops",
+                    pill: "ΔL ≤ 0; scored with ψ",
+                    pillBg: "#fef3c7",
+                    pillFg: "#92400e",
+                    rule: "Repeat-aware self-compression beats positional matching inside flanking rigid anchors. Sequences stay unaligned and intact inside the bubble.",
+                    wrong: "Hallucinates columns out of tandem repeats, inflates selection p-values, or strips out the loop and loses its bulk physical properties.",
+                    squint: "Measures non-positional selection (ψ) by calibrating chemical drift (net charge, aromatics, glycans) against silent mutations in flanking cores.",
+                    example: "1,284 vertebrate condensate loops (IRS1, NPM1, FBL) conserve charge (ψ = 0.29) despite 76% AA turnover; charge loss inside ψ_NCPR ≤ 0.30 bubbles raises ClinVar pathogenicity 5.6×."
+                },
+                switch: {
+                    title: "Clade-Locked Biophysical Switch &mdash; Branch State Transitions",
+                    pill: "Regime shift on branch",
+                    pillBg: "#fee2e2",
+                    pillFg: "#991b1b",
+                    rule: "An anchored bubble stays unaligned positionally, but a sister branch jumps cleanly to a distinct, internally conserved biophysical regime.",
+                    wrong: "Flat aligners either smear the transition into unaligned gaps or miss branch-specific chemical shifts inside low-identity disordered regions.",
+                    squint: "Detects sudden clade-locked shifts in charge, length, or motif density—occurring 10.4–12.3× more often in bubbles than in folded cores.",
+                    example: "FUS land-vertebrate RGG1 linker transition; SFPQ and GJD2 loops; intact bubbles nearly double human–mouse loop phosphorylation-site recovery (24.6% vs. 13.0%)."
+                }
+            };
+
+            const btnGroup = document.getElementById("sq-regime-buttons");
+            const panel = document.getElementById("sq-regime-panel");
+            if (!btnGroup || !panel) return;
+
+            function renderRegime(key) {
+                const r = REGIMES[key] || REGIMES.core;
+                panel.innerHTML =
+                    '<div class="sq-card-head">' +
+                    '<div class="sq-card-title">' + r.title + '</div>' +
+                    '<div class="sq-card-pill" style="background:' + r.pillBg + ';color:' + r.pillFg + ';">' + r.pill + '</div>' +
+                    '</div>' +
+                    '<div class="sq-grid">' +
+                    '<div class="sq-subbox"><div class="sq-subbox-label">Compression Rule</div>' + r.rule + '</div>' +
+                    '<div class="sq-subbox"><div class="sq-subbox-label">What Flat Aligners Do Wrong</div>' + r.wrong + '</div>' +
+                    '<div class="sq-subbox"><div class="sq-subbox-label">What SQUINT Does</div>' + r.squint + '</div>' +
+                    '<div class="sq-subbox"><div class="sq-subbox-label">Real Biological Examples</div>' + r.example + '</div>' +
+                    '</div>';
+            }
+
+            btnGroup.addEventListener("click", function (ev) {
+                const btn = ev.target.closest("button[data-regime]");
+                if (!btn) return;
+                const allBtns = btnGroup.querySelectorAll("button[data-regime]");
+                for (let i = 0; i < allBtns.length; i++) {
+                    allBtns[i].classList.remove("active");
+                }
+                btn.classList.add("active");
+                renderRegime(btn.getAttribute("data-regime"));
+            });
+
+            renderRegime("core");
+        })();
+    </script>
+
+</body>
+
+</html>
