@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditing an AI Conjecture: When Mammals Lose PD-1, What Happens to the Rest of the Immune Checkpoint Network? | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="When Mammals Lose PD-1: Extending Claude Conjecture #252 Across 865 Genomes">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-17-pd1-loss-conjecture-252.html">
+    <meta name="twitter:description" content="Using SQUINT's VGP/TOGA2 mammalian atlas and HyPhy 3 across a 14-gene checkpoint network to move from binary PD-1 loss to phylogenomic synteny, continuous selection, and testable hypotheses.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/pd1_conjecture252_tree.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="When Mammals Lose PD-1: Extending Claude Conjecture #252 Across 865 Genomes">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-17-pd1-loss-conjecture-252.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/pd1_conjecture252_tree.png">
+    <meta property="og:description" content="Extending Anthropic's Claude Conjecture #252 across 824 VGP/Zoonomia/TOGA2 mammalian genome projections with SQUINT and HyPhy 3.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.85rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 3rem;
+            margin-bottom: 1.1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.16rem;
+            margin-top: 1.85rem;
+            margin-bottom: 0.65rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.3rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.55rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.25rem 1.45rem;
+            margin: 1.85rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.55rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2.15rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.9rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.9rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.75rem 0;
+            font-size: 0.85rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 9px 8px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 8px 8px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.4rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.5rem;
+            padding: 2.4rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #64748b;">
+                    Case Study &middot; Claude Conjecture #252
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 17, 2026 &middot; Rapid Case Study &middot; SQUINT &times; HyPhy 3</div>
+        <h1 class="post-title">When Mammals Lose PD-1: Turning an AI Conjecture Into a Pathway-Scale Evolutionary Test</h1>
+        <p class="lead">
+            Anthropic&rsquo;s <em>Claude Conjectures</em> just released hundreds of computational biology hypotheses mined from public sequencing archives. One standout (<a href="https://conjectures.claude.com/genome-gazing/252" target="_blank" rel="noopener">Conjecture #252</a>) reports that multiple pangolins and jerboas live without <strong>PD-1</strong> (<code>PDCD1</code>), the core T-cell brake targeted by cancer immunotherapies. Here is what #252 established&mdash;and how combining <a href="2026-12-13-squint.html"><strong>SQUINT</strong></a> (built over <strong>VGP / Zoonomia / TOGA2</strong> mammalian assemblies from Michael Hiller&rsquo;s lab) with <a href="2026-11-11-walrus-hyphy3.html"><strong>HyPhy 3</strong></a> extends it from a binary single-gene screen to a 14-gene phylogenomic, syntenic, and continuous selection test.
+        </p>
+
+        <div class="pill-row">
+            <a href="https://conjectures.claude.com/genome-gazing/252" target="_blank" rel="noopener" class="link-pill link-pill-primary">Claude Conjecture #252</a>
+            <a href="https://veg.github.io/squint/?toga=PDCD1" target="_blank" rel="noopener" class="link-pill">PDCD1 in SQUINT</a>
+            <a href="https://veg.github.io/squint/?toga=PDCD1LG2" target="_blank" rel="noopener" class="link-pill">PD-L2 in SQUINT</a>
+            <a href="https://veg.github.io/squint/?toga=TIGIT" target="_blank" rel="noopener" class="link-pill">TIGIT in SQUINT</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT Preprint Explainer</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">HyPhy 3 / WALRUS</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">At a Glance &mdash; Scope, Data Basis, and Main Findings</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Scope note (what I did and did not test):</strong> Running this comparative audit with AI agents across my local workflow, I am <strong>not testing RNA-seq data here</strong>; this extension relies strictly on <strong>projection-based reference genome assemblies</strong> (VGP/Zoonomia genomes annotated by Michael Hiller&rsquo;s <strong>TOGA2</strong> pipeline and pre-aligned in SQUINT). Layering raw RNA-seq and population reads onto these same coordinates is a direct next step&mdash;not a separate architecture.</li>
+                <li><strong>What Claude #252 did:</strong> Thorough population DNA and RNA-seq forensics showing repeated inactivation or deletion of <code>PDCD1</code> (plus frequent <code>PD-L1</code> / <code>PD-L2</code> hits) in Sunda pangolins (<em>Manis javanica</em>), Temminck&rsquo;s ground pangolin (<em>Smutsia temminckii</em>), <em>Dipus</em> jerboas, and <em>Jaculus jaculus</em>.</li>
+                <li><strong>What 824-mammal SQUINT + HyPhy 3 adds:</strong> (1) <strong>Giant pangolin (<em>Smutsia gigantea</em>)</strong> shares <code>PDCD1</code> loss with <em>S. temminckii</em>, yet across <code>824</code> high-coverage mammals only <strong><code>2/824</code> (<code>0.24%</code>)</strong>&mdash;<em>Dipus sagitta</em> and <em>Jaculus jaculus</em>&mdash;lack all three of <code>PDCD1</code>, <code>PD-L1</code>, and <code>PD-L2</code>; (2) intact sister species retain tight purifying selection on <code>PDCD1</code> (no pre-loss fade); (3) ligands outlive receptors via alternate partners (<code>CD80</code>, <code>RGMB</code>) in pangolins but drop stepwise in jerboas; (4) pangolins lack cytosolic alarms <code>MDA5</code>/<code>cGAS</code> while PD-1-null jerboas keep both; and (5) full-cohort <code>HyPhy 3</code> runs eliminate small-tree artifacts and split the backup checkpoints cleanly: <code>CTLA4</code> relaxes modestly in jerboas (<code>p = 0.021</code>; pangolins unchanged), whereas <code>TIGIT</code> leans toward intensification (<code>RELAX K = 1.61, p = 0.045</code>; SRV+Error-Sink <code>k = 20.4, p = 0.030</code>), though neither passes alignment/family-wide FDR.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 1: WHAT CLAUDE DID + PHYLOGENY -->
+        <h2>1. What Claude Conjecture #252 Established</h2>
+
+        <p>
+            <code>PD-1</code> (encoded by <code>PDCD1</code>) is conserved from jawed vertebrates to humans and keeps effector T cells from attacking healthy host tissues. BALB/c mice engineered without <code>PD-1</code> develop lethal autoimmune myocarditis, and therapeutic checkpoint blockade in humans routinely produces autoimmune toxicity. Wild mammals tolerating constitutive <code>PD-1</code> loss therefore act as natural experiments in immune rewiring.
+        </p>
+        <p>
+            Starting from an automated orthology-loss screen hit, <a href="https://conjectures.claude.com/genome-gazing/252" target="_blank" rel="noopener">Conjecture #252</a> assembled strong primary-read and transcriptomic evidence across four focal lineages:
+        </p>
+        <ul>
+            <li><strong>Two pangolin lineages:</strong> A homozygous <code>5,163-bp</code> promoter + exon 1 deletion fixed in all <code>124</code> genotyped Sunda pangolins (<em>Manis javanica</em>, plus <em>M. culionensis</em> and <em>M. mysteria</em>) yet absent from <code>69</code> Chinese pangolins (<em>M. pentadactyla</em>); and an independent <code>1-bp</code> frameshift in Temminck&rsquo;s ground pangolin (<em>Smutsia temminckii</em>).</li>
+            <li><strong>Two jerboa genera:</strong> Shared IgV frameshifts, <code>Arg231*</code> stop, and <code>Tyr248Cys</code> ITIM disruption in three <em>Dipus</em> species (<code>0</code> intact alleles in <code>112</code> animals), plus total deletion of <code>PDCD1</code> at a telomere break right beside <code>NEU4</code> in <em>Jaculus jaculus</em>.</li>
+            <li><strong>Transcriptomic silence &amp; ligand mutations:</strong> Zero spliced <code>PDCD1</code> reads across <code>277</code> Sunda pangolin RNA-seq libraries (vs. <code>4/18</code> Chinese pangolin controls) and zero in pooled <em>Dipus</em> RNA despite <code>1,545</code> <code>CD3E</code> T-cell reads&mdash;alongside frameshifts reported on <code>96&ndash;98%</code> of Sunda pangolin <code>PD-L1</code> chromosomes and disruptions in <code>PD-L2</code>.</li>
+        </ul>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mammalian phylogeny with animal icons showing convergent PD-1 losses, stepwise ligand dismantling, and stem pangolin MDA5/cGAS loss">
+  <rect x="0" y="0" width="760" height="390" rx="8" fill="#ffffff"/>
+  <text x="16" y="25" font-family="Inter, sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">Mammalian Cladogram of Convergent PD-1, Ligand, and Innate-Sensor Losses (TOGA2 / VGP)</text>
+  <text x="16" y="41" font-family="Inter, sans-serif" font-size="9.8" fill="#475569">Topology from SQUINT/TOGA2 alignments; independent PD-1 losses (red) occur under opposite MDA5/cGAS innate backgrounds.</text>
+
+  <!-- Tree backbone -->
+  <g fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Root split: Laurasiatheria (top, y=104) vs Euarchontoglires (bottom, y=276) -->
+    <line x1="18" y1="190" x2="36" y2="190"/>
+    <path d="M36 104 L36 276"/>
+    <!-- Laurasiatheria / Ferae -->
+    <path d="M36 104 L68 104"/>
+    <path d="M68 68 L68 140"/>
+    <!-- Canis / Carnivore outgroup -->
+    <path d="M68 68 L220 68"/>
+    <!-- Pholidota stem (MDA5 + cGAS loss) -->
+    <path d="M68 140 L166 140" stroke="#991b1b" stroke-width="2.2"/>
+    <path d="M166 102 L166 168"/>
+    <!-- Manis clade -->
+    <path d="M166 102 L198 102"/>
+    <path d="M198 90 L198 114"/>
+    <line x1="198" y1="90" x2="236" y2="90"/>
+    <line x1="198" y1="114" x2="236" y2="114" stroke="#b91c1c" stroke-width="2.2"/>
+    <!-- Phataginus + Smutsia clade -->
+    <path d="M166 168 L198 168"/>
+    <path d="M198 142 L198 184"/>
+    <line x1="198" y1="142" x2="236" y2="142"/>
+    <line x1="198" y1="184" x2="236" y2="184" stroke="#b91c1c" stroke-width="2.2"/>
+
+    <!-- Euarchontoglires -->
+    <path d="M36 276 L72 276"/>
+    <path d="M72 216 L72 308"/>
+    <!-- Human (Primates) -->
+    <line x1="72" y1="216" x2="220" y2="216"/>
+    <!-- Rodents stem -->
+    <path d="M72 308 L108 308"/>
+    <path d="M108 244 L108 318"/>
+    <!-- Mouse -->
+    <line x1="108" y1="244" x2="220" y2="244"/>
+    <!-- Dipodoidea stem -->
+    <path d="M108 318 L142 318"/>
+    <path d="M142 270 L142 332"/>
+    <!-- Zapus jumping mouse -->
+    <line x1="142" y1="270" x2="236" y2="270"/>
+    <!-- Dipodidae (Jerboas) -->
+    <path d="M142 332 L170 332"/>
+    <path d="M170 296 L170 356"/>
+    <!-- Salpingotus pygmy jerboa -->
+    <line x1="170" y1="296" x2="236" y2="296"/>
+    <!-- Orientallactaga + Dipus/Jaculus -->
+    <path d="M170 356 L192 356"/>
+    <path d="M192 322 L192 362"/>
+    <!-- Orientallactaga -->
+    <line x1="192" y1="322" x2="236" y2="322"/>
+    <!-- Dipus + Jaculus triple-loss stem -->
+    <path d="M192 362 L214 362" stroke="#b91c1c" stroke-width="2.4"/>
+    <path d="M214 348 L214 374" stroke="#b91c1c" stroke-width="2.2"/>
+    <line x1="214" y1="348" x2="236" y2="348" stroke="#b91c1c" stroke-width="2.2"/>
+    <line x1="214" y1="374" x2="236" y2="374" stroke="#b91c1c" stroke-width="2.2"/>
+  </g>
+
+  <!-- Custom Vector Animal Icons (zero emoji) -->
+  <!-- 1. Dog / Carnivore icon at (198, 56) -->
+  <g transform="translate(185,54)" fill="#334155">
+    <path d="M4 13 L8 8 L10 4 L12 8 L20 9 L23 6 L24 9 L21 12 L21 19 L18 19 L18 14 L10 14 L10 19 L7 19 L7 13 L3 15 Z"/>
+  </g>
+  <!-- 2. Pangolin icon at Pholidota stem (118, 120) -->
+  <g transform="translate(108,116)" fill="#92400e">
+    <path d="M2 16 C6 9, 16 8, 22 13 C24 14, 27 15, 29 17 C26 17, 23 17, 20 17 L19 20 L16 20 L16 17 L12 17 L12 20 L9 20 L9 17 C6 17, 3 18, 1 19 Z"/>
+    <path d="M8 12 L11 10 L13 12 L16 10 L18 13" fill="none" stroke="#fef3c7" stroke-width="1"/>
+  </g>
+  <!-- 3. Human icon at (194, 204) -->
+  <g transform="translate(190,203)" fill="#1e3a8a">
+    <circle cx="8" cy="4" r="2.7"/>
+    <path d="M3 10 C3 8, 13 8, 13 10 L13 15 L10.8 15 L10.4 21 L8.6 21 L8 16 L7.4 21 L5.6 21 L5.2 15 L3 15 Z"/>
+  </g>
+  <!-- 4. Mouse icon at (194, 232) -->
+  <g transform="translate(184,230)" fill="#475569">
+    <ellipse cx="14" cy="12" rx="6.5" ry="4"/>
+    <circle cx="19.5" cy="9.5" r="2.2"/>
+    <circle cx="21" cy="11.5" r="2"/>
+    <path d="M8 13 C4 14, 2 11, 0 12" fill="none" stroke="#475569" stroke-width="1.3"/>
+  </g>
+  <!-- 5. Hopping Jerboa icon at Dipodoidea stem -->
+  <g transform="translate(145,297)" fill="#0f766e">
+    <ellipse cx="13" cy="11" rx="4.6" ry="3.4" transform="rotate(-22 13 11)"/>
+    <circle cx="17.5" cy="7.5" r="2.3"/>
+    <ellipse cx="16.3" cy="3.5" rx="1.2" ry="3.3" transform="rotate(-14 16.3 3.5)"/>
+    <ellipse cx="18.3" cy="3.8" rx="1.1" ry="3.0" transform="rotate(6 18.3 3.8)"/>
+    <path d="M11 13 L8 19 L14 20 M9 11 C4 14, 2 19, 0 21" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Stem Event Badges -->
+  <rect x="74" y="144" width="90" height="17" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.9"/>
+  <text x="119" y="156" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#991b1b" text-anchor="middle">✕ MDA5 + cGAS</text>
+
+  <rect x="60" y="346" width="128" height="29" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.9"/>
+  <text x="124" y="358" font-family="JetBrains Mono, monospace" font-size="8.1" font-weight="700" fill="#991b1b" text-anchor="middle">✕ TRIPLE LOSS (2/824)</text>
+  <text x="124" y="370" font-family="Inter, sans-serif" font-size="7.8" fill="#7f1d1d" text-anchor="middle">PD-1 + PD-L1 + PD-L2</text>
+
+  <!-- Column Headers on Right -->
+  <g font-family="JetBrains Mono, monospace" font-size="8.7" font-weight="700" fill="#475569">
+    <text x="242" y="56">Taxon / Clade</text>
+    <text x="454" y="56" text-anchor="middle">PD-1</text>
+    <text x="518" y="56" text-anchor="middle">Ligands (L1/L2)</text>
+    <text x="606" y="56" text-anchor="middle">MDA5 / cGAS</text>
+    <text x="702" y="56" text-anchor="middle">Backup Notes</text>
+  </g>
+
+  <!-- Leaf Rows -->
+  <!-- Canis / Ferae -->
+  <text x="242" y="72" font-family="Inter, sans-serif" font-size="9.8" fill="#334155">Dog / Carnivora (Ferae sister)</text>
+  <rect x="430" y="61" width="48" height="15" rx="3" fill="#dbeafe"/><text x="454" y="72" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">OPEN</text>
+  <rect x="488" y="61" width="60" height="15" rx="3" fill="#dbeafe"/><text x="518" y="72" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">L1 + L2</text>
+  <rect x="572" y="61" width="68" height="15" rx="3" fill="#dbeafe"/><text x="606" y="72" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">BOTH OPEN</text>
+  <text x="702" y="72" font-family="Inter, sans-serif" font-size="8.3" fill="#64748b" text-anchor="middle">All 4 intact</text>
+
+  <!-- M. pentadactyla -->
+  <text x="242" y="94" font-family="Inter, sans-serif" font-size="9.8" fill="#334155">M. pentadactyla (Chinese pangolin)</text>
+  <rect x="430" y="83" width="48" height="15" rx="3" fill="#dbeafe"/><text x="454" y="94" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">280aa</text>
+  <rect x="488" y="83" width="60" height="15" rx="3" fill="#dbeafe"/><text x="518" y="94" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">L1 + L2</text>
+  <rect x="572" y="83" width="68" height="15" rx="3" fill="#fee2e2"/><text x="606" y="94" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#991b1b" text-anchor="middle">BOTH LOST</text>
+  <text x="702" y="94" font-family="Inter, sans-serif" font-size="8.3" fill="#1e40af" text-anchor="middle">PD-1 constrained</text>
+
+  <!-- M. javanica -->
+  <text x="242" y="118" font-family="Inter, sans-serif" font-size="9.8" font-weight="700" fill="#991b1b">M. javanica (Sunda pangolin)</text>
+  <rect x="430" y="107" width="48" height="15" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/><text x="454" y="118" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#991b1b" text-anchor="middle">LOST #1</text>
+  <rect x="488" y="107" width="60" height="15" rx="3" fill="#fef3c7"/><text x="518" y="118" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#92400e" text-anchor="middle">L1* / L2</text>
+  <rect x="572" y="107" width="68" height="15" rx="3" fill="#fee2e2"/><text x="606" y="118" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#991b1b" text-anchor="middle">BOTH LOST</text>
+  <text x="702" y="118" font-family="Inter, sans-serif" font-size="8.2" fill="#991b1b" text-anchor="middle">5.16 kb Δ exon 1 (#252)</text>
+
+  <!-- P. tricuspis -->
+  <text x="242" y="146" font-family="Inter, sans-serif" font-size="9.8" fill="#334155">P. tricuspis (Tree pangolin)</text>
+  <rect x="430" y="135" width="48" height="15" rx="3" fill="#dbeafe"/><text x="454" y="146" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">280aa</text>
+  <rect x="488" y="135" width="60" height="15" rx="3" fill="#dbeafe"/><text x="518" y="146" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">L1 + L2</text>
+  <rect x="572" y="135" width="68" height="15" rx="3" fill="#fee2e2"/><text x="606" y="146" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#991b1b" text-anchor="middle">BOTH LOST</text>
+  <text x="702" y="146" font-family="Inter, sans-serif" font-size="8.3" fill="#1e40af" text-anchor="middle">PD-1 constrained</text>
+
+  <!-- Smutsia -->
+  <text x="242" y="188" font-family="Inter, sans-serif" font-size="9.8" font-weight="700" fill="#991b1b">S. gigantea (new) / S. temminckii</text>
+  <rect x="430" y="177" width="48" height="15" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/><text x="454" y="188" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#991b1b" text-anchor="middle">LOST #2</text>
+  <rect x="488" y="177" width="60" height="15" rx="3" fill="#dbeafe"/><text x="518" y="188" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">L1 + L2</text>
+  <rect x="572" y="177" width="68" height="15" rx="3" fill="#fee2e2"/><text x="606" y="188" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#991b1b" text-anchor="middle">BOTH LOST</text>
+  <text x="702" y="188" font-family="Inter, sans-serif" font-size="8.2" fill="#991b1b" text-anchor="middle">Ancestral Smutsia</text>
+
+  <line x1="242" y1="200" x2="744" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Human -->
+  <text x="242" y="220" font-family="Inter, sans-serif" font-size="9.8" fill="#334155">Homo sapiens (GRCh38 reference)</text>
+  <rect x="430" y="209" width="48" height="15" rx="3" fill="#dbeafe"/><text x="454" y="220" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">288aa</text>
+  <rect x="488" y="209" width="60" height="15" rx="3" fill="#dbeafe"/><text x="518" y="220" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">L1 + L2</text>
+  <rect x="572" y="209" width="68" height="15" rx="3" fill="#dbeafe"/><text x="606" y="220" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">BOTH OPEN</text>
+  <text x="702" y="220" font-family="Inter, sans-serif" font-size="8.3" fill="#64748b" text-anchor="middle">All 4 intact</text>
+
+  <!-- Mouse -->
+  <text x="242" y="248" font-family="Inter, sans-serif" font-size="9.8" fill="#334155">Mus musculus (Lab KO = myocarditis)</text>
+  <rect x="430" y="237" width="48" height="15" rx="3" fill="#dbeafe"/><text x="454" y="248" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">288aa</text>
+  <rect x="488" y="237" width="60" height="15" rx="3" fill="#dbeafe"/><text x="518" y="248" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">L1 + L2</text>
+  <rect x="572" y="237" width="68" height="15" rx="3" fill="#dbeafe"/><text x="606" y="248" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">BOTH OPEN</text>
+  <text x="702" y="248" font-family="Inter, sans-serif" font-size="8.3" fill="#64748b" text-anchor="middle">All 4 intact</text>
+
+  <!-- Zapus -->
+  <text x="242" y="274" font-family="Inter, sans-serif" font-size="9.8" fill="#0f766e">Z. hudsonius (Jumping mouse outgroup)</text>
+  <rect x="430" y="263" width="48" height="15" rx="3" fill="#dbeafe"/><text x="454" y="274" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">286aa</text>
+  <rect x="488" y="263" width="60" height="15" rx="3" fill="#dbeafe"/><text x="518" y="274" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">L1 + L2</text>
+  <rect x="572" y="263" width="68" height="15" rx="3" fill="#dbeafe"/><text x="606" y="274" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">BOTH OPEN</text>
+  <text x="702" y="274" font-family="Inter, sans-serif" font-size="8.3" fill="#0f766e" text-anchor="middle">CD80 absent</text>
+
+  <!-- Salpingotus -->
+  <text x="242" y="300" font-family="Inter, sans-serif" font-size="9.8" fill="#92400e">S. crassicauda (Pygmy jerboa)</text>
+  <rect x="430" y="289" width="48" height="15" rx="3" fill="#dbeafe"/><text x="454" y="300" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">286aa</text>
+  <rect x="488" y="289" width="60" height="15" rx="3" fill="#fef3c7"/><text x="518" y="300" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#92400e" text-anchor="middle">✕ L1 / L2</text>
+  <rect x="572" y="289" width="68" height="15" rx="3" fill="#fee2e2"/><text x="606" y="300" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#991b1b" text-anchor="middle">ABSENT</text>
+  <text x="702" y="300" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#92400e" text-anchor="middle">✕ TIGIT absent</text>
+
+  <!-- Orientallactaga -->
+  <text x="242" y="326" font-family="Inter, sans-serif" font-size="9.8" fill="#92400e">O. bullata / O. sibirica (5-toed)</text>
+  <rect x="430" y="315" width="48" height="15" rx="3" fill="#dbeafe"/><text x="454" y="326" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">286aa</text>
+  <rect x="488" y="315" width="60" height="15" rx="3" fill="#fef3c7"/><text x="518" y="326" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#92400e" text-anchor="middle">L1 / ✕ L2</text>
+  <rect x="572" y="315" width="68" height="15" rx="3" fill="#dbeafe"/><text x="606" y="326" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#1e3a8a" text-anchor="middle">BOTH OPEN</text>
+  <text x="702" y="326" font-family="Inter, sans-serif" font-size="8.2" fill="#0f766e" text-anchor="middle">All 4 intact</text>
+
+  <!-- Dipus -->
+  <text x="242" y="352" font-family="Inter, sans-serif" font-size="9.8" font-weight="700" fill="#991b1b">Dipus sagitta (3-toed jerboa)</text>
+  <rect x="430" y="341" width="48" height="15" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/><text x="454" y="352" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#991b1b" text-anchor="middle">LOST #3</text>
+  <rect x="488" y="341" width="60" height="15" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/><text x="518" y="352" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#991b1b" text-anchor="middle">✕ L1 &amp; L2</text>
+  <rect x="572" y="341" width="68" height="15" rx="3" fill="#dbeafe"/><text x="606" y="352" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#1e3a8a" text-anchor="middle">BOTH OPEN</text>
+  <text x="702" y="352" font-family="Inter, sans-serif" font-size="8.2" fill="#0f766e" text-anchor="middle">All 4 intact</text>
+
+  <!-- Jaculus -->
+  <text x="242" y="378" font-family="Inter, sans-serif" font-size="9.8" font-weight="700" fill="#991b1b">Jaculus jaculus (Egyptian jerboa)</text>
+  <rect x="430" y="367" width="48" height="15" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/><text x="454" y="378" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#991b1b" text-anchor="middle">LOST #3</text>
+  <rect x="488" y="367" width="60" height="15" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="0.8"/><text x="518" y="378" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#991b1b" text-anchor="middle">✕ L1 &amp; L2</text>
+  <rect x="572" y="367" width="68" height="15" rx="3" fill="#dbeafe"/><text x="606" y="378" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#1e3a8a" text-anchor="middle">BOTH OPEN</text>
+  <text x="702" y="378" font-family="Inter, sans-serif" font-size="8.2" fill="#0f766e" text-anchor="middle">NEU4 telomere break</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Mammalian cladogram with custom lineage icons mapping independent PD-1, ligand, and innate-sensor losses across VGP/TOGA2 reference assemblies.</strong> Topology follows the SQUINT/TOGA2 alignments. African giant pangolin (<em>Smutsia gigantea</em>) lacks a <code>PDCD1</code> projection alongside #252&rsquo;s <em>S. temminckii</em>, pointing to an ancestral <em>Smutsia</em> event separate from <em>M. javanica</em>. Every pangolin lacks cytosolic nucleic-acid sensors <code>IFIH1</code> (<code>MDA5</code>) and <code>CGAS</code>; by contrast, PD-1-null jerboas (<em>Dipus sagitta</em> and <em>Jaculus jaculus</em>) keep both innate alarms while shedding <code>PDCD1</code>, <code>PD-L1</code>, and <code>PD-L2</code> together. (Asterisk on <em>M. javanica</em> <code>L1*</code>: reference TOGA2 projection retains <code>173aa</code> whereas #252&rsquo;s population survey reports frameshifts on <code>96&ndash;98%</code> of wild alleles.)
+            </figcaption>
+        </figure>
+
+        <!-- SECTION 2: GENOMIC LOCI & FOUR CONCEPTUAL EXTENSIONS -->
+        <h2>2. Genomic Architecture &amp; Four Conceptual Extensions (SQUINT &times; HyPhy 3)</h2>
+
+        <p>
+            To move beyond single-gene presence/absence, I queried <code>14</code> pre-aligned mammalian gene archives built with <a href="2026-12-13-squint.html"><strong>SQUINT</strong></a> from the ~865-mammal <strong>TOGA2</strong> release (VGP / Zoonomia assemblies annotated by the Hiller lab): the receptor/ligand/partner subnetwork (<code>PDCD1</code>, <code>CD274</code>/<code>PD-L1</code>, <code>PDCD1LG2</code>/<code>PD-L2</code>, <code>CD80</code>, <code>RGMB</code>), backup T-cell checkpoints (<code>CTLA4</code>, <code>LAG3</code>, <code>HAVCR2</code>/<code>TIM-3</code>, <code>TIGIT</code>), cytosolic innate sensors (<code>IFIH1</code>/<code>MDA5</code>, <code>CGAS</code>), and single-copy synteny/completeness controls (<code>SRL</code>, <code>JAK2</code>, <code>CD28</code>).
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verified GRCh38 genomic neighborhoods and binding partner network for PD-1, ligands, alternate partners, backup checkpoints, and innate sensors">
+  <rect x="0" y="0" width="760" height="336" rx="8" fill="#ffffff"/>
+  <text x="16" y="25" font-family="Inter, sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">Genomic Architecture (GRCh38 Coordinates) &amp; Multi-Partner Immune Wiring</text>
+  <text x="16" y="41" font-family="Inter, sans-serif" font-size="9.8" fill="#475569">Physical synteny explains why neighbor controls fail cleanly (PD-1 at subtelomeric 2q37.3) and why PD-L1/PD-L2 bind outside PD-1.</text>
+
+  <!-- Row A: Syntenic Chromosomal Loci (2x2 grid) -->
+  <!-- Panel 1: chr2q37.3 NEU4 + PDCD1 -->
+  <rect x="16" y="54" width="356" height="68" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="26" y="70" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#991b1b">chr2q37.3 · Subtelomeric Locus</text>
+  <text x="362" y="70" font-family="Inter, sans-serif" font-size="8.5" fill="#7f1d1d" text-anchor="end">near 2q telomere</text>
+  <line x1="28" y1="90" x2="356" y2="90" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="44,82 114,82 122,90 114,98 44,98" fill="#334155"/>
+  <text x="80" y="93" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#ffffff" text-anchor="middle">NEU4 (+)</text>
+  <text x="168" y="84" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#475569" text-anchor="middle">32.5 kb</text>
+  <polygon points="222,82 296,82 296,98 222,98 214,90" fill="#b91c1c"/>
+  <text x="257" y="93" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#ffffff" text-anchor="middle">PDCD1 (-)</text>
+  <text x="328" y="86" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#991b1b" text-anchor="middle">|| TEL</text>
+  <text x="26" y="114" font-family="Inter, sans-serif" font-size="8.3" fill="#7f1d1d">241.81–241.86 Mb · Jaculus chromosome ends directly at NEU4</text>
+
+  <!-- Panel 2: chr9p24.1 JAK2 + CD274 + PDCD1LG2 -->
+  <rect x="388" y="54" width="356" height="68" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="398" y="70" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a">chr9p24.1 · Tandem Ligand Cassette</text>
+  <text x="734" y="70" font-family="Inter, sans-serif" font-size="8.5" fill="#1e40af" text-anchor="end">4.98–5.57 Mb</text>
+  <line x1="400" y1="90" x2="730" y2="90" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="404,82 464,82 472,90 464,98 404,98" fill="#475569"/>
+  <text x="436" y="93" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">JAK2 (+)</text>
+  <text x="506" y="84" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#475569" text-anchor="middle">320.6 kb</text>
+  <polygon points="536,82 604,82 612,90 604,98 536,98" fill="#1e40af"/>
+  <text x="572" y="93" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#ffffff" text-anchor="middle">PD-L1 (+)</text>
+  <text x="631" y="84" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#1e3a8a" text-anchor="middle">15.2kb</text>
+  <polygon points="650,82 720,82 728,90 720,98 650,98" fill="#1e40af"/>
+  <text x="687" y="93" font-family="JetBrains Mono, monospace" font-size="8.3" font-weight="700" fill="#ffffff" text-anchor="middle">PD-L2 (+)</text>
+  <text x="398" y="114" font-family="Inter, sans-serif" font-size="8.3" fill="#1e3a8a">Adjacent ligands shed independently (Salpingotus ΔL1 vs. Orientallactaga ΔL2)</text>
+
+  <!-- Panel 3: chr2q33.2 CD28 - CTLA4 - ICOS -->
+  <rect x="16" y="130" width="356" height="62" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="26" y="146" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#0f766e">chr2q33.2 · CD28–CTLA4–ICOS Cluster</text>
+  <text x="362" y="146" font-family="Inter, sans-serif" font-size="8.5" fill="#0f766e" text-anchor="end">203.71–203.96 Mb</text>
+  <line x1="28" y1="166" x2="356" y2="166" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="34,158 92,158 100,166 92,174 34,174" fill="#0f766e"/>
+  <text x="65" y="169" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">CD28 (+)</text>
+  <text x="128" y="160" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#475569" text-anchor="middle">114.1 kb</text>
+  <polygon points="154,158 222,158 230,166 222,174 154,174" fill="#0f766e"/>
+  <text x="190" y="169" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">CTLA4 (+)</text>
+  <text x="255" y="160" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#475569" text-anchor="middle">62.8 kb</text>
+  <polygon points="278,158 340,158 348,166 340,174 278,174" fill="#64748b"/>
+  <text x="311" y="169" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">ICOS (+)</text>
+  <text x="26" y="186" font-family="Inter, sans-serif" font-size="8.2" fill="#0f766e">Retained intact across all sampled pangolins and jerboas</text>
+
+  <!-- Panel 4: chr3q13 + Unlinked Checkpoints & Sensors -->
+  <rect x="388" y="130" width="356" height="62" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="398" y="146" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#334155">chr3q13 &amp; Unlinked Loci Across Autosomes</text>
+  <text x="398" y="163" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#0f766e">3q13.31 TIGIT (+)  ← 5.21 Mb →  3q13.33 CD80 (-)</text>
+  <text x="398" y="176" font-family="JetBrains Mono, monospace" font-size="8.1" fill="#334155">5q15 RGMB (+) · 5q33.3 HAVCR2 (-) · 12p13.31 LAG3 (+)</text>
+  <text x="398" y="188" font-family="JetBrains Mono, monospace" font-size="8.1" fill="#991b1b">Innate sensors: 2q24.2 IFIH1/MDA5 (-) · 6q13 CGAS (-)</text>
+
+  <!-- Bottom panel: Receptor-Ligand Binding Graph -->
+  <rect x="16" y="204" width="728" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="222" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Why Ligands Outlive Receptors: Asymmetric Alternate-Partner Wiring vs. Unlinked Brakes</text>
+
+  <!-- Binding arcs -->
+  <line x1="166" y1="252" x2="224" y2="252" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="166" y1="286" x2="224" y2="286" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>
+  <path d="M126 266 L126 276" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="340" y1="252" x2="394" y2="252" stroke="#1e40af" stroke-width="2.2"/>
+  <line x1="340" y1="286" x2="394" y2="286" stroke="#1e40af" stroke-width="2.2"/>
+
+  <!-- Receptor -->
+  <rect x="30" y="246" width="136" height="48" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="98" y="266" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700" fill="#991b1b" text-anchor="middle">PD-1 (PDCD1)</text>
+  <text x="98" y="281" font-family="Inter, sans-serif" font-size="8.4" fill="#7f1d1d" text-anchor="middle">Lost 3× (M.jav / Smut / Dip+Jac)</text>
+
+  <!-- Ligands -->
+  <rect x="224" y="236" width="116" height="32" rx="5" fill="#dbeafe" stroke="#1e40af" stroke-width="1.3"/>
+  <text x="282" y="251" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">PD-L1 (9p24.1)</text>
+  <text x="282" y="262" font-family="Inter, sans-serif" font-size="8" fill="#334155" text-anchor="middle">Pang. open / Dip+Jac lost</text>
+
+  <rect x="224" y="274" width="116" height="32" rx="5" fill="#dbeafe" stroke="#1e40af" stroke-width="1.3"/>
+  <text x="282" y="289" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">PD-L2 (9p24.1)</text>
+  <text x="282" y="300" font-family="Inter, sans-serif" font-size="8" fill="#334155" text-anchor="middle">Pang. open / Orient.+Dip lost</text>
+
+  <!-- Alternate Partners -->
+  <rect x="394" y="236" width="136" height="32" rx="5" fill="#eff6ff" stroke="#1e40af" stroke-width="1.2"/>
+  <text x="462" y="251" font-family="JetBrains Mono, monospace" font-size="9.3" font-weight="700" fill="#1e3a8a" text-anchor="middle">CD80 (3q13.33)</text>
+  <text x="462" y="262" font-family="Inter, sans-serif" font-size="8" fill="#334155" text-anchor="middle">cis partner · also binds CTLA4</text>
+
+  <rect x="394" y="274" width="136" height="32" rx="5" fill="#eff6ff" stroke="#1e40af" stroke-width="1.2"/>
+  <text x="462" y="289" font-family="JetBrains Mono, monospace" font-size="9.3" font-weight="700" fill="#1e3a8a" text-anchor="middle">RGMB (5q15)</text>
+  <text x="462" y="300" font-family="Inter, sans-serif" font-size="8" fill="#334155" text-anchor="middle">Respiratory tolerance · kept</text>
+
+  <!-- Backup Checkpoints box -->
+  <rect x="548" y="236" width="184" height="70" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.2"/>
+  <text x="640" y="252" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" fill="#0f766e" text-anchor="middle">Backup T-Cell Checkpoints</text>
+  <text x="640" y="267" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#115e59" text-anchor="middle">CTLA4 (2q33.2) · LAG3 (12p13)</text>
+  <text x="640" y="280" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#115e59" text-anchor="middle">TIM-3 (5q33.3) · TIGIT (3q13)</text>
+  <text x="640" y="296" font-family="Inter, sans-serif" font-size="8" fill="#0f766e" text-anchor="middle">Unlinked from PD-1/PD-L loci</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Physical genomic neighborhoods (GRCh38 coordinates) and partner binding graph.</strong> Top panels: <code>PDCD1</code> sits just <code>32.5 kb</code> from <code>NEU4</code> at subtelomeric <code>chr2q37.3</code> (explaining the <em>Jaculus</em> chromosome-end truncation); <code>PD-L1</code> and <code>PD-L2</code> form a <code>15.2 kb</code> head-to-tail tandem cassette downstream of <code>JAK2</code> on <code>9p24.1</code>; and backup checkpoints reside on independent autosomes (save for <code>CTLA4</code> inside the <code>2q33.2</code> <code>CD28&ndash;ICOS</code> cluster and <code>TIGIT</code> <code>5.21 Mb</code> from <code>CD80</code> on <code>3q13</code>). Bottom panel: <code>PD-L1</code> (<em>cis</em> <code>CD80</code>) and <code>PD-L2</code> (<code>RGMB</code>) signal through intact alternate partners even when <code>PD-1</code> is deleted.
+            </figcaption>
+        </figure>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conceptual shift from single-gene binary forensics to pathway-scale HyPhy 3 selection tests">
+                <rect x="0" y="0" width="760" height="248" rx="8" fill="#ffffff"/>
+                <rect x="14" y="10" width="316" height="24" rx="5" fill="#f1f5f9"/>
+                <text x="172" y="26" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">Claude #252 (Single-Locus DNA + RNA)</text>
+                <text x="348" y="27" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">→</text>
+                <rect x="366" y="10" width="380" height="24" rx="5" fill="#0f172a"/>
+                <text x="556" y="26" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Pathway &amp; Selection Extension (SQUINT + HyPhy 3)</text>
+
+                <rect x="14" y="42" width="316" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="26" y="61" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">Targeted focal clades (~20 genomes)</text>
+                <text x="26" y="77" font-family="Inter, sans-serif" font-size="9.7" fill="#64748b">How rare is full pathway loss across mammals?</text>
+                <text x="348" y="68" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">→</text>
+                <rect x="366" y="42" width="380" height="44" rx="6" fill="#eff6ff" stroke="#1e40af" stroke-width="1.2"/>
+                <rect x="366" y="42" width="5" height="44" rx="2.5" fill="#1e40af"/>
+                <text x="381" y="61" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">1. 824-Mammal Completeness Screen (TOGA2)</text>
+                <text x="381" y="77" font-family="Inter, sans-serif" font-size="9.7" fill="#1e293b">Triple PD-1/PD-L1/PD-L2 loss is 2/824 (0.24%): Dipus + Jaculus only</text>
+
+                <rect x="14" y="92" width="316" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="26" y="111" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">Binary ORF calls (broken vs. intact)</text>
+                <text x="26" y="127" font-family="Inter, sans-serif" font-size="9.7" fill="#64748b">Did constraint fade across open sisters?</text>
+                <text x="348" y="118" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">→</text>
+                <rect x="366" y="92" width="380" height="44" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+                <rect x="366" y="92" width="5" height="44" rx="2.5" fill="#0f766e"/>
+                <text x="381" y="111" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f766e">2. Full-Tree HyPhy 3 Continuum (N = 785–872)</text>
+                <text x="381" y="127" font-family="Inter, sans-serif" font-size="9.7" fill="#1e293b">Open sisters retain tight constraint (MG94 ~0.21–0.28; p = 0.58–0.98)</text>
+
+                <rect x="14" y="142" width="316" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="26" y="161" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">Focal PD-1 + ligand lesions</text>
+                <text x="26" y="177" font-family="Inter, sans-serif" font-size="9.7" fill="#64748b">Why keep ligands without PD-1?</text>
+                <text x="348" y="168" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#d97706" text-anchor="middle">→</text>
+                <rect x="366" y="142" width="380" height="44" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+                <rect x="366" y="142" width="5" height="44" rx="2.5" fill="#d97706"/>
+                <text x="381" y="161" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#92400e">3. Partner Graph &amp; Synteny (CD80 / RGMB / 9p24.1)</text>
+                <text x="381" y="177" font-family="Inter, sans-serif" font-size="9.7" fill="#1e293b">RGMB ultra-conserved (dN/dS=0.11); PD-L1 diversifies mammal-wide</text>
+
+                <rect x="14" y="192" width="316" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="26" y="211" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#475569">Open mechanistic follow-ups</text>
+                <text x="26" y="227" font-family="Inter, sans-serif" font-size="9.7" fill="#64748b">Innate sensors &amp; backup brakes?</text>
+                <text x="348" y="218" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="middle">→</text>
+                <rect x="366" y="192" width="380" height="44" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+                <rect x="366" y="192" width="5" height="44" rx="2.5" fill="#b91c1c"/>
+                <text x="381" y="211" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#991b1b">4. Clade-Split Innate &amp; Checkpoint Rules</text>
+                <text x="381" y="227" font-family="Inter, sans-serif" font-size="9.7" fill="#1e293b">MDA5/cGAS lost only in pangolins; CTLA4 (jerb p=0.02) vs TIGIT (p=0.04)</text>
+            </svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Four conceptual extensions built onto Claude #252.</strong> Moving from single-locus binary calls to pathway-wide SQUINT cores + HyPhy 3 separates mammal-wide background selection from lineage-specific shifts and isolates sharp, testable differences between pangolins and jerboas.
+            </figcaption>
+        </figure>
+
+        <h3>Extension 1: Placing PD-1 Loss Against 824 High-Coverage Mammalian Assemblies</h3>
+        <p>
+            Filtering the VGP/TOGA2 panel for assemblies retaining all four single-copy control loci&mdash;<code>SRL</code> (sarcalumenin), <code>JAK2</code> (syntenic neighbor of <code>CD274</code>/<code>PDCD1LG2</code>), <code>CTLA4</code>, and <code>CD28</code>&mdash;yields <strong><code>824</code> high-coverage placental mammals</strong>. Across that baseline, <code>44/824</code> lack a <code>PDCD1</code> projection, <code>77/824</code> lack <code>PDCD1LG2</code> (scattered across lagomorphs, naked mole-rat, and several insectivores), and only <code>11/824</code> lack <code>CD274</code>. Crucially, <strong>only two species out of <code>824</code> (<code>0.24%</code>) lack all three&mdash;<code>PDCD1</code>, <code>CD274</code>, and <code>PDCD1LG2</code>&mdash;simultaneously: <em>Dipus sagitta</em> and <em>Jaculus jaculus</em>.</strong> Meanwhile, African Giant pangolin (<code>HLsmuGig1</code>, <em>Smutsia gigantea</em>) joins #252&rsquo;s <em>Smutsia temminckii</em> in missing <code>PDCD1</code> entirely.
+        </p>
+
+        <h3>Extension 2: Full-Cohort Continuous Selection With HyPhy 3 (Not Pruned Toys)</h3>
+        <p>
+            Previously, fitting full codon mixture models across <code>800+</code> mammals meant heavy subsampling down to <code>~15</code> taxa&mdash;and small reference samples can distort background rate distributions. With native <a href="2026-11-11-walrus-hyphy3.html"><strong>HyPhy 3</strong></a> (<code>hyphy3-relax</code> and <code>hyphy3-contrast-fel</code> across all <code>785&ndash;872</code> mammals, paired with <code>hyphy3-busted --phenotype --relax --srv --error-sink</code> on stratified <code>100</code>-mammal cohorts accounting for synonymous rate variation and saturation error sinks), I ran the entire checkpoint and partner network locally with AI agents directly against SQUINT&rsquo;s clean global-core alignments.
+        </p>
+        <p>
+            Look closely at what scaling to <code>~850</code> mammals reveals: on <code>PDCD1</code> (<code>N = 827</code>, <code>313</code> core codons after SQUINT trims <code>46</code> fast-evolving cytoplasmic bubbles and <code>134</code> Ferae reading-frame offsets around codon <code>195</code>), neither still-open jerboas (<code>K = 0.67, p = 0.579</code>) nor still-open pangolins (<code>K = 1.01, p = 0.980</code>) show pre-loss relaxation or trait-associated positive selection (<code>BUSTED-PH p = 0.345 / 0.219</code>). Loss happened cleanly in focal lineages rather than through family-wide pseudogenization drift.
+        </p>
+
+        <h3>Extension 3 &amp; 4: Asymmetric Partner Decay, Opposite Innate Sensing, and Backup Checkpoints</h3>
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="14-gene checkpoint and innate-sensor completeness matrix across focal pangolins and dipodoids">
+                <rect x="0" y="0" width="760" height="284" rx="8" fill="#ffffff"/>
+                <text x="16" y="26" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Checkpoint &amp; Innate-Sensor Stratigraphy Across Focal Pangolins &amp; Dipodoids (TOGA2)</text>
+
+                <g font-family="JetBrains Mono, monospace" font-size="9.3" font-weight="700" fill="#334155" text-anchor="middle">
+                    <text x="206" y="50">PDCD1</text>
+                    <text x="258" y="50">PD-L1</text>
+                    <text x="310" y="50">PD-L2</text>
+                    <text x="366" y="50" fill="#991b1b">MDA5</text>
+                    <text x="418" y="50" fill="#991b1b">cGAS</text>
+                    <text x="476" y="50" fill="#0f766e">CTLA4</text>
+                    <text x="528" y="50" fill="#0f766e">LAG3</text>
+                    <text x="580" y="50" fill="#0f766e">TIM-3</text>
+                    <text x="632" y="50" fill="#0f766e">TIGIT</text>
+                    <text x="706" y="50" fill="#475569">Summary</text>
+                </g>
+
+                <text x="16" y="74" font-family="Inter, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">M. javanica (Sunda)</text>
+                <rect x="184" y="60" width="44" height="19" rx="4" fill="#fee2e2"/><text x="206" y="73" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="236" y="60" width="44" height="19" rx="4" fill="#dbeafe"/><text x="258" y="73" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">173aa</text>
+                <rect x="288" y="60" width="44" height="19" rx="4" fill="#dbeafe"/><text x="310" y="73" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">274aa</text>
+                <rect x="344" y="60" width="44" height="19" rx="4" fill="#fee2e2"/><text x="366" y="73" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="396" y="60" width="44" height="19" rx="4" fill="#fee2e2"/><text x="418" y="73" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="454" y="60" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="476" y="73" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">223aa</text>
+                <rect x="506" y="60" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="528" y="73" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">489aa</text>
+                <rect x="558" y="60" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="580" y="73" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">280aa</text>
+                <rect x="610" y="60" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="632" y="73" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">243aa</text>
+                <text x="706" y="73" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PD-1 null (#252)</text>
+
+                <text x="16" y="99" font-family="Inter, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">S. gigantea (Giant)</text>
+                <rect x="184" y="85" width="44" height="19" rx="4" fill="#fee2e2"/><text x="206" y="98" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="236" y="85" width="44" height="19" rx="4" fill="#dbeafe"/><text x="258" y="98" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">173aa</text>
+                <rect x="288" y="85" width="44" height="19" rx="4" fill="#dbeafe"/><text x="310" y="98" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">274aa</text>
+                <rect x="344" y="85" width="44" height="19" rx="4" fill="#fee2e2"/><text x="366" y="98" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="396" y="85" width="44" height="19" rx="4" fill="#fee2e2"/><text x="418" y="98" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="454" y="85" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="476" y="98" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">223aa</text>
+                <rect x="506" y="85" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="528" y="98" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">500aa</text>
+                <rect x="558" y="85" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="580" y="98" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">280aa</text>
+                <rect x="610" y="85" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="632" y="98" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">243aa</text>
+                <text x="706" y="98" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">PD-1 null (new)</text>
+
+                <text x="16" y="124" font-family="Inter, sans-serif" font-size="10.2" fill="#334155">M. pent. / P. tricuspis</text>
+                <rect x="184" y="110" width="44" height="19" rx="4" fill="#dbeafe"/><text x="206" y="123" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">280aa</text>
+                <rect x="236" y="110" width="44" height="19" rx="4" fill="#fef3c7"/><text x="258" y="123" font-family="JetBrains Mono, monospace" font-size="9" fill="#92400e" text-anchor="middle">172/173</text>
+                <rect x="288" y="110" width="44" height="19" rx="4" fill="#dbeafe"/><text x="310" y="123" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">274aa</text>
+                <rect x="344" y="110" width="44" height="19" rx="4" fill="#fee2e2"/><text x="366" y="123" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="396" y="110" width="44" height="19" rx="4" fill="#fee2e2"/><text x="418" y="123" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="454" y="110" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="476" y="123" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">223aa</text>
+                <rect x="506" y="110" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="528" y="123" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">333-500</text>
+                <rect x="558" y="110" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="580" y="123" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">280aa</text>
+                <rect x="610" y="110" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="632" y="123" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">243aa</text>
+                <text x="706" y="123" font-family="Inter, sans-serif" font-size="9" fill="#1e40af" text-anchor="middle">PD-1 open</text>
+
+                <line x1="16" y1="136" x2="744" y2="136" stroke="#e2e8f0" stroke-width="1"/>
+
+                <text x="16" y="156" font-family="Inter, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Dipus sagitta (Jerboa)</text>
+                <rect x="184" y="142" width="44" height="19" rx="4" fill="#fee2e2"/><text x="206" y="155" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="236" y="142" width="44" height="19" rx="4" fill="#fee2e2"/><text x="258" y="155" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="288" y="142" width="44" height="19" rx="4" fill="#fee2e2"/><text x="310" y="155" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="344" y="142" width="44" height="19" rx="4" fill="#dbeafe"/><text x="366" y="155" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">1022aa</text>
+                <rect x="396" y="142" width="44" height="19" rx="4" fill="#dbeafe"/><text x="418" y="155" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">497aa</text>
+                <rect x="454" y="142" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="476" y="155" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">223aa</text>
+                <rect x="506" y="142" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="528" y="155" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">492aa</text>
+                <rect x="558" y="142" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="580" y="155" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">280aa</text>
+                <rect x="610" y="142" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="632" y="155" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">237aa</text>
+                <text x="706" y="155" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">Triple loss</text>
+
+                <text x="16" y="181" font-family="Inter, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Jaculus jaculus</text>
+                <rect x="184" y="167" width="44" height="19" rx="4" fill="#fee2e2"/><text x="206" y="180" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="236" y="167" width="44" height="19" rx="4" fill="#fee2e2"/><text x="258" y="180" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="288" y="167" width="44" height="19" rx="4" fill="#fee2e2"/><text x="310" y="180" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="344" y="167" width="44" height="19" rx="4" fill="#dbeafe"/><text x="366" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">1022aa</text>
+                <rect x="396" y="167" width="44" height="19" rx="4" fill="#dbeafe"/><text x="418" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">497aa</text>
+                <rect x="454" y="167" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="476" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">223aa</text>
+                <rect x="506" y="167" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="528" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">492aa</text>
+                <rect x="558" y="167" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="580" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">280aa</text>
+                <rect x="610" y="167" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="632" y="180" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">242aa</text>
+                <text x="706" y="180" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">Triple loss</text>
+
+                <text x="16" y="206" font-family="Inter, sans-serif" font-size="10.2" fill="#334155">O. bullata / O. sibirica</text>
+                <rect x="184" y="192" width="44" height="19" rx="4" fill="#dbeafe"/><text x="206" y="205" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">286aa</text>
+                <rect x="236" y="192" width="44" height="19" rx="4" fill="#dbeafe"/><text x="258" y="205" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">175aa</text>
+                <rect x="288" y="192" width="44" height="19" rx="4" fill="#fee2e2"/><text x="310" y="205" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="344" y="192" width="44" height="19" rx="4" fill="#dbeafe"/><text x="366" y="205" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">1016aa</text>
+                <rect x="396" y="192" width="44" height="19" rx="4" fill="#dbeafe"/><text x="418" y="205" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">304-507</text>
+                <rect x="454" y="192" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="476" y="205" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">223aa</text>
+                <rect x="506" y="192" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="528" y="205" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">493aa</text>
+                <rect x="558" y="192" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="580" y="205" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">280aa</text>
+                <rect x="610" y="192" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="632" y="205" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">242aa</text>
+                <text x="706" y="205" font-family="Inter, sans-serif" font-size="9" fill="#92400e" text-anchor="middle">PD-L2 lost</text>
+
+                <text x="16" y="231" font-family="Inter, sans-serif" font-size="10.2" fill="#334155">S. crassicauda (Pygmy)</text>
+                <rect x="184" y="217" width="44" height="19" rx="4" fill="#dbeafe"/><text x="206" y="230" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">286aa</text>
+                <rect x="236" y="217" width="44" height="19" rx="4" fill="#fee2e2"/><text x="258" y="230" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="288" y="217" width="44" height="19" rx="4" fill="#dbeafe"/><text x="310" y="230" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">264aa</text>
+                <rect x="344" y="217" width="44" height="19" rx="4" fill="#fee2e2"/><text x="366" y="230" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="396" y="217" width="44" height="19" rx="4" fill="#fee2e2"/><text x="418" y="230" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <rect x="454" y="217" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="476" y="230" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">222aa</text>
+                <rect x="506" y="217" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="528" y="230" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">494aa</text>
+                <rect x="558" y="217" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="580" y="230" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">280aa</text>
+                <rect x="610" y="217" width="44" height="19" rx="4" fill="#fee2e2"/><text x="632" y="230" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">LOST</text>
+                <text x="706" y="230" font-family="Inter, sans-serif" font-size="9" fill="#92400e" text-anchor="middle">PD-L1/TIGIT lost</text>
+
+                <text x="16" y="256" font-family="Inter, sans-serif" font-size="10.2" fill="#475569">Z. hudsonius (Outgroup)</text>
+                <rect x="184" y="242" width="44" height="19" rx="4" fill="#dbeafe"/><text x="206" y="255" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">286aa</text>
+                <rect x="236" y="242" width="44" height="19" rx="4" fill="#dbeafe"/><text x="258" y="255" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">166aa</text>
+                <rect x="288" y="242" width="44" height="19" rx="4" fill="#dbeafe"/><text x="310" y="255" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">272aa</text>
+                <rect x="344" y="242" width="44" height="19" rx="4" fill="#dbeafe"/><text x="366" y="255" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">1015aa</text>
+                <rect x="396" y="242" width="44" height="19" rx="4" fill="#dbeafe"/><text x="418" y="255" font-family="JetBrains Mono, monospace" font-size="9" fill="#1e3a8a" text-anchor="middle">364aa</text>
+                <rect x="454" y="242" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="476" y="255" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">223aa</text>
+                <rect x="506" y="242" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="528" y="255" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">399aa</text>
+                <rect x="558" y="242" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="580" y="255" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">264aa</text>
+                <rect x="610" y="242" width="44" height="19" rx="4" fill="#ccfbf1"/><text x="632" y="255" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e" text-anchor="middle">235aa</text>
+                <text x="706" y="255" font-family="Inter, sans-serif" font-size="9" fill="#0f766e" text-anchor="middle">All intact</text>
+
+                <text x="16" y="278" font-family="Inter, sans-serif" font-size="9.5" fill="#64748b">Protein lengths show codonified SQUINT/TOGA2 reference projections; SRL and CD28 are retained across every focal taxon above.</text>
+            </svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Contrasting immune landscapes across PD-1-null pangolins and dipodoids.</strong> Pangolins uniformly lost cytosolic sensors <code>IFIH1</code> (<code>MDA5</code>) and <code>CGAS</code> stem-wide before losing <code>PD-1</code>, whereas <em>Dipus sagitta</em> and <em>Jaculus jaculus</em> retain intact <code>1,022-aa</code> <code>MDA5</code> and <code>497-aa</code> <code>cGAS</code> alongside intact backup checkpoints.
+            </figcaption>
+        </figure>
+
+        <p>
+            Combining all three <code>HyPhy 3</code> engines across the full cohorts yields a remarkably nuanced picture:
+        </p>
+        <ul>
+            <li><strong>Why ligands outlive receptors in pangolins:</strong> In PD-1-null pangolins (<em>M. javanica</em> and <em>S. gigantea</em>), both alternate binding partners stay intact&mdash;and <code>RGMB</code> is one of the most tightly constrained proteins in the panel (<code>N = 810</code>, <code>MG94 dN/dS = 0.114 &rarr; 0.108</code>, <code>p = 0.82</code>). Meanwhile, <code>CD274</code> (<code>PD-L1</code>) exhibits episodic diversifying selection across <em>both</em> PD-1-null pangolins (<code>BUSTED-PH p = 0.0042</code>) and background mammals (<code>p = 0.0061</code>; diff <code>p = 0.548</code>), alongside high pangolin <code>MG94 dN/dS = 1.15</code>&mdash;pointing to ongoing pathogen/receptor-interface turnover rather than neutral decay.</li>
+            <li><strong>How full cohorts rescue small-tree artifacts on backup checkpoints:</strong> When tested on a 17-taxon pruned tree under classic HyPhy 2.5, pooled <code>CTLA4</code> looked nominally relaxed (<code>p = 0.021</code>). Scaling to the full <code>872</code>-mammal cohort in <code>HyPhy 3</code> removes that pooled signal (<code>K = 0.51, p = 0.210</code>; <code>BUSTED-PH+SRV</code> <code>k = 0.82, p = 0.363</code>) and exposes a sharp clade split: <code>CTLA4</code> stays conserved in PD-1-null pangolins (<code>K = 1.50, p = 0.808</code>) while PD-1-null jerboas (<em>Dipus + Jaculus</em>) show consistent nominal <strong>relaxation</strong> across both <code>N = 872</code> <code>hyphy3-relax</code> (<code>K = 0.15, p = 0.021</code>) and SRV+Error-Sink <code>BUSTED-PH</code> (<code>k = 0.58, p = 0.046</code>).</li>
+            <li><strong><code>TIGIT</code> moves in the opposite direction:</strong> Across all <code>868</code> mammals, <code>TIGIT</code> shows consistent nominal <strong>intensification</strong> in PD-1-null lineages under both <code>hyphy3-relax</code> (<code>K = 1.61, p = 0.045</code>; <code>MG94 dN/dS 0.485 &rarr; 0.312</code>) and <code>BUSTED-PH + coupled-k + SRV + Error-Sink</code> (<code>k = 20.4, p = 0.030</code>), leaning stronger in pangolins (<code>K = 1.62</code>). Neither <code>CTLA4</code> nor <code>TIGIT</code> survives alignment/family-wide FDR correction, so both stand strictly as targeted hypotheses rather than settled mechanisms.</li>
+        </ul>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Gene (Locus)</th>
+                    <th style="width: 22%;">Test Set</th>
+                    <th style="width: 24%;">Full-Cohort <code>hyphy3-relax</code></th>
+                    <th style="width: 23%;"><code>BUSTED-PH+SRV+E</code> (<code>N=100</code>)</th>
+                    <th style="width: 16%;"><code>Contrast-FEL</code> (Full)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>PDCD1</code><br><span class="sub-note">2q37.3 (N=827)</span></td>
+                    <td>Open jerboas (3 spp.)</td>
+                    <td><code>K = 0.67</code> (<code>p = 0.579</code>)<br><span class="sub-note">MG94 0.232 &rarr; 0.276</span></td>
+                    <td><code>k = 0.94</code> (<code>p = 0.748</code>)<br><span class="sub-note">FG p=0.35 / Diff p=1.00</span></td>
+                    <td><span class="sub-note">&mdash;</span></td>
+                </tr>
+                <tr>
+                    <td><code>PDCD1</code><br><span class="sub-note">2q37.3 (N=827)</span></td>
+                    <td>Open pangolins (3 seqs)</td>
+                    <td><code>K = 1.01</code> (<code>p = 0.980</code>)<br><span class="sub-note">MG94 0.231 &rarr; 0.209</span></td>
+                    <td><code>k = 1.07</code> (<code>p = 0.746</code>)<br><span class="sub-note">FG p=0.22 / Diff p=1.00</span></td>
+                    <td><span class="sub-note">&mdash;</span></td>
+                </tr>
+                <tr>
+                    <td><code>CD274</code> (PD-L1)<br><span class="sub-note">9p24.1 (N=865)</span></td>
+                    <td>PD-1-null pangolins (2)</td>
+                    <td><code>K = 2.46</code> (<code>p = 0.067</code>)<br><span class="sub-note">MG94 0.530 &rarr; 1.148</span></td>
+                    <td><code>k = 1.53</code> (<code>p = 0.136</code>)<br><span class="sub-note">FG p=0.0042 / BG p=0.0061</span></td>
+                    <td><code>0</code> sites <code>q&le;0.20</code><br><span class="sub-note">top c13 (p=0.0084)</span></td>
+                </tr>
+                <tr>
+                    <td><code>PDCD1LG2</code> (PD-L2)<br><span class="sub-note">9p24.1 (N=785)</span></td>
+                    <td>PD-1-null pangolins (2)</td>
+                    <td><code>K = 0.00</code> (<code>p = 0.493</code>)<br><span class="sub-note">MG94 0.520 &rarr; 0.386</span></td>
+                    <td><code>k = 1.26</code> (<code>p = 0.676</code>)<br><span class="sub-note">FG p=0.28 / Diff p=0.94</span></td>
+                    <td><code>0</code> sites <code>q&le;0.20</code><br><span class="sub-note">top c123 (p=0.166)</span></td>
+                </tr>
+                <tr>
+                    <td><code>CD80</code><br><span class="sub-note">3q13.33 (N=861)</span></td>
+                    <td>All 4 PD-1-null</td>
+                    <td><code>K = 0.00</code> (<code>p = 0.117</code>)<br><span class="sub-note">MG94 0.570 &rarr; 0.287</span></td>
+                    <td><code>k = 1.26</code> (<code>p = 0.475</code>)<br><span class="sub-note">FG p=0.50 / Diff p=0.31</span></td>
+                    <td><code>0</code> sites <code>q&le;0.20</code><br><span class="sub-note">top c26 (p=0.048)</span></td>
+                </tr>
+                <tr>
+                    <td><code>RGMB</code><br><span class="sub-note">5q15 (N=810)</span></td>
+                    <td>All 4 PD-1-null</td>
+                    <td><code>K = 0.94</code> (<code>p = 0.820</code>)<br><span class="sub-note">MG94 0.114 &rarr; 0.108</span></td>
+                    <td><code>k = 1.11</code> (<code>p = 0.661</code>)<br><span class="sub-note">FG p=0.06 / Diff p=1.00</span></td>
+                    <td><code>0</code> sites <code>q&le;0.20</code><br><span class='sub-note'>top codon 19 (p=0.132)</span></td>
+                </tr>
+                <tr>
+                    <td><code>CTLA4</code><br><span class="sub-note">2q33.2 (N=872)</span></td>
+                    <td>All 4 PD-1-null<br><span class="sub-note">Jerboas / Pangolins</span></td>
+                    <td><code>K = 0.51</code> (<code>p = 0.210</code>)<br><span class="sub-note">jerb K=0.15 (p=0.021); pang p=0.81</span></td>
+                    <td><code>k = 0.82</code> (<code>p = 0.363</code>)<br><span class="sub-note">jerb k=0.58 (p=0.046); pang p=0.67</span></td>
+                    <td><code>0</code> sites <code>q&le;0.20</code><br><span class="sub-note">top c124 (p=0.032)</span></td>
+                </tr>
+                <tr>
+                    <td><code>TIGIT</code><br><span class="sub-note">3q13.31 (N=868)</span></td>
+                    <td>All 4 PD-1-null<br><span class="sub-note">Pangolins / Jerboas</span></td>
+                    <td><code>K = 1.61</code> (<code>p = 0.045</code>)<br><span class="sub-note">MG94 0.485 &rarr; 0.312; pang p=0.15</span></td>
+                    <td><code>k = 20.4</code> (<code>p = 0.030</code>)<br><span class="sub-note">pang k=20.4 (p=0.092); jerb p=0.25</span></td>
+                    <td><code>0</code> sites <code>q&le;0.20</code><br><span class="sub-note">top c53 (p=0.0098)</span></td>
+                </tr>
+                <tr>
+                    <td><code>HAVCR2</code> (TIM-3)<br><span class="sub-note">5q33.3 (N=792)</span></td>
+                    <td>All 4 PD-1-null</td>
+                    <td><code>K = 1.06</code> (<code>p = 0.831</code>)<br><span class="sub-note">MG94 0.635 &rarr; 0.481 (pang/jerb NS)</span></td>
+                    <td><code>k = 6.50</code> (<code>p = 0.162</code>)<br><span class="sub-note">FG p=0.11 / Diff p=0.81</span></td>
+                    <td><code>0</code> sites <code>q&le;0.20</code><br><span class="sub-note">top c243 (p=0.0030)</span></td>
+                </tr>
+                <tr>
+                    <td><code>LAG3</code><br><span class="sub-note">12p13.31 (N=849)</span></td>
+                    <td>All 4 PD-1-null</td>
+                    <td><code>K = 1.10</code> (<code>p = 0.790</code>)<br><span class='sub-note'>MG94 0.402 &rarr; 0.319</span></td>
+                    <td><code>k = 1.27</code> (<code>p = 0.250</code>)<br><span class="sub-note">FG p=0.20 / BG p=0.029</span></td>
+                    <td><code>0</code> sites <code>q&le;0.20</code><br><span class='sub-note'>top codon 274 (p=0.055)</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">Methodological Guardrails &mdash; Assemblies Without RNA-seq</div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">
+                Two limitations apply cleanly here. First, <strong>I am not analyzing RNA-seq data in this post</strong>; every inference above rests strictly on projection-based reference genome assemblies (VGP/Zoonomia/TOGA2), which reveal reference-haplotype intactness and evolutionary selection rates across <code>800+</code> species, but cannot directly measure transcript abundance or within-species segregating null alleles (for instance, #252 showed frameshifted <code>PD-L1</code> transcripts on <code>96&ndash;98%</code> of Sunda pangolin chromosomes where the reference projection retains an intact <code>173-aa</code> copy, and TOGA2 <code>N</code>-masks pangolin <code>JAK2</code>). Adding raw RNA-seq and population short/long reads onto these SQUINT coordinates is straightforward. Second, across all <code>19</code> full-cohort <code>RELAX</code> tests and <code>8</code> sitewise <code>Contrast-FEL</code> scans, none of the nominal checkpoint shifts pass Benjamini&ndash;Hochberg FDR correction (minimum <code>RELAX q = 0.39</code>, <code>Contrast-FEL q &gt; 0.83</code>), framing them cleanly as prioritized hypotheses below.
+            </p>
+        </div>
+
+        <!-- SECTION 3: SPECIFIC TESTABLE HYPOTHESES -->
+        <h2>3. Specific Testable Hypotheses Derived From This Analysis</h2>
+
+        <p>
+            The practical payoff of running an ~850-mammal comparative screen before designing wet-lab or population follow-ups is turning an open-ended phenotype (&ldquo;living without PD-1&rdquo;) into six sharp, falsifiable experiments:
+        </p>
+
+        <div class="hypothesis-card">
+            <h4>H1. Ancestral <em>Smutsia</em> Disruption at <code>2q37.3</code></h4>
+            <p><strong>Prediction:</strong> Because African giant pangolin (<em>Smutsia gigantea</em>) lacks <code>PDCD1</code> alongside #252&rsquo;s Temminck&rsquo;s ground pangolin (<em>S. temminckii</em>), both species share a single ancestral <code>PDCD1</code> loss event independent of Asian <em>Manis javanica</em>.</p>
+            <p><strong>Test &amp; Falsification:</strong> Long-read or targeted-capture sequencing across the <code>NEU4&ndash;PDCD1</code> syntenic interval in <em>S. gigantea</em> and white-bellied tree pangolin (<em>Phataginus tricuspis</em>). Finding the exact <code>1-bp</code> exon frameshift in <em>S. gigantea</em> supports a single ancestral <em>Smutsia</em> lesion; finding either an intact buried ORF or a distinct deletion/translocation falsifies a shared mutation.</p>
+        </div>
+
+        <div class="hypothesis-card">
+            <h4>H2. Alternate-Partner Preservation &amp; Balancing Polymorphism in Pangolin <code>PD-L1</code> / <code>PD-L2</code></h4>
+            <p><strong>Prediction:</strong> Functional constraint in PD-1-null pangolins persists on <code>PD-L2</code> via <code>RGMB</code> (respiratory tolerance) and on the residual <code>2&ndash;4%</code> intact <em>M. javanica</em> <code>PD-L1</code> alleles via <em>cis</em> <code>CD80</code> signaling rather than <code>PD-1</code> binding.</p>
+            <p><strong>Test &amp; Falsification:</strong> (a) Spleen/lung RNA-seq + population site-frequency spectra around <code>9p24.1</code> in Sunda and Giant pangolins to test whether the residual intact <code>PD-L1</code> haplotype reflects balancing selection or incomplete selective sweep; (b) biochemical binding/co-IP of reconstructed pangolin <code>PD-L1&ndash;CD80</code> and <code>PD-L2&ndash;RGMB</code> interfaces.</p>
+        </div>
+
+        <div class="hypothesis-card">
+            <h4>H3. Opposite Innate-Tolerance Setpoints in Jerboas vs. Pangolins</h4>
+            <p><strong>Prediction:</strong> Pangolins damped constitutive inflammation upstream by losing cytosolic viral/self nucleic-acid sensors (<code>MDA5</code>, <code>cGAS</code>) before losing <code>PD-1</code>; by keeping intact <code>MDA5</code> and <code>cGAS</code>, <em>Dipus sagitta</em> and <em>Jaculus jaculus</em> instead damp downstream type-I interferon induction or attenuate TCR-proximal phosphorylation (<code>LCK</code>/<code>ZAP70</code>, as seen in PD-1-deficient memory T cells).</p>
+            <p><strong>Test &amp; Falsification:</strong> Challenge <em>Jaculus</em> vs. outgroup <em>Zapus</em>/mouse primary splenocytes and fibroblasts with cytosolic dsRNA (poly(I:C)) and dsDNA (<code>cGAS</code>&ndash;<code>STING</code>) agonists alongside anti-CD3 stimulation. Similar IFN-&beta; output but blunted TCR signaling supports downstream TCR rewiring; blunted <code>MDA5</code>/<code>cGAS</code>&rarr;<code>STING</code> signaling supports functional innate dampening despite open ORFs.</p>
+        </div>
+
+        <div class="hypothesis-card">
+            <h4>H4. Stepwise Jerboa Dismantling vs. Reference Assembly Drop-Out (<code>9p24.1</code> &amp; Spleen RNA)</h4>
+            <p><strong>Prediction:</strong> Five-toed jerboas (<em>Orientallactaga</em>) genuinely inactivated <code>PD-L2</code> prior to <code>PD-1</code> loss, and pygmy jerboas (<em>Salpingotus crassicauda</em>) lost <code>PD-L1</code> and <code>TIGIT</code> despite retaining <code>PD-1</code>.</p>
+            <p><strong>Test &amp; Falsification:</strong> Add raw RNA-seq and contiguous genomic reads spanning <code>JAK2&ndash;CD274&ndash;PDCD1LG2</code> in <em>O. bullata</em> and <em>S. crassicauda</em>. Recovering expressed spliced transcripts falsifies projection-based absence as an assembly/divergence gap; recovering pseudogene scars or intergenic deletions confirms genuine stepwise dismantling.</p>
+        </div>
+
+        <div class="hypothesis-card">
+            <h4>H5. Clade-Divergent Backup Checkpoints (<code>TIGIT</code> Intensification vs. Jerboa <code>CTLA4</code> Relaxation)</h4>
+            <p><strong>Prediction:</strong> Nominal <code>HyPhy 3</code> trends reflect opposing backup-checkpoint strategies&mdash;stronger <code>TIGIT</code> (and/or <code>LAG3</code>) maintenance in PD-1-null pangolins versus relaxed <code>CTLA4</code> constraint in triple-loss jerboas&mdash;rather than shared compensation across both clades.</p>
+            <p><strong>Test &amp; Falsification:</strong> Single-cell RNA-seq of peripheral/splenic CD8+ T cells and <em>ex vivo</em> checkpoint blockade (anti-TIGIT, anti-CTLA4, anti-LAG3, anti-TIM-3) measuring proliferation and autoreactive cytokine release in <em>Jaculus</em> vs. <em>Manis</em>/control mammals.</p>
+        </div>
+
+        <div class="hypothesis-card">
+            <h4>H6. Site-Level Interface Shifts at Core Residues Flagged by <code>Contrast-FEL</code></h4>
+            <p><strong>Prediction:</strong> Nominal accelerated non-synonymous turnover at <code>HAVCR2</code>/<code>TIM-3</code> alignment core codon <code>243</code> (<code>p = 0.0030</code>) and <code>TIGIT</code> core codon <code>53</code> (<code>p = 0.0098</code>) marks localized lineage tuning in PD-1-null receptors.</p>
+            <p><strong>Test &amp; Falsification:</strong> Map core variants onto AlphaFold complexes of pangolin/jerboa <code>TIM-3</code> and <code>TIGIT</code> and measure ligand affinity (<code>Galectin-9</code>/<code>CEACAM1</code> and <code>CD155</code>/<code>PVR</code>); neutral affinity effects confirm statistical noise (consistent with alignment-wide <code>q &gt; 0.8</code>).</p>
+        </div>
+
+        <!-- SECTION 4: TAKEAWAY & DATA CREDITS -->
+        <h2>4. Takeaway &amp; Full Data Attribution</h2>
+
+        <p>
+            Agentic genome screens like <em>Claude Conjectures</em> excel at surfacing surprising single-locus phenotypes from raw public sequencing runs. Pairing them with projection-based comparative atlases like <strong>SQUINT</strong> and multi-model codon inference engines like <strong>HyPhy 3</strong> converts an isolated observation into a structured, pathway-wide research agenda in hours&mdash;even before touching raw RNA-seq reads, while making clear exactly which RNA and population experiments should come next.
+        </p>
+
+        <div class="callout-teal">
+            <div class="callout-title" style="color: #0f766e;">Data Attribution &amp; Acknowledgments (VGP / Zoonomia / Hiller Lab TOGA2)</div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">
+                This comparative screen rests entirely on the community&rsquo;s foundational mammalian genomics infrastructure. I gratefully acknowledge the <strong>Vertebrate Genomes Project (VGP)</strong> and the <strong>Zoonomia Consortium</strong> for generating and releasing high-quality reference genome assemblies across placental mammals, and <strong>Michael Hiller&rsquo;s laboratory</strong> (LOEWE Centre for Translational Biodiversity Genomics / Senckenberg / Goethe University Frankfurt) for developing and openly releasing <strong>TOGA / TOGA2</strong> orthology annotations across <code>~865</code> mammalian genomes (<a href="https://www.science.org/doi/10.1126/science.abn3107" target="_blank" rel="noopener">Kirilenko et al., <em>Science</em> 2023</a>; Hiller lab TOGA2 release), which populate the <a href="https://huggingface.co/datasets/sergeilkp/squint-toga2" target="_blank" rel="noopener">SQUINT-TOGA2 atlas</a>.
+            </p>
+        </div>
+
+        <h3>Links &amp; Reproducibility</h3>
+        <ul>
+            <li><strong>Original AI Conjecture:</strong> <a href="https://conjectures.claude.com/genome-gazing/252" target="_blank" rel="noopener"><em>Claude Conjectures #252 &mdash; Some pangolins and jerboas may have independently lost PD-1</em></a></li>
+            <li><strong>SQUINT Browser Workbench (VGP/TOGA2 Atlas):</strong> Inspect <a href="https://veg.github.io/squint/?toga=PDCD1" target="_blank" rel="noopener"><code>PDCD1</code></a>, <a href="https://veg.github.io/squint/?toga=CD274" target="_blank" rel="noopener"><code>CD274</code></a>, <a href="https://veg.github.io/squint/?toga=PDCD1LG2" target="_blank" rel="noopener"><code>PDCD1LG2</code></a>, <a href="https://veg.github.io/squint/?toga=CTLA4" target="_blank" rel="noopener"><code>CTLA4</code></a>, <a href="https://veg.github.io/squint/?toga=TIGIT" target="_blank" rel="noopener"><code>TIGIT</code></a>, and <a href="https://veg.github.io/squint/?toga=HAVCR2" target="_blank" rel="noopener"><code>HAVCR2</code></a> directly in your browser</li>
+            <li><strong>SQUINT Method &amp; Preprint:</strong> <a href="2026-12-13-squint.html"><em>Sequence Alignment That Knows When to Stop</em></a> (<a href="https://www.biorxiv.org/content/10.64898/2026.12.11.773213v1" target="_blank" rel="noopener">bioRxiv</a>)</li>
+            <li><strong>HyPhy 3 Selection Suite:</strong> <a href="2026-11-11-walrus-hyphy3.html"><em>Joint Sequence-to-Selection Inference in HyPhy 3</em></a> (<code>hyphy3-relax</code>, <code>hyphy3-busted --phenotype --relax --srv --error-sink</code>, <code>hyphy3-contrast-fel</code>)</li>
+        </ul>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <strong>Sergei L. Kosakovsky Pond</strong><br>
+                    Institute for Genomics and Evolutionary Medicine (iGEM), Temple University
+                </div>
+                <div>
+                    <a href="../index.html" class="back-link">&larr; Return to CV.js</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
