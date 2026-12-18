@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hidden RNA Switch Inside Obelisk Oblin-1: Element Confirmed, Promoter Disputed (#298) | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Obelisk Stem-Loop Element Confirmed, Promoter Claim Disputed (#298)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-18-obelisk-stem-loop-promoter-conjecture-298.html">
+    <meta name="twitter:description" content="Across 15,927 obelisks, 25 phylogenetic clades, Nanopore reads, and mouse gut libraries, a -22 nt UpG element inside Oblin-1 vanishes in ribozyme clades (90% vs 28%) and behaves like a cleavage site, not a promoter.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/obelisk_conjecture298_card.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="The Hidden RNA Switch Inside Obelisk Oblin-1: Element Confirmed, Promoter Disputed (#298)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-18-obelisk-stem-loop-promoter-conjecture-298.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/obelisk_conjecture298_card.png">
+    <meta property="og:description" content="Full evolutionary and read-chemistry audit of Claude Conjecture #298 using SQUINT, BUSHWHACKER, WALRUS, HyPhy 3, HyphAeon-Gen, and HyphAeon.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #64748b;">
+                    Audit #7 &middot; Conjecture #298 &middot; <a href="2026-12-18-claude-conjectures-scorecard.html" style="color: #0f766e;">Master Scorecard</a>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 18, 2026 &middot; Viroid-Like RNA Evolution &middot; SQUINT &times; BUSHWHACKER &times; WALRUS &times; HyPhy 3 &times; HyphAeon</div>
+        <h1 class="post-title">The Hidden RNA Switch Inside Obelisk <em>Oblin-1</em>: Element Confirmed, Promoter Claim Disputed</h1>
+        <p class="lead">
+            Anthropic&rsquo;s Conjecture #298 argues that circular bacterial RNAs called obelisks hide a stem-loop promoter inside their <code>Oblin-1</code> gene. An audit of <code>15,927</code> obelisks, <code>25</code> clades, and raw RNA reads finds a real RNA element. Yet direct read evidence links it to strand cleavage, not a proven promoter.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard (All 7 Audits)</a>
+            <a href="https://conjectures.claude.com/genome-gazing/298" target="_blank" rel="noopener" class="link-pill">Original Conjecture #298</a>
+            <a href="https://purl.stanford.edu/wb363nt3637" target="_blank" rel="noopener" class="link-pill">Zheludev et al. Catalog</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT Preprint</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Bottom Line (Partially Confirmed &mdash; Element Real, Promoter Role Disputed)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Constrained RNA element is real:</strong> Across <code>15</code> ribozyme-free (<code>HHR&minus;</code>) clades, silent mutation rates drop sharply inside <code>R-G-Y-x-D-x-G</code>. That rate reaches <code>FEL &alpha; = 0.484</code> vs <code>1.385</code> in protein-matched controls (<code>p = 0.0042</code>).</li>
+                <li><strong>Nature ran the swap experiment:</strong> General rod folding persists in both groups (<code>147/148</code> vs <code>106/112</code>). Yet the exact <code>-22 nt</code> <code>5&prime;-UpG-3&prime;</code> partner motif drops from <code>133/148</code> (<code>89.9%</code>) in <code>HHR&minus;</code> to chance levels (<code>31/112</code>, <code>27.7%</code>) inside ribozyme clades (<code>p = 7.72e-13</code>).</li>
+                <li><strong>Orphan proteins need full-sequence coupling:</strong> Standard protein language models (<code>ESM-2</code>) barely improve fit on orphan <code>Oblin-1</code> (<code>+6.8</code> to <code>+34.2</code> nats over <code>MG94</code>). <code>HyphAeon-Gen</code> adds <code>+291</code> to <code>+538</code> nats, and confirms silent constraint drops only in <code>HHR&minus;</code> (<code>p = 4.79e-07</code>).</li>
+                <li><strong>Wild reads fit cleavage, not transcription start:</strong> Full Nanopore reads of <em>S. sanguinis</em> <code>SK36</code> show <code>21,177 / 39,040</code> minus RNAs—including multimers up to <code>3,072 nt</code>—end cleanly at <code>rot 71&ndash;76</code>. Meanwhile, mouse Cappable-seq also enriches mature <code>5&prime;-p</code> <code>28S</code> rRNA by <code>12.5&times;</code> over small-RNA reads.</li>
+            </ul>
+        </div>
+
+        <h2>1. Two Arms of One Gene Fold Together</h2>
+        <p>
+            Obelisks are tiny ~<code>1,100</code>-nt RNA circles that fold into stiff double-stranded rods. Nearly all encode an orphan protein called <code>Oblin-1</code>, marked by a conserved <code>R-G-Y-x-D-x-G</code> amino-acid motif (bacterial Code <code>11</code>).
+        </p>
+        <p>
+            Unpacking the public Stanford catalog yields <code>15,927</code> clean obelisks with <code>GYxDxG</code>. Exactly <code>378</code> also carry a self-cleaving hammerhead ribozyme (<code>HHR+</code>). Folding reference obelisk <code>SK36</code> (<code>1,137 nt</code>, <code>-381.4 kcal/mol</code>) shows striking geometry. Its <code>R-G-Y-D-D-K-G</code> nucleotides (<code>507&ndash;527</code>) pair directly across the rod with N-terminal codons (<code>17&ndash;47</code>) of <code>Oblin-1</code>.
+        </p>
+        <p>
+            The first glycine base (<code>rot 510</code>) pairs with <code>rot 97</code>. Twenty-two bases down that partner arm sits <code>rot 75&ndash;76</code> (minus-strand <code>5&prime;-UpG-3&prime;</code>). Mouse gut obelisk <code>Obelisk_000674</code> (<code>1,095 nt</code>, <code>-348.3 kcal/mol</code>) matches this exact spacing. Base <code>435</code> pairs with base <code>88</code>, putting <code>5&prime;-UpG-3&prime;</code> <code>22 nt</code> away at positions <code>66&ndash;67</code>.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circular RNA rod geometry of Oblin-1 and loss of the -22 nt 5-prime UpG motif in hammerhead ribozyme obelisks">
+  <rect x="0" y="0" width="760" height="355" rx="8" fill="#ffffff"/>
+  <text x="16" y="22" font-family="Inter, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a">Circular Rod Pairing Ties R-G-Y-x-D-x-G Directly to the -22 nt 5′-UpG-3′ Bulge</text>
+  <text x="16" y="37" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">ViennaRNA circular folding (15,927 clean Oblin-1 obelisks; 260-family panel: 148 HHR− vs 112 HHR+)</text>
+
+  <!-- Left panel: SK36 rod fold -->
+  <rect x="14" y="48" width="440" height="248" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="26" y="66" font-family="Inter, sans-serif" font-size="9.6" font-weight="700" fill="#0f172a">A. Obelisk-S.s SK36 Rod (1,137 nt, -381.4 kcal/mol)</text>
+  <text x="26" y="80" font-family="Inter, sans-serif" font-size="8.0" fill="#475569">Oblin-1 ORF wraps around the rod; opposite arms base-pair in cis</text>
+
+  <!-- Top & bottom RNA arms + end hairpins -->
+  <path d="M 48,130 L 368,130 C 392,130 392,182 368,182 L 48,182 C 26,182 26,130 48,130" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+  <rect x="86" y="123" width="60" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="116" y="133" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#b45309" text-anchor="middle">75:C · 97:C</text>
+
+  <rect x="234" y="174" width="114" height="16" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="291" y="185" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#0f766e" text-anchor="middle">R-G-Y-D-D-K-G (170–176)</text>
+
+  <line x1="66" y1="133" x2="66" y2="179" stroke="#94a3b8" stroke-width="1.0"/>
+  <line x1="82" y1="133" x2="82" y2="179" stroke="#94a3b8" stroke-width="1.0"/>
+  <line x1="98" y1="133" x2="98" y2="179" stroke="#94a3b8" stroke-width="1.0"/>
+  <circle cx="114" cy="130" r="4.5" fill="#d97706"/>
+  <text x="114" y="114" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#b45309" text-anchor="middle">76(A)</text>
+  <line x1="130" y1="133" x2="130" y2="179" stroke="#94a3b8" stroke-width="1.0"/>
+  <line x1="146" y1="133" x2="146" y2="179" stroke="#94a3b8" stroke-width="1.0"/>
+  <line x1="162" y1="133" x2="162" y2="179" stroke="#94a3b8" stroke-width="1.0"/>
+  <line x1="178" y1="133" x2="178" y2="179" stroke="#94a3b8" stroke-width="1.0"/>
+  <line x1="194" y1="133" x2="194" y2="179" stroke="#94a3b8" stroke-width="1.0"/>
+  <line x1="210" y1="133" x2="210" y2="179" stroke="#94a3b8" stroke-width="1.0"/>
+  <line x1="226" y1="133" x2="226" y2="179" stroke="#94a3b8" stroke-width="1.0"/>
+  <line x1="242" y1="133" x2="242" y2="179" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="258" y1="133" x2="258" y2="179" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="274" y1="133" x2="274" y2="179" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="290" y1="133" x2="290" y2="179" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="306" y1="133" x2="306" y2="179" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="322" y1="133" x2="322" y2="179" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="338" y1="133" x2="338" y2="179" stroke="#94a3b8" stroke-width="1.0"/>
+
+  <!-- Key alignment bridge callout -->
+  <path d="M 242,174 L 242,156 L 146,156 L 146,137" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <circle cx="146" cy="137" r="3.2" fill="#0f766e"/>
+  <circle cx="242" cy="174" r="3.2" fill="#0f766e"/>
+  <text x="195" y="151" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700" fill="#0f766e" text-anchor="middle">rot 97 &lt;-&gt; 510 (G1)</text>
+  <text x="116" y="99" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#b45309" text-anchor="middle">22 nt gap -> minus 5′-UpG-3′</text>
+
+  <text x="26" y="218" font-family="Inter, sans-serif" font-size="8.0" fill="#334155">• N-terminal arm (codons 17–47, nt 49–140) pairs directly against RGYDDKG (nt 507–527).</text>
+  <text x="26" y="233" font-family="Inter, sans-serif" font-size="8.0" fill="#334155">• Rot 75 (C, paired to nt 532) and unpaired bulge 76 (A) form minus-strand 5′-UpG-3′.</text>
+  <text x="26" y="248" font-family="Inter, sans-serif" font-size="8.0" fill="#0f766e" font-weight="700">• Parallel geometry in mouse Obelisk_000674 (1,095 nt, -348.3 kcal/mol):</text>
+  <text x="34" y="262" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#0f766e">G1 (nt 435) &lt;-&gt; nt 88; minus 5′-UpG-3′ sits -22 nt away at nt 66–67.</text>
+  <text x="26" y="281" font-family="JetBrains Mono, monospace" font-size="7.4" fill="#64748b">Mean core paired bases inside motif window: 16.84/24 (HHR−) vs 16.55/24 (HHR+)</text>
+
+  <!-- Right panel: HHR- vs HHR+ swap -->
+  <rect x="466" y="48" width="280" height="248" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="478" y="66" font-family="Inter, sans-serif" font-size="9.6" font-weight="700" fill="#0f172a">B. Natural Ribozyme Swap (260 Families)</text>
+  <text x="478" y="92" font-family="Inter, sans-serif" font-size="8.4" font-weight="700" fill="#0f172a">Rod pairs opposite core</text>
+  <rect x="478" y="98" width="133.1" height="15" rx="3" fill="#0f766e"/>
+  <text x="616.1" y="109" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#0f766e">HHR− 99.3% (147/148)</text>
+  <rect x="478" y="117" width="126.8" height="15" rx="3" fill="#64748b"/>
+  <text x="609.8" y="128" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#64748b">HHR+ 94.6% (106/112)</text>
+  <text x="478" y="158" font-family="Inter, sans-serif" font-size="8.4" font-weight="700" fill="#0f172a">5'-UpG-3' at -22 ± 2 nt</text>
+  <rect x="478" y="164" width="120.5" height="15" rx="3" fill="#0f766e"/>
+  <text x="603.5" y="175" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#0f766e">HHR− 89.9% (133/148)</text>
+  <rect x="478" y="183" width="37.1" height="15" rx="3" fill="#d97706"/>
+  <text x="520.1" y="194" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#d97706">HHR+ 27.7% (31/112)</text>
+  <text x="478" y="224" font-family="Inter, sans-serif" font-size="8.4" font-weight="700" fill="#0f172a">Random position control</text>
+  <rect x="478" y="230" width="35.4" height="15" rx="3" fill="#94a3b8"/>
+  <text x="518.4" y="241" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#94a3b8">HHR− 26.4% (39/148)</text>
+  <rect x="478" y="249" width="31.1" height="15" rx="3" fill="#cbd5e1"/>
+  <text x="514.1" y="260" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#cbd5e1">HHR+ 23.2% (26/112)</text>
+  <text x="478" y="284" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#b45309">Fisher exact p = 7.72e-13 (HHR− vs HHR+)</text>
+
+  <!-- Bottom banner -->
+  <rect x="14" y="305" width="732" height="40" rx="6" fill="#0f172a"/>
+  <text x="26" y="322" font-family="Inter, sans-serif" font-size="9.1" font-weight="700" fill="#ffffff">Both Obelisk Classes Fold the Same Oblin-1 Rod—Only HHR− Keeps the -22 nt 5′-UpG-3′ Signal (90% vs 28%)</text>
+  <text x="26" y="336" font-family="JetBrains Mono, monospace" font-size="7.7" fill="#93c5fd">When a hammerhead ribozyme handles self-cleavage (HHR+), the -22 nt UpG bulge drops directly to random chance (23–28%).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Opposite-arm rod geometry and mutual exclusion with self-cleaving ribozymes.</strong> (A) In <em>S. sanguinis</em> <code>SK36</code>, <code>R-G-Y-D-D-K-G</code> pairs in cis with the N-terminus of <code>Oblin-1</code>, placing <code>5&prime;-UpG-3&prime;</code> at a fixed <code>-22 nt</code> offset. (B) Across <code>260</code> representative families, rod pairing stays near <code>95&ndash;99%</code> in both groups, yet the strict <code>-22 nt</code> <code>5&prime;-UpG-3&prime;</code> signature drops from <code>89.9%</code> in <code>HHR&minus;</code> to background levels (<code>27.7%</code>) in <code>HHR+</code> (<code>Fisher p = 7.72&times;10<sup>-13</sup></code>).
+            </figcaption>
+        </figure>
+
+        <p>
+            That family-wide swap creates nature&rsquo;s cleanest test. Across <code>148</code> <code>HHR&minus;</code> and <code>112</code> <code>HHR+</code> representative families, general RNA rod pairing persists in both (<code>16.84</code> vs <code>16.55</code> of <code>24</code> core motif nucleotides paired). However, the strict <code>-22 &plusmn; 2 nt</code> <code>5&prime;-UpG-3&prime;</code> site vanishes whenever a ribozyme is present, dropping to random sequence controls (<code>26.4%</code> and <code>23.2%</code>). Why would an RNA polymerase promoter care whether a downstream RNA cuts itself cleanly with a ribozyme?
+        </p>
+
+        <h2>2. Silent Mutations Slow Down Only Without a Ribozyme</h2>
+        <p>
+            A real RNA element inside a coding gene must slow synonymous DNA changes even when protein sequence is locked. Across <code>15</code> clean <code>HHR&minus;</code> clades and <code>7</code> <code>HHR+</code> clades, <code>SQUINT</code>, <code>BUSHWHACKER</code>, and <code>HyPhy 3 FEL</code> spot that slowdown immediately.
+        </p>
+        <p>
+            To control for protein selection, <code>135</code> <code>HHR&minus;</code> stem codons (mean <code>&beta; = 0.122</code>) were matched to <code>2,321</code> rigid non-stem codons (<code>&beta; &le; 0.15</code>, mean <code>0.000</code>). Silent evolution inside the <code>HHR&minus;</code> motif drops nearly threefold (<code>FEL &alpha; = 0.484</code> vs <code>1.385</code>, <code>p = 0.0042</code>). Raw silent substitution counts show the same gap (<code>0.200</code> vs <code>0.483</code>, <code>p = 0.0002</code>).
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Synonymous evolutionary rate suppression inside the Oblin-1 R-G-Y-x-D-x-G motif in HHR- minus vs HHR+ plus obelisks">
+  <rect x="0" y="0" width="760" height="355" rx="8" fill="#ffffff"/>
+  <text x="16" y="22" font-family="Inter, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a">Silent Base Evolution Slows Down Inside R-G-Y-x-D-x-G in HHR−, Not in HHR+</text>
+  <text x="16" y="37" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">Matched protein constraint control (β ≤ 0.15): 135 stem codons vs 2,321 conserved non-stem codons across 15 HHR− clades</text>
+
+  <!-- Left panel -->
+  <rect x="14" y="48" width="356" height="248" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="26" y="66" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">A. Protein-Matched Silent Rate Controls</text>
+  <!-- Legend -->
+  <rect x="28" y="75" width="9" height="9" rx="2" fill="#0f766e"/><text x="41" y="83" font-family="Inter, sans-serif" font-size="7.5" fill="#0f172a">HHR− Stem (135)</text>
+  <rect x="134" y="75" width="9" height="9" rx="2" fill="#64748b"/><text x="147" y="83" font-family="Inter, sans-serif" font-size="7.5" fill="#0f172a">HHR− β-Matched (2,321)</text>
+  <rect x="266" y="75" width="9" height="9" rx="2" fill="#d97706"/><text x="279" y="83" font-family="Inter, sans-serif" font-size="7.5" fill="#0f172a">HHR+ Stem (63)</text>
+  <line x1="26" y1="248" x2="358" y2="248" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="34" y="206.7" width="22" height="41.3" rx="3" fill="#0f766e"/>
+  <text x="45" y="202.7" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e" text-anchor="middle">0.48</text>
+  <rect x="61" y="130.0" width="22" height="118.0" rx="3" fill="#64748b"/>
+  <text x="72" y="126.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b" text-anchor="middle">1.39</text>
+  <rect x="88" y="153.7" width="22" height="94.3" rx="3" fill="#d97706"/>
+  <text x="99" y="149.7" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#d97706" text-anchor="middle">1.11</text>
+  <text x="72" y="262" font-family="Inter, sans-serif" font-size="8.0" font-weight="700" fill="#0f172a" text-anchor="middle">FEL α (syn. rate)</text>
+  <text x="72" y="274" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#475569" text-anchor="middle">p = 0.0042</text>
+  <rect x="146" y="200.0" width="22" height="48.0" rx="3" fill="#0f766e"/>
+  <text x="157" y="196.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e" text-anchor="middle">0.20</text>
+  <rect x="173" y="132.0" width="22" height="116.0" rx="3" fill="#64748b"/>
+  <text x="184" y="128.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b" text-anchor="middle">0.48</text>
+  <rect x="200" y="225.2" width="22" height="22.8" rx="3" fill="#d97706"/>
+  <text x="211" y="221.2" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#d97706" text-anchor="middle">0.10</text>
+  <text x="184" y="262" font-family="Inter, sans-serif" font-size="8.0" font-weight="700" fill="#0f172a" text-anchor="middle">Syn. subs / site</text>
+  <text x="184" y="274" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#475569" text-anchor="middle">p = 0.00022</text>
+  <rect x="258" y="159.2" width="22" height="88.8" rx="3" fill="#0f766e"/>
+  <text x="269" y="155.2" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e" text-anchor="middle">0.77</text>
+  <rect x="285" y="137.8" width="22" height="110.2" rx="3" fill="#64748b"/>
+  <text x="296" y="133.8" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b" text-anchor="middle">0.96</text>
+  <rect x="312" y="135.2" width="22" height="112.8" rx="3" fill="#d97706"/>
+  <text x="323" y="131.2" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#d97706" text-anchor="middle">0.98</text>
+  <text x="296" y="262" font-family="Inter, sans-serif" font-size="8.0" font-weight="700" fill="#0f172a" text-anchor="middle">HyphAeon-Gen R3 α</text>
+  <text x="296" y="274" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#475569" text-anchor="middle">p = 4.8e-7 (H−/+)</text>
+
+  <!-- Right panel -->
+  <rect x="384" y="48" width="362" height="248" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="396" y="66" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">B. Positional Synonymous Rate (HyphAeon-Gen R3 α)</text>
+  <rect x="515.7" y="84" width="138.6" height="170" fill="#ccfbf1" opacity="0.55"/>
+  <text x="585.0" y="97" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#0f766e" text-anchor="middle">R-G-Y-x-D-x-G (0..+6)</text>
+  <line x1="432" y1="170.5" x2="736" y2="170.5" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="396" y="173.5" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#475569">α=1.0</text>
+  <line x1="432" y1="254" x2="736" y2="254" stroke="#94a3b8" stroke-width="1"/>
+  <polyline fill="none" stroke="#d97706" stroke-width="1.9" stroke-dasharray="4,2" points="442.0,175.5 462.4,131.2 482.9,206.1 503.3,190.9 523.7,174.5 544.1,145.6 564.6,176.5 585.0,185.3 605.4,199.5 625.9,165.6 646.3,130.4 666.7,191.2 687.1,150.1 707.6,140.9 728.0,181.8"/>
+  <polyline fill="none" stroke="#0f766e" stroke-width="2.2" points="442.0,169.8 462.4,217.9 482.9,210.4 503.3,170.0 523.7,219.4 544.1,186.2 564.6,233.6 585.0,216.6 605.4,223.4 625.9,217.9 646.3,165.0 666.7,242.5 687.1,215.2 707.6,167.8 728.0,216.6"/>
+  <circle cx="442.0" cy="169.8" r="3.2" fill="#0f766e"/>
+  <circle cx="442.0" cy="175.5" r="3.0" fill="#d97706"/>
+  <text x="442.0" y="269" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#475569" text-anchor="middle">-4</text>
+  <circle cx="462.4" cy="217.9" r="3.2" fill="#0f766e"/>
+  <circle cx="462.4" cy="131.2" r="3.0" fill="#d97706"/>
+  <circle cx="482.9" cy="210.4" r="3.2" fill="#0f766e"/>
+  <circle cx="482.9" cy="206.1" r="3.0" fill="#d97706"/>
+  <text x="482.9" y="269" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#475569" text-anchor="middle">-2</text>
+  <circle cx="503.3" cy="170.0" r="3.2" fill="#0f766e"/>
+  <circle cx="503.3" cy="190.9" r="3.0" fill="#d97706"/>
+  <circle cx="523.7" cy="219.4" r="3.2" fill="#0f766e"/>
+  <circle cx="523.7" cy="174.5" r="3.0" fill="#d97706"/>
+  <text x="523.7" y="269" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#475569" text-anchor="middle">0</text>
+  <circle cx="544.1" cy="186.2" r="3.2" fill="#0f766e"/>
+  <circle cx="544.1" cy="145.6" r="3.0" fill="#d97706"/>
+  <circle cx="564.6" cy="233.6" r="3.2" fill="#0f766e"/>
+  <circle cx="564.6" cy="176.5" r="3.0" fill="#d97706"/>
+  <text x="564.6" y="269" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#475569" text-anchor="middle">2</text>
+  <circle cx="585.0" cy="216.6" r="3.2" fill="#0f766e"/>
+  <circle cx="585.0" cy="185.3" r="3.0" fill="#d97706"/>
+  <circle cx="605.4" cy="223.4" r="3.2" fill="#0f766e"/>
+  <circle cx="605.4" cy="199.5" r="3.0" fill="#d97706"/>
+  <text x="605.4" y="269" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#475569" text-anchor="middle">4</text>
+  <circle cx="625.9" cy="217.9" r="3.2" fill="#0f766e"/>
+  <circle cx="625.9" cy="165.6" r="3.0" fill="#d97706"/>
+  <circle cx="646.3" cy="165.0" r="3.2" fill="#0f766e"/>
+  <circle cx="646.3" cy="130.4" r="3.0" fill="#d97706"/>
+  <text x="646.3" y="269" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#475569" text-anchor="middle">6</text>
+  <circle cx="666.7" cy="242.5" r="3.2" fill="#0f766e"/>
+  <circle cx="666.7" cy="191.2" r="3.0" fill="#d97706"/>
+  <circle cx="687.1" cy="215.2" r="3.2" fill="#0f766e"/>
+  <circle cx="687.1" cy="150.1" r="3.0" fill="#d97706"/>
+  <text x="687.1" y="269" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#475569" text-anchor="middle">8</text>
+  <circle cx="707.6" cy="167.8" r="3.2" fill="#0f766e"/>
+  <circle cx="707.6" cy="140.9" r="3.0" fill="#d97706"/>
+  <circle cx="728.0" cy="216.6" r="3.2" fill="#0f766e"/>
+  <circle cx="728.0" cy="181.8" r="3.0" fill="#d97706"/>
+  <text x="728.0" y="269" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#475569" text-anchor="middle">10</text>
+  <text x="570" y="284" font-family="Inter, sans-serif" font-size="7.6" fill="#334155" text-anchor="middle">Codon offset relative to G1 (0 = first Gly of GYxDxG)</text>
+  <!-- Legend top right -->
+  <line x1="600" y1="77" x2="618" y2="77" stroke="#0f766e" stroke-width="2.2"/><text x="622" y="80" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#0f766e">HHR− (15)</text>
+  <line x1="674" y1="77" x2="692" y2="77" stroke="#d97706" stroke-width="1.9" stroke-dasharray="4,2"/><text x="696" y="80" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#b45309">HHR+ (7)</text>
+
+  <!-- Bottom banner -->
+  <rect x="14" y="305" width="732" height="40" rx="6" fill="#0f172a"/>
+  <text x="26" y="322" font-family="Inter, sans-serif" font-size="9.1" font-weight="700" fill="#ffffff">Same Conserved Protein Motif (β ≈ 0), Opposite RNA Selection: HHR− Cuts Silent Changes by Half</text>
+  <text x="26" y="336" font-family="JetBrains Mono, monospace" font-size="7.7" fill="#93c5fd">Across 15 HHR− clades vs 7 HHR+ clades, identical amino-acid constraint rules out protein drift as an explanation.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Synonymous rate suppression targets R-G-Y-x-D-x-G exclusively in ribozyme-free clades.</strong> (A) Controlling for amino-acid conservation (<code>&beta; &le; 0.15</code>), <code>HHR&minus;</code> stem codons evolve slowly across <code>FEL &alpha;</code>, raw synonymous substitution counts, and <code>HyphAeon-Gen R3 &alpha;</code>, whereas <code>HHR+</code> clades stay unrepressed. (B) Codon-level profile centered on <code>G1</code> (<code>0..+6</code>).
+            </figcaption>
+        </figure>
+
+        <p>
+            Comparing the exact same <code>R-G-Y-x-D-x-G</code> motif between <code>HHR&minus;</code> and <code>HHR+</code> isolates the RNA signal completely. Amino-acid constraint stays identical in <code>HHR+</code> (<code>&beta; = 0.000</code>), yet synonymous constraint vanishes (<code>FEL &alpha; = 1.108</code>; <code>HyphAeon-Gen R3 &alpha; = 0.983</code> vs <code>0.774</code> in <code>HHR&minus;</code>, <code>p = 4.79e-07</code>). Pairing clades directly gives the same result (<code>FEL Wilcoxon p = 0.0003</code> across <code>15</code> <code>HHR&minus;</code> clades vs <code>0.578</code> across <code>7</code> <code>HHR+</code> clades).
+        </p>
+
+        <h2>3. Full-Sequence Coupling Beats Orphan Language Models</h2>
+        <p>
+            Because <code>Oblin-1</code> has no homologs in cellular databases, generic deep protein models barely recognize it. Across <code>8</code> <code>HHR&minus;</code> clades run through the six-rung <code>HyphAeon-Gen</code> likelihood ladder on Apple Silicon MPS, zero-shot <code>ESM-2</code> adds only <code>+6.8</code> to <code>+34.2</code> log-likelihood units (nats) over baseline <code>MG94</code>.
+        </p>
+        <p>
+            In contrast, the site-specific phylogenetic model (<code>Rung 3</code>) jumps by <code>+291.3</code> to <code>+538.2</code> nats over <code>ESM-2</code>. Turning on Hobolth&ndash;Stone continuous-time Markov bridges across interacting amino acids (<code>Rung 4 Sparse-J</code>, detailed balance error &le; <code>4.5&times;10<sup>-13</sup></code>) adds strictly positive coupling likelihood across all <code>8/8</code> <code>HHR&minus;</code> clades (<code>+0.14</code> to <code>+21.97</code> nats), compared with mostly flat or negative changes (<code>-5.76</code> to <code>+0.14</code> nats) across <code>HHR+</code>. In the canonical <em>alpha</em> obelisk, every one of the top five inferred couplings sits inside <code>R-G-Y-K-D-H-G</code> itself (led by <code>R154&ndash;E167</code>, <code>J = 2.51</code>).
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HyphAeon-Gen 6-rung log-likelihood ladder, alpha stem coupling, and HyPhy 3 BUSTED SRV false-alarm control">
+  <rect x="0" y="0" width="760" height="365" rx="8" fill="#ffffff"/>
+  <text x="16" y="22" font-family="Inter, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a">Full-Sequence Coupling &amp; Rate Controls Split True RNA Constraint from False Alarms</text>
+  <text x="16" y="37" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">HyphAeon-Gen 6-rung model comparison (MPS path-integral bridges), HyPhy 3 BUSTED-SRV, RhizAeon, and HyphAeon MEME</text>
+
+  <!-- Left panel: HyphAeon-Gen 15 clades -->
+  <rect x="14" y="48" width="414" height="258" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="26" y="65" font-family="Inter, sans-serif" font-size="9.4" font-weight="700" fill="#0f172a">A. Orphan Oblin-1 Rung Gains Over MG94 &amp; ESM-2 (nats)</text>
+  <text x="92" y="79" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#64748b">Gray: ESM-2 (+7..+34) | Color: R3 Site (+12..+538)</text>
+  <text x="415" y="79" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a" text-anchor="end">R4 J-Bridge</text>
+  <text x="24" y="95" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">H− 001185</text>
+  <rect x="92" y="87" width="8.4" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="100.4" y="87" width="177.8" height="9" rx="1.5" fill="#0f766e"/>
+  <text x="282.2" y="95" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+538</text>
+  <text x="415" y="95" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="end">+7.46</text>
+  <text x="24" y="109" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">H− 001549</text>
+  <rect x="92" y="101" width="5.0" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="97.0" y="101" width="169.8" height="9" rx="1.5" fill="#0f766e"/>
+  <text x="270.9" y="109" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+514</text>
+  <text x="415" y="109" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="end">+7.15</text>
+  <text x="24" y="123" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">H− 000016</text>
+  <rect x="92" y="115" width="10.4" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="102.4" y="115" width="142.1" height="9" rx="1.5" fill="#0f766e"/>
+  <text x="248.5" y="123" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+430</text>
+  <text x="415" y="123" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="end">+21.97</text>
+  <text x="24" y="137" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">H− 005134</text>
+  <rect x="92" y="129" width="11.3" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="103.3" y="129" width="129.5" height="9" rx="1.5" fill="#0f766e"/>
+  <text x="236.8" y="137" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+392</text>
+  <text x="415" y="137" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="end">+5.08</text>
+  <text x="24" y="151" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">H− 000021</text>
+  <rect x="92" y="143" width="8.3" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="100.3" y="143" width="120.4" height="9" rx="1.5" fill="#0f766e"/>
+  <text x="224.6" y="151" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+364</text>
+  <text x="415" y="151" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="end">+0.18</text>
+  <text x="24" y="165" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">H− 000001</text>
+  <rect x="92" y="157" width="2.2" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="94.2" y="157" width="114.8" height="9" rx="1.5" fill="#0f766e"/>
+  <text x="213.1" y="165" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+348</text>
+  <text x="415" y="165" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="end">+0.87</text>
+  <text x="24" y="179" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">H− 000365</text>
+  <rect x="92" y="171" width="9.8" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="101.8" y="171" width="103.4" height="9" rx="1.5" fill="#0f766e"/>
+  <text x="209.2" y="179" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+313</text>
+  <text x="415" y="179" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="end">+0.60</text>
+  <text x="24" y="193" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">H− 000022</text>
+  <rect x="92" y="185" width="3.0" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="95.0" y="185" width="96.2" height="9" rx="1.5" fill="#0f766e"/>
+  <text x="195.3" y="193" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+291</text>
+  <text x="415" y="193" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="end">+0.14</text>
+  <text x="24" y="207" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#d97706">H+ 000978</text>
+  <rect x="92" y="199" width="5.0" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="97.0" y="199" width="104.8" height="9" rx="1.5" fill="#d97706"/>
+  <text x="205.8" y="207" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+317</text>
+  <text x="415" y="207" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#b91c1c" text-anchor="end">-5.76</text>
+  <text x="24" y="221" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#d97706">H+ 000970</text>
+  <rect x="92" y="213" width="7.0" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="99.0" y="213" width="102.0" height="9" rx="1.5" fill="#d97706"/>
+  <text x="205.0" y="221" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+309</text>
+  <text x="415" y="221" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#b91c1c" text-anchor="end">-0.48</text>
+  <text x="24" y="235" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#d97706">H+ 000918</text>
+  <rect x="92" y="227" width="2.0" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="94.0" y="227" width="38.4" height="9" rx="1.5" fill="#d97706"/>
+  <text x="136.4" y="235" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+116</text>
+  <text x="415" y="235" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#64748b" text-anchor="end">+0.10</text>
+  <text x="24" y="249" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#d97706">H+ 000864</text>
+  <rect x="92" y="241" width="2.3" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="94.3" y="241" width="36.2" height="9" rx="1.5" fill="#d97706"/>
+  <text x="134.6" y="249" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+110</text>
+  <text x="415" y="249" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#64748b" text-anchor="end">+0.06</text>
+  <text x="24" y="263" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#d97706">H+ 002266</text>
+  <rect x="92" y="255" width="5.5" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="97.5" y="255" width="16.4" height="9" rx="1.5" fill="#d97706"/>
+  <text x="117.9" y="263" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+50</text>
+  <text x="415" y="263" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#64748b" text-anchor="end">-0.05</text>
+  <text x="24" y="277" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#d97706">H+ 001828</text>
+  <rect x="92" y="269" width="3.6" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="95.6" y="269" width="5.7" height="9" rx="1.5" fill="#d97706"/>
+  <text x="105.3" y="277" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+17</text>
+  <text x="415" y="277" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="end">+0.14</text>
+  <text x="24" y="291" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#d97706">H+ 001721</text>
+  <rect x="92" y="283" width="4.9" height="9" rx="1.5" fill="#94a3b8"/>
+  <rect x="96.9" y="283" width="4.0" height="9" rx="1.5" fill="#d97706"/>
+  <text x="104.8" y="291" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">+12</text>
+  <text x="415" y="291" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#64748b" text-anchor="end">-0.07</text>
+
+  <!-- Right panel: 3 verification cards -->
+  <rect x="440" y="48" width="306" height="82" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.1"/>
+  <text x="452" y="65" font-family="Inter, sans-serif" font-size="9.1" font-weight="700" fill="#0f766e">1. Top Coupled Pairs Cluster at R-G-Y-K-D-H-G</text>
+  <text x="452" y="81" font-family="Inter, sans-serif" font-size="8.0" fill="#0f172a">• In alpha obelisk (H− 000001), all 5/5 top Sparse-J edges</text>
+  <text x="460" y="95" font-family="Inter, sans-serif" font-size="8.0" fill="#334155">sit inside the stem-loop motif (rank #1: R154–E167, J=2.51).</text>
+  <text x="452" y="111" font-family="Inter, sans-serif" font-size="8.0" fill="#0f766e" font-weight="700">• 8/8 HHR− clades show positive R4 bridge gain (+0.14..+21.97).</text>
+
+  <rect x="440" y="138" width="306" height="82" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.1"/>
+  <text x="452" y="155" font-family="Inter, sans-serif" font-size="9.1" font-weight="700" fill="#b45309">2. Synonymous Rate Trap Exposed by HyPhy 3 BUSTED</text>
+  <text x="452" y="171" font-family="Inter, sans-serif" font-size="8.0" fill="#0f172a">• HHR− 001549 without SRV: false alarm p = 0.00498 (LRT 9.22).</text>
+  <text x="452" y="186" font-family="Inter, sans-serif" font-size="8.0" fill="#334155">• Adding synonymous rate variation (--srv): drops to p = 0.351.</text>
+  <text x="452" y="201" font-family="Inter, sans-serif" font-size="8.0" fill="#334155">• HHR− 000365 drops 0.063 -&gt; 0.398; HHR+ 000978 stays 0.0024.</text>
+
+  <rect x="440" y="228" width="306" height="78" rx="6" fill="#eff6ff" stroke="#1e40af" stroke-width="1.1"/>
+  <text x="452" y="245" font-family="Inter, sans-serif" font-size="9.1" font-weight="700" fill="#1e40af">3. Zero Recombination or Diversifying Stem Bursts</text>
+  <text x="452" y="261" font-family="Inter, sans-serif" font-size="8.0" fill="#0f172a">• RhizAeon: 0 mosaic breakpoints across all 25/25 clades.</text>
+  <text x="452" y="276" font-family="Inter, sans-serif" font-size="8.0" fill="#334155">• HyphAeon MEME: 0/8 clades show positive selection in stem.</text>
+  <text x="452" y="291" font-family="Inter, sans-serif" font-size="8.0" fill="#334155">• PRIME: 1/135 (0.7%) HHR− &amp; 0/63 HHR+ stem property shifts.</text>
+
+  <!-- Bottom banner -->
+  <rect x="14" y="314" width="732" height="40" rx="6" fill="#0f172a"/>
+  <text x="26" y="331" font-family="Inter, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">Standard Language Models (ESM-2) Miss Orphan Oblin-1 Folding (+7..34 nats); Coupled Phylogenetic Bridges Recover +291..538</text>
+  <text x="26" y="345" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#93c5fd">Detailed balance check &lt;= 4.5e-13 across all runs; zero recombination breakpoints confounds (0/25 RhizAeon).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Orphan Oblin-1 modeling with HyphAeon-Gen, HyPhy 3 BUSTED-SRV, RhizAeon, and HyphAeon MEME.</strong> Standard <code>ESM-2</code> fails to capture orphan fold geometry, while coupled phylogenetic bridges separate <code>HHR&minus;</code> from <code>HHR+</code> cleanly and accounting for synonymous rate variation removes false diversifying-selection calls.
+            </figcaption>
+        </figure>
+
+        <p>
+            Sensitivity checks confirm that slow silent rates drive this signal—not positive selection or recombination. Disabling synonymous rate variation in <code>HyPhy 3 BUSTED</code> causes a false alarm in clade <code>HHR_minus_001549</code> (<code>p = 0.00498</code>). Enabling variable silent rates clears that alarm (<code>--srv p = 0.351</code>). Clade <code>000365</code> shifts cleanly too (<code>0.063</code> to <code>0.398</code>). <code>RhizAeon</code> finds zero recombination breakpoints across all <code>25/25</code> clades. <code>HyphAeon MEME</code> detects zero positively selected stem codons across <code>8</code> focal clades, and <code>HyPhy 3 PRIME</code> flags just <code>1/135</code> (<code>0.7%</code>). Tree covariation on sparse stem changes stayed small (<code>2/5</code> vs <code>2/5</code> null). Note also that joint deep-family runs (<code>Mixed_001494 RELAX K = 0.046</code>; <code>HyphAeon phenotype p = 1.04e-12</code>) span sequences with <code>41.6%</code> gaps and under <code>25%</code> identity.
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th style="width: 24%;">Layer &amp; Tool</th>
+                    <th style="width: 22%;">Sample Scope</th>
+                    <th style="width: 34%;">Empirical Finding</th>
+                    <th style="width: 20%;">Interpretation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Rod Fold</strong><br><span class="sub-note">ViennaRNA · 260 panel</span></td>
+                    <td><code>148</code> HHR&minus;<br><code>112</code> HHR+</td>
+                    <td>Rod pairs opposite core in <code>147/148</code> and <code>106/112</code>; strict <code>-22 nt</code> <code>5&prime;-UpG-3&prime;</code> appears in <code>89.9%</code> vs <code>27.7%</code>.</td>
+                    <td>Element is ribozyme-exclusive (<code>p = 7.72e-13</code>).</td>
+                </tr>
+                <tr>
+                    <td><strong>Silent Rates</strong><br><span class="sub-note">HyPhy 3 FEL · HyphAeon-Gen</span></td>
+                    <td><code>15</code> HHR&minus; clades<br><code>7</code> HHR+ clades</td>
+                    <td><code>FEL &alpha; = 0.484</code> vs <code>1.385</code> (<code>&beta;</code>-matched); <code>HHR+</code> stays <code>1.108</code> (<code>R3 &alpha; p = 4.79e-7</code>).</td>
+                    <td>True RNA constraint inside coding frame.</td>
+                </tr>
+                <tr>
+                    <td><strong>Coupling &amp; Falsification</strong><br><span class="sub-note">HyphAeon · BUSTED-SRV</span></td>
+                    <td><code>16</code> + <code>25</code> clades</td>
+                    <td>All <code>8/8</code> <code>HHR&minus;</code> gain <code>Sparse-J</code> bridges; <code>0/25</code> breakpoints; <code>BUSTED --srv</code> clears false selection.</td>
+                    <td>No recombination or episodic noise confound.</td>
+                </tr>
+                <tr>
+                    <td><strong>Long + 5&prime;-p Reads</strong><br><span class="sub-note">SQUINT search · SK36</span></td>
+                    <td><code>SRR1713039</code><br><code>SRR30678949</code></td>
+                    <td><code>11,993</code> strict (<code>37,771</code> relaxed) <code>5&prime;-p</code> starts at <code>rot 75</code>, plus <code>21,177</code> Nanopore minus <code>3&prime;-OH</code> ends at <code>71&ndash;76</code>.</td>
+                    <td>Matches single-cut rolling-circle cleavage.</td>
+                </tr>
+                <tr>
+                    <td><strong>Mouse Gut Controls</strong><br><span class="sub-note">PRJEB9717 · SRR10051070</span></td>
+                    <td><code>878k</code> raw catalog hits<br><code>31.1M</code> sRNA reads</td>
+                    <td>Clean <code>Obelisk_000674</code> gives <code>97</code> Cappable reads at <code>pos 67</code>, yet mouse <code>28S</code> mature <code>5&prime;</code> enriches <code>12.5&times;</code> too.</td>
+                    <td>Cap enrichment alone cannot prove a TSS.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4. Wild SK36 Reads Show Cleavage, Not Initiation</h2>
+        <p>
+            If position <code>75&ndash;76</code> inside <em>S. sanguinis</em> <code>SK36</code> truly worked as an internal transcription start site, raw RNA molecules should tell a consistent story across both short and long sequencing technologies. Running <code>SQUINT search</code> against a circular-tripled <code>SK36</code> reference tested both.
+        </p>
+        <p>
+            First, <code>SRR1713039</code> captures RNAs with a <code>5&prime;-monophosphate</code> (<code>5&prime;-p</code>). That end tag marks cleaved or processed RNA rather than new bacterial <code>5&prime;-triphosphate</code> starts. Exactly <code>11,993</code> strict reads (<code>37,771</code> relaxed) begin on base <code>75</code>, jumping over bases <code>74</code> (<code>150</code>) and <code>76</code> (<code>30</code>). Yet five other internal <code>SK36</code> sites carry even bigger <code>5&prime;-p</code> peaks, led by <code>rot 1116</code> (<code>115,297</code>) and <code>rot 1050</code> (<code>93,838</code>). All five peak sequences are absent from the host chromosome and match mature cleaved host <code>tRNA-Leu</code> (<code>32,708</code> reads).
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S. sanguinis SK36 5-prime monophosphate small RNA cleavage pileups and full-length Nanopore monomer 3-prime termini at rot 71-76">
+  <rect x="0" y="0" width="760" height="365" rx="8" fill="#ffffff"/>
+  <text x="16" y="22" font-family="Inter, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a">S. sanguinis SK36 Reads Show Sharp Strand-Specific Cleavage at rot 71–76</text>
+  <text x="16" y="37" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">SQUINT search against circular SK36: 22.6M 5′-p small-RNA reads (SRR1713039) &amp; 3.82M Nanopore RNA reads ≥200 nt (SRR30678949)</text>
+
+  <!-- Left panel: 5′-p small RNA -->
+  <rect x="14" y="48" width="358" height="258" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
+  <text x="26" y="66" font-family="Inter, sans-serif" font-size="9.4" font-weight="700" fill="#0f172a">A. 5′-p Small-RNA Starts on SK36 (SRR1713039)</text>
+  <text x="26" y="81" font-family="Inter, sans-serif" font-size="7.9" fill="#475569">Strict (span ≥ 20, qs ≤ 1): rot 75 is 11,993 (relaxed 37,771), rank #8!</text>
+  <text x="24" y="115" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700" fill="#64748b">rot 1116 (loop)</text>
+  <rect x="136" y="105" width="177.7" height="13" rx="2.5" fill="#64748b"/>
+  <text x="318.7" y="115" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#64748b">115,297</text>
+  <text x="24" y="141" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700" fill="#64748b">rot 1050 (stem)</text>
+  <rect x="136" y="131" width="144.7" height="13" rx="2.5" fill="#64748b"/>
+  <text x="285.7" y="141" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#64748b">93,838</text>
+  <text x="24" y="167" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700" fill="#64748b">rot 767 (loop)</text>
+  <rect x="136" y="157" width="59.4" height="13" rx="2.5" fill="#64748b"/>
+  <text x="200.4" y="167" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#64748b">38,515</text>
+  <text x="24" y="193" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700" fill="#64748b">rot 314 (stem)</text>
+  <rect x="136" y="183" width="34.0" height="13" rx="2.5" fill="#64748b"/>
+  <text x="175.0" y="193" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#64748b">22,059</text>
+  <text x="24" y="219" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700" fill="#64748b">rot 612</text>
+  <rect x="136" y="209" width="29.5" height="13" rx="2.5" fill="#64748b"/>
+  <text x="170.5" y="219" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#64748b">19,114</text>
+  <text x="24" y="245" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="700" fill="#d97706">rot 75 (5'-UpG-3')</text>
+  <rect x="136" y="235" width="18.5" height="13" rx="2.5" fill="#d97706"/>
+  <text x="159.5" y="245" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#d97706">11,993</text>
+  <text x="26" y="272" font-family="JetBrains Mono, monospace" font-size="7.3" fill="#b45309">• Neighbors: 74=150 | 75=11,993 | 76=30 | 77=48 | 78=976</text>
+  <text x="26" y="286" font-family="JetBrains Mono, monospace" font-size="7.3" fill="#334155">• All 5 peak sequences absent from SK36 genome (in_chr=False)</text>
+  <text x="26" y="298" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#475569">• Matches SK36 host 5′-p cleaved tRNA-Leu (32,708) &amp; 23S (30,355)</text>
+
+  <!-- Right panel: Nanopore -->
+  <rect x="386" y="48" width="360" height="258" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="398" y="66" font-family="Inter, sans-serif" font-size="9.4" font-weight="700" fill="#0f172a">B. Nanopore Minus 3′-OH Termini (SRR30678949)</text>
+  <text x="398" y="81" font-family="Inter, sans-serif" font-size="7.9" fill="#475569">47,255 SK36 reads: 13,181 monomers + 336 multimers (up to 3,072 nt)</text>
+  <line x1="402" y1="224" x2="730" y2="224" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="412" y="189.9" width="28" height="34.1" rx="2.5" fill="#0d9488"/>
+  <text x="426" y="185.9" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0d9488" text-anchor="middle">2,588</text>
+  <text x="426" y="236" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#0f172a" text-anchor="middle">71</text>
+  <rect x="456" y="203.4" width="28" height="20.6" rx="2.5" fill="#0d9488"/>
+  <text x="470" y="199.4" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0d9488" text-anchor="middle">1,566</text>
+  <text x="470" y="236" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#0f172a" text-anchor="middle">72</text>
+  <rect x="500" y="118.3" width="28" height="105.7" rx="2.5" fill="#0f766e"/>
+  <text x="514" y="114.3" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="middle">8,022</text>
+  <text x="514" y="236" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#0f172a" text-anchor="middle">73</text>
+  <rect x="544" y="201.3" width="28" height="22.7" rx="2.5" fill="#0d9488"/>
+  <text x="558" y="197.3" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0d9488" text-anchor="middle">1,720</text>
+  <text x="558" y="236" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#0f172a" text-anchor="middle">74</text>
+  <rect x="588" y="162.8" width="28" height="61.2" rx="2.5" fill="#0f766e"/>
+  <text x="602" y="158.8" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="middle">4,645</text>
+  <text x="602" y="236" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#0f172a" text-anchor="middle">75</text>
+  <rect x="632" y="189.3" width="28" height="34.7" rx="2.5" fill="#0f766e"/>
+  <text x="646" y="185.3" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e" text-anchor="middle">2,636</text>
+  <text x="646" y="236" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#0f172a" text-anchor="middle">76</text>
+  <rect x="676" y="218.0" width="28" height="6.0" rx="2.5" fill="#0d9488"/>
+  <text x="690" y="214.0" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0d9488" text-anchor="middle">452</text>
+  <text x="690" y="236" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="700" fill="#0f172a" text-anchor="middle">77</text>
+  <text x="566" y="250" font-family="Inter, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">SK36 position (0-based 3′-OH coordinate on minus circle)</text>
+  <text x="398" y="268" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#0f766e">• 21,177 / 39,040 minus reads (monomers + dimers!) end 3′ at 71–76</text>
+  <text x="398" y="283" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">• Linear minus monomers (med 1,125 nt) stop ~12 nt shy at 5′ rot 61–65</text>
+  <text x="398" y="297" font-family="Inter, sans-serif" font-size="7.9" fill="#b45309">• Opposite + strand monomers (1,110) cut elsewhere at rot 902–911!</text>
+
+  <!-- Bottom banner -->
+  <rect x="14" y="314" width="732" height="40" rx="6" fill="#0f172a"/>
+  <text x="26" y="331" font-family="Inter, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">Both 5′-Monophosphate Small RNAs AND Rolling-Circle Nanopore Monomers Break at rot 71–76 on Minus Strand</text>
+  <text x="26" y="345" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#93c5fd">rot 75–76 acts like a targeted RNA cleavage/linearization junction—plus strands cut far away at rot 902–911.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Direct sequencing evidence from S. sanguinis SK36 small-RNA and Nanopore libraries.</strong> (A) <code>5&prime;-p</code> small RNAs pile up cleanly at <code>rot 75</code>, yet rank #8 behind five larger non-chromosomal Obelisk processing sites. (B) Across <code>47,255</code> long Nanopore reads, more than half of minus-strand reads—including rolling-circle multimers—terminate <code>3&prime;-OH</code> sharply at <code>rot 71&ndash;76</code>, whereas plus strands linearize separately at <code>rot 902&ndash;911</code>.
+            </figcaption>
+        </figure>
+
+        <p>
+            Long Nanopore RNA reads from <code>SRR30678949</code> settle the strand geometry. Out of <code>3.82</code> million reads &ge;<code>200 nt</code>, <code>47,255</code> map to <code>SK36</code>. That set holds <code>13,181</code> monomers and <code>336</code> rolling-circle multimers up to <code>3,072 nt</code>. Over half of minus reads (<code>21,177 / 39,040</code>)—monomers, fragments, and multimers alike—terminate <code>3&prime;-OH</code> sharply at <code>rot 71&ndash;76</code>. Full monomers trace the circle back to <code>rot 61&ndash;65</code>, stopping ~<code>12 nt</code> before closure as Nanopore motors release. Meanwhile, opposite plus monomers cut separately at <code>rot 902&ndash;911</code>.
+        </p>
+
+        <h2>5. Cappable-seq Controls and a Catalog Adapter Trap</h2>
+        <p>
+            Conjecture #298 also leaned on mouse gut Cappable-seq (<code>PRJEB9717</code>), which chemically tags <code>5&prime;-triphosphate</code> starts, noting enrichment of mouse <code>Obelisk_000674</code> position <code>67</code> compared against mouse small-RNA sequencing (<code>SRR10051070</code>). Re-scanning both datasets with <code>SQUINT search</code> turned up two critical lessons.
+        </p>
+        <p>
+            First, an unmasked catalog scan produced <code>878,159</code> hits, of which <code>717,730</code> (<code>81.7%</code>) landed on <code>Cluster_001766</code> due to an embedded Illumina TruSeq adapter plus poly-A tail inside that public sequence record. Filtering artifacts leaves clean support on <code>Obelisk_000674</code>: <code>97</code> pooled minus-strand Cappable reads begin cleanly at <code>pos 67</code> (<code>83</code> in <code>ERR1255752</code>, <code>14</code> in <code>ERR1255753</code>) versus <code>0</code> exact-start reads in <code>SRR10051070</code>.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mouse gut Cappable-seq vs small-RNA calibration showing mature 5-prime monophosphate rRNA enrichment and TruSeq adapter artifact">
+  <rect x="0" y="0" width="760" height="355" rx="8" fill="#ffffff"/>
+  <text x="16" y="22" font-family="Inter, sans-serif" font-size="12.6" font-weight="700" fill="#0f172a">Internal Controls Show Mature Cleaved 5′-p rRNA Ends Mimic Cappable-seq Signals</text>
+  <text x="16" y="37" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">SQUINT search comparing mouse gut Cappable-seq (PRJEB9717) vs small-RNA-seq (SRR10051070, 31.1M reads) across exact controls</text>
+
+  <!-- Left panel -->
+  <rect x="14" y="48" width="446" height="248" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="26" y="66" font-family="Inter, sans-serif" font-size="9.4" font-weight="700" fill="#0f172a">A. Obelisk_000674 vs Same-Library Mature &amp; Internal rRNA Controls</text>
+  <text x="24" y="97" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#0f172a">Obelisk_000674 (pos 67)</text>
+  <rect x="166" y="87" width="15.5" height="10" rx="2" fill="#0f766e"/>
+  <text x="185.5" y="95" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">Cap 97</text>
+  <text x="170.0" y="107" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#475569">sRNA 0 · Cappable spike vs 0 sRNA</text>
+  <text x="24" y="130" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#0f172a">Mouse 28S mature 5' (0)</text>
+  <rect x="166" y="120" width="73.8" height="10" rx="2" fill="#d97706"/>
+  <text x="243.8" y="128" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#d97706">Cap 463</text>
+  <rect x="166" y="132" width="5.9" height="9" rx="2" fill="#94a3b8"/>
+  <text x="175.9" y="140" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#475569">sRNA 37 · 12.5× Cap-enriched 5'-p!</text>
+  <text x="24" y="163" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#0f172a">Mouse 5.8S mature 5' (0)</text>
+  <rect x="166" y="153" width="27.7" height="10" rx="2" fill="#d97706"/>
+  <text x="197.7" y="161" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#d97706">Cap 174</text>
+  <rect x="166" y="165" width="7.2" height="9" rx="2" fill="#94a3b8"/>
+  <text x="177.2" y="173" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#475569">sRNA 45 · 3.87× Cap-enriched 5'-p!</text>
+  <text x="24" y="196" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#0f172a">Mouse 18S mature 5' (0)</text>
+  <rect x="166" y="186" width="3.8" height="10" rx="2" fill="#d97706"/>
+  <text x="173.8" y="194" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#d97706">Cap 24</text>
+  <text x="170.0" y="206" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#475569">sRNA 0 · Cap-only 5'-p mature!</text>
+  <text x="24" y="229" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#0f172a">Mouse 28S internal (3605)</text>
+  <rect x="166" y="219" width="2.0" height="10" rx="2" fill="#64748b"/>
+  <text x="172.0" y="227" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">Cap 3</text>
+  <rect x="166" y="231" width="40.5" height="9" rx="2" fill="#94a3b8"/>
+  <text x="210.5" y="239" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#475569">sRNA 254 · 0.012× fragmented RNA</text>
+  <text x="24" y="262" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#0f172a">SK36 16S mature 5' (+59)</text>
+  <rect x="166" y="252" width="145.0" height="10" rx="2" fill="#1e40af"/>
+  <text x="315.0" y="260" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#1e40af">Cap 910</text>
+  <rect x="166" y="264" width="86.2" height="9" rx="2" fill="#94a3b8"/>
+  <text x="256.2" y="272" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#475569">sRNA 541 · 1.68× gut bacterial rRNA</text>
+
+  <!-- Right panel -->
+  <rect x="472" y="48" width="274" height="122" rx="7" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.1"/>
+  <text x="484" y="66" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" fill="#991b1b">B. Catalog Artifact Audit (PRJEB9717)</text>
+  <text x="484" y="83" font-family="Inter, sans-serif" font-size="8.0" fill="#0f172a">Cluster_001766 contains embedded TruSeq</text>
+  <text x="484" y="96" font-family="Inter, sans-serif" font-size="8.0" fill="#0f172a">3′ adapter + poly-A, generating:</text>
+  <rect x="484" y="106" width="205" height="15" rx="3" fill="#dc2626"/>
+  <text x="586" y="117" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#ffffff" text-anchor="middle">717,730 / 878,159 hits (81.7%!)</text>
+  <text x="484" y="137" font-family="JetBrains Mono, monospace" font-size="7.3" fill="#7f1d1d">Trimming removes spurious hits immediately;</text>
+  <text x="484" y="150" font-family="JetBrains Mono, monospace" font-size="7.3" fill="#7f1d1d">clean Obelisk_000674 keeps 97 pos-67 reads.</text>
+
+  <rect x="472" y="178" width="274" height="118" rx="7" fill="#eff6ff" stroke="#1e40af" stroke-width="1.1"/>
+  <text x="484" y="196" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" fill="#1e40af">C. E. coli GFF 5′-End Profile (PRJEB9717)</text>
+  <text x="484" y="213" font-family="Inter, sans-serif" font-size="8.0" fill="#0f172a">• rRNA mature 5′ ends: 1,693 reads</text>
+  <text x="484" y="227" font-family="Inter, sans-serif" font-size="8.0" fill="#0f172a">• rRNA internal ends: 3,806 reads</text>
+  <text x="484" y="241" font-family="Inter, sans-serif" font-size="8.0" fill="#0f172a">• tRNA mature 5′ ends: 289 reads</text>
+  <text x="484" y="255" font-family="Inter, sans-serif" font-size="8.0" fill="#b45309" font-weight="700">• Intergenic/other TSS: only 234 reads!</text>
+  <text x="484" y="274" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#334155">Mature 5′-p rRNA dominates Cappable capture</text>
+  <text x="484" y="286" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#334155">when long reads stay intact vs &lt;40 nt sRNA-seq.</text>
+
+  <!-- Bottom banner -->
+  <rect x="14" y="305" width="732" height="40" rx="6" fill="#0f172a"/>
+  <text x="26" y="322" font-family="Inter, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">Take-Home: Internal 28S Depletes in Cappable-seq (0.012×), Yet Intact Mature 5′-p 28S Enriches 12.5× Over sRNA-seq</text>
+  <text x="26" y="336" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#93c5fd">Comparing length-filtered small-RNA fragments to full Cappable reads cannot distinguish 5′-triphosphate TSS from 5′-p ends.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | Same-library positive and negative controls refute naive Cappable-to-sRNA TSS ratios.</strong> (A) While fragmented internal <code>28S</code> pieces deplete in Cappable-seq (<code>0.012&times;</code>), intact mature cleaved <code>5&prime;-p</code> ends of mouse <code>28S</code> (<code>12.5&times;</code>), <code>5.8S</code> (<code>3.87&times;</code>), and <code>18S</code> (<code>24</code> vs <code>0</code>) enrich strongly simply because small-RNA protocols size-exclude longer molecules. (B&ndash;C) Catalog adapter masking and <em>E. coli</em> GFF profiling confirm abundant mature <code>5&prime;-p</code> rRNA carryover.
+            </figcaption>
+        </figure>
+
+        <p>
+            Second, internal <code>5&prime;-p</code> controls inside those exact files expose a library bias. Fragmented internal pieces of mouse <code>28S</code> rRNA drop to near zero (<code>pos 3605</code>: <code>3</code> vs <code>254</code>, ratio <code>0.012&times;</code>). However, full mature <code>5&prime;-p</code> ends of mouse <code>28S</code> (<code>463</code> vs <code>37</code> = <code>12.5&times;</code>), <code>5.8S</code> (<code>3.87&times;</code>), and <code>18S</code> (<code>24</code> vs <code>0</code>) enrich strongly too. Mapping all <em>E. coli</em> hits against GFF features yields <code>1,693</code> mature <code>rRNA</code> and <code>289</code> <code>tRNA</code> <code>5&prime;</code> reads vs only <code>234</code> intergenic starts. Longer cleaved RNAs stay intact in Cappable libraries, whereas small-RNA protocols discard molecules over ~<code>40 nt</code>.
+        </p>
+
+        <div class="callout-teal">
+            <div class="callout-title" style="color: #0f766e;">What This Means &amp; Open Wet-Lab Test</div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">
+                Anthropic&rsquo;s hypothesis spotted a real evolutionary needle in a haystack. Ribozyme-free obelisks guard a constrained <code>-22 nt</code> <code>5&prime;-UpG-3&prime;</code> motif paired across the rod with <code>R-G-Y-x-D-x-G</code>. Yet wild Nanopore reads and ribozyme swaps point to RNA cleavage rather than an internal promoter. Direct enzymatic end-mapping can settle this fast: test whether <code>SK36</code> position <code>75</code> carries a true <code>5&prime;-triphosphate</code> or a cleaved <code>5&prime;-monophosphate</code>.
+            </p>
+        </div>
+
+        <h3>Methods, Stack &amp; Data Attribution</h3>
+        <p style="font-size: 0.93rem;">
+            Sequences come from <a href="https://purl.stanford.edu/wb363nt3637" target="_blank" rel="noopener">Zheludev et al. (2024)</a> and ENA runs (<code>PRJEB9717</code>, <code>SRR10051070</code>, <code>SRR1713039</code>, <code>SRR30678949</code>). Analyses ran through <a href="2026-12-13-squint.html"><code>SQUINT</code></a>, <code>SQUINT search</code>, <code>BUSHWHACKER</code>, <a href="2026-11-11-walrus-hyphy3.html"><code>WALRUS</code> &amp; <code>HyPhy 3</code></a> (on <code>silverback</code>), <code>HyphAeon-Gen</code>, <code>RhizAeon</code>, <code>HyphAeon</code>, and <code>ViennaRNA</code>.
+        </p>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <strong>Sergei L. Kosakovsky Pond</strong><br>
+                    Institute for Genomics and Evolutionary Medicine (iGEM), Temple University
+                </div>
+                <div>
+                    <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Return to Scorecard</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
