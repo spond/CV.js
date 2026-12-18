@@ -452,88 +452,223 @@
             </figcaption>
         </figure>
 
-        <h2>2. Why <code>AGC &rarr; Arg</code> Happened Inside a Four-Way Domino Cascade</h2>
+        <h2>2. How a DNA Proxy Tests the Translation Table (Plus a Deliberate Null Test)</h2>
 
         <p>
-            Rather than counting reference columns one gene at a time, I tested codon meanings inside an <code>MG94&times;REV</code> matrix on the full <code>30</code>-taxon tree. I fixed the foreground branch scale at <code>1.0</code> so synonymous saturation could not inflate the score.
+            How can DNA sequences alone reveal what amino acid a genetic code reads? Across fungal mitochondria, proteins stay strongly conserved. Most single-base mutations that change an amino acid harm the enzyme and disappear (purifying selection, &omega; &approx; 0.05). Silent changes that keep the exact same amino acid pass freely (~20&times; faster).
         </p>
         <p>
-            Starting from Mold-Protozoan Table 4 (<code>M0</code>), three non-<code>AGY</code> shifts fire on the strider-fungus branch before <code>AGC</code> flips. First, both <code>UUY</code> codons (<code>TTT</code> and <code>TTC</code>) match conserved leucines (<code>41/59</code> RefSeq <code>Leu</code> vs <code>6/59</code> <code>Phe</code>), adding <code>+7.73 lnL</code> (<code>M1</code>). Second, both <code>AUY</code> codons (<code>ATT</code> and <code>ATC</code>) match conserved phenylalanines (<code>70/107</code> RefSeq <code>Phe</code> vs <code>7</code> <code>Ile</code>), adding <code>+6.29 lnL</code> (<code>M2</code>). Meanwhile <code>AUA</code> keeps isoleucine (<code>48/80</code>). Third, all <code>10</code> aligned <code>CGC</code> codons—the last surviving <code>CGN</code> codon here—match conserved histidines <code>100%</code> of the time (<code>249</code> RefSeq <code>His</code> vs <code>0 Arg</code>). That swap jumps by <code>+23.67 lnL</code> (<code>M3</code>, total <code>+37.69 lnL</code>).
+            That asymmetry turns an evolutionary tree model (<code>MG94&times;REV</code>) into a fast translation-table sensor. I swap one codon&rsquo;s meaning on the <code>StriderFungus</code> branch and check how well the model fits all <code>3,748</code> aligned positions (<code>lnL</code>). If a codon is assigned the right amino acid, switches between it and conserved sister codons become cheap silent events, and tree fit jumps. If it is assigned the wrong amino acid, every single site looks like a costly harmful mutation, and tree fit drops.
         </p>
         <p>
-            Only on top of <code>M3</code> does splitting <code>AGC &rarr; Arg</code> while keeping <code>AGU = Ser</code> add the final <code>+20.85 lnL</code> leap (<code>M4</code> total <code>+58.54 lnL</code>). Full optimization of all tree branch lengths and background/foreground &omega; keeps that exact gain (<code>M3: -156,544.36</code> vs <code>M4: -156,523.51</code>). The likelihood ratio is <code>2&Delta;lnL = 41.71</code> (<code>p = 1.06&times;10<sup>-10</sup></code>).
+            <strong>Why this proxy is useful and cheap:</strong> A likelihood table swap does not observe a ribosome translating peptides in a cell; only proteomics and tRNA chemistry prove decoding directly. Yet as an evolutionary proxy, it runs on public wild DNA in minutes for pennies. When working with an uncultured insect symbiont, this cheap screen separates genuine code splits from noisy alignments before anyone spends months trying to culture the organism.
+        </p>
+
+        <h3>A Single Site Up Close: Mapping Mutations at <code>cox1</code> Position 159</h3>
+
+        <p>
+            One conserved cytochrome oxidase site (<code>cox1</code> aa 159, alignment codon <code>172</code>) shows this logic clearly. All <code>29</code> aligned non-strider fungi encode arginine using five standard codons (<code>AGA</code>, <code>AGG</code>, <code>CGC</code>, <code>CGG</code>, or <code>CGT</code>) with zero serines. Ancestral reconstruction places <code>AGA</code> (arginine) on every Blastocladiomycota ancestor (<code>MRCA FishGut + Strider</code>: <code>AGA</code> posterior <code>0.64</code>, combined arginine <code>&gt;99%</code>). Only <code>StriderFungus</code> carries <code>AGC</code>, via a single third-base flip (<code>A&rarr;C</code>), confirmed cleanly by wild ddRAD reads.
+        </p>
+        <p>
+            Testing all <code>20</code> possible amino-acid meanings for <code>AGC</code> at this single site puts arginine cleanly in first place (<code>+1.51 lnL</code> above Table 4 serine, or ~<code>4.5&times;</code> higher site likelihood). Assigning <code>AGC</code> to serine forces the model to treat that one <code>A&rarr;C</code> mutation as a forbidden protein disruption. Assigning <code>AGC</code> to arginine restores it as a silent wobble step between <code>AGA</code> and <code>AGC</code>. Across <code>15+</code> locked arginine positions like <code>cox1:172</code> and <code>cox1:438</code> (<code>+1.52 lnL</code>), those small per-site gains compound into a decisive whole-genome jump.
         </p>
 
         <figure class="figure-container">
-            <svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stepwise four-way domino cascade likelihood and AGC versus AGT split test">
-  <rect x="0" y="0" width="760" height="380" rx="8" fill="#ffffff"/>
-  <text x="16" y="24" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">A Four-Way Domino Cascade Behind the Fungal AGC-to-Arg Split</text>
-  <text x="16" y="39" font-family="Inter, sans-serif" font-size="9.0" fill="#475569">30 fungal mitogenomes (3,748 codons) on the BUSHWHACKER tree · 1D ω models free of branch saturation artifacts</text>
+            <svg viewBox="0 0 760 395" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Single-site tree reconstruction and candidate amino-acid likelihoods at cox1 site 172">
+  <rect x="0" y="0" width="760" height="395" rx="8" fill="#ffffff"/>
+  <text x="16" y="24" font-family="Inter, sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">Up Close at One Locked Site: cox1 Position 159 (Alignment Codon 172)</text>
+  <text x="16" y="39" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">29 of 29 aligned non-strider fungi encode Arginine here (0 Ser) · Only StriderFungus carries AGC (verified by ddRAD reads)</text>
 
-  <!-- Left Panel -->
-  <rect x="14" y="50" width="368" height="264" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="26" y="69" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">A. Stepwise Log-Likelihood Gain (vs Table 4)</text>
-  <text x="26" y="92" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="700" fill="#0f172a">M0: Table 4</text>
-  <text x="26" y="104" font-family="Inter, sans-serif" font-size="7.6" fill="#64748b">Standard mold mtDNA</text>
-  <rect x="132" y="82" width="210" height="18" rx="3" fill="#e2e8f0"/>
-  <rect x="132" y="82" width="4.0" height="18" rx="3" fill="#64748b"/>
-  <text x="142.0" y="94" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700" fill="#0f172a">+0.00</text>
-  <text x="26" y="136" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="700" fill="#0f172a">M1: +UUY→Leu</text>
-  <text x="26" y="148" font-family="Inter, sans-serif" font-size="7.6" fill="#64748b">TTT/TTC reassigned</text>
-  <rect x="132" y="126" width="210" height="18" rx="3" fill="#e2e8f0"/>
-  <rect x="132" y="126" width="25.0" height="18" rx="3" fill="#0284c7"/>
-  <text x="163.0" y="138" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700" fill="#0f172a">+7.73</text>
-  <text x="26" y="180" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="700" fill="#0f172a">M2: +AUY→Phe</text>
-  <text x="26" y="192" font-family="Inter, sans-serif" font-size="7.6" fill="#64748b">ATT/ATC reassigned</text>
-  <rect x="132" y="170" width="210" height="18" rx="3" fill="#e2e8f0"/>
-  <rect x="132" y="170" width="45.3" height="18" rx="3" fill="#0f766e"/>
-  <text x="183.3" y="182" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700" fill="#0f172a">+14.02</text>
-  <text x="26" y="224" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="700" fill="#0f172a">M3: +CGC→His</text>
-  <text x="26" y="236" font-family="Inter, sans-serif" font-size="7.6" fill="#64748b">CGC reassigned (3-box)</text>
-  <rect x="132" y="214" width="210" height="18" rx="3" fill="#e2e8f0"/>
-  <rect x="132" y="214" width="121.8" height="18" rx="3" fill="#d97706"/>
-  <text x="259.8" y="226" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700" fill="#0f172a">+37.69</text>
-  <text x="26" y="268" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="700" fill="#0f172a">M4: +AGC→Arg</text>
-  <text x="26" y="280" font-family="Inter, sans-serif" font-size="7.6" fill="#64748b">AGU stays Ser (4-way split)</text>
-  <rect x="132" y="258" width="210" height="18" rx="3" fill="#e2e8f0"/>
-  <rect x="132" y="258" width="189.1" height="18" rx="3" fill="#b91c1c"/>
-  <text x="279.1" y="270" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700" fill="#ffffff">+58.54</text>
-  <text x="26" y="302" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#b91c1c">Full branch refit M3→M4: ΔlnL = +20.85 (p = 1.06×10⁻¹⁰)</text>
+  <!-- Left Panel: Mutation Map on BUSHWHACKER Tree -->
+  <rect x="14" y="50" width="444" height="284" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="26" y="69" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">A. Mapped Mutations &amp; Ancestral Arg Codons (MRCA States)</text>
 
-  <!-- Right Panel -->
-  <rect x="392" y="50" width="354" height="264" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="404" y="69" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">B. Arg vs Ser Preference (ΔlnL Arg − Ser on M3)</text>
-  <text x="592" y="81" font-family="JetBrains Mono, monospace" font-size="7.4" fill="#64748b" text-anchor="middle">Ser favored &lt; 0  |  0  |  Arg favored &gt; 0</text>
-  <line x1="592" y1="86" x2="592" y2="296" stroke="#0f172a" stroke-width="1.2"/>
-  <rect x="592.0" y="94" width="77.4" height="16" rx="3" fill="#b91c1c"/>
-  <text x="404" y="104" font-family="Inter, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">Strider AGC</text>
-  <text x="404" y="116" font-family="Inter, sans-serif" font-size="7.2" fill="#64748b">Best=Arg (#2 His +5.28)</text>
-  <text x="674.4" y="106" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#b91c1c">+20.36</text>
-  <rect x="538.9" y="132" width="53.1" height="16" rx="3" fill="#0f766e"/>
-  <text x="404" y="142" font-family="Inter, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">Strider AGT</text>
-  <text x="404" y="154" font-family="Inter, sans-serif" font-size="7.2" fill="#64748b">Keeps Ser (Arg drops −13.98)</text>
-  <text x="598.0" y="144" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#0f766e">-13.98</text>
-  <rect x="565.1" y="170" width="26.9" height="16" rx="3" fill="#475569"/>
-  <text x="404" y="180" font-family="Inter, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">Blastocladiella AGC</text>
-  <text x="404" y="192" font-family="Inter, sans-serif" font-size="7.2" fill="#64748b">Control Blastoclad (keeps Ser)</text>
-  <text x="598.0" y="182" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#475569">-7.09</text>
-  <rect x="569.4" y="208" width="22.6" height="16" rx="3" fill="#475569"/>
-  <text x="404" y="218" font-family="Inter, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">FishGut AGC</text>
-  <text x="404" y="230" font-family="Inter, sans-serif" font-size="7.2" fill="#64748b">Sister Blastoclad (keeps Ser)</text>
-  <text x="598.0" y="220" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#475569">-5.95</text>
-  <rect x="580.4" y="246" width="11.6" height="16" rx="3" fill="#475569"/>
-  <text x="404" y="256" font-family="Inter, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">Stream AGC</text>
-  <text x="404" y="268" font-family="Inter, sans-serif" font-size="7.2" fill="#64748b">Wild Blastoclad (keeps Ser)</text>
-  <text x="598.0" y="258" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#475569">-3.06</text>
-  <text x="404" y="302" font-family="Inter, sans-serif" font-size="7.6" fill="#475569">On M3, AGC prefers Arg over #2 His by +15.08 nats; AGU stays Ser.</text>
+  <!-- Outgroup root spine -->
+  <line x1="28" y1="196" x2="54" y2="196" stroke="#475569" stroke-width="1.8"/>
+  <line x1="54" y1="100" x2="54" y2="196" stroke="#475569" stroke-width="1.6"/>
+  <line x1="54" y1="100" x2="108" y2="100" stroke="#475569" stroke-width="1.6"/>
+  <text x="114" y="98" font-family="Inter, sans-serif" font-size="8.2" font-weight="600" fill="#334155">Ascomycota, Chytrids &amp; Mucoromycota (24/24)</text>
+  <text x="114" y="110" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#0f766e">AGA / CGG / CGT ⇒ Arg (100% conserved, 0 Ser)</text>
+
+  <!-- Blastocladiomycota MRCA (box stays cleanly to the left of vertical line x=104) -->
+  <line x1="54" y1="196" x2="104" y2="196" stroke="#0f766e" stroke-width="2.0"/>
+  <circle cx="104" cy="196" r="4" fill="#0f766e"/>
+  <rect x="20" y="206" width="78" height="26" rx="4" fill="#ecfdf5" stroke="#0f766e" stroke-width="0.9"/>
+  <text x="59" y="217" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e" text-anchor="middle">MRCA Blastoclad</text>
+  <text x="59" y="227" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a" text-anchor="middle">AGA⇒Arg (.48)</text>
+
+  <line x1="104" y1="142" x2="104" y2="236" stroke="#0f766e" stroke-width="1.8"/>
+  <!-- Allomyces & Blastocladiella -->
+  <line x1="104" y1="142" x2="152" y2="142" stroke="#0f766e" stroke-width="1.6"/>
+  <line x1="152" y1="130" x2="152" y2="154" stroke="#0f766e" stroke-width="1.6"/>
+  <line x1="152" y1="130" x2="212" y2="130" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="182" y="126" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f766e" text-anchor="middle">A→G (3rd)</text>
+  <text x="218" y="133" font-family="Inter, sans-serif" font-size="8.0" fill="#0f172a"><tspan font-weight="700">Allomyces:</tspan> AGG ⇒ <tspan fill="#0f766e" font-weight="700">Arg</tspan></text>
+
+  <line x1="152" y1="154" x2="212" y2="154" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="182" y="150" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f766e" text-anchor="middle">A→C, A→G</text>
+  <text x="218" y="157" font-family="Inter, sans-serif" font-size="8.0" fill="#0f172a"><tspan font-weight="700">Blastocladiella:</tspan> CGG ⇒ <tspan fill="#0f766e" font-weight="700">Arg</tspan></text>
+
+  <!-- Stream clade -->
+  <line x1="104" y1="236" x2="174" y2="236" stroke="#0f766e" stroke-width="2.0"/>
+  <circle cx="174" cy="236" r="3.8" fill="#0f766e"/>
+  <text x="168" y="250" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f766e" text-anchor="end">AGA⇒Arg (.39)</text>
+
+  <line x1="174" y1="184" x2="174" y2="274" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="174" y1="184" x2="246" y2="184" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="210" y="180" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f766e" text-anchor="middle">AG→CG (1,3)</text>
+  <text x="252" y="187" font-family="Inter, sans-serif" font-size="8.0" fill="#0f172a"><tspan font-weight="700">StreamFungus:</tspan> CGC ⇒ <tspan fill="#0f766e" font-weight="700">Arg</tspan></text>
+
+  <!-- MRCA FishGut + Strider (badge placed cleanly left of vertical line x=240 at y=282) -->
+  <line x1="174" y1="274" x2="240" y2="274" stroke="#b91c1c" stroke-width="2.0"/>
+  <circle cx="240" cy="274" r="4.2" fill="#b91c1c"/>
+  <rect x="112" y="284" width="120" height="27" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="0.9"/>
+  <text x="172" y="295" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#b91c1c" text-anchor="middle">MRCA(Fish, Strider)</text>
+  <text x="172" y="306" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a" text-anchor="middle">AGA⇒Arg (p=0.64, &gt;99% R)</text>
+
+  <line x1="240" y1="226" x2="240" y2="296" stroke="#b91c1c" stroke-width="2.0"/>
+  <line x1="240" y1="226" x2="294" y2="226" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="300" y="229" font-family="Inter, sans-serif" font-size="8.1" fill="#0f172a"><tspan font-weight="700">FishGutFungus:</tspan> AGA ⇒ <tspan fill="#0f766e" font-weight="700">Arg</tspan></text>
+
+  <!-- Strider branch -->
+  <line x1="240" y1="296" x2="294" y2="296" stroke="#b91c1c" stroke-width="2.6"/>
+  <text x="267" y="290" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#b91c1c" text-anchor="middle">A→C</text>
+  <rect x="294" y="274" width="154" height="44" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.3"/>
+  <text x="302" y="289" font-family="JetBrains Mono, monospace" font-size="8.1" font-weight="700" fill="#b91c1c">StriderFungus: AGC</text>
+  <text x="302" y="301" font-family="Inter, sans-serif" font-size="7.4" fill="#64748b">Table 4: Ser (nonsyn break)</text>
+  <text x="302" y="312" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#0f766e">Code C : Arg (silent wobble!)</text>
+
+  <!-- Right Panel: Ranked Candidate AAs at cox1:172 -->
+  <rect x="468" y="50" width="278" height="284" rx="7" fill="#eff6ff" stroke="#1e40af" stroke-width="1"/>
+  <text x="478" y="69" font-family="Inter, sans-serif" font-size="9.8" font-weight="700" fill="#0f172a">B. Site ΔlnL for Candidate AGC ⇒ AA</text>
+  <text x="612" y="81" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#475569" text-anchor="middle">vs Table 4 Ser (0.00)</text>
+  <line x1="612" y1="88" x2="612" y2="296" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="612.0" y="97" width="84.6" height="12" rx="2" fill="#b91c1c"/>
+  <text x="478" y="106" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#0f172a">Arg (R)</text>
+  <text x="701.6" y="106" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#b91c1c">+1.51</text>
+  <rect x="612.0" y="119" width="17.9" height="12" rx="2" fill="#d97706"/>
+  <text x="478" y="128" font-family="Inter, sans-serif" font-size="7.8" font-weight="500" fill="#0f172a">His (H)</text>
+  <text x="634.9" y="128" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#d97706">+0.32</text>
+  <rect x="612.0" y="141" width="0.6" height="12" rx="2" fill="#64748b"/>
+  <text x="478" y="150" font-family="Inter, sans-serif" font-size="7.8" font-weight="500" fill="#0f172a">Ala / Asp / Lys (×12)</text>
+  <text x="617.6" y="150" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#64748b">+0.01</text>
+  <circle cx="612" cy="169" r="3.5" fill="#0f766e"/>
+  <text x="478" y="172" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#0f172a">Ser (S · Table 4)</text>
+  <text x="617.0" y="172" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#0f766e">+0.00</text>
+  <rect x="598.6" y="185" width="13.4" height="12" rx="2" fill="#475569"/>
+  <text x="478" y="194" font-family="Inter, sans-serif" font-size="7.8" font-weight="500" fill="#0f172a">Gly (G)</text>
+  <text x="618.0" y="194" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#475569">-0.24</text>
+  <rect x="586.2" y="207" width="25.8" height="12" rx="2" fill="#475569"/>
+  <text x="478" y="216" font-family="Inter, sans-serif" font-size="7.8" font-weight="500" fill="#0f172a">Cys (C)</text>
+  <text x="618.0" y="216" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#475569">-0.46</text>
+  <rect x="584.0" y="229" width="28.0" height="12" rx="2" fill="#475569"/>
+  <text x="478" y="238" font-family="Inter, sans-serif" font-size="7.8" font-weight="500" fill="#0f172a">Asn (N)</text>
+  <text x="618.0" y="238" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#475569">-0.50</text>
+  <rect x="580.1" y="251" width="31.9" height="12" rx="2" fill="#475569"/>
+  <text x="478" y="260" font-family="Inter, sans-serif" font-size="7.8" font-weight="500" fill="#0f172a">Thr (T)</text>
+  <text x="618.0" y="260" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#475569">-0.57</text>
+  <rect x="578.4" y="273" width="33.6" height="12" rx="2" fill="#475569"/>
+  <text x="478" y="282" font-family="Inter, sans-serif" font-size="7.8" font-weight="500" fill="#0f172a">Phe (F)</text>
+  <text x="618.0" y="282" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="700" fill="#475569">-0.60</text>
+  <text x="478" y="311" font-family="Inter, sans-serif" font-size="7.5" fill="#1e3a8a">Arg (+1.51) is 4.5× more likely than Ser at this</text>
+  <text x="478" y="323" font-family="Inter, sans-serif" font-size="7.5" fill="#1e3a8a">one site; 15+ such sites add to +20.85 lnL total.</text>
 
   <!-- Bottom Banner -->
-  <rect x="14" y="324" width="732" height="44" rx="6" fill="#0f172a"/>
-  <text x="26" y="343" font-family="Inter, sans-serif" font-size="9.4" font-weight="700" fill="#ffffff">Takeaway: CGC Emptied to Histidine (+23.67 lnL), Opening Arg Capture Specifically at AGC (+20.85 lnL)</text>
-  <text x="26" y="358" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#93c5fd">UUY→Leu (+7.73) and AUY→Phe (+6.29) rewired hydrophobic boxes first; all three non-strider controls reject AGC→Arg.</text>
+  <rect x="14" y="344" width="732" height="42" rx="6" fill="#0f172a"/>
+  <text x="26" y="362" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" fill="#ffffff">Single 3rd-Base Flip (AGA → AGC): Costly Mistake Under Table 4, Silent Synonymous Flip Under Code C</text>
+  <text x="26" y="376" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#93c5fd">cox1:172 FEL purifying p = 0.016 (ω_bg ≈ 0.05) · Identical pattern repeats at cox1:438 (+1.52 lnL), cob:70, and nad1:42.</text>
 </svg>
             <figcaption class="figure-caption">
-                <strong>Figure 2 | Stepwise likelihood cascade and the 16-box <code>NNY</code> split-codon scan.</strong> (A) Four sequential code reassignments raise tree log-likelihood monotonically by <code>+58.54</code> units over Table 4. (B) Scanning individual two-codon boxes on <code>M3</code> shows <code>AGC</code> strongly favors arginine (<code>+20.36</code> over serine; margin <code>+15.08</code> over second-best histidine), whereas <code>AGT</code> and all three Blastoclad control fungi favor serine over arginine.
+                <strong>Figure 2 | Single-site evolutionary mapping and candidate decoding at <code>cox1</code> position 159 (codon 172).</strong> (A) Across the <code>BUSHWHACKER</code> tree, <code>29/29</code> other fungi use standard arginine codons and the ancestor of <code>FishGutFungus</code> and <code>StriderFungus</code> carried <code>AGA</code> (<code>Arg</code>). One <code>A&rarr;C</code> change creates <code>AGC</code> in <code>StriderFungus</code>. (B) Scoring all <code>20</code> candidate meanings at this lone site shows <code>AGC &rArr; Arg</code> wins cleanly (<code>+1.51 lnL</code>, <code>4.5&times;</code> over Table 4 serine).
+            </figcaption>
+        </figure>
+
+        <h3>The Four-Way Domino Cascade and Deliberate Codon-Breakage Null Test</h3>
+
+        <p>
+            Testing translation tables across the full mitogenome uncovers four sequential shifts on the <code>StriderFungus</code> branch. Relative to Mold-Protozoan Table 4 (<code>M0</code>), reassigning <code>UUY &rarr; Leu</code> adds <code>+7.73 lnL</code> (<code>M1</code>), and <code>AUY &rarr; Phe</code> adds <code>+6.29 lnL</code> (<code>M2</code>, leaving <code>AUA = Ile</code>). Next, <code>CGC</code>—the lone remaining <code>CGN</code> codon—reads <code>100%</code> as conserved histidine (<code>10/10</code> aligned sites, <code>249</code> RefSeq histidines vs <code>0</code> arginines), surging by <code>+23.67 lnL</code> (<code>M3</code>). Only on top of <code>M3</code> does splitting <code>AGC &rarr; Arg</code> while keeping <code>AGU = Ser</code> unlock the final <code>+20.85 lnL</code> leap (<code>M4</code> total <code>+58.54 lnL</code>; full branch refit <code>p = 1.06&times;10<sup>-10</sup></code>).
+        </p>
+        <p>
+            To verify that this gain is not an artifact of tweaking codon labels freely, I ran a deliberate breakage null test on <code>M4</code>. If the model just rewards arbitrary code swaps, breaking normal codons on purpose should raise the score too. Instead, breaking canonical codons crashes tree fit across the board: breaking glycine <code>GGT &rarr; Arg</code> drops <code>-28.27 lnL</code>, proline <code>CCT &rarr; Arg</code> drops <code>-26.56</code>, and arginine <code>AGA &rarr; Ser</code> drops <code>-19.73</code>. Crucially, breaking <code>AGU</code>&rsquo;s sister codon <code>AGT &rarr; Arg</code> plunges <code>-17.38 lnL</code> in the opposite direction of <code>AGC</code> (<code>+20.85</code>). One minor outlier (<code>GAT: Asp &rarr; Arg = +2.19</code>) sets an honest ceiling for background noise—ten times smaller than either <code>CGC</code> or <code>AGC</code>.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stepwise four-way domino cascade and deliberate codon-breakage null control">
+  <rect x="0" y="0" width="760" height="390" rx="8" fill="#ffffff"/>
+  <text x="16" y="24" font-family="Inter, sans-serif" font-size="12.8" font-weight="700" fill="#0f172a">Real Code Gains (+58.54 lnL) vs Breaking Canonical Codons on Purpose (Down to −28.27)</text>
+  <text x="16" y="39" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">30 fungal mitogenomes (3,748 codons) on the BUSHWHACKER tree · Only the true translation table avoids costly nonsense penalties</text>
+
+  <!-- Left Panel -->
+  <rect x="14" y="50" width="344" height="274" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="26" y="69" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">A. Stepwise 4-Way Cascade (vs Table 4)</text>
+  <text x="26" y="94" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#0f172a">M0: Table 4</text>
+  <text x="26" y="106" font-family="Inter, sans-serif" font-size="7.4" fill="#64748b">Standard mold mtDNA</text>
+  <rect x="130" y="84" width="195" height="18" rx="3" fill="#e2e8f0"/>
+  <rect x="130" y="84" width="4.0" height="18" rx="3" fill="#64748b"/>
+  <text x="140.0" y="96" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#0f172a">+0.00</text>
+  <text x="26" y="138" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#0f172a">M1: +UUY→Leu</text>
+  <text x="26" y="150" font-family="Inter, sans-serif" font-size="7.4" fill="#64748b">TTT/TTC reassigned</text>
+  <rect x="130" y="128" width="195" height="18" rx="3" fill="#e2e8f0"/>
+  <rect x="130" y="128" width="23.2" height="18" rx="3" fill="#0284c7"/>
+  <text x="159.2" y="140" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#0f172a">+7.73</text>
+  <text x="26" y="182" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#0f172a">M2: +AUY→Phe</text>
+  <text x="26" y="194" font-family="Inter, sans-serif" font-size="7.4" fill="#64748b">ATT/ATC reassigned</text>
+  <rect x="130" y="172" width="195" height="18" rx="3" fill="#e2e8f0"/>
+  <rect x="130" y="172" width="42.1" height="18" rx="3" fill="#0f766e"/>
+  <text x="178.1" y="184" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#0f172a">+14.02</text>
+  <text x="26" y="226" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#0f172a">M3: +CGC→His</text>
+  <text x="26" y="238" font-family="Inter, sans-serif" font-size="7.4" fill="#64748b">CGC reassigned (3-box)</text>
+  <rect x="130" y="216" width="195" height="18" rx="3" fill="#e2e8f0"/>
+  <rect x="130" y="216" width="113.1" height="18" rx="3" fill="#d97706"/>
+  <text x="249.1" y="228" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#0f172a">+37.69</text>
+  <text x="26" y="270" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#0f172a">M4: +AGC→Arg</text>
+  <text x="26" y="282" font-family="Inter, sans-serif" font-size="7.4" fill="#64748b">AGU stays Ser (4-way)</text>
+  <rect x="130" y="260" width="195" height="18" rx="3" fill="#e2e8f0"/>
+  <rect x="130" y="260" width="175.6" height="18" rx="3" fill="#b91c1c"/>
+  <text x="265.6" y="272" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#ffffff">+58.54</text>
+  <text x="26" y="311" font-family="JetBrains Mono, monospace" font-size="7.6" fill="#b91c1c">Full refit M3→M4: ΔlnL = +20.85 (p = 1.06×10⁻¹⁰)</text>
+
+  <!-- Right Panel -->
+  <rect x="368" y="50" width="378" height="274" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="380" y="69" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">B. Deliberate Codon-Breakage Null Control (ΔlnL)</text>
+  <text x="626" y="81" font-family="JetBrains Mono, monospace" font-size="7.3" fill="#64748b" text-anchor="middle">Worse fit &lt; 0  |  0  |  Better &gt; 0</text>
+  <line x1="626" y1="86" x2="626" y2="300" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="626.0" y="92" width="74.0" height="13" rx="2.5" fill="#0f766e"/>
+  <text x="380" y="102" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#0f172a">AGC: S→R (Real Split)</text>
+  <text x="705.0" y="102" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#0f766e">+20.85</text>
+  <rect x="623.0" y="114" width="3.0" height="13" rx="2.5" fill="#64748b"/>
+  <text x="380" y="124" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="500" fill="#0f172a">GCC: A→R (Break Ala)</text>
+  <text x="631.0" y="124" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#64748b">-0.75</text>
+  <rect x="601.9" y="136" width="24.1" height="13" rx="2.5" fill="#64748b"/>
+  <text x="380" y="146" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="500" fill="#0f172a">TGG: W→R (Break Trp)</text>
+  <text x="631.0" y="146" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#64748b">-6.80</text>
+  <rect x="595.0" y="158" width="31.0" height="13" rx="2.5" fill="#64748b"/>
+  <text x="380" y="168" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="500" fill="#0f172a">AGG: R→S (Break Arg)</text>
+  <text x="631.0" y="168" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#64748b">-8.74</text>
+  <rect x="564.3" y="180" width="61.7" height="13" rx="2.5" fill="#b91c1c"/>
+  <text x="380" y="190" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#0f172a">AGT: S→R (Same-Box)</text>
+  <text x="631.0" y="190" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#b91c1c">-17.38</text>
+  <rect x="556.0" y="202" width="70.0" height="13" rx="2.5" fill="#b91c1c"/>
+  <text x="380" y="212" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#0f172a">AGA: R→S (Break Arg)</text>
+  <text x="631.0" y="212" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#b91c1c">-19.73</text>
+  <rect x="555.0" y="224" width="71.0" height="13" rx="2.5" fill="#b91c1c"/>
+  <text x="380" y="234" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#0f172a">CAC: H→R (Break His)</text>
+  <text x="631.0" y="234" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#b91c1c">-19.99</text>
+  <rect x="531.7" y="246" width="94.3" height="13" rx="2.5" fill="#b91c1c"/>
+  <text x="380" y="256" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#0f172a">CCT: P→R (Break Pro)</text>
+  <text x="631.0" y="256" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#b91c1c">-26.56</text>
+  <rect x="525.6" y="268" width="100.4" height="13" rx="2.5" fill="#b91c1c"/>
+  <text x="380" y="278" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#0f172a">GGT: G→R (Break Gly)</text>
+  <text x="631.0" y="278" font-family="JetBrains Mono, monospace" font-size="7.9" font-weight="700" fill="#b91c1c">-28.27</text>
+  <text x="380" y="313" font-family="Inter, sans-serif" font-size="7.5" fill="#475569">Also tested: TAT −25.95, CAT −12.41, ATG 0.00, GAT +2.19 noise ceiling.</text>
+
+  <!-- Bottom Banner -->
+  <rect x="14" y="334" width="732" height="44" rx="6" fill="#0f172a"/>
+  <text x="26" y="353" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" fill="#ffffff">Null Check Passes: Breaking Canonical Codons Crashes Fit While Reassigning AGC→Arg Gains +20.85 lnL</text>
+  <text x="26" y="368" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#93c5fd">Breaking partner AGT (Ser→Arg) drops −17.38 lnL; cheap DNA proxy pinpoints code shifts before bench assays.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Four-way code cascade gains versus the deliberate codon-breakage null control.</strong> (A) Adding each true shift raises model fit monotonically by <code>+58.54 lnL</code> above Table 4. (B) Deliberately assigning wrong amino acids to well-behaved canonical codons crashes likelihood down to <code>-28.27 lnL</code>, proving the likelihood gain is specific to genuine code shifts.
             </figcaption>
         </figure>
 
@@ -544,7 +679,7 @@
                     <th style="width: 26%;">Code Rule on Strider Branch</th>
                     <th style="width: 15%;">Tree lnL</th>
                     <th style="width: 12%;">&Delta;lnL vs M0</th>
-                    <th style="width: 28%;">Downstream Biological Effect</th>
+                    <th style="width: 28%;">Null Break Controls &amp; Biological Effect</th>
                 </tr>
             </thead>
             <tbody>
@@ -553,11 +688,12 @@
 <tr><td><strong>M2</strong> · +AUY &rarr; Phe</td><td><code>ATT</code>, <code>ATC</code> read as phenylalanine (<code>70/107</code> RefSeq Phe)</td><td><code>-156,679.08</code></td><td><code>+14.02</code></td><td>Separates <code>AUY</code> from <code>AUA</code> (remains Ile <code>48/80</code>)</td></tr>
 <tr><td><strong>M3</strong> · +CGC &rarr; His (Code B)</td><td><code>CGC</code> read as histidine (<code>10/10</code> RefSeq His, <code>9/10</code> FEL)</td><td><code>-156,655.41</code></td><td><code>+37.69</code></td><td>Empties <code>CGC</code> from arginine; cuts <code>cox1/nad1</code> noise</td></tr>
 <tr><td><strong>M4</strong> · +AGC &rarr; Arg (Code C)</td><td><code>AGC</code> read as arginine while <code>AGU</code> stays serine</td><td><code>-156,634.56</code></td><td><code>+58.54</code></td><td>Full branch refit M3&rarr;M4 gains <code>+20.85 lnL</code> (<code>p=1.06&times;10<sup>-10</sup></code>); <code>2,068</code> purifying sites (<code>+37</code>)</td></tr>
+                <tr><td><strong>Null Break</strong> (<code>12</code> controls)</td><td>Break canonical codons on <code>M4</code> (<code>AGT&rarr;R</code>, <code>AGA&rarr;S</code>, <code>GGT&rarr;R</code>, <code>CCT&rarr;R</code>, <code>CAC&rarr;R</code>)</td><td><code>-156,662.83</code> (worst)</td><td><code>-28.27</code> vs <code>M4</code></td><td>Sharp drop on <code>9/12</code> swaps (<code>AGT: -17.38</code>, <code>AGA: -19.73</code>); <code>ATG: 0.00</code>, <code>GAT: +2.19</code> noise cap</td></tr>
             </tbody>
         </table>
 
         <p>
-            There is one clear caveat in the <code>16</code>-box single-codon scan on <code>M3</code>. Flipping just half of a shifted hydrophobic box (<code>TTC &rarr; F</code> with <code>TTT = L</code>, or <code>ATC &rarr; L</code> with <code>ATT = F</code>) still raises likelihood locally. Hydrophobic helices freely mix <code>L</code>, <code>I</code>, and <code>F</code> along deep mitochondrial branches (<code>ATT</code> matches <code>54 Phe</code> and <code>18 Leu</code>; <code>ATC</code> matches <code>16 Phe</code> and <code>12 Leu</code>). By contrast, arginine vs serine at <code>AGC</code> vs <code>AGT</code> is unambiguous. <code>AGC</code> beats serine by <code>+20.36 nats</code> and leads second-best histidine (<code>+5.28</code>) by <code>+15.08 nats</code>. Meanwhile <code>AGT</code> rejects arginine by <code>-13.98 nats</code>.
+            Note one caveat when flipping single codons inside already-shifted hydrophobic boxes (<code>UUY</code> or <code>AUY</code>) alone. Because hydrophobic helices tolerate frequent swaps among <code>L</code>, <code>I</code>, and <code>F</code> along deep mitochondrial branches (<code>ATT</code> aligns to <code>54 Phe</code> and <code>18 Leu</code>; <code>ATC</code> aligns to <code>16 Phe</code> and <code>12 Leu</code>), splitting one member of those pairs looks ambiguous in isolation. By contrast, arginine versus serine at <code>AGC</code> vs <code>AGT</code> is stark: <code>AGC</code> wins as arginine by <code>+20.36 nats</code> above serine and leads runner-up histidine (<code>+5.28</code>) by <code>+15.08 nats</code>, while <code>AGT</code> rejects arginine by <code>-13.98 nats</code>. All three control Blastoclad fungi likewise reject <code>AGC &rarr; Arg</code>.
         </p>
 
         <h2>3. Fixing the Genetic Code Rescues Selection Inference</h2>
@@ -653,7 +789,7 @@
   <text x="26" y="350" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#93c5fd">Code A: -155,083.72 → Code C: -155,042.34 (single tree +48.46 lnL) · False relaxation disappears once codons decode cleanly.</text>
 </svg>
             <figcaption class="figure-caption">
-                <strong>Figure 3 | Comparing selection metrics across Code A, Code B, and Code C.</strong> (A) Using Table 4 tricks <code>WALRUS</code> into calling false selection relaxation in <code>cox1</code> and <code>nad1</code> (and marginal <code>RELAX</code> signal in <code>cob</code>), all of which vanish once Code C decodes shifted codons properly; true biological stress remains strong in <code>nad4</code>, <code>nad5</code>, and <code>cox3</code>. (B) Code C rescues <code>+37</code> purifying sites across the seven core genes and boosts <code>OHMIC</code> network likelihood by <code>+41.38</code> units.
+                <strong>Figure 4 | Comparing selection metrics across Code A, Code B, and Code C.</strong> (A) Using Table 4 tricks <code>WALRUS</code> into calling false selection relaxation in <code>cox1</code> and <code>nad1</code> (and marginal <code>RELAX</code> signal in <code>cob</code>), all of which vanish once Code C decodes shifted codons properly; true biological stress remains strong in <code>nad4</code>, <code>nad5</code>, and <code>cox3</code>. (B) Code C rescues <code>+37</code> purifying sites across the seven core genes and boosts <code>OHMIC</code> network likelihood by <code>+41.38</code> units.
             </figcaption>
         </figure>
 
@@ -731,7 +867,7 @@
   <text x="26" y="310" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#93c5fd">Strong purifying selection at FEL (α &gt; β) proves reassigned AGC (12/19) and CGC (9/10) act as constrained core residues.</text>
 </svg>
             <figcaption class="figure-caption">
-                <strong>Figure 4 | Fungal RefSeq conservation and site-level <code>FEL</code> selection under Code C.</strong> <code>CGC</code> acts as a locked histidine codon (<code>249:0</code> His:Arg; <code>90%</code> FEL purifying at <code>p &le; 0.05</code>), <code>AGC</code> acts as a conserved arginine codon (<code>348:2</code> Arg:Ser; <code>63%</code> FEL purifying), and <code>AGT</code> preserves canonical serine chemistry (<code>528:28</code> Ser:Arg).
+                <strong>Figure 5 | Fungal RefSeq conservation and site-level <code>FEL</code> selection under Code C.</strong> <code>CGC</code> acts as a locked histidine codon (<code>249:0</code> His:Arg; <code>90%</code> FEL purifying at <code>p &le; 0.05</code>), <code>AGC</code> acts as a conserved arginine codon (<code>348:2</code> Arg:Ser; <code>63%</code> FEL purifying), and <code>AGT</code> preserves canonical serine chemistry (<code>528:28</code> Ser:Arg).
             </figcaption>
         </figure>
 
