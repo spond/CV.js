@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolution Is Nature&rsquo;s Lab: An At-a-Glance Scorecard of Claude Conjectures Audits | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Evolution Is Nature's Lab: Auditing Claude Conjectures">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-18-claude-conjectures-scorecard.html">
+    <meta name="twitter:description" content="Master hub &amp; scorecard for five completed evolutionary audits (#252, #14, #25 + sharks, #292, #66) using SQUINT, BUSHWHACKER, WALRUS, HyPhy 3, and gnomAD v4.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjectures_scorecard_card.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="Evolution Is Nature's Lab: An At-a-Glance Scorecard of Claude Conjectures Audits">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-18-claude-conjectures-scorecard.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjectures_scorecard_card.png">
+    <meta property="og:description" content="Rapid evolutionary triage of AI-generated biological hypotheses using comparative genomics, natural knockouts, and HyPhy 3 selection models.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #64748b;">
+                    Master Hub &middot; 5 Completed Audits
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 18, 2026 &middot; Master Series Hub &middot; SQUINT &times; BUSHWHACKER &times; WALRUS &times; HyPhy 3</div>
+        <h1 class="post-title">Evolution Is Nature&rsquo;s Lab: An At-a-Glance Scorecard of Claude Conjectures Audits</h1>
+        <p class="lead">
+            When Anthropic published its <em>Claude Conjectures</em> list, many debated whether frontier AI models make rookie genomics mistakes or spot real biology. Rather than guessing, I paired local AI agents with my own software stack: <code>SQUINT</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3</code>, and <code>gnomAD v4</code>. Evolution already ran millions of natural knockouts and mutation scans across living species. This hub indexes and summarizes all five completed audits.
+        </p>
+
+        <div class="pill-row">
+            <a href="https://conjectures.claude.com/genome-gazing" target="_blank" rel="noopener" class="link-pill link-pill-primary">Claude Conjectures Index</a>
+            <a href="2026-12-17-pd1-loss-conjecture-252.html" class="link-pill">#252 PD-1 Loss</a>
+            <a href="2026-12-17-jerboa-gammadelta-conjecture-14.html" class="link-pill">#14 Jerboa &gamma;&delta;</a>
+            <a href="2026-12-18-linc03112-microprotein-conjecture-25.html" class="link-pill">#25 LINC03112</a>
+            <a href="2026-12-18-erfad-foxred2-brominase-conjecture-292.html" class="link-pill">#292 ERFAD</a>
+            <a href="2026-12-18-fungal-mito-agu-agc-code-conjecture-66.html" class="link-pill">#66 Fungal Code</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Core Takeaway (Updated Through Problem #5)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Scope note:</strong> None of these rapid audits ran new wet-lab assays, mass spectrometry, or animal work. Each stress-tests published claims strictly against natural variation across hundreds of genomes, fungal reads, and human exomes.</li>
+                <li><strong>Zero rookie failures so far:</strong> Across all five finished problems (<code>#252</code>, <code>#14</code>, <code>#25</code>, <code>#292</code>, <code>#66</code>), the core computational claims held up cleanly under independent tools.</li>
+                <li><strong>Every audit went further conceptually:</strong> Pathway neighborhoods revealed pre-loss viral-sensor rewiring (<code>#252</code>) and a stepwise <code>BLK</code> kinase trail (<code>#14</code>). Selection rate models uncovered a <code>PAR1</code> GC trap plus ~<code>450 Myr</code> ray/shark conservation (<code>#25</code>), intact mouse brominase pockets (<code>#292</code>), and a four-way fungal code cascade (<code>#66</code>).</li>
+            </ul>
+        </div>
+
+        <h2>1. The Completed Five-Problem Scorecard</h2>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="At-a-Glance Scorecard of Claude Conjectures Audits">
+  <rect x="0" y="0" width="760" height="390" rx="8" fill="#ffffff"/>
+  <text x="16" y="24" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Claude Conjectures Audit Scorecard: Evolution Is Nature’s Lab — Use It</text>
+  <text x="16" y="39" font-family="Inter, sans-serif" font-size="9.2" fill="#475569">Rapid empirical triage across 5 completed conjectures using SQUINT, BUSHWHACKER, WALRUS, HyPhy 3, and gnomAD v4</text>
+
+  <rect x="14" y="48" width="732" height="19" rx="4" fill="#0f172a"/>
+  <text x="27" y="61" font-family="Inter, sans-serif" font-size="8.1" font-weight="700" fill="#ffffff">ID</text>
+  <text x="72" y="61" font-family="Inter, sans-serif" font-size="8.1" font-weight="700" fill="#ffffff">Conjecture &amp; Test Stack</text>
+  <text x="354" y="61" font-family="Inter, sans-serif" font-size="8.1" font-weight="700" fill="#ffffff" text-anchor="middle">Empirical Verdict</text>
+  <text x="432" y="61" font-family="Inter, sans-serif" font-size="8.1" font-weight="700" fill="#ffffff">Decisive Evolutionary Evidence</text>
+
+  <rect x="14" y="62" width="732" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
+  <rect x="14" y="62" width="5" height="48" rx="2.5" fill="#0f766e"/>
+  <text x="27" y="79" font-family="JetBrains Mono, monospace" font-size="11.0" font-weight="700" fill="#0f766e">#252</text>
+  <text x="27" y="94" font-family="Inter, sans-serif" font-size="7.6" fill="#64748b">Prob #1</text>
+  <text x="72" y="78" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">PD-1 Checkpoint Loss</text>
+  <text x="72" y="92" font-family="Inter, sans-serif" font-size="7.9" fill="#475569">Mammal Immunity · 824 TOGA2 + RELAX</text>
+  <rect x="288" y="70" width="132" height="22" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="354" y="84" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#0f766e" text-anchor="middle">CONFIRMED + REWIRED</text>
+  <text x="432" y="77" font-family="Inter, sans-serif" font-size="8.1" fill="#0f172a">5/5 pangolins &amp; 2 jerboas lost PD-1; cousins tighten (K=1.27);</text>
+  <text x="432" y="91" font-family="Inter, sans-serif" font-size="8.1" fill="#334155">opposite sensor paths (MDA5/cGAS vs CTLA4)</text>
+  <rect x="14" y="116" width="732" height="48" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
+  <rect x="14" y="116" width="5" height="48" rx="2.5" fill="#0f766e"/>
+  <text x="27" y="133" font-family="JetBrains Mono, monospace" font-size="11.0" font-weight="700" fill="#0f766e">#14</text>
+  <text x="27" y="148" font-family="Inter, sans-serif" font-size="7.6" fill="#64748b">Prob #2</text>
+  <text x="72" y="132" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">Jerboa γδ T-Cell Loss</text>
+  <text x="72" y="146" font-family="Inter, sans-serif" font-size="7.9" fill="#475569">Mammal Immunity · 824 TOGA2 + VGP Zapus</text>
+  <rect x="288" y="124" width="132" height="22" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="354" y="138" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#0f766e" text-anchor="middle">CONFIRMED + REFINED</text>
+  <text x="432" y="131" font-family="Inter, sans-serif" font-size="8.1" fill="#0f172a">4/5 jerboas dropped TRDD/J/V/G before PD-1 loss; kinase BLK</text>
+  <text x="432" y="145" font-family="Inter, sans-serif" font-size="8.1" fill="#334155">relaxes across 855 taxa (K=0.43, p=0.00047)</text>
+  <rect x="14" y="170" width="732" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
+  <rect x="14" y="170" width="5" height="48" rx="2.5" fill="#1e40af"/>
+  <text x="27" y="187" font-family="JetBrains Mono, monospace" font-size="11.0" font-weight="700" fill="#1e40af">#25</text>
+  <text x="27" y="202" font-family="Inter, sans-serif" font-size="7.6" fill="#64748b">Prob #3</text>
+  <text x="72" y="186" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">LINC03112 Microprotein</text>
+  <text x="72" y="200" font-family="Inter, sans-serif" font-size="7.9" fill="#475569">PAR1 + Sharks · 230 Mammals + 3 Chondrichthyes</text>
+  <rect x="288" y="178" width="132" height="22" rx="4" fill="#eff6ff" stroke="#1e40af" stroke-width="1"/>
+  <text x="354" y="192" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#1e40af" text-anchor="middle">CONFIRMED + SOLVED</text>
+  <text x="432" y="185" font-family="Inter, sans-serif" font-size="8.1" fill="#0f172a">57× faster silent drift (33/42 FEL); PAR1 GC3=93% solved (K=50.0);</text>
+  <text x="432" y="199" font-family="Inter, sans-serif" font-size="8.1" fill="#334155">42/42 identical in blonde ray; 41/42 in sharks (~450 Myr, @Tom33536)</text>
+  <rect x="14" y="224" width="732" height="48" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
+  <rect x="14" y="224" width="5" height="48" rx="2.5" fill="#d97706"/>
+  <text x="27" y="241" font-family="JetBrains Mono, monospace" font-size="11.0" font-weight="700" fill="#d97706">#292</text>
+  <text x="27" y="256" font-family="Inter, sans-serif" font-size="7.6" fill="#64748b">Prob #4</text>
+  <text x="72" y="240" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">ERFAD Tryptophan Brominase</text>
+  <text x="72" y="254" font-family="Inter, sans-serif" font-size="7.9" fill="#475569">Human ER · 824 TOGA2 + FEL + gnomAD</text>
+  <rect x="288" y="232" width="132" height="22" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
+  <text x="354" y="246" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#d97706" text-anchor="middle">POCKET LOCKED · OPEN</text>
+  <text x="432" y="239" font-family="Inter, sans-serif" font-size="8.1" fill="#0f172a">All 5 GWAS anchors purifying (p≤0.038) inside DarH/OroF pocket;</text>
+  <text x="432" y="253" font-family="Inter, sans-serif" font-size="8.1" fill="#334155">mice keep FOXRED2/TXNDC16/NPB (no gene loss)</text>
+  <rect x="14" y="278" width="732" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
+  <rect x="14" y="278" width="5" height="48" rx="2.5" fill="#0f766e"/>
+  <text x="27" y="295" font-family="JetBrains Mono, monospace" font-size="11.0" font-weight="700" fill="#0f766e">#66</text>
+  <text x="27" y="310" font-family="Inter, sans-serif" font-size="7.6" fill="#64748b">Prob #5</text>
+  <text x="72" y="294" font-family="Inter, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">Fungal mtDNA AGU vs AGC</text>
+  <text x="72" y="308" font-family="Inter, sans-serif" font-size="7.9" fill="#475569">Fungal Code · SQUINT + BUSHWHACKER + HyPhy 3</text>
+  <rect x="288" y="286" width="132" height="22" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="354" y="300" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#0f766e" text-anchor="middle">CONFIRMED + 4-WAY SPLIT</text>
+  <text x="432" y="293" font-family="Inter, sans-serif" font-size="8.1" fill="#0f172a">AGC→Arg +20.85 lnL (p=1.06e-10) after UUY→L, AUY→F, CGC→H</text>
+  <text x="432" y="307" font-family="Inter, sans-serif" font-size="8.1" fill="#334155">(+58.54 lnL); clears cox1/nad1 artifacts; rescues +37 sites</text>
+
+  <rect x="14" y="338" width="732" height="42" rx="6" fill="#0f172a"/>
+  <text x="26" y="355" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" fill="#ffffff">Running Tally (5 Completed · 0 Naïve Errors): 4 Core Claims Confirmed · 1 Mechanism Sharpened</text>
+  <text x="26" y="370" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#93c5fd">Every completed audit uncovered genuine biology when challenged against natural knockouts, rate models, exomes, and wild fungal reads.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | At-a-glance scorecard across five completed Claude Conjectures audits.</strong> Problems #1&ndash;#4 cover <code>824</code> mammals, <code>3</code> cartilaginous fishes, and <code>gnomAD v4</code>; Problem #5 (<code>#66</code>) validates the fungal <code>AGC&rarr;Arg</code> genetic-code split inside a <code>4</code>-way domino cascade using <code>SQUINT search</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, and <code>HyPhy 3</code>.
+            </figcaption>
+        </figure>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th style="width: 17%;">Problem</th>
+                    <th style="width: 24%;">Original AI Claim</th>
+                    <th style="width: 39%;">Audit Verdict &amp; New Insight</th>
+                    <th style="width: 20%;">Data &amp; Tools</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><a href='https://conjectures.claude.com/genome-gazing/252' target='_blank' rel='noopener'><strong>#252</strong></a> · <a href='2026-12-17-pd1-loss-conjecture-252.html'>Full Audit</a></td><td>Pangolins &amp; two jerboas lost immune brake <code>PD-1</code>.</td><td><strong>Confirmed + Rewired:</strong> <code>5/5</code> pangolins inactivated <code>MDA5/cGAS</code> before losing <code>PD-1</code>. Two desert jerboas dropped <code>PD-1/PD-L1/PD-L2</code> and relaxed <code>CTLA4</code>.</td><td><code>824</code> TOGA2 mammals<br><span class='sub-note'>HyPhy 3 RELAX · K=1.27</span></td></tr>
+<tr><td><a href='https://conjectures.claude.com/genome-gazing/14' target='_blank' rel='noopener'><strong>#14</strong></a> · <a href='2026-12-17-jerboa-gammadelta-conjecture-14.html'>Full Audit</a></td><td>Jerboas lost canonical <code>&gamma;&delta;</code> T cells.</td><td><strong>Confirmed + Refined:</strong> Pygmy jerboa keeps intact <code>&gamma;&delta;</code> pieces while four relatives lost them earlier than <code>PD-1</code>. Kinase <code>BLK</code> drops or relaxes (<code>K=0.43, p=0.00047</code>).</td><td><code>824</code> mammals + VGP <em>Zapus</em><br><span class='sub-note'>HyPhy 3 RELAX (855 taxa)</span></td></tr>
+<tr><td><a href='https://conjectures.claude.com/genome-gazing/25' target='_blank' rel='noopener'><strong>#25</strong></a> · <a href='2026-12-18-linc03112-microprotein-conjecture-25.html'>Full Audit</a></td><td>Noncoding RNA <code>LINC03112</code> encodes a <code>42</code>-aa peptide.</td><td><strong>Confirmed + Solved + Sharks:</strong> Silent bases evolve <code>57&times;</code> faster than amino acids in mammals (<code>33/42</code> FEL); <code>PAR1</code> GC masked it (<code>K=50.0, &omega;=0.054</code>). Reader-suggested shark scan (<code>@Tom33536</code>) hits <code>42/42</code> in blonde ray and <code>41/42</code> in two sharks across ~<code>450 Myr</code>.</td><td><code>230</code> mammals + <code>3</code> rays/sharks<br><span class='sub-note'>WALRUS · RELAX · FEL</span></td></tr>
+<tr><td><a href='https://conjectures.claude.com/genome-gazing/292' target='_blank' rel='noopener'><strong>#292</strong></a> · <a href='2026-12-18-erfad-foxred2-brominase-conjecture-292.html'>Full Audit</a></td><td>ER protein <code>ERFAD</code> (<code>FOXRED2</code>) brominates tryptophan.</td><td><strong>Pocket Locked · Paradox Open:</strong> All <code>5</code> GWAS hits sit on locked anchors inside a <code>DarH/OroF</code> motif. Yet mice keep intact <code>FOXRED2</code>, <code>TXNDC16</code> (<code>K=1.37</code>), and <code>NPB W1</code>.</td><td><code>824</code> TOGA2 + <code>gnomAD v4</code><br><span class='sub-note'>WALRUS · FEL · PRIME</span></td></tr>
+<tr><td><a href='https://conjectures.claude.com/genome-gazing/66' target='_blank' rel='noopener'><strong>#66</strong></a> · <a href='2026-12-18-fungal-mito-agu-agc-code-conjecture-66.html'>Full Audit</a></td><td>Fungal mtDNA splits <code>AGU</code> (<code>Ser</code>) from <code>AGC</code> (<code>Arg</code>).</td><td><strong>Confirmed + 4-Way Cascade:</strong> <code>AGC&rarr;Arg</code> adds <code>+20.85 lnL</code> (<code>p=1.06&times;10<sup>-10</sup></code>) atop <code>UUY&rarr;L</code>, <code>AUY&rarr;F</code>, and <code>CGC&rarr;H</code> (<code>+58.54 lnL</code>). Fixing all four clears <code>cox1/nad1</code> artifacts, rescues <code>+37</code> purifying sites, and adds <code>+41.38 lnL</code> in <code>OHMIC</code>; <code>ACU</code> scores highest to <code>tRNA-Arg</code> (<code>64.0</code>).</td><td><code>30</code> fungal mtDNAs + <code>4</code> ddRAD<br><span class='sub-note'>SQUINT · BUSHWHACKER · WALRUS · HyPhy 3</span></td></tr>
+            </tbody>
+        </table>
+
+        <h2>2. General Principle: Evolution Is Nature&rsquo;s Lab&mdash;Use It</h2>
+
+        <p>
+            Bench biology is slow, expensive, and essential for final proof. Yet before pipetting a single microliter, comparative genomics lets any scientist ask four sharp questions for pennies on public compute.
+        </p>
+        <p>
+            First, whole-pathway knockout screens happen naturally across mammal trees. In <code>#252</code> and <code>#14</code>, checking immune neighborhoods across <code>824</code> mammals showed which genes vanished first and which backup circuits took over.
+        </p>
+        <p>
+            Second, mechanistic evolutionary rate models separate genome geography noise from true protein function. In <code>#25</code>, extreme recombination GC bias hid a real <code>42</code>-residue peptide until synonymous rate variation recovered its <code>57&times;</code> amino-acid lock.
+        </p>
+        <p>
+            Third, deep conservation acts like a natural alanine scan over every amino acid. In <code>#292</code>, five human blood-metabolite hits landed directly on zero-substitution residues next to a microbial brominase pocket. At the same time, intact mouse and rabbit genomes ruled out simple enzyme loss. Fourth, phylogenetic codon-substitution matrices directly test alternative genetic codes inside living trees. In <code>#66</code>, that matrix confirmed the <code>AGC&rarr;Arg</code> split inside a <code>4</code>-way domino cascade and rescued <code>+37</code> purifying sites across fungal OXPHOS genes.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four ways evolutionary comparative genomics acts as nature's laboratory">
+  <rect x="0" y="0" width="760" height="278" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Four Ways Evolution Acts as a Free Pre-Lab Benchmark</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="9.2" fill="#475569">Before spending bench budgets, 824 mammal genomes and 807,000 human exomes test causal wiring, traps, pockets, and codes</text>
+
+  <!-- Card 1 -->
+  <rect x="14" y="50" width="358" height="102" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+  <rect x="14" y="50" width="358" height="24" rx="7" fill="#0f766e"/>
+  <text x="26" y="66" font-family="Inter, sans-serif" font-size="9.6" font-weight="700" fill="#ffffff">1. Natural Knockouts Map Pathway Wiring (#252, #14)</text>
+  <text x="26" y="88" font-family="Inter, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">Question: Did a single gene vanish, or a whole circuit?</text>
+  <text x="26" y="104" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">• Evolution already ran multi-million-year gene knockouts.</text>
+  <text x="26" y="119" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">• Pangolins disabled MDA5/cGAS before PD-1; jerboas dropped</text>
+  <text x="26" y="133" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">  γδ receptors first, leaving a relaxation trail in kinase BLK (K=0.43).</text>
+
+  <!-- Card 2 -->
+  <rect x="388" y="50" width="358" height="102" rx="7" fill="#eff6ff" stroke="#1e40af" stroke-width="1.2"/>
+  <rect x="388" y="50" width="358" height="24" rx="7" fill="#1e40af"/>
+  <text x="400" y="66" font-family="Inter, sans-serif" font-size="9.6" font-weight="700" fill="#ffffff">2. Explicit Rate Models Beat Genome-Geography Traps (#25)</text>
+  <text x="400" y="88" font-family="Inter, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">Question: Why did a real 42-aa peptide fail mammal screens?</text>
+  <text x="400" y="104" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">• Naive Ka/Ks breaks where X–Y recombination pushes GC3 → 93%.</text>
+  <text x="400" y="119" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">• Modeling synonymous rate variation (FEL + RELAX + WALRUS)</text>
+  <text x="400" y="133" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">  recovers 57× protein lock (ω=0.054), matching Phospholamban.</text>
+
+  <!-- Card 3 -->
+  <rect x="14" y="164" width="358" height="102" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <rect x="14" y="164" width="358" height="24" rx="7" fill="#d97706"/>
+  <text x="26" y="180" font-family="Inter, sans-serif" font-size="9.6" font-weight="700" fill="#ffffff">3. Deep Mutational Filtering Pinpoints Active Pockets (#292)</text>
+  <text x="26" y="202" font-family="Inter, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">Question: Are human GWAS hits causal, and why lack in mice?</text>
+  <text x="26" y="218" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">• 824 mammals prove all 5 GWAS alleles strike β ≈ 0 anchors</text>
+  <text x="26" y="233" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">  inside a bacterial/sponge brominase motif (YDRVIRCLGWNF).</text>
+  <text x="26" y="247" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">• Intact mouse/rabbit genes force tissue/cofactor tests next.</text>
+
+  <!-- Card 4 -->
+  <rect x="388" y="164" width="358" height="102" rx="7" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+  <rect x="388" y="164" width="358" height="24" rx="7" fill="#0f172a"/>
+  <text x="400" y="180" font-family="Inter, sans-serif" font-size="9.6" font-weight="700" fill="#ffffff">4. Codon-Matrix Likelihoods Test Non-Standard Codes (#66)</text>
+  <text x="400" y="202" font-family="Inter, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">Question: Does a wobble-A tRNA truly split AGU from AGC?</text>
+  <text x="400" y="218" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">• AGC→Arg gains +20.85 lnL inside a +58.54 4-way cascade</text>
+  <text x="400" y="233" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">  (UUY→L, AUY→F, CGC→H) on a 0.11 s BUSHWHACKER tree.</text>
+  <text x="400" y="247" font-family="Inter, sans-serif" font-size="8.4" fill="#334155">• Fixing all 4 clears cox1/nad1 artifacts and rescues +37 sites.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Four repeatable ways evolutionary genomics triages AI hypotheses before wet-lab experiments.</strong> Each panel maps one general analytical pattern onto a concrete audit from this series.
+            </figcaption>
+        </figure>
+
+        <div class="callout-teal">
+            <div class="callout-title" style="color: #0f766e;">Full Data Credit &amp; Acknowledgments</div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">
+                These audits rely directly on open public genome infrastructure: the <strong>Vertebrate Genomes Project (VGP)</strong>, <strong>Zoonomia Consortium</strong>, <strong>Michael Hiller&rsquo;s TOGA / TOGA2</strong> (<a href="https://www.science.org/doi/10.1126/science.abn3107" target="_blank" rel="noopener">Kirilenko et al., <em>Science</em> 2023</a>) in <a href="https://huggingface.co/datasets/sergeilkp/squint-toga2" target="_blank" rel="noopener">SQUINT-TOGA2</a>, <strong>UCSC Genome Browser</strong>, <strong>gnomAD v4</strong>, <strong>NCBI</strong>, <strong>ENA/Logan</strong>, and <strong>Anthropic&rsquo;s Claude Conjectures</strong>.
+            </p>
+        </div>
+
+        <h3>Series Links (Master Hub)</h3>
+        <ul>
+            <li><strong>Problem #1 (#252):</strong> <a href="2026-12-17-pd1-loss-conjecture-252.html"><em>When Mammals Lose PD-1 Across 824 Genomes</em></a></li>
+            <li><strong>Problem #2 (#14):</strong> <a href="2026-12-17-jerboa-gammadelta-conjecture-14.html"><em>Jerboas Dropped Gamma-Delta T Cells Before Losing PD-1</em></a></li>
+            <li><strong>Problem #3 (#25):</strong> <a href="2026-12-18-linc03112-microprotein-conjecture-25.html"><em>A Hidden 42-aa Membrane Protein Inside LINC03112</em></a> (with ~450 Myr ray/shark update crediting <code>@Tom33536</code>)</li>
+            <li><strong>Problem #4 (#292):</strong> <a href="2026-12-18-erfad-foxred2-brominase-conjecture-292.html"><em>Does Human ERFAD Brominate Tryptophan?</em></a></li>
+            <li><strong>Problem #5 (#66):</strong> <a href="2026-12-18-fungal-mito-agu-agc-code-conjecture-66.html"><em>A Four-Way Domino Cascade Behind the Fungal AGU/AGC Code Split</em></a></li>
+            <li><strong>Methods:</strong> <a href="2026-12-13-squint.html">SQUINT</a> (<a href="https://www.biorxiv.org/content/10.64898/2026.12.11.773213v1" target="_blank" rel="noopener">bioRxiv</a>) &middot; <a href="2026-11-11-walrus-hyphy3.html">HyPhy 3 &amp; WALRUS</a> &middot; BUSHWHACKER</li>
+        </ul>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <strong>Sergei L. Kosakovsky Pond</strong><br>
+                    Institute for Genomics and Evolutionary Medicine (iGEM), Temple University
+                </div>
+                <div>
+                    <a href="../index.html" class="back-link">&larr; Return to CV.js</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
