@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Half of East Asians Carry a Broken Reference Gene Copy: Auditing Claude Conjecture #281 | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Why 52% of East Asians Keep a Frameshifted Reference SRL Allele (#281)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-18-srl-sarcalumenin-frameshift-conjecture-281.html">
+    <meta name="twitter:description" content="Across 120 mammals, 27 primates, 857 TOGA2 genomes, and 228k gnomAD v4 samples, African apes pre-wired an upstream bypass donor across an indel-plastic acidic repeat before the human SRL frameshift swept to 52.3% in East Asia.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/srl_conjecture281_card.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="Why Half of East Asians Carry a Broken Reference Gene Copy: Auditing Claude Conjecture #281">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-18-srl-sarcalumenin-frameshift-conjecture-281.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/srl_conjecture281_card.png">
+    <meta property="og:description" content="Pure-stack comparative and population genetics audit of Claude Conjecture #281 using SQUINT, BUSHWHACKER, WALRUS, HyPhy 3, HyphAeon-Gen, and gnomAD v4.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub (9 Audits) &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 18, 2026 &middot; Claude Conjectures #281 &middot; Comparative &amp; Population Audit</div>
+        <h1 class="post-title">Why Half of East Asians Carry a Broken Reference Gene Copy: Testing Claude Conjecture #281</h1>
+        <p class="lead">
+            The human reference genome carries a frameshift mutation inside muscle gene <code>SRL</code> (sarcalumenin). Even so, <code>22.8%</code> of people in genome databases carry two reference copies, rising to <code>52.3%</code> in East Asia. Across <code>120</code> to <code>857</code> mammal genomes, <code>27</code> primates, and <code>228,276</code> human exomes and genomes, every genomic claim in Claude Conjecture #281 holds up. Comparative evolution also reveals why cells tolerate that allele: African apes pre-wired an upstream splice rescue site across an already elastic repeat region.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard (All 9 Audits)</a>
+            <a href="https://conjectures.claude.com/genome-gazing/281" target="_blank" rel="noopener" class="link-pill">Original Conjecture #281</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Core Findings at a Glance (Problem #9 / Skanavi #281)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Frameshift and bypass splicing check out nucleotide for nucleotide:</strong> GRCh38 inserts one extra guanine inside a poly-G run on chromosome <code>16</code> (<code>rs58255304</code>), halting the full long-form exon at codon <code>486</code>. Removing that guanine restores an intact <code>932</code>-aa protein. Using an upstream <code>5&prime;</code> splice donor (<code>AAGGTGGGG</code>, U1 score <code>80.10</code> vs <code>75.78</code> downstream) excises <code>226 nt</code> and yields an in-frame <code>857</code>-aa protein.</li>
+                <li><strong>African apes built the escape hatch 8&ndash;10 million years ago:</strong> Across <code>27</code> primates, every species keeps the ancestral four-G sequence while zero nonhuman primates carry the fifth guanine. Yet only African apes (human, chimpanzee, gorilla) carry the exact <code>AAGGTGGGG</code> bypass donor at position <code>-225</code>. Orangutans and monkeys carry <code>GCC</code> or <code>GCT</code> instead.</li>
+                <li><strong>Bypassed Domain B drifts 19&times; faster than the shared 53 kDa core:</strong> Across <code>120</code> mammals, the bypassed <code>75</code>-aa segment (<code>Domain B</code>) has <code>10.9%</code> purifying sites (mean <code>&beta;=0.723</code>) and just <code>3</code> long-range 3D contacts. Shared <code>Domain C</code> (<code>453</code> aa) stays <code>80.8%</code> purifying (mean <code>&beta;=0.039</code>, <code>0</code> diversifying sites, <code>86</code> long-range 3D contacts) and shows zero primate relaxation (<code>RELAX p=1.0</code>).</li>
+                <li><strong>Human populations drift cleanly along an Out-of-Africa cline:</strong> Reference homozygotes rise smoothly from <code>6.19%</code> in Africa to <code>26.47%</code> in Europe, <code>39.42%</code> in South Asia, and <code>52.27%</code> in East Asia (<code>Fst=0.227</code>, matching Hardy-Weinberg expectation). <code>Domain B</code> also holds the highest human missense-to-synonymous ratio (<code>3.39</code> vs <code>2.22</code>), plus <code>62</code> of <code>63</code> nonsense <code>rs201805957</code> homozygotes occur in South Asians.</li>
+            </ul>
+        </div>
+
+        <h2>1. Two Isoforms, Competing Splice Donors, and One Extra Base</h2>
+        <p>
+            Sarcalumenin helps buffer calcium inside muscle and heart cells. The gene produces two main isoforms. A compact <code>473</code>-aa version (<code>53 kDa</code>) skips the giant second exon. Full-length sarcalumenin includes that second exon, adding a strongly acidic, proline- and glycine-rich tail (<code>25.7%</code> aspartate and glutamate) ahead of the globular core.
+        </p>
+        <p>
+            Checking GRCh38 genomic DNA against <code>ENST00000572111.1</code> and RefSeq <code>NM_001435440.1</code> confirms the exact splice geometry. With the full second exon retained, GRCh38 carries five guanines at <code>rs58255304</code>, hits a premature stop codon at residue <code>486</code>, and triggers RNA decay. Deleting one guanine restores a clean <code>932</code>-aa ancestral reading frame with zero premature stops.
+        </p>
+        <p>
+            Between those alleles sits a built-in bypass switch. An upstream <code>5&prime;</code> splice donor inside the long exon (<code>AAGGTGGGG</code>) pairs with U1 snRNA across <code>7</code> of <code>9</code> consensus bases (score <code>80.10</code>), outscoring the exon&rsquo;s own terminal splice site (<code>AGGGTAGGA</code>, score <code>75.78</code>). Extending the downstream four-G run to five guanines favors the upstream bypass donor, removing <code>226</code> nucleotides and yielding an in-frame <code>857</code>-aa protein lacking <code>75</code> acidic amino acids (<code>Domain B</code>).
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Human SRL isoforms and competing 5-prime splice donors">
+  <rect x="0" y="0" width="760" height="330" rx="8" fill="#ffffff"/>
+  <text x="18" y="24" font-family="Inter, sans-serif" font-size="13.2" font-weight="700" fill="#0f172a">How One Extra Guanine Rewires Long-Form Human Sarcalumenin</text>
+  <text x="18" y="40" font-family="Inter, sans-serif" font-size="9.4" fill="#475569">GRCh38 chr16 (minus strand) adds a fifth G at rs58255304, breaking the full exon and shifting splicing upstream by 225 nt</text>
+
+  <!-- 1. Ancestral Long (932 aa) -->
+  <text x="20" y="64" font-family="Inter, sans-serif" font-size="8.9" font-weight="700" fill="#0f766e">1. Ancestral 4G Deletion Allele (932 aa full protein)</text>
+  <rect x="20" y="72" width="24" height="24" rx="3" fill="#cbd5e1"/>
+  <rect x="46" y="72" width="286" height="24" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+  <text x="189" y="88" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle">Domain A: Retained Acidic Core (404 aa · 25.7% D+E)</text>
+  <rect x="334" y="72" width="110" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="389" y="88" font-family="Inter, sans-serif" font-size="8.1" font-weight="700" fill="#92400e" text-anchor="middle">Domain B (75 aa · 4G)</text>
+  <rect x="446" y="72" width="294" height="24" rx="3" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="593" y="88" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#0f766e" text-anchor="middle">Domain C: Shared 53 kDa Core (453 aa · 14.1% D+E)</text>
+
+  <!-- 2. GRCh38 Full Exon (486 aa NMD Stop) -->
+  <text x="20" y="122" font-family="Inter, sans-serif" font-size="8.9" font-weight="700" fill="#b91c1c">2. GRCh38 5G Reference Allele + Full Exon (premature stop at 486 aa → NMD)</text>
+  <rect x="20" y="130" width="24" height="24" rx="3" fill="#cbd5e1"/>
+  <rect x="46" y="130" width="286" height="24" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+  <text x="189" y="146" font-family="Inter, sans-serif" font-size="8.2" fill="#0369a1" text-anchor="middle">In frame (404 aa)</text>
+  <rect x="334" y="130" width="110" height="24" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+  <text x="389" y="146" font-family="JetBrains Mono, monospace" font-size="8.0" font-weight="700" fill="#991b1b" text-anchor="middle">+1G → Stop aa 486</text>
+  <rect x="446" y="130" width="294" height="24" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="593" y="146" font-family="Inter, sans-serif" font-size="8.1" fill="#64748b" text-anchor="middle">Untranslated after early stop (45 full-exon reads vs 3,649)</text>
+
+  <!-- 3. Bypass Isoform (857 aa NM_001435440) -->
+  <text x="20" y="180" font-family="Inter, sans-serif" font-size="8.9" font-weight="700" fill="#1e40af">3. Upstream Splice Bypass (857 aa protein · skips 75-aa Domain B + extra G)</text>
+  <rect x="20" y="188" width="24" height="24" rx="3" fill="#cbd5e1"/>
+  <rect x="46" y="188" width="286" height="24" rx="3" fill="#eff6ff" stroke="#1e40af" stroke-width="1.2"/>
+  <text x="189" y="204" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#1e40af" text-anchor="middle">Domain A (404 aa)</text>
+  <path d="M 332 200 Q 389 166 446 200" fill="none" stroke="#1e40af" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="389" y="213" font-family="JetBrains Mono, monospace" font-size="7.8" fill="#1e40af" text-anchor="middle">-226 nt (5G removed)</text>
+  <rect x="446" y="188" width="294" height="24" rx="3" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+  <text x="593" y="204" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#0f766e" text-anchor="middle">Domain C Restored Strictly In Frame (453 aa)</text>
+
+  <!-- Bottom Competing Donors & Silencer Box -->
+  <rect x="20" y="232" width="352" height="84" rx="6" fill="#eff6ff" stroke="#1e40af" stroke-width="1.1"/>
+  <text x="32" y="250" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" fill="#1e40af">Upstream Bypass 5′ Donor Outscores Downstream End</text>
+  <text x="32" y="266" font-family="JetBrains Mono, monospace" font-size="8.1" fill="#0f172a">Bypass (pos -225):  AAGGTGGGG  |  U1 = 80.10 (7/9 pairs)</text>
+  <text x="32" y="280" font-family="JetBrains Mono, monospace" font-size="8.1" fill="#475569">Full end (pos 0):   AGGGTAGGA  |  U1 = 75.78 (6/9 pairs)</text>
+  <text x="32" y="297" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">Between them sits rs58255304: GGGG (ancestral) → GGGGG (GRCh38)</text>
+
+  <rect x="388" y="232" width="352" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="400" y="250" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" fill="#0f172a">Short vs Long Isoform Chemistry (ENST00000399609)</text>
+  <text x="400" y="266" font-family="Inter, sans-serif" font-size="8.1" fill="#334155">• Short SRL (473 aa) skips Exon 2 cleanly, keeping Domain C (453 aa)</text>
+  <text x="400" y="280" font-family="Inter, sans-serif" font-size="8.1" fill="#334155">• Domains A + B share 25.3%–25.7% Asp/Glu (-17 to -22 charge / 100)</text>
+  <text x="400" y="297" font-family="Inter, sans-serif" font-size="8.1" fill="#0f766e">• Domain C is globular &amp; near-neutral (14.1% D+E, -1.55 net charge)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Human <code>SRL</code> isoforms and competing splice donors.</strong> Deleting one guanine from the GRCh38 <code>5G</code> run restores a <code>932</code>-aa long protein, whereas the upstream bypass donor (<code>AAGGTGGGG</code>, U1 score <code>80.10</code>) excises the <code>75</code>-aa <code>Domain B</code> together with the frameshift to yield <code>857</code> amino acids.
+            </figcaption>
+        </figure>
+
+        <h2>2. African Apes Built the Escape Hatch Across an Already Elastic Repeat</h2>
+        <p>
+            Why did losing one internal block of <code>75</code> amino acids not prove lethal when the <code>rs58255304</code> frameshift rose in humans? Comparative genomics across <code>120</code> intact mammalian <code>SRL</code> orthologs (selected from <code>677</code> RefSeq mRNAs across <code>214</code> species) and <code>857</code> TOGA2 mammals answers this cleanly.
+        </p>
+        <p>
+            First, the acidic second exon is naturally plastic across mammals. When <code>SQUINT</code> aligns all <code>120</code> mammalian coding sequences, the shared <code>53 kDa</code> core (<code>Domain C</code>, <code>453</code> codons) stays <code>100%</code> globally alignable across every mammal. By contrast, exon <code>2</code> splits into <code>2,723</code> clade-local and <code>2,006</code> private repeat columns. Total protein length varies by nearly <code>200</code> amino acids across healthy species, from <code>791</code> in cattle and <code>800</code> in whales to <code>932</code> in humans and <code>986</code> in mangabeys. In fact, <code>107</code> of <code>120</code> mammals lack full collinear overlap across human <code>Domain B</code>.
+        </p>
+        <p>
+            Second, a dedicated <code>27</code>-primate alignment pinpoints the exact evolutionary birth of the human bypass splice site. All <code>27</code> primates&mdash;from lemurs to great apes&mdash;carry the ancestral four-G sequence at the variant locus, confirming GRCh38&rsquo;s fifth guanine is newly derived in humans. Yet only African apes (human, chimpanzee, gorilla) carry <code>AAGGTGGGG</code> at position <code>-225</code>. Orangutans (<code>AAGCCAGGG</code>) and macaques (<code>AAGCCGGGG</code>) carry alanine codons lacking a canonical <code>GT</code> donor at that exact spot. Humans therefore inherited a ready-made backup splice site evolved roughly <code>8&ndash;10</code> million years ago.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evolutionary origin of the SRL bypass splice donor in African apes">
+  <rect x="0" y="0" width="760" height="318" rx="8" fill="#ffffff"/>
+  <text x="18" y="24" font-family="Inter, sans-serif" font-size="13.2" font-weight="700" fill="#0f172a">Evolution Built the Bypass Escape Hatch Only Recently in African Apes</text>
+  <text x="18" y="40" font-family="Inter, sans-serif" font-size="9.4" fill="#475569">SQUINT across 120 mammals &amp; 27 primates reveals clade-specific acidic repeat plasticity plus recent Homo-Pan-Gorilla donor birth</text>
+
+  <!-- Left Panel: Primate Donor & Ancestral 4G Audit -->
+  <rect x="18" y="54" width="356" height="248" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+  <rect x="18" y="54" width="356" height="24" rx="7" fill="#0f766e"/>
+  <text x="30" y="70" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">1. 27-Primate Audit: Bypass 5′ss vs Ancestral 4G</text>
+
+  <text x="30" y="94" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#0f766e">African Apes (Homo · Pan · Gorilla)</text>
+  <text x="30" y="108" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">  -225 motif: GCCCCAGGAAGGTGGGG (U1 = 80.10)</text>
+  <text x="30" y="120" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">  Exact GCC→GGT mutation created the bypass GT in ~8–10 Mya ancestor</text>
+
+  <text x="30" y="141" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#b45309">Orangutan (Pongo abelii / pygmaeus)</text>
+  <text x="30" y="155" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">  -225 motif: GCCCCAGGAAGCCAGGG (no GT at -225)</text>
+
+  <text x="30" y="176" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#1e40af">Old World &amp; New World Monkeys</text>
+  <text x="30" y="190" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">  Macaca/Aotus: AAGCCGGGG / AAGGCCAGG (no -225 GT)</text>
+  <text x="30" y="203" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">  Papio, Colobus, Cercocebus, Gelada gain shifted repeat GTs</text>
+
+  <text x="30" y="224" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" fill="#475569">Lemurs / Lorises (Microcebus · Nycticebus)</text>
+  <text x="30" y="238" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">  Lack GCCCCAGGA repeat entirely (833–836 aa protein)</text>
+
+  <rect x="28" y="252" width="336" height="38" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1"/>
+  <text x="38" y="268" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#0f766e">27 / 27 Primates Keep Ancestral 4G (GGGG) Downstream</text>
+  <text x="38" y="281" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">0 nonhuman primates carry GRCh38’s human-derived 5G frameshift</text>
+
+  <!-- Right Panel: 120-Mammal SQUINT Repeat Plasticity -->
+  <rect x="386" y="54" width="356" height="248" rx="7" fill="#eff6ff" stroke="#1e40af" stroke-width="1.2"/>
+  <rect x="386" y="54" width="356" height="24" rx="7" fill="#1e40af"/>
+  <text x="398" y="70" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">2. 120 Mammals: Acidic Repeat Is Naturally Elastic</text>
+
+  <text x="398" y="94" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#0f172a">Intact mammal SRL lengths swing by nearly 200 codons:</text>
+
+  <text x="398" y="116" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#0f172a">Cow (Bos taurus)      791 aa</text>
+  <rect x="556" y="106" width="118" height="12" rx="2" fill="#64748b"/>
+  <text x="398" y="135" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#0f172a">Whale (Balaenoptera)  800 aa</text>
+  <rect x="556" y="125" width="121" height="12" rx="2" fill="#64748b"/>
+  <text x="398" y="154" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#0f172a">Dog (Canis lupus)     813 aa</text>
+  <rect x="556" y="144" width="125" height="12" rx="2" fill="#64748b"/>
+  <text x="398" y="173" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#0f172a">Human Bypassed        857 aa</text>
+  <rect x="556" y="163" width="136" height="12" rx="2" fill="#d97706"/>
+  <text x="398" y="192" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#0f172a">Human Ancestral 4G    932 aa</text>
+  <rect x="556" y="182" width="152" height="12" rx="2" fill="#0f766e"/>
+  <text x="398" y="211" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#0f172a">Macaque / Mangabey    986 aa</text>
+  <rect x="556" y="201" width="168" height="12" rx="2" fill="#1e40af"/>
+
+  <text x="398" y="234" font-family="Inter, sans-serif" font-size="8.1" fill="#334155">• SQUINT partitions SRL into 598 GlobalFine columns vs 2,723</text>
+  <text x="398" y="247" font-family="Inter, sans-serif" font-size="8.1" fill="#334155">  CladeLocal &amp; 2,006 Private repeat columns across 120 mammals</text>
+  <text x="398" y="264" font-family="Inter, sans-serif" font-size="8.1" fill="#334155">• Domain C (453 aa) is 100% collinear across 120 mammals (plus</text>
+  <text x="398" y="277" font-family="Inter, sans-serif" font-size="8.1" fill="#334155">  857 TOGA2 taxa), while Exon 2 freely adds/drops acidic blocks</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Primate birth of the bypass donor and mammalian exon-2 repeat plasticity.</strong> All <code>27</code> primates carry ancestral <code>4G</code>, while African apes evolved the <code>-225</code> <code>AAGGTGGGG</code> bypass donor inside an acidic tail whose length swings from <code>791</code> aa in cows to <code>986</code> aa in monkeys.
+            </figcaption>
+        </figure>
+
+        <h2>3. Purifying Selection Locks the 53 kDa Core While Bypassed Domain B Drifts</h2>
+        <p>
+            Selection scans built on <code>BUSHWHACKER</code> trees quantify how much evolutionary constraint each domain actually carries. In the <code>120</code>-mammal <code>HyPhy 3 FEL</code> scan, shared <code>Domain C</code> is tightly locked: <code>80.8%</code> of variable sites evolve under purifying selection (<code>346 / 428</code>, zero diversifying sites), with a tiny mean nonsynonymous rate (<code>&beta;=0.039</code>). Across <code>27</code> primates, <code>Domain C</code> keeps that same lock (<code>&beta;=0.047</code>), and <code>RELAX</code> detects zero primate relaxation (<code>p=1.0</code>).
+        </p>
+        <p>
+            <code>Domain B</code> tells the opposite story. Only <code>10.9%</code> of variable sites (<code>5 / 46</code>) show purifying constraint across mammals, while mean nonsynonymous rate jumps nearly <code>19&times;</code> higher (<code>&beta;=0.723</code>). Across full-length <code>SRL</code>, primates relax significantly compared with non-primate mammals (<code>RELAX K=0.138, p=9.87&times;10<sup>-8</sup></code>), yet African apes show no selection shift inside <code>Domain B</code> itself (<code>p=0.34</code>). <code>WALRUS</code> likewise places its silent-site constraint islands at the signal-peptide border (codons <code>14&ndash;53</code>) and C-terminal core (codons <code>868&ndash;919</code>), not near codon <code>404</code>.
+        </p>
+        <p>
+            Structural modeling with <code>HyphAeon-Gen</code> confirms why. Adding evolutionary protein embeddings and 3D pairwise couplings improves likelihood by <code>+3,820</code> nats plus <code>+92.46</code> nats in bridges across <code>120</code> mammals. Nearly all genuine long-range 3D contacts (sequence separation <code>&ge;15</code> codons) stabilize globular <code>Domain C</code> (<code>86</code> contacts), whereas disordered <code>Domain B</code> holds just <code>3</code> long-range contacts.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Domain-partitioned evolutionary selection across Domain A, Domain B, and Domain C of SRL">
+  <rect x="0" y="0" width="760" height="330" rx="8" fill="#ffffff"/>
+  <text x="18" y="24" font-family="Inter, sans-serif" font-size="13.2" font-weight="700" fill="#0f172a">Selection Scans Show Bypassed Domain B Evolves 19× Faster Than Core Domain C</text>
+  <text x="18" y="40" font-family="Inter, sans-serif" font-size="9.4" fill="#475569">HyPhy 3 (FEL, MEME, WALRUS, RELAX) and HyphAeon-Gen across 120 mammals and 27 primates isolate constraint to the 53 kDa core</text>
+
+  <!-- 3 Domain Columns -->
+  <!-- Domain A -->
+  <rect x="18" y="54" width="232" height="176" rx="7" fill="#eff6ff" stroke="#1e40af" stroke-width="1.2"/>
+  <rect x="18" y="54" width="232" height="24" rx="7" fill="#1e40af"/>
+  <text x="134" y="70" font-family="Inter, sans-serif" font-size="9.3" font-weight="700" fill="#ffffff" text-anchor="middle">Domain A: Long Core (1–404)</text>
+  <text x="28" y="94" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#0f172a">120-Mammal FEL (316 var sites)</text>
+  <rect x="28" y="100" width="212" height="10" rx="2" fill="#dbeafe"/>
+  <rect x="28" y="100" width="39.6" height="10" rx="2" fill="#1e40af"/>
+  <text x="28" y="122" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">59/316 purifying (18.7%) · div=7</text>
+  <text x="28" y="137" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#334155">Mean α=1.162 · β=0.532</text>
+  <text x="28" y="152" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#334155">27 Primates FEL: 11.5% (β=0.688)</text>
+  <text x="28" y="167" font-family="Inter, sans-serif" font-size="7.9" fill="#1e40af">MEME p≤0.05: 18 sites</text>
+  <text x="28" y="182" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">HyphAeon FEL mean ω = 4.34</text>
+  <text x="28" y="197" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">Mean mammal taxa = 50.1 / 120</text>
+  <text x="28" y="216" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#1e40af">Retained in 857-aa bypass protein</text>
+
+  <!-- Domain B -->
+  <rect x="264" y="54" width="232" height="176" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="264" y="54" width="232" height="24" rx="7" fill="#d97706"/>
+  <text x="380" y="70" font-family="Inter, sans-serif" font-size="9.3" font-weight="700" fill="#ffffff" text-anchor="middle">Domain B: Bypassed 75 aa (405–479)</text>
+  <text x="274" y="94" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#0f172a">120-Mammal FEL (46 var sites)</text>
+  <rect x="274" y="100" width="212" height="10" rx="2" fill="#fef3c7"/>
+  <rect x="274" y="100" width="23.1" height="10" rx="2" fill="#d97706"/>
+  <text x="274" y="122" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">5/46 purifying (10.9%) · div=1</text>
+  <text x="274" y="137" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#92400e" font-weight="700">Mean α=1.253 · β=0.723 (18.6× C)</text>
+  <text x="274" y="152" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#334155">27 Primates FEL: 9.8% (β=0.838)</text>
+  <text x="274" y="167" font-family="Inter, sans-serif" font-size="7.9" fill="#b45309">Ape RELAX p=0.34 (not intensified)</text>
+  <text x="274" y="182" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">HyphAeon FEL mean ω = 4.67</text>
+  <text x="274" y="197" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">Long-range 3D contacts (R4) = 3</text>
+  <text x="274" y="216" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#b45309">Spliced out by GRCh38 bypass</text>
+
+  <!-- Domain C -->
+  <rect x="510" y="54" width="232" height="176" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+  <rect x="510" y="54" width="232" height="24" rx="7" fill="#0f766e"/>
+  <text x="626" y="70" font-family="Inter, sans-serif" font-size="9.3" font-weight="700" fill="#ffffff" text-anchor="middle">Domain C: Shared Core (480–932)</text>
+  <text x="520" y="94" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#0f172a">120-Mammal FEL (428 var sites)</text>
+  <rect x="520" y="100" width="212" height="10" rx="2" fill="#ccfbf1"/>
+  <rect x="520" y="100" width="171.3" height="10" rx="2" fill="#0f766e"/>
+  <text x="520" y="122" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">346/428 purifying (80.8%) · div=0</text>
+  <text x="520" y="137" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f766e" font-weight="700">Mean α=1.184 · β=0.039</text>
+  <text x="520" y="152" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#334155">27 Primates FEL: 35.2% (β=0.047)</text>
+  <text x="520" y="167" font-family="Inter, sans-serif" font-size="7.9" fill="#0f766e">Primate RELAX p=1.0 (fully locked)</text>
+  <text x="520" y="182" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">HyphAeon FEL mean ω = 0.17</text>
+  <text x="520" y="197" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">Long-range 3D contacts (R4) = 86</text>
+  <text x="520" y="216" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#0f766e">100% intact across 120 mammals</text>
+
+  <!-- Bottom Comparative Tests Box -->
+  <rect x="18" y="242" width="724" height="76" rx="6" fill="#0f172a"/>
+  <text x="30" y="261" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" fill="#ffffff">WALRUS, BUSTED-SRV, HyphAeon-Gen Ladder &amp; RELAX Synthesis:</text>
+  <text x="30" y="278" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#93c5fd">• RELAX (Primates vs other mammals): Full SRL relaxes sharply (K=0.138, p=9.87e-8), while shared Domain C holds firm (p=1.0)</text>
+  <text x="30" y="293" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#e2e8f0">• WALRUS finds syn constraint at N-term (14–53) &amp; C-term (868–919), NOT at codon 404; BUSTED p=0.283; RhizAeon 0 events</text>
+  <text x="30" y="308" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#a7f3d0">• HyphAeon-Gen 120-mammal ladder: R0 -27,131 → R2a ESM-2 -24,710 → R3 -23,311 → R4 Sparse-J +92.46 nats (86 CC vs 3 BB 3D contacts)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Domain-by-domain selection and 3D contact architecture.</strong> <code>FEL</code>, <code>RELAX</code>, <code>WALRUS</code>, and <code>HyphAeon-Gen</code> show heavy purifying constraint and <code>86</code> long-range 3D contacts in shared <code>Domain C</code>, versus <code>19&times;</code> faster amino-acid drift and <code>3</code> long-range contacts in bypassed <code>Domain B</code>.
+            </figcaption>
+        </figure>
+
+        <h2>4. Population Clines, Tolerated Domain B Mutations, and SR Partner Context</h2>
+        <p>
+            Independent queries against <code>gnomAD v4</code> replicate every genotype figure from the conjecture and add population structure. Across <code>75,984</code> genomes, reference homozygotes total <code>17,298</code> (<code>22.77%</code>). Across major ancestry groups, reference allele frequency climbs steadily out of Africa: <code>6.19%</code> homozygotes in Africa, <code>26.47%</code> in non-Finnish Europeans, <code>39.42%</code> in South Asians, and <code>52.27%</code> in East Asians (African vs East Asian <code>Fst=0.2272</code>). Every ancestry follows Hardy-Weinberg expectation closely (<code>&chi;<sup>2</sup>=0.40&ndash;4.03</code> in genomes), ruling out strong recessive lethality.
+        </p>
+        <p>
+            Re-annotating every variant in exon <code>2</code> under the ancestral <code>932</code>-aa reading frame also matches the mammalian signal. No rescuing insertion or deletion reaches common frequency anywhere (maximum <code>AF=0.00018</code>). Meanwhile, bypassed <code>Domain B</code> shows the highest missense-to-synonymous site ratio (<code>3.39</code> vs <code>2.21</code> in <code>Domain A</code> and <code>2.22</code> in <code>Domain C</code>). Living humans tolerate <code>158</code> homozygous copies of <code>R471M</code> and an <code>18</code>-aa in-frame deletion (<code>rs1567179035</code>) right inside <code>Domain B</code>. Moreover, <code>62</code> of <code>63</code> homozygotes for upstream nonsense variant <code>rs201805957</code> cluster in South Asians (<code>AF=3.35%&ndash;3.94%</code>).
+        </p>
+        <p>
+            Comparing <code>SRL</code> against partner calcium-handling genes clarifies its mild cardiac effect. Essential calcium pumps and channels such as <code>ATP2A2</code> (SERCA2a, <code>pLI=1.0, mis_z=7.80</code>) and <code>RYR2</code> (<code>pLI=1.0, mis_z=8.21</code>) remain strictly intolerant to mutation. By contrast, luminal calcium buffers like <code>CASQ2</code> (<code>pLI=0.0, oe_lof=1.05</code>), <code>TRDN</code> (<code>pLI=0.0, oe_lof=1.08</code>), and <code>SRL</code> (<code>pLI=0.0001, oe_lof=0.582, mis_z=0.27</code>) absorb protein-length tuning without severe baseline disease. Finally, <code>1000 Genomes</code> linkage confirms <code>rs9924822</code> tracks <code>rs58255304</code> tightly everywhere (<code>r<sup>2</sup>=0.988&ndash;0.996</code>), whereas cardiac-shape GWAS variant <code>rs889807</code> splits in Africa (<code>r<sup>2</sup>=0.273</code>), giving future multi-ancestry studies a natural test to separate those linked signals.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="gnomAD v4 population cline, Fst, and cardiac partner constraint">
+  <rect x="0" y="0" width="760" height="330" rx="8" fill="#ffffff"/>
+  <text x="18" y="24" font-family="Inter, sans-serif" font-size="13.2" font-weight="700" fill="#0f172a">Human Exomes Show Out-of-Africa Drift and Tolerated SRL Variation</text>
+  <text x="18" y="40" font-family="Inter, sans-serif" font-size="9.4" fill="#475569">75,984 genomes + 152,292 exomes in gnomAD v4 obey Hardy-Weinberg equilibrium and tolerate Domain B variation</text>
+
+  <!-- Left Panel: Out of Africa Cline & LD -->
+  <rect x="18" y="54" width="356" height="162" rx="7" fill="#eff6ff" stroke="#1e40af" stroke-width="1.2"/>
+  <rect x="18" y="54" width="356" height="24" rx="7" fill="#1e40af"/>
+  <text x="30" y="70" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">1. rs58255304 Homozygotes &amp; Fst (Genomes)</text>
+
+  <text x="30" y="96" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#0f172a">AFR (n=20,727)</text>
+  <rect x="148" y="86" width="11" height="12" rx="2" fill="#64748b"/>
+  <text x="166" y="96" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#0f172a">6.2% (p=0.245, χ²=2.19)</text>
+
+  <text x="30" y="118" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#0f172a">NFE (n=33,957)</text>
+  <rect x="148" y="108" width="48" height="12" rx="2" fill="#1e40af"/>
+  <text x="203" y="118" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#0f172a">26.5% (p=0.513, χ²=0.69)</text>
+
+  <text x="30" y="140" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#0f172a">SAS (n=2,410)</text>
+  <rect x="148" y="130" width="71" height="12" rx="2" fill="#d97706"/>
+  <text x="226" y="140" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#0f172a">39.4% (p=0.620, χ²=4.03)</text>
+
+  <text x="30" y="162" font-family="JetBrains Mono, monospace" font-size="8.3" fill="#0f172a">EAS (n=2,581)</text>
+  <rect x="148" y="152" width="94" height="12" rx="2" fill="#0f766e"/>
+  <text x="249" y="162" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#0f172a">52.3% (p=0.721, χ²=0.40)</text>
+
+  <text x="30" y="185" font-family="Inter, sans-serif" font-size="8.0" font-weight="700" fill="#1e40af">AFR vs EAS Fst = 0.2272 (Global Fst = 0.0863)</text>
+  <text x="30" y="201" font-family="Inter, sans-serif" font-size="7.9" fill="#334155">1000G LD with rs9924822: r²=0.988–0.996; with rs889807: 0.273 AFR</text>
+
+  <!-- Right Panel: Domain Variant Burden & South Asian Stop -->
+  <rect x="386" y="54" width="356" height="162" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <rect x="386" y="54" width="356" height="24" rx="7" fill="#d97706"/>
+  <text x="398" y="70" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">2. gnomAD Variant Burden in Ancestral 932-aa Frame</text>
+
+  <text x="398" y="95" font-family="Inter, sans-serif" font-size="8.3" font-weight="700" fill="#0f172a">Bypassed Domain B carries highest missense/syn ratio:</text>
+  <text x="398" y="111" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#92400e">• Domain B (75 aa):  mis/syn = 3.39  | R471M (158 hom) + 18-aa del</text>
+  <text x="398" y="125" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#334155">• Domain A (404 aa): mis/syn = 2.21  | 21 hom missense sites</text>
+  <text x="398" y="139" font-family="JetBrains Mono, monospace" font-size="8.0" fill="#0f766e">• Domain C (453 aa): mis/syn = 2.22  | only 5 hom missense sites</text>
+
+  <text x="398" y="162" font-family="Inter, sans-serif" font-size="8.3" font-weight="700" fill="#b91c1c">Nonsense rs201805957 (16-4207640-G-A) is South Asian:</text>
+  <text x="398" y="177" font-family="Inter, sans-serif" font-size="8.0" fill="#334155">• 62 of 63 homozygotes occur in SAS (AF 3.35%–3.94% vs 0.01% NFE)</text>
+  <text x="398" y="192" font-family="Inter, sans-serif" font-size="8.0" fill="#334155">• Secondary rescuing non-mod-3 indels stay ultra-rare (AF ≤ 0.00018)</text>
+
+  <!-- Bottom Strip: Cardiac SR Calcium Partner Comparison -->
+  <rect x="18" y="228" width="724" height="88" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="30" y="246" font-family="Inter, sans-serif" font-size="9.2" font-weight="700" fill="#0f172a">3. Why Heart Tolerance Fits SR Architecture: Essential Core Channels vs Modulatory Buffers (gnomAD v4)</text>
+
+  <rect x="30" y="256" width="224" height="50" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1"/>
+  <text x="40" y="272" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#991b1b">Core Pumps (Intolerant)</text>
+  <text x="40" y="286" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">ATP2A2: pLI=1.00, mis_z=+7.80</text>
+  <text x="40" y="298" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">RYR2:   pLI=1.00, mis_z=+8.21</text>
+
+  <rect x="268" y="256" width="224" height="50" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="278" y="272" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#b45309">SRL (This Audit)</text>
+  <text x="278" y="286" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">pLI=0.0001, oe_lof=0.582</text>
+  <text x="278" y="298" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">oe_mis=0.974 (mis_z=+0.27)</text>
+
+  <rect x="506" y="256" width="224" height="50" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="516" y="272" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#0f766e">Luminal Buffers / Anchors</text>
+  <text x="516" y="286" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">CASQ2: pLI=0.00, oe_lof=1.053</text>
+  <text x="516" y="298" font-family="JetBrains Mono, monospace" font-size="7.9" fill="#0f172a">TRDN:  pLI=0.00, oe_lof=1.075</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Human ancestry clines, variant tolerance, and cardiac SR partner constraint.</strong> <code>rs58255304</code> climbs to <code>52.3%</code> homozygosity in East Asia in HWE balance, <code>Domain B</code> tolerates the highest missense burden, and <code>SRL</code> behaves like fellow luminal calcium buffers rather than essential channel cores.
+            </figcaption>
+        </figure>
+
+        <h2>5. Verdict: A Confirmed Reference-Genome Anomaly Explained by Evolution</h2>
+        <p>
+            Claude Conjecture #281 passes every check cleanly. The human reference genome truly carries a common derived frameshift that shortens long-form sarcalumenin via splicing bypass, leaving half of East Asians homozygous without lethal harm. Pure-stack comparative genomics shows why: evolution had already turned exon <code>2</code> into a rapidly changing, disordered calcium-binding repeat and added the African-ape bypass splice site millions of years earlier, while keeping the shared <code>53 kDa</code> core tightly locked.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verdict synthesis for Conjecture 281">
+  <rect x="0" y="0" width="760" height="250" rx="8" fill="#ffffff"/>
+  <text x="18" y="24" font-family="Inter, sans-serif" font-size="13.2" font-weight="700" fill="#0f172a">Audit Verdict on Conjecture #281: Confirmed and Explained by Evolution</text>
+  <text x="18" y="40" font-family="Inter, sans-serif" font-size="9.4" fill="#475569">Why 22.8% of people (and 52.3% of East Asians) thrive with a frameshifted human reference genome allele</text>
+
+  <!-- Left Card -->
+  <rect x="18" y="54" width="356" height="140" rx="7" fill="#eff6ff" stroke="#1e40af" stroke-width="1.3"/>
+  <rect x="18" y="54" width="356" height="24" rx="7" fill="#1e40af"/>
+  <text x="30" y="70" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">ORIGINAL AI CLAIMS: CONFIRMED</text>
+  <text x="30" y="92" font-family="Inter, sans-serif" font-size="8.3" fill="#0f172a">• GRCh38 +1G breaks 932-aa SRL at codon 486</text>
+  <text x="30" y="108" font-family="Inter, sans-serif" font-size="8.3" fill="#0f172a">• Upstream donor AAGGTGGGG rescues an 857-aa isoform</text>
+  <text x="30" y="124" font-family="Inter, sans-serif" font-size="8.3" fill="#0f172a">• Ref homozygotes: 22.8% genomes (6.2% AFR → 52.3% EAS)</text>
+  <text x="30" y="140" font-family="Inter, sans-serif" font-size="8.3" fill="#0f172a">• Linked rs9924822 tags rs58255304 cleanly (r² ≥ 0.988)</text>
+  <text x="30" y="156" font-family="Inter, sans-serif" font-size="8.3" fill="#0f172a">• No secondary rescuing indels restore the full 932-aa frame</text>
+  <text x="30" y="176" font-family="JetBrains Mono, monospace" font-size="8.1" font-weight="700" fill="#1e40af">→ Verified across gnomAD v4, GRCh38, and 1000G LD</text>
+
+  <!-- Right Card -->
+  <rect x="386" y="54" width="356" height="140" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3"/>
+  <rect x="386" y="54" width="356" height="24" rx="7" fill="#0f766e"/>
+  <text x="398" y="70" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">NEW EVOLUTIONARY MECHANISM</text>
+  <text x="398" y="92" font-family="Inter, sans-serif" font-size="8.3" fill="#0f172a">• African apes (Homo/Pan/Gorilla) built AAGGTGGGG (8–10 Mya)</text>
+  <text x="398" y="108" font-family="Inter, sans-serif" font-size="8.3" fill="#0f172a">• 27/27 primates retain ancestral 4G; 5G is human-derived</text>
+  <text x="398" y="124" font-family="Inter, sans-serif" font-size="8.3" fill="#0f172a">• Domain B (75 aa) drifts 19× faster in amino acids than Domain C</text>
+  <text x="398" y="140" font-family="Inter, sans-serif" font-size="8.3" fill="#0f172a">• 120 mammals vary by ~195 aa across Exon 2’s acidic tail</text>
+  <text x="398" y="156" font-family="Inter, sans-serif" font-size="8.3" fill="#0f172a">• Shared 53 kDa core (Domain C) keeps 80.8% purifying lock</text>
+  <text x="398" y="176" font-family="JetBrains Mono, monospace" font-size="8.1" font-weight="700" fill="#0f766e">→ African-ape escape hatch bypassed an already elastic repeat</text>
+
+  <rect x="18" y="204" width="724" height="34" rx="6" fill="#0f172a"/>
+  <text x="380" y="225" font-family="Inter, sans-serif" font-size="9.3" font-weight="700" fill="#ffffff" text-anchor="middle">Verdict: Confirmed + Explained — African-Ape Splicing Pre-Wired Tolerance Before the Human Frameshift Rose to 52% in East Asia</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | Summary synthesis for Conjecture #281.</strong> Both the conjecture&rsquo;s population-genomic mechanics and its biological tolerance follow directly from ancestral ape splice-site evolution plus disordered acidic-tail plasticity.
+            </figcaption>
+        </figure>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Master Scorecard</a>
+            <a href="2026-12-18-hsp70-trans-splicing-conjecture-144.html" class="link-pill">&larr; #144 HSP70 Trans-Splicing</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative and population genetics audit of Claude Conjecture #281 &middot; Tools: SQUINT, BUSHWHACKER, WALRUS, HyPhy 3, HyphAeon-Gen, RhizAeon, gnomAD v4.
+        </div>
+    </footer>
+</body>
+
+</html>
