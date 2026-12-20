@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Wolbachia TALE-Like Proteins Cause Targeted, Heritable Insect rRNA Mutations? Testing Conjecture #37 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Wolbachia TALE-Like Proteins &amp; Insect 18S C1397 Editing (#37)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-19-wolbachia-tale-rrna-conjecture-37.html">
+    <meta name="twitter:description" content="Silkworm 18S C1397 editing (6.79% vs 0.00%) and repeat Codon 34 diversification are real, yet no fused catalytic domain exists and wild C1397T decouples from active Wolbachia carriage.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/wolbachia_conjecture37_card.png">
+
+    <meta property="og:title" content="Do Wolbachia TALE-Like Proteins Cause Targeted, Heritable Insect rRNA Mutations? Testing Conjecture #37">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-19-wolbachia-tale-rrna-conjecture-37.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/wolbachia_conjecture37_card.png">
+    <meta property="og:description" content="Computational audit of Claude Conjecture #37 across 151 Wolbachia, 5 Cardinium, Hawaiian Tetragnatha, Bombyx cell lines, and 161 wild Lepidoptera.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    
+        .figure-frame {
+            margin: 1.75rem 0 2rem 0;
+            padding: 1rem 1rem 0.75rem 1rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 10px;
+            background: #ffffff;
+        }
+        .figure-frame svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .figure-caption {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.65rem;
+            line-height: 1.5;
+        }
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 0.9rem;
+            margin: 1.4rem 0 1.8rem 0;
+        }
+        .metric-card {
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            background: var(--bg-light);
+        }
+        .metric-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .metric-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 0.25rem;
+        }
+        .metric-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+        .verdict-box {
+            border-left: 4px solid var(--bubble-ochre);
+            background: #fffbeb;
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.4rem 0 1.8rem 0;
+        }
+        .verdict-box h3 {
+            margin-top: 0;
+            font-size: 1.05rem;
+            color: #92400e;
+        }
+        table.audit-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0 1.8rem 0;
+            font-size: 0.88rem;
+        }
+        table.audit-table th, table.audit-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 0.5rem 0.65rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        table.audit-table th {
+            background: var(--bg-light);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84em;
+        }
+        .tag-ok { color: #0f766e; font-weight: 600; }
+        .tag-warn { color: #b45309; font-weight: 600; }
+        .tag-fail { color: #b91c1c; font-weight: 600; }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow header-nav">
+            <a class="back-link" href="../index.html">← Sergei L. Kosakovsky Pond</a>
+            <span class="text-muted" style="font-size:0.88rem;">Computational Audit · Conjecture #37 · December 19, 2026</span>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <article>
+            <h1 style="font-family:'Instrument Serif', Georgia, serif; font-size:2.65rem; line-height:1.14; margin-bottom:0.85rem;">
+                Do <em>Wolbachia</em> TALE-Like Proteins Cause Targeted, Heritable Insect rRNA Mutations? Auditing Conjecture #37
+            </h1>
+            <p class="lead" style="color:var(--text-muted); font-size:1.1rem; margin-bottom:1.6rem;">
+                Audit of <a href="https://conjectures.claude.com/genome-gazing/37">Claude Conjecture #37</a> across 151 <em>Wolbachia</em> genomes, five <em>Cardinium</em> assemblies, Hawaiian <em>Tetragnatha</em> spiders, silkworm cell lines, and 161 wild Lepidoptera.
+            </p>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Silkworm 18S C1397</div>
+                    <div class="metric-value">6.79% vs 0.00%</div>
+                    <div class="metric-sub">53/780 vs 0/210 (p=2.99e-06)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Repeat Codon 34</div>
+                    <div class="metric-value">12 Amino Acids</div>
+                    <div class="metric-sub">FEL p=0.0154 · MEME p=0.0025</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Fused Deaminases</div>
+                    <div class="metric-value">0 / 8 ORFs</div>
+                    <div class="metric-sub">Trans partner RELAX K=3.154</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Pre-Lab Triage</div>
+                    <div class="metric-value">$44k–$73k Saved</div>
+                    <div class="metric-sub">Naive $64k–$107k → $20k–$34k</div>
+                </div>
+            </div>
+
+            <div class="verdict-box">
+                <h3>Audit Verdict: Partially Confirmed, Mechanistically Revised</h3>
+                <p style="margin-bottom:0.4rem;">
+                    Targeted <code>C→T</code> editing at <em>Bombyx mori</em> 18S <code>C1397</code> (6.79%, 469× background) is real. Diversifying selection at repeat <code>Codon 34</code> is also strongly verified.
+                </p>
+                <p style="margin-bottom:0;">
+                    Two central mechanisms fail. Full-length homologs contain zero fused cytidine deaminase domains, and wild Lepidoptera <code>18S C1397T</code> (24%–40%) decouples from active <em>Wolbachia</em> TALE carriage.
+                </p>
+            </div>
+
+            <h2>1. What Conjecture #37 Claims</h2>
+            <p>
+                Conjecture #37 proposes that <em>Wolbachia</em> and <em>Cardinium</em> proteins carrying tandem 46-amino-acid repeats act as TALE-like effectors. These effectors allegedly target insect rRNA at <code>18S C1397</code>. Repeat variable-like residues would guide recognition, a fused enzyme would deaminate cytosine, and vertical symbiont inheritance would transmit rRNA edits across generations.
+            </p>
+            <p>
+                This audit decomposes that hypothesis into three testable layers. First, raw-read forensics checks somatic specificity in <em>Bombyx</em> cell lines. Second, full-length assembly walks test catalytic domain fusion and repeat evolution. Third, wild insect and spider cohorts test active heritability.
+            </p>
+
+            <h2>2. Domain Recovery Across 151 <em>Wolbachia</em>, Five <em>Cardinium</em>, and Host Genomes</h2>
+            <p>
+                Logan unitig assembly of TALE-positive silkworm cells (<code>DRR499506</code>) and 31-mer subtraction against <code>DRR499498</code> isolated repeat locus <code>DRR499506_4456119</code>. Graph walking recovered full partner <code>DRR499506_107369</code> (1,278-aa N-terminus plus 329-aa repeats). Extending <code>SQUINT</code> across 151 RefSeq <em>Wolbachia</em> genomes returned 135 hits across 133 assemblies, including a 198.3-nat fragment in <em>w</em>Bol1-b (<code>GCF_000333775.1</code>).
+            </p>
+            <p>
+                Five RefSeq <em>Cardinium</em> genomes yielded zero hits. In contrast, raw Hawaiian spider assembly <code>ERR11679051</code> produced <code>ERR11679051_305092</code> (1,937 bp, 7 tandem 46-aa repeats). Crucially, <code>SQUINT</code> refutes the claim that <em>Tetragnatha kauaiensis</em> lacks this gene. Two nuclear copies sit directly on spider scaffolds: <code>CAMTDW010000630.1</code> (pseudogene) and <code>CAMTDW010002887.1</code> (intact 1,800-aa ORF with nuclear localization signals).
+            </p>
+            <p>
+                Among four Lepidoptera assemblies, <em>Eudemis porphyrana</em> (<code>GCA_977013275.1</code>) carries two large chromosomal integrations (1,828 aa and 1,592 aa). Initial flanking hits in <em>Hofmannophila</em>, <em>Eilema</em>, and <em>Dicycla</em> matched adjacent host transposons only. Zero alignments overlapped the TALE coding region.
+            </p>
+
+            <div class="figure-frame">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560">
+  <rect width="1120" height="560" fill="#ffffff"/>
+  <text x="30" y="38" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#111827">Figure 1. Recovered Wolbachia, Cardinium, and Host-Integrated TALE-Like Architectures</text>
+  <text x="30" y="62" font-family="Inter, sans-serif" font-size="13.5" fill="#4b5563">SQUINT aa6 scan of 151 Wolbachia (133 genomes hit), 5 Cardinium (0 hits), 4 Lepidoptera (1 HGT), and T. kauaiensis (2 nuclear HGTs)</text>
+  <line x1="30" y1="80" x2="1090" y2="80" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="30" y="128" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">Wolb DRR499506 (Bombyx cell line)</text><text x="30" y="146" font-family="Inter, sans-serif" font-size="12" fill="#4b5563">1,278 aa N-term + 329 aa repeats</text><rect x="350" y="116" width="280" height="24" rx="5" fill="#1e40af" fill-opacity="0.18" stroke="#1e40af" stroke-width="1.6"/><text x="490" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1e40af">N-terminal scaffold</text><rect x="636" y="114" width="13" height="28" rx="3" fill="#1e40af"/><rect x="651" y="114" width="13" height="28" rx="3" fill="#1e40af"/><rect x="666" y="114" width="13" height="28" rx="3" fill="#1e40af"/><rect x="691" y="120" width="18" height="16" rx="3" fill="#e5e7eb" stroke="#9ca3af"/><text x="717" y="132" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#374151">No HxE/CxxC tail</text><text x="30" y="192" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">Wolb GCF_947250515.1 (Catoptria)</text><text x="30" y="210" font-family="Inter, sans-serif" font-size="12" fill="#4b5563">779 aa N-term + C-term repeat</text><rect x="350" y="180" width="238" height="24" rx="5" fill="#1e40af" fill-opacity="0.18" stroke="#1e40af" stroke-width="1.6"/><text x="469" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1e40af">N-terminal scaffold</text><rect x="594" y="178" width="13" height="28" rx="3" fill="#1e40af"/><rect x="609" y="178" width="13" height="28" rx="3" fill="#1e40af"/><rect x="624" y="178" width="13" height="28" rx="3" fill="#1e40af"/><rect x="639" y="178" width="13" height="28" rx="3" fill="#1e40af"/><rect x="654" y="178" width="13" height="28" rx="3" fill="#1e40af"/><rect x="669" y="178" width="13" height="28" rx="3" fill="#1e40af"/><rect x="694" y="184" width="18" height="16" rx="3" fill="#e5e7eb" stroke="#9ca3af"/><text x="720" y="196" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#374151">Terminates at repeat</text><text x="30" y="256" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">Wolb GCF_947250665.1 (Volucella)</text><text x="30" y="274" font-family="Inter, sans-serif" font-size="12" fill="#4b5563">1,909 aa N-term + tandem repeats</text><rect x="350" y="244" width="280" height="24" rx="5" fill="#1e40af" fill-opacity="0.18" stroke="#1e40af" stroke-width="1.6"/><text x="490" y="260" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1e40af">N-terminal scaffold</text><rect x="636" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="651" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="666" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="681" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="696" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="711" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="726" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="741" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="756" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="771" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="786" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="801" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="816" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="831" y="242" width="13" height="28" rx="3" fill="#1e40af"/><rect x="856" y="248" width="18" height="16" rx="3" fill="#e5e7eb" stroke="#9ca3af"/><text x="882" y="260" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#374151">211 aa repeat-variant tail</text><text x="30" y="320" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">Eudemis porphyrana (CDRNHR010000020.1)</text><text x="30" y="338" font-family="Inter, sans-serif" font-size="12" fill="#4b5563">1,828 aa host nuclear HGT</text><rect x="350" y="308" width="268" height="24" rx="5" fill="#0f766e" fill-opacity="0.18" stroke="#0f766e" stroke-width="1.6"/><text x="484" y="324" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0f766e">N-terminal scaffold</text><rect x="624" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="639" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="654" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="669" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="684" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="699" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="714" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="729" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="744" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="759" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="774" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="789" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="804" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="819" y="306" width="13" height="28" rx="3" fill="#0f766e"/><rect x="844" y="312" width="18" height="16" rx="3" fill="#e5e7eb" stroke="#9ca3af"/><text x="870" y="324" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#374151">Host chromosome · No HxE/CxxC</text><text x="30" y="384" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">Cardinium ERR11679051_305092</text><text x="30" y="402" font-family="Inter, sans-serif" font-size="12" fill="#4b5563">1,937 bp contig · 7 tandem 46-aa</text><rect x="350" y="372" width="154" height="24" rx="5" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.6"/><text x="427" y="388" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#d97706">N-terminal scaffold</text><rect x="510" y="370" width="13" height="28" rx="3" fill="#d97706"/><rect x="525" y="370" width="13" height="28" rx="3" fill="#d97706"/><rect x="540" y="370" width="13" height="28" rx="3" fill="#d97706"/><rect x="555" y="370" width="13" height="28" rx="3" fill="#d97706"/><rect x="570" y="370" width="13" height="28" rx="3" fill="#d97706"/><rect x="585" y="370" width="13" height="28" rx="3" fill="#d97706"/><rect x="600" y="370" width="13" height="28" rx="3" fill="#d97706"/><rect x="625" y="376" width="18" height="16" rx="3" fill="#e5e7eb" stroke="#9ca3af"/><text x="651" y="388" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#374151">0 hits in 5 RefSeq Cardinium</text><text x="30" y="448" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">T. kauaiensis CAMTDW010002887.1</text><text x="30" y="466" font-family="Inter, sans-serif" font-size="12" fill="#4b5563">1,800 aa spider nuclear HGT (KRRK NLS)</text><rect x="350" y="436" width="266" height="24" rx="5" fill="#b91c1c" fill-opacity="0.18" stroke="#b91c1c" stroke-width="1.6"/><text x="483" y="452" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#b91c1c">N-terminal scaffold</text><rect x="622" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="637" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="652" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="667" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="682" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="697" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="712" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="727" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="742" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="757" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="772" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="787" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="802" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="817" y="434" width="13" height="28" rx="3" fill="#b91c1c"/><rect x="842" y="440" width="18" height="16" rx="3" fill="#e5e7eb" stroke="#9ca3af"/><text x="868" y="452" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#374151">Present in 7/7 spider runs</text>
+  <rect x="30" y="492" width="1060" height="50" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="48" y="514" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#b91c1c">Key Structural Finding:</text>
+  <text x="200" y="514" font-family="Inter, sans-serif" font-size="12.5" fill="#111827">Every full-length Wolbachia, Cardinium, lepidopteran, and spider locus ends right after its 46-aa repeat array (0 fused HxE...CxxC deaminases).</text>
+  <text x="48" y="533" font-family="Inter, sans-serif" font-size="12" fill="#4b5563">Solid colored blocks = 46-aa tandem repeats (1–14 copies); gray box = short non-catalytic tail. Hofmannophila, Eilema, and Dicycla hits map only to flanking transposons (0 ORF hits).</text>
+</svg>
+                <div class="figure-caption"><strong>Figure 1.</strong> Recovered domain architectures across symbiont and host chromosomes. Every full-length locus terminates right after the 46-aa repeats with zero <code>HxE...CxxC</code> or nuclease domains.</div>
+            </div>
+
+            <h2>3. Silkworm Cell-Line Forensics: Specific <code>C1397</code> Editing vs Background SNPs</h2>
+            <p>
+                <code>FL-04</code> raw-read streaming compared all 1.9 GB of <code>DRR499506</code> (TALE+) against 600 MB of resumable HTTP 206 data from <code>DRR499498</code> (TALE−). Host <code>18S C1397</code> shows 6.79% <code>C→T</code> (53/780) in <code>DRR499506</code>. Uninfected <code>DRR499498</code> shows 0.00% (0/210; Fisher exact p = 2.99e-06).
+            </p>
+            <p>
+                Same-run background error spectra confirm sharp biochemical specificity. Non-target 18S <code>C→T</code> is 0.0145% (47/324,108; SE = 0.0021%), matching <code>G→A</code> at 0.0143% (57/397,755). Within the <code>CA</code> dinucleotide context of <code>C1397</code> (<code>TTGTACA[C]ACCGCCC</code>), non-target <code>C→T</code> drops to 0.0094% (7/74,245). That places <code>C1397</code> at 469× whole-18S background and 721× <code>CA</code> background.
+            </p>
+            <p>
+                Read-level haplotype audits exclude artifacts and contamination. The 54 <code>C1397T</code> reads span 42 unique start sites across both strands (28 forward, 26 reverse). Furthermore, 39 of 54 edited reads have exact edit distance <code>NM=1</code> against <em>Bombyx</em> 18S. Neighboring <code>18S G530</code> (0/737), <code>28S G2505</code> (0/902), and <em>Wolbachia</em> <code>16S C1397</code> (0/31) show zero edits. Across 38 genomic near-matches, off-target totals in <code>DRR499506</code> (2.37%, 79/3,333) mirror <code>DRR499498</code> (1.86%, 20/1,073) at identical polymorphic loci (<code>OT_NC_051359.1_3820831</code>: 5.85% vs 4.40%).
+            </p>
+
+            <div class="figure-frame">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 530" width="1120" height="530">
+  <rect width="1120" height="530" fill="#ffffff"/>
+  <text x="30" y="36" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#111827">Figure 2. Silkworm Cell-Line FL-04 Forensics: Specific 18S C1397 Editing vs Background &amp; Off-Targets</text>
+  <text x="30" y="60" font-family="Inter, sans-serif" font-size="13.5" fill="#4b5563">Full DRR499506 R1 (1.9 GB, TALE+) vs HTTP 206 DRR499498 (600 MB, TALE−); Fisher exact p = 2.99e-06 at C1397</text>
+  <line x1="30" y1="76" x2="1090" y2="76" stroke="#e5e7eb" stroke-width="1.5"/>
+
+  <text x="30" y="100" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">A. Target Sites vs Same-Run Background</text>
+  <text x="200" y="131" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Bm 18S C1397 (TALE+)</text><rect x="210" y="117" width="254" height="20" rx="4" fill="#0f766e"/><text x="470" y="131" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">6.7949% (53/780)</text><text x="200" y="179" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Bm 18S C1397 (TALE−)</text><rect x="210" y="165" width="2" height="20" rx="4" fill="#64748b"/><text x="218" y="179" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">0.0000% (0/210)</text><text x="200" y="227" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Bm 18S G530 G→A (TALE+)</text><rect x="210" y="213" width="2" height="20" rx="4" fill="#64748b"/><text x="218" y="227" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">0.0000% (0/737)</text><text x="200" y="275" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Bm 28S G2505 G→A (TALE+)</text><rect x="210" y="261" width="2" height="20" rx="4" fill="#64748b"/><text x="218" y="275" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">0.0000% (0/902)</text><text x="200" y="323" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Wolb 16S C1397 (TALE+)</text><rect x="210" y="309" width="2" height="20" rx="4" fill="#64748b"/><text x="218" y="323" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">0.0000% (0/31)</text><text x="200" y="371" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">18S non-target C→T bg</text><rect x="210" y="357" width="3" height="20" rx="4" fill="#1e40af"/><text x="219" y="371" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">0.0145% (47/324,108)</text><text x="200" y="419" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">18S CA-context bg</text><rect x="210" y="405" width="3" height="20" rx="4" fill="#1e40af"/><text x="219" y="419" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">0.0094% (7/74,245)</text><text x="200" y="467" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">18S non-target G→A bg</text><rect x="210" y="453" width="3" height="20" rx="4" fill="#1e40af"/><text x="219" y="467" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">0.0143% (57/397,755)</text>
+
+  <text x="640" y="100" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">B. Genomic Off-Target Near-Matches (≥12/14 nt)</text>
+  <rect x="690" y="130" width="370" height="310" fill="#f9fafb" stroke="#d1d5db"/>
+  <line x1="690" y1="440" x2="1060" y2="130" stroke="#9ca3af" stroke-dasharray="5,4" stroke-width="1.5"/><line x1="690.0" y1="440" x2="690.0" y2="445" stroke="#6b7280"/><text x="690.0" y="460" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">0%</text><line x1="685" y1="440.0" x2="690" y2="440.0" stroke="#6b7280"/><text x="680" y="444.0" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">0%</text><line x1="813.3333333333334" y1="440" x2="813.3333333333334" y2="445" stroke="#6b7280"/><text x="813.3333333333334" y="460" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">5%</text><line x1="685" y1="336.6666666666667" x2="690" y2="336.6666666666667" stroke="#6b7280"/><text x="680" y="340.6666666666667" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">5%</text><line x1="936.6666666666666" y1="440" x2="936.6666666666666" y2="445" stroke="#6b7280"/><text x="936.6666666666666" y="460" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">10%</text><line x1="685" y1="233.33333333333334" x2="690" y2="233.33333333333334" stroke="#6b7280"/><text x="680" y="237.33333333333334" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">10%</text><line x1="1060.0" y1="440" x2="1060.0" y2="445" stroke="#6b7280"/><text x="1060.0" y="460" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">15%</text><line x1="685" y1="130.0" x2="690" y2="130.0" stroke="#6b7280"/><text x="680" y="134.0" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">15%</text><circle cx="998.3" cy="285.8" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="798.5" cy="319.1" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="741.3" cy="412.5" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="741.3" cy="371.6" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="732.4" cy="365.4" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="730.5" cy="412.7" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="702.8" cy="420.0" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="690.0" cy="440.0" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="690.0" cy="440.0" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="690.0" cy="440.0" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="690.0" cy="423.5" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="690.0" cy="432.1" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="690.0" cy="422.2" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="690.0" cy="440.0" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="690.0" cy="411.5" r="5.5" fill="#d97706" fill-opacity="0.75" stroke="#92400e" stroke-width="1.2"/><circle cx="690.0" cy="299.6" r="8" fill="#0f766e" stroke="#ffffff" stroke-width="2"/><text x="704" y="303.5720666666667" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f766e">Bm 18S C1397 (6.79% vs 0.00%)</text>
+  <text x="875" y="485" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#374151">DRR499498 (TALE−) C→T / allele fraction</text>
+  <text x="635" y="285" text-anchor="middle" transform="rotate(-90 635 285)" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#374151">DRR499506 (TALE+) C→T / allele fraction</text>
+  <text x="695" y="152" font-family="Inter, sans-serif" font-size="11.5" fill="#92400e">Amber dots: shared host SNPs (2.37% vs 1.86% total)</text>
+</svg>
+                <div class="figure-caption"><strong>Figure 2.</strong> Raw-read <code>FL-04</code> forensics comparing <code>DRR499506</code> and <code>DRR499498</code>. Only <code>Bm_18S C1397</code> rises above baseline damage; candidate off-targets reflect shared host SNPs.</div>
+            </div>
+
+            <h2>4. Evolutionary Selection Pinpoints Repeat Codon 34 (<code>G-A-G-[X34]</code>)</h2>
+            <p>
+                <code>BUSHWHACKER</code> and <code>HyPhy 3</code> evaluated 73 unique 46-codon repeat units across <em>Wolbachia</em>, <em>Cardinium</em>, <em>Eudemis</em>, and <em>T. kauaiensis</em>. Under <code>FEL</code>, 29 of 46 positions experience pervasive purifying selection (ω &lt; 1). This maintains a conserved structural repeat scaffold.
+            </p>
+            <p>
+                One codon breaks constraint across every test: <strong>Codon 34</strong>, right after the invariant <code>G-A-G</code> loop (Codons 31–33; <code>FEL</code> β = 0.00–0.10, p ≤ 0.0005). Codon 34 samples 12 amino acids (8 in <em>Wolbachia</em>, 9 in <em>Cardinium</em>/spider, 4 in <em>Eudemis</em>). It shows pervasive positive selection (<code>FEL</code> α = 0.11, β = 0.52, p = 0.0154) and episodic bursts on 19 branches (<code>MEME</code> p = 0.0025). <code>PRIME</code> identifies significant property switching driven by Kyte-Doolittle hydrophobicity (omnibus q = 0.0113, λ = +1.41, Holm p = 0.0013). Selection also intensifies in <em>Cardinium</em> and spider repeats over <em>Wolbachia</em> (<code>RELAX</code> K = 1.466, p = 3.26e-04).
+            </p>
+
+            <div class="figure-frame">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 535" width="1120" height="535">
+  <rect width="1120" height="535" fill="#ffffff"/>
+  <text x="30" y="36" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#111827">Figure 3. HyPhy 3 Per-Codon Selection Across 73 Distinct 46-aa Repeat Units</text>
+  <text x="30" y="60" font-family="Inter, sans-serif" font-size="13.5" fill="#4b5563">Signed FEL −log₁₀(p): 29 purifying codons (teal), 1 diversifying codon (Codon 34, red), MEME episodic (n=2), PRIME q≤0.10 (n=30, indigo dots)</text>
+  <line x1="30" y1="76" x2="1090" y2="76" stroke="#e5e7eb" stroke-width="1.5"/>
+  <line x1="75" y1="265" x2="1075" y2="265" stroke="#111827" stroke-width="1.5"/><line x1="75" y1="155.0" x2="1075" y2="155.0" stroke="#e5e7eb" stroke-dasharray="4,3"/><text x="67" y="159.0" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">+5 (β&gt;α)</text><line x1="75" y1="221.0" x2="1075" y2="221.0" stroke="#e5e7eb" stroke-dasharray="4,3"/><text x="67" y="225.0" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">+2</text><line x1="75" y1="309.0" x2="1075" y2="309.0" stroke="#e5e7eb" stroke-dasharray="4,3"/><text x="67" y="313.0" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">−2</text><line x1="75" y1="375.0" x2="1075" y2="375.0" stroke="#e5e7eb" stroke-dasharray="4,3"/><text x="67" y="379.0" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">−5 (β&lt;α)</text><line x1="75" y1="236.4" x2="1075" y2="236.4" stroke="#b91c1c" stroke-dasharray="6,4" stroke-width="1.2"/><line x1="75" y1="293.6" x2="1075" y2="293.6" stroke="#0f766e" stroke-dasharray="6,4" stroke-width="1.2"/><rect x="727.2" y="95" width="108.7" height="340" fill="#fef3c7" fill-opacity="0.55" stroke="#f59e0b" stroke-width="1.2"/><text x="781.5" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">G-A-G-[X34]-N</text><rect x="78.0" y="265" width="15.7" height="2.0" rx="2" fill="#94a3b8"/><text x="85.9" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">W1</text><rect x="99.8" y="265" width="15.7" height="32.7" rx="2" fill="#0f766e"/><circle cx="107.6" cy="448" r="4.2" fill="#4f46e5"/><rect x="121.5" y="265" width="15.7" height="107.9" rx="2" fill="#0f766e"/><circle cx="129.3" cy="448" r="4.2" fill="#4f46e5"/><rect x="143.3" y="265" width="15.7" height="46.6" rx="2" fill="#0f766e"/><circle cx="151.1" cy="448" r="4.2" fill="#4f46e5"/><rect x="165.0" y="249.4" width="15.7" height="15.6" rx="2" fill="#94a3b8"/><circle cx="172.8" cy="448" r="4.2" fill="#4f46e5"/><text x="172.8" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">E5</text><rect x="186.7" y="265" width="15.7" height="143.0" rx="2" fill="#0f766e"/><circle cx="194.6" cy="448" r="4.2" fill="#4f46e5"/><rect x="208.5" y="265" width="15.7" height="20.3" rx="2" fill="#94a3b8"/><circle cx="216.3" cy="448" r="4.2" fill="#4f46e5"/><rect x="230.2" y="265" width="15.7" height="7.6" rx="2" fill="#94a3b8"/><circle cx="238.0" cy="448" r="4.2" fill="#4f46e5"/><rect x="252.0" y="265" width="15.7" height="143.0" rx="2" fill="#0f766e"/><rect x="273.7" y="265" width="15.7" height="13.9" rx="2" fill="#94a3b8"/><circle cx="281.5" cy="448" r="4.2" fill="#4f46e5"/><text x="281.5" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">Q10</text><rect x="295.4" y="265" width="15.7" height="53.7" rx="2" fill="#0f766e"/><circle cx="303.3" cy="448" r="4.2" fill="#4f46e5"/><rect x="317.2" y="265" width="15.7" height="143.0" rx="2" fill="#0f766e"/><circle cx="325.0" cy="448" r="4.2" fill="#4f46e5"/><rect x="338.9" y="265" width="15.7" height="4.5" rx="2" fill="#94a3b8"/><rect x="360.7" y="265" width="15.7" height="6.5" rx="2" fill="#94a3b8"/><circle cx="368.5" cy="448" r="4.2" fill="#4f46e5"/><rect x="382.4" y="265" width="15.7" height="67.0" rx="2" fill="#0f766e"/><text x="390.2" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">L15</text><rect x="404.1" y="265" width="15.7" height="9.2" rx="2" fill="#94a3b8"/><circle cx="412.0" cy="448" r="4.2" fill="#4f46e5"/><rect x="425.9" y="265" width="15.7" height="27.5" rx="2" fill="#0f766e"/><circle cx="433.7" cy="448" r="4.2" fill="#4f46e5"/><rect x="447.6" y="265" width="15.7" height="12.3" rx="2" fill="#94a3b8"/><circle cx="455.4" cy="448" r="4.2" fill="#4f46e5"/><rect x="469.3" y="265" width="15.7" height="58.0" rx="2" fill="#0f766e"/><circle cx="477.2" cy="448" r="4.2" fill="#4f46e5"/><rect x="491.1" y="265" width="15.7" height="106.6" rx="2" fill="#0f766e"/><circle cx="498.9" cy="448" r="4.2" fill="#4f46e5"/><text x="498.9" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">I20</text><rect x="512.8" y="265" width="15.7" height="65.1" rx="2" fill="#0f766e"/><circle cx="520.7" cy="448" r="4.2" fill="#4f46e5"/><rect x="534.6" y="265" width="15.7" height="68.8" rx="2" fill="#0f766e"/><circle cx="542.4" cy="448" r="4.2" fill="#4f46e5"/><rect x="556.3" y="265" width="15.7" height="11.5" rx="2" fill="#94a3b8"/><rect x="578.0" y="265" width="15.7" height="74.8" rx="2" fill="#0f766e"/><circle cx="585.9" cy="448" r="4.2" fill="#4f46e5"/><rect x="599.8" y="265" width="15.7" height="18.3" rx="2" fill="#94a3b8"/><circle cx="607.6" cy="448" r="4.2" fill="#4f46e5"/><text x="607.6" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">M25</text><rect x="621.5" y="265" width="15.7" height="143.0" rx="2" fill="#0f766e"/><rect x="643.3" y="265" width="15.7" height="55.7" rx="2" fill="#0f766e"/><circle cx="651.1" cy="448" r="4.2" fill="#4f46e5"/><rect x="665.0" y="265" width="15.7" height="143.0" rx="2" fill="#0f766e"/><rect x="686.7" y="265" width="15.7" height="143.0" rx="2" fill="#0f766e"/><rect x="708.5" y="265" width="15.7" height="2.0" rx="2" fill="#94a3b8"/><circle cx="716.3" cy="448" r="4.2" fill="#4f46e5"/><text x="716.3" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">S30</text><rect x="730.2" y="265" width="15.7" height="143.0" rx="2" fill="#0f766e"/><circle cx="738.0" cy="448" r="4.2" fill="#4f46e5"/><text x="738.0" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">G31</text><rect x="752.0" y="265" width="15.7" height="73.2" rx="2" fill="#0f766e"/><text x="759.8" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">A32</text><rect x="773.7" y="265" width="15.7" height="143.0" rx="2" fill="#0f766e"/><circle cx="781.5" cy="448" r="4.2" fill="#4f46e5"/><text x="781.5" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">G33</text><rect x="795.4" y="225.2" width="15.7" height="39.8" rx="2" fill="#b91c1c"/><circle cx="803.3" cy="448" r="4.2" fill="#4f46e5"/><circle cx="803.3" cy="134" r="5.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5"/><text x="803.3" y="125" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c">MEME 34</text><text x="803.3" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">A34</text><rect x="817.2" y="265" width="15.7" height="10.5" rx="2" fill="#94a3b8"/><circle cx="825.0" cy="448" r="4.2" fill="#4f46e5"/><text x="825.0" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">N35</text><rect x="838.9" y="263.4" width="15.7" height="2.0" rx="2" fill="#94a3b8"/><circle cx="846.7" cy="448" r="4.2" fill="#4f46e5"/><rect x="860.7" y="265" width="15.7" height="76.3" rx="2" fill="#0f766e"/><rect x="882.4" y="261.0" width="15.7" height="4.0" rx="2" fill="#94a3b8"/><rect x="904.1" y="265" width="15.7" height="143.0" rx="2" fill="#0f766e"/><rect x="925.9" y="265" width="15.7" height="143.0" rx="2" fill="#0f766e"/><text x="933.7" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">F40</text><rect x="947.6" y="265" width="15.7" height="5.8" rx="2" fill="#94a3b8"/><rect x="969.3" y="265" width="15.7" height="45.7" rx="2" fill="#0f766e"/><circle cx="977.2" cy="448" r="4.2" fill="#4f46e5"/><rect x="991.1" y="265" width="15.7" height="92.7" rx="2" fill="#0f766e"/><rect x="1012.8" y="265" width="15.7" height="104.4" rx="2" fill="#0f766e"/><circle cx="1020.7" cy="448" r="4.2" fill="#4f46e5"/><rect x="1034.6" y="265" width="15.7" height="116.7" rx="2" fill="#0f766e"/><circle cx="1042.4" cy="448" r="4.2" fill="#4f46e5"/><text x="1042.4" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">D45</text><rect x="1056.3" y="265" width="15.7" height="143.0" rx="2" fill="#0f766e"/><circle cx="1064.1" cy="134" r="5.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5"/><text x="1064.1" y="125" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c">MEME 46</text><text x="1064.1" y="472" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#111827">L46</text>
+  <text x="20" y="268" text-anchor="middle" transform="rotate(-90 20 268)" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#374151">Signed FEL −log₁₀(p)</text>
+  <rect x="75" y="488" width="1000" height="36" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="90" y="511" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">Codon 34:</text>
+  <text x="165" y="511" font-family="Inter, sans-serif" font-size="12" fill="#111827">α=0.11, β=0.52, FEL p=0.0154; MEME p=0.0025 (19 branches); PRIME Hydrophobicity λ=+1.41 (Holm p=0.0013); 12 AAs.</text>
+</svg>
+                <div class="figure-caption"><strong>Figure 3.</strong> Per-codon selection across 73 repeat units using <code>HyPhy 3</code> <code>FEL</code>, <code>MEME</code>, and <code>PRIME</code>. Purifying scaffold residues flank the sole diversifying contact residue at Codon 34.</div>
+            </div>
+
+            <h2>5. Wild Populations Decouple <code>C1397T</code> From Active Symbiont Carriage</h2>
+            <p>
+                Logan unitig screening covered 161 wild individuals across 10 Lepidoptera species. Zero assembled <code>C1397T</code> unitigs appeared because consensus assemblers drop sub-50% alleles. Auditing 59 cached <em>Erebia cassioides</em> 16S libraries (<code>PRJNA1293317</code>) revealed a major primer blind spot. Standard V3–V4 amplicons stop upstream of <code>C1397</code> (0× depth), while <em>Wolbachia</em> <code>G530</code> (up to 27,251×) shows 0.15%–0.50% <code>G→A</code>.
+            </p>
+            <p>
+                <code>FL-04</code> HTTP 206 streaming (150 MB per run) then measured raw whole-genome reads across 10 matched wild pairs. Results appear in the table below.
+            </p>
+
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th>Species</th>
+                        <th>POS Run</th>
+                        <th>POS 18S C1397T</th>
+                        <th>NEG Run</th>
+                        <th>NEG 18S C1397T</th>
+                        <th>18S bg C→T</th>
+                        <th>Comparison</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><em>Polyommatus icarus</em></td><td class='mono'>SRR29498687</td><td class='mono'>11.76% (10/85)</td><td class='mono'>SRR29498645</td><td class='mono'>2.52% (4/159)</td><td class='mono'>0.890%</td><td>p=0.0066</td></tr><tr><td><em>Aricia agestis</em></td><td class='mono'>ERR13793235</td><td class='mono'>24.42% (42/172)</td><td class='mono'>ERR13793237</td><td class='mono'>34.19% (53/155)</td><td class='mono'>0.698%</td><td>NEG higher</td></tr><tr><td><em>Aricia artaxerxes</em></td><td class='mono'>ERR13793300</td><td class='mono'>0.00% (0/99)</td><td class='mono'>ERR13793227</td><td class='mono'>0.00% (0/83)</td><td class='mono'>0.698%</td><td>0% both</td></tr><tr><td><em>Erebia cassioides</em></td><td class='mono'>ERR10026278</td><td class='mono'>0.00% (0/276)</td><td class='mono'>ERR10026330</td><td class='mono'>0.00% (0/413)</td><td class='mono'>0.782%</td><td>0% both</td></tr><tr><td><em>Yponomeuta cagnagella</em></td><td class='mono'>ERR13251721</td><td class='mono'>40.34% (48/119)</td><td class='mono'>ERR12949417</td><td class='mono'>28.32% (32/113)</td><td class='mono'>0.240%</td><td>p=0.072</td></tr>
+                </tbody>
+            </table>
+
+            <p>
+                In <em>Aricia artaxerxes</em> and <em>Erebia cassioides</em>, double-positive <code>Wolb+TALE+</code> insects show 0.00% <code>C1397T</code> (0/99 and 0/276). Both <em>Erebia</em> runs instead carry 74%–88% germline <code>G530A</code> variants. Conversely, <em>Yponomeuta cagnagella</em> and <em>Aricia agestis</em> show 24%–40% <code>C1397T</code> even in TALE-negative controls (such as <code>ERR12949417</code> at 28.32%). Read-level <code>NM</code> shifts (<code>NM_C + 1</code>) prove these are pre-existing intragenomic rDNA polymorphisms. Only <em>Polyommatus icarus</em> favors the carrier (11.76% vs 2.52%, p = 0.0066). All seven Hawaiian <em>Tetragnatha</em> runs carry nuclear <code>CAMTDW010002887.1</code> regardless of <em>Cardinium</em> 16S presence.
+            </p>
+
+            <div class="figure-frame">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 530" width="1120" height="530">
+  <rect width="1120" height="530" fill="#ffffff"/>
+  <text x="30" y="36" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#111827">Figure 4. Wild Lepidoptera Audit: C1397T Decouples from Active Wolbachia TALE Carriage</text>
+  <text x="30" y="60" font-family="Inter, sans-serif" font-size="13.5" fill="#4b5563">161 Logan unitig assemblies (0 assembled C1397T unitigs) followed by 10 matched FL-04 raw-read streams (150 MB each)</text>
+  <line x1="30" y1="76" x2="1090" y2="76" stroke="#e5e7eb" stroke-width="1.5"/>
+
+  <text x="30" y="100" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">A. Matched Raw-Read 18S C1397T (FL-04)</text>
+  <text x="30" y="134" font-family="Inter, sans-serif" font-size="13" font-weight="700" font-style="italic" fill="#111827">Polyommatus icarus</text><rect x="195" y="122" width="57" height="16" rx="3" fill="#0f766e"/><text x="260" y="134" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#0f766e">POS: 11.76% (10/85)</text><rect x="195" y="142" width="12" height="16" rx="3" fill="#d97706"/><text x="215" y="154" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#92400e">NEG: 2.52% (4/159)</text><text x="30" y="206" font-family="Inter, sans-serif" font-size="13" font-weight="700" font-style="italic" fill="#111827">Aricia agestis</text><rect x="195" y="194" width="119" height="16" rx="3" fill="#0f766e"/><text x="322" y="206" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#0f766e">POS: 24.42% (42/172)</text><rect x="195" y="214" width="167" height="16" rx="3" fill="#d97706"/><text x="370" y="226" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#92400e">NEG: 34.19% (53/155)</text><text x="30" y="278" font-family="Inter, sans-serif" font-size="13" font-weight="700" font-style="italic" fill="#111827">Aricia artaxerxes</text><rect x="195" y="266" width="3" height="16" rx="3" fill="#0f766e"/><text x="206" y="278" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#0f766e">POS: 0.00% (0/99)</text><rect x="195" y="286" width="3" height="16" rx="3" fill="#d97706"/><text x="206" y="298" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#92400e">NEG: 0.00% (0/83)</text><text x="30" y="350" font-family="Inter, sans-serif" font-size="13" font-weight="700" font-style="italic" fill="#111827">Erebia cassioides</text><rect x="195" y="338" width="3" height="16" rx="3" fill="#0f766e"/><text x="206" y="350" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#0f766e">POS: 0.00% (0/276)</text><rect x="195" y="358" width="3" height="16" rx="3" fill="#d97706"/><text x="206" y="370" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#92400e">NEG: 0.00% (0/413)</text><text x="30" y="422" font-family="Inter, sans-serif" font-size="13" font-weight="700" font-style="italic" fill="#111827">Yponomeuta cagnagella</text><rect x="195" y="410" width="197" height="16" rx="3" fill="#0f766e"/><text x="400" y="422" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#0f766e">POS: 40.34% (48/119)</text><rect x="195" y="430" width="138" height="16" rx="3" fill="#d97706"/><text x="341" y="442" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#92400e">NEG: 28.32% (32/113)</text>
+
+  <text x="615" y="100" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">B. 161-Individual Logan Triage (Wolb+ &amp; Both)</text>
+  <text x="785" y="133" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">Aricia agestis (n=14)</text><rect x="795" y="121" width="140" height="15" rx="3" fill="#f3f4f6" stroke="#d1d5db"/><rect x="795" y="121" width="30" height="15" rx="3" fill="#93c5fd"/><rect x="795" y="121" width="30" height="15" rx="3" fill="#1e40af"/><text x="945" y="133" font-family="JetBrains Mono, monospace" font-size="11" fill="#374151">3 Wolb+ / 3 Both</text><text x="785" y="168" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">Aricia artaxerxes (n=14)</text><rect x="795" y="156" width="140" height="15" rx="3" fill="#f3f4f6" stroke="#d1d5db"/><rect x="795" y="156" width="50" height="15" rx="3" fill="#93c5fd"/><rect x="795" y="156" width="30" height="15" rx="3" fill="#1e40af"/><text x="945" y="168" font-family="JetBrains Mono, monospace" font-size="11" fill="#374151">5 Wolb+ / 3 Both</text><text x="785" y="203" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">Cyaniris semiargus (n=8)</text><rect x="795" y="191" width="140" height="15" rx="3" fill="#f3f4f6" stroke="#d1d5db"/><text x="945" y="203" font-family="JetBrains Mono, monospace" font-size="11" fill="#374151">0 Wolb+ / 0 Both</text><text x="785" y="238" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">Erebia cassioides (n=16)</text><rect x="795" y="226" width="140" height="15" rx="3" fill="#f3f4f6" stroke="#d1d5db"/><rect x="795" y="226" width="61" height="15" rx="3" fill="#93c5fd"/><rect x="795" y="226" width="35" height="15" rx="3" fill="#1e40af"/><text x="945" y="238" font-family="JetBrains Mono, monospace" font-size="11" fill="#374151">7 Wolb+ / 4 Both</text><text x="785" y="273" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">Erebia tyndarus (n=8)</text><rect x="795" y="261" width="140" height="15" rx="3" fill="#f3f4f6" stroke="#d1d5db"/><rect x="795" y="261" width="35" height="15" rx="3" fill="#93c5fd"/><text x="945" y="273" font-family="JetBrains Mono, monospace" font-size="11" fill="#374151">2 Wolb+ / 0 Both</text><text x="785" y="308" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">Plebejus argus (n=8)</text><rect x="795" y="296" width="140" height="15" rx="3" fill="#f3f4f6" stroke="#d1d5db"/><text x="945" y="308" font-family="JetBrains Mono, monospace" font-size="11" fill="#374151">0 Wolb+ / 0 Both</text><text x="785" y="343" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">Polyommatus icarus (n=45)</text><rect x="795" y="331" width="140" height="15" rx="3" fill="#f3f4f6" stroke="#d1d5db"/><rect x="795" y="331" width="12" height="15" rx="3" fill="#93c5fd"/><rect x="795" y="331" width="9" height="15" rx="3" fill="#1e40af"/><text x="945" y="343" font-family="JetBrains Mono, monospace" font-size="11" fill="#374151">4 Wolb+ / 3 Both</text><text x="785" y="378" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">Yponomeuta cagnagella (n=16)</text><rect x="795" y="366" width="140" height="15" rx="3" fill="#f3f4f6" stroke="#d1d5db"/><rect x="795" y="366" width="52" height="15" rx="3" fill="#93c5fd"/><rect x="795" y="366" width="35" height="15" rx="3" fill="#1e40af"/><text x="945" y="378" font-family="JetBrains Mono, monospace" font-size="11" fill="#374151">6 Wolb+ / 4 Both</text><text x="785" y="413" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">Yponomeuta padella (n=16)</text><rect x="795" y="401" width="140" height="15" rx="3" fill="#f3f4f6" stroke="#d1d5db"/><rect x="795" y="401" width="35" height="15" rx="3" fill="#93c5fd"/><rect x="795" y="401" width="26" height="15" rx="3" fill="#1e40af"/><text x="945" y="413" font-family="JetBrains Mono, monospace" font-size="11" fill="#374151">4 Wolb+ / 3 Both</text><text x="785" y="448" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="#111827">Yponomeuta rorrellus (n=16)</text><rect x="795" y="436" width="140" height="15" rx="3" fill="#f3f4f6" stroke="#d1d5db"/><rect x="795" y="436" width="8" height="15" rx="3" fill="#93c5fd"/><rect x="795" y="436" width="8" height="15" rx="3" fill="#1e40af"/><text x="945" y="448" font-family="JetBrains Mono, monospace" font-size="11" fill="#374151">1 Wolb+ / 1 Both</text>
+  <rect x="615" y="476" width="475" height="36" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="628" y="499" font-family="Inter, sans-serif" font-size="11.2" fill="#92400e">Erebia PRJNA1293317 (59 runs): V3–V4 misses C1397 (0×); G530 G→A ≤0.50%.</text>
+</svg>
+                <div class="figure-caption"><strong>Figure 4.</strong> Wild population screening across 161 Logan unitig assemblies and 10 matched raw-read <code>FL-04</code> runs. High-fraction <code>C1397T</code> alleles in <em>Yponomeuta</em> and <em>Aricia agestis</em> occur independently of active TALE carriage.</div>
+            </div>
+
+            <h2>6. The Missing Catalyst: <code>Trans</code>-Acting Deaminase &amp; Bench Triage Economics</h2>
+            <p>
+                Without a fused catalytic domain, silkworm <code>DRR499506</code> must recruit a separate enzymatic partner. Across 18 TALE N-termini (575 codons; 0 <code>GARD</code> breakpoints), <code>BUSTED</code> detects strong episodic diversification (LRT = 18.32, p = 5.25e-05). <code>WALRUS</code> maps peak diversification to an intrinsically disordered region at codons 479–503 (mean ω = 1.81), suggesting a protein-recruitment surface. Meanwhile, standalone <em>Wolbachia</em> deaminases across 35 strains (144 codons; 83 purifying) show 3.15-fold selection intensification in <code>TALE+</code> strains (<code>RELAX</code> K = 3.154, p = 0.0225). This strongly supports a bipartite <code>trans</code>-acting deaminase mechanism.
+            </p>
+
+            <div class="figure-frame">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500">
+  <rect width="1120" height="500" fill="#ffffff"/>
+  <text x="30" y="36" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#111827">Figure 5. Trans-Acting Deaminase Intensification &amp; Pre-Lab Validation Triage Savings</text>
+  <text x="30" y="60" font-family="Inter, sans-serif" font-size="13.5" fill="#4b5563">Left: HyPhy 3 RELAX test across domains and trans deaminases. Right: United States academic/CRO midpoint costs ($85.5k naive vs $27.0k triaged).</text>
+  <line x1="30" y1="76" x2="1090" y2="76" stroke="#e5e7eb" stroke-width="1.5"/>
+
+  <text x="30" y="102" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">A. Selection Intensity Shifts (HyPhy 3 RELAX)</text>
+  <line x1="318.6" y1="115" x2="318.6" y2="335" stroke="#111827" stroke-dasharray="5,4" stroke-width="1.5"/><text x="318.6" y="355" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#111827">K = 1.0 (neutral)</text><text x="240" y="153" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Repeats: Card/Spider vs Wolb</text><rect x="250" y="138" width="100" height="22" rx="4" fill="#0f766e"/><text x="358" y="153" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">K=1.466 (p=3.26e-4)</text><text x="240" y="203" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Repeats: Host Eudemis vs Wolb</text><rect x="250" y="188" width="66" height="22" rx="4" fill="#94a3b8"/><text x="328" y="203" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">K=0.973 (p=0.404)</text><text x="240" y="253" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">N-term: Host Eudemis vs Wolb</text><rect x="250" y="238" width="57" height="22" rx="4" fill="#94a3b8"/><text x="328" y="253" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">K=0.834 (p=0.613)</text><text x="240" y="303" text-anchor="end" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Trans Deaminase: TALE+ vs TALE−</text><rect x="250" y="288" width="216" height="22" rx="4" fill="#1e40af"/><text x="474" y="303" font-family="JetBrains Mono, monospace" font-size="12" fill="#111827">K=3.154 (p=0.0225)</text>
+  <rect x="30" y="382" width="520" height="82" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="45" y="406" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111827">N-Term BUSTED + WALRUS (18 taxa × 575 codons):</text>
+  <text x="45" y="427" font-family="Inter, sans-serif" font-size="12" fill="#374151">BUSTED LRT=18.32, p=5.25e-05; IDR domain 479–503 mean ω=1.81.</text>
+  <text x="45" y="447" font-family="Inter, sans-serif" font-size="12" fill="#374151">Trans deaminases (35 taxa × 144 codons): 83 purifying, RELAX K=3.154.</text>
+
+  <text x="615" y="102" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">B. Bench Cost Triage (Midpoint of Range)</text>
+  <text x="825" y="146" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#111827">Single-protein deaminase assays</text><text x="825" y="162" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">Cut: 0 fused domains</text><rect x="835" y="137" width="150" height="20" rx="4" fill="#ef4444"/><text x="993" y="151" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ef4444">$36.5k</text><text x="825" y="198" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#111827">Erebia V3–V4 16S MiSeq survey</text><text x="825" y="214" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">Cut: 0× C1397 coverage</text><rect x="835" y="189" width="37" height="20" rx="4" fill="#ef4444"/><text x="880" y="203" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ef4444">$9.0k</text><text x="825" y="250" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#111827">T. kauaiensis antibiotic curing</text><text x="825" y="266" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">Cut: 2 nuclear HGT copies</text><rect x="835" y="241" width="98" height="20" rx="4" fill="#ef4444"/><text x="941" y="255" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ef4444">$24.0k</text><text x="825" y="302" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#111827">Untargeted genome-wide off-targets</text><text x="825" y="318" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">Cut: shared cell-line SNPs</text><rect x="835" y="293" width="65" height="20" rx="4" fill="#ef4444"/><text x="908" y="307" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ef4444">$16.0k</text><text x="825" y="354" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#111827">Co-IP/TurboID trans-partner + V8–V9</text><text x="825" y="370" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">Focused silkworm assay</text><rect x="835" y="345" width="65" height="20" rx="4" fill="#0f766e"/><text x="908" y="359" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0f766e">$16.0k</text><text x="825" y="406" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#111827">P. icarus / Eudemis + Codon 34 swap</text><text x="825" y="422" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#4b5563">Focused genetic + RVD test</text><rect x="835" y="397" width="45" height="20" rx="4" fill="#0f766e"/><text x="888" y="411" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0f766e">$11.0k</text>
+  <rect x="615" y="446" width="475" height="36" rx="6" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="630" y="469" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">Savings: $44k–$73k (~68%) eliminated across 3 biological dead ends.</text>
+</svg>
+                <div class="figure-caption"><strong>Figure 5.</strong> <strong>A.</strong> <code>HyPhy 3</code> <code>RELAX</code> selection shifts on repeats and <code>trans</code> deaminases. <strong>B.</strong> United States academic and contract lab validation costs comparing naive versus evolutionarily triaged plans.</div>
+            </div>
+
+            <p>
+                For an academic lab or contract research organization in the United States, pre-lab evolutionary triage removes three major dead ends. Skipping recombinant expression of a non-existent fused enzyme saves $28k–$45k. Avoiding V3–V4 16S surveys blind to <code>C1397</code> saves $6k–$12k. Skipping <em>T. kauaiensis</em> curing crosses confounded by two nuclear HGT copies saves $18k–$30k, and cutting unguided off-target sequencing saves $12k–$20k. Focusing exclusively on co-IP/TurboID partner discovery in silkworm cells ($12k–$20k) plus targeted V8–V9 genotyping and Codon 34 mutagenesis ($8k–$14k) trims a $64,000–$107,000 plan down to $20,000–$34,000. That yields $44,000–$73,000 (~68%) in direct savings.
+            </p>
+
+            <h2>7. Reproducibility &amp; Compute Ledger</h2>
+            <p>
+                All analyses executed on <code>silverback</code> using <code>SQUINT</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3</code>, <code>FL-04</code> raw-read streaming, and Logan unitig indexing. Every cited SLURM job exited with <code>COMPLETED 0:0</code>: <code>1382536</code>, <code>1382634</code>, <code>1382638</code>, <code>1382666</code>, <code>1382667</code>, <code>1382669</code>, <code>1382678</code>, <code>1382682</code>, <code>1382684</code>, and <code>1382686</code>.
+            </p>
+        </article>
+    </main>
+</body>
+</html>
