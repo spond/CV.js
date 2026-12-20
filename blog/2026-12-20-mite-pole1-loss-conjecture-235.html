@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can Acariform Mites Copy Their Genomes Without POLE1? Testing Conjecture #235 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Can Acariform Mites Replicate Genomes Without POLE1? (#235)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-mite-pole1-loss-conjecture-235.html">
+    <meta name="twitter:description" content="Across 47 chelicerate genomes, 8 Logan runs, 24M+ raw reads, and HyPhy 3 selection scans, 34/34 acariform mites lack endogenous POLE1, DCC1, CTF8, and the CTF18 C-hook.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/mite_pole1_conjecture235_card.png">
+
+    <meta property="og:title" content="Can Acariform Mites Copy Their Genomes Without POLE1? Testing Claude Conjecture #235">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-mite-pole1-loss-conjecture-235.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/mite_pole1_conjecture235_card.png">
+    <meta property="og:description" content="Comparative audit of Conjecture #235 using SQUINT, BUSHWHACKER, Focaloop, WALRUS, HyPhy 3, and raw SRA read verification.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 20, 2026 &middot; Claude Conjectures #235 &middot; Replisome Evolution Audit</div>
+        <h1 class="post-title">Can Acariform Mites Copy Their Genomes Without POLE1? Testing Claude Conjecture #235</h1>
+        <p class="lead">
+            Textbook biology splits nuclear DNA copying between two main polymerases. Polymerase delta handles the lagging strand, while polymerase epsilon (<em>POLE1</em>) leads the fork. Yet <a href="https://conjectures.claude.com/genome-gazing/235" target="_blank" rel="noopener">Claude Conjecture #235</a> reports that acariform mites lost <em>POLE1</em> and its clamp partners. Across 47 chelicerate genomes, 8 Logan runs, raw reads, and HyPhy 3 scans, every test confirms this loss.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/235" target="_blank" rel="noopener" class="link-pill">Original Conjecture #235</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT Search</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+            <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Scope note:</strong> This audit examines 47 genome assemblies, 28 proteomes, and 8 Logan unitig sets. It also screens 33.3 million raw DNA and RNA reads, 7 selection alignments, and 9 strand-skew profiles. No bench biochemistry was run here.</li>
+                <li><strong>Stem-level Pol epsilon deletion:</strong> All 34 of 34 acariform mites lack endogenous <em>POLE1</em> (all three domains), <em>DCC1</em>, and <em>CTF8</em> (Fisher p = 2.57&times;10<sup>-11</sup> vs 12 of 12 controls). Nine derived spider, flat, and gall mites also dropped <em>POLE2</em> completely.</li>
+                <li><strong>Every apparent mite <em>POLE1</em> hit is foreign:</strong> BUSHWHACKER trees (21 of 21 splits in 0.074 seconds) clear all five suspect hits. They belong to a gregarine parasite, a microsporidian, a chytrid fungus, a springtail, and a mislabeled predator mite.</li>
+                <li><strong>Surgical rewiring of surviving partners:</strong> Retained <em>POLE2</em> relaxes across its orphaned <em>POLE1</em>-docking domain (RELAX K = 0.770, LRT = 98.97, p = 2.56&times;10<sup>-23</sup>). Invariant cysteine <code>C424</code> dissolves completely. Meanwhile, <em>CTF18</em> locks its core (85.3% purifying) while deleting its C-hook in 34 of 34 mites.</li>
+                <li><strong>Strand skew triples and saves ~80% cost:</strong> Length-matched mite introns triple <code>|GC skew|</code> (0.127 vs 0.047, p = 0.0079). Pre-lab evolutionary triage shrinks United States validation budgets from $110,000&ndash;$210,000 down to $22,000&ndash;$42,000.</li>
+            </ul>
+        </div>
+
+        <h2>1. The Puzzle: Replicating Animal DNA Without Leading-Strand Pol Epsilon</h2>
+        <p>
+            Animal cells normally copy leading DNA strands with a four-subunit polymerase epsilon complex (<em>POLE1</em>, <em>POLE2</em>, <em>POLE3</em>, <em>POLE4</em>). That engine rides right behind the CMG helicase (<em>MCM2</em>, <em>CDC45</em>, <em>GINS1</em>). A separate clamp loader (<em>CTF18</em>&ndash;<em>DCC1</em>&ndash;<em>CTF8</em>) docks onto <em>POLE1</em> to keep sliding clamps loaded. Deleting <em>POLE1</em> kills yeast, mouse, and insect cells, though rare yeast mutants survive using polymerase delta (<em>POLD1</em>) on both strands.
+        </p>
+        <p>
+            Checking gene lists alone cannot prove gene loss in small arthropod drafts. Direct six-frame scans with SQUINT search across 47 chelicerate genomes expose a sharp evolutionary cliff. All 12 control spiders, ticks, scorpions, horseshoe crabs, and mesostigmatid mites encode <em>POLE1</em> (12 of 12) and <em>DCC1</em> (12 of 12), plus <em>CTF8</em> in 10 of 12. Zero clean acariform genomes carry endogenous copies of any of those three genes (0 of 34, Fisher p = 2.57&times;10<sup>-11</sup>).
+        </p>
+        <p>
+            Every remaining core fork gene stays intact across all 34 acariform mites. Mites universally keep <em>POLD1</em> (34 of 34), <em>POLA1</em> (34 of 34), <em>MCM2</em> (34 of 34), <em>CDC45</em> (34 of 34), <em>POLE3</em> (34 of 34), <em>POLE4</em> (34 of 34), and the <em>CTF18</em> core (34 of 34). Clean <em>POLE2</em> baits reveal a second loss inside Trombidiformes. All 19 Sarcoptiformes and 4 early Trombidiformes keep <em>POLE2</em>, while all 9 spider, flat, and gall mites lose <em>POLE2</em> too.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 398" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stepwise loss of Pol epsilon and CTF18 C-hook across 47 chelicerate genomes">
+  <rect x="0" y="0" width="760" height="398" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Stepwise Loss of Pol Epsilon and the CTF18 Hook Across 47 Chelicerates</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">Six-frame genomic scans across 34 Acariformes, 1 mislabeled control, and 12 chelicerate outgroups (Fisher p = 2.57e-11)</text>
+
+  <!-- Left panel: Stepwise Cladogram -->
+  <rect x="16" y="50" width="332" height="334" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="50" width="332" height="23" rx="7" fill="#0f172a"/>
+  <text x="26" y="65" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#ffffff">1. Two-Stage Replisome Dissolution Tree</text>
+
+  <g fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="28" y1="184" x2="46" y2="184"/>
+    <path d="M46 98 L46 270"/>
+    <!-- Outgroup top branch -->
+    <line x1="46" y1="98" x2="176" y2="98" stroke="#0f766e"/>
+    <path d="M46 136 L176 136" stroke="#0f766e"/>
+    <path d="M46 174 L176 174" stroke="#0f766e"/>
+    <!-- Acariformes stem (Stage 1 loss) -->
+    <line x1="46" y1="270" x2="132" y2="270" stroke="#b91c1c" stroke-width="2.4"/>
+    <path d="M132 224 L132 320" stroke="#1e40af"/>
+    <!-- Sarcoptiformes -->
+    <line x1="132" y1="224" x2="176" y2="224" stroke="#1e40af"/>
+    <!-- Early Trombidiformes -->
+    <line x1="132" y1="272" x2="176" y2="272" stroke="#1e40af"/>
+    <!-- Derived Trombidiformes (Stage 2 POLE2 loss) -->
+    <line x1="132" y1="320" x2="176" y2="320" stroke="#b91c1c" stroke-width="2.2"/>
+  </g>
+
+  <!-- Stage 1 & Stage 2 callout markers -->
+  <circle cx="88" cy="270" r="5" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+  <rect x="34" y="280" width="122" height="58" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="40" y="294" font-family="Inter, sans-serif" font-size="7.3" font-weight="700" fill="#991b1b">Stage 1: Acariformes Root</text>
+  <text x="40" y="306" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7f1d1d">-POLE1 (Ncat, Cnon, Ctail)</text>
+  <text x="40" y="317" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7f1d1d">-DCC1, -CTF8, -CTF18 hook</text>
+  <text x="40" y="328" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#92400e">Retain POLE2, POLD1, POLA1</text>
+
+  <!-- Taxon tip badges -->
+  <rect x="182" y="86" width="154" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="190" y="101" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#0f766e">Limulus &amp; Scorpion (14/14)</text>
+
+  <rect x="182" y="124" width="154" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="190" y="139" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#0f766e">Spiders (3/3 full 14/14*)</text>
+
+  <rect x="182" y="162" width="154" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1"/>
+  <text x="190" y="177" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#0f766e">Parasitiformes + Galendr. (7/7)</text>
+
+  <rect x="182" y="212" width="154" height="24" rx="4" fill="#eff6ff" stroke="#1e40af" stroke-width="1"/>
+  <text x="190" y="227" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#1e40af">Sarcoptiformes (19/19 keep POLE2)</text>
+
+  <rect x="182" y="260" width="154" height="24" rx="4" fill="#eff6ff" stroke="#1e40af" stroke-width="1"/>
+  <text x="190" y="275" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#1e40af">Dinothrombium/Lepto. (keep POLE2)</text>
+
+  <rect x="182" y="308" width="154" height="28" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.1"/>
+  <text x="190" y="321" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#991b1b">Stage 2: Tetranychoidea (9/9)</text>
+  <text x="190" y="331" font-family="JetBrains Mono, monospace" font-size="6.6" fill="#7f1d1d">Also lose POLE2 completely (0/9)</text>
+
+  <text x="26" y="362" font-family="Inter, sans-serif" font-size="7.1" fill="#475569">0/34 clean Acariformes retain endogenous POLE1, DCC1, or CTF8</text>
+  <text x="26" y="374" font-family="Inter, sans-serif" font-size="7.1" fill="#475569">versus 12/12 controls for POLE1 &amp; DCC1 (p = 2.57e-11).</text>
+
+  <!-- Right panel: 47-genome matrix -->
+  <rect x="358" y="50" width="388" height="334" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="358" y="50" width="388" height="23" rx="7" fill="#1e40af"/>
+  <text x="368" y="65" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#ffffff">2. Presence Counts Across 47 Genomes (6-Frame SQUINT)</text>
+  <text x="524.2" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">POLE1</text><text x="542.8" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">Ncat</text><text x="561.2" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">Cnon</text><text x="579.8" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">Ctail</text><text x="598.2" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">DCC1</text><text x="616.8" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">CTF8</text><text x="635.2" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">POLE2</text><text x="653.8" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">C18*</text><text x="672.2" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">POLD1</text><text x="690.8" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">POLA1</text><text x="709.2" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">MCM2</text><text x="727.8" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f172a">GINS1</text><text x="507" y="120" text-anchor="end" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f766e">Limulus &amp; Scorpion (2)</text><rect x="516.0" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="524.2" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><rect x="534.5" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="542.8" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><rect x="553.0" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="561.2" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><rect x="571.5" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="579.8" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><rect x="590.0" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="598.2" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><rect x="608.5" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="616.8" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><rect x="627.0" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="635.2" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><rect x="645.5" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="653.8" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><rect x="664.0" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="672.2" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><rect x="682.5" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="690.8" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><rect x="701.0" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="709.2" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><rect x="719.5" y="107" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="727.8" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">2</text><text x="507" y="154" text-anchor="end" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f766e">Araneae Spiders (3)</text><rect x="516.0" y="141" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="524.2" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3</text><rect x="534.5" y="141" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="542.8" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3</text><rect x="553.0" y="141" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="561.2" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3</text><rect x="571.5" y="141" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="579.8" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3</text><rect x="590.0" y="141" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="598.2" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3</text><rect x="608.5" y="141" width="16.5" height="20" rx="3" fill="#0284c7"/><text x="616.8" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="627.0" y="141" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="635.2" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3</text><rect x="645.5" y="141" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="653.8" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3</text><rect x="664.0" y="141" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="672.2" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3</text><rect x="682.5" y="141" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="690.8" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3</text><rect x="701.0" y="141" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="709.2" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3</text><rect x="719.5" y="141" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="727.8" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">3</text><text x="507" y="188" text-anchor="end" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f766e">Parasitiformes Mites/Ticks (7)</text><rect x="516.0" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="524.2" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><rect x="534.5" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="542.8" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><rect x="553.0" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="561.2" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><rect x="571.5" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="579.8" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><rect x="590.0" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="598.2" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><rect x="608.5" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="616.8" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><rect x="627.0" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="635.2" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><rect x="645.5" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="653.8" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><rect x="664.0" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="672.2" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><rect x="682.5" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="690.8" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><rect x="701.0" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="709.2" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><rect x="719.5" y="175" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="727.8" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">7</text><text x="507" y="222" text-anchor="end" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#d97706">Mislabeled GCA_031001835.1 (1)</text><rect x="516.0" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="524.2" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="534.5" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="542.8" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="553.0" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="561.2" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="571.5" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="579.8" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="590.0" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="598.2" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="608.5" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="616.8" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="627.0" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="635.2" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="645.5" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="653.8" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="664.0" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="672.2" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="682.5" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="690.8" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="701.0" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="709.2" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><rect x="719.5" y="209" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="727.8" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">1</text><text x="507" y="256" text-anchor="end" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#1e40af">Sarcoptiformes Mites (19)</text><rect x="516.0" y="243" width="16.5" height="20" rx="3" fill="#fde68a"/><text x="524.2" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#92400e">0*</text><rect x="534.5" y="243" width="16.5" height="20" rx="3" fill="#fde68a"/><text x="542.8" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#92400e">0*</text><rect x="553.0" y="243" width="16.5" height="20" rx="3" fill="#fde68a"/><text x="561.2" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#92400e">0*</text><rect x="571.5" y="243" width="16.5" height="20" rx="3" fill="#fde68a"/><text x="579.8" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#92400e">0*</text><rect x="590.0" y="243" width="16.5" height="20" rx="3" fill="#fde68a"/><text x="598.2" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#92400e">0*</text><rect x="608.5" y="243" width="16.5" height="20" rx="3" fill="#fde68a"/><text x="616.8" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#92400e">0*</text><rect x="627.0" y="243" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="635.2" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">19</text><rect x="645.5" y="243" width="16.5" height="20" rx="3" fill="#fef3c7"/><text x="653.8" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#92400e">19</text><rect x="664.0" y="243" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="672.2" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">19</text><rect x="682.5" y="243" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="690.8" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">19</text><rect x="701.0" y="243" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="709.2" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">19</text><rect x="719.5" y="243" width="16.5" height="20" rx="3" fill="#0284c7"/><text x="727.8" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">18</text><text x="507" y="290" text-anchor="end" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#1e40af">Early Trombidiformes (6)</text><rect x="516.0" y="277" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="524.2" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="534.5" y="277" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="542.8" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="553.0" y="277" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="561.2" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="571.5" y="277" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="579.8" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="590.0" y="277" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="598.2" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="608.5" y="277" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="616.8" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="627.0" y="277" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="635.2" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">6</text><rect x="645.5" y="277" width="16.5" height="20" rx="3" fill="#fef3c7"/><text x="653.8" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#92400e">6</text><rect x="664.0" y="277" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="672.2" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">6</text><rect x="682.5" y="277" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="690.8" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">6</text><rect x="701.0" y="277" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="709.2" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">6</text><rect x="719.5" y="277" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="727.8" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">6</text><text x="507" y="324" text-anchor="end" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#b91c1c">Tetranychoidea + Aculops (9)</text><rect x="516.0" y="311" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="524.2" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="534.5" y="311" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="542.8" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="553.0" y="311" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="561.2" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="571.5" y="311" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="579.8" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="590.0" y="311" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="598.2" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="608.5" y="311" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="616.8" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="627.0" y="311" width="16.5" height="20" rx="3" fill="#fee2e2"/><text x="635.2" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#991b1b">0</text><rect x="645.5" y="311" width="16.5" height="20" rx="3" fill="#fef3c7"/><text x="653.8" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#92400e">9</text><rect x="664.0" y="311" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="672.2" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">9</text><rect x="682.5" y="311" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="690.8" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">9</text><rect x="701.0" y="311" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="709.2" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">9</text><rect x="719.5" y="311" width="16.5" height="20" rx="3" fill="#0f766e"/><text x="727.8" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#ffffff">9</text>
+  <!-- Legend -->
+  <rect x="370" y="348" width="10" height="10" rx="2" fill="#0f766e"/>
+  <text x="384" y="356" font-family="Inter, sans-serif" font-size="6.9" fill="#0f172a">All intact</text>
+  <rect x="434" y="348" width="10" height="10" rx="2" fill="#0284c7"/>
+  <text x="448" y="356" font-family="Inter, sans-serif" font-size="6.9" fill="#0f172a">Partial draft</text>
+  <rect x="514" y="348" width="10" height="10" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="0.6"/>
+  <text x="528" y="356" font-family="Inter, sans-serif" font-size="6.9" fill="#0f172a">C18* core only / 0* contam</text>
+  <rect x="656" y="348" width="10" height="10" rx="2" fill="#fee2e2"/>
+  <text x="670" y="356" font-family="Inter, sans-serif" font-size="6.9" fill="#0f172a">0 endogenous</text>
+  <text x="370" y="374" font-family="Inter, sans-serif" font-size="6.8" fill="#475569">*0* flags foreign contigs placed outside mites in Fig. 2. Two partial spider drafts lack short CTF8 exon.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Two-stage replisome dissolution across 47 chelicerate genomes.</strong> Stage 1 at the acariform root removes <em>POLE1</em>, <em>DCC1</em>, <em>CTF8</em>, and the <em>CTF18</em> C-hook (0/34 endogenous vs 12/12 controls). Stage 2 in derived spider, flat, and gall mites removes <em>POLE2</em> completely (0/9).
+            </figcaption>
+        </figure>
+
+        <h2>2. Forensics Pin All Five Apparent Mite POLE1 Genes to Foreign Hitchhikers</h2>
+        <p>
+            Draft mite genomes and metagenomes often trap DNA from gut parasites, soil fungi, or prey. Initial scans flagged five apparent <em>POLE1</em> hits across three assemblies and two raw datasets. In every case, BUSHWHACKER trees, codon composition, and sequencing depth prove a foreign or mislabeled origin.
+        </p>
+        <p>
+            The house dust mite <em>Dermatophagoides farinae</em> assembly contains a 249,898-base scaffold (<code>NW_027461524.1</code>) carrying a 900-residue <em>PolE1</em> model (<code>XP_075591225.1</code>). That scaffold holds 11 single-exon genes out of 21 and an apicomplexan-like <em>myosin-A</em> neighbor. Its third-position GC content runs much higher than authentic dust mite genes (32.5% scaffold and 29.4% <em>PolE1</em> vs 23.1% endogenous mite average). BUSHWHACKER places it directly beside gregarine parasite <em>Gregarina niphandrodes</em> (posterior P = 0.9979, 49.7% identity).
+        </p>
+        <p>
+            Four other cases resolve just as cleanly on the 24-taxon tree (21 of 21 splits in 0.074 seconds). Soil mite <em>Medioppia subpectinata</em> carries an intronless 1,042-residue <em>POLE1</em> inside Microsporidia (<em>Vittaforma corneae</em>, 58.8% identity, P = 1.000). Raw <em>Fuscozetes fuscipes</em> unitigs carry a half-depth chytrid fungus match (<em>Sorochytrium</em>, 72.5% identity, P = 1.000), absent from the filtered genome. <em>Nanhermannia</em> carries a springtail scaffold (<em>Folsomia</em>, P = 1.000). Finally, <code>GCA_031001835.1</code> (filed as <em>Lepidoglyphus destructor</em>) shares 96.2% identity with predator mite <em>Galendromus</em> (P = 1.000), while authentic <em>L. destructor</em> (<code>GCA_032467915.1</code>) lacks <em>POLE1</em>, <em>DCC1</em>, and <em>CTF8</em>.
+        </p>
+        <p>
+            Annotation audits also exposed two major <em>POLE2</em> traps. In <em>Sarcoptes scabiei</em>, GenBank mislabeled adenylosuccinate synthetase (<code>UXI16454.1</code>) as <em>POLE2</em> while tagging real <em>POLE2</em> (<code>UXI16452.1</code>) as an aminotransferase. Likewise, <em>Blomia</em> and <em>Dinothrombium</em> gene predictors fused <em>POLE2</em> onto adjacent enzyme <em>AGXT2</em>. Trimming those chimeras proves <em>Tetranychus urticae</em> lacks <em>POLE2</em> too. Across 10.2 million streamed <em>T. urticae</em> RNA reads, zero match <em>POLE1</em>, <em>POLE2</em>, <em>DCC1</em>, or <em>CTF8</em> alongside 541 <em>POLD1</em> reads. Focaloop expression screens confirm zero false alerts across 23 genes at 22.5&times; wire reduction.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BUSHWHACKER phylogenetic placement of 5 contaminant or mislabeled POLE1 contigs and Logan/raw-read verification">
+  <rect x="0" y="0" width="760" height="400" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">BUSHWHACKER &amp; Raw Reads Expose All 5 Apparent Mite POLE1 Cases as Foreign</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">24-taxon POLE1 placement (21/21 binary splits in 0.074 s, P &gt;= 0.998) + 8 Logan unitigs &amp; raw FASTQ streams</text>
+
+  <!-- Left panel: BUSHWHACKER Placement & NW_027461524.1 -->
+  <rect x="16" y="50" width="372" height="336" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="50" width="372" height="23" rx="7" fill="#0f172a"/>
+  <text x="26" y="65" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#ffffff">1. BUSHWHACKER Foreign Placement &amp; NW_027461524.1</text>
+
+  <!-- 5 Forensic placement cards -->
+  <rect x="26" y="82" width="352" height="36" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="34" y="96" font-family="Inter, sans-serif" font-size="7.6" font-weight="700" fill="#991b1b">1. D. farinae NW_027461524.1 → Gregarina (Apicomplexa, P=0.998)</text>
+  <text x="34" y="109" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7f1d1d">249.9 kb contig · 11/21 single-exon · myosin-A-like + PolE1 GC3=29.4% vs mite 23.1%</text>
+
+  <rect x="26" y="124" width="352" height="36" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="34" y="138" font-family="Inter, sans-serif" font-size="7.6" font-weight="700" fill="#991b1b">2. Medioppia CAJPIZ010000001 → Vittaforma (Microsporidia, P=1.000)</text>
+  <text x="34" y="151" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7f1d1d">Intronless 1,042 aa ORF · BLASTp 58.8% id over 1,047 aa (1,295.0 bits)</text>
+
+  <rect x="26" y="166" width="352" height="36" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="34" y="180" font-family="Inter, sans-serif" font-size="7.6" font-weight="700" fill="#991b1b">3. Fuscozetes SRR22812167_7911964 → Sorochytrium (Fungi, P=1.000)</text>
+  <text x="34" y="193" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7f1d1d">BLASTp 72.5% id · half depth vs mite POLD1; clean asm GCA_034702105.1 = 0 POLE1</text>
+
+  <rect x="26" y="208" width="352" height="36" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="34" y="222" font-family="Inter, sans-serif" font-size="7.6" font-weight="700" fill="#92400e">4. Mislabeled GCA_031001835.1 → Galendromus (Parasitiformes, P=1.000)</text>
+  <text x="34" y="235" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#78350f">96.2% id to Galendromus; authentic L. destructor (GCA_032467915.1) = 0 POLE1</text>
+
+  <rect x="26" y="250" width="352" height="36" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="34" y="264" font-family="Inter, sans-serif" font-size="7.6" font-weight="700" fill="#92400e">5. Nanhermannia GCA_034699045.1 → Folsomia (Collembola, P=1.000)</text>
+  <text x="34" y="277" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#78350f">BLASTp Allacma fusca 84.2% id; carries contaminant DCC1/CTF8/CTF18 hook</text>
+
+  <!-- NW_027461524.1 mini map -->
+  <rect x="26" y="294" width="352" height="82" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="34" y="309" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f172a">NW_027461524.1 (249.9 kb Apicomplexan Contig inside D. farinae)</text>
+  <line x1="38" y1="336" x2="366" y2="336" stroke="#64748b" stroke-width="1.6"/>
+  <rect x="194" y="324" width="24" height="22" rx="3" fill="#b91c1c"/>
+  <text x="206" y="319" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#b91c1c">PolE1 (119k)</text>
+  <rect x="278" y="324" width="20" height="22" rx="3" fill="#d97706"/>
+  <text x="288" y="319" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#b45309">myo-A (183k)</text>
+  <text x="38" y="366" font-family="Inter, sans-serif" font-size="6.9" fill="#334155">PolE1 XP_075591225.1 (900 aa, 3 exons, GC3=29.4%) sits next to myosin-A-like</text>
+
+  <!-- Right panel: Logan + Raw Reads -->
+  <rect x="398" y="50" width="346" height="336" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="398" y="50" width="346" height="23" rx="7" fill="#1e40af"/>
+  <text x="408" y="65" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#ffffff">2. Logan Unitigs &amp; Raw Sequencing Read Cross-Check</text>
+  <text x="410" y="92" font-family="Inter, sans-serif" font-size="7.3" font-weight="600" fill="#334155">Focaloop query: 0 DEGs (FDR &lt; 0.05) across 23 replisome genes (22.5× wire drop)</text>
+  <rect x="410" y="104" width="322" height="24" rx="4" fill="#fef2f2" stroke="#e2e8f0" stroke-width="0.9"/><text x="416" y="114" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#1e40af">SRR30944856 (Tetranychus urtica)</text><text x="416" y="124" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#991b1b">Log: E1=0, D1=147, E2=0 | Raw(5.1M): E1=0, D1=206</text><rect x="410" y="134" width="322" height="24" rx="4" fill="#fef2f2" stroke="#e2e8f0" stroke-width="0.9"/><text x="416" y="144" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#1e40af">SRR26668142 (Tetranychus urtica)</text><text x="416" y="154" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#991b1b">Log: E1=0, D1=205, E2=0 | Raw(5.1M): E1=0, D1=335</text><rect x="410" y="164" width="322" height="24" rx="4" fill="#fef2f2" stroke="#e2e8f0" stroke-width="0.9"/><text x="416" y="174" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#1e40af">SRR27980644 (Dermatophagoides p)</text><text x="416" y="184" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#991b1b">Log: E1=0, D1=131, E2=28 | Raw(4.1M): E1=0, D1=128</text><rect x="410" y="194" width="322" height="24" rx="4" fill="#fef2f2" stroke="#e2e8f0" stroke-width="0.9"/><text x="416" y="204" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#1e40af">SRR32627771 (Dermatophagoides p)</text><text x="416" y="214" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#991b1b">Log: E1=0, D1=151, E2=20 | Raw(3.0M): E1=0, D1=67</text><rect x="410" y="224" width="322" height="24" rx="4" fill="#fffbeb" stroke="#e2e8f0" stroke-width="0.9"/><text x="416" y="234" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#1e40af">SRR13742053 (Blomia tropicalis)</text><text x="416" y="244" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#92400e">Log: E1=1(ka=2 vs 385), D1=42, E2=73 | Raw(4.1M): E1=0, D1=217</text><rect x="410" y="254" width="322" height="24" rx="4" fill="#fffbeb" stroke="#e2e8f0" stroke-width="0.9"/><text x="416" y="264" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#1e40af">SRR22812167 (Fuscozetes fuscipe)</text><text x="416" y="274" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#92400e">Log: E1=11(Fungi ka=13-20), D1=60, E2=10 | Raw(5.2M): E1=48, D1=192</text><rect x="410" y="284" width="322" height="24" rx="4" fill="#f0fdfa" stroke="#e2e8f0" stroke-width="0.9"/><text x="416" y="294" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">SRR29686341 (Phytoseiulus persi)</text><text x="416" y="304" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#0f766e">Log: E1=65(497), D1=89 | Raw(1.6M): E1=12, D1=11</text><rect x="410" y="314" width="322" height="24" rx="4" fill="#f0fdfa" stroke="#e2e8f0" stroke-width="0.9"/><text x="416" y="324" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">SRR28880402 (Varroa Stratiolael)</text><text x="416" y="334" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#0f766e">Log: E1=117(332), D1=64 | Raw(5.0M): E1=86, D1=49</text>
+  <text x="410" y="360" font-family="Inter, sans-serif" font-size="6.9" fill="#334155">T. urticae &amp; D. pteronyssinus RNA streams: 0 POLE1/DCC1/CTF8 vs hundreds of POLD1.</text>
+  <text x="410" y="373" font-family="Inter, sans-serif" font-size="6.9" fill="#0f766e" font-weight="600">Control Parasitiformes RNA (SRR28880402, SRR29686341): intact POLE1 + DCC1 + CTF8.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Contaminant resolution and raw sequencing verification.</strong> (1) BUSHWHACKER places all five suspect <em>POLE1</em> sequences far outside mites alongside gregarine scaffold <code>NW_027461524.1</code> inside <em>D. farinae</em>. (2) Logan unitigs and raw FASTQ reads recover abundant <em>POLD1</em>, <em>MCM2</em>, and <em>CTF18</em> transcripts with zero endogenous acariform <em>POLE1</em>.
+            </figcaption>
+        </figure>
+
+        <h2>3. Orphaned POLE2 Relaxes at Its Old Interface While CTF18 Drops Its Hook</h2>
+        <p>
+            Losing <em>POLE1</em> early in mite evolution predicts specific scars on its surviving physical partners. Full-length <em>POLE2</em> bridges the CMG helicase with its N-terminal bundle while cradling <em>POLE1</em> with its C-terminal OB domain. Partitioned HyPhy 3 scans across 17 chelicerates confirm this exact functional split.
+        </p>
+        <p>
+            Full-length <em>POLE2</em> relaxes sharply in Acariformes (RELAX K = 0.766, LRT = 81.59, p = 1.67&times;10<sup>-19</sup>). Rate-matched controls <em>POLA1</em> (K = 0.983, p = 1.0) and <em>MCM2</em> (K = 0.967, p = 1.0) stay completely unchanged. Splitting <em>POLE2</em> at human codon 216 shows relaxation concentrates in the orphaned C-terminal <em>POLE1</em> interface (K = 0.770, LRT = 98.97, p = 2.56&times;10<sup>-23</sup>). By contrast, the CMG-binding N-domain keeps five-fold lower LRT (20.12) and neutral WALRUS gene-wide tests (p = 0.770).
+        </p>
+        <p>
+            Only two codons across all seven alignments pass Contrast-FEL false-discovery filtering (q &le; 0.20). Both map to <em>POLE2</em>&rsquo;s orphaned C-terminal domain. Human cysteine <code>C424</code> stays 100% invariant across all 10 chelicerate controls (&beta; = 0.023), yet scatters across six amino acids in all 7 tested mites (&beta; = 0.307, 13.1&times; faster, q = 0.127). Neighboring site <code>R390</code> locks onto threonine in all 7 mites (q = 0.127). BUSTED-PH finds zero trait-linked positive-selection bursts across all seven genes (p = 1.0).
+        </p>
+        <p>
+            The clamp loader <em>CTF18</em> tells an equally crisp story. All 10 complete chelicerate controls plus human retain twin C-terminal motifs (<code>DFFGRV</code> and <code>FKEGFSNAVR</code>) that bind <em>DCC1</em> and <em>CTF8</em>. In Acariformes, the AAA+ clamp-loader core stays strongly purified (85.3% purifying sites, RELAX K = 1.093, p = 1.0). Yet 0 of 34 clean mite genomes keep the C-hook versus 11 of 12 controls (Fisher p = 8.99&times;10<sup>-10</sup>). Dual-strand <em>POLD1</em> also stays tightly locked (80.7% purifying, RELAX K = 0.943, p = 0.768) with an intensified subtree flagged by WALRUS (k = 3.0, p = 3.93&times;10<sup>-18</sup>).
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th><em>HyPhy 3</em> Alignment / Domain</th>
+                    <th>Codons</th>
+                    <th>RELAX K</th>
+                    <th>LRT &amp; p-Value</th>
+                    <th>FEL Purifying (FG)</th>
+                    <th>CFEL q&le;0.2</th>
+                    <th>BUSTED-PH</th>
+                    <th>Biological Signal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>POLE2 Full (7 Acariformes, 17 taxa)</strong></td><td>599</td><td><strong>0.766</strong></td><td>81.59 (p = 1.67e-19)</td><td>322/599 (53.8%)</td><td>2</td><td>UIT p = 1.0</td><td>Strong C-domain relaxation; zero UIT burst</td></tr><tr><td><strong>POLE2 N-CMG / GINS1 (codons 1–240)</strong></td><td>240</td><td><strong>0.784</strong></td><td>20.12 (p = 7.27e-06)</td><td>111/240 (46.2%)</td><td>0</td><td>UIT p = 1.0</td><td>Conserved CMG anchor; WALRUS gene-wide p = 0.77</td></tr><tr><td><strong>POLE2 C-POLE1 Interface (codons 241–599)</strong></td><td>359</td><td><strong>0.770</strong></td><td>98.97 (p = 2.56e-23)</td><td>202/359 (56.3%)</td><td>2</td><td>UIT p = 1.0</td><td>5&times; stronger relaxation (LRT = 98.97); C424 lost</td></tr><tr><td><strong>POLD1 Dual-Strand Core (13 Acariformes)</strong></td><td>1,211</td><td><strong>0.943</strong></td><td>0.09 (p = 0.768)</td><td>977/1,211 (80.7%)</td><td>0</td><td>UIT p = 1.0</td><td>Locked under 80.7% purifying selection</td></tr><tr><td><strong>CTF18 RFC AAA+ Core (14 Acariformes)</strong></td><td>429</td><td><strong>1.093</strong></td><td>0.00 (p = 1.000)</td><td>366/429 (85.3%)</td><td>0</td><td>UIT p = 1.0</td><td>Core locked (85.3% purifying); C-hook lost</td></tr><tr><td><strong>POLA1 Primase Control (13 Acariformes)</strong></td><td>2,454</td><td><strong>0.983</strong></td><td>0.00 (p = 1.000)</td><td>1,133/2,454 (46.2%)</td><td>0</td><td>UIT p = 1.0</td><td>Neutral control (RELAX p = 1.0)</td></tr><tr><td><strong>MCM2 Helicase Control (14 Acariformes)</strong></td><td>1,068</td><td><strong>0.967</strong></td><td>0.00 (p = 1.000)</td><td>862/1,068 (80.7%)</td><td>0</td><td>UIT p = 1.0</td><td>Neutral control (RELAX p = 1.0; 80.7% purifying)</td></tr>
+            </tbody>
+        </table>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 398" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="POLE2 domain relaxation and CTF18 C-terminal DCC1/CTF8 hook deletion">
+  <rect x="0" y="0" width="760" height="398" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Orphan POLE2 Relaxes Its C-Terminal Interface While CTF18 Ablates Its Hook</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">HyPhy 3 RELAX, Contrast-FEL, BUSTED-PH, and WALRUS across 17–25 chelicerates; negative controls stay neutral (p = 1.0)</text>
+
+  <!-- Left panel: POLE2 domains + RELAX K -->
+  <rect x="16" y="50" width="370" height="334" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="50" width="370" height="23" rx="7" fill="#1e40af"/>
+  <text x="26" y="65" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#ffffff">1. POLE2 Domain Architecture &amp; RELAX Intensity (K)</text>
+
+  <!-- POLE2 schematic -->
+  <rect x="28" y="84" width="138" height="26" rx="4" fill="#dbeafe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="97" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0369a1">N-term GINS1/CMG</text>
+  <text x="97" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#0369a1">LRT=20.1 · WALRUS p=0.77</text>
+
+  <rect x="170" y="84" width="204" height="26" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+  <text x="272" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#991b1b">C-term POLE1-Docking OB/Calc.</text>
+  <text x="272" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#991b1b">LRT=98.97 · p=2.56e-23 (5× higher)</text>
+
+  <!-- Contrast-FEL C424 & T390 zoomed box -->
+  <rect x="28" y="118" width="346" height="90" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="36" y="132" font-family="Inter, sans-serif" font-size="7.6" font-weight="700" fill="#0f172a">Only 2 Contrast-FEL Sites (q &lt;= 0.20) Map to POLE2 C-Domain</text>
+  <text x="36" y="147" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e">Human C424 (Outgroups): 10/10 Cysteine (C) · β_BG=0.023</text>
+  <text x="36" y="160" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#b91c1c">Acariformes (7/7)     : L, A, A, R, E, L, T (dissolved! β_FG=0.307, 13×)</text>
+  <text x="36" y="176" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#1e40af">Human R390 (Outgroups): Variable (R, L, S, C, M, K · β_BG=0.543)</text>
+  <text x="36" y="189" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e">Acariformes (7/7)     : 7/7 Convergent Thr (T · β_FG=0.028, 19× locked)</text>
+  <text x="36" y="202" font-family="Inter, sans-serif" font-size="6.7" fill="#475569">Zero trait-associated positive selection in BUSTED-PH (UIT p = 1.0 across all 7 runs).</text>
+
+  <line x1="238" y1="226" x2="238" y2="352" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/><text x="238" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#dc2626">K=1.0</text><text x="142" y="239.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0f172a">POLA1 Ctrl</text><rect x="148" y="231.0" width="88.5" height="10" rx="2" fill="#64748b"/><text x="244.0" y="239.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b" stroke="#f8fafc" stroke-width="2.2" paint-order="stroke">K=0.983 (NS)</text><text x="142" y="256.5" text-anchor="end" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0f172a">MCM2 Ctrl</text><rect x="148" y="248.5" width="87.0" height="10" rx="2" fill="#64748b"/><text x="244.0" y="256.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b" stroke="#f8fafc" stroke-width="2.2" paint-order="stroke">K=0.967 (NS)</text><text x="142" y="274.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0f172a">POLD1 Core</text><rect x="148" y="266.0" width="84.8" height="10" rx="2" fill="#0284c7"/><text x="244.0" y="274.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0284c7" stroke="#f8fafc" stroke-width="2.2" paint-order="stroke">K=0.943 (NS)</text><text x="142" y="291.5" text-anchor="end" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0f172a">CTF18 Core</text><rect x="148" y="283.5" width="98.3" height="10" rx="2" fill="#0f766e"/><text x="250.3" y="291.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e" stroke="#f8fafc" stroke-width="2.2" paint-order="stroke">K=1.093 (NS)</text><text x="142" y="309.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0f172a">POLE2 Full</text><rect x="148" y="301.0" width="69.0" height="10" rx="2" fill="#1e40af"/><text x="244.0" y="309.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#1e40af" stroke="#f8fafc" stroke-width="2.2" paint-order="stroke">K=0.766 (p=1.7e-19)</text><text x="142" y="326.5" text-anchor="end" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0f172a">POLE2 N-CMG</text><rect x="148" y="318.5" width="70.6" height="10" rx="2" fill="#0284c7"/><text x="244.0" y="326.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0284c7" stroke="#f8fafc" stroke-width="2.2" paint-order="stroke">K=0.784 (p=7.3e-06)</text><text x="142" y="344.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0f172a">POLE2 C-POLE1</text><rect x="148" y="336.0" width="69.3" height="10" rx="2" fill="#b91c1c"/><text x="244.0" y="344.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#b91c1c" stroke="#f8fafc" stroke-width="2.2" paint-order="stroke">K=0.770 (p=2.6e-23)</text>
+
+  <!-- Right panel: CTF18 C-hook + POLD1 lock -->
+  <rect x="396" y="50" width="348" height="334" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="396" y="50" width="348" height="23" rx="7" fill="#0f766e"/>
+  <text x="406" y="65" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#ffffff">2. CTF18 Keeps Its Clamp-Loader Core Yet Ablates Its Hook</text>
+
+  <!-- Control CTF18 -->
+  <text x="408" y="92" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f766e">Controls (10/10 Complete + Human): Intact DCC1/CTF8 Hook</text>
+  <rect x="408" y="98" width="210" height="20" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1"/>
+  <text x="513" y="111" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.0" font-weight="700" fill="#0f766e">RFC AAA+ Core + Collar</text>
+  <rect x="620" y="98" width="112" height="20" rx="3" fill="#0f766e"/>
+  <text x="676" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#ffffff">DFFGRV…FKEGFSNAVR</text>
+
+  <!-- Acariformes CTF18 -->
+  <text x="408" y="138" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#b91c1c">Acariformes (14/14 Proteomes · 34/34 Genomes): Hook Ablated</text>
+  <rect x="408" y="144" width="210" height="20" rx="3" fill="#dbeafe" stroke="#1e40af" stroke-width="1"/>
+  <text x="513" y="157" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.0" font-weight="700" fill="#1e40af">Core Locked (85.3% FEL · K=1.09)</text>
+  <rect x="620" y="144" width="112" height="20" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="676" y="157" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#991b1b">ABSENT (p=8.99e-10)</text>
+
+  <!-- Hook Alignment snippet -->
+  <rect x="408" y="176" width="324" height="114" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="416" y="191" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#0f172a">C-Terminal 27 Residues Across Chelicerate Classes</text>
+  <text x="416" y="206" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#475569">Human        : GRSEVWFRFNEGVSNAVRRSLYIRDLL</text>
+  <text x="416" y="219" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#0f766e">Centruroides : QKTQIWFRFKEGYSNAVRKTVRIQELM</text>
+  <text x="416" y="232" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#0f766e">Galendromus  : ESYSVYYRFKEGFSNAVRKNLKIKQIL</text>
+  <text x="416" y="245" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#0f766e">Ixodes/Varroa: GSGQIYYQFKEGFSNAVRRTVRMKDLL</text>
+  <text x="416" y="259" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#b91c1c">D. pteronys. : NDLDDGSQDESMDDQFNDDNDNEVMDF</text>
+  <text x="416" y="272" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#b91c1c">T. urticae   : PVTTNKGAKRAASPEKISPQGVKKERK</text>
+  <text x="416" y="284" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#b91c1c">0/34 clean Acariformes retain hook in 6f DNA</text>
+
+  <!-- POLD1 bottom summary -->
+  <rect x="408" y="298" width="324" height="74" rx="5" fill="#eff6ff" stroke="#1e40af" stroke-width="1"/>
+  <text x="416" y="314" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#1e40af">Dual-Strand Pol Delta (POLD1) Remains Strictly Locked</text>
+  <text x="416" y="328" font-family="Inter, sans-serif" font-size="7.1" fill="#1e3a8a">• FEL purifying sites: 977 / 1,211 (80.7%) vs 0 diversifying sites.</text>
+  <text x="416" y="341" font-family="Inter, sans-serif" font-size="7.1" fill="#1e3a8a">• RELAX K = 0.943 (p = 0.768); Contrast-FEL q &lt;= 0.20 = 0 sites.</text>
+  <text x="416" y="354" font-family="Inter, sans-serif" font-size="7.1" fill="#1e3a8a">• WALRUS detects an intensified subtree (k = 3.0, p = 3.93e-18).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Domain-specific relaxation in <em>POLE2</em> and hook loss in <em>CTF18</em>.</strong> (1) <em>POLE2</em> C-domain relaxation runs nearly five times stronger than its CMG N-domain, dissolving conserved <code>C424</code> while controls stay flat. (2) <em>CTF18</em> locks 85.3% of its RFC core while ablating its C-hook in 34/34 mites.
+            </figcaption>
+        </figure>
+
+        <h2>4. Losing Pol Epsilon Triples Strand Asymmetry Across Mite Genomes</h2>
+        <p>
+            Handing the leading strand from Pol epsilon to Pol delta alters fork timing, repair speed, and single-strand exposure. Testing intronic strand skew across 9 annotated genomes (4,100 to 20,414 introns per species) uncovers a major compositional shift.
+        </p>
+        <p>
+            All five acariform mites exhibit nearly four-fold higher absolute intronic GC skew (0.104&ndash;0.151, mean 0.124) than all four parasitiform outgroups (0.027&ndash;0.040, mean 0.032; Mann-Whitney U = 20.0, p = 0.0079). Intronic TA skew triples alongside it (+0.067 to +0.153 vs +0.020 to +0.052, p = 0.0079). Spider and flat mites flip to negative coding-strand GC skew (-0.079 to -0.100), whereas sarcoptiform mites stay positive (+0.040 to +0.063).
+        </p>
+        <p>
+            Mites have smaller genomes and shorter introns than ticks, so length differences must be controlled. Restricting strictly to length-matched introns (500 to 2,500 bases) and checking 10-kilobase genomic windows leaves the jump intact. Matched introns average 0.127 versus 0.047 in <code>|GC skew|</code> (p = 0.0079), and 10-kilobase windows average 0.046 versus 0.024 (p = 0.0079).
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 398" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Intronic GC and TA skew amplification in Acariformes versus Parasitiformes">
+  <rect x="0" y="0" width="760" height="398" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Pol Epsilon Loss Coincides With 3–4× Elevated Strand Skew Across Mite Genomes</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">4,100–20,414 introns per species; Mann-Whitney U = 20.0, p = 0.0079 before and after intron-length matching</text>
+
+  <!-- Left panel -->
+  <rect x="16" y="50" width="366" height="334" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="50" width="366" height="23" rx="7" fill="#1e40af"/>
+  <text x="26" y="65" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#ffffff">1. All Introns Mean |GC Skew| (Signed GC &amp; TA Skew)</text>
+  <text x="26" y="90" font-family="Inter, sans-serif" font-size="7.2" fill="#475569">Red = POLE1+POLE2 lost · Blue = POLE1 lost · Teal = Outgroups</text>
+  <text x="122" y="115.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#b91c1c">P. citri</text><rect x="128" y="106.0" width="102.9" height="12" rx="2" fill="#b91c1c"/><text x="235.9" y="115.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#b91c1c">0.141 (GC=-0.100, TA=+0.153)</text><text x="122" y="143.5" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#1e40af">O. nitens</text><rect x="128" y="134.5" width="110.0" height="12" rx="2" fill="#1e40af"/><text x="243.0" y="143.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#1e40af">0.151 (GC=+0.063, TA=+0.067)</text><text x="122" y="172.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#b91c1c">B. obovatus</text><rect x="128" y="163.0" width="87.1" height="12" rx="2" fill="#b91c1c"/><text x="220.1" y="172.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#b91c1c">0.119 (GC=-0.082, TA=+0.133)</text><text x="122" y="200.5" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#b91c1c">T. urticae</text><rect x="128" y="191.5" width="76.9" height="12" rx="2" fill="#b91c1c"/><text x="209.9" y="200.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#b91c1c">0.105 (GC=-0.079, TA=+0.125)</text><text x="122" y="229.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#1e40af">D. pteronyssinus</text><rect x="128" y="220.0" width="75.9" height="12" rx="2" fill="#1e40af"/><text x="208.9" y="229.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#1e40af">0.104 (GC=+0.040, TA=+0.147)</text><line x1="26" y1="242.5" x2="372" y2="242.5" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/><text x="122" y="257.5" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#0f766e">G. occidentalis</text><rect x="128" y="248.5" width="29.1" height="12" rx="2" fill="#0f766e"/><text x="162.1" y="257.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">0.040 (GC=-0.012, TA=+0.052)</text><text x="122" y="286.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#0f766e">V. destructor</text><rect x="128" y="277.0" width="23.3" height="12" rx="2" fill="#0f766e"/><text x="156.3" y="286.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">0.032 (GC=+0.016, TA=+0.032)</text><text x="122" y="314.5" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#0f766e">I. scapularis</text><rect x="128" y="305.5" width="20.8" height="12" rx="2" fill="#0f766e"/><text x="153.8" y="314.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">0.028 (GC=+0.006, TA=+0.020)</text><text x="122" y="343.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#0f766e">R. sanguineus</text><rect x="128" y="334.0" width="19.7" height="12" rx="2" fill="#0f766e"/><text x="152.7" y="343.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">0.027 (GC=+0.008, TA=+0.022)</text>
+  <text x="26" y="370" font-family="Inter, sans-serif" font-size="7.0" font-weight="600" fill="#1e3a8a">Mean |GC|: Acariformes 0.124 vs Parasitiformes 0.032 (3.9×)</text>
+
+  <!-- Right panel -->
+  <rect x="392" y="50" width="352" height="334" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="392" y="50" width="352" height="23" rx="7" fill="#0f766e"/>
+  <text x="402" y="65" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#ffffff">2. Length-Matched Introns (500–2,500 bp) &amp; 10 kb Windows</text>
+  <text x="402" y="90" font-family="Inter, sans-serif" font-size="7.2" fill="#475569">Bars show 500–2,500 bp intron |GC skew|; 10 kb global windows match</text>
+  <text x="492" y="115.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#b91c1c">P. citri</text><rect x="498" y="106.0" width="120.3" height="12" rx="2" fill="#b91c1c"/><text x="623.3" y="115.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#b91c1c">0.157 (10kb=0.054)</text><text x="492" y="143.5" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#1e40af">O. nitens</text><rect x="498" y="134.5" width="116.3" height="12" rx="2" fill="#1e40af"/><text x="619.3" y="143.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#1e40af">0.152 (10kb=0.046)</text><text x="492" y="172.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#b91c1c">B. obovatus</text><rect x="498" y="163.0" width="98.7" height="12" rx="2" fill="#b91c1c"/><text x="601.7" y="172.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#b91c1c">0.129 (10kb=0.048)</text><text x="492" y="200.5" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#b91c1c">T. urticae</text><rect x="498" y="191.5" width="83.1" height="12" rx="2" fill="#b91c1c"/><text x="586.1" y="200.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#b91c1c">0.109 (10kb=0.042)</text><text x="492" y="229.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#1e40af">D. pteronyssinus</text><rect x="498" y="220.0" width="66.2" height="12" rx="2" fill="#1e40af"/><text x="569.2" y="229.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#1e40af">0.087 (10kb=0.039)</text><line x1="396" y1="242.5" x2="736" y2="242.5" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2"/><text x="492" y="257.5" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#0f766e">G. occidentalis</text><rect x="498" y="248.5" width="30.8" height="12" rx="2" fill="#0f766e"/><text x="533.8" y="257.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">0.040 (10kb=0.017)</text><text x="492" y="286.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#0f766e">V. destructor</text><rect x="498" y="277.0" width="34.9" height="12" rx="2" fill="#0f766e"/><text x="537.9" y="286.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">0.046 (10kb=0.021)</text><text x="492" y="314.5" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#0f766e">I. scapularis</text><rect x="498" y="305.5" width="37.9" height="12" rx="2" fill="#0f766e"/><text x="540.9" y="314.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">0.050 (10kb=0.030)</text><text x="492" y="343.0" text-anchor="end" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#0f766e">R. sanguineus</text><rect x="498" y="334.0" width="39.4" height="12" rx="2" fill="#0f766e"/><text x="542.4" y="343.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">0.052 (10kb=0.029)</text>
+  <text x="402" y="370" font-family="Inter, sans-serif" font-size="7.0" font-weight="600" fill="#0f766e">Mean TA skew (500–2500bp): +0.122 vs +0.038 (p = 0.0079)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Genome-wide strand skew amplification in <em>POLE1</em>-null mites.</strong> Elevated intronic <code>|GC skew|</code> and <code>TA skew</code> across five acariform mites survive length matching (500&ndash;2,500 bases) and 10-kilobase genomic window controls (Mann-Whitney p = 0.0079).
+            </figcaption>
+        </figure>
+
+        <h2>5. Targeted Bench Validation Cuts United States Lab Costs by ~80%</h2>
+        <p>
+            Validating Pol-epsilon-free animal replication directly in a United States academic or contract laboratory normally requires expensive biochemical screens. Reconstituting four-subunit Pol epsilon, closing long-read mite genomes, and running yeast genetic swap panels typically costs $110,000 to $210,000.
+        </p>
+        <p>
+            Comparative evolutionary triage eliminates three whole experimental tracks before touching a pipette. Full Pol epsilon expression is unnecessary once 34 of 34 mites lack <em>POLE1</em> and spider mites lack <em>POLE2</em> too. New sequencing hunts are redundant once BUSHWHACKER and raw reads explain every suspect contig. Yeast <em>DCC1</em>/<em>CTF8</em> swap screens drop out because mite <em>CTF18</em> already lost its binding hook. This focuses wet-lab spending onto a $22,000&ndash;$42,000 plan (~80% savings).
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Experimental Track</th>
+                    <th>Naive United States Cost</th>
+                    <th>Pre-Lab Evolutionary Triage Decision</th>
+                    <th>Triaged Budget</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Recombinant 4-subunit Pol epsilon reconstitution</strong></td><td>$55,000&ndash;$95,000</td><td><strong>Eliminated:</strong> 0/34 mites encode POLE1; POLE2 C424 dissolves; 9 spider/gall mites lose POLE2.</td><td>$0</td></tr>
+                <tr><td><strong>De novo long-read &amp; RNA-seq contamination hunts</strong></td><td>$25,000&ndash;$50,000</td><td><strong>Eliminated:</strong> 47 assemblies, 8 Logan runs, raw FASTQs, and BUSHWHACKER resolve all 5 contaminants.</td><td>$0</td></tr>
+                <tr><td><strong>Full POLE1/DCC1/CTF8 yeast swap screens</strong></td><td>$18,000&ndash;$35,000</td><td><strong>Eliminated:</strong> CTF18 already deleted its DCC1/CTF8-binding hook in 34/34 mites.</td><td>$0</td></tr>
+                <tr><td><strong>Targeted POLE2-CMG &amp; CTF18-PCNA Co-IP + fork ChIP</strong></td><td>$12,000&ndash;$30,000</td><td><strong>Focused core:</strong> Test D. pteronyssinus POLE2 N-CMG binding, hook-minus CTF18 clamp loading, and embryonic Pol delta ChIP.</td><td><strong>$22,000&ndash;$42,000</strong></td></tr>
+            </tbody>
+        </table>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="United States academic and CRO bench validation savings via evolutionary pre-screening">
+  <rect x="0" y="0" width="760" height="370" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Evolutionary Triage Focuses Wet-Lab Spend and Cuts United States Costs ~80%</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.9" fill="#475569">Bench cost comparison for United States academic or contract-research validation ($110k–$210k naive → $22k–$42k focused)</text>
+
+  <!-- Left panel: Naive vs Triaged stacked bars -->
+  <rect x="16" y="50" width="360" height="306" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="50" width="360" height="23" rx="7" fill="#0f172a"/>
+  <text x="26" y="65" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#ffffff">1. Naive Full-Replisome Plan vs Evolutionary Triage</text>
+
+  <text x="28" y="98" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#991b1b">Naive Plan ($110k–$210k, Mid $160k)</text>
+  <rect x="28" y="106" width="150" height="24" rx="2" fill="#dc2626"/>
+  <text x="103" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#ffffff">Pol ε Reconst. $75k</text>
+  <rect x="180" y="106" width="75" height="24" rx="2" fill="#ea580c"/>
+  <text x="217" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#ffffff">De novo $37k</text>
+  <rect x="257" y="106" width="53" height="24" rx="2" fill="#d97706"/>
+  <text x="283" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#ffffff">Swaps $26k</text>
+  <rect x="312" y="106" width="48" height="24" rx="2" fill="#0f766e"/>
+  <text x="336" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#ffffff">IP $21k</text>
+
+  <text x="28" y="160" font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#0f766e">Triaged Plan ($22k–$42k, Mid $32k · 80% Saved)</text>
+  <rect x="28" y="168" width="66" height="24" rx="3" fill="#0f766e"/>
+  <text x="61" y="183" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#ffffff">$32k</text>
+  <rect x="96" y="168" width="264" height="24" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-dasharray="3,2"/>
+  <text x="228" y="183" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#475569">$88k–$168k Avoided Dead-End Assays</text>
+
+  <rect x="28" y="210" width="332" height="132" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="36" y="226" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#0f172a">Eliminated Before Touching a Pipette:</text>
+  <text x="36" y="243" font-family="Inter, sans-serif" font-size="7.1" fill="#991b1b">1. Full Pol ε 4-subunit reconstitution (-$55k to -$95k):</text>
+  <text x="46" y="255" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">0/34 mites encode POLE1; POLE2 C-interface (C424) is dissolved.</text>
+  <text x="36" y="273" font-family="Inter, sans-serif" font-size="7.1" fill="#b45309">2. Whole-mite de novo genome &amp; RNA-seq hunts (-$25k to -$50k):</text>
+  <text x="46" y="285" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">BUSHWHACKER + 24M raw reads already clear all 5 false leads.</text>
+  <text x="36" y="303" font-family="Inter, sans-serif" font-size="7.1" fill="#b45309">3. Yeast pol2-16 swap &amp; DCC1/CTF8 rescue (-$18k to -$35k):</text>
+  <text x="46" y="315" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">CTF18 already amputated its DCC1/CTF8 hook across 14/14 mites.</text>
+  <text x="36" y="333" font-family="Inter, sans-serif" font-size="7.0" font-weight="700" fill="#0f766e">Remaining: $22k–$42k targeted POLE2-CMG &amp; CTF18 Co-IP checks.</text>
+
+  <!-- Right panel: Prioritized Bench Experiments -->
+  <rect x="386" y="50" width="358" height="306" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="386" y="50" width="358" height="23" rx="7" fill="#1e40af"/>
+  <text x="396" y="65" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#ffffff">2. Targeted Biochemical Checks Informed by Evolution</text>
+
+  <rect x="398" y="84" width="334" height="80" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="408" y="100" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#1e40af">Assay A: POLE2 N-Term GINS1/CMG Pull-Down ($10k–$18k)</text>
+  <text x="408" y="114" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">Express tagged D. pteronyssinus POLE2 (N-CMG vs C424A C-domain)</text>
+  <text x="408" y="126" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">with mite GINS1/CDC45/MCM2. Tests whether CMG activation survives</text>
+  <text x="408" y="138" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">while C-terminal POLE1 docking fails, and checks T. urticae POLE2-null CMG.</text>
+  <text x="408" y="153" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#1e40af">Target guided by: RELAX LRT=20.1 vs 99.0 + C424 dissolution</text>
+
+  <rect x="398" y="174" width="334" height="78" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="408" y="190" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#0f766e">Assay B: Hook-Minus CTF18-RFC Clamp Loader Co-IP ($7k–$14k)</text>
+  <text x="408" y="204" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">Co-express T. urticae or D. pteronyssinus CTF18 with RFC2–5 and PCNA.</text>
+  <text x="408" y="216" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">Tests whether hook-deleted CTF18 loads PCNA onto primed templates</text>
+  <text x="408" y="228" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">for Pol delta without DCC1/CTF8 tethering.</text>
+  <text x="408" y="243" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">Target guided by: 85.3% core purifying + 0/34 C-hook presence</text>
+
+  <rect x="398" y="262" width="334" height="80" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="408" y="278" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#92400e">Assay C: Mite Embryo BrdU/EdU + Pol Delta ChIP ($5k–$10k)</text>
+  <text x="408" y="292" font-family="Inter, sans-serif" font-size="7.1" fill="#78350f">Rapid Okazaki/leading-strand Pol delta IP-seq in T. urticae embryos.</text>
+  <text x="408" y="304" font-family="Inter, sans-serif" font-size="7.1" fill="#78350f">Directly tests if POLD1 occupies both strands at replication forks, turning</text>
+  <text x="408" y="316" font-family="Inter, sans-serif" font-size="7.1" fill="#78350f">a $160k fishing expedition into a 6–8 week targeted hypothesis check.</text>
+  <text x="408" y="331" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#92400e">Target guided by: POLD1 80.7% lock + 3–4× genome strand skew</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | Bench cost savings and prioritized wet-lab assays.</strong> Pre-screening eliminates $88,000&ndash;$168,000 in redundant reconstitution and sequencing tracks, targeting $22,000&ndash;$42,000 toward exact <em>POLE2</em>-CMG, <em>CTF18</em>-RFC, and embryonic Pol delta tests.
+            </figcaption>
+        </figure>
+
+        <h2>Reference &amp; Sample Ledger</h2>
+        <p>Complete inventory of all 47 chelicerate genome assemblies and 8 sequencing read runs audited across six-frame DNA, Logan unitigs, and raw FASTQ streams.</p>
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Accession</th>
+                    <th>Species</th>
+                    <th>Clade</th>
+                    <th>6-Frame Screen Summary</th>
+                    <th>Audit Classification</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>GCF_000239435.1</td><td><em>Tetranychus urticae</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=0 · D1=4 · Hook=0</td><td>Stage 2 loss (also lacks POLE2)</td></tr><tr><td>GCA_028476895.1</td><td><em>Tetranychus truncatus</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=0 · D1=3 · Hook=0</td><td>Stage 2 loss (also lacks POLE2)</td></tr><tr><td>GCA_049115135.1</td><td><em>Tetranychus cinnabarinus</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=0 · D1=5 · Hook=0</td><td>Stage 2 loss (also lacks POLE2)</td></tr><tr><td>GCA_036759885.1</td><td><em>Tetranychus piercei</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=0 · D1=2 · Hook=0</td><td>Stage 2 loss (also lacks POLE2)</td></tr><tr><td>GCF_014898815.1</td><td><em>Panonychus citri</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=0 · D1=2 · Hook=0</td><td>Stage 2 loss (also lacks POLE2)</td></tr><tr><td>GCF_050580445.1</td><td><em>Brevipalpus obovatus</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=0 · D1=2 · Hook=0</td><td>Stage 2 loss (also lacks POLE2)</td></tr><tr><td>GCA_003956705.1</td><td><em>Brevipalpus yothersi</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=0 · D1=3 · Hook=0</td><td>Stage 2 loss (also lacks POLE2)</td></tr><tr><td>GCA_015350385.1</td><td><em>Aculops lycopersici</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=0 · D1=2 · Hook=0</td><td>Stage 2 loss (also lacks POLE2)</td></tr><tr><td>GCA_048013815.1</td><td><em>Setoptus koraiensis</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=1 · D1=4 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_051403075.1</td><td><em>Aculus huzhongsalixus</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=1 · D1=3 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_040055235.1</td><td><em>Polyphagotarsonemus latus</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=1 · D1=4 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_025170145.1</td><td><em>Pyemotes zhonghuajia</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=1 · D1=2 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_023170135.1</td><td><em>Acarapis woodi</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=0 · D1=3 · Hook=0</td><td>Stage 2 loss (also lacks POLE2)</td></tr><tr><td>GCA_003675995.1</td><td><em>Dinothrombium tinctorium</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=2 · D1=15 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_003675905.2</td><td><em>Leptotrombidium deliense</em></td><td>Acariformes (Trombidiformes)</td><td>E1=0 · E2=1 · D1=8 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCF_027571235.1</td><td><em>Dermatophagoides pteronyssinus</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=4 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_003076615.3</td><td><em>Dermatophagoides pteronyssinus</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=3 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCF_024713945.1</td><td><em>Dermatophagoides farinae</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=1 · E2=1 · D1=5 · Hook=0</td><td>Contam contig NW_027461524.1 (Gregarine)</td></tr><tr><td>GCF_020809275.1</td><td><em>Dermatophagoides farinae</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=4 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_020844145.1</td><td><em>Sarcoptes scabiei</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=3 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_029204025.1</td><td><em>Blomia tropicalis</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=3 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_964342145.1</td><td><em>Psoroptes ovis</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=3 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_021730765.1</td><td><em>Tyrophagus putrescentiae</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=2 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_050580425.1</td><td><em>Cosmoglyphus oudemansi</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=1 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_051106155.1</td><td><em>Oulenziella bakeri</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=2 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_051106175.1</td><td><em>Carpoglyphus lactis</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=2 · D1=2 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_032467915.1</td><td><em>Lepidoglyphus destructor</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=2 · D1=2 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_019968535.1</td><td><em>Fragariocoptes setiger</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=3 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCF_028296485.1</td><td><em>Oppia nitens</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=2 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_905397405.1</td><td><em>Oppiella nova</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=3 · D1=2 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_905368565.1</td><td><em>Medioppia subpectinata</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=2 · E2=3 · D1=5 · Hook=0</td><td>Contam contig CAJPIZ010000001.1 (Microsporidia)</td></tr><tr><td>GCA_034702105.1</td><td><em>Fuscozetes fuscipes</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=2 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_034699045.1</td><td><em>Nanhermannia cf. coronata Gr-Ori-00579</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=1 · E2=1 · D1=2 · Hook=2</td><td>Contam scaffold JAQIXA010000135.1 (Collembola)</td></tr><tr><td>GCA_022876805.1</td><td><em>Osperalycus tenerphagus</em></td><td>Acariformes (Sarcoptiformes)</td><td>E1=0 · E2=1 · D1=3 · Hook=0</td><td>Endogenous clean loss</td></tr><tr><td>GCA_031001835.1</td><td><em>Lepidoglyphus destructor</em></td><td>Mislabeled (Filed_as_Lepidoglyphus)</td><td>E1=2 · E2=1 · D1=2 · Hook=2</td><td>Mislabeled Galendromus (14/14 + hook)</td></tr><tr><td>GCF_000255335.2</td><td><em>Galendromus occidentalis</em></td><td>Parasitiformes (Mesostigmata)</td><td>E1=2 · E2=1 · D1=3 · Hook=4</td><td>Control outgroup (intact replisome)</td></tr><tr><td>GCF_002443255.2</td><td><em>Varroa destructor</em></td><td>Parasitiformes (Mesostigmata)</td><td>E1=1 · E2=2 · D1=1 · Hook=2</td><td>Control outgroup (intact replisome)</td></tr><tr><td>GCF_002532875.2</td><td><em>Varroa jacobsoni</em></td><td>Parasitiformes (Mesostigmata)</td><td>E1=2 · E2=2 · D1=1 · Hook=2</td><td>Control outgroup (intact replisome)</td></tr><tr><td>GCF_016920785.2</td><td><em>Ixodes scapularis</em></td><td>Parasitiformes (Ixodida)</td><td>E1=3 · E2=2 · D1=10 · Hook=2</td><td>Control outgroup (intact replisome)</td></tr><tr><td>GCA_964199275.3</td><td><em>Ixodes ricinus</em></td><td>Parasitiformes (Ixodida)</td><td>E1=3 · E2=2 · D1=2 · Hook=4</td><td>Control outgroup (intact replisome)</td></tr><tr><td>GCF_043290135.1</td><td><em>Rhipicephalus microplus</em></td><td>Parasitiformes (Ixodida)</td><td>E1=2 · E2=6 · D1=8 · Hook=2</td><td>Control outgroup (intact replisome)</td></tr><tr><td>GCF_013339695.2</td><td><em>Rhipicephalus sanguineus</em></td><td>Parasitiformes (Ixodida)</td><td>E1=2 · E2=3 · D1=3 · Hook=6</td><td>Control outgroup (intact replisome)</td></tr><tr><td>GCF_043381705.1</td><td><em>Parasteatoda tepidariorum</em></td><td>Araneae (Spider)</td><td>E1=1 · E2=2 · D1=3 · Hook=2</td><td>Control outgroup (intact replisome)</td></tr><tr><td>GCF_026930045.1</td><td><em>Uloborus diversus</em></td><td>Araneae (Spider)</td><td>E1=1 · E2=3 · D1=3 · Hook=4</td><td>Control outgroup (intact replisome)</td></tr><tr><td>GCA_000611955.2</td><td><em>Stegodyphus mimosarum</em></td><td>Araneae (Spider)</td><td>E1=1 · E2=3 · D1=2 · Hook=0</td><td>Control outgroup (intact replisome)</td></tr><tr><td>GCF_000671375.1</td><td><em>Centruroides sculpturatus</em></td><td>Scorpiones (Scorpion)</td><td>E1=2 · E2=2 · D1=1 · Hook=4</td><td>Control outgroup (intact replisome)</td></tr><tr><td>GCF_000517525.1</td><td><em>Limulus polyphemus</em></td><td>Xiphosura (HorseshoeCrab)</td><td>E1=7 · E2=1 · D1=2 · Hook=2</td><td>Control outgroup (intact replisome)</td></tr>
+            </tbody>
+        </table>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>SRA Run</th>
+                    <th>Species</th>
+                    <th>Clade (Type)</th>
+                    <th>Logan Unitigs</th>
+                    <th>Raw FASTQ Check</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>SRR30944856</td><td><em>Tetranychus urticae</em></td><td>Acariformes (RNA)</td><td>Logan E1=0 · E2=0 · D1=147</td><td>Raw (5,140,947 reads): E1=0, E2=0, D1=206</td></tr><tr><td>SRR26668142</td><td><em>Tetranychus urticae</em></td><td>Acariformes (RNA)</td><td>Logan E1=0 · E2=0 · D1=205</td><td>Raw (5,102,518 reads): E1=0, E2=0, D1=335</td></tr><tr><td>SRR27980644</td><td><em>Dermatophagoides pteronyssinus</em></td><td>Acariformes (RNA)</td><td>Logan E1=0 · E2=28 · D1=131</td><td>Raw (4,149,671 reads): E1=0, E2=23, D1=128</td></tr><tr><td>SRR32627771</td><td><em>Dermatophagoides pteronyssinus</em></td><td>Acariformes (RNA)</td><td>Logan E1=0 · E2=20 · D1=151</td><td>Raw (2,951,886 reads): E1=0, E2=7, D1=67</td></tr><tr><td>SRR13742053</td><td><em>Blomia tropicalis</em></td><td>Acariformes (DNA)</td><td>Logan E1=1 · E2=73 · D1=42</td><td>Raw (4,103,847 reads): E1=0, E2=129, D1=217</td></tr><tr><td>SRR22812167</td><td><em>Fuscozetes fuscipes</em></td><td>Acariformes (DNA)</td><td>Logan E1=11 · E2=10 · D1=60</td><td>Raw (5,224,535 reads): E1=48, E2=24, D1=192</td></tr><tr><td>SRR29686341</td><td><em>Phytoseiulus persimilis</em></td><td>Control (RNA)</td><td>Logan E1=65 · E2=45 · D1=89</td><td>Raw (1,630,305 reads): E1=12, E2=8, D1=11</td></tr><tr><td>SRR28880402</td><td><em>Varroa Stratiolaelaps</em></td><td>Control (RNA)</td><td>Logan E1=117 · E2=56 · D1=64</td><td>Raw (5,017,582 reads): E1=86, E2=16, D1=49</td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">What Remains Open</div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">
+                Sequence forensics alone cannot map the physical protein stoichiometry inside living acariform replication forks. Two bench measurements remain essential: pull-down assays testing whether <em>Dermatophagoides</em> <code>POLE2</code> still binds <code>GINS1</code> and whether <em>Tetranychus</em> CMG helicases activate cleanly without <code>POLE2</code>, plus embryonic Pol delta ChIP-seq confirming symmetric leading- and lagging-strand occupancy.
+            </p>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Master Scorecard</a>
+            <a href="2026-12-18-woodlouse-codon-split-conjecture-89.html" class="link-pill">&larr; #89 Woodlouse Code</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics audit of Claude Conjecture #235 &middot; Tools: SQUINT, SQUINT search, BUSHWHACKER, Focaloop, WALRUS, HyPhy 3, NCBI GenBank, Logan S3, ENA SRA.
+        </div>
+    </footer>
+</body>
+
+</html>

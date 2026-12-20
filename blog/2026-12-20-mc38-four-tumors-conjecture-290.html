@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Mouse Line, Six Hidden Tumors: Auditing MC38 Across 107 Public Runs (Conjecture #290) | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="One Mouse Line, Six Hidden Tumors: Auditing MC38 (#290)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-mc38-four-tumors-conjecture-290.html">
+    <meta name="twitter:description" content="Across 107 public MC38 runs and 37 carcinogen and tissue controls, at least six distinct tumors circulate under the MC38 name, and only Tumor 4 is true colonic epithelium.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/mc38_conjecture290_card.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="One Mouse Line, Six Hidden Tumors: Auditing MC38 Across 107 Public Runs (Conjecture #290)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-mc38-four-tumors-conjecture-290.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/mc38_conjecture290_card.png">
+    <meta property="og:description" content="Genomic audit of Claude Conjecture #290 using Focaloop, SQUINT, BUSHWHACKER, and WALRUS across 144 public DNA and RNA runs.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 20, 2026 &middot; Problem #18 / Claude Conjecture #290 &middot; Syngeneic Tumor Genomics Audit</div>
+        <h1 class="post-title">One Mouse Line, Six Hidden Tumors: Auditing Public MC38 Stocks Across 107 Sequencing Runs</h1>
+        <p class="lead">
+            MC38 is the workhorse mouse model of colon cancer immunotherapy. Thousands of checkpoint and neoantigen-vaccine studies rely on it. Yet <a href="https://conjectures.claude.com/genome-gazing/290" target="_blank" rel="noopener">Claude Conjecture #290</a> warns that public MC38 stocks may come from at least four unrelated tumors. Streaming 144 public DNA and RNA runs through <a href="2026-12-13-squint.html"><strong>SQUINT</strong></a>, <strong>Focaloop</strong>, <strong>BUSHWHACKER</strong>, and <a href="2026-11-11-walrus-hyphy3.html"><strong>WALRUS</strong></a> reveals an even starker reality. At least <strong>six</strong> distinct tumors circulate under the MC38 name, and only one rare lineage preserves true colon biology.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Scorecard Hub</a>
+            <a href="https://conjectures.claude.com/genome-gazing/290" target="_blank" rel="noopener" class="link-pill">Original Conjecture #290</a>
+            <a href="2026-12-17-pd1-loss-conjecture-252.html" class="link-pill">Audit #252 (PD-1 Loss)</a>
+            <a href="2026-12-18-woodlouse-codon-split-conjecture-89.html" class="link-pill">Audit #89 (Woodlouse Code)</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Scope note:</strong> This audit examines 144 public sequencing runs streamed from Logan v1.2 unitigs. That cohort spans 107 MC38 runs across 92 BioProjects plus 37 controls. No new mouse dosing or cell culture was performed here.</li>
+                <li><strong>Not four tumors&mdash;at least six plus cross-strain swaps:</strong> Across 2,162 coding somatic markers outside <em>Kras</em> and <em>Trp53</em>, 99.86% (2,159 markers) appear in one lineage only. Groups A, B, C, D, Tumor 4, and BALB/c CT26 swaps are separate tumors. Inside Group A, Kerafast and Leiden genuinely share 176&ndash;479 mutations.</li>
+                <li><strong>Most &ldquo;MC38&rdquo; stocks look like fibrosarcoma, not colon:</strong> Groups A, B, C, and D carry bulky-adduct <code>C&gt;A</code> signatures with 1.8&ndash;8.0&times; strand bias and high mesenchymal scores. That footprint matches MCA-205 and MCA/1956 sarcomas. Group B surged from 5.9% before 2024 to 23.1% in 2024&ndash;2026.</li>
+                <li><strong>Only Tumor 4 is true colonic epithelium:</strong> Shared across two BioProjects from 2021 and 2026, Tumor 4 carries truncating <em>Apc</em> mutations and mismatch-repair hits in <em>Mlh1</em> and <em>Msh6</em>. It shows an 80.8% <code>C&gt;T</code> spectrum (0.92 cosine match to CT26) and strong <em>Epcam</em> and <em>Gpa33</em> expression.</li>
+                <li><strong>Why labs missed the mix-up:</strong> Groups A, B, and Tumor 4 share high in-vivo interferon and MHC-I scores (7.09&ndash;7.74). They respond similarly to anti-PD-1 despite non-overlapping neoantigens. Upfront genomic stock checks reduce wasted validation spend from $90k&ndash;$180k to $10k&ndash;$20k.</li>
+            </ul>
+        </div>
+
+        <h2>1. The Puzzle: Why Labs See Conflicting Mutations Under One Cell Line Name</h2>
+        <p>
+            MC38 began in 1975 when researchers injected dimethylhydrazine into a female C57BL/6 mouse to spark colon cancer. In modern papers, however, labs using &ldquo;MC38&rdquo; report conflicting mutations. Some studies highlight Leiden neoantigens like <em>Adpgk</em> and <em>Ptpn11</em>. Other papers report different drivers or miss those epitopes altogether.
+        </p>
+        <p>
+            Pairwise studies showed earlier that Kerafast and Leiden stocks differ sharply in mutation burden and gene expression. Yet comparing two vials cannot tell subline drift apart from hidden tumor swaps. <a href="https://conjectures.claude.com/genome-gazing/290" target="_blank" rel="noopener">Conjecture #290</a> surveyed public deposits and flagged at least four unrelated lineages, including a rare colon-like group called Tumor 4.
+        </p>
+        <p>
+            A rigorous audit needs four independent tests. First, it must sample dozens of BioProjects alongside true colon, sarcoma, and substrain controls. Second, it must test whether chromosomal loss or hypermutation could erase founding mutations. Third, it must use pre-specified colon markers to avoid circular logic. Fourth, it must verify antigen-presentation integrity across sublines.
+        </p>
+
+        <h2>2. Somatic Census Across 107 Public Runs Uncovers Six Lineages</h2>
+        <p>
+            I streamed Logan v1.2 unitigs through <strong>Focaloop</strong> and <strong>SQUINT search</strong> across 144 completed runs. Four oversized runs above 5.6 GB were excluded from the 148-run manifest. The finished set holds 107 MC38 runs from 92 BioProjects plus 37 controls. Dropping 10 host-immune or low-variant RNA runs and 13 single-study isolates leaves 84 deeply genotyped tumorigenic MC38 runs. Those runs split cleanly into five coherent clusters plus two CT26 swaps.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Census of 107 public MC38 runs across 92 BioProjects showing six distinct tumor clusters">
+<rect width="760" height="460" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1a2b44">Figure 1. Census of 107 Public "MC38" Runs (92 BioProjects) &amp; 2,162-Marker Validation</text>
+<text x="24" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#4a5568">Left: Public runs split into six distinct tumor genotypes plus CT26 swaps. Right: Marker exclusivity &amp; Group B rise.</text>
+<rect x="20" y="64" width="445" height="376" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="34" y="84" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2c3e50">A. Lineages Among 107 Public MC38 Sequencing Runs</text>
+<text x="34" y="116" font-family="system-ui, sans-serif" font-size="10.8" font-weight="600" fill="#1e293b">Group A (Leiden + Kerafast)</text>
+<text x="34" y="129" font-family="system-ui, sans-serif" font-size="9.2" fill="#64748b">Ptpn11 G507V (Leiden) / Adpgk</text>
+<rect x="220" y="106" width="142" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="106" width="132" height="14" rx="3" fill="#1565c0"/>
+<text x="357" y="117" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1e293b">52 runs (43 BP)</text>
+<text x="34" y="157" font-family="system-ui, sans-serif" font-size="10.8" font-weight="600" fill="#1e293b">Group B (MCA-205-like)</text>
+<text x="34" y="170" font-family="system-ui, sans-serif" font-size="9.2" fill="#64748b">Pik3ca Q238P · Reps1 G210V · Kras G12C</text>
+<rect x="220" y="147" width="142" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="147" width="33" height="14" rx="3" fill="#d84315"/>
+<text x="258" y="158" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1e293b">13 runs (13 BP)</text>
+<text x="34" y="198" font-family="system-ui, sans-serif" font-size="10.8" font-weight="600" fill="#1e293b">Single-Study Isolates</text>
+<text x="34" y="211" font-family="system-ui, sans-serif" font-size="9.2" fill="#64748b">Hras G12S (DRR999828) &amp; 12 unclustered</text>
+<rect x="220" y="188" width="142" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="188" width="33" height="14" rx="3" fill="#64748b"/>
+<text x="258" y="199" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1e293b">13 runs (13 BP)</text>
+<text x="34" y="239" font-family="system-ui, sans-serif" font-size="10.8" font-weight="600" fill="#1e293b">Host / Low-Variant RNA</text>
+<text x="34" y="252" font-family="system-ui, sans-serif" font-size="9.2" fill="#64748b">Sorted immune cells or low coding depth</text>
+<rect x="220" y="229" width="142" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="229" width="25" height="14" rx="3" fill="#94a3b8"/>
+<text x="250" y="240" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1e293b">10 runs (10 BP)</text>
+<text x="34" y="280" font-family="system-ui, sans-serif" font-size="10.8" font-weight="600" fill="#1e293b">Tumor 4 (True Colon)</text>
+<text x="34" y="293" font-family="system-ui, sans-serif" font-size="9.2" fill="#64748b">Apc Q186*/W551* · Mlh1 D74N · Epcam+</text>
+<rect x="220" y="270" width="142" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="270" width="20" height="14" rx="3" fill="#2e7d32"/>
+<text x="245" y="281" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1e293b">8 runs (2 BP)</text>
+<text x="34" y="321" font-family="system-ui, sans-serif" font-size="10.8" font-weight="600" fill="#1e293b">Group D (MCA/1956-like)</text>
+<text x="34" y="334" font-family="system-ui, sans-serif" font-size="9.2" fill="#64748b">B6J Nnt-del · matches MCA/1956</text>
+<rect x="220" y="311" width="142" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="311" width="12" height="14" rx="3" fill="#8e24aa"/>
+<text x="237" y="322" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1e293b">5 runs (5 BP)</text>
+<text x="34" y="362" font-family="system-ui, sans-serif" font-size="10.8" font-weight="600" fill="#1e293b">Group C (Kras G13R)</text>
+<text x="34" y="375" font-family="system-ui, sans-serif" font-size="9.2" fill="#64748b">Kras G13R · Trp53 V170L · Pole T998I</text>
+<rect x="220" y="352" width="142" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="352" width="10" height="14" rx="3" fill="#00838f"/>
+<text x="235" y="363" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1e293b">4 runs (4 BP)</text>
+<text x="34" y="403" font-family="system-ui, sans-serif" font-size="10.8" font-weight="600" fill="#1e293b">CT26 Swap (BALB/c)</text>
+<text x="34" y="416" font-family="system-ui, sans-serif" font-size="9.2" fill="#64748b">Kras G12D · 26.1% germline mismatch</text>
+<rect x="220" y="393" width="142" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="220" y="393" width="5" height="14" rx="3" fill="#b91c1c"/>
+<text x="230" y="404" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1e293b">2 runs (2 BP)</text>
+<rect x="478" y="64" width="262" height="202" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="492" y="84" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2c3e50">B. Marker Independence &amp; Recall</text>
+<text x="492" y="102" font-family="system-ui, sans-serif" font-size="10" fill="#475569">2,162 somatic markers (outside Kras/Trp53):</text>
+<rect x="492" y="110" width="234" height="18" rx="3" fill="#e2e8f0"/>
+<rect x="492" y="110" width="232" height="18" rx="3" fill="#1565c0"/>
+<text x="609" y="123" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.6" font-weight="700" fill="#ffffff">2,159 unique (99.86%) · 3 shared</text>
+<text x="492" y="148" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155">Held-out Group A (44 runs): own vs other</text>
+<rect x="492" y="155" width="110" height="12" rx="2" fill="#f1f5f9"/>
+<rect x="492" y="155" width="54" height="12" rx="2" fill="#1565c0"/>
+<text x="552" y="165" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#1565c0">49.2% vs 0.28% (175×)</text>
+<text x="492" y="187" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155">Held-out Group B (8 runs): own vs other</text>
+<rect x="492" y="194" width="110" height="12" rx="2" fill="#f1f5f9"/>
+<rect x="492" y="194" width="60" height="12" rx="2" fill="#d84315"/>
+<text x="558" y="204" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#d84315">54.5% vs 0.42% (129×)</text>
+<text x="492" y="229" font-family="system-ui, sans-serif" font-size="9.6" fill="#475569">Kerafast &amp; Leiden share 176–479 SNVs inside</text>
+<text x="492" y="243" font-family="system-ui, sans-serif" font-size="9.6" fill="#475569">Group A; zero bridge across A, B, C, D, T4.</text>
+<rect x="478" y="278" width="262" height="162" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="492" y="298" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2c3e50">C. Group B Surge in Recent Studies</text>
+<text x="492" y="317" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Share of MC38 runs matching MCA-205-like B:</text>
+<text x="492" y="340" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Pre-2024 (4 / 68 runs)</text>
+<rect x="492" y="347" width="190" height="15" rx="3" fill="#f1f5f9"/>
+<rect x="492" y="347" width="11" height="15" rx="3" fill="#d84315"/>
+<text x="510" y="359" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#334155">5.9%</text>
+<text x="492" y="384" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#334155">2024–2026 (9 / 39 runs)</text>
+<rect x="492" y="391" width="190" height="15" rx="3" fill="#f1f5f9"/>
+<rect x="492" y="391" width="44" height="15" rx="3" fill="#d84315"/>
+<text x="542" y="403" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#d84315">23.1% (3.9× increase)</text>
+<text x="492" y="426" font-family="system-ui, sans-serif" font-size="9.6" fill="#64748b">Group A fell from 54.4% (37/68) to 38.5% (15/39).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Census of 107 public MC38 runs and 2,162-marker validation.</strong> Panel A splits all 107 runs across eight categories. Panel B shows near-complete marker exclusivity (99.86% unique) and held-out recall. Panel C tracks the 3.9&times; rise of Group B in 2024&ndash;2026 deposits.
+            </figcaption>
+        </figure>
+
+        <p>
+            Inside <strong>Group A</strong> (52 runs, 43 BioProjects), Leiden, AMS, Zhong 2020, and Kerafast share one ancestral tumor. Kerafast and Leiden share 176&ndash;479 somatic coding variants. However, Leiden carries <code>Ptpn11 1520G&gt;T</code> (31 runs), <em>Jak1</em> mutations (25 runs), <code>Trp53 725G&gt;T</code> (21 runs), <code>Smad4 1051G&gt;C</code> (19 runs), and <code>Adpgk 911G&gt;T</code> (11 runs). Kerafast stocks lack those hallmarks.
+        </p>
+        <p>
+            Every remaining cluster is an unrelated tumor. <strong>Group B</strong> (13 runs, 13 BioProjects) carries <code>Pik3ca 713A&gt;C</code> (10/13), <code>Reps1 629G&gt;T</code> (9/13), <code>Apc 4411G&gt;T</code> (6/13), <code>Pten 1109A&gt;T</code> (6/13), and <code>Kras 34G&gt;T</code> (5/13). It also shares 114&ndash;140 somatic mutations with authentic MCA-205 fibrosarcoma controls. Group B rose from 5.9% (4/68 runs) before 2024 to 23.1% (9/39 runs) in 2024&ndash;2026.
+        </p>
+        <p>
+            <strong>Group C</strong> (4 runs) carries <code>Kras 37G&gt;C</code> (G13R, 3/4), <code>Trp53 508G&gt;T</code> (2/4), and <code>Pole 2993C&gt;T</code> (2/4). <strong>Group D</strong> (5 runs) shares 41&ndash;59 mutations with MCA/1956 sarcoma. One Group D deposit is even labeled <code>MCA/1956(MC38)_aPD1_1</code>. <strong>Tumor 4</strong> (8 runs across 2 BioProjects from 2021 and 2026) carries truncating <em>Apc</em> nonsense alleles (W551* in 3/8, Q186*, and S841N), <code>Mlh1 220G&gt;A</code> (5/8), and <em>Msh6</em> hits (4/8). Two runs are outright BALB/c CT26 swaps sharing over 1,000 mutations and <code>Kras 35G&gt;A</code> (G12D) with CT26. Isolated lines like DRR999828 carry <em>Hras</em> G12S.
+        </p>
+        <p>
+            Outside <em>Kras</em> and <em>Trp53</em>, 2,159 of 2,162 callable coding markers (99.86%) belong to a single cluster. Only three variants (<em>4930522L14Rik</em>, <em>9030624G23Rik</em>, and <em>Mllt10</em>) cross group boundaries. In held-out validation, Group A recalls 49.24% of Group A markers versus 0.28% from other groups (175&times; specificity). Group B recalls 54.52% of its own markers versus 0.42% from other groups (129&times; specificity).
+        </p>
+
+        <h2>3. Germline Splits, LOH Falsification, and BUSHWHACKER Phylogeny</h2>
+        <p>
+            Could one original tumor diverge into Groups A, B, C, D, and Tumor 4 through extreme chromosomal loss (LOH) or hypermutation? Three independent tests rule that out. First, germline genotypes across 20,824 coding sites trace these clusters to separate C57BL/6 mice and substrains, not one clonal host.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 465" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Germline discordance across 20,824 sites and BUSHWHACKER MDL network compression">
+<rect width="760" height="465" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="30" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#1a2b44">Figure 2. Multi-Mouse Germline Splits, LOH Falsification &amp; BUSHWHACKER Phylogeny</text>
+<text x="24" y="49" font-family="system-ui, sans-serif" font-size="11" fill="#4a5568">Left: Substrain mismatches across 20,824 coding sites plus LOH/Focaloop checks. Right: MDL tree &amp; reticulate shunt summary.</text>
+<rect x="20" y="64" width="420" height="382" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="34" y="84" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2c3e50">A. Pairwise Germline Discordance (% Differing Sites)</text>
+<text x="34" y="116" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">A Leiden vs A Zhong (intra-A)</text>
+<rect x="206" y="106" width="180" height="12" rx="2" fill="#f1f5f9"/>
+<rect x="206" y="106" width="54" height="12" rx="2" fill="#64748b"/>
+<text x="265" y="116" font-family="system-ui, sans-serif" font-size="9.3" font-weight="700" fill="#334155">2.15% (340 / 15,826)</text>
+<text x="34" y="144" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">A Leiden vs A AMS (intra-A)</text>
+<rect x="206" y="134" width="180" height="12" rx="2" fill="#f1f5f9"/>
+<rect x="206" y="134" width="60" height="12" rx="2" fill="#64748b"/>
+<text x="271" y="144" font-family="system-ui, sans-serif" font-size="9.3" font-weight="700" fill="#334155">2.37% (344 / 14,514)</text>
+<text x="34" y="172" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">A Leiden vs B6J WXS</text>
+<rect x="206" y="162" width="180" height="12" rx="2" fill="#f1f5f9"/>
+<rect x="206" y="162" width="48" height="12" rx="2" fill="#475569"/>
+<text x="259" y="172" font-family="system-ui, sans-serif" font-size="9.3" font-weight="700" fill="#334155">1.91% (323 / 16,925)</text>
+<text x="34" y="200" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">A Kerafast vs A Leiden (6N/drift)</text>
+<rect x="206" y="190" width="180" height="12" rx="2" fill="#f1f5f9"/>
+<rect x="206" y="190" width="98" height="12" rx="2" fill="#0284c7"/>
+<text x="309" y="200" font-family="system-ui, sans-serif" font-size="9.3" font-weight="700" fill="#334155">3.87% (251 / 6,484)</text>
+<text x="34" y="228" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">A Leiden vs C Kras G13R</text>
+<rect x="206" y="218" width="180" height="12" rx="2" fill="#f1f5f9"/>
+<rect x="206" y="218" width="92" height="12" rx="2" fill="#00838f"/>
+<text x="303" y="228" font-family="system-ui, sans-serif" font-size="9.3" font-weight="700" fill="#334155">3.65% (352 / 9,642)</text>
+<text x="34" y="256" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">A Leiden vs Tumor 4</text>
+<rect x="206" y="246" width="180" height="12" rx="2" fill="#f1f5f9"/>
+<rect x="206" y="246" width="97" height="12" rx="2" fill="#2e7d32"/>
+<text x="308" y="256" font-family="system-ui, sans-serif" font-size="9.3" font-weight="700" fill="#334155">3.83% (435 / 11,353)</text>
+<text x="34" y="284" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">A Leiden vs B MCA-205-like</text>
+<rect x="206" y="274" width="180" height="12" rx="2" fill="#f1f5f9"/>
+<rect x="206" y="274" width="102" height="12" rx="2" fill="#d84315"/>
+<text x="313" y="284" font-family="system-ui, sans-serif" font-size="9.3" font-weight="700" fill="#334155">4.04% (400 / 9,892)</text>
+<text x="34" y="312" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">A Leiden vs D MCA/1956 (6J)</text>
+<rect x="206" y="302" width="180" height="12" rx="2" fill="#f1f5f9"/>
+<rect x="206" y="302" width="116" height="12" rx="2" fill="#8e24aa"/>
+<text x="327" y="312" font-family="system-ui, sans-serif" font-size="9.3" font-weight="700" fill="#334155">4.59% (307 / 6,694)</text>
+<text x="34" y="340" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">A Leiden vs CT26 (BALB/c)</text>
+<rect x="206" y="330" width="180" height="12" rx="2" fill="#f1f5f9"/>
+<rect x="206" y="330" width="178" height="12" rx="2" fill="#b91c1c"/>
+<line x1="342" y1="328" x2="348" y2="344" stroke="#ffffff" stroke-width="2.5"/>
+<line x1="348" y1="328" x2="354" y2="344" stroke="#ffffff" stroke-width="2.5"/>
+<text x="212" y="340" font-family="system-ui, sans-serif" font-size="9.3" font-weight="700" fill="#ffffff">26.14% (4,059 / 15,529)</text>
+<rect x="34" y="362" width="392" height="70" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="44" y="379" font-family="system-ui, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">LOH &amp; Focaloop Falsification Checks</text>
+<text x="44" y="395" font-family="system-ui, sans-serif" font-size="9.3" fill="#334155">• 19.0 / 19 autosomes retain ≥2 hets in all 5 groups (rules out LOH).</text>
+<text x="44" y="409" font-family="system-ui, sans-serif" font-size="9.3" fill="#334155">• Warm archive F_ST (0 new bytes): A vs B 0.077 · A vs T4 0.096 · B vs T4 0.111</text>
+<text x="44" y="423" font-family="system-ui, sans-serif" font-size="9.3" fill="#334155">• All three F_ST contrasts reach p = 0.005 across 32,364–72,869 sites.</text>
+<rect x="452" y="64" width="288" height="382" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="464" y="84" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2c3e50">B. BUSHWHACKER MDL Clonal Graph</text>
+<text x="464" y="101" font-family="system-ui, sans-serif" font-size="9.8" fill="#475569">22 taxa × 600 somatic sites · 0.0234 s runtime</text>
+<rect x="464" y="110" width="264" height="34" rx="4" fill="#eef6ff" stroke="#bfdbfe"/>
+<text x="472" y="125" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#1e3a8a">Star MDL 3718.9 → Network 2000.5 nats</text>
+<text x="472" y="138" font-family="system-ui, sans-serif" font-size="9.2" fill="#1e40af">53.79% of star · 6/19 splits · 2 hubs · 1 shunt</text>
+<circle cx="496" cy="288" r="6.5" fill="#334155"/>
+<text x="464" y="308" font-family="system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#334155">Polytomy Hub</text>
+<text x="464" y="320" font-family="system-ui, sans-serif" font-size="8.5" fill="#64748b">(unrelated roots)</text>
+<path d="M 501 283 L 548 184 L 584 184" stroke="#1565c0" stroke-width="2.5" fill="none"/>
+<text x="515" y="230" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#1565c0" transform="rotate(-63 515 230)">219 synap. (P=1.0)</text>
+<rect x="584" y="156" width="144" height="56" rx="4" fill="#eff6ff" stroke="#1565c0"/>
+<text x="592" y="172" font-family="system-ui, sans-serif" font-size="10.2" font-weight="700" fill="#1565c0">Group A Clade</text>
+<text x="592" y="186" font-family="system-ui, sans-serif" font-size="9" fill="#334155">Leiden + Zhong + AMS</text>
+<text x="592" y="199" font-family="system-ui, sans-serif" font-size="9" fill="#334155">↳ sister: Kerafast WXS</text>
+<path d="M 502 286 L 584 246" stroke="#d84315" stroke-width="2.5" fill="none"/>
+<text x="518" y="271" font-family="system-ui, sans-serif" font-size="8.2" font-weight="700" fill="#d84315" transform="rotate(-26 518 271)">31 synap. (P=1.0)</text>
+<rect x="584" y="222" width="144" height="44" rx="4" fill="#fff7ed" stroke="#d84315"/>
+<text x="592" y="239" font-family="system-ui, sans-serif" font-size="10.2" font-weight="700" fill="#d84315">Group B + MCA-205</text>
+<text x="592" y="254" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">B1–B3 + CTRL_MCA205</text>
+<path d="M 503 289 L 584 295" stroke="#8e24aa" stroke-width="2" fill="none"/>
+<rect x="584" y="274" width="144" height="44" rx="4" fill="#faf5ff" stroke="#8e24aa"/>
+<text x="592" y="291" font-family="system-ui, sans-serif" font-size="10.2" font-weight="700" fill="#8e24aa">Group D ↔ MCA/1956</text>
+<text x="592" y="306" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">Shunt +5.54 nats (99.6%)</text>
+<path d="M 501 292 L 584 344" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="4,2" fill="none"/>
+<rect x="584" y="326" width="144" height="36" rx="4" fill="#f0fdf4" stroke="#2e7d32"/>
+<text x="592" y="342" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#2e7d32">Tumor 4 (S1 &amp; S2)</text>
+<text x="592" y="354" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">Independent root at hub</text>
+<path d="M 498 294 L 584 388" stroke="#00838f" stroke-width="1.8" stroke-dasharray="4,2" fill="none"/>
+<rect x="584" y="370" width="144" height="36" rx="4" fill="#ecfeff" stroke="#00838f"/>
+<text x="592" y="386" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#00838f">Group C &amp; CT26</text>
+<text x="592" y="398" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">Separate roots · no bridge</text>
+<text x="464" y="428" font-family="system-ui, sans-serif" font-size="9" fill="#475569">Germline shunt: A_Leiden WXS↔RNA (+2.06 nats).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Pairwise germline discordance, LOH falsification, and BUSHWHACKER MDL network.</strong> Panel A contrasts intra-Group A drift against multi-mouse substrain splits, CT26 swaps, and Focaloop F_ST checks. Panel B summarizes 22-taxon BUSHWHACKER somatic compression and its certified shunt.
+            </figcaption>
+        </figure>
+
+        <p>
+            Group A Leiden and Group B differ at 4.04% of comparable germline sites (400 of 9,892). Group A and Group D differ at 4.59% (307 of 6,694). That split matches C57BL/6N versus C57BL/6J: Group D carries the C57BL/6J <em>Nnt</em> deletion, whereas Group A keeps intact <em>Nnt</em> and <em>Crb1</em> variation. Group A and Tumor 4 differ at 3.83% (435 of 11,353), whereas two Tumor 4 studies from 2021 and 2026 differ by just 1.24%. Outright CT26 swaps diverge by 26.14% (4,059 of 15,529), matching their BALB/c origin.
+        </p>
+        <p>
+            Second, genome-wide LOH did not erase founding mutations across these lines. Every single one of the five MC38 clusters retains heterozygous variants across all 19.0 of 19 mouse autosomes. Coding mutation burdens also stay moderate (65.5 to 199.4 SNVs per megabase). That rate is far too low to erase 99.86% of shared trunk mutations.
+        </p>
+        <p>
+            Third, <strong>BUSHWHACKER</strong> inferred a discrete minimum-description-length graph across 22 taxa and 600 somatic sites in 0.0234 seconds. It compresses the star tree from 3,718.9 nats down to a 2,000.5-nat network (53.79% of star length). Group A forms a 100%-supported clade of 219 synapomorphies. Group B clusters tightly with MCA-205 (31 synapomorphies). Group D connects to MCA/1956 through a certified three-site interval shunt (+5.54 nats, 99.6% support). Tumor 4, Group C, and CT26 attach separately at the polytomy hub with zero shared trunk. Warm <strong>Focaloop</strong> state-archive queries (streaming zero new bytes) confirm deep differentiation across Group A versus B (F_ST = 0.0769, 72,811 sites), Group A versus Tumor 4 (0.0964), and Group B versus Tumor 4 (0.1109), each at p = 0.005.
+        </p>
+
+        <h2>4. Carcinogen Footprints Split Methylcholanthrene Sarcomas From True Colon Carcinomas</h2>
+        <p>
+            Chemical carcinogens leave unmistakable scars on tumor DNA. Methylcholanthrene (MCA), used historically to induce fibrosarcomas like MCA-205 and MCA/1956, forms bulky guanine adducts. Transcription-coupled repair preferentially clears lesions on the transcribed strand. That creates heavy <code>C&gt;A</code> enrichment and a sharp <code>G&gt;T</code> excess on the coding strand. By contrast, colon alkylating agents (DMH and NMU) and mismatch-repair defects produce overwhelming <code>C&gt;T</code> transitions with no <code>G&gt;T</code> strand bias.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="6-class mutational spectra, transcriptional strand bias, and 96-trinucleotide cosine similarity">
+<rect width="760" height="470" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="30" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#1a2b44">Figure 3. Carcinogen Spectra, Transcriptional Strand Bias &amp; 96-Trinucleotide Match</text>
+<text x="24" y="49" font-family="system-ui, sans-serif" font-size="11" fill="#4a5568">Left: Groups A–C show bulky-adduct C&gt;A (34–51%); Tumor 4, CT26 &amp; CMT-93 show 65–81% C&gt;T alkylation/MMR spectra.</text>
+<rect x="20" y="64" width="390" height="386" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="34" y="84" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2c3e50">A. 6-Class Somatic Mutation Spectrum (%)</text>
+<rect x="34" y="94" width="10" height="10" rx="2" fill="#d84315"/>
+<text x="48" y="103" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155">C&gt;A</text>
+<rect x="92" y="94" width="10" height="10" rx="2" fill="#f59e0b"/>
+<text x="106" y="103" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155">C&gt;G</text>
+<rect x="150" y="94" width="10" height="10" rx="2" fill="#1565c0"/>
+<text x="164" y="103" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155">C&gt;T</text>
+<rect x="208" y="94" width="10" height="10" rx="2" fill="#8e24aa"/>
+<text x="222" y="103" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155">T&gt;A</text>
+<rect x="266" y="94" width="10" height="10" rx="2" fill="#10b981"/>
+<text x="280" y="103" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155">T&gt;C</text>
+<rect x="324" y="94" width="10" height="10" rx="2" fill="#64748b"/>
+<text x="338" y="103" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155">T&gt;G</text>
+<text x="34" y="132" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">Group A Leiden (n=2,858)</text>
+<rect x="202.0" y="122" width="99.4" height="15" fill="#d84315"/>
+<text x="251.7" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#ffffff">51%</text>
+<rect x="301.4" y="122" width="26.8" height="15" fill="#f59e0b"/>
+<rect x="328.1" y="122" width="28.2" height="15" fill="#1565c0"/>
+<rect x="356.4" y="122" width="22.2" height="15" fill="#8e24aa"/>
+<rect x="378.6" y="122" width="7.5" height="15" fill="#10b981"/>
+<rect x="386.1" y="122" width="9.9" height="15" fill="#64748b"/>
+<text x="34" y="146" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">G&gt;T=939 vs C&gt;A=525 (1.79×)</text>
+<text x="34" y="172" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">Group A Kerafast (n=1,152)</text>
+<rect x="202.0" y="162" width="66.2" height="15" fill="#d84315"/>
+<text x="235.1" y="173" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#ffffff">34%</text>
+<rect x="268.2" y="162" width="26.1" height="15" fill="#f59e0b"/>
+<rect x="294.3" y="162" width="32.8" height="15" fill="#1565c0"/>
+<rect x="327.1" y="162" width="18.7" height="15" fill="#8e24aa"/>
+<rect x="345.8" y="162" width="18.7" height="15" fill="#10b981"/>
+<rect x="364.5" y="162" width="31.5" height="15" fill="#64748b"/>
+<text x="34" y="186" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">G&gt;T=253 vs C&gt;A=140 (1.81×)</text>
+<text x="34" y="212" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">Group B MCA-205 (n=2,034)</text>
+<rect x="202.0" y="202" width="96.0" height="15" fill="#d84315"/>
+<text x="250.0" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#ffffff">49%</text>
+<rect x="298.0" y="202" width="22.2" height="15" fill="#f59e0b"/>
+<rect x="320.2" y="202" width="26.9" height="15" fill="#1565c0"/>
+<rect x="347.1" y="202" width="14.4" height="15" fill="#8e24aa"/>
+<rect x="361.5" y="202" width="4.7" height="15" fill="#10b981"/>
+<rect x="366.1" y="202" width="29.9" height="15" fill="#64748b"/>
+<text x="34" y="226" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">G&gt;T=798 vs C&gt;A=208 (3.84×)</text>
+<text x="34" y="252" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">Group C Kras G13R (n=488)</text>
+<rect x="202.0" y="242" width="96.2" height="15" fill="#d84315"/>
+<text x="250.1" y="253" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#ffffff">50%</text>
+<rect x="298.2" y="242" width="28.6" height="15" fill="#f59e0b"/>
+<rect x="326.8" y="242" width="31.0" height="15" fill="#1565c0"/>
+<rect x="357.8" y="242" width="13.9" height="15" fill="#8e24aa"/>
+<rect x="371.7" y="242" width="13.1" height="15" fill="#10b981"/>
+<rect x="384.8" y="242" width="11.1" height="15" fill="#64748b"/>
+<text x="34" y="266" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">G&gt;T=215 vs C&gt;A=27 (7.96×)</text>
+<text x="34" y="292" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">CTRL MCA Sarcoma (n=2,784)</text>
+<rect x="202.0" y="282" width="43.2" height="15" fill="#d84315"/>
+<text x="223.6" y="293" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#ffffff">22%</text>
+<rect x="245.2" y="282" width="13.7" height="15" fill="#f59e0b"/>
+<rect x="258.9" y="282" width="26.0" height="15" fill="#1565c0"/>
+<rect x="284.9" y="282" width="11.5" height="15" fill="#8e24aa"/>
+<rect x="296.4" y="282" width="12.5" height="15" fill="#10b981"/>
+<rect x="308.9" y="282" width="87.1" height="15" fill="#64748b"/>
+<text x="352.5" y="293" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#ffffff">45%</text>
+<text x="34" y="306" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">G&gt;T=520 vs C&gt;A=100 (5.20×)</text>
+<text x="34" y="332" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">Tumor 4 Colon (n=2,675)</text>
+<rect x="202.0" y="322" width="10.7" height="15" fill="#d84315"/>
+<rect x="212.7" y="322" width="9.6" height="15" fill="#f59e0b"/>
+<rect x="222.4" y="322" width="156.8" height="15" fill="#1565c0"/>
+<text x="300.8" y="333" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#ffffff">81%</text>
+<rect x="379.2" y="322" width="1.8" height="15" fill="#8e24aa"/>
+<rect x="381.0" y="322" width="8.7" height="15" fill="#10b981"/>
+<rect x="389.7" y="322" width="6.3" height="15" fill="#64748b"/>
+<text x="34" y="346" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">G&gt;T=59 vs C&gt;A=89 (0.66×)</text>
+<text x="34" y="372" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">CTRL CT26 NMU (n=1,730)</text>
+<rect x="202.0" y="362" width="9.1" height="15" fill="#d84315"/>
+<rect x="211.1" y="362" width="11.0" height="15" fill="#f59e0b"/>
+<rect x="222.1" y="362" width="126.8" height="15" fill="#1565c0"/>
+<text x="285.5" y="373" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#ffffff">65%</text>
+<rect x="348.9" y="362" width="6.9" height="15" fill="#8e24aa"/>
+<rect x="355.8" y="362" width="24.0" height="15" fill="#10b981"/>
+<rect x="379.8" y="362" width="16.1" height="15" fill="#64748b"/>
+<text x="34" y="386" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">G&gt;T=40 vs C&gt;A=41 (0.98×)</text>
+<text x="34" y="412" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">CTRL CMT-93 Rectal (n=105)</text>
+<rect x="202.0" y="402" width="9.2" height="15" fill="#d84315"/>
+<rect x="211.2" y="402" width="7.4" height="15" fill="#f59e0b"/>
+<rect x="218.6" y="402" width="140.4" height="15" fill="#1565c0"/>
+<text x="288.8" y="413" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#ffffff">72%</text>
+<rect x="359.0" y="402" width="1.8" height="15" fill="#8e24aa"/>
+<rect x="360.9" y="402" width="22.2" height="15" fill="#10b981"/>
+<rect x="383.1" y="402" width="12.9" height="15" fill="#64748b"/>
+<text x="34" y="426" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">G&gt;T=0 vs C&gt;A=5 (0.00×)</text>
+<rect x="422" y="64" width="318" height="190" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="436" y="84" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2c3e50">B. 5′→3′ Coding-Strand G&gt;T / C&gt;A Bias</text>
+<line x1="572" y1="98" x2="572" y2="236" stroke="#94a3b8" stroke-dasharray="3,3"/>
+<text x="572" y="247" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">1.0× (unbiased)</text>
+<text x="436" y="113" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Group C (Kras G13R)</text>
+<rect x="562" y="103" width="76" height="12" rx="2" fill="#00838f"/>
+<text x="643" y="113" font-family="system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#334155">7.96× (p=2.6e-12)</text>
+<text x="436" y="135" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">CTRL MCA Sarcoma</text>
+<rect x="562" y="125" width="50" height="12" rx="2" fill="#64748b"/>
+<text x="617" y="135" font-family="system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#334155">5.20× (p=2.7e-12)</text>
+<text x="436" y="157" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Group B (MCA-205)</text>
+<rect x="562" y="147" width="37" height="12" rx="2" fill="#d84315"/>
+<text x="604" y="157" font-family="system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#334155">3.84× (p=5.6e-77)</text>
+<text x="436" y="179" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Group A (Kerafast)</text>
+<rect x="562" y="169" width="17" height="12" rx="2" fill="#0284c7"/>
+<text x="584" y="179" font-family="system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#334155">1.81× (p=1.3e-08)</text>
+<text x="436" y="201" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Group A (Leiden)</text>
+<rect x="562" y="191" width="17" height="12" rx="2" fill="#1565c0"/>
+<text x="584" y="201" font-family="system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#334155">1.79× (p=3.7e-27)</text>
+<text x="436" y="223" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Tumor 4 (Colon)</text>
+<rect x="562" y="213" width="6" height="12" rx="2" fill="#2e7d32"/>
+<text x="573" y="223" font-family="system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#334155">0.66× (no G&gt;T bias)</text>
+<rect x="422" y="266" width="318" height="184" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="436" y="286" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2c3e50">C. 96-Trinucleotide Cosine Similarity</text>
+<text x="575" y="304" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155">MCA</text>
+<text x="619" y="304" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155">CT26</text>
+<text x="663" y="304" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155">CMT93</text>
+<text x="707" y="304" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155">CC531</text>
+<text x="436" y="324" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Group A Leiden</text>
+<rect x="556" y="311" width="39" height="17" rx="3" fill="#93c5fd"/>
+<text x="575.5" y="323" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">0.54</text>
+<rect x="600" y="311" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="619.5" y="323" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.30</text>
+<rect x="644" y="311" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="663.5" y="323" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.25</text>
+<rect x="688" y="311" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="707.5" y="323" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.27</text>
+<text x="436" y="345" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Group A Kerafast</text>
+<rect x="556" y="332" width="39" height="17" rx="3" fill="#1d4ed8"/>
+<text x="575.5" y="344" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">0.72</text>
+<rect x="600" y="332" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="619.5" y="344" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.44</text>
+<rect x="644" y="332" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="663.5" y="344" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.34</text>
+<rect x="688" y="332" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="707.5" y="344" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.38</text>
+<text x="436" y="366" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Group B MCA-205</text>
+<rect x="556" y="353" width="39" height="17" rx="3" fill="#1d4ed8"/>
+<text x="575.5" y="365" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">0.69</text>
+<rect x="600" y="353" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="619.5" y="365" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.30</text>
+<rect x="644" y="353" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="663.5" y="365" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.24</text>
+<rect x="688" y="353" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="707.5" y="365" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.29</text>
+<text x="436" y="387" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Group C KrasG13R</text>
+<rect x="556" y="374" width="39" height="17" rx="3" fill="#93c5fd"/>
+<text x="575.5" y="386" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">0.54</text>
+<rect x="600" y="374" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="619.5" y="386" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.35</text>
+<rect x="644" y="374" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="663.5" y="386" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.31</text>
+<rect x="688" y="374" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="707.5" y="386" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.31</text>
+<text x="436" y="408" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Group D MCA/1956</text>
+<rect x="556" y="395" width="39" height="17" rx="3" fill="#1d4ed8"/>
+<text x="575.5" y="407" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">0.79</text>
+<rect x="600" y="395" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="619.5" y="407" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.21</text>
+<rect x="644" y="395" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="663.5" y="407" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.11</text>
+<rect x="688" y="395" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="707.5" y="407" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.28</text>
+<text x="436" y="429" font-family="system-ui, sans-serif" font-size="9.8" font-weight="600" fill="#1e293b">Tumor 4 Colon</text>
+<rect x="556" y="416" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="575.5" y="428" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.26</text>
+<rect x="600" y="416" width="39" height="17" rx="3" fill="#14532d"/>
+<text x="619.5" y="428" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">0.92</text>
+<rect x="644" y="416" width="39" height="17" rx="3" fill="#14532d"/>
+<text x="663.5" y="428" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">0.89</text>
+<rect x="688" y="416" width="39" height="17" rx="3" fill="#f1f5f9"/>
+<text x="707.5" y="428" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">0.41</text>
+<text x="436" y="443" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">Tumor 4 cosine = 0.920 vs CT26 &amp; 0.893 vs CMT-93 (vs 0.260 MCA).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | 6-class mutational spectra, 5&prime;&rarr;3&prime; coding-strand G&gt;T bias, and 96-trinucleotide matching.</strong> Groups A, B, and C match MCA sarcoma damage (34&ndash;51% C&gt;A and 1.8&ndash;8.0&times; strand bias). Tumor 4 matches colorectal controls CT26 and CMT-93 (80.8% C&gt;T).
+            </figcaption>
+        </figure>
+
+        <p>
+            Every major MC38 cluster falls cleanly onto one side of this chemical divide. Group A Leiden (51.2% <code>C&gt;A</code>, 1.79&times; bias, p = 3.68&times;10<sup>-27</sup>) and Group A Kerafast (34.1% <code>C&gt;A</code>, 1.81&times; bias) show clear guanine-adduct asymmetry. Group B (49.5% <code>C&gt;A</code>, 3.84&times; bias, p = 5.60&times;10<sup>-77</sup>) and Group C (49.6% <code>C&gt;A</code>, 7.96&times; bias) show the exact same pattern. Across all 96 trinucleotide contexts, Group B matches MCA-205 at cosine similarity 0.688 (0.720 for Kerafast, 0.793 for Group D). All four stay below 0.36 against colon controls.
+        </p>
+        <p>
+            Tumor 4 flips completely. Its reproducible somatic spectrum is 80.8% <code>C&gt;T</code> and only 5.5% <code>C&gt;A</code> (ratio 0.66&times;, with zero guanine-adduct bias). In 96-trinucleotide space, Tumor 4 hits cosine similarity 0.920 against CT26 and 0.893 against rectal carcinoma CMT-93. Against MCA-205, its cosine match drops to 0.260. Rat DMH-induced colon line CC531 also avoids the bulky-adduct <code>C&gt;A</code> signature (39.7% <code>C&gt;T</code>, 7.4% <code>C&gt;A</code>, plus 32.4% <code>T&gt;C</code> from strain divergence).
+        </p>
+
+        <h2>5. Non-Circular Tissue Identity, Immune Convergence, and WALRUS Selection Audit</h2>
+        <p>
+            To avoid circular marker selection, this audit scored every RNA-Seq run against a pre-specified panel. Eight canonical colon genes (<em>Epcam</em>, <em>Gpa33</em>, <em>Axin2</em>, <em>Cdx2</em>, <em>Krt20</em>, <em>Vil1</em>, <em>Cdh17</em>, <em>Muc2</em>) were contrasted against mesenchymal markers (<em>Col1a1</em>, <em>Col3a1</em>, <em>Col1a2</em>, <em>Vim</em>, <em>Pdgfra</em>, <em>Fn1</em>, <em>Thy1</em>, <em>Acta2</em>) and MuLV <em>p15E</em>.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Non-circular colon vs mesenchymal score, baseline IFN convergence, and WALRUS selection audit">
+<rect width="760" height="470" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="30" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#1a2b44">Figure 4. Non-Circular Tissue Identity, IFN/MHC-I Convergence &amp; WALRUS Audit</text>
+<text x="24" y="49" font-family="system-ui, sans-serif" font-size="11" fill="#4a5568">Left: Only Tumor 4 matches true colon epithelium (Epcam, Gpa33, Axin2). Right: Baseline IFN convergence &amp; 13-gene audit.</text>
+<rect x="20" y="64" width="398" height="386" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="34" y="84" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2c3e50">A. Pre-Specified Colon vs Mesenchymal Score</text>
+<rect x="162.6" y="122" width="226.7" height="250" fill="#f0fdf4" opacity="0.65"/>
+<rect x="58" y="141.6" width="82.8" height="128.0" fill="#fff7ed" opacity="0.65"/>
+<text x="64" y="138" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#9a3412">Mesenchymal / Fibrosarcoma</text>
+<text x="267.2" y="138" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#166534">Colonic Epithelial</text>
+<line x1="58" y1="372" x2="404" y2="372" stroke="#64748b"/>
+<line x1="58" y1="122" x2="58" y2="372" stroke="#64748b"/>
+<text x="230" y="396" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155">Pre-Specified Colon Score (log2 mean TPM)</text>
+<text x="36" y="248" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155" transform="rotate(-90 36 248)">Mesenchymal Score</text>
+<line x1="58.0" y1="372" x2="58.0" y2="377" stroke="#64748b"/>
+<text x="58.0" y="387" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">0</text>
+<line x1="145.2" y1="372" x2="145.2" y2="377" stroke="#64748b"/>
+<text x="145.2" y="387" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">2</text>
+<line x1="232.4" y1="372" x2="232.4" y2="377" stroke="#64748b"/>
+<text x="232.4" y="387" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">4</text>
+<line x1="319.5" y1="372" x2="319.5" y2="377" stroke="#64748b"/>
+<text x="319.5" y="387" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">6</text>
+<line x1="53" y1="353.7" x2="58" y2="353.7" stroke="#64748b"/>
+<text x="50" y="356.7" text-anchor="end" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">2</text>
+<line x1="53" y1="280.6" x2="58" y2="280.6" stroke="#64748b"/>
+<text x="50" y="283.6" text-anchor="end" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">4</text>
+<line x1="53" y1="207.4" x2="58" y2="207.4" stroke="#64748b"/>
+<text x="50" y="210.4" text-anchor="end" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">6</text>
+<line x1="53" y1="134.3" x2="58" y2="134.3" stroke="#64748b"/>
+<text x="50" y="137.3" text-anchor="end" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">8</text>
+<circle cx="363.8" cy="216.4" r="5.5" fill="#047857" stroke="#ffffff" stroke-width="1.5"/>
+<text x="353.8" y="207.4" text-anchor="end" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#047857" paint-order="stroke" stroke="#ffffff" stroke-width="3">Normal Colon</text>
+<circle cx="262.3" cy="171.8" r="5.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="253.3" y="163.8" text-anchor="end" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">Tumor 4</text>
+<circle cx="174.1" cy="312.5" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+<text x="183.1" y="316.5" text-anchor="start" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0d9488" paint-order="stroke" stroke="#ffffff" stroke-width="3">CMT-93</text>
+<circle cx="154.7" cy="189.8" r="5.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="163.7" y="185.8" text-anchor="start" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#b91c1c" paint-order="stroke" stroke="#ffffff" stroke-width="3">CT26</text>
+<circle cx="81.7" cy="230.4" r="5.5" fill="#1565c0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="85.7" y="247.4" text-anchor="end" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#1565c0" paint-order="stroke" stroke="#ffffff" stroke-width="3">Group A</text>
+<circle cx="70.9" cy="208.0" r="5.5" fill="#d84315" stroke="#ffffff" stroke-width="1.5"/>
+<text x="79.9" y="202.0" text-anchor="start" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#d84315" paint-order="stroke" stroke="#ffffff" stroke-width="3">Group B</text>
+<circle cx="100.5" cy="231.9" r="5.5" fill="#00838f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="110.5" y="234.9" text-anchor="start" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#00838f" paint-order="stroke" stroke="#ffffff" stroke-width="3">Group C</text>
+<circle cx="104.3" cy="248.3" r="5.5" fill="#8e24aa" stroke="#ffffff" stroke-width="1.5"/>
+<text x="114.3" y="253.3" text-anchor="start" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#8e24aa" paint-order="stroke" stroke="#ffffff" stroke-width="3">Group D</text>
+<circle cx="104.1" cy="221.1" r="5.5" fill="#64748b" stroke="#ffffff" stroke-width="1.5"/>
+<text x="114.1" y="215.1" text-anchor="start" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">MCA Sarcoma</text>
+<circle cx="78.2" cy="151.6" r="5.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="88.2" y="155.6" text-anchor="start" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">Fibroblast</text>
+<text x="34" y="421" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Tumor 4: Epcam=105, Gpa33=203 TPM · Groups A–C: Epcam ≤1.0 TPM.</text>
+<text x="34" y="435" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">MuLV p15E peaks in MCA (89.6) &amp; Fibroblast (70.7) vs A/B/T4 (5.2–13.4).</text>
+<rect x="430" y="64" width="310" height="196" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="444" y="84" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2c3e50">B. Why Anti-PD-1 Responses Converge</text>
+<text x="444" y="100" font-family="system-ui, sans-serif" font-size="9.8" fill="#475569">Untreated in-vivo IFN/MHC-I score (7-gene mean log2):</text>
+<text x="444" y="123" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Group B (in vivo untrt)</text>
+<rect x="572" y="113" width="113" height="12" rx="2" fill="#d84315"/>
+<text x="690" y="123" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155">7.74</text>
+<text x="444" y="143" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Tumor 4 (in vivo untrt)</text>
+<rect x="572" y="133" width="108" height="12" rx="2" fill="#16a34a"/>
+<text x="685" y="143" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155">7.40</text>
+<text x="444" y="163" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Group D (in vivo untrt)</text>
+<rect x="572" y="153" width="107" height="12" rx="2" fill="#8e24aa"/>
+<text x="684" y="163" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155">7.28</text>
+<text x="444" y="183" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Group A (in vivo untrt)</text>
+<rect x="572" y="173" width="104" height="12" rx="2" fill="#1565c0"/>
+<text x="681" y="183" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155">7.08</text>
+<text x="444" y="203" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">MCA Sarcoma (in vivo)</text>
+<rect x="572" y="193" width="104" height="12" rx="2" fill="#64748b"/>
+<text x="681" y="203" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155">7.08</text>
+<text x="444" y="223" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Normal Fibroblast</text>
+<rect x="572" y="213" width="81" height="12" rx="2" fill="#94a3b8"/>
+<text x="658" y="223" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155">5.57</text>
+<text x="444" y="243" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">C57BL/6N Control</text>
+<rect x="572" y="233" width="59" height="12" rx="2" fill="#cbd5e1"/>
+<text x="636" y="243" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#334155">4.04</text>
+<rect x="430" y="272" width="310" height="178" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="444" y="292" font-family="system-ui, sans-serif" font-size="11.8" font-weight="700" fill="#2c3e50">C. WALRUS 13-Gene Antigen-Presentation Audit</text>
+<text x="444" y="308" font-family="system-ui, sans-serif" font-size="9.6" fill="#475569">0 LoF branches across 13 genes; episodic hits in 4:</text>
+<text x="444" y="331" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#1e293b">H2-D1</text>
+<rect x="496" y="322" width="71" height="11" rx="2" fill="#b91c1c"/>
+<text x="572" y="331" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#334155">LRT 22.6 (p=7.1e-06, 7 sites)</text>
+<text x="444" y="351" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#1e293b">Jak1</text>
+<rect x="496" y="342" width="52" height="11" rx="2" fill="#b91c1c"/>
+<text x="553" y="351" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#334155">LRT 16.7 (p=1.4e-04, 6 sites)</text>
+<text x="444" y="371" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#1e293b">Erap1</text>
+<rect x="496" y="362" width="37" height="11" rx="2" fill="#b91c1c"/>
+<text x="538" y="371" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#334155">LRT 11.8 (p=0.002)</text>
+<text x="444" y="391" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#1e293b">Calr</text>
+<rect x="496" y="382" width="28" height="11" rx="2" fill="#b91c1c"/>
+<text x="529" y="391" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#334155">LRT 9.1 (p=0.006)</text>
+<text x="444" y="411" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#1e293b">H2-K1</text>
+<rect x="496" y="402" width="11" height="11" rx="2" fill="#64748b"/>
+<text x="512" y="411" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#334155">LRT 3.6 (p=0.114)</text>
+<text x="444" y="431" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#1e293b">Tap1</text>
+<rect x="496" y="422" width="3" height="11" rx="2" fill="#64748b"/>
+<text x="504" y="431" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#334155">LRT 0.1 (p=0.830)</text>
+<text x="444" y="443" font-family="system-ui, sans-serif" font-size="9" fill="#475569">B2m, Cd274, Jak2, Psmb8/9, Stat1, Tap1/2 all p = 0.83–1.00.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Pre-specified tissue deconvolution, in-vivo IFN convergence, and WALRUS 13-gene audit.</strong> Panel A places Tumor 4 in colonic epithelium alongside normal colon and CMT-93, while Groups A&ndash;D cluster with MCA sarcoma and fibroblasts. Panels B and C explain shared checkpoint responses.
+            </figcaption>
+        </figure>
+
+        <p>
+            Only Tumor 4 expresses colonic epithelium. It scores 4.69 on the colon panel (<em>Epcam</em> 105.0 TPM, <em>Gpa33</em> 202.8 TPM), bridging normal colon (7.02) and CMT-93 (2.66). By contrast, Group A (0.54), Group B (0.30), Group C (0.97), and Group D (1.06) collapse onto MCA sarcoma (1.06) and normal fibroblasts (0.46). All four groups have near-zero <em>Epcam</em> and high mesenchymal scores (4.88&ndash;5.99).
+        </p>
+        <p>
+            Why did decades of immunotherapy studies miss this tissue split? Because unrelated tumors converge on the same inflammatory baseline in vivo. Across untreated in-vivo tumors, Group A (7.09), Group B (7.74), Group D (7.28), and Tumor 4 (7.40) express nearly identical seven-gene interferon and MHC-I scores (<em>Isg15</em>, <em>Stat1</em>, <em>Cxcl9</em>, <em>B2m</em>, <em>Tap1</em>, <em>H2-K1</em>, <em>Cd274</em>). All four exceed resting fibroblasts (5.57). Inflamed tumors in immunocompetent mice respond to anti-PD-1 even when their founding tissues differ.
+        </p>
+        <p>
+            Next, <strong>WALRUS</strong> audited codon alignments across 13 antigen-presentation and interferon genes spanning Groups A&ndash;D, Tumor 4, and controls. Across all 13 genes, zero branches showed loss-of-constraint signals or recombination bridges. Core genes&mdash;including <em>B2m</em>, <em>Tap1</em>, <em>Tap2</em>, <em>Cd274</em>, <em>Jak2</em>, <em>Psmb8</em>, <em>Psmb9</em>, and <em>Stat1</em>&mdash;stayed conserved (p = 0.83&ndash;1.00). Meanwhile, <em>H2-D1</em> (p = 7.09&times;10<sup>-6</sup>, 7 sites), <em>Jak1</em> (p = 1.43&times;10<sup>-4</sup>, 6 sites), <em>Erap1</em> (p = 0.0016), and <em>Calr</em> (p = 0.0064) showed localized episodic amino-acid divergence, including <em>Jak1</em> codon 654 in Group A Leiden.
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Gene</th>
+                    <th>Codons</th>
+                    <th>Mean &omega;</th>
+                    <th>LRT</th>
+                    <th>Gene-Wide p</th>
+                    <th>Purifying Sites</th>
+                    <th>LoF Branches</th>
+                    <th>WALRUS Call</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><em>B2m</em></td><td>119</td><td>0.275</td><td>0.00</td><td>1.0000</td><td>1</td><td>0</td><td>Purifying sites</td></tr>
+                <tr><td><em>Calr</em></td><td>416</td><td>1.546</td><td>9.13</td><td>0.0064</td><td>0</td><td>0</td><td><strong>Episodic diversifying</strong></td></tr>
+                <tr><td><em>Cd274</em></td><td>290</td><td>0.087</td><td>0.00</td><td>1.0000</td><td>0</td><td>0</td><td>Stationary / conserved</td></tr>
+                <tr><td><em>Erap1</em></td><td>930</td><td>1.521</td><td>11.82</td><td>0.0016</td><td>1</td><td>0</td><td><strong>Episodic diversifying</strong></td></tr>
+                <tr><td><em>H2-D1</em></td><td>380</td><td>2.189</td><td>22.63</td><td>7.09e-06</td><td>0</td><td>0</td><td><strong>Episodic diversifying (7 sites)</strong></td></tr>
+                <tr><td><em>H2-K1</em></td><td>369</td><td>1.246</td><td>3.56</td><td>0.1142</td><td>1</td><td>0</td><td>Purifying sites</td></tr>
+                <tr><td><em>Jak1</em></td><td>1153</td><td>1.676</td><td>16.66</td><td>1.43e-04</td><td>0</td><td>0</td><td><strong>Episodic diversifying (6 sites)</strong></td></tr>
+                <tr><td><em>Jak2</em></td><td>1132</td><td>0.087</td><td>0.00</td><td>1.0000</td><td>0</td><td>0</td><td>Stationary / conserved</td></tr>
+                <tr><td><em>Psmb8</em></td><td>276</td><td>0.484</td><td>0.04</td><td>0.9148</td><td>0</td><td>0</td><td>Stationary / conserved</td></tr>
+                <tr><td><em>Psmb9</em></td><td>219</td><td>0.200</td><td>0.00</td><td>1.0000</td><td>1</td><td>0</td><td>Purifying sites</td></tr>
+                <tr><td><em>Stat1</em></td><td>755</td><td>0.484</td><td>0.08</td><td>0.8664</td><td>1</td><td>0</td><td>Purifying sites</td></tr>
+                <tr><td><em>Tap1</em></td><td>724</td><td>0.484</td><td>0.13</td><td>0.8305</td><td>1</td><td>0</td><td>Purifying sites</td></tr>
+                <tr><td><em>Tap2</em></td><td>702</td><td>0.210</td><td>0.01</td><td>0.9536</td><td>2</td><td>0</td><td>Purifying sites</td></tr>
+            </tbody>
+        </table>
+
+        <h2>6. United States Validation Cost &amp; Three-Gate Stock Authentication</h2>
+        <p>
+            Misidentified stocks carry a steep financial toll in United States academic cores and contract research organizations (CROs). A typical three-arm checkpoint or neoantigen study using 60&ndash;80 mice costs roughly $90,000&ndash;$180,000. That total covers animal housing, custom peptide or mRNA synthesis, tetramer validation, and follow-up RNA sequencing. Dosing an <em>Adpgk</em> or <em>Rpl18</em> vaccine into a Group B stock that lacks both epitopes invalidates the study. Testing colon epithelial hypotheses in sarcoma lines causes the same waste.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="United States academic and CRO syngeneic study cost comparison before and after genomic stock authentication">
+<rect width="760" height="365" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="30" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#1a2b44">Figure 5. United States Preclinical Validation Cost &amp; Three-Gate Stock Check</text>
+<text x="24" y="49" font-family="system-ui, sans-serif" font-size="11" fill="#4a5568">Upfront stock authentication cuts typical United States validation waste from $90k–$180k to $10k–$20k per study.</text>
+<rect x="20" y="64" width="385" height="282" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="34" y="84" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2c3e50">A. Typical Multi-Arm Syngeneic Study Spend ($k USD)</text>
+<text x="34" y="114" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#991b1b">Naive Unverified Workflow: $90k–$180k</text>
+<rect x="34" y="122" width="175" height="26" fill="#b91c1c"/>
+<rect x="209" y="122" width="88" height="26" fill="#dc2626"/>
+<rect x="297" y="122" width="88" height="26" fill="#ef4444"/>
+<text x="121" y="139" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">3-Arm Mice ($45–90k)</text>
+<text x="253" y="139" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">Pept. ($20–45k)</text>
+<text x="341" y="139" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">RNA ($25–45k)</text>
+<text x="34" y="180" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#166534">Authentication-Gated Pilot: $10k–$20k</text>
+<rect x="34" y="188" width="8" height="26" fill="#0d9488"/>
+<rect x="42" y="188" width="13" height="26" fill="#16a34a"/>
+<rect x="55" y="188" width="21" height="26" fill="#22c55e"/>
+<text x="84" y="205" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#166534">$1.5–3.5k SNP/RNA + $3.5–6.5k QC + $5–10k pilot</text>
+<rect x="34" y="236" width="351" height="94" rx="5" fill="#f0fdf4" stroke="#bbf7d0"/>
+<text x="46" y="256" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#14532d">Avoided Waste: $80,000–$160,000 per Study (~89%)</text>
+<text x="46" y="275" font-family="system-ui, sans-serif" font-size="9.5" fill="#1e293b">• Prevents dosing Adpgk/Rpl18 vaccines in Group B (lacks both).</text>
+<text x="46" y="291" font-family="system-ui, sans-serif" font-size="9.5" fill="#1e293b">• Prevents testing colon epithelial biology in sarcoma lines A–D.</text>
+<text x="46" y="307" font-family="system-ui, sans-serif" font-size="9.5" fill="#1e293b">• Prevents 6N vs 6J Nnt &amp; BALB/c CT26 allo-rejection confounders.</text>
+<text x="46" y="322" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Benchmarked to United States academic core &amp; CRO syngeneic pricing.</text>
+<rect x="418" y="64" width="322" height="282" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="432" y="84" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2c3e50">B. Three-Gate Authentication Protocol</text>
+<rect x="434" y="102" width="290" height="62" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="444" y="120" font-family="system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#1e40af">Gate 1: 96-Site Lineage &amp; Substrain Barcode</text>
+<text x="444" y="136" font-family="system-ui, sans-serif" font-size="9.2" fill="#334155">Distinguish A, B, C, D, Tumor 4, and CT26 swaps.</text>
+<text x="444" y="151" font-family="system-ui, sans-serif" font-size="9.2" fill="#334155">Verify host C57BL/6N (Nnt+) vs 6J (Nnt-del) match.</text>
+<path d="M 579 164 L 579 182" stroke="#64748b" stroke-width="2" fill="none"/>
+<rect x="434" y="182" width="290" height="62" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+<text x="444" y="200" font-family="system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#166534">Gate 2: Tissue Identity (16-Gene Panel)</text>
+<text x="444" y="216" font-family="system-ui, sans-serif" font-size="9.2" fill="#334155">Colon focus? Require Epcam/Gpa33+ (T4 or CMT-93).</text>
+<text x="444" y="231" font-family="system-ui, sans-serif" font-size="9.2" fill="#334155">Checkpoint screen? Document sarcoma A/B explicitly.</text>
+<path d="M 579 244 L 579 262" stroke="#64748b" stroke-width="2" fill="none"/>
+<rect x="434" y="262" width="290" height="66" rx="5" fill="#fff7ed" stroke="#fdba74"/>
+<text x="444" y="280" font-family="system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#9a3412">Gate 3: Neoantigen &amp; MHC-I Verification</text>
+<text x="444" y="296" font-family="system-ui, sans-serif" font-size="9.2" fill="#334155">Confirm exact epitopes (Adpgk Leiden vs Reps1 B)</text>
+<text x="444" y="311" font-family="system-ui, sans-serif" font-size="9.2" fill="#334155">and intact Jak1 / H2-D1 status prior to dosing.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | United States preclinical cost comparison and three-gate authentication workflow.</strong> Placing a $10k&ndash;$20k genomic and tissue check before dosing cuts typical wasted spend from $90k&ndash;$180k by roughly 89%.
+            </figcaption>
+        </figure>
+
+        <p>
+            Running a three-gate authentication check before animal dosing costs roughly $10,000&ndash;$20,000 including a focused pilot, saving $80,000&ndash;$160,000 per misidentified campaign. Gate 1 sequences a 96-site lineage and substrain barcode to separate Groups A&ndash;D, Tumor 4, and CT26 while matching host C57BL/6N versus 6J status. Gate 2 checks the 16-gene colon versus mesenchymal panel so colon biology uses true epithelial lines like Tumor 4 or CMT-93. Gate 3 confirms target neoantigens and intact <em>Jak1</em> and <em>H2-D1</em> genes before peptide synthesis begins.
+        </p>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">What Remains Open</div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">
+                Public sequence archives lack passage-zero stocks from the original 1975 C57BL/6 DMH tumor. Therefore, genomics alone cannot show which historical vial left the original colony first. Even so, the practical takeaway is unambiguous. Groups A&ndash;D behave transcriptionally like methylcholanthrene-induced fibrosarcomas, whereas Tumor 4 behaves like genuine colonic adenocarcinoma. Single-study isolates (13 runs) also merit closer inspection as new datasets arrive.
+            </p>
+        </div>
+
+        <h2>Reference &amp; Sample Ledger</h2>
+        <p>
+            Representative public accessions audited in this study are listed below with their assigned lineage, strategy, release date, and somatic coding burden.
+        </p>
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Run Accession</th>
+                    <th>BioProject</th>
+                    <th>Strategy</th>
+                    <th>Released</th>
+                    <th>Audit Assignment / Role</th>
+                    <th>Somatic SNVs</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>ERR10322283</td><td>PRJEB56522</td><td>WXS</td><td>2023-03-01</td><td>Group A (Leiden reference WXS)</td><td>2389</td></tr>
+                <tr><td>ERR10322279</td><td>PRJEB56522</td><td>WXS</td><td>2023-03-01</td><td>Group A (Kerafast reference WXS)</td><td>7274</td></tr>
+                <tr><td>SRR15400743</td><td>PRJNA753254</td><td>WXS</td><td>2022-09-03</td><td>Group A (AMS WXS)</td><td>1584</td></tr>
+                <tr><td>SRR8209100</td><td>PRJNA506146</td><td>WXS</td><td>2019-12-24</td><td>Group A (Zhong 2020 WXS)</td><td>1835</td></tr>
+                <tr><td>SRR11171673</td><td>PRJNA608453</td><td>RNA-Seq</td><td>2020-02-26</td><td>Group B (MCA-205-like)</td><td>1055</td></tr>
+                <tr><td>SRR17023495</td><td>PRJNA783079</td><td>RNA-Seq</td><td>2022-12-15</td><td>Group B (MCA-205-like, Kras G12C)</td><td>2963</td></tr>
+                <tr><td>SRR30997356</td><td>PRJNA1173102</td><td>RNA-Seq</td><td>2025-01-29</td><td>Group B (2024 cohort)</td><td>2448</td></tr>
+                <tr><td>SRR13061461</td><td>PRJNA678452</td><td>RNA-Seq</td><td>2021-03-01</td><td>Group C (Kras G13R / Trp53 V170L)</td><td>437</td></tr>
+                <tr><td>SRR18771629</td><td>PRJNA827172</td><td>RNA-Seq</td><td>2022-08-11</td><td>Group C (Kras G13R / Trp53 V170L)</td><td>1342</td></tr>
+                <tr><td>SRR11917576</td><td>PRJNA637036</td><td>RNA-Seq</td><td>2020-08-15</td><td>Group D (MCA/1956-matched MC38)</td><td>1656</td></tr>
+                <tr><td>SRR12422819</td><td>PRJNA656253</td><td>RNA-Seq</td><td>2021-09-22</td><td>Group D (MCA/1956-like, 6J Nnt-del)</td><td>527</td></tr>
+                <tr><td>SRR13594946</td><td>PRJNA698537</td><td>RNA-Seq</td><td>2021-02-03</td><td>Tumor 4 (2021 BioProject PRJNA698537)</td><td>2224</td></tr>
+                <tr><td>SRR36390742</td><td>PRJNA1378553</td><td>RNA-Seq</td><td>2026-05-06</td><td>Tumor 4 (2026 BioProject PRJNA1378553)</td><td>3783</td></tr>
+                <tr><td>SRR11602090</td><td>PRJNA627790</td><td>RNA-Seq</td><td>2021-05-04</td><td>CT26 Swap (BALB/c Kras G12D)</td><td>3082</td></tr>
+                <tr><td>SRR29704869</td><td>PRJNA1129022</td><td>RNA-Seq</td><td>2025-08-01</td><td>CT26 Swap (BALB/c Kras G12D)</td><td>3808</td></tr>
+                <tr><td>DRR999828</td><td>PRJDB41227</td><td>WXS</td><td>2026-06-02</td><td>Other Single Study (Hras G12S)</td><td>5176</td></tr>
+                <tr><td>SRR23694011</td><td>PRJNA940677</td><td>RNA-Seq</td><td>2023-03-05</td><td>Control: Rat DMH colon CC531</td><td>&mdash;</td></tr>
+                <tr><td>SRR15738869</td><td>PRJNA761355</td><td>RNA-Seq</td><td>2021-09-11</td><td>Control: Mouse MCA-205 sarcoma</td><td>&mdash;</td></tr>
+                <tr><td>SRR8209108</td><td>PRJNA506146</td><td>WXS</td><td>2019-12-24</td><td>Control: Mouse CT26 WXS</td><td>&mdash;</td></tr>
+            </tbody>
+        </table>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Scorecard Hub</a>
+            <a href="https://conjectures.claude.com/genome-gazing/290" target="_blank" rel="noopener" class="link-pill">Original Conjecture #290</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics audit of Claude Conjecture #290 &middot; Tools: Focaloop, SQUINT, SQUINT search, BUSHWHACKER, WALRUS, HyPhy 3, NCBI SRA, Logan v1.2, ENA.
+        </div>
+    </footer>
+</body>
+
+</html>
