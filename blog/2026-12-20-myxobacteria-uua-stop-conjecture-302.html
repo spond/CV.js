@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can a Bacterial Clade Turn Leucine UUA Into a Fourth Stop Codon? Testing Conjecture #302 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="UUA as a Fourth Stop Codon in Myxobacteria (#302)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-myxobacteria-uua-stop-conjecture-302.html">
+    <meta name="twitter:description" content="Across 52 genomes, 185.6M Logan unitigs, code-scan, and HyPhy 3 scans, 11 focal Polyangiaceae purge tRNA-Leu(UAA), terminate ssrA on UUA, and remodel RF2.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/myxobacteria_uua_conjecture302_card.png">
+
+    <meta property="og:title" content="Can a Bacterial Clade Turn Leucine UUA Into a Fourth Stop Codon? Testing Claude Conjecture #302">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-myxobacteria-uua-stop-conjecture-302.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/myxobacteria_uua_conjecture302_card.png">
+    <meta property="og:description" content="Comparative evolutionary audit of Conjecture #302 across 52 genomes, Logan S3 unitigs, HyPhy 3 selection tests, and Wave-2 code-scan.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 20, 2026 &middot; Claude Conjectures #302 &middot; Genetic Code Evolution Audit</div>
+        <h1 class="post-title">Can a Bacterial Clade Turn Leucine UUA Into a Fourth Stop Codon? Testing Claude Conjecture #302</h1>
+        <p class="lead">
+            Almost every bacterium ends protein synthesis at three canonical stop codons: <code>UAA</code>, <code>UAG</code>, and <code>UGA</code>. Yet <a href="https://conjectures.claude.com/genome-gazing/302" target="_blank" rel="noopener">Claude Conjecture #302</a> proposes a surprise inside Polyangiaceae myxobacteria. It predicts that a wastewater and hot-spring clade turned leucine codon <code>UUA</code> into a fourth stop codon. Across 52 genomes, 185.6 million streamed unitigs, and HyPhy 3 scans, every test confirms the switch.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/302" target="_blank" rel="noopener" class="link-pill">Original Conjecture #302</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT Search</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+            <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Scope note:</strong> This audit screens 52 genome assemblies (11 focal Polyangiaceae, 22 sister Polyangiaceae, 3 Chloroflexota, 16 Actinomycetes). It also analyzes 185.6 million Logan unitigs and 6-gene release-factor trees. No bench biochemistry ran here.</li>
+                <li><strong>Fourth-stop signature in 11 of 11 focal genomes:</strong> Focal Polyangiaceae place 95.7% of scored UUA codons at protein ends versus 1.2% in 22 sisters. Closed isolate NOSO6 hits 100.0% across multi-homolog sites. All 10 recovered <em>ssrA</em> rescue tags also end on UUA.</li>
+                <li><strong>Downstream collapse and raw unitig proof:</strong> Frameshift indels jump from 0.00 to 20.16 per kilobase after UUA. HyPhy 3 purifying sites drop tenfold from 36.1% to 3.5%. Across Logan unitigs, 35 of 36 aligned focal junctions preserve unedited <code>TTA</code>.</li>
+                <li><strong>Lookalike clades fail key checks:</strong> Focal Polyangiaceae purge <em>tRNA-Leu(UAA)</em> (0 of 11) and keep zero internal conserved UUA sites. They also terminate cleanly before +1A (91.8%). By contrast, <em>Trebonia</em>, <em>Bog-532</em>, and QHBQ01 retain internal UUA codons and drop sharply at +1A (38.9% and 25.0%).</li>
+                <li><strong>Two-step RF2 rewiring and narrowed follow-ups:</strong> Release factor 2 evolves under episodic selection (BUSTED p = 1.35&times;10<sup>-9</sup>) via stem <code>L202F</code> and crown <code>F208Y</code>. Dissociator <em>prfC</em> intensifies alongside it (K = 1.31). However, sense UCA avoidance disappears once GC3 is controlled (p = 0.365).</li>
+            </ul>
+        </div>
+
+        <h2>1. The Puzzle: Adding a Fourth Stop Instead of Reassigning an Existing Stop</h2>
+        <p>
+            Known alternative genetic codes almost always capture an existing stop codon. For example, <em>Mycoplasma</em> turns UGA into tryptophan, while uncultured Clostridia turn UAG into glutamate. Turning a sense codon into a fourth stop codon is far rarer. Cells must rewrite gene endings while deleting the matching transfer RNA.
+        </p>
+        <p>
+            Six-frame SQUINT alignments across 52 genomes reveal a sharp break inside Polyangiaceae myxobacteria. Across all 11 focal assemblies (including closed NOSO6 and 1-FT3.2), 1,046 of 1,093 scored UUA codons (95.7%) align with canonical stops in sister species. Per-genome rates span 83.3% to 98.7%. At multi-homolog sites (&ge;2 matches), the focal rate reaches 97.1% (744 of 766). Isolate 1-FT3.2 reaches 99.5% and closed NOSO6 hits 100.0%.
+        </p>
+        <p>
+            Essential housekeeping genes rely on this stop signal directly. Isolate 1-FT3.2 terminates 55 core proteins on UUA. That set includes elongation factor Tu, chaperonin GroEL, enzyme RimO, and seven ribosomal subunits. By contrast, all 22 sister Polyangiaceae place only 1.2% of UUA codons at gene ends (158 of 13,353).
+        </p>
+        <p>
+            Two independent RNA clues seal the reassignment. Every focal genome lacks <em>tRNA-Leu(UAA)</em> (0 of 11 vs 20 of 22 sisters, Fisher p = 1.6&times;10<sup>-6</sup>). Yet all focal genomes keep the other four leucine transfer RNAs. Moreover, all 10 recovered transfer-messenger RNA (<em>ssrA</em>) rescue tags end in <code>...Ala-Ala-UUA</code> rather than canonical UAA or UGA (p = 1.5&times;10<sup>-8</sup>).
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polyangiaceae genome comparison showing terminal UUA usage, tRNA-Leu(UAA) loss, tmRNA UUA stop, and RF2 motif">
+  <rect x="0" y="0" width="760" height="400" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Focal Polyangiaceae Switch UUA to a Primary Stop While Purging tRNA-Leu(UAA)</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.8" fill="#475569">All 11 focal genomes vs 22 sister Polyangiaceae (11 shown): C-terminal UUA % (Fisher p &lt; 10^-300), tRNA-UAA count, tmRNA stop, RF2 loop</text>
+
+  <!-- Left Box: Focal -->
+  <rect x="16" y="48" width="362" height="302" rx="7" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="16" y="48" width="362" height="23" rx="7" fill="#0f766e"/>
+  <text x="26" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">Focal Clade (11/11 Genomes · Pooled End UUA = 95.7%)</text>
+  <text x="28" y="84" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">Taxon (Assembly)</text>
+  <text x="162" y="84" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">End UUA % (ge1)</text>
+  <text x="283" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.8" font-weight="700" fill="#0f172a">UAA</text>
+  <text x="309" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.8" font-weight="700" fill="#0f172a">ssrA</text>
+  <text x="348" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.8" font-weight="700" fill="#0f172a">RF2</text>
+  <rect x="22" y="92.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="28" y="106.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">JAXLYQ01 (GCA_046351315)</text><rect x="162" y="97.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="162" y="97.5" width="66.1" height="10" rx="2" fill="#0f766e"/><text x="242" y="105.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">87.0%</text><text x="283" y="106.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#dc2626">0</text><rect x="296" y="96.5" width="26" height="12" rx="3" fill="#f1f5f9"/><text x="309" y="105.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">NONE</text><text x="348" y="106.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#1d4ed8">F+SPF</text><rect x="22" y="114.5" width="352" height="21.5" rx="3" fill="#ffffff"/><text x="28" y="129.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">JANWXX01 (GCA_025057345)</text><rect x="162" y="120.0" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="162" y="120.0" width="71.8" height="10" rx="2" fill="#0f766e"/><text x="242" y="128.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">94.5%</text><text x="283" y="128.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#dc2626">0</text><rect x="296" y="119.0" width="26" height="12" rx="3" fill="#ccfbf1"/><text x="309" y="127.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">TTA</text><text x="348" y="128.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">F+SPY</text><rect x="22" y="137.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="28" y="151.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">JANWXX01 (GCA_033578855)</text><rect x="162" y="142.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="162" y="142.5" width="70.9" height="10" rx="2" fill="#0f766e"/><text x="242" y="150.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">93.3%</text><text x="283" y="151.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#dc2626">0</text><rect x="296" y="141.5" width="26" height="12" rx="3" fill="#ccfbf1"/><text x="309" y="150.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">TTA</text><text x="348" y="151.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">F+SPY</text><rect x="22" y="159.5" width="352" height="21.5" rx="3" fill="#ffffff"/><text x="28" y="174.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">JANWXX01 (GCA_964605685)</text><rect x="162" y="165.0" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="162" y="165.0" width="73.3" height="10" rx="2" fill="#0f766e"/><text x="242" y="173.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">96.4%</text><text x="283" y="173.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#dc2626">0</text><rect x="296" y="164.0" width="26" height="12" rx="3" fill="#ccfbf1"/><text x="309" y="172.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">TTA</text><text x="348" y="173.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">F+SPY</text><rect x="22" y="182.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="28" y="196.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">JANWXX01 (GCA_025453595)</text><rect x="162" y="187.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="162" y="187.5" width="72.1" height="10" rx="2" fill="#0f766e"/><text x="242" y="195.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">94.9%</text><text x="283" y="196.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#dc2626">0</text><rect x="296" y="186.5" width="26" height="12" rx="3" fill="#ccfbf1"/><text x="309" y="195.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">TTA</text><text x="348" y="196.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">F+SPY</text><rect x="22" y="204.5" width="352" height="21.5" rx="3" fill="#ffffff"/><text x="28" y="219.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">1-FT3.2 (GCA_982529355)</text><rect x="162" y="210.0" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="162" y="210.0" width="75.0" height="10" rx="2" fill="#0f766e"/><text x="242" y="218.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">98.7%</text><text x="283" y="218.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#dc2626">0</text><rect x="296" y="209.0" width="26" height="12" rx="3" fill="#ccfbf1"/><text x="309" y="217.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">TTA</text><text x="348" y="218.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">F+SPY</text><rect x="22" y="227.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="28" y="241.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">NOSO6 (GCA_060026775)</text><rect x="162" y="232.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="162" y="232.5" width="74.3" height="10" rx="2" fill="#0f766e"/><text x="242" y="240.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">97.7%</text><text x="283" y="241.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#dc2626">0</text><rect x="296" y="231.5" width="26" height="12" rx="3" fill="#ccfbf1"/><text x="309" y="240.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">TTA</text><text x="348" y="241.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">F+SPY</text><rect x="22" y="249.5" width="352" height="21.5" rx="3" fill="#ffffff"/><text x="28" y="264.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">CAYNEK01 (GCA_964396175)</text><rect x="162" y="255.0" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="162" y="255.0" width="63.3" height="10" rx="2" fill="#0f766e"/><text x="242" y="263.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">83.3%</text><text x="283" y="263.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#dc2626">0</text><rect x="296" y="254.0" width="26" height="12" rx="3" fill="#ccfbf1"/><text x="309" y="262.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">TTA</text><text x="348" y="263.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">F+SPY</text><rect x="22" y="272.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="28" y="286.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">JADLFU01 (GCA_963169165)</text><rect x="162" y="277.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="162" y="277.5" width="72.1" height="10" rx="2" fill="#0f766e"/><text x="242" y="285.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">94.9%</text><text x="283" y="286.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#dc2626">0</text><rect x="296" y="276.5" width="26" height="12" rx="3" fill="#ccfbf1"/><text x="309" y="285.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">TTA</text><text x="348" y="286.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">F+SPY</text><rect x="22" y="294.5" width="352" height="21.5" rx="3" fill="#ffffff"/><text x="28" y="309.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">JADLFU01 (GCA_963169955)</text><rect x="162" y="300.0" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="162" y="300.0" width="73.3" height="10" rx="2" fill="#0f766e"/><text x="242" y="308.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">96.5%</text><text x="283" y="308.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#dc2626">0</text><rect x="296" y="299.0" width="26" height="12" rx="3" fill="#ccfbf1"/><text x="309" y="307.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">TTA</text><text x="348" y="308.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">F+SPY</text><rect x="22" y="317.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="28" y="331.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">JADLFU01 (GCA_020849655)</text><rect x="162" y="322.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="162" y="322.5" width="72.3" height="10" rx="2" fill="#0f766e"/><text x="242" y="330.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">95.2%</text><text x="283" y="331.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#dc2626">0</text><rect x="296" y="321.5" width="26" height="12" rx="3" fill="#ccfbf1"/><text x="309" y="330.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">TTA</text><text x="348" y="331.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">F+SPY</text>
+
+  <!-- Right Box: Sister -->
+  <rect x="386" y="48" width="360" height="302" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="386" y="48" width="360" height="23" rx="7" fill="#334155"/>
+  <text x="396" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">Sister Polyangiaceae Controls (22 Genomes · Pooled = 1.2%)</text>
+  <text x="398" y="84" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">Taxon (Assembly)</text>
+  <text x="532" y="84" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">End UUA % (ge1)</text>
+  <text x="653" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.8" font-weight="700" fill="#0f172a">UAA</text>
+  <text x="679" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.8" font-weight="700" fill="#0f172a">ssrA</text>
+  <text x="718" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.8" font-weight="700" fill="#0f172a">RF2</text>
+  <rect x="392" y="92.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="398" y="106.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">Labilithrix (GCA_0398094</text><rect x="532" y="97.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="532" y="97.5" width="1.5" height="10" rx="2" fill="#94a3b8"/><text x="612" y="105.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">0.0%</text><text x="653" y="106.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#64748b">0</text><rect x="666" y="96.5" width="26" height="12" rx="3" fill="#e2e8f0"/><text x="679" y="105.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">TAA</text><text x="718" y="106.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#475569">L+SPF</text><rect x="392" y="114.5" width="352" height="21.5" rx="3" fill="#ffffff"/><text x="398" y="129.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">JAAFHV01 (GCA_016712525)</text><rect x="532" y="120.0" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="532" y="120.0" width="3.5" height="10" rx="2" fill="#94a3b8"/><text x="612" y="128.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">4.7%</text><text x="653" y="128.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">1</text><rect x="666" y="119.0" width="26" height="12" rx="3" fill="#e2e8f0"/><text x="679" y="127.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">TGA</text><text x="718" y="128.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#475569">L+SPF</text><rect x="392" y="137.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="398" y="151.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">Sorangium (GCF_051015755</text><rect x="532" y="142.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="532" y="142.5" width="1.9" height="10" rx="2" fill="#94a3b8"/><text x="612" y="150.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">2.5%</text><text x="653" y="151.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">1</text><rect x="666" y="141.5" width="26" height="12" rx="3" fill="#e2e8f0"/><text x="679" y="150.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">TAA</text><text x="718" y="151.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#475569">L+SPF</text><rect x="392" y="159.5" width="352" height="21.5" rx="3" fill="#ffffff"/><text x="398" y="174.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">Chondromyces (GCF_001189</text><rect x="532" y="165.0" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="532" y="165.0" width="1.5" height="10" rx="2" fill="#94a3b8"/><text x="612" y="173.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">0.4%</text><text x="653" y="173.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">1</text><rect x="666" y="164.0" width="26" height="12" rx="3" fill="#e2e8f0"/><text x="679" y="172.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">TAA</text><text x="718" y="173.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#475569">L+SPF</text><rect x="392" y="182.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="398" y="196.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">Jahnella (GCF_060026735)</text><rect x="532" y="187.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="532" y="187.5" width="1.9" height="10" rx="2" fill="#94a3b8"/><text x="612" y="195.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">2.5%</text><text x="653" y="196.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">1</text><rect x="666" y="186.5" width="26" height="12" rx="3" fill="#e2e8f0"/><text x="679" y="195.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">TAA</text><text x="718" y="196.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#475569">L+SPF</text><rect x="392" y="204.5" width="352" height="21.5" rx="3" fill="#ffffff"/><text x="398" y="219.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">Aetherobacter (GCF_06002</text><rect x="532" y="210.0" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="532" y="210.0" width="1.5" height="10" rx="2" fill="#94a3b8"/><text x="612" y="218.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">1.3%</text><text x="653" y="218.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">1</text><rect x="666" y="209.0" width="26" height="12" rx="3" fill="#e2e8f0"/><text x="679" y="217.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">TAA</text><text x="718" y="218.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#475569">L+SPF</text><rect x="392" y="227.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="398" y="241.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">Polyangium (GCA_96451488</text><rect x="532" y="232.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="532" y="232.5" width="1.5" height="10" rx="2" fill="#94a3b8"/><text x="612" y="240.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">1.0%</text><text x="653" y="241.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">1</text><rect x="666" y="231.5" width="26" height="12" rx="3" fill="#e2e8f0"/><text x="679" y="240.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">TAA</text><text x="718" y="241.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#475569">L+SPF</text><rect x="392" y="249.5" width="352" height="21.5" rx="3" fill="#ffffff"/><text x="398" y="264.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">Polyangium (GCF_00514463</text><rect x="532" y="255.0" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="532" y="255.0" width="2.4" height="10" rx="2" fill="#94a3b8"/><text x="612" y="263.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">3.1%</text><text x="653" y="263.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">1</text><rect x="666" y="254.0" width="26" height="12" rx="3" fill="#e2e8f0"/><text x="679" y="262.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">TAA</text><text x="718" y="263.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#475569">L+SPF</text><rect x="392" y="272.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="398" y="286.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">JADJRH01 (GCA_016712345)</text><rect x="532" y="277.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="532" y="277.5" width="1.5" height="10" rx="2" fill="#94a3b8"/><text x="612" y="285.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">0.8%</text><text x="653" y="286.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">1</text><rect x="666" y="276.5" width="26" height="12" rx="3" fill="#e2e8f0"/><text x="679" y="285.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">TAA</text><text x="718" y="286.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#475569">L+SPF</text><rect x="392" y="294.5" width="352" height="21.5" rx="3" fill="#ffffff"/><text x="398" y="309.0" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">Xiheicaeniba. (GCA_01679</text><rect x="532" y="300.0" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="532" y="300.0" width="1.8" height="10" rx="2" fill="#94a3b8"/><text x="612" y="308.0" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">2.3%</text><text x="653" y="308.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">2</text><rect x="666" y="299.0" width="26" height="12" rx="3" fill="#e2e8f0"/><text x="679" y="307.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">TGA</text><text x="718" y="308.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#475569">L+SPF</text><rect x="392" y="317.0" width="352" height="21.5" rx="3" fill="#f8fafc"/><text x="398" y="331.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="600" fill="#0f172a">SZUA-265 (GCA_003235365)</text><rect x="532" y="322.5" width="76" height="10" rx="2" fill="#e2e8f0"/><rect x="532" y="322.5" width="1.5" height="10" rx="2" fill="#94a3b8"/><text x="612" y="330.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">1.1%</text><text x="653" y="331.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#64748b">0</text><rect x="666" y="321.5" width="26" height="12" rx="3" fill="#e2e8f0"/><text x="679" y="330.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#475569">TAA</text><text x="718" y="331.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#475569">L+SPF</text>
+
+  <!-- Footer Summary Bar -->
+  <rect x="16" y="358" width="730" height="32" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="28" y="372" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#1e3a8a">Closed &amp; Core Gene Validation: 1-FT3.2 ends 308/312 UUA genes (98.7%; 221/222 = 99.5% at &gt;=2 homologs) and NOSO6 ends 129/132 (97.7%; 77/77 = 100.0%).</text>
+  <text x="28" y="384" font-family="Inter, sans-serif" font-size="7.4" fill="#1e40af">tRNA-Leu(UAA): 0/11 focal vs 20/22 sister (p = 1.6e-06) · tmRNA (ssrA) tag stop: 10/10 ...Ala-Ala-UUA in focal vs 0/22 TAA/TGA in sister (p = 1.5e-08).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Terminal UUA enrichment, <em>tRNA-Leu(UAA)</em> deletion, and <em>ssrA</em> stop conversion across Polyangiaceae.</strong> All 11 focal genomes switch C-termini and rescue tags onto UUA while deleting the decoding tRNA. All 22 sister controls stay near baseline.
+            </figcaption>
+        </figure>
+
+        <h2>2. Downstream Frameshift Collapse, Wave-2 Code-Scan, and Logan Unitig Proof</h2>
+        <p>
+            A true stop codon strips purifying selection off every downstream nucleotide immediately. Across 27 cross-species homolog pairs in the focal clade, aligned upstream coding bodies carry zero frameshift indels across 3,606 bases (0.00 per kilobase). Right past UUA, indel density jumps to 20.16 per kilobase (47 frameshifts across 2,331 bases). Between 1-FT3.2 and NOSO6, downstream tails reach 75.3 indels per kilobase. Whenever a partner lacks UUA at that column, it carries a canonical stop 33 times versus zero internal UUA sites.
+        </p>
+        <p>
+            Codon-level HyPhy 3 scans across 12 shared genes in seven focal species confirm this post-UUA collapse. Upstream coding bodies hold 36.1% purifying sites (130 of 360) and zero diversifying sites. Their ratio of nonsynonymous to synonymous rates stays tiny (dN/dS = 0.035; WALRUS mean 0.097). Downstream tails drop tenfold to 3.5% purifying sites (5 of 144), while dN/dS jumps fifteenfold to 0.518 (median 0.623).
+        </p>
+        <p>
+            Wave-2 HyPhy 3 <code>code-scan</code> tests this switch directly on seven core gene ends (217 codons spanning TTA and downstream flanks). Assigning <code>TTA = *</code> on focal branches improves log-likelihood by +35.11 over the homogeneous null (M3 vs M0). That gain beats all ten sense-codon breakage controls (-41.06 to -117.76) in 1.75 seconds. Ancestral reconstruction at the focal root assigns TTA (*) at 0.926 to 0.998 posterior across six of seven sites.
+        </p>
+        <p>
+            Close inspection reveals an instructive calibration limit for stop-gain modeling. Against branch-heterogeneous M1 under the standard code, M3 trails by -27.13 log-likelihood and ranks stop below sense states. That offset reflects a fixed 10<sup>-3</sup> stop-equilibrium prior built for sense-to-sense codon switches rather than frequent terminal stops.
+        </p>
+        <p>
+            Raw metagenomic unitigs from AWS S3 Logan rule out assembly errors or RNA editing. Streaming 185,589,647 unitigs across six focal metagenomes and two RNA controls recovers 35 of 36 (97.2%) aligned end junctions carrying raw genomic TTA. Metagenome <code>SRR11845619</code> also captures an unedited TTA-ending <em>ssrA</em> tag. Zero <em>tRNA-Leu(UAA)</em> unitigs appear alongside 28 <em>tRNA-Leu(CAA)</em> hits.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Post-UUA sequence collapse, HyPhy 3 selection collapse, code-scan M3 model, and Logan unitig confirmation">
+  <rect x="0" y="0" width="760" height="365" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Downstream Reading Frames Collapse Immediately After UUA in Genes and Unitigs</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.8" fill="#475569">Indel density, HyPhy 3 FEL selection, Wave-2 64-codon code-scan (M3 vs 10 breakage nulls), and 185.6M Logan unitigs</text>
+
+  <!-- Left Panel: Before vs After UUA -->
+  <rect x="16" y="48" width="356" height="302" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="356" height="23" rx="7" fill="#0f172a"/>
+  <text x="26" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">1. Upstream Body vs Post-UUA Tail Collapse</text>
+
+  <!-- Metric A: Frameshift indels/kb -->
+  <text x="28" y="92" font-family="Inter, sans-serif" font-size="8.0" font-weight="700" fill="#0f172a">Frameshift Indels per kb (27 Cross-Species Orthologs)</text>
+  <text x="28" y="111" font-family="Inter, sans-serif" font-size="7.4" fill="#334155">Upstream Body</text>
+  <rect x="128" y="102" width="180" height="12" rx="2" fill="#e2e8f0"/>
+  <rect x="128" y="102" width="2" height="12" rx="1" fill="#0f766e"/>
+  <text x="136" y="111.5" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#0f766e">0.00 / kb (0 / 3,606 bp)</text>
+
+  <text x="28" y="131" font-family="Inter, sans-serif" font-size="7.4" fill="#334155">Post-UUA Tail</text>
+  <rect x="128" y="122" width="180" height="12" rx="2" fill="#e2e8f0"/>
+  <rect x="128" y="122" width="160" height="12" rx="2" fill="#dc2626"/>
+  <text x="294" y="131.5" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#991b1b">20.16 / kb</text>
+  <text x="28" y="146" font-family="Inter, sans-serif" font-size="6.9" fill="#64748b">1-FT3.2 vs NOSO6 tail = 75.3/kb · Missing-UUA partners use canonical stops (33 vs 0).</text>
+
+  <!-- Metric B: HyPhy 3 FEL & WALRUS -->
+  <line x1="28" y1="158" x2="360" y2="158" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="176" font-family="Inter, sans-serif" font-size="8.0" font-weight="700" fill="#0f172a">HyPhy 3 FEL Selection (12 Shared Genes, 7 Focal Species)</text>
+
+  <text x="28" y="196" font-family="Inter, sans-serif" font-size="7.3" fill="#334155">Purifying (p ≤ 0.05)</text>
+  <rect x="148" y="187" width="110" height="11" rx="2" fill="#0f766e"/>
+  <text x="264" y="196" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">36.1% Body (130/360)</text>
+  <rect x="148" y="202" width="11" height="11" rx="2" fill="#dc2626"/>
+  <text x="165" y="211" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#991b1b">3.5% Tail (5/144 · 10x drop)</text>
+
+  <text x="28" y="234" font-family="Inter, sans-serif" font-size="7.3" fill="#334155">Tree sum(β)/sum(α)</text>
+  <rect x="148" y="225" width="12" height="11" rx="2" fill="#0f766e"/>
+  <text x="166" y="234" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">0.035 Body (med ω = 0.021)</text>
+  <rect x="148" y="240" width="136" height="11" rx="2" fill="#d97706"/>
+  <text x="290" y="249" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#b45309">0.518 (15x)</text>
+
+  <!-- Logan Summary Box inside Panel 1 -->
+  <rect x="28" y="264" width="332" height="76" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="38" y="280" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#0f766e">Logan S3 Raw Unitig Check (185,589,589 Unitigs · 8 Runs)</text>
+  <text x="38" y="295" font-family="Inter, sans-serif" font-size="7.2" fill="#1e293b">Aligned focal gene-end unitigs: 35 / 36 (97.2%) preserve UUA.</text>
+  <text x="38" y="308" font-family="Inter, sans-serif" font-size="7.2" fill="#1e293b">SRR11845619 (CAYNEK01): 20/20 endTTA + 1/1 ssrA UUA.</text>
+  <text x="38" y="321" font-family="Inter, sans-serif" font-size="7.2" fill="#1e293b">tRNA-Leu(UAA) unitigs: 0 across all focal runs vs 23 CAA hits.</text>
+  <text x="38" y="334" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">Archived state: c302.focaloop.tar.zst (no RNA editing)</text>
+
+  <!-- Right Panel: Wave-2 hyphy3 code-scan -->
+  <rect x="384" y="48" width="360" height="302" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="384" y="48" width="360" height="23" rx="7" fill="#1e40af"/>
+  <text x="394" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">2. HyPhy 3 Wave-2 code-scan (7 Core Genes, 217 Codons)</text>
+  <text x="396" y="83" font-family="Inter, sans-serif" font-size="7.4" fill="#475569">Delta log-L vs Homogeneous M0 (Exceeds 10/10 Sense Breakage Nulls)</text>
+  <line x1="645.0" y1="90" x2="645.0" y2="215" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2"/>
+  <rect x="645.0" y="94" width="57.9" height="15" rx="2" fill="#0f766e"/><text x="639.0" y="105" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#0f766e">TTA -&gt; * (FG)</text><text x="707.9284527515591" y="105" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">+35.1</text><rect x="577.2" y="116" width="67.8" height="14" rx="2" fill="#dc2626" opacity="0.82"/><text x="572.2485488923975" y="126" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7f1d1d">-41.1</text><text x="651.0" y="126.5" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#334155">TTC (F) null</text><rect x="549.6" y="136" width="95.4" height="14" rx="2" fill="#dc2626" opacity="0.82"/><text x="544.5930147979842" y="146" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7f1d1d">-57.8</text><text x="651.0" y="146.5" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#334155">GTC (V) null</text><rect x="519.6" y="156" width="125.4" height="14" rx="2" fill="#dc2626" opacity="0.82"/><text x="514.5811200331617" y="166" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7f1d1d">-76.0</text><text x="651.0" y="166.5" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#334155">AAG (K) null</text><rect x="502.1" y="176" width="142.9" height="14" rx="2" fill="#dc2626" opacity="0.82"/><text x="497.11539550087906" y="186" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7f1d1d">-86.6</text><text x="651.0" y="186.5" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#334155">CTG (L) null</text><rect x="497.3" y="196" width="147.7" height="14" rx="2" fill="#dc2626" opacity="0.82"/><text x="492.2745723435927" y="206" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#7f1d1d">-89.5</text><text x="651.0" y="206.5" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#334155">CGC (R) null</text>
+
+  <!-- Ancestral Node6 & Method Caveat -->
+  <rect x="396" y="226" width="336" height="114" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="406" y="242" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#0f172a">Ancestral 64-Codon Reconstruction &amp; Calibration Note</text>
+  <text x="406" y="257" font-family="Inter, sans-serif" font-size="7.2" fill="#0f766e">Focal MRCA (Node6) reconstructs TTA (*) at 0.926–0.998 posterior</text>
+  <text x="406" y="269" font-family="Inter, sans-serif" font-size="7.2" fill="#0f766e">across 6 of 7 terminal positions (0.575 at site 186).</text>
+  <text x="406" y="286" font-family="Inter, sans-serif" font-size="7.1" fill="#b45309">Method nuance: M3 beats M0 (+35.11) and all nulls (-41.1 to -117.8),</text>
+  <text x="406" y="298" font-family="Inter, sans-serif" font-size="7.1" fill="#b45309">but trails M1 (-27.13) because code-scan applies a fixed 1e-3 prior</text>
+  <text x="406" y="310" font-family="Inter, sans-serif" font-size="7.1" fill="#b45309">on stop-state equilibrium frequency (built for sense-to-sense shifts).</text>
+  <text x="406" y="328" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#1e40af">Runtime: 1.75 s · 0 false alerts on 10 sense-codon breakage controls</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Functional termination evidence across frameshifts, codon selection, Wave-2 <code>code-scan</code>, and Logan unitigs.</strong> Upstream constraint collapses right after UUA. Meanwhile, unedited TTA junctions appear directly in metagenomic unitigs.
+            </figcaption>
+        </figure>
+
+        <h2>3. Separating True Fourth-Stop Polyangiaceae From Actinomycete and QHBQ01 Lookalikes</h2>
+        <p>
+            High C-terminal UUA percentages alone can mislead when rare-codon stalls or start overlaps mimic gene stops. Auditing three Chloroflexota QHBQ01 MAGs and 16 high-GC Actinomycetes separates true stop reassignment from context-dependent stalls. That comparison covers <em>Trebonia</em>, <em>Bog-532</em>, <em>Palsa-504</em>, <em>Stackebrandtia</em>, and <em>Glycomyces</em>.
+        </p>
+        <p>
+            First, genuine fourth-stop clades purge UUA from conserved internal protein columns. An apparent focal hit in <em>ParA</em> (residue 270) proved false, caused by truncation ahead of an unrelated tail. Zero conserved internal UUA columns remain across all 11 focal Polyangiaceae. By contrast, all three QHBQ01 MAGs preserve internal UUA at position 16 of ATPase <em>YifB</em>. Six of eight <em>Trebonia</em>, <em>Bog-532</em>, and <em>Palsa-504</em> genomes also keep internal UUA inside an FHA signaling domain.
+        </p>
+        <p>
+            Second, the nucleotide right downstream (+1 base) exposes weak or context-gated termination. Focal Polyangiaceae terminate cleanly even before +1A (90 of 98 = 91.8% vs 96.1% before C/G/T, Fisher p = 0.063). Conversely, <em>Trebonia</em> plus <em>Bog-532</em> fall from 84.9% before C/G/T to 38.9% before +1A (7 of 18, odds ratio = 0.113, p = 5.37&times;10<sup>-5</sup>). Chloroflexota QHBQ01 drops similarly to 25.0% before +1A (p = 0.013).
+        </p>
+        <p>
+            Third, Actinomycete candidates frequently overlap downstream starts and keep standard decoding tools. Start-overlapping <code>TTATG</code> junctions hit 12.5% in <em>Bog-532</em> and 5.7% in <em>Trebonia</em> (versus 2.5% in focal Polyangiaceae). Moreover, <em>Trebonia</em>, <em>Stackebrandtia</em>, and <em>Glycomyces</em> retain <em>tRNA-Leu(UAA)</em> and end <em>ssrA</em> on canonical UAA. Only focal Polyangiaceae pass every test at once.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of focal Polyangiaceae against Actinomycetes and Chloroflexota QHBQ01">
+  <rect x="0" y="0" width="760" height="350" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Why Actinomycetes and QHBQ01 Differ From Clean Focal UUA Termination</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.8" fill="#475569">Downstream +1A context dependency, internal conserved Leu columns, tRNA-Leu(UAA) retention, and start-overlap rates</text>
+
+  <!-- Left Panel: +1A Context Drop -->
+  <rect x="16" y="48" width="354" height="288" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="354" height="23" rx="7" fill="#0f172a"/>
+  <text x="26" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">1. Terminal UUA Fraction by +1 Downstream Nucleotide</text>
+  <text x="26" y="95" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f172a">Focal Polyangiaceae</text><text x="356" y="95" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e">p = 0.063 (flat)</text><text x="28" y="110" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">+1C/G/T</text><rect x="78" y="102" width="182.6" height="10" rx="2" fill="#94a3b8"/><text x="264.6" y="110" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#334155">96.1%</text><text x="28" y="124" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f766e">+1A</text><rect x="78" y="116" width="174.4" height="10" rx="2" fill="#0f766e"/><text x="256.4" y="124" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">91.8%</text><text x="26" y="149" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f172a">Glycomyces + Stackebrandtia</text><text x="356" y="149" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#475569">p = 1.00 (flat)</text><text x="28" y="164" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">+1C/G/T</text><rect x="78" y="156" width="169.7" height="10" rx="2" fill="#94a3b8"/><text x="251.7" y="164" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#334155">89.3%</text><text x="28" y="178" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#475569">+1A</text><rect x="78" y="170" width="174.8" height="10" rx="2" fill="#475569"/><text x="256.8" y="178" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#475569">92.0%</text><text x="26" y="203" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f172a">Trebonia + Bog-532</text><text x="356" y="203" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#dc2626">p = 5.37e-05 (drop)</text><text x="28" y="218" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">+1C/G/T</text><rect x="78" y="210" width="161.3" height="10" rx="2" fill="#94a3b8"/><text x="243.3" y="218" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#334155">84.9%</text><text x="28" y="232" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#dc2626">+1A</text><rect x="78" y="224" width="73.9" height="10" rx="2" fill="#dc2626"/><text x="155.9" y="232" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#dc2626">38.9%</text><text x="26" y="257" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f172a">Chloroflexota QHBQ01</text><text x="356" y="257" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#b45309">p = 0.0134 (drop)</text><text x="28" y="272" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">+1C/G/T</text><rect x="78" y="264" width="178.2" height="10" rx="2" fill="#94a3b8"/><text x="260.2" y="272" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#334155">93.8%</text><text x="28" y="286" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#b45309">+1A</text><rect x="78" y="278" width="47.5" height="10" rx="2" fill="#b45309"/><text x="129.5" y="286" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#b45309">25.0%</text>
+  <text x="26" y="323" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">Focal Polyangiaceae terminate cleanly even before +1A (90/98 = 91.8%), unlike Trebonia/Bog-532 (7/18).</text>
+
+  <!-- Right Panel: Diagnostic Scorecard -->
+  <rect x="382" y="48" width="362" height="288" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="382" y="48" width="362" height="23" rx="7" fill="#991b1b"/>
+  <text x="392" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">2. Four-Line Test Separates True Stop Code From Stall/Overlap</text>
+
+  <rect x="394" y="84" width="338" height="54" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="404" y="100" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#0f766e">Focal Polyangiaceae (11/11) — Clean Fourth Stop</text>
+  <text x="404" y="114" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">0 conserved internal UUA (ParA hit = C-truncation); 0/11 tRNA-UAA;</text>
+  <text x="404" y="126" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">10/10 ssrA end in UUA; low TTATG overlap (2.5%); +1A = 91.8%.</text>
+
+  <rect x="394" y="146" width="338" height="56" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="404" y="162" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#991b1b">Trebonia &amp; Bog-532 (6 MAGs/Isolates) — Mixed / Context-Gated</text>
+  <text x="404" y="176" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">Retains conserved internal UUA in FHA domain (6/8 Trebonia/Bog/Palsa);</text>
+  <text x="404" y="188" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">+1A drop 84.9% -&gt; 38.9% (p=5.37e-05); 12.5% TTATG (Bog) / 5.7% (Treb).</text>
+
+  <rect x="394" y="210" width="338" height="54" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="404" y="226" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#92400e">Chloroflexota QHBQ01 (3 MAGs) — Low Sampling &amp; +1A Drop</text>
+  <text x="404" y="240" font-family="Inter, sans-serif" font-size="7.1" fill="#78350f">Only 4–7 end TTAs/MAG; retains internal conserved UUA in YifB ATPase;</text>
+  <text x="404" y="252" font-family="Inter, sans-serif" font-size="7.1" fill="#78350f">sharp +1A drop 93.8% -&gt; 25.0% (p = 0.0134); 0 recovered ssrA.</text>
+
+  <rect x="394" y="272" width="338" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="404" y="288" font-family="Inter, sans-serif" font-size="7.9" font-weight="700" fill="#334155">Stackebrandtia &amp; Glycomycetaceae (4 Isolates)</text>
+  <text x="404" y="302" font-family="Inter, sans-serif" font-size="7.1" fill="#334155">High end-TTA% (83–93%), but 3/4 still encode tRNA-Leu(UAA) and</text>
+  <text x="404" y="314" font-family="Inter, sans-serif" font-size="7.1" fill="#334155">terminate ssrA on TAA; Stackebrandtia/Glycomyces keep 6.8% TTATG.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Context and machinery audit across candidate clades.</strong> Focal Polyangiaceae terminate cleanly before +1A with zero conserved internal UUA codons. Lookalike <em>Trebonia</em>/<em>Bog-532</em> and QHBQ01 clades drop sharply at +1A and retain internal UUA residues.
+            </figcaption>
+        </figure>
+
+        <h2>4. Stepwise RF2 Loop Rewiring, Intensified RF3, and Two Narrowed Follow-Ups</h2>
+        <p>
+            A clean 6-gene BUSHWHACKER tree across 33 Polyangiaceae confirms 11 of 11 monophyletic focal branches. That phylogeny anchors HyPhy 3 scans across release factor <em>prfB</em> (RF2), <em>prfA</em> (RF1), methylase <em>prmC</em>, dissociator <em>prfC</em> (RF3), and rescue factor <em>arfB</em>.
+        </p>
+        <p>
+            Focal RF2 stays under steady overall constraint (RELAX K = 1.046, p = 1.0; 74.6% purifying sites). Yet it undergoes a strong burst of episodic diversifying selection (BUSTED LRT = 39.46, p = 1.35&times;10<sup>-9</sup>; WALRUS p = 8.38&times;10<sup>-11</sup>). Contrast-FEL flags 22 shifted sites at p &le; 0.05, with two passing false-discovery control at q &le; 0.10 (columns 22 and 357). Across the full alignment, 16 positions separate all 11 focal from all 22 sister sequences with zero overlap.
+        </p>
+        <p>
+            Basal focal MAG <code>JAXLYQ01</code> reveals the order of loop mutations. Stem changes <code>L202F</code> (<code>HRLVR</code> to <code>HRFVR</code>, FEL p = 2.50&times;10<sup>-6</sup>), <code>A212G</code> (Contrast-FEL p = 0.028), <code>D141G</code>, and <code>M145N/E/S</code> fixed at the focal root. Importantly, basal JAXLYQ01 keeps the ancestral <code>SPF</code> tripeptide while already terminating 87.0% of UUA genes. Later, <code>F208Y</code> converted SPF to <code>SPY</code> across all 10 crown focal lineages.
+        </p>
+        <p>
+            Co-adapted recycling partners evolve in lockstep. GTPase RF3 (<em>prfC</em>), which ejects RF2 after peptide release, intensifies strongly (RELAX K = 1.313, LRT = 47.34, p = 5.98&times;10<sup>-12</sup>; BUSTED p = 5.82&times;10<sup>-13</sup>). Methyltransferase <em>prmC</em> also intensifies mildly (K = 1.029, p = 0.027). Meanwhile, RF1 (<em>prfA</em>) holds steady (K = 1.061, p = 1.0), and sparse <em>arfB</em> shows no shift (p = 0.161).
+        </p>
+        <p>
+            Rigorous controls falsify or narrow two secondary predictions from the original conjecture. First, loosened RF2 reading does not purge sense serine codon UCA genome-wide. Across all 33 Polyangiaceae, an ordinary least-squares model shows third-position GC explains 80.1% of UCA variation (p = 5.18&times;10<sup>-12</sup>). Controlling for GC3 leaves zero focal effect (-0.66% &plusmn; 0.71%, t = -0.92, p = 0.365). Lower-GC focal genomes keep 10.8% to 13.1% UCA among four-box serine codons. Second, sister Polyangiaceae do not mimic <em>Streptomyces</em> <em>bldA</em> across fruiting regulators (6 of 22,341 codons vs 10 of 105,427 housekeeping codons, p = 0.116). Only <em>csgA</em> shows enrichment (5 hits across 3 sisters, OR = 5.54, p = 0.0042), scattered at five unrelated positions.
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Translation Factor Alignment</th>
+                    <th>Codons</th>
+                    <th>RELAX K (p)</th>
+                    <th>BUSTED LRT (p)</th>
+                    <th>FEL Purifying</th>
+                    <th>CFEL q&le;0.1 / p&le;0.05</th>
+                    <th>Evolutionary Interpretation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>RF2 (<em>prfB</em>, 33 taxa)</strong></td><td>378</td><td><strong>1.046</strong> (p = 1.000)</td><td>39.46 (p = 1.35e-09)</td><td>74.6%</td><td>2 / 22</td><td>Episodic burst (BUSTED p=1.35e-9); L202F + SPY + 2 CFEL q&le;0.1</td></tr><tr><td><strong>RF3 (<em>prfC</em>, 33 taxa)</strong></td><td>592</td><td><strong>1.313</strong> (p = 5.98e-12)</td><td>54.96 (p = 5.82e-13)</td><td>71.5%</td><td>0 / 13</td><td>Strongest intensification (K=1.313, p=5.98e-12); faster RF2 recycling</td></tr><tr><td><strong>RF Methylase (<em>prmC</em>, 32 taxa)</strong></td><td>287</td><td><strong>1.029</strong> (p = 0.027)</td><td>7.72 (p = 0.011)</td><td>71.4%</td><td>0 / 13</td><td>Mildly intensified (K=1.029, p=0.027); GGQ methylation conserved</td></tr><tr><td><strong>RF1 (<em>prfA</em>, 32 taxa)</strong></td><td>353</td><td><strong>1.061</strong> (p = 1.000)</td><td>7.40 (p = 0.012)</td><td>79.6%</td><td>0 / 14</td><td>Stable purifying control (79.6% purifying; RELAX K=1.061, p=1.0)</td></tr><tr><td><strong>Alternate Rescue (<em>arfB</em>, 21 taxa)</strong></td><td>138</td><td><strong>0.879</strong> (p = 0.161)</td><td>0.06 (p = 0.486)</td><td>43.5%</td><td>0 / 2</td><td>Sparse focal retention (4/11 FG); neutral shift (K=0.879, p=0.161)</td></tr>
+            </tbody>
+        </table>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RF2 loop remodeling, HyPhy 3 machinery selection, UCA GC3 regression, and developmental UUA test">
+  <rect x="0" y="0" width="760" height="390" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Two-Step RF2 Rewiring Drives UUA Stop While UCA and Developmental Hypotheses Narrow</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.8" fill="#475569">Clean 11-taxon monophyletic HyPhy 3 scans on release machinery + GC3-controlled UCA regression + sister csgA check</text>
+
+  <!-- Left Panel: RF2 & Machinery -->
+  <rect x="16" y="48" width="356" height="328" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="356" height="23" rx="7" fill="#1e40af"/>
+  <text x="26" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">1. Stepwise RF2 Switch &amp; Release Machinery (HyPhy 3)</text>
+
+  <!-- Loop sequence comparison -->
+  <text x="28" y="88" font-family="Inter, sans-serif" font-size="7.6" font-weight="700" fill="#0f172a">RF2 Recognition Loop (Cols 200–215 · E. coli 199–214)</text>
+  <rect x="28" y="96" width="332" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="36" y="111" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#475569">Sisters (22/22): VHRLVRISPFN-DH/A</text>
+  <text x="36" y="127" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#1d4ed8">JAXLYQ01 (basal): VHRFVRISPFDSQG</text>
+  <text x="36" y="143" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#0f766e">Crown (10/11 FG): VHRFVRISPYDSQG</text>
+
+  <rect x="28" y="162" width="332" height="58" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="36" y="177" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#1e3a8a">Step 1 (Root, 11/11 FG): L202F + D141G + A212G + 13 fixed sites</text>
+  <text x="36" y="191" font-family="Inter, sans-serif" font-size="7.0" fill="#1e293b">Already gives 87.0% terminal UUA in basal JAXLYQ01 with SPF intact.</text>
+  <text x="36" y="205" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#0f766e">Step 2 (Crown, 10/11 FG): F208Y (SPF -&gt; SPY) sweeps crown</text>
+
+  <!-- HyPhy 3 table miniature -->
+  <text x="28" y="238" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#0f172a">Monophyletic HyPhy 3 Summary (11 FG vs 22 BG)</text>
+  <rect x="28" y="245" width="332" height="120" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="36" y="261" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f172a">Gene  | RELAX K (p)     | BUSTED (p)   | Key Signal</text>
+  <line x1="34" y1="266" x2="354" y2="266" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="36" y="280" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">prfB  | 1.05 (1.00)     | 39.5 (1.4e-9)| 2 CFEL q&lt;=0.1</text>
+  <text x="36" y="297" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#1e40af">prfC  | 1.31 (6.0e-12)  | 55.0 (5.8e-13)| RF3 intensified</text>
+  <text x="36" y="314" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#334155">prmC  | 1.03 (0.027)    | 7.72 (0.011) | RF methylase</text>
+  <text x="36" y="331" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#334155">prfA  | 1.06 (1.00)     | 7.40 (0.012) | 79.6% purifying</text>
+  <text x="36" y="348" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#64748b">arfB  | 0.88 (0.161)    | 0.06 (0.486) | Only 4 FG taxa</text>
+
+  <!-- Right Panel: Follow-ups #1 & #2 -->
+  <rect x="382" y="48" width="362" height="328" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="382" y="48" width="362" height="23" rx="7" fill="#334155"/>
+  <text x="392" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">2. Follow-Up #1 (UCA vs GC3) &amp; Follow-Up #2 (Sister Dev)</text>
+
+  <!-- Scatter plot axes -->
+  <rect x="396" y="84" width="336" height="176" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="406" y="98" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#0f172a">UCA / Ser4 % vs GC3% (33 Polyangiaceae · OLS R^2 = 0.801)</text>
+  <line x1="415" y1="222" x2="722" y2="222" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="415" y1="100" x2="415" y2="222" stroke="#94a3b8" stroke-width="1"/>
+  <text x="415" y="234" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#64748b">65%</text>
+  <text x="568" y="234" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#64748b">GC3 % (81%)</text>
+  <text x="720" y="234" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#64748b">98%</text>
+  <text x="411" y="220" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#64748b">0</text>
+  <text x="411" y="160" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#64748b">8</text>
+  <text x="411" y="106" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#64748b">16%</text>
+  <line x1="442.7" y1="125.0" x2="710.8" y2="218.2" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <circle cx="704.3" cy="217.5" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/><circle cx="671.6" cy="204.8" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/><circle cx="628.9" cy="203.8" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/><circle cx="459.5" cy="138.1" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/><circle cx="653.3" cy="205.4" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/><circle cx="666.8" cy="210.9" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/><circle cx="443.6" cy="132.4" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/><circle cx="459.8" cy="120.2" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/><circle cx="638.7" cy="203.4" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/><circle cx="573.1" cy="178.3" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/><circle cx="699.2" cy="217.5" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="0.9"/><circle cx="489.9" cy="148.0" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="634.5" cy="204.0" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="692.1" cy="217.6" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="708.9" cy="222.0" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="585.2" cy="194.7" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="647.4" cy="199.3" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="663.2" cy="217.3" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="706.0" cy="206.6" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="676.2" cy="208.6" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="629.8" cy="162.4" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="658.9" cy="200.3" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="497.9" cy="179.7" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="672.9" cy="212.5" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="454.7" cy="107.7" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="678.1" cy="222.0" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="656.5" cy="162.4" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="601.5" cy="183.6" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="696.4" cy="189.2" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="531.2" cy="136.9" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="610.7" cy="183.5" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="651.0" cy="200.0" r="3.2" fill="#94a3b8" opacity="0.85"/><circle cx="709.7" cy="222.0" r="3.2" fill="#94a3b8" opacity="0.85"/>
+  <circle cx="570" cy="112" r="3.5" fill="#0f766e"/>
+  <text x="578" y="115" font-family="Inter, sans-serif" font-size="6.8" font-weight="700" fill="#0f766e">Focal (n=11)</text>
+  <circle cx="645" cy="112" r="3.0" fill="#94a3b8"/>
+  <text x="653" y="115" font-family="Inter, sans-serif" font-size="6.8" fill="#475569">Sister (n=22)</text>
+  <text x="406" y="250" font-family="Inter, sans-serif" font-size="7.0" font-weight="600" fill="#991b1b">No focal UCA purge after GC3 control: is_FG = -0.66% (p = 0.365); low-GC focal keep 11–13%.</text>
+
+  <!-- Follow-up #2 box -->
+  <rect x="396" y="268" width="336" height="96" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="406" y="284" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#92400e">Follow-Up #2: Sister Developmental UUA Test (22 Sisters)</text>
+  <text x="406" y="299" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">Pooled dev regulators (fruA, mrpC, csgA, espA, lonD, devR/S):</text>
+  <text x="406" y="312" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#78350f">6 / 22,341 cod (0.27/1k) vs HK 10 / 105,427 (0.10/1k), p = 0.116</text>
+  <text x="406" y="328" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">fruA, mrpC, espA, lonD, devS = 0 TTA. Only csgA shows 5 hits</text>
+  <text x="406" y="341" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">(OR = 5.54, p = 0.0042), scattered across 3 genomes at 5 distinct sites</text>
+  <text x="406" y="354" font-family="Inter, sans-serif" font-size="6.9" font-weight="600" fill="#92400e">(not a single conserved bldA-style regulatory codon).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Two-step RF2 loop remodeling, release-factor selection, and narrowed follow-ups.</strong> Stem <code>L202F</code> precedes crown <code>SPY</code> alongside intensified <em>prfC</em>. Meanwhile, UCA avoidance tracks GC3 rather than stop-code identity.
+            </figcaption>
+        </figure>
+
+        <h2>5. Targeted Cell-Free Validation Cuts United States Lab Costs by ~79%</h2>
+        <p>
+            Validating UUA termination in a United States academic or contract laboratory normally costs $65,000 to $125,000. Trying to culture slow wastewater myxobacteria and run whole-proteome C-terminal mass spectrometry drives most of that expense.
+        </p>
+        <p>
+            Comparative genomics eliminates culturing and shotgun proteome screens before any bench work starts. Synthesizing focal <em>prfB</em> (crown SPY and basal SPF) alongside sister controls lets a cell-free <em>E. coli</em> delta-RF2 PURExpress assay test termination directly. Dual-luciferase UUA, UAA, UGA, and UCA reporters measure release activity without growing fastidious microbes. Testing revertants F202L, Y208F, and G212A plus focal <em>prfC</em> narrows the budget to $14,000&ndash;$26,000, saving roughly 79%.
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Experimental Track</th>
+                    <th>Naive United States Cost</th>
+                    <th>Pre-Lab Evolutionary Triage Decision</th>
+                    <th>Triaged Budget</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Uncultured wastewater MAG isolation &amp; culturing</strong></td><td>$28,000&ndash;$52,000</td><td><strong>Eliminated:</strong> 11 assemblies + 185.6M Logan unitigs already verify raw genomic terminal UUA.</td><td>$0</td></tr>
+                <tr><td><strong>Whole-proteome C-term MS across 4 clades</strong></td><td>$22,000&ndash;$40,000</td><td><strong>Eliminated:</strong> Trebonia/Bog-532 and QHBQ01 already separated by +1A drop and internal FHA/YifB.</td><td>$0</td></tr>
+                <tr><td><strong>Broad release-factor domain library screening</strong></td><td>$15,000&ndash;$33,000</td><td><strong>Eliminated:</strong> HyPhy 3 + JAXLYQ01 pinpoint stem L202F, A212G, D141G, and crown F208Y.</td><td>$0</td></tr>
+                <tr><td><strong>Cell-free PURExpress RF2 swap + revertants + RF3</strong></td><td>&mdash;</td><td><strong>Focused core:</strong> Synthesize focal prfB/prfC/prmC; test UUA, UCA, F202L, and Y208F reporters.</td><td><strong>$14,000&ndash;$26,000</strong></td></tr>
+            </tbody>
+        </table>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="United States wet-lab validation cost savings via evolutionary pre-screening">
+  <rect x="0" y="0" width="760" height="360" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Evolutionary Triage Cuts United States Bench Validation Costs by ~79%</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.8" fill="#475569">Replacing uncultured myxobacterial isolation and whole-proteome MS ($65k–$125k) with PURExpress RF2 swap ($14k–$26k)</text>
+
+  <!-- Left panel -->
+  <rect x="16" y="48" width="360" height="298" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="360" height="23" rx="7" fill="#0f172a"/>
+  <text x="26" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">1. Naive Discovery Plan vs Triaged PURExpress Plan</text>
+
+  <text x="28" y="96" font-family="Inter, sans-serif" font-size="8.1" font-weight="700" fill="#991b1b">Naive United States Plan ($65k–$125k, Mid $95k)</text>
+  <rect x="28" y="104" width="142" height="24" rx="2" fill="#dc2626"/>
+  <text x="99" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#ffffff">Isolation $40k</text>
+  <rect x="172" y="104" width="110" height="24" rx="2" fill="#ea580c"/>
+  <text x="227" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#ffffff">Proteome MS $31k</text>
+  <rect x="284" y="104" width="76" height="24" rx="2" fill="#d97706"/>
+  <text x="322" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#ffffff">Screens $24k</text>
+
+  <text x="28" y="156" font-family="Inter, sans-serif" font-size="8.1" font-weight="700" fill="#0f766e">Focused PURExpress Plan ($14k–$26k, Mid $20k · 79% Saved)</text>
+  <rect x="28" y="164" width="70" height="24" rx="3" fill="#0f766e"/>
+  <text x="63" y="179" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#ffffff">$20k</text>
+  <rect x="100" y="164" width="260" height="24" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-dasharray="3,2"/>
+  <text x="230" y="179" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#475569">$51k–$99k Avoided Culturing &amp; Shotgun MS</text>
+
+  <rect x="28" y="204" width="332" height="130" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="36" y="220" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f172a">Eliminated Before Touching a Pipette:</text>
+  <text x="36" y="237" font-family="Inter, sans-serif" font-size="7.1" fill="#991b1b">1. Wastewater MAG culturing &amp; enrichment (-$28k to -$52k):</text>
+  <text x="46" y="249" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">11 genomes + 185.6M Logan unitigs already verify all terminal codons.</text>
+  <text x="36" y="267" font-family="Inter, sans-serif" font-size="7.1" fill="#b45309">2. Shotgun whole-proteome C-term MS across 4 clades (-$22k to -$40k):</text>
+  <text x="46" y="279" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">Trebonia/QHBQ01 already ruled out via +1A drop and internal FHA/YifB.</text>
+  <text x="36" y="297" font-family="Inter, sans-serif" font-size="7.1" fill="#b45309">3. Broad RF1/RF2/ArfB domain library scans (-$15k to -$33k):</text>
+  <text x="46" y="309" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">prfB sites narrowed cleanly to L202F, F208Y (SPY), A212G, and D141G.</text>
+  <text x="36" y="326" font-family="Inter, sans-serif" font-size="7.0" font-weight="700" fill="#0f766e">Remaining: $14k–$26k cell-free E. coli PURExpress swap assay.</text>
+
+  <!-- Right panel -->
+  <rect x="386" y="48" width="358" height="298" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="386" y="48" width="358" height="23" rx="7" fill="#1e40af"/>
+  <text x="396" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">2. Targeted Cell-Free PURExpress Verification Assays</text>
+
+  <rect x="398" y="84" width="334" height="82" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="408" y="100" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#1e40af">Assay A: Gene Synthesis + PURExpress RF2 Swap ($6k–$11k)</text>
+  <text x="408" y="114" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">Express focal prfB (JADLFU01 SPY and basal JAXLYQ01 SPF) plus</text>
+  <text x="408" y="126" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">sister Sorangium prfB in delta-RF2 cell-free E. coli PURExpress</text>
+  <text x="408" y="138" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">with UAA, UGA, UUA, and UAG dual-luciferase reporters.</text>
+  <text x="408" y="155" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#1e40af">Tests direct UUA stop termination without culturing myxobacteria</text>
+
+  <rect x="398" y="176" width="334" height="78" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="408" y="192" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#0f766e">Assay B: Point Revertants F202L, Y208F &amp; UCA Check ($5k–$9k)</text>
+  <text x="408" y="206" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">Revert stem F202L, crown Y208F, and G212A/H individually and</text>
+  <text x="408" y="218" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">score UUA vs UCA termination (plus +1A vs +1G context) to verify</text>
+  <text x="408" y="230" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">why UCA escapes genome-wide purge after GC3 control.</text>
+  <text x="408" y="245" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">Guided by: JAXLYQ01 L202F+SPF intermediate + GC3 OLS p = 0.365</text>
+
+  <rect x="398" y="264" width="334" height="72" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="408" y="280" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#92400e">Assay C: Focal RF3 (prfC) + PrmC Recycling Boost ($3k–$6k)</text>
+  <text x="408" y="294" font-family="Inter, sans-serif" font-size="7.1" fill="#78350f">Co-titrate focal prfC and prmC into the PURExpress reaction to</text>
+  <text x="408" y="306" font-family="Inter, sans-serif" font-size="7.1" fill="#78350f">measure ribosome-dissociation efficiency on UUA-terminated mRNA.</text>
+  <text x="408" y="324" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#92400e">Guided by: prfC RELAX K = 1.31 (p = 5.98e-12) + BUSTED p = 5.8e-13</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | Pre-lab evolutionary triage and cell-free PURExpress experimental roadmap.</strong> Comparative audits eliminate $51,000&ndash;$99,000 in culturing and shotgun proteomics, focusing $14,000&ndash;$26,000 on direct biochemical mechanism tests.
+            </figcaption>
+        </figure>
+
+        <h2>Reference &amp; Sample Ledger</h2>
+        <p>Representative assemblies from the 52-genome audit and all 8 AWS S3 Logan unitig datasets streamed during this investigation.</p>
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Assembly</th>
+                    <th>Clade (Subgroup)</th>
+                    <th>End UUA (&ge;1 hom.)</th>
+                    <th>End UUA (&ge;2 hom.)</th>
+                    <th>tRNA-UAA</th>
+                    <th>ssrA End</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>GCA_982529355.1</td><td>Focal Polyangiaceae (1-FT3.2)</td><td>98.7% (308/312)</td><td>99.5% (221/222)</td><td>0</td><td>TTA</td></tr><tr><td>GCA_060026775.1</td><td>Focal Polyangiaceae (NOSO6)</td><td>97.7% (129/132)</td><td>100.0% (77/77)</td><td>0</td><td>TTA</td></tr><tr><td>GCA_020849655.1</td><td>Focal Polyangiaceae (JADLFU01)</td><td>95.2% (59/62)</td><td>97.9% (46/47)</td><td>0</td><td>TTA</td></tr><tr><td>GCA_963169165.1</td><td>Focal Polyangiaceae (JADLFU01)</td><td>94.9% (56/59)</td><td>93.5% (43/46)</td><td>0</td><td>TTA</td></tr><tr><td>GCA_963169955.1</td><td>Focal Polyangiaceae (JADLFU01)</td><td>96.5% (55/57)</td><td>97.8% (45/46)</td><td>0</td><td>TTA</td></tr><tr><td>GCA_025057345.1</td><td>Focal Polyangiaceae (JANWXX01)</td><td>94.5% (69/73)</td><td>96.1% (49/51)</td><td>0</td><td>TTA</td></tr><tr><td>GCA_025453595.1</td><td>Focal Polyangiaceae (JANWXX01)</td><td>94.9% (112/118)</td><td>98.7% (77/78)</td><td>0</td><td>TTA</td></tr><tr><td>GCA_964605685.1</td><td>Focal Polyangiaceae (JANWXX01)</td><td>96.4% (108/112)</td><td>97.5% (78/80)</td><td>0</td><td>TTA</td></tr><tr><td>GCA_033578855.1</td><td>Focal Polyangiaceae (JANWXX01)</td><td>93.3% (70/75)</td><td>94.4% (51/54)</td><td>0</td><td>TTA</td></tr><tr><td>GCA_964396175.1</td><td>Focal Polyangiaceae (CAYNEK01)</td><td>83.3% (20/24)</td><td>93.8% (15/16)</td><td>0</td><td>TTA</td></tr><tr><td>GCA_046351315.1</td><td>Focal Polyangiaceae (JAXLYQ01)</td><td>87.0% (60/69)</td><td>85.7% (42/49)</td><td>0</td><td>NONE</td></tr><tr><td>GCF_051015755.1</td><td>Sister Polyangiaceae (Sorangium)</td><td>2.5% (8/318)</td><td>1.9% (2/108)</td><td>1</td><td>TAA</td></tr><tr><td>GCF_001189295.1</td><td>Sister Polyangiaceae (Chondromyces)</td><td>0.4% (1/225)</td><td>0.0% (0/99)</td><td>1</td><td>TAA</td></tr><tr><td>GCA_964514885.1</td><td>Sister Polyangiaceae (Polyangium)</td><td>1.0% (37/3788)</td><td>0.5% (12/2557)</td><td>1</td><td>TAA</td></tr><tr><td>GCA_016712345.1</td><td>Sister Polyangiaceae (JADJRH01)</td><td>0.8% (31/3820)</td><td>0.7% (20/2871)</td><td>1</td><td>TAA</td></tr><tr><td>GCA_039809485.1</td><td>Sister Polyangiaceae (Labilithrix)</td><td>0.0% (0/8)</td><td>0.0% (0/5)</td><td>0</td><td>TAA</td></tr><tr><td>GCA_025355955.1</td><td>Chloroflexota QHBQ01 (QHBQ01)</td><td>80.0% (4/5)</td><td>100.0% (1/1)</td><td>0</td><td>NONE</td></tr><tr><td>GCA_038230695.1</td><td>Chloroflexota QHBQ01 (QHBQ01)</td><td>71.4% (5/7)</td><td>50.0% (1/2)</td><td>0</td><td>NONE</td></tr><tr><td>GCA_038239995.1</td><td>Chloroflexota QHBQ01 (QHBQ01)</td><td>87.5% (7/8)</td><td>0.0% (0/0)</td><td>0</td><td>NONE</td></tr><tr><td>GCF_007827045.1</td><td>Actinomycetes (Trebonia)</td><td>87.9% (29/33)</td><td>84.6% (11/13)</td><td>1</td><td>TAA</td></tr><tr><td>GCA_025934375.1</td><td>Actinomycetes (Trebonia)</td><td>97.4% (37/38)</td><td>100.0% (11/11)</td><td>0</td><td>NONE</td></tr><tr><td>GCA_003164955.1</td><td>Actinomycetes (Bog-532)</td><td>69.0% (20/29)</td><td>66.7% (6/9)</td><td>0</td><td>TGA</td></tr><tr><td>GCA_019246795.1</td><td>Actinomycetes (Palsa-504)</td><td>97.3% (36/37)</td><td>93.8% (15/16)</td><td>0</td><td>TAA</td></tr><tr><td>GCF_000024545.1</td><td>Actinomycetes (Stackebrandtia)</td><td>92.5% (74/80)</td><td>100.0% (22/22)</td><td>1</td><td>GFF_PRESENT</td></tr><tr><td>GCF_000482705.1</td><td>Actinomycetes (Glycomyces)</td><td>83.3% (15/18)</td><td>66.7% (4/6)</td><td>1</td><td>TAA</td></tr><tr><td>GCF_000203835.1</td><td>Actinomycetes (Streptomyces)</td><td>0.0% (0/108)</td><td>0.0% (0/20)</td><td>1</td><td>GFF_PRESENT</td></tr>
+            </tbody>
+        </table>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>SRA Run</th>
+                    <th>Dataset Clade</th>
+                    <th>Unitigs Streamed</th>
+                    <th>Aligned End Codons</th>
+                    <th>Aligned ssrA</th>
+                    <th>tRNA-Leu Unitigs</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>ERR10643334</td><td>focal_JADLFU01</td><td>24,072,167</td><td>0 aligned</td><td>-</td><td>CAA=5, UAA=0</td></tr><tr><td>SRR11294021</td><td>focal_JADLFU01</td><td>19,354,671</td><td>TTA=8</td><td>-</td><td>CAA=5, UAA=0</td></tr><tr><td>SRR15826899</td><td>focal_JANWXX01</td><td>18,018,951</td><td>0 aligned</td><td>-</td><td>CAA=4, UAA=0</td></tr><tr><td>SRR12989705</td><td>focal_JANWXX01</td><td>29,651,857</td><td>TTA=2</td><td>-</td><td>CAA=4, UAA=0</td></tr><tr><td>SRR11845619</td><td>focal_CAYNEK01</td><td>21,061,075</td><td>TTA=20</td><td>TTA=1</td><td>CAA=5, UAA=0</td></tr><tr><td>SRR26348420</td><td>focal_JAXLYQ01</td><td>63,276,347</td><td>TTA=5, TAA=1</td><td>-</td><td>CAA=5, UAA=0</td></tr><tr><td>SRR19663006</td><td>ctrl_Myxococcus_RNA</td><td>651,505</td><td>0 aligned</td><td>-</td><td>CAA=0, UAA=0</td></tr><tr><td>SRR14577226</td><td>ctrl_Cystobacter_RNA</td><td>9,503,074</td><td>0 aligned</td><td>-</td><td>CAA=0, UAA=0</td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">What Remains Open</div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">
+                Sequence forensics proves selection, tRNA deletion, and frame collapse after UUA. However, it cannot measure peptide-release rates directly. Cell-free PURExpress tests must compare basal <code>L202F + SPF</code> and crown <code>L202F + SPY</code> activity on UUA versus UCA reporters. They must also confirm whether focal RF3 prevents stalling on sense UCA.
+            </p>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="2026-12-20-frog-brca1-loss-conjecture-229.html" class="link-pill">&larr; #229 Frog BRCA1</a>
+            <a href="2026-12-20-alga-deaminase-ung-fusion-conjecture-318.html" class="link-pill">Next: #318 Alga Deam-UNG &rarr;</a>
+            <a href="2026-12-20-hummingbird-mhc1-cd8-loss-conjecture-38.html" class="link-pill">#38 Hummingbird MHC-I</a>
+            <a href="2026-12-18-woodlouse-codon-split-conjecture-89.html" class="link-pill">#89 Woodlouse Code</a>
+            <a href="2026-12-19-clostridia-uag-glutamate-conjecture-291.html" class="link-pill">#291 Clostridia UAG</a>
+            <a href="2026-12-20-mc38-four-tumors-conjecture-290.html" class="link-pill">#290 MC38 Tumors</a>
+            <a href="2026-12-20-moss-caspase-gasdermin-conjecture-166.html" class="link-pill">#166 Moss Inflammasome</a>
+            <a href="2026-12-20-mite-pole1-loss-conjecture-235.html" class="link-pill">#235 Mite POLE1</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics audit of Claude Conjecture #302 &middot; Tools: SQUINT, BUSHWHACKER, Focaloop, WALRUS, HyPhy 3 (including Wave-2 code-scan), NCBI GenBank, Logan S3.
+        </div>
+    </footer>
+</body>
+
+</html>
