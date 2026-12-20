@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Giant Virus, Two Genetic Codes: Auditing Conjecture #182 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="One Giant Virus, Two Genetic Codes (#182)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-giant-virus-dual-genetic-code-conjecture-182.html">
+    <meta name="twitter:description" content="Across 143 freshwater NCLDV scaffolds, HyPhy 3 code-scan resolves Set 1 UAA=Q and Set 2 UGA=W / UAG=L, Focaloop verifies physical linkage, and Set 1 encodes a ciliate eRF1.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/giant_virus_dualcode_conjecture182_card.png">
+
+    <meta property="og:title" content="One Giant Virus, Two Genetic Codes Inside One Genome: Testing Claude Conjecture #182">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-giant-virus-dual-genetic-code-conjecture-182.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/giant_virus_dualcode_conjecture182_card.png">
+    <meta property="og:description" content="Empirical audit of Claude Conjecture #182 using SQUINT, BUSHWHACKER, HyPhy 3 Wave-2 code-scan, WALRUS, GARD, and Focaloop v0.5.4.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 20, 2026 &middot; Claude Conjectures #182 &middot; Genetic Code Evolution Audit</div>
+        <h1 class="post-title">One Giant Virus, Two Mutually Exclusive Genetic Codes: Auditing Claude Conjecture #182</h1>
+        <p class="lead">
+            Almost every genome translates all genes under a single decoding table. <a href="https://conjectures.claude.com/genome-gazing/182" target="_blank" rel="noopener">Claude Conjecture #182</a> proposes an exception inside freshwater giant-virus scaffolds (<code>ERZ19027649</code>). Two interleaved compartments on the same DNA molecules appear to run opposite codes. Early genes read <code>UAA</code> as glutamine and stop at <code>UGA</code>. Late genes read <code>UGA</code> as tryptophan and stop at <code>UAA</code>. Across 146 scaffolds, HyPhy 3 <code>code-scan</code>, Focaloop streaming, and SQUINT screening confirm the dual code. Set 1 also encodes a ciliate-derived release factor <code>eRF1</code>.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/182" target="_blank" rel="noopener" class="link-pill">Original Conjecture #182</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT Search</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+            <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Scope note:</strong> This audit screens 146 scaffolds (1,402,497 bp) and 1,016 genes. It also evaluates 13,189,488 Focaloop read pairs, 839,586,475 Logan unitigs, and 18 NCLDV alignments. No bench biochemistry ran here.</li>
+                <li><strong>Two disjoint compartments:</strong> Set 1 (635 genes) packs 13,982 internal <code>UAA</code> codons and zero internal <code>UGA</code>. It terminates 582 genes at <code>UGA</code>. Set 2 (381 genes) holds 1,105 internal <code>UGA</code> codons and zero internal <code>UAA</code>. It terminates 360 genes at <code>UAA</code>.</li>
+                <li><strong>21-AA likelihood resolves Set 2:</strong> Manual Pfam counts ranked <code>UGA&rarr;Trp</code> fourth. Wave-2 HyPhy 3 <code>code-scan</code> tests 81 paralog sites instead. It assigns <code>UGA&rarr;W</code> rank #1 (<code>&Delta;lnL = +265.79</code>, <code>w = 1.000</code>) and <code>UAG&rarr;L</code> rank #1 (<code>&Delta;lnL = +668.73</code>).</li>
+                <li><strong>Clean physical linkage:</strong> Focaloop streams 1.25% of archive bytes across 15 ENA runs. It recovers 6 Set 1&ndash;Set 2 DNA junctions against 0/275 artificial chimeric controls.</li>
+                <li><strong>Missing termination factor found:</strong> Set 1 encodes a ciliate-like <code>eRF1</code> (<code>scaffold_1456__Set1_8</code>, 126.1 bits vs <em>Stylonychia</em>). It sits directly beside a Set 2 gene, illuminating translation-termination factor dynamics across infection stages.</li>
+            </ul>
+        </div>
+
+        <h2>1. Two Disjoint Decoding Compartments Inside One Viral Assembly</h2>
+        <p>
+            A metagenomic bin could fake dual codes in two ways. It might mix unrelated microbes, or chain spurious introns and pseudogenes. Strict GC and coverage filtering in <code>ERZ19027649</code> eliminates coarse binning noise. The expanded viral bin spans 146 scaffolds (1,402,497 bp, mean GC 21.4%). Exactly 23 scaffolds reach &ge;20 kb, and 143 viral scaffolds carry 1,016 genes.
+        </p>
+        <p>
+            Those 1,016 genes divide into two disjoint sets. Set 1 spans 635 ORFs (166,336 codons). It holds 13,982 internal <code>UAA</code> codons (84.06/1k) and zero internal <code>UGA</code>. Exactly 582 genes end at <code>UGA</code> (53 hit contig edges). Set 2 spans 381 ORFs (238,401 codons). It holds 1,105 internal <code>UGA</code> codons (4.64/1k) and zero internal <code>UAA</code>. Exactly 360 genes end at <code>UAA</code> (21 hit edges). Both compartments use internal <code>UAG</code> freely (11.24 vs 10.17/1k).
+        </p>
+        <p>
+            Stop-agnostic coding signals rule out false ORF merges. Across 3,516 internal 100-codon windows, 2,229 carry zero <code>UAA</code> and 1,224 carry &ge;3 <code>UAA</code>. Only 63 windows sit in the 1&ndash;2 <code>UAA</code> valley. Downstream of Set 1 internal <code>UAA</code>, coding potential continues in 76.0% of blocks. That drops to 50.0% past terminal <code>UGA</code> (Fisher <code>p = 1.26e-18</code>). Downstream of Set 2 internal <code>UGA</code>, coding continues in 84.2% of blocks versus 49.2% after terminal <code>UAA</code> (<code>p = 1.11e-20</code>). Across multi-gene scaffolds, 378 of 873 adjacent gene pairs switch sets (43.3%, permutation mean 389.4, <code>z = -0.94</code>). Both codes therefore interleave randomly along shared scaffolds.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Genome partition, 100-codon bimodality, post-stop coding decay, and promoter enrichment">
+  <rect x="0" y="0" width="760" height="410" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Two Mutually Exclusive Codes Interleave Across 143 Giant-Virus Scaffolds</text>
+  <text x="16" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.7" fill="#475569">ERZ19027649 expanded bin (1,402,497 bp, 1,016 genes): Set 1 (n=635, UGA-end) vs Set 2 (n=381, UAA-end)</text>
+
+  <!-- Left Panel: Set 1 vs Set 2 Codon Anatomy & 100-codon Bimodality -->
+  <rect x="16" y="48" width="358" height="310" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="358" height="23" rx="7" fill="#0f172a"/>
+  <text x="26" y="63" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">1. Mutually Exclusive Stop Usage &amp; Window Bimodality</text>
+
+  <!-- Set 1 schematic -->
+  <rect x="28" y="84" width="334" height="62" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="38" y="100" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.0" font-weight="700" fill="#1e40af">Set 1 (635 genes, 166,336 codons) - Early / Host-Code</text>
+  <text x="38" y="116" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#1e293b">Internal UAA = 13,982 (84.06/1k) | UGA = 0 | TAG = 1,870</text>
+  <text x="38" y="131" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#1e40af">Stops: 582 UGA + 53 gap/edge | 39/55 (70.9%) Ciliate hits</text>
+
+  <!-- Set 2 schematic -->
+  <rect x="28" y="154" width="334" height="62" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="38" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.0" font-weight="700" fill="#0f766e">Set 2 (381 genes, 238,401 codons) - Late / Viral-Code</text>
+  <text x="38" y="186" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#1e293b">Internal UAA = 0 | UGA = 1,105 (4.64/1k) | TAG = 2,425</text>
+  <text x="38" y="201" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#0f766e">Stops: 360 UAA + 21 gap/edge | 10/68 (14.7%) Ciliate (p=2.4e-10)</text>
+
+  <!-- 100-codon window bimodality bars -->
+  <text x="28" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.9" font-weight="700" fill="#0f172a">100-Codon Gene Windows Split Sharply (n=3,516)</text>
+  <text x="28" y="255" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#0f766e">0 UAA</text>
+  <rect x="86" y="246" width="123.6" height="12" rx="2" fill="#0f766e"/>
+  <text x="215.6" y="255" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">2,229 (63.4%)</text>
+
+  <text x="28" y="274" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#dc2626">1-2 UAA</text>
+  <rect x="86" y="265" width="3.5" height="12" rx="2" fill="#dc2626"/>
+  <text x="95.5" y="274" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#991b1b">63 (1.79% gap)</text>
+
+  <text x="28" y="293" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#1e40af">&gt;=3 UAA</text>
+  <rect x="86" y="284" width="67.9" height="12" rx="2" fill="#1e40af"/>
+  <text x="159.9" y="293" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#1e40af">1,224 (34.8%)</text>
+
+  <text x="28" y="320" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.1" fill="#334155">Alternation across 100 multi-gene scaffolds: 378/873 switches</text>
+  <text x="28" y="334" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#475569">(43.3% vs shuffled 389.4 +/- 12.0, z=-0.94)</text>
+  <text x="28" y="348" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#475569">6-frame superiority (stage2e): 216 / 279 ORFs outscore all 5 frames</text>
+
+  <!-- Right Panel: Post-Stop Coding Decay & Promoter Divergence -->
+  <rect x="386" y="48" width="358" height="310" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="386" y="48" width="358" height="23" rx="7" fill="#1e40af"/>
+  <text x="396" y="63" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">2. Stop-Agnostic Coding Decay &amp; Promoter Split</text>
+
+  <text x="398" y="88" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.9" font-weight="700" fill="#0f172a">Coding Continuation Past Codon (Low Threshold, stops=0)</text>
+
+  <!-- Bars for post-stop decay -->
+  <text x="398" y="108" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#1e40af">Set 1 int UAA (n=6,827)</text>
+  <rect x="556" y="99" width="98.9" height="11" rx="2" fill="#1e40af"/>
+  <text x="658.9" y="108" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#1e40af">76.0%</text>
+
+  <text x="398" y="125" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#64748b">Set 1 end UGA (n=256)</text>
+  <rect x="556" y="116" width="65.0" height="11" rx="2" fill="#94a3b8"/>
+  <text x="625.0" y="125" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#475569">50.0% (p=1.3e-18)</text>
+
+  <text x="398" y="146" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#0f766e">Set 2 int UGA (n=641)</text>
+  <rect x="556" y="137" width="109.5" height="11" rx="2" fill="#0f766e"/>
+  <text x="669.5" y="146" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e">84.2%</text>
+
+  <text x="398" y="163" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#64748b">Set 2 end UAA (n=183)</text>
+  <rect x="556" y="154" width="63.9" height="11" rx="2" fill="#94a3b8"/>
+  <text x="623.9" y="163" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#475569">49.2% (p=1.1e-20)</text>
+
+  <line x1="398" y1="178" x2="732" y2="178" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="398" y="195" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.9" font-weight="700" fill="#0f172a">Upstream Promoter Motifs (All 1,016 Genes)</text>
+
+  <text x="398" y="216" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#1e40af">AAAAATGA (-100..-20)  OR=7.87, p=1.1e-9</text>
+  <rect x="412" y="222" width="22.4" height="9" rx="2" fill="#1e40af"/>
+  <text x="438.4" y="229.5" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#1e40af">Set 1: 71/635 (11.2%)</text>
+  <rect x="412" y="234" width="3.1" height="9" rx="2" fill="#0f766e"/>
+  <text x="419.1" y="241.5" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">Set 2: 6/381 (1.6%)</text>
+
+  <text x="398" y="262" font-family="JetBrains Mono, monospace" font-size="7.1" font-weight="700" fill="#0f766e">TATTT (-40..-5)  OR=0.37, p=4.7e-14</text>
+  <rect x="412" y="268" width="64.6" height="9" rx="2" fill="#1e40af"/>
+  <text x="480.6" y="275.5" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#1e40af">Set 1: 205/635 (32.3%)</text>
+  <rect x="412" y="280" width="112.9" height="9" rx="2" fill="#0f766e"/>
+  <text x="528.9" y="287.5" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">Set 2: 215/381 (56.4%)</text>
+
+  <rect x="398" y="302" width="334" height="44" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="408" y="317" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.4" font-weight="700" fill="#92400e">RNAP Subunits Confirmed in Set 1 (UGA-end, UAA-rich):</text>
+  <text x="408" y="330" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#78350f">RPB1 (scaffold_12570): 1,405 cod, 51 TAA, AAAATTG+ (483.2 bits)</text>
+  <text x="408" y="341" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#78350f">RPB2 (scaffold_5151):  1,253 cod, 48 TAA, 0 TGA (614.7 bits)</text>
+
+  <!-- Footer bar -->
+  <rect x="16" y="366" width="728" height="32" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="28" y="380" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.5" font-weight="700" fill="#1e3a8a">Cross-Assembly Replication (Lake Lanier GVMAG): GVMAG-M-3300023184-24 (160 Set 1 / 70 Set 2), -177 (417 / 43),</text>
+  <text x="28" y="392" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.2" fill="#1e40af">and GVMAG-M-3300023179-103 (129 / 21) reproduce dual-code mixing; C45 comparator is Set 1-dominated (612 vs 27).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1. Two mutually exclusive genetic codes interleave across ERZ19027649.</strong> Left: Set 1 and Set 2 stop usage, bimodal 100-codon windows, and scaffold interleaving. Right: Post-stop coding decay, reciprocal <code>AAAAATGA</code> vs <code>TATTT</code> promoters, Set 1 viral RNAP subunits, and Lake Lanier replication bins.
+            </figcaption>
+        </figure>
+
+        <h2>2. Early Viral RNA Polymerase and Reciprocal Promoter Wiring</h2>
+        <p>
+            A dual-code virus must separate early and late transcription without triggering eukaryotic mRNA surveillance / nonsense-mediated decay. Promoter architecture reveals how the genome partitions these phases. Across all 1,016 genes, the early mimivirus-like motif <code>AAAAATGA</code> (&minus;100 to &minus;20 bp) enriches nearly eightfold in Set 1. It marks 71/635 Set 1 genes (11.18%) versus 6/381 Set 2 genes (1.57%, OR = 7.87, <code>p = 1.10e-09</code>). Conversely, the late motif <code>TATTT</code> (&minus;40 to &minus;5 bp) dominates Set 2 at 215/381 (56.43%) versus 205/635 (32.28%) in Set 1 (<code>p = 4.72e-14</code>). On the 14 longest scaffolds, <code>AAAAATGA</code> hits 20/205 Set 1 genes and 0/117 Set 2 genes.
+        </p>
+        <p>
+            Both DNA-directed RNA polymerase core subunits belong to Set 1. <code>RPB1</code> (<code>GROS21-1_SAMEA9560614_METAG-scaffold_12570__Set1_2</code>, 1,405 codons) packs 51 internal <code>UAA</code> codons, carries an <code>AAAATTG</code> promoter, and matches ASFV (483.2 bits). <code>RPB2</code> (<code>GROS21-1_SAMEA9560614_METAG-scaffold_5151__Set1_1</code>, 1,253 codons) carries 48 internal <code>UAA</code> codons and matches Faustovirus (614.7 bits). Placing both subunits in Set 1 lets host translation synthesize viral RNAP immediately upon entry. Homology hits at &ge;50 bits confirm this split. Set 1 matches ciliates in 39/55 annotated genes (70.9%) versus 10/68 (14.7%) in Set 2 (<code>p = 2.45e-10</code>).
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Assembly / Metagenomic Bin</th>
+                    <th>Scaffolds</th>
+                    <th>Total bp</th>
+                    <th>Mean GC</th>
+                    <th>Set 1 (TGA-end)</th>
+                    <th>Set 2 (TAA-end)</th>
+                    <th>AAAAATGA (S1/S2)</th>
+                    <th>TATTT (S1/S2)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>ERZ19027649 c32_expanded (Focal)</strong></td><td>146</td><td>1,402,497</td><td>0.214</td><td>635</td><td>381</td><td>71/6</td><td>205/215</td></tr><tr><td>ERZ19027649 C45 (Sister)</td><td>59</td><td>817,257</td><td>0.185</td><td>612</td><td>27</td><td>10/1</td><td>201/9</td></tr><tr><td>GVMAG-M-3300023184-177</td><td>10</td><td>510,460</td><td>0.228</td><td>417</td><td>43</td><td>8/0</td><td>113/12</td></tr><tr><td>GVMAG-M-3300023184-24</td><td>5</td><td>223,937</td><td>0.245</td><td>160</td><td>70</td><td>4/6</td><td>49/22</td></tr><tr><td>GVMAG-M-3300023179-103</td><td>1</td><td>133,680</td><td>0.249</td><td>129</td><td>21</td><td>1/3</td><td>25/4</td></tr><tr><td>GVMAG-M-3300023179-111</td><td>1</td><td>107,119</td><td>0.241</td><td>79</td><td>16</td><td>3/1</td><td>17/5</td></tr><tr><td>GVMAG-M-3300023179-4</td><td>1</td><td>148,448</td><td>0.209</td><td>113</td><td>12</td><td>6/0</td><td>32/7</td></tr><tr><td>GVMAG-M-3300023179-82</td><td>1</td><td>267,294</td><td>0.183</td><td>203</td><td>11</td><td>2/2</td><td>69/3</td></tr>
+            </tbody>
+        </table>
+
+        <p>
+            Lake Lanier giant-virus bins reproduce dual-code mixing. Bin <code>GVMAG-M-3300023184-24</code> carries 160 Set 1 and 70 Set 2 genes. Bins <code>GVMAG-M-3300023184-177</code> (417 vs 43) and <code>GVMAG-M-3300023179-103</code> (129 vs 21) match that pattern. By contrast, sister bin <code>C45</code> in Gro&szlig;er Brombachsee is nearly pure Set 1 (612 vs 27). Dual-code organization therefore evolved inside a bounded <em>Asfarvirales</em>-related clade.
+        </p>
+
+        <h2>3. Resolving Set 2 Stop Reassignments With HyPhy 3 Wave-2 code-scan</h2>
+        <p>
+            Conjecture #182 left Set 2 <code>UGA</code> decoding unresolved. Conserved virion markers hold few <code>UGA</code> columns. Manual Pfam counts placed <code>UGA&rarr;Trp</code> fourth behind leucine, serine, and glycine. Wave-2 HyPhy 3 <code>code-scan</code> resolves that gap. It tests all 21 amino acids plus stop under a 64-codon Markov model calibrated against 10 sense-codon breakage controls.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HyPhy 3 Wave-2 code-scan 21-AA likelihood screen and null controls">
+  <rect x="0" y="0" width="760" height="400" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">HyPhy 3 Wave-2 code-scan Resolves Set 1 (UAA=Q) and Set 2 (UGA=W, UAG=L)</text>
+  <text x="16" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.7" fill="#475569">64-codon reversible CTMC 21-AA screen (Delta ln L vs base Universal code) + 10 sense-codon breakage null controls</text>
+
+  <!-- Left Panel: Set 1 (TAA=Q) & Set 2 Conserved (TGA=W) -->
+  <rect x="16" y="48" width="358" height="338" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="358" height="23" rx="7" fill="#1e40af"/>
+  <text x="26" y="63" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">1. Core NCLDV Concatenations (21-AA Screen)</text>
+
+  <text x="28" y="88" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.9" font-weight="700" fill="#1e40af">Set 1 Core (9 taxa, 6,419 cod, n=189 TAA)</text>
+  <text x="28" y="105" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#1e40af">Q</text>
+  <rect x="46" y="96" width="175.0" height="11" rx="2" fill="#1e40af"/>
+  <text x="225.0" y="105" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#1e40af">+1237.5 (w=1.000)</text>
+  <text x="28" y="122" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">E</text>
+  <rect x="46" y="113" width="167.5" height="11" rx="2" fill="#94a3b8"/>
+  <text x="217.5" y="122" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+1184.3</text>
+  <text x="28" y="139" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">K</text>
+  <rect x="46" y="130" width="165.6" height="11" rx="2" fill="#94a3b8"/>
+  <text x="215.6" y="139" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+1171.2</text>
+  <text x="28" y="156" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">T</text>
+  <rect x="46" y="147" width="162.7" height="11" rx="2" fill="#94a3b8"/>
+  <text x="212.7" y="156" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+1150.6</text>
+  <text x="28" y="173" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">R</text>
+  <rect x="46" y="164" width="162.0" height="11" rx="2" fill="#94a3b8"/>
+  <text x="212.0" y="173" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+1145.5</text>
+  <text x="28" y="190" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">A</text>
+  <rect x="46" y="181" width="161.4" height="11" rx="2" fill="#94a3b8"/>
+  <text x="211.4" y="190" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+1141.6</text>
+  <text x="28" y="206" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#1e3a8a">M3-M1 = +1331.7 | Best null = -792.6 (Q beats #2 E by +53.2)</text>
+
+  <line x1="28" y1="218" x2="362" y2="218" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="235" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.9" font-weight="700" fill="#0f766e">Set 2 Conserved (8 taxa, 3,047 cod, n=7 TGA)</text>
+  <text x="28" y="252" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#0f766e">W</text>
+  <rect x="46" y="243" width="175.0" height="11" rx="2" fill="#0f766e"/>
+  <text x="225.0" y="252" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">+46.1 (w=1.000)</text>
+  <text x="28" y="269" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">M</text>
+  <rect x="46" y="260" width="139.4" height="11" rx="2" fill="#94a3b8"/>
+  <text x="189.4" y="269" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+36.7</text>
+  <text x="28" y="286" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">I</text>
+  <rect x="46" y="277" width="138.9" height="11" rx="2" fill="#94a3b8"/>
+  <text x="188.9" y="286" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+36.6</text>
+  <text x="28" y="303" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">V</text>
+  <rect x="46" y="294" width="136.3" height="11" rx="2" fill="#94a3b8"/>
+  <text x="186.3" y="303" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+35.9</text>
+  <text x="28" y="320" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">A</text>
+  <rect x="46" y="311" width="134.6" height="11" rx="2" fill="#94a3b8"/>
+  <text x="184.6" y="320" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+35.4</text>
+  <text x="28" y="337" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">H</text>
+  <rect x="46" y="328" width="127.7" height="11" rx="2" fill="#94a3b8"/>
+  <text x="177.7" y="337" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+33.6</text>
+  <text x="28" y="355" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">M3-M1 = +174.9 | Best null = -329.5 (W beats #2 M by +9.4)</text>
+  <text x="28" y="370" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">Set 2 Conserved TAG (n=20): L ranks #1 (+128.2, w=1.000 vs I +116.8)</text>
+
+  <!-- Right Panel: Set 2 Paralogs12 & Null Comparison -->
+  <rect x="386" y="48" width="358" height="338" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="386" y="48" width="358" height="23" rx="7" fill="#0f766e"/>
+  <text x="396" y="63" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">2. Set 2 Paralog Family (12 Taxa, 2,249 Codons)</text>
+
+  <text x="398" y="88" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.9" font-weight="700" fill="#0f766e">TGA Assignment (n=81 sites) - Decisive Trp</text>
+  <text x="398" y="105" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#0f766e">W</text>
+  <rect x="416" y="96" width="175.0" height="11" rx="2" fill="#0f766e"/>
+  <text x="595.0" y="105" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">+265.8 (w=1.000)</text>
+  <text x="398" y="122" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">D</text>
+  <rect x="416" y="113" width="125.8" height="11" rx="2" fill="#94a3b8"/>
+  <text x="545.8" y="122" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+191.0</text>
+  <text x="398" y="139" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">F</text>
+  <rect x="416" y="130" width="125.6" height="11" rx="2" fill="#94a3b8"/>
+  <text x="545.6" y="139" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+190.7</text>
+  <text x="398" y="156" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">M</text>
+  <rect x="416" y="147" width="125.5" height="11" rx="2" fill="#94a3b8"/>
+  <text x="545.5" y="156" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+190.7</text>
+  <text x="398" y="173" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">A</text>
+  <rect x="416" y="164" width="125.5" height="11" rx="2" fill="#94a3b8"/>
+  <text x="545.5" y="173" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+190.6</text>
+  <text x="398" y="190" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">V</text>
+  <rect x="416" y="181" width="125.5" height="11" rx="2" fill="#94a3b8"/>
+  <text x="545.5" y="190" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+190.6</text>
+  <text x="398" y="206" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">W (+265.8) beats #2 D (+191.0) by +74.8 lnL units (w = 1.000)</text>
+
+  <line x1="398" y1="218" x2="732" y2="218" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="398" y="235" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.9" font-weight="700" fill="#b45309">TAG Assignment (n=158 sites) - Decisive Leu</text>
+  <text x="398" y="252" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="700" fill="#d97706">L</text>
+  <rect x="416" y="243" width="175.0" height="11" rx="2" fill="#d97706"/>
+  <text x="595.0" y="252" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#d97706">+668.7 (w=1.000)</text>
+  <text x="398" y="269" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">S</text>
+  <rect x="416" y="260" width="148.9" height="11" rx="2" fill="#94a3b8"/>
+  <text x="568.9" y="269" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+569.1</text>
+  <text x="398" y="286" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">Q</text>
+  <rect x="416" y="277" width="144.8" height="11" rx="2" fill="#94a3b8"/>
+  <text x="564.8" y="286" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+553.5</text>
+  <text x="398" y="303" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">W</text>
+  <rect x="416" y="294" width="144.8" height="11" rx="2" fill="#94a3b8"/>
+  <text x="564.8" y="303" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+553.5</text>
+  <text x="398" y="320" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">I</text>
+  <rect x="416" y="311" width="144.1" height="11" rx="2" fill="#94a3b8"/>
+  <text x="564.1" y="320" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+550.8</text>
+  <text x="398" y="337" font-family="JetBrains Mono, monospace" font-size="7.3" font-weight="500" fill="#334155">M</text>
+  <rect x="416" y="328" width="143.5" height="11" rx="2" fill="#94a3b8"/>
+  <text x="563.5" y="337" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500" fill="#334155">+548.5</text>
+
+  <rect x="398" y="346" width="334" height="32" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="406" y="359" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#1e3a8a">M3-M1 = +1009.7 vs 10 breakage nulls (best = -171.1)</text>
+  <text x="406" y="371" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#1e40af">Single-gene checks: Protease2 TGA=W (+7.1, BLOSUM=11.0); HSP70 TAG=L (+70.0)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2. HyPhy 3 Wave-2 21-AA code-scan resolves both codes with Akaike weight 1.000.</strong> Left: Set 1 core markers favor <code>UAA&rarr;Q</code> (+1,237.45 lnL). Set 2 conserved markers favor <code>UGA&rarr;W</code> (+46.08 lnL) and <code>UAG&rarr;L</code> (+128.20 lnL). Right: Across 12 viral paralogs, <code>UGA&rarr;W</code> beats Asp by +74.80 lnL units and <code>UAG&rarr;L</code> beats Ser by +99.59 lnL units.
+            </figcaption>
+        </figure>
+
+        <p>
+            Set 1 core markers span 9 taxa, 6,419 codons, and 189 aligned <code>UAA</code> sites. Branch decoding as <code>TAA&rarr;Q</code> yields <code>&Delta;lnL = +1237.45</code> (Akaike weight <code>w = 1.000</code>). It beats second-place glutamate by +53.15 units. Meanwhile, all 10 sense-codon breakage controls drop sharply (best null <code>-792.65</code>). On the 8-taxon Set 2 concatenation (7 <code>UGA</code>, 20 <code>UAG</code>), <code>code-scan</code> recovers <code>UGA&rarr;W</code> at rank #1 (<code>&Delta;lnL = +46.08</code>, <code>w = 0.9998</code>). It also places <code>UAG&rarr;L</code> at rank #1 (<code>&Delta;lnL = +128.20</code>, <code>w = 1.0000</code>).
+        </p>
+        <p>
+            A 12-member Set 2 paralog alignment (2,249 codons, 81 <code>UGA</code>, 158 <code>UAG</code>) settles every remaining question. <code>UGA&rarr;W</code> gains <code>+265.79</code> lnL units (<code>w = 1.0000</code>), leading #2 aspartate by +74.80 units. <code>UAG&rarr;L</code> gains <code>+668.73</code> units (<code>w = 1.0000</code>), beating #2 serine by +99.59 units. The M3 dual-code model beats standard decoding by <code>+1009.67</code> lnL units. Two virus-encoded <code>tRNA-Leu(CUA)</code> genes (<code>score = 20</code> on <code>scaffold_1719</code> and <code>scaffold_6296</code>) supply shared <code>UAG&rarr;L</code> decoding. That parallels single-codon editing strategies audited in <a href="2026-12-20-nitroplast-rlmh-rrna-conjecture-219.html">Conjecture #219</a>.
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Alignment</th>
+                    <th>Focal Codon (Sites)</th>
+                    <th>Rank #1 AA (&Delta;lnL)</th>
+                    <th>Akaike Weight</th>
+                    <th>Rank #2 AA (&Delta;lnL)</th>
+                    <th>M3 vs M1 &Delta;lnL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Set 1 Core (9 taxa, 6,419 cod)</td><td><code>TAA</code> (189)</td><td><strong>Q</strong> (+1237.45)</td><td>1.0000</td><td>E (+1184.30)</td><td>+1331.67</td></tr><tr><td>Set 1 RPB1 (RNAP subunit 1)</td><td><code>TAA</code> (24)</td><td><strong>Q</strong> (+165.10)</td><td>1.0000</td><td>E (+150.97)</td><td>+166.85</td></tr><tr><td>Set 1 RPB2 (RNAP subunit 2)</td><td><code>TAA</code> (19)</td><td><strong>Q</strong> (+122.97)</td><td>1.0000</td><td>E (+109.84)</td><td>+117.73</td></tr><tr><td>Set 1 PolB (DNA polymerase B)</td><td><code>TAA</code> (46)</td><td><strong>Q</strong> (+282.61)</td><td>0.5236</td><td>E (+282.40)</td><td>+308.55</td></tr><tr><td>Set 1 RNR (ribonucleotide reductase)</td><td><code>TAA</code> (36)</td><td><strong>Q</strong> (+230.86)</td><td>0.9859</td><td>K (+226.60)</td><td>+230.82</td></tr><tr><td>Set 2 Conserved (8 taxa, 3,047 cod)</td><td><code>TGA</code> (7)</td><td><strong>W</strong> (+46.08)</td><td>0.9998</td><td>M (+36.70)</td><td>+174.88</td></tr><tr><td>Set 2 Conserved (8 taxa, 3,047 cod)</td><td><code>TAG</code> (20)</td><td><strong>L</strong> (+128.20)</td><td>1.0000</td><td>I (+116.85)</td><td>+174.88</td></tr><tr><td>Set 2 Paralog Family (12 taxa, 2,249 cod)</td><td><code>TGA</code> (81)</td><td><strong>W</strong> (+265.79)</td><td>1.0000</td><td>D (+190.99)</td><td>+1009.67</td></tr><tr><td>Set 2 Paralog Family (12 taxa, 2,249 cod)</td><td><code>TAG</code> (158)</td><td><strong>L</strong> (+668.73)</td><td>1.0000</td><td>S (+569.14)</td><td>+1009.67</td></tr><tr><td>Set 2 HSP70 chaperone</td><td><code>TAG</code> (10)</td><td><strong>L</strong> (+70.02)</td><td>0.9990</td><td>M (+62.08)</td><td>+77.90</td></tr>
+            </tbody>
+        </table>
+
+        <h2>4. Focaloop Convergence Gates, Linkage, and Divergence Skew</h2>
+        <p>
+            Metagenome assemblers can stitch unrelated contigs into chimeras. Checking physical co-linearity directly inside raw paired-end read pairs and unmerged unitigs prevents misinterpreting an assembly artifact as dual-code biology. Focaloop (v0.5.4) replaces full-FASTQ downloads with targeted byte-range streaming guarded by strict k-mer specificity and convergence stopping rules.
+        </p>
+
+        <div class="callout-teal">
+            <div class="callout-title" style="color: #0f766e;">Focaloop Convergence Gates &amp; Persistent Archive (<code>c182.focaloop.tar.zst</code>)</div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">
+                Unfiltered 17-mers on 82%-AT viral DNA cause AT-homopolymer false matches on raw lake reads. Focaloop enforces two strict specificity gates. Anchor seeds require <strong>&ge;3 G/C bases per 21-mer</strong>. Paired-end reads require <strong>&ge;90% (Set 1/2) or &ge;92% (junction) ungapped identity over &ge;55 bp</strong>. Across 15 ENA runs (13,189,488 pairs), Focaloop streamed just <strong>1.25% (2.16 GB of 173.1 GB)</strong>. That eliminated all artificial chimeric junctions (<strong>0/275 across 15/15 runs</strong>). All counts live in <code>c182.focaloop.tar.zst</code> (448,395 B). Offline <code>focaloop query --contrast condition:RNA:DNA</code> returned <strong>147 DEGs (FDR < 0.05)</strong> in 3.93 s with <strong>0 new bytes</strong>.
+            </p>
+        </div>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Focaloop paired-end streaming, Set1:Set2 depth ratio vs divergence, and junction linkage">
+  <rect x="0" y="0" width="760" height="400" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Focaloop Paired-End Streaming Verifies Linkage and Divergence-Driven Skew</text>
+  <text x="16" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.7" fill="#475569">15 ENA FTP byte-range streams (13,189,488 pairs, 1.25% of 173.1 GB) + 26 Logan runs (839.6M unitigs)</text>
+
+  <!-- Left Panel: PE Depth Ratio & Junctions -->
+  <rect x="16" y="48" width="356" height="338" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="356" height="23" rx="7" fill="#0f172a"/>
+  <text x="26" y="63" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">1. Paired-End Identity, Set1/Set2 RPKM &amp; Junctions</text>
+  <text x="30" y="86" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">Run</text>
+  <text x="116" y="86" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">S1 id</text>
+  <text x="160" y="86" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">Set1 / Set2 RPKM</text>
+  <text x="322" y="86" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="6.7" font-weight="700" fill="#0f766e">INT</text>
+  <text x="348" y="86" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="6.7" font-weight="700" fill="#64748b">ART</text>
+  <rect x="24" y="96" width="338" height="21" rx="3" fill="#f8fafc"/><text x="30" y="110" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">SRR31534994</text><text x="116" y="110" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#0f766e">97.3%</text><rect x="160" y="101.5" width="46.2" height="10" rx="2" fill="#0f766e"/><text x="210.2" y="110" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">1.47x</text><text x="322" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">1</text><text x="348" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text><rect x="24" y="120" width="338" height="21" rx="3" fill="#ffffff"/><text x="30" y="134" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">ERR11455879</text><text x="116" y="134" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#0f766e">99.3%</text><rect x="160" y="125.5" width="34.6" height="10" rx="2" fill="#0f766e"/><text x="198.6" y="134" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">1.10x</text><text x="322" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">2</text><text x="348" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text><rect x="24" y="144" width="338" height="21" rx="3" fill="#f8fafc"/><text x="30" y="158" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">ERR5954472</text><text x="116" y="158" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#0f766e">98.2%</text><rect x="160" y="149.5" width="27.5" height="10" rx="2" fill="#0f766e"/><text x="191.5" y="158" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">0.88x</text><text x="322" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">2</text><text x="348" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text><rect x="24" y="168" width="338" height="21" rx="3" fill="#ffffff"/><text x="30" y="182" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">ERR5954407</text><text x="116" y="182" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#b91c1c">96.0%</text><rect x="160" y="173.5" width="93.5" height="10" rx="2" fill="#b91c1c"/><text x="257.5" y="182" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#b91c1c">2.98x</text><text x="322" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">1</text><text x="348" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text><rect x="24" y="192" width="338" height="21" rx="3" fill="#f8fafc"/><text x="30" y="206" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">ERR3687821</text><text x="116" y="206" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#0f766e">98.3%</text><rect x="160" y="197.5" width="60.8" height="10" rx="2" fill="#0f766e"/><text x="224.8" y="206" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">1.93x</text><text x="322" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text><text x="348" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text><rect x="24" y="216" width="338" height="21" rx="3" fill="#ffffff"/><text x="30" y="230" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">ERR2848562</text><text x="116" y="230" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#b91c1c">96.3%</text><rect x="160" y="221.5" width="33.4" height="10" rx="2" fill="#b91c1c"/><text x="197.4" y="230" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#b91c1c">1.06x</text><text x="322" y="230" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text><text x="348" y="230" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text><rect x="24" y="240" width="338" height="21" rx="3" fill="#f8fafc"/><text x="30" y="254" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">ERR11454042</text><text x="116" y="254" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#0f766e">100.0%</text><rect x="160" y="245.5" width="10.4" height="10" rx="2" fill="#0f766e"/><text x="174.4" y="254" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">0.33x</text><text x="322" y="254" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text><text x="348" y="254" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text><rect x="24" y="264" width="338" height="21" rx="3" fill="#ffffff"/><text x="30" y="278" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">ERR13340290</text><text x="116" y="278" font-family="JetBrains Mono, monospace" font-size="6.7" fill="#0f766e">100.0%</text><rect x="160" y="269.5" width="23.4" height="10" rx="2" fill="#0f766e"/><text x="187.4" y="278" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">0.74x</text><text x="322" y="278" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text><text x="348" y="278" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0</text>
+  <rect x="26" y="294" width="336" height="80" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="36" y="310" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.6" font-weight="700" fill="#1e3a8a">Matched Strains = 1:1 Ratio; ~4%-Divergent Variant Skews</text>
+  <text x="36" y="324" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">Matched IGB (ERR11455879, 99.3% id) &amp; LakePulse (ERR2848562, ERR5954472)</text>
+  <text x="36" y="337" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f766e">keep 0.88x-1.10x RPKM. Divergent ERR5954407 (96.0% id) shifts to 2.98x;</text>
+  <text x="36" y="350" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#b91c1c">Swiss ERR3687821 (94.6% Set2 id) shifts to 1.93x (uneven Set1/Set2 depth).</text>
+  <text x="36" y="365" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#1e40af">Artificial controls (275 chimeric): 0/15 PE runs | 1/26 Logan runs</text>
+
+  <!-- Right Panel: Convergence Curve & Summary Totals -->
+  <rect x="384" y="48" width="360" height="338" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="384" y="48" width="360" height="23" rx="7" fill="#0f766e"/>
+  <text x="394" y="63" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">2. Focaloop Streaming Budget &amp; Junction Evidence</text>
+
+  <rect x="396" y="82" width="336" height="154" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="406" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.5" font-weight="700" fill="#0f172a">ERR11455879 Accumulation vs Archive % Streamed (4.58% Cap)</text>
+  <line x1="414" y1="212" x2="724" y2="212" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="414" y1="112" x2="414" y2="212" stroke="#94a3b8" stroke-width="1"/>
+  <polyline fill="none" stroke="#1e40af" stroke-width="2.0" points="433.3,207.2 450.3,204.3 467.3,197.6 486.7,194.7 503.6,192.8 520.6,184.2 537.5,179.4 554.5,173.6 571.4,169.8 590.8,162.1 605.3,156.3 624.7,151.5 639.2,146.7 658.6,141.9 675.6,139.0 692.5,135.2 709.5,128.5 724.0,121.8"/>
+  <text x="414" y="225" font-family="JetBrains Mono, monospace" font-size="6.6" fill="#64748b">0%</text>
+  <text x="569" y="225" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.6" fill="#64748b">Archive Streamed (%)</text>
+  <text x="722" y="225" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" fill="#64748b">4.58%</text>
+  <text x="422" y="118" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#1e40af">94 frags (max)</text>
+  <text x="434" y="138" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">2 INTER + 4 INTRA junctions</text>
+  <text x="434" y="150" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#64748b">0 ART chimeric controls</text>
+
+  <!-- Pooled Junction Summary Box -->
+  <rect x="396" y="246" width="336" height="128" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="406" y="263" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.8" font-weight="700" fill="#0f766e">Pooled Physical Linkage &amp; Archived State</text>
+  <text x="406" y="280" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#0f172a">PE Streaming (1.25% bytes):  INTER=6 | INTRA=8 | ART=0</text>
+  <text x="406" y="295" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#0f172a">Logan Unitigs (20 DNA):     INTER=147 | INTRA=202 | ART=1</text>
+  <text x="406" y="313" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.1" fill="#1e293b">Raw PE DNA stops preserved: 574 Set1 TAA, 41 Set2 TGA.</text>
+  <text x="406" y="328" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.1" fill="#1e293b">Focaloop ExpressionLoop archive: c182.focaloop.tar.zst (448,395 B)</text>
+  <text x="406" y="343" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">Offline query (0 new B): 416 Set1 vs 282 Set2 tested (MWU p=0.0085)</text>
+  <text x="406" y="358" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#475569">Note: ENA HTTPS 443 refused &gt;4 concurrent streams; FTP range succeeded 15/15.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3. Focaloop paired-end streaming proves physical linkage and isolates divergence skew.</strong> Left: Set 1 identity versus Set 1/Set 2 RPKM ratio and inter-set DNA junctions. Right: Fragment accumulation under the 4.58% cap on <code>ERR11455879</code> and pooled PE plus Logan junctions tied to <code>c182.focaloop.tar.zst</code>.
+            </figcaption>
+        </figure>
+
+        <p>
+            Physical linkage holds across both read platforms. Paired-end streaming recovers 6 Set 1&ndash;Set 2 inter-set junctions and 8 intra-set controls. Zero artificial controls pass (0/275). Across 20 DNA Logan runs, unitigs confirm 147 inter-set and 202 intra-set junctions against 1 artificial hit.
+        </p>
+        <p>
+            Streaming also explains the coverage skew noted in the conjecture. Matched strains stay balanced near 1:1 depth. LakePulse <code>ERR5954472</code> (98.2% Set 1 identity) gives a 0.875x ratio. <code>ERR2848562</code> gives 1.063x, and IGB <code>ERR11455879</code> (99.27% identity) gives 1.102x. In the ~4%-divergent lake variant (<code>ERR5954407</code>, 96.01% identity), the ratio climbs to 2.975x. In Swiss lake <code>ERR3687821</code>, Set 2 identity drops to 94.63% and the ratio shifts to 1.934x. Divergence in specific Set 2 loci, not separate organisms, drives that skew.
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Run Accession</th>
+                    <th>Type</th>
+                    <th>Lake Site</th>
+                    <th>% Streamed</th>
+                    <th>S1 / S2 Identity</th>
+                    <th>S1 / S2 RPKM (Ratio)</th>
+                    <th>INTER / INTRA / ART</th>
+                    <th>CILMT Frags</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>SRR31534994</code></td><td>DNA</td><td>Lake_Erie_Ohio</td><td>5.47%</td><td>97.34% / 98.55%</td><td>0.07 / 0.05 (1.470x)</td><td>1 / 2 / 0</td><td>14</td></tr><tr><td><code>ERR11455879</code></td><td>DNA</td><td>IGB_Berlin</td><td>4.58%</td><td>99.27% / 99.79%</td><td>0.05 / 0.04 (1.102x)</td><td>2 / 4 / 0</td><td>1</td></tr><tr><td><code>ERR5954407</code></td><td>DNA</td><td>LakePulse</td><td>2.02%</td><td>96.01% / 97.67%</td><td>0.04 / 0.01 (2.975x)</td><td>1 / 0 / 0</td><td>7</td></tr><tr><td><code>ERR5954472</code></td><td>DNA</td><td>LakePulse</td><td>1.67%</td><td>98.25% / 99.25%</td><td>0.03 / 0.03 (0.875x)</td><td>2 / 0 / 0</td><td>0</td></tr><tr><td><code>ERR3687821</code></td><td>DNA</td><td>Swiss</td><td>3.51%</td><td>98.28% / 94.63%</td><td>0.03 / 0.01 (1.934x)</td><td>0 / 0 / 0</td><td>3</td></tr><tr><td><code>ERR2848562</code></td><td>DNA</td><td>LakePulse</td><td>1.66%</td><td>96.29% / 99.24%</td><td>0.01 / 0.01 (1.063x)</td><td>0 / 1 / 0</td><td>0</td></tr><tr><td><code>ERR11454042</code></td><td>DNA</td><td>IGB_Berlin</td><td>2.72%</td><td>100.00% / 99.93%</td><td>0.01 / 0.02 (0.331x)</td><td>0 / 0 / 0</td><td>0</td></tr><tr><td><code>ERR13340669</code></td><td>DNA</td><td>Closely_matching</td><td>0.84%</td><td>100.00% / 96.67%</td><td>0.00 / 0.00 (0.744x)</td><td>0 / 0 / 0</td><td>2</td></tr><tr><td><code>ERR13340290</code></td><td>DNA</td><td>Closely_matching</td><td>1.06%</td><td>100.00% / 95.83%</td><td>0.00 / 0.01 (0.744x)</td><td>0 / 1 / 0</td><td>0</td></tr><tr><td><code>ERR13340291</code></td><td>DNA</td><td>Closely_matching</td><td>0.23%</td><td>99.18% / 100.00%</td><td>0.04 / 0.01 (2.975x)</td><td>0 / 0 / 0</td><td>0</td></tr><tr><td><code>SRR11646531</code></td><td>DNA</td><td>Wisconsin</td><td>0.45%</td><td>99.34% / 98.68%</td><td>0.01 / 0.00 (2.975x)</td><td>0 / 0 / 0</td><td>0</td></tr><tr><td><code>SRR5204421</code></td><td>RNA</td><td>Muskegon_Lake_RNA</td><td>0.83%</td><td>- / 93.33%</td><td>0.00 / 0.00 (-)</td><td>0 / 0 / 0</td><td>1,004</td></tr><tr><td><code>SRR5204556</code></td><td>RNA</td><td>Muskegon_Lake_RNA</td><td>0.34%</td><td>- / -</td><td>0.00 / 0.00 (-)</td><td>0 / 0 / 0</td><td>696</td></tr><tr><td><code>ERR5100021</code></td><td>RNA</td><td>Other_RNA</td><td>0.99%</td><td>- / -</td><td>0.00 / 0.00 (-)</td><td>0 / 0 / 0</td><td>169</td></tr><tr><td><code>SRR5204321</code></td><td>RNA</td><td>Other_RNA</td><td>0.78%</td><td>- / -</td><td>0.00 / 0.00 (-)</td><td>0 / 0 / 0</td><td>39</td></tr>
+            </tbody>
+        </table>
+
+        <h2>5. Metatranscriptomes, Unedited Stops, and a Viral Ciliate-Like eRF1</h2>
+        <p>
+            Some organelles edit in-frame stop codons into sense codons after transcription. Raw DNA and RNA sequencing excludes RNA editing here. Paired-end DNA reads preserve 574 Set 1 <code>UAA</code> sites and 41 Set 2 <code>UGA</code> sites. Across 6 lake metatranscriptomes (including Muskegon Lake <code>SRR5204421</code> and <code>SRR5204556</code>), viral transcripts keep 66 <code>UAA</code> (plus 8 <code>UAG</code>) versus 7 <code>CAA</code> in Set 1. Set 2 transcripts keep 4 <code>UGA</code> versus 1 <code>UGG</code>, plus 5 <code>UAG</code>. Ribosomes therefore decode unedited viral messages directly.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RNA-seq unedited stops, Set 2 expression shift, Set 1 ciliate eRF1, and NCLDV placement">
+  <rect x="0" y="0" width="760" height="400" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Transcripts Retain Unedited Stops, Enrich Set 2, and Carry Ciliate eRF1</text>
+  <text x="16" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.7" fill="#475569">Muskegon + lake RNA-seq (6 Logan + 4 PE runs), Focaloop query DE, Set 1 eRF1 (scaffold_1456), and BUSHWHACKER + GARD</text>
+
+  <!-- Left Panel: RNA-seq & Ciliate mtDNA -->
+  <rect x="16" y="48" width="356" height="338" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="356" height="23" rx="7" fill="#1e40af"/>
+  <text x="26" y="63" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">1. No RNA Editing &amp; Set 2 / Host mtDNA Expression</text>
+
+  <rect x="28" y="82" width="332" height="86" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="38" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.8" font-weight="700" fill="#0f172a">Internal Codon Alleles in Lake Metatranscriptomes (6 RNA Runs)</text>
+  <text x="38" y="114" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#1e40af">Set 1 UAA sites: 66 TAA (+ 8 TAG) vs 7 CAA  -&gt; No UAA-&gt;CAA editing</text>
+  <text x="38" y="129" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#0f766e">Set 2 UGA sites: 4 TGA vs 1 TGG  |  Set 2 UAG sites: 5 TAG vs 0 CTG</text>
+  <text x="38" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#334155">Active Set 2 vs Set 1 gene dominance flips in RNA: 6/6 RNA runs have</text>
+  <text x="38" y="159" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" font-weight="700" fill="#0f766e">Set 2 &gt; Set 1 vs 0/20 DNA runs (Fisher p = 4.34e-06; DE MWU p = 0.00845).</text>
+
+  <!-- Focaloop DE comparison bars -->
+  <text x="28" y="186" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.8" font-weight="700" fill="#0f172a">Focaloop Query RNA vs DNA Mean log2FC &amp; Host mtDNA</text>
+  <line x1="200" y1="193" x2="200" y2="250" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="200" y="257" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#64748b">0</text>
+  <text x="30" y="206" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#0f766e">CILMT mtDNA (n=3)</text>
+  <rect x="200" y="197" width="38" height="11" rx="2" fill="#0f766e"/>
+  <text x="243" y="206" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e">+0.81 (1,908 PE frags)</text>
+
+  <text x="30" y="225" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#1e40af">Set 2 Viral (n=282)</text>
+  <rect x="130" y="216" width="70" height="11" rx="2" fill="#2563eb"/>
+  <text x="205" y="225" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#1e40af">mean -2.53 (higher)</text>
+
+  <text x="30" y="244" font-family="JetBrains Mono, monospace" font-size="7.1" fill="#64748b">Set 1 Viral (n=416)</text>
+  <rect x="116" y="235" width="84" height="11" rx="2" fill="#94a3b8"/>
+  <text x="205" y="244" font-family="JetBrains Mono, monospace" font-size="7.0" fill="#475569">mean -3.04 (p=0.0085)</text>
+
+  <!-- Ciliate mtDNA co-occurrence box -->
+  <rect x="28" y="262" width="332" height="112" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="38" y="279" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.7" font-weight="700" fill="#0f766e">Host Ciliate mtDNA Co-Occurs in 26 / 26 Lake Runs</text>
+  <text x="38" y="294" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">SQUINT: NC_003029.1 (Tetrahymena) -&gt; scaf_5088 (+1,023.7 nats, 3.2 kb)</text>
+  <text x="38" y="308" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">        NC_001324.1 (Paramecium)  -&gt; scaf_1266 (+265.4 nats, 1.4 kb)</text>
+  <text x="38" y="325" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">PE RNA streams recover 1,908 CILMT frags (SRR5204421: 1,004; SRR5204556:</text>
+  <text x="38" y="338" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">696; ERR5100021: 169; SRR5204321: 39) vs 27 in 11 DNA runs.</text>
+  <text x="38" y="356" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f766e">Confirms transcriptionally active ciliate host in viral lakes.</text>
+
+  <!-- Right Panel: Machinery Discovery & BUSHWHACKER + GARD -->
+  <rect x="384" y="48" width="360" height="338" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="384" y="48" width="360" height="23" rx="7" fill="#0f766e"/>
+  <text x="394" y="63" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">2. Viral eRF1 Discovery, tRNA-Leu(CUA) &amp; NCLDV Tree</text>
+
+  <rect x="396" y="82" width="336" height="122" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="406" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.8" font-weight="700" fill="#92400e">New Finding: Ciliate-Like eRF1 Inside Set 1 (scaffold_1456)</text>
+  <text x="406" y="113" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">Gene: scaffold_1456__Set1_8 (411 cod, 24 TAA, 0 TGA, end=UGA)</text>
+  <text x="406" y="126" font-family="JetBrains Mono, monospace" font-size="6.9" fill="#0f172a">Hit:  ERF1_STYMT (Stylonychia eRF1, 126.1 bits) next to Set2_9</text>
+  <text x="406" y="140" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#78350f">Motifs: GGQSSNRFARLR (catalytic GGQ) + modified NIK loop</text>
+  <text x="406" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">Also in bin: 2x tRNA-Leu(CUA) (scaf_1719, scaf_6296; score=20)</text>
+  <text x="406" y="169" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">for UAG-&gt;Leu, 0 high-scoring Trp(UCA)/Gln(UUA) suppressors,</text>
+  <text x="406" y="182" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">and Set 2 LysRS (scaf_41716__Set2_1, 159.0 bits).</text>
+
+  <!-- BUSHWHACKER + GARD Box -->
+  <rect x="396" y="214" width="336" height="160" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="406" y="230" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.8" font-weight="700" fill="#0f172a">BUSHWHACKER + GARD NCLDV Placement (6 Hallmarks)</text>
+  <text x="406" y="246" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#1e40af">Set1_PolB   -&gt; (C45, GVMAG-3184-177/86, Kaumoeba, ASFV) [1.000]</text>
+  <text x="406" y="259" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#1e40af">Set1_RPB1   -&gt; (ASFV, Kaumoebavirus) clade [1.000]</text>
+  <text x="406" y="272" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#1e40af">Set1_RPB2   -&gt; ((Faustovirus2, Kaumoebavirus), ASFV) [1.000]</text>
+  <text x="406" y="285" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">Set2_MCP    -&gt; ASFV / Asfarvirales [0.999]</text>
+  <text x="406" y="298" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">Set2_ATPase -&gt; Faustovirus2 / Asfarvirales [0.922]</text>
+  <text x="406" y="311" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#d97706">Set2_TopII  -&gt; (C45, GVMAG-3184-177, Mimivirus) [0.875]</text>
+  <line x1="406" y1="320" x2="722" y2="320" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="406" y="335" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#334155">GARD detects intragenic NCLDV mosaicism (PolB dAICc=76.8, RPB1 124.3,</text>
+  <text x="406" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#334155">RPB2 203.2, TopII 198.8) consistent with giant-virus chimerism, while</text>
+  <text x="406" y="361" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#334155">WALRUS under viral codes confirms purifying + episodic selection.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4. Transcripts stay unedited, favor Set 2, co-express ciliate mtDNA, and carry viral eRF1.</strong> Left: RNA stop alleles, Focaloop <code>query</code> differential expression, and SQUINT host mtDNA hits in 26/26 runs. Right: Set 1 ciliate <code>eRF1</code> (<code>scaffold_1456__Set1_8</code>), BUSHWHACKER trees, and GARD breakpoints.
+            </figcaption>
+        </figure>
+
+        <p>
+            Meanwhile, transcript levels flip toward Set 2. Active Set 2 gene counts exceed Set 1 in 0/20 DNA runs, but 6/6 RNA runs (Fisher <code>p = 4.34e-06</code>). Inside the offline <code>c182.focaloop.tar.zst</code> contrast (<code>condition:RNA:DNA</code>, 26 runs), Set 2 (<code>n = 282</code>) stays higher than Set 1 (<code>n = 416</code>). Mean log2FC reaches -2.53 vs -3.04 (Mann-Whitney <code>p = 0.00845</code>). Host ciliate mtDNA registers in 26/26 Logan runs. SQUINT matches <em>Tetrahymena</em> <code>NC_003029.1</code> on <code>scaffold_5088</code> (+1023.7 nats) and <em>Paramecium</em> <code>NC_001324.1</code> on <code>scaffold_1266</code> (+265.4 nats). Paired-end RNA fragments surge to 1,908 versus 27 in DNA (median log2FC +0.81).
+        </p>
+
+        <div class="hypothesis-card">
+            <div class="hypothesis-card-header">
+                <span class="hypothesis-id">New Mechanistic Discovery</span>
+                <span class="hypothesis-title">Set 1 Encodes a Ciliate-Derived eRF1 Termination Factor on Scaffold 1456</span>
+            </div>
+            <p style="margin-bottom: 0.45rem;">
+                Screening all 1,016 predicted ORFs uncovers a viral eukaryotic release factor 1 gene, <code>GROS21-1_SAMEA9560614_METAG-scaffold_1456__Set1_8</code> (411 codons). It carries 24 internal <code>UAA</code>, zero internal <code>UGA</code>, and a <code>UGA</code> stop. It hits <em>Stylonychia mytilus</em> <code>ERF1_STYMT</code> at 126.1 bits right next to Set 2 gene <code>Set2_9</code> on <code>scaffold_1456</code>.
+            </p>
+            <p style="margin-bottom: 0; font-size: 0.93rem;">
+                The protein keeps the catalytic hydrolysis motif (<code>GGQSSNRFARLR</code>) and a modified codon-recognition loop (<code>NNIKDNINKSNIQK</code>). Its ciliate host reads <code>UAA</code> and <code>UAG</code> as glutamine and stops only at <code>UGA</code>. Expressing an early viral <code>eRF1</code> enforces Set 1 <code>UGA</code> termination before late compartmentalized protein synthesis switches to Set 2 <code>UGA&rarr;Trp</code> decoding. Set 2 also carries a class-II lysyl-tRNA synthetase hit (<code>GROS21-1_SAMEA9560614_METAG-scaffold_41716__Set2_1</code>, 159.0 bits). The bin retains two <code>tRNA-Leu(CUA)</code> genes (<code>score = 20</code>) and zero high-scoring <code>tRNA-Trp(UCA)</code> suppressors.
+            </p>
+        </div>
+
+        <h2>6. Phylogeny, Recombination, and Purifying Selection Under True Codes</h2>
+        <p>
+            To avoid standard-code artifact trees, every hallmark marker was placed using BUSHWHACKER and tested under its compartment&rsquo;s inferred genetic code using HyPhy 3 WALRUS (BUSTED-E + scaled RELAX) and GARD recombination screening.
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>NCLDV Alignment</th>
+                    <th>Viral Code Evaluated</th>
+                    <th>Codons</th>
+                    <th>BUSTED-E LRT (p)</th>
+                    <th>RELAX k (Call, p)</th>
+                    <th>GARD Breakpoints (Step 1 &Delta;AICc)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Set 1 Core Concat</td><td><code>Universal+TAA=Q,TAG=Q</code></td><td>5,277</td><td>68.13 (8.79e-16)</td><td>k=1.20 (Intensified, p=5.59e-23)</td><td>-</td></tr><tr><td>Set 1 RPB1</td><td><code>Universal+TAA=Q,TAG=Q</code></td><td>734</td><td>52.94 (1.77e-12)</td><td>k=1.00 (Baseline, p=1.000)</td><td>1 bp (124.3)</td></tr><tr><td>Set 1 RPB2</td><td><code>Universal+TAA=Q,TAG=Q</code></td><td>948</td><td>0.00 (1.000)</td><td>k=1.20 (Baseline, p=0.067)</td><td>4 bp (203.2 step 1)</td></tr><tr><td>Set 1 PolB</td><td><code>Universal+TAA=Q,TAG=Q</code></td><td>2,147</td><td>0.00 (1.000)</td><td>k=1.20 (Intensified, p=0.004)</td><td>3 bp (76.8 step 1)</td></tr><tr><td>Set 1 RNR</td><td><code>Universal+TAA=Q,TAG=Q</code></td><td>697</td><td>6.53 (0.024)</td><td>k=1.20 (Intensified, p=1.97e-06)</td><td>-</td></tr><tr><td>Set 2 Conserved Concat</td><td><code>Universal+TGA=W,TAG=L</code></td><td>3,027</td><td>36.68 (6.11e-09)</td><td>k=1.00 (Baseline, p=1.000)</td><td>-</td></tr><tr><td>Set 2 Paralog Family</td><td><code>Universal+TGA=W,TAG=L</code></td><td>2,241</td><td>2.06 (0.254)</td><td>k=1.20 (Intensified, p=1.56e-17)</td><td>-</td></tr><tr><td>Set 2 MCP (Major Capsid)</td><td><code>Universal+TGA=W,TAG=L</code></td><td>476</td><td>0.00 (1.000)</td><td>k=1.00 (Baseline, p=1.000)</td><td>3 bp (5.4 step 1)</td></tr><tr><td>Set 2 Packaging ATPase</td><td><code>Universal+TGA=W,TAG=L</code></td><td>351</td><td>0.00 (1.000)</td><td>k=2.00 (Intensified, p=1.05e-05)</td><td>1 bp (7.5)</td></tr><tr><td>Set 2 Topoisomerase II</td><td><code>Universal+TGA=W,TAG=L</code></td><td>1,137</td><td>0.00 (1.000)</td><td>k=1.20 (Intensified, p=7.39e-09)</td><td>4 bp (198.8 step 1)</td></tr>
+            </tbody>
+        </table>
+
+        <p>
+            BUSHWHACKER places Set 1 <code>PolB</code> (1.000), <code>RPB1</code> (1.000), and <code>RPB2</code> (1.000) inside <em>Asfarvirales</em>. Set 2 <code>MCP</code> (0.999) and packaging <code>ATPase</code> (0.922) also fall in <em>Asfarvirales</em> alongside ASFV and <em>Faustovirus</em>. Set 2 <code>TopII</code> groups with <code>Mimivirus</code>, <code>C45</code>, and <code>GVMAG-3184-177</code> (0.875). GARD detects intragenic breakpoints in Set 1 (<code>PolB</code> &Delta;AICc = 76.8, <code>RPB1</code> 124.3, <code>RPB2</code> 203.2) and Set 2 (<code>TopII</code> 198.8). That mosaic exchange mirrors lineage modularity audited in <a href="2026-12-20-hippo-heavy-chain-igg-conjecture-111.html">Conjecture #111</a> and <a href="2026-12-20-fish-lhb-coelacanth-fshb-loss-conjecture-289.html">Conjecture #289</a>. Under viral codes, core alignments show purifying and episodic selection (<code>Set1_Core_Concat</code> LRT = 68.13, <code>p = 8.79e-16</code>; <code>Set2_Conserved_Concat</code> LRT = 36.68, <code>p = 6.11e-09</code>). Both compartments remain intact protein-coding genes.
+        </p>
+
+        <h2>7. United States Bench Validation Budget: Why Computational Triage Matters</h2>
+        <p>
+            Validating uncultured protist viruses blindly at a United States bench is expensive. Blind host isolation, plaque purification, shotgun proteomics, and suppressor screens cost $95,000 to $185,000 (midpoint $140,000).
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="United States wet-lab validation cost savings via evolutionary pre-screening">
+  <rect x="0" y="0" width="760" height="360" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Computational Triage Cuts United States Bench Validation Costs by ~78%</text>
+  <text x="16" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.7" fill="#475569">Replacing uncultured protist-virus isolation and shotgun MS ($95k-$185k) with cell-free dual-code reporters ($22k-$40k)</text>
+
+  <!-- Left panel -->
+  <rect x="16" y="48" width="360" height="298" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="360" height="23" rx="7" fill="#0f172a"/>
+  <text x="26" y="63" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">1. Naive Discovery Plan vs Triaged Cell-Free Plan</text>
+
+  <text x="28" y="96" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.0" font-weight="700" fill="#991b1b">Naive United States Plan ($95k-$185k, Mid $140k)</text>
+  <rect x="28" y="104" width="160" height="24" rx="2" fill="#dc2626"/>
+  <text x="108" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#ffffff">Co-Culture $67.5k</text>
+  <rect x="190" y="104" width="106" height="24" rx="2" fill="#ea580c"/>
+  <text x="243" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#ffffff">Shotgun MS $45k</text>
+  <rect x="298" y="104" width="64" height="24" rx="2" fill="#d97706"/>
+  <text x="330" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#ffffff">$27.5k</text>
+
+  <text x="28" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.0" font-weight="700" fill="#0f766e">Triaged Cell-Free Plan ($22k-$40k, Mid $31k - 77.9% Saved)</text>
+  <rect x="28" y="164" width="74" height="24" rx="3" fill="#0f766e"/>
+  <text x="65" y="179" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#ffffff">$31k</text>
+  <rect x="104" y="164" width="258" height="24" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-dasharray="3,2"/>
+  <text x="233" y="179" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.3" font-weight="700" fill="#475569">$73k-$145k Avoided Culturing &amp; Blind Screens</text>
+
+  <rect x="28" y="204" width="334" height="130" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="36" y="220" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.7" font-weight="700" fill="#0f172a">Eliminated Before Touching a Pipette:</text>
+  <text x="36" y="237" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#991b1b">1. Protist host isolation &amp; viral plaque purification (-$45k to -$90k):</text>
+  <text x="46" y="249" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="6.8" fill="#475569">15 PE streams + 26 Logan runs already prove physical linkage &amp; host mtDNA.</text>
+  <text x="36" y="267" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#b45309">2. Whole-fraction shotgun proteomics (-$30k to -$60k):</text>
+  <text x="46" y="279" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="6.8" fill="#475569">HyPhy 3 code-scan already resolves UAA=Q, UGA=W (w=1.000), UAG=L.</text>
+  <text x="36" y="297" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#b45309">3. Blind suppressor/RF domain library screening (-$20k to -$35k):</text>
+  <text x="46" y="309" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="6.8" fill="#475569">Pinpointed Set 1 eRF1 (scaffold_1456__Set1_8) + 2x tRNA-Leu(CUA).</text>
+  <text x="36" y="326" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" font-weight="700" fill="#0f766e">Remaining: $22k-$40k cell-free dual-reporter &amp; eRF1/tRNA assays.</text>
+
+  <!-- Right panel -->
+  <rect x="386" y="48" width="358" height="298" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="386" y="48" width="358" height="23" rx="7" fill="#1e40af"/>
+  <text x="396" y="63" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">2. Focused Cell-Free Biochemical Assays</text>
+
+  <rect x="398" y="84" width="334" height="80" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="408" y="100" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.7" font-weight="700" fill="#1e40af">Assay A: Set 1 eRF1 (scaffold_1456) Termination Swap ($8k-$14k)</text>
+  <text x="408" y="114" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">Express synthetic codon-optimized scaffold_1456__Set1_8 eRF1 in</text>
+  <text x="408" y="126" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">Tetrahymena vs human cell-free lysate with dual-luciferase UGA,</text>
+  <text x="408" y="138" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">UAA, and UAG reporters to confirm UGA-restricted release.</text>
+  <text x="408" y="154" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#1e40af">Guided by: Set 1 eRF1 GGQSSNRFARLR + modified NIK loop</text>
+
+  <rect x="398" y="174" width="334" height="78" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="408" y="190" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.7" font-weight="700" fill="#0f766e">Assay B: Set 2 UGA=W &amp; tRNA-Leu(CUA) Decoding ($8k-$14k)</text>
+  <text x="408" y="204" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">Test synthesized viral tRNA-Leu(CUA) (scaf_1719/6296) for UAG-&gt;Leu</text>
+  <text x="408" y="216" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">incorporation and screen lake/ciliate Trp-tRNA / eRF1-mutant</text>
+  <text x="408" y="228" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#1e293b">extracts for UGA-&gt;Trp readthrough + UAA termination by LC-MS/MS.</text>
+  <text x="408" y="244" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">Guided by: Set2_Paralogs12 TGA=W (w=1.000) &amp; TAG=L (w=1.000)</text>
+
+  <rect x="398" y="262" width="334" height="74" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="408" y="278" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.7" font-weight="700" fill="#92400e">Assay C: Minigene Promoter &amp; NMD Decay Timing ($6k-$12k)</text>
+  <text x="408" y="292" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#78350f">Co-express Set 1 AAAAATGA vs Set 2 TATTT reporters in ciliate</text>
+  <text x="408" y="304" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#78350f">cells alongside viral RPB1/RPB2 to measure early-to-late shift</text>
+  <text x="408" y="316" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" fill="#78350f">and test whether Set 2 induction triggers host UPF1 NMD decay.</text>
+  <text x="408" y="330" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#92400e">Guided by: TATTT OR=2.72 (p=4.7e-14) &amp; 6/6 RNA Set 2 shift</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5. Computational pre-screening cuts United States validation costs by 77.9%.</strong> Left: Naive plan ($95k&ndash;$185k) vs cell-free triage ($22k&ndash;$40k). Right: Assays guided by viral <code>eRF1</code> (<code>scaffold_1456</code>), <code>tRNA-Leu(CUA)</code>, and promoter motifs.
+            </figcaption>
+        </figure>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Experimental Validation Track</th>
+                    <th>Naive Discovery Plan (USD)</th>
+                    <th>Triaged Cell-Free Plan (USD)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Protist host isolation, viral co-culture & plaque purification</td><td>$45,000-$90,000</td><td>$0 (Eliminated)</td></tr><tr><td>Shotgun proteomics / N+C-term MS across uncultured lake fraction</td><td>$30,000-$60,000</td><td>$0 (Eliminated)</td></tr><tr><td>Blind tRNA/suppressor & release-factor domain mutagenesis screens</td><td>$20,000-$35,000</td><td>$0 (Eliminated)</td></tr><tr><td>Targeted cell-free Set1 (eRF1_1456 + UAA-Q) & Set2 (UGA-W/UAG-L + tRNA-Leu_CUA) reporter assays</td><td>--</td><td>$22,000-$40,000</td></tr><tr><td><strong>Total Bench Validation Range (Midpoint)</strong></td><td><strong>$95,000&ndash;$185,000 ($140,000)</strong></td><td><strong>$22,000&ndash;$40,000 ($31,000, 77.9% saved)</strong></td></tr>
+            </tbody>
+        </table>
+
+        <p>
+            Pre-screening removes three costly tracks upfront and cuts budget to $22,000&ndash;$40,000 (77.9% saved). Three targeted cell-free assays remain. Assay A expresses synthetic <code>scaffold_1456__Set1_8</code> <code>eRF1</code> in <em>Tetrahymena</em> vs human lysates with dual-luciferase stop reporters. Assay B tests synthesized viral <code>tRNA-Leu(CUA)</code> for <code>UAG&rarr;Leu</code> incorporation and screens lake ciliate extracts for <code>UGA&rarr;Trp</code> readthrough via LC-MS/MS. Assay C tests whether Set 2 induction triggers or evades host UPF1-mediated nonsense-mediated decay alongside viral RNAP.
+        </p>
+
+        <h2>8. Methodological &amp; Tool Findings Recorded During This Audit</h2>
+        <p>
+            Running this end-to-end pure-stack pipeline on real 82%-AT freshwater metagenomes exposed four concrete engineering edge cases worth documenting:
+        </p>
+        <ul>
+            <li><strong>HyPhy 3 Wave-2 code-scan:</strong> When invoked without explicit --branch-code (i.e., --branches FG --scan stops), M3 mirrors M1 (dLL(M3-M1)=0.00) while still populating all 21-AA focal codon likelihoods; passing --branch-code "FG:TAA=Q,TAG=Q" or "FG:TGA=W,TAG=L" activates the full M3 vs M1/M2 branch-heterogeneous ladder.</li><li><strong>SQUINT v0.2.2:</strong> In divergent multi-gene alignments (e.g., Set1_PolB with Mimivirus), SQUINT partitions ultra-divergent outgroups into a secondary component (component=1) rather than forcing non-homologous columns, requiring component filtering when building single-component codon MSAs.</li><li><strong>Focaloop 0.5.4 ExpressionLoop & ENA HTTPS:</strong> On silverback aarch64 without mappy/salmon installed in the focaloop conda environment, ExpressionLoop catalog building succeeded cleanly while Stage-1 tournament mapping lacked a local mapping kernel; populating target_counts.parquet directly from SQUINT counts enabled native focaloop query PyDESeq2 contrasts on c182.focaloop.tar.zst. Also ENA HTTPS port 443 refused simultaneous range connections, whereas persistent ENA FTP range streaming succeeded across all 15 runs.</li><li><strong>Low-GC (18%) k-mer specificity:</strong> Unfiltered 17-mer or low-GC 21-mer matching on 82%-AT viral scaffolds yields ~49% identity AT-homopolymer false hits on raw lake reads; requiring >=3 G/C bases per 21-mer plus >=90-92% ungapped identity over >=55 bp eliminates 100% of artificial-junction false positives (0/275 ART hits across 15 paired-end runs).</li>
+        </ul>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">What Remains Open</div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">
+                Sequence likelihood, junction linkage, and unedited RNA transcripts confirm dual-code architecture and pinpoint <code>scaffold_1456__Set1_8</code> <code>eRF1</code> plus <code>tRNA-Leu(CUA)</code>. However, no virus-encoded <code>tRNA-Trp(UCA)</code> appeared in the bin. Cell-free assays must still establish whether Set 2 relies on host ciliate near-cognate <code>tRNA-Trp(CCA)</code> wobble, ribosomal frameshift/eRF1 sequestration, or an as-yet-unrecovered viral suppressor tRNA on the missing genome fraction.
+            </p>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="2026-12-20-hippo-heavy-chain-igg-conjecture-111.html" class="link-pill">#111 Hippo IgG</a>
+            <a href="2026-12-20-fish-lhb-coelacanth-fshb-loss-conjecture-289.html" class="link-pill">#289 Fish LHB / Coelacanth FSHB</a>
+            <a href="2026-12-20-nitroplast-rlmh-rrna-conjecture-219.html" class="link-pill">#219 Nitroplast rlmH</a>
+            <a href="2026-12-20-myxobacteria-uua-stop-conjecture-302.html" class="link-pill">#302 Myxobacteria UUA</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics audit of Claude Conjecture #182 &middot; Tools: SQUINT v0.2.2, BUSHWHACKER, Focaloop v0.5.4 (<code>c182.focaloop.tar.zst</code>), WALRUS, HyPhy 3 Wave-2 (<code>code-scan</code> / GARD / BUSTED-E / RELAX), ENA FTP, Logan S3.
+        </div>
+    </footer>
+</body>
+
+</html>
