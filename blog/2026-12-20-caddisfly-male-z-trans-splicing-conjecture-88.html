@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Male Caddisflies Trans-Splice Autosomal lncRNAs onto Z-Linked mRNAs? Auditing Conjecture #88 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Male-Restricted Autosomal-to-Z Trans-Splicing in Caddisflies (#88)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-caddisfly-male-z-trans-splicing-conjecture-88.html">
+    <meta name="twitter:description" content="Pure in-house audit across 7 Amphiesmenoptera genomes, 78M Illumina spots, 23 Iso-Seq runs, and 107 codon orthogroups: male caddisflies replace 5' Z exons via cryptic GT donors in single-copy lncRNAs A and B.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/caddisfly_z_transsplicing_conjecture88_card.png">
+
+    <meta property="og:title" content="Do Male Caddisflies Trans-Splice Autosomal lncRNAs onto Z-Linked mRNAs? Auditing Conjecture #88">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-caddisfly-male-z-trans-splicing-conjecture-88.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/caddisfly_z_transsplicing_conjecture88_card.png">
+    <meta property="og:description" content="Independent 4-module comparative genomics, riboloop.py artifact rejection, HyPhy 3 selection, and Focaloop v0.5.4 dosage audit of Claude Conjecture #88.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background-color: #ffffff; margin: 0; padding: 0; }
+        .container-narrow { max-width: 840px; margin: 0 auto; padding: 0 24px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.4rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.13rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; font-weight: 400; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.77rem; font-weight: 600; padding: 6px 11px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        a.link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        a.link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        .kpi-hero { background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%); color: #f8fafc; border-radius: 14px; padding: 1.5rem 1.65rem; margin: 1.75rem 0 2.2rem 0; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14); }
+        .kpi-hero-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; border-bottom: 1px solid rgba(148, 163, 184, 0.25); padding-bottom: 0.75rem; }
+        .kpi-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #0f766e; color: #ecfdf5; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+        .kpi-card { background: rgba(17, 24, 39, 0.75); border: 1px solid rgba(71, 85, 105, 0.6); border-radius: 10px; padding: 0.85rem 0.9rem; }
+        .kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 1.28rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.25rem; }
+        .kpi-lbl { font-size: 0.81rem; font-weight: 600; color: #e2e8f0; }
+        .kpi-sub { font-size: 0.73rem; color: #94a3b8; }
+        h2 { font-weight: 700; font-size: 1.54rem; margin-top: 2.75rem; margin-bottom: 1rem; letter-spacing: -0.025em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.14rem; margin-top: 1.7rem; margin-bottom: 0.55rem; color: var(--text-dark); }
+        p { margin-bottom: 1.1rem; font-size: 1.02rem; }
+        ul, ol { margin-bottom: 1.2rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.48rem; font-size: 1rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; }
+        .callout-box { background-color: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.15rem 1.35rem; margin: 1.7rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background-color: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.7rem 0; border-radius: 0 8px 8px 0; }
+        .callout-teal { background-color: #f0fdfa; border-left: 4px solid var(--clade-teal); padding: 1.15rem 1.35rem; margin: 1.7rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        @media (max-width: 860px) { .figure-container { margin: 1.7rem 0; padding: 12px; } h1.post-title { font-size: 2.15rem; } }
+        .figure-container svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        .table-wrap { overflow-x: auto; margin: 1.4rem 0; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 20, 2026 &middot; Claude Conjecture #88 (Problem #49) &middot; Pure In-House Stack Audit</div>
+        <h1 class="post-title">Do Male Caddisflies Trans-Splice Autosomal Noncoding RNAs onto Z-Linked mRNAs? Auditing Conjecture #88</h1>
+        <p class="lead">
+            Insects typically assemble each messenger RNA from a single gene locus. <a href="https://conjectures.claude.com/genome-gazing/88" target="_blank" rel="noopener">Claude Conjecture #88</a> (Problem #49) proposes a striking exception in the caddisfly <em>Plectrocnemia conspersa</em>: males appear to trans-splice two long noncoding RNAs (A and B) onto hundreds of Z-chromosome mRNAs, almost completely absent in females. An independent four-module audit using <code>SQUINT v0.2.2</code>, <code>BUSHWHACKER</code>, Wave-2 <code>HyPhy 3</code>, <code>riboloop.py</code>, and <code>Focaloop v0.5.4</code> confirms the RNA-level joins, resolves both open mechanistic questions, and exposes key bioinformatic traps.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/88" target="_blank" rel="noopener" class="link-pill">Original Conjecture #88</a>
+            <a href="2026-12-20-spider-horseshoe-crab-trans-splicing-conjecture-297.html" class="link-pill">#297 Spider Trans-Splicing</a>
+            <a href="2026-12-18-hsp70-trans-splicing-conjecture-144.html" class="link-pill">#144 HSP70 Trans-Splicing</a>
+            <a href="2026-12-20-asgard-enda-rtcb-mrna-splicing-conjecture-69.html" class="link-pill">#69 Asgard mRNA Splicing</a>
+            <a href="2026-12-20-asgard-permuted-circular-5s-rrna-conjecture-143.html" class="link-pill">#143 Circular 5S rRNA</a>
+            <a href="2026-12-20-cladophora-frameshifted-chloroplast-mrna-conjecture-2.html" class="link-pill">#2 Cladophora Plastid</a>
+            <a href="2026-12-20-human-rnasel-mrna-religation-conjecture-26.html" class="link-pill">#26 Human RNase L</a>
+            <a href="2026-12-20-animal-polinton-intein-homing-conjecture-34.html" class="link-pill">#34 Polinton Inteins</a>
+            <a href="2026-12-20-eukaryote-third-spliceosome-conjecture-122.html" class="link-pill">#122 Third Spliceosome</a>
+            <a href="2026-12-20-eukaryote-third-spliceosome-conjecture-122.html" class="link-pill">#122 Third Spliceosome</a>
+            <span class="link-pill">#52 (Concurrent)</span>
+            <span class="link-pill">#304 (Concurrent)</span>
+        </div>
+
+        <section class="kpi-hero" aria-label="Audit key metrics">
+            <div class="kpi-hero-header">
+                <span style="font-weight:700; font-size:0.95rem; letter-spacing:0.01em;">Verdict: Supported With Mechanistic Refinements</span>
+                <span class="kpi-badge">EVOMETER 81 / 100 &middot; H4 I4 N4 T4 D5</span>
+            </div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-val" style="color:#34d399;">3,901 vs 1</div>
+                    <div class="kpi-lbl">Male vs. Female <code>lncA&rarr;Z</code></div>
+                    <div class="kpi-sub">39 Illumina + 695 Iso-Seq joins; 0 DNA fusions</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val" style="color:#38bdf8;">185 / 222</div>
+                    <div class="kpi-lbl">CDS Intron Acceptors</div>
+                    <div class="kpi-sub">160 in NMD zone + 12&ndash;15 donor uORFs</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val" style="color:#c084fc;">1.03 vs 1.37</div>
+                    <div class="kpi-lbl">Cis Junction vs. 3&prime; M:F</div>
+                    <div class="kpi-sub">5&prime; swap, not mRNA depletion; <code>K=0.865</code></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val" style="color:#fbbf24;">85.4% Saved</div>
+                    <div class="kpi-lbl">$318.5k &rarr; $46.4k Plan</div>
+                    <div class="kpi-sub">RT-free DRS + CHX/NMD polysome triage</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Single-copy donors splice from cryptic internal sites:</strong> <code>lncRNA A</code> (<code>LOC148233337</code> on autosomal <code>JAUTWC010000008.1</code>) and <code>lncRNA B</code> (<code>LOC148234614</code> on Z-contig <code>JAUTWC010000005.1</code>) are strictly single-copy. Both splice from internal canonical <code>GT</code> sites inside annotated exons, yet male genomic DNA carries zero fusions.</li>
+                <li><strong>Follow-up #1 resolved (translational disruption, not simple fusion):</strong> Across 222 joined Z genes, 185 joins (83.3%) enter internal coding introns, with 160 in the canonical nonsense-mediated decay (NMD) zone. Because <code>lncRNA A</code> packs 12&ndash;15 upstream uORFs and 53&ndash;73 stop codons, chimeric mRNAs block normal 5&prime; translation and depend on internal <code>ATG</code> re-initiation or NMD.</li>
+                <li><strong>Artifact gates passed, and one SRA trap exposed:</strong> <code>riboloop.py</code> measures 6.47 bits of read-start Shannon entropy across 127.2 unique offsets and 299/361 canonical <code>GT_AG</code> joins (versus 4.0 shifted-null expectation), ruling out PCR jackpots and RT template-switching. Separately, DNA run <code>SRR12518621</code> (filed as <em>P. conspersa</em>) maps only 0.41% to <em>P. conspersa</em> versus 11.01% to <em>Limnephilus</em>.</li>
+                <li><strong>Dosage paradox solved by exon partitioning:</strong> Whole-gene Z expression stays male-biased in both joined (1.256) and unjoined (1.235) genes (<code>p=0.569</code>). Trans-splicing drops the canonical 5&prime; cis junction to 1.028 (<code>p=0.0085</code>) while keeping downstream 3&prime; exons at 1.371, proving 5&prime;-exon swapping rather than steady-state mRNA dosage compensation.</li>
+            </ul>
+        </div>
+
+        <h2>1. Module 1: Amphiesmenoptera Z-Synteny, Donor Grammar &amp; Coding-Frame Fate</h2>
+        <p>
+            Independent <code>SQUINT v0.2.2</code> protein-mode searches confirm that <em>Plectrocnemia conspersa</em> shares an ancient Z chromosome across Trichoptera and Lepidoptera. Of 542 Z-linked genes on <code>JAUTWC010000006.1</code> and the first 4 Mb of <code>JAUTWC010000005.1</code>, 331 of 367 matched genes (90.2%) map to chromosome 2 (<code>NC_135356.1</code>) in <em>Arctopsyche grandis</em>. Strong Z synteny persists in <em>Rhyacophila brunnea</em> (283/326 on <code>NW_028232751.1</code>), <em>Hesperophylax consimilis</em> (278/334 on <code>NC_142858.1</code> and <code>NC_142866.1</code>), and <em>Bombyx mori</em> Z (233/283 on <code>NC_085107.1</code>). Reciprocally, 246 of 291 matched <em>Bombyx</em> Z proteins map back onto the <em>P. conspersa</em> Z contigs.
+        </p>
+        <p>
+            Combining chimeric split alignments across male Illumina and PacBio Iso-Seq reads pinpoints both noncoding donors to exact RefSeq loci. <code>lncRNA A</code> is <code>LOC148233337</code> (<code>XR_015810332.1</code>, plus strand on autosomal <code>JAUTWC010000008.1</code>). Its active trans-splice donor ends at position <code>20,666,644</code> inside Exon 3 (motif <code>TGGCGG|GTGAGA</code>), upstream of the annotated exon terminus. <code>lncRNA B</code> is <code>LOC148234614</code> (<code>XR_015809504.1</code>, minus strand at <code>729,903&ndash;731,511</code> on Z-contig <code>JAUTWC010000005.1</code>), splicing from position <code>730,480</code> inside Exon 4 (<code>AAAATG|GTAATT</code>). Self-alignment across <code>GCA_051122295.1</code> proves both donors are strictly single-copy (<code>777/777</code> and <code>1,595/1,595</code> matches at <code>mapq=60</code>).
+        </p>
+        <p>
+            Genomic DNA checks confirm that joins form strictly in RNA. In male <em>P. conspersa</em> DNA (<code>PRJNA558902</code>), Illumina run <code>SRR10028469</code> (5M pairs) and ONT run <code>SRR10028467</code> (582,758 reads) yield diploid Z-to-autosome depth ratios of 1.043 and 0.990. Both show zero discordant or split fusions between <code>lncRNA A/B</code> and Z genes. An exact 30-mer DNA sweep of <code>SRR10028469</code> recovers 1,663 of 4,124 positive exon-intron controls (5,438 reads, including intact <code>lncRNA A</code> and <code>lncRNA B</code> donor boundaries) against zero trans-splice 30-mers and zero shuffled controls. By contrast, DNA run <code>SRR12518621</code> (<code>PRJNA607895</code>, deposited as <em>P. conspersa</em>) maps only 0.41% to <em>P. conspersa</em> versus 11.01% to <em>Limnephilus flavicornis</em> and 10.41% to <em>Hesperophylax consimilis</em>, flagging it as a mislabeled integripalpian sample.
+        </p>
+        <p>
+            Across all 39 <em>P. conspersa</em> Illumina runs (2M read pairs each from spots 20,000,001&ndash;22,000,000), Z/autosome heterozygosity cleanly separates 16 male runs (<code>0.656&ndash;1.219</code>) from 23 female runs (<code>0.163&ndash;0.508</code>). Both sexes express <code>lncRNA A</code> (25,142 male vs. 39,035 female donor reads) and <code>lncRNA B</code> (6,227 vs. 5,826 reads). Yet Z-linked joins are strictly male: 3,901 <code>lncRNA A&rarr;Z</code> reads (15.5%) in males versus 1 (0.0026%) in females, and 204 <code>lncRNA B&rarr;Z</code> reads versus 0 in females.
+        </p>
+        <p>
+            This dataset directly resolves Conjecture #88&rsquo;s Follow-up #1 on translation fate. Of 222 mapped Z-linked acceptor genes, 185 (83.3%) receive <code>lncRNA A/B</code> inside internal CDS introns, 31 (14.0%) in 5&prime; UTR introns, and 6 (2.7%) in 3&prime; UTR or terminal exons. Within the 185 CDS-intron insertions, 160 lie at least 55 nt upstream of the final exon-exon junction (canonical NMD territory): 144 retain an in-frame internal <code>ATG</code> within 120 residues downstream (potential N-terminally truncated proteins if leaky scanning occurs), while 16 lack any nearby start codon. Meanwhile, <code>lncRNA A</code> carries 53&ndash;73 stop codons and 12&ndash;15 uORFs across all three frames. Thus, trans-splicing replaces native 5&prime; starts with an untranslatable uORF barrier. Finally, Z acceptors carry strong polypyrimidine tracts (65.0% C+T) and <code>YUNAY</code> branch points (67.6%), but show no excess Watson-Crick complementarity to <code>lncRNA A</code> (mean stem 8.80 bp vs. 9.00 bp in unjoined Z controls), arguing against antisense RNA-guide tethering.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="510" fill="#F8FAFC" rx="10"/>
+<text x="24" y="32" font-size="17.5" font-weight="700" fill="#0F172A">Figure 1. Amphiesmenoptera Z-Synteny, Cryptic Donor Anatomy &amp; Coding-Frame Fate</text>
+<text x="24" y="52" font-size="12" fill="#475569">SQUINT v0.2.2 Z-chromosome conservation (542 P. conspersa Z genes) + Follow-up #1 classification of 222 trans-spliced Z loci</text>
+
+<rect x="24" y="68" width="932" height="130" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="40" y="90" font-size="13" font-weight="700" fill="#0F172A">A. Single-Copy Donors Splice From Internal Cryptic GT Sites Across Chromosomes</text>
+<rect x="38" y="104" width="236" height="38" rx="5" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.2"/>
+<text x="156" y="120" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E3A8A">lncRNA A (LOC148233337, Auto J8)</text>
+<text x="156" y="134" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.7" fill="#475569">12–15 uORFs | 53–73 stops | 1-copy</text>
+<rect x="280" y="111" width="110" height="24" rx="4" fill="#DBEAFE" stroke="#2563EB"/>
+<text x="335" y="127" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700" fill="#1E40AF">Ex3: 20,666,644 GT</text>
+
+<rect x="38" y="149" width="236" height="38" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="156" y="165" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">lncRNA B (LOC148234614, Z J5:730kb)</text>
+<text x="156" y="179" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.7" fill="#475569">1–4 uORFs | 4–6 stops | 1-copy</text>
+<rect x="280" y="156" width="110" height="24" rx="4" fill="#FEF3C7" stroke="#D97706"/>
+<text x="335" y="172" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700" fill="#92400E">Ex4: 730,480 GT</text>
+
+<path d="M 390 123 C 428 123, 428 142, 466 142" fill="none" stroke="#1E40AF" stroke-width="2" stroke-dasharray="5,3"/>
+<path d="M 390 168 C 428 168, 428 148, 466 148" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5,3"/>
+<rect x="468" y="112" width="178" height="64" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+<text x="557" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">Male Z Acceptors (n=222)</text>
+<text x="557" y="149" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.6" fill="#0F172A">AG| | PPT C+T=65.0%</text>
+<text x="557" y="164" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.6" fill="#0F172A">YUNAY branch=67.6%</text>
+
+<rect x="662" y="104" width="280" height="82" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="676" y="124" font-size="10.8" font-weight="700" fill="#0F172A">RNA-RNA Guide Complementarity Test</text>
+<text x="676" y="142" font-family="ui-monospace,monospace" font-size="9.8" fill="#334155">Joined Z stems:   8.80 bp mean</text>
+<text x="676" y="158" font-family="ui-monospace,monospace" font-size="9.8" fill="#334155">Unjoined Z stems: 9.00 bp mean</text>
+<text x="676" y="176" font-size="9.8" font-weight="700" fill="#B91C1C">No antisense guide tethering (passive)</text>
+
+<rect x="24" y="212" width="496" height="274" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="40" y="236" font-size="13" font-weight="700" fill="#0F172A">B. Amphiesmenoptera Z-Chromosome Synteny (SQUINT)</text>
+<text x="40" y="253" font-size="10.5" fill="#475569">P. conspersa Z orthologs (542 genes) mapped to homologous Z scaffolds</text>
+<text x="200" y="280" text-anchor="end" font-size="10.8" font-weight="600" fill="#1E293B">A. grandis (NC_135356.1)</text><rect x="208" y="266" width="157.8" height="20" rx="3" fill="#0F766E"/><rect x="365.8" y="266" width="17.2" height="20" rx="3" fill="#CBD5E1"/><text x="390" y="280" font-family="ui-monospace,monospace" font-size="10.2" fill="#0F172A">331/367 (90.2%)</text><text x="200" y="314" text-anchor="end" font-size="10.8" font-weight="600" fill="#1E293B">R. brunnea (NW_028232751.1)</text><rect x="208" y="300" width="151.9" height="20" rx="3" fill="#0F766E"/><rect x="359.9" y="300" width="23.1" height="20" rx="3" fill="#CBD5E1"/><text x="390" y="314" font-family="ui-monospace,monospace" font-size="10.2" fill="#0F172A">283/326 (86.8%)</text><text x="200" y="348" text-anchor="end" font-size="10.8" font-weight="600" fill="#1E293B">H. consimilis (NC_142858/66)</text><rect x="208" y="334" width="145.7" height="20" rx="3" fill="#0F766E"/><rect x="353.7" y="334" width="29.3" height="20" rx="3" fill="#CBD5E1"/><text x="390" y="348" font-family="ui-monospace,monospace" font-size="10.2" fill="#0F172A">278/334 (83.2%)</text><text x="200" y="382" text-anchor="end" font-size="10.8" font-weight="600" fill="#1E293B">B. mori (NC_085107.1 ChrZ)</text><rect x="208" y="368" width="144.1" height="20" rx="3" fill="#0F766E"/><rect x="352.1" y="368" width="30.9" height="20" rx="3" fill="#CBD5E1"/><text x="390" y="382" font-family="ui-monospace,monospace" font-size="10.2" fill="#0F172A">233/283 (82.3%)</text><text x="200" y="416" text-anchor="end" font-size="10.8" font-weight="600" fill="#1E293B">B. maculatus (top 4 ctgs)</text><rect x="208" y="402" width="80.9" height="20" rx="3" fill="#0F766E"/><rect x="288.9" y="402" width="94.1" height="20" rx="3" fill="#CBD5E1"/><text x="390" y="416" font-family="ui-monospace,monospace" font-size="10.2" fill="#0F172A">148/320 (46.2%)</text><text x="200" y="450" text-anchor="end" font-size="10.8" font-weight="600" fill="#1E293B">M. minimum (top 4 ctgs)</text><rect x="208" y="436" width="29.8" height="20" rx="3" fill="#0F766E"/><rect x="237.8" y="436" width="145.2" height="20" rx="3" fill="#CBD5E1"/><text x="390" y="450" font-family="ui-monospace,monospace" font-size="10.2" fill="#0F172A">55/323 (17.0%)</text>
+<text x="40" y="476" font-size="9.8" fill="#64748B">Reciprocal B. mori Chr Z (NC_085107.1) maps 246/291 genes to Pcon Z.</text>
+
+<rect x="534" y="212" width="422" height="274" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="550" y="236" font-size="13" font-weight="700" fill="#0F172A">C. Follow-up #1: Acceptor Entry &amp; Coding Fate</text>
+<text x="550" y="253" font-size="10.4" fill="#475569">185/222 (83.3%) enter CDS introns; 160 in NMD zone (&#x2265;55 nt)</text>
+<text x="724" y="289" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">CDS: NMD + alt-ATG (&lt;120 aa)</text><rect x="732" y="276" width="122" height="18" rx="3" fill="#F1F5F9"/><rect x="732" y="276" width="122.0" height="18" rx="3" fill="#1E40AF"/><text x="860" y="289" font-family="ui-monospace,monospace" font-size="10.0" font-weight="700" fill="#1E40AF">144 (64.9%)</text><text x="724" y="318" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">CDS: Late-Exon Truncation</text><rect x="732" y="305" width="122" height="18" rx="3" fill="#F1F5F9"/><rect x="732" y="305" width="21.2" height="18" rx="3" fill="#0284C7"/><text x="860" y="318" font-family="ui-monospace,monospace" font-size="10.0" font-weight="700" fill="#0284C7">25 (11.3%)</text><text x="724" y="347" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">CDS: Pure PTC / NMD Only</text><rect x="732" y="334" width="122" height="18" rx="3" fill="#F1F5F9"/><rect x="732" y="334" width="13.6" height="18" rx="3" fill="#B91C1C"/><text x="860" y="347" font-family="ui-monospace,monospace" font-size="10.0" font-weight="700" fill="#B91C1C">16 (7.2%)</text><text x="724" y="376" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">5&#x2032; UTR: Donor uORF Block</text><rect x="732" y="363" width="122" height="18" rx="3" fill="#F1F5F9"/><rect x="732" y="363" width="26.3" height="18" rx="3" fill="#D97706"/><text x="860" y="376" font-family="ui-monospace,monospace" font-size="10.0" font-weight="700" fill="#D97706">31 (14.0%)</text><text x="724" y="405" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">3&#x2032; UTR / Terminal Exon</text><rect x="732" y="392" width="122" height="18" rx="3" fill="#F1F5F9"/><rect x="732" y="392" width="5.1" height="18" rx="3" fill="#64748B"/><text x="860" y="405" font-family="ui-monospace,monospace" font-size="10.0" font-weight="700" fill="#64748B">6 (2.7%)</text>
+<rect x="550" y="424" width="390" height="48" rx="5" fill="#EFF6FF"/>
+<text x="562" y="443" font-size="10.0" font-weight="700" fill="#1E3A8A">Translational Consequence (Follow-up #1 Resolved):</text>
+<text x="562" y="460" font-size="9.6" fill="#334155">Donor uORFs/stops block 5&#x2032; translation; 144 CDS joins retain alt-ATG.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Amphiesmenoptera Z-synteny, cryptic donor loci, and coding-frame fate (Follow-up #1).</strong> Panel A maps internal cryptic <code>GT</code> donors in single-copy <code>lncRNA A</code> and <code>lncRNA B</code> alongside the negative RNA-RNA antisense guide test. Panel B shows <code>SQUINT</code> Z-synteny across six Amphiesmenoptera species. Panel C classifies 222 trans-spliced Z genes by acceptor entry site and NMD/uORF coding fate.
+            </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Z Gene</th>
+                        <th>Acceptor Coordinate</th>
+                        <th>Entry</th>
+                        <th>Exon</th>
+                        <th>Phase</th>
+                        <th>Male</th>
+                        <th>Fem</th>
+                        <th>Dinuc / PPT</th>
+                        <th>Alt ATG</th>
+                        <th>Dist Last EJ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>meigo</code></td><td><code>JAUTWC010000006.1:14,308,888</code> (+)</td><td>CDS_intron</td><td>5/7</td><td>0</td><td><strong>70</strong></td><td>0</td><td>AG / 0.61</td><td>2 aa</td><td>210 nt</td></tr><tr><td><code>LOC148234287</code></td><td><code>JAUTWC010000006.1:13,575,671</code> (-)</td><td>CDS_intron</td><td>5/8</td><td>0</td><td><strong>67</strong></td><td>0</td><td>AG / 0.61</td><td>24 aa</td><td>562 nt</td></tr><tr><td><code>trc</code></td><td><code>JAUTWC010000005.1:910,816</code> (-)</td><td>5_UTR</td><td>2/11</td><td>0</td><td><strong>64</strong></td><td>0</td><td>AG / 0.78</td><td>0 aa</td><td>1427 nt</td></tr><tr><td><code>LOC148234663</code></td><td><code>JAUTWC010000005.1:2,464,490</code> (-)</td><td>CDS_intron</td><td>15/18</td><td>0</td><td><strong>59</strong></td><td>0</td><td>AG / 0.56</td><td>None</td><td>217 nt</td></tr><tr><td><code>LOC148234494</code></td><td><code>JAUTWC010000006.1:21,001,115</code> (-)</td><td>3_UTR</td><td>13/13</td><td>0</td><td><strong>56</strong></td><td>0</td><td>AG / 0.78</td><td>None</td><td>-96 nt</td></tr><tr><td><code>pico</code></td><td><code>JAUTWC010000006.1:16,421,064</code> (+)</td><td>CDS_intron</td><td>8/16</td><td>1</td><td><strong>56</strong></td><td>0</td><td>AG / 0.83</td><td>13 aa</td><td>1394 nt</td></tr><tr><td><code>LOC148234304</code></td><td><code>JAUTWC010000006.1:14,083,357</code> (+)</td><td>CDS_intron</td><td>6/8</td><td>2</td><td><strong>53</strong></td><td>0</td><td>AG / 0.56</td><td>33 aa</td><td>297 nt</td></tr><tr><td><code>Plod</code></td><td><code>JAUTWC010000006.1:110,031</code> (+)</td><td>CDS_intron</td><td>11/13</td><td>0</td><td><strong>53</strong></td><td>0</td><td>AG / 0.70</td><td>54 aa</td><td>262 nt</td></tr><tr><td><code>LOC148234318</code></td><td><code>JAUTWC010000006.1:14,355,399</code> (+)</td><td>CDS_intron</td><td>3/5</td><td>1</td><td><strong>51</strong></td><td>0</td><td>AG / 0.74</td><td>43 aa</td><td>451 nt</td></tr><tr><td><code>roq</code></td><td><code>JAUTWC010000006.1:19,807,620</code> (+)</td><td>CDS_intron</td><td>8/14</td><td>1</td><td><strong>49</strong></td><td>0</td><td>AG / 0.56</td><td>60 aa</td><td>1307 nt</td></tr><tr><td><code>LOC148234413</code></td><td><code>JAUTWC010000006.1:18,073,984</code> (-)</td><td>CDS_intron</td><td>12/12</td><td>0</td><td><strong>48</strong></td><td>0</td><td>AG / 0.78</td><td>17 aa</td><td>0 nt</td></tr><tr><td><code>p23</code></td><td><code>JAUTWC010000006.1:2,849,355</code> (-)</td><td>CDS_intron</td><td>3/6</td><td>2</td><td><strong>48</strong></td><td>0</td><td>AG / 0.61</td><td>95 aa</td><td>311 nt</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>2. Module 2: Z-Cophylogeny, PacBio Iso-Seq &amp; <code>riboloop.py</code> Controls</h2>
+        <p>
+            Using 80 concatenated 1:1 Z-linked orthologs across seven species, <code>BUSHWHACKER --protein</code> recovers the expected Amphiesmenoptera phylogeny with 1.000 MDL support at every split. Notably, the <em>P. conspersa</em> terminal Z branch (0.23 substitutions/site) is 2.1&times; longer than <em>A. grandis</em>, <em>H. consimilis</em>, <em>R. brunnea</em>, and <em>B. maculatus</em> (all 0.11). Mapping 1,825 Z-linked CDS intron positions across aligned proteins shows why distant caddisfly genera share trans-splicing introns: 84.0% (1,533/1,825) preserve exact position and splice phase in <em>A. grandis</em>, 79.7% in <em>H. consimilis</em>, 79.0% in <em>R. brunnea</em>, and 71.2% in <em>B. mori</em>.
+        </p>
+        <p>
+            <code>SQUINT</code> regulator scans detect strong conservation of <code>Rbfox1</code> (<code>FOX-1</code> homolog, MDL 355&ndash;404 across five caddisflies; located at autosomal <code>NW_028277169.1:31.1Mb</code> in <em>P. conspersa</em>) and core spliceosome factor <code>U2AF</code> (MDL 574.5). By contrast, whole-protein <code>SQUINT</code> searches find zero <em>Bombyx</em> <code>Masc</code> orthologs across Trichoptera (<code>MDL &ge; 40</code>), while domain scans recover 19&ndash;27 multi-CCCH zinc-finger candidates per species (including <code>su(sable)</code> and <code>CPSF4</code>).
+        </p>
+        <p>
+            Long-read PacBio Iso-Seq confirms intact chimeric transcripts in <em>P. conspersa</em> male run <code>SRR40468194</code> (<code>PC1_S_PPC1</code>): 695 full-length reads join <code>lncRNA A</code> to 140 Z-linked loci and 32 join <code>lncRNA B</code> to Z genes, compared with 0 in female Iso-Seq libraries. Across nine <em>Arctopsyche grandis</em> Iso-Seq runs (<code>PRJNA1265781</code>), six females (Z/A <code>0.173&ndash;0.430</code>) average 7 long-range Z joins, whereas males split into two regimes: <code>BC09</code> (Z/A 1.008) and <code>BC10</code> (Z/A 0.559) show 152 and 74 long-range intra-Z joins on <code>NC_135356.1</code>, while male <code>BC07</code> (Z/A 1.461) shows 237 inter-chromosomal Z joins driven by a hotspot at <code>NC_135362.1:25.1Mb</code> (169 joins). Across outgroup short-read libraries, male <em>Limnephilus</em> (<code>SRR27944683</code>, Z/A 0.756) and <em>Hesperophylax</em> (<code>SRR39960659</code>, Z/A 0.425) show elevated Z chimeric splits (646 and 359) relative to low-Z/A females.
+        </p>
+        <p>
+            Two independent tests refute library artifacts. First, <code>riboloop.py</code> measures a mean read-start Shannon entropy of 6.474 bits across 127.2 unique start offsets in male <code>lncRNA A</code> reads, eliminating PCR jackpots. Second, the 256-dinucleotide splice matrix recovers 299 of 361 trans-spliced junctions as canonical <code>GT_AG</code> against a <code>+3..+8</code> nt shifted-null expectation of 4.0 (<code>+295.0</code> excess; canonical cis control: 4,155/4,178 <code>GT_AG</code> vs. 66.3 null). Finally, <code>hyphy3 gard</code> detects zero significant topological incongruence breakpoints across 12 Joined Z orthogroups (0/12), ruling out genomic gene fusion or conversion.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="510" fill="#F8FAFC" rx="10"/>
+<text x="24" y="32" font-size="17.5" font-weight="700" fill="#0F172A">Figure 2. Z-Cophylogeny, Intron Orthology, Iso-Seq Joins &amp; riboloop.py Splice Grammar</text>
+<text x="24" y="52" font-size="12" fill="#475569">BUSHWHACKER 80-ortholog Z phylogeny, 1,825 orthologous Z introns, 39 Illumina + 23 Iso-Seq runs, DNA controls &amp; 256-dinucleotide grammar</text>
+
+<rect x="24" y="68" width="448" height="202" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="40" y="92" font-size="13" font-weight="700" fill="#0F172A">A. BUSHWHACKER --protein Z-Cophylogeny (80 OGs)</text>
+<line x1="62" y1="242" x2="105" y2="242" stroke="#64748B" stroke-width="2"/>
+<text x="112" y="246" font-size="10.5" font-weight="600" fill="#475569">B. mori (0.46 outgroup)</text>
+<line x1="62" y1="158" x2="62" y2="242" stroke="#334155" stroke-width="2"/>
+<line x1="62" y1="158" x2="108" y2="158" stroke="#334155" stroke-width="2"/>
+<line x1="108" y1="126" x2="108" y2="196" stroke="#334155" stroke-width="2"/>
+<line x1="108" y1="126" x2="195" y2="126" stroke="#1E40AF" stroke-width="2.2"/>
+<line x1="195" y1="112" x2="195" y2="142" stroke="#1E40AF" stroke-width="2"/>
+<line x1="195" y1="112" x2="310" y2="112" stroke="#B91C1C" stroke-width="2.5"/>
+<text x="316" y="116" font-size="11" font-weight="700" fill="#B91C1C">P. conspersa (0.23, 2.1x)</text>
+<line x1="195" y1="142" x2="255" y2="142" stroke="#0F766E" stroke-width="2"/>
+<text x="261" y="146" font-size="11" font-weight="600" fill="#0F766E">A. grandis (0.11)</text>
+<line x1="108" y1="196" x2="155" y2="196" stroke="#334155" stroke-width="2"/>
+<line x1="155" y1="176" x2="155" y2="218" stroke="#334155" stroke-width="2"/>
+<line x1="155" y1="176" x2="240" y2="176" stroke="#0284C7" stroke-width="2"/>
+<text x="246" y="180" font-size="10.5" font-weight="600" fill="#0284C7">H. consimilis / Micr / Brac</text>
+<line x1="155" y1="218" x2="220" y2="218" stroke="#4F46E5" stroke-width="2"/>
+<text x="226" y="222" font-size="10.5" font-weight="600" fill="#4F46E5">R. brunnea (0.11)</text>
+<text x="40" y="262" font-size="9.8" fill="#64748B">All splits MDL = 1.000; 0/12 Joined Z OGs show GARD incongruence.</text>
+
+<rect x="24" y="282" width="448" height="204" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="40" y="306" font-size="13" font-weight="700" fill="#0F172A">B. Z-Intron Position Orthology (n=1,825 introns)</text>
+<text x="40" y="322" font-size="10.5" fill="#475569">Identical intron phase &amp; codon (+/-1 col) explains shared trans-splice sites</text>
+<text x="200" y="347" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">A. grandis (Annulipalpia)</text><rect x="208" y="335" width="195" height="16" rx="3" fill="#F1F5F9"/><rect x="208" y="335" width="163.8" height="16" rx="3" fill="#0F766E"/><text x="410" y="347" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#0F766E">84.0%</text><text x="200" y="373" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">H. consimilis (Integripalpia)</text><rect x="208" y="361" width="195" height="16" rx="3" fill="#F1F5F9"/><rect x="208" y="361" width="155.4" height="16" rx="3" fill="#0284C7"/><text x="410" y="373" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#0284C7">79.7%</text><text x="200" y="399" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">R. brunnea (Basal)</text><rect x="208" y="387" width="195" height="16" rx="3" fill="#F1F5F9"/><rect x="208" y="387" width="154.1" height="16" rx="3" fill="#4F46E5"/><text x="410" y="399" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#4F46E5">79.0%</text><text x="200" y="425" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">B. mori (Lepidoptera Z)</text><rect x="208" y="413" width="195" height="16" rx="3" fill="#F1F5F9"/><rect x="208" y="413" width="138.9" height="16" rx="3" fill="#D97706"/><text x="410" y="425" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#D97706">71.2%</text>
+<text x="40" y="458" font-size="9.8" font-weight="600" fill="#334155">Regulators: Rbfox1 conserved (MDL 355–404, JAUTWC...005.1:31.1Mb);</text>
+<text x="40" y="474" font-size="9.8" fill="#475569">Bombyx Masc diverges below RBH threshold (0 hits), 24 CCCH ZFs in Pcon.</text>
+
+<rect x="486" y="68" width="470" height="216" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="502" y="92" font-size="13" font-weight="700" fill="#0F172A">C. 39 P. conspersa RNA Runs Ranked by Z/A Heterozygosity</text>
+<text x="502" y="108" font-size="10.5" fill="#475569">23 Female (Z/A 0.16–0.51): 1 join | 16 Male (Z/A 0.66–1.22): 3,901 joins</text>
+<line x1="516" y1="258" x2="935" y2="258" stroke="#94A3B8" stroke-width="1"/>
+<line x1="758" y1="118" x2="758" y2="261" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="635" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E11D48">23 Females (1/39,035)</text>
+<text x="850" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF">16 Males (3,901/25,142)</text>
+<rect x="520.0" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="530.4" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="540.8" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="551.2" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="561.6" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="572.0" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="582.4" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="592.8" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="603.2" y="257.8" width="8.4" height="0.2" rx="1.5" fill="#E11D48"/><rect x="613.6" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="624.0" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="634.4" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="644.8" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="655.2" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="665.6" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="676.0" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="686.4" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="696.8" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="707.2" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="717.6" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="728.0" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="738.4" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="748.8" y="256.0" width="8.4" height="2.0" rx="1.5" fill="#E11D48"/><rect x="759.2" y="209.9" width="8.4" height="48.1" rx="1.5" fill="#1E40AF"/><rect x="769.6" y="208.7" width="8.4" height="49.3" rx="1.5" fill="#1E40AF"/><rect x="780.0" y="196.9" width="8.4" height="61.1" rx="1.5" fill="#1E40AF"/><rect x="790.4" y="200.9" width="8.4" height="57.1" rx="1.5" fill="#1E40AF"/><rect x="800.8" y="188.6" width="8.4" height="69.4" rx="1.5" fill="#1E40AF"/><rect x="811.2" y="143.8" width="8.4" height="114.2" rx="1.5" fill="#1E40AF"/><rect x="821.6" y="220.6" width="8.4" height="37.4" rx="1.5" fill="#1E40AF"/><rect x="832.0" y="196.9" width="8.4" height="61.1" rx="1.5" fill="#1E40AF"/><rect x="842.4" y="215.1" width="8.4" height="42.9" rx="1.5" fill="#1E40AF"/><rect x="852.8" y="223.9" width="8.4" height="34.1" rx="1.5" fill="#1E40AF"/><rect x="863.2" y="205.7" width="8.4" height="52.3" rx="1.5" fill="#1E40AF"/><rect x="873.6" y="181.3" width="8.4" height="76.7" rx="1.5" fill="#1E40AF"/><rect x="884.0" y="226.8" width="8.4" height="31.2" rx="1.5" fill="#1E40AF"/><rect x="894.4" y="220.4" width="8.4" height="37.6" rx="1.5" fill="#1E40AF"/><rect x="904.8" y="236.5" width="8.4" height="21.5" rx="1.5" fill="#1E40AF"/><rect x="915.2" y="236.3" width="8.4" height="21.7" rx="1.5" fill="#1E40AF"/>
+<text x="725" y="275" text-anchor="middle" font-size="10" fill="#475569">Individual RNA-seq runs ordered by Z/Autosome heterozygosity (cutoff = 0.55)</text>
+
+<rect x="486" y="296" width="470" height="190" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="502" y="320" font-size="13" font-weight="700" fill="#0F172A">D. Iso-Seq, DNA Controls &amp; riboloop.py Artifact Rejection</text>
+<text x="502" y="344" font-family="ui-monospace,monospace" font-size="10.0" fill="#0F172A">Pcon Male Iso-Seq (SRR40468194): 695 lncA-&gt;Z (140 loci) + 32 lncB-&gt;Z</text>
+<text x="502" y="364" font-family="ui-monospace,monospace" font-size="10.0" fill="#0F172A">Agra Male Iso-Seq: BC09/10 same-Z (152/74); BC07 Chr8-&gt;Z (169)</text>
+<text x="502" y="384" font-family="ui-monospace,monospace" font-size="10.0" fill="#0F766E">Male DNA (SRR10028469/67): 0 fusions | 1,663/4,124 pos DNA ctrls</text>
+<text x="502" y="404" font-family="ui-monospace,monospace" font-size="10.0" fill="#B91C1C">Trap Flag: SRR12518621 = 0.41% Pcon vs 11.01% Limnephilus DNA!</text>
+<rect x="502" y="418" width="438" height="54" rx="5" fill="#F0FDFA"/>
+<text x="514" y="438" font-size="10.4" font-weight="700" fill="#0F766E">riboloop.py Gates Passed (Rules Out RT Template-Switching):</text>
+<text x="514" y="456" font-family="ui-monospace,monospace" font-size="9.8" fill="#0F172A">Entropy: 6.474 bits (127.2 offsets) | 256-dinuc: 299 GT_AG vs 4.0 null</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Z-cophylogeny, intron orthology, Iso-Seq joins, and <code>riboloop.py</code> artifact rejection.</strong> Panel A shows the 80-ortholog <code>BUSHWHACKER</code> Z tree with a 2.1&times; longer <em>P. conspersa</em> Z branch. Panel B quantifies conserved Z intron positions. Panel C plots <code>lncRNA A&rarr;Z</code> joins across all 39 sex-genotyped Illumina runs. Panel D summarizes Iso-Seq, DNA controls, and <code>riboloop.py</code> grammar checks.
+            </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Arctopsyche Run</th>
+                        <th>Sample</th>
+                        <th>Inferred Sex</th>
+                        <th>Map Rate</th>
+                        <th>Z/A Het Ratio</th>
+                        <th>Same-Z (&gt;200kb)</th>
+                        <th>Diff-Chr Z</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>SRR33662556</code></td><td>BC08</td><td>Female</td><td>0.956</td><td>0.173</td><td>5</td><td>10</td></tr><tr><td><code>SRR33662560</code></td><td>BC04</td><td>Female</td><td>0.983</td><td>0.261</td><td>7</td><td>12</td></tr><tr><td><code>SRR33662553</code></td><td>BC11</td><td>Female</td><td>0.969</td><td>0.289</td><td>12</td><td>9</td></tr><tr><td><code>SRR33662552</code></td><td>BC12</td><td>Female</td><td>0.965</td><td>0.320</td><td>6</td><td>50</td></tr><tr><td><code>SRR33662558</code></td><td>BC06</td><td>Female</td><td>0.963</td><td>0.322</td><td>4</td><td>18</td></tr><tr><td><code>SRR33662559</code></td><td>BC05</td><td>Female</td><td>0.975</td><td>0.430</td><td>2</td><td>28</td></tr><tr><td><code>SRR33662554</code></td><td>BC10</td><td>Male</td><td>0.980</td><td>0.559</td><td>74</td><td>29</td></tr><tr><td><code>SRR33662555</code></td><td>BC09</td><td>Male</td><td>0.984</td><td>1.008</td><td>152</td><td>30</td></tr><tr><td><code>SRR33662557</code></td><td>BC07</td><td>Male</td><td>0.972</td><td>1.461</td><td>13</td><td>237</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>3. Module 3: Wave-2 <code>HyPhy 3</code> Selection on Joined Z Genes &amp; 5&prime;/3&prime; Exons</h2>
+        <p>
+            To test whether trans-splicing reshapes protein evolution, Wave-2 <code>HyPhy 3</code> (<code>WALRUS</code>, <code>FEL</code>, <code>MEME</code>, <code>BUSTED</code>, <code>Contrast-FEL</code>, <code>PRIME</code>, and <code>RELAX</code>) analyzed 107 six-taxon Trichoptera orthogroups (62,684 codons): 45 Joined Z genes, 42 Unjoined Z genes, and 20 Autosomal controls. Joined Z genes show higher episodic diversifying selection under <code>MEME</code> (7.20 vs. 5.01 sites/1,000 codons in Unjoined Z) and higher gene-wide positive selection under <code>BUSTED</code> (17.8% [8/45] vs. 11.9% [5/42] and 5.0% [1/20] in Autosomes).
+        </p>
+        <p>
+            Testing <em>P. conspersa</em> specifically as foreground against other caddisflies reveals lineage-specific shifts matching the elongated <code>BUSHWHACKER</code> Z branch. <code>Contrast-FEL</code> finds 45 codons evolving significantly faster in <em>P. conspersa</em> Joined Z genes (45 accelerated vs. 0 decelerated, 1.72/1k codons), compared with 0.55/1k in Autosomes. <code>RELAX --branch-lengths scaled</code> yields a median selection intensity of <code>K = 0.865</code> in Joined Z (11 genes significantly relaxed vs. 2 intensified), versus <code>0.931</code> in Unjoined Z and <code>1.009</code> in Autosomal controls. Under <code>PRIME --branches All</code>, Volume (770 sites at <code>p &le; 0.05</code>), Helix propensity (745), and pI (744) carry the strongest biophysical constraints.
+        </p>
+        <p>
+            Partitioning 17 CDS-joined Z genes into 5&prime; bypassed exons (7,082 codons) versus 3&prime; retained exons (4,249 codons) and <code>&plusmn;50</code>-codon acceptor windows (1,700 codons) resolves whether bypassed 5&prime; exons decay. They do not: 5&prime; bypassed exons show <strong>higher</strong> <code>FEL</code> purifying selection (34.3% vs. 23.6% in 3&prime; exons) and lower median synonymous divergence (<code>dS=1.042</code> vs. <code>1.132</code>). Because females (100% canonical) and ~85% of male mRNAs still translate the canonical 5&prime; start, upstream coding exons remain under tight purifying lock. Meanwhile, <code>WALRUS</code> spatial domains show uniform low-<code>dS</code> proportions (<code>dS &lt; 0.5</code>: 32.2% in 5&prime;, 32.8% in 3&prime;, 32.2% in acceptor windows; <code>q25 dS=0.307</code> at acceptors), indicating that spliceosome recognition relies on intronic <code>PPT/YUNAY</code> signals rather than broad exonic synonymous islands.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 480" width="980" height="480" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="480" fill="#F8FAFC" rx="10"/>
+<text x="24" y="32" font-size="17.5" font-weight="700" fill="#0F172A">Figure 3. Wave-2 HyPhy 3 Selection Audit Across 107 Orthogroups &amp; Exon Partitions</text>
+<text x="24" y="52" font-size="12" fill="#475569">62,684 codons across Joined Z (n=45), Unjoined Z (n=42), and Autosomal Controls (n=20) + 17 5&#x2032;/3&#x2032; exon-partitioned Joined Z loci</text>
+
+<rect x="24" y="68" width="464" height="390" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="40" y="92" font-size="13" font-weight="700" fill="#0F172A">A. Gene-Level Selection: Joined Z vs. Unjoined Z vs. Autosomes</text>
+<rect x="40" y="104" width="11" height="11" rx="2" fill="#1E40AF"/><text x="56" y="114" font-size="10.2" fill="#334155">Joined Z (45 OGs, 26.1k)</text>
+<rect x="195" y="104" width="11" height="11" rx="2" fill="#0F766E"/><text x="211" y="114" font-size="10.2" fill="#334155">Unjoined Z (42 OGs, 23.8k)</text>
+<rect x="362" y="104" width="11" height="11" rx="2" fill="#94A3B8"/><text x="378" y="114" font-size="10.2" fill="#334155">Auto Ctrl (20 OGs)</text>
+
+<text x="174" y="156" text-anchor="end" font-size="10.6" font-weight="600" fill="#1E293B">BUSTED Sig (% Genes)</text>
+<rect x="184" y="136" width="117.3" height="12" rx="2" fill="#1E40AF"/><text x="307.3" y="146" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#1E40AF">17.8% (8/45)</text>
+<rect x="184" y="150" width="78.6" height="12" rx="2" fill="#0F766E"/><text x="268.6" y="160" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#0F766E">11.9% (5/42)</text>
+<rect x="184" y="164" width="33.0" height="12" rx="2" fill="#94A3B8"/><text x="223.0" y="174" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#475569">5.0% (1/20)</text>
+
+<text x="174" y="218" text-anchor="end" font-size="10.6" font-weight="600" fill="#1E293B">MEME Sites / 1k Codons</text>
+<rect x="184" y="198" width="118.8" height="12" rx="2" fill="#1E40AF"/><text x="308.8" y="208" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#1E40AF">7.20 (188)</text>
+<rect x="184" y="212" width="82.7" height="12" rx="2" fill="#0F766E"/><text x="272.7" y="222" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#0F766E">5.01 (119)</text>
+<rect x="184" y="226" width="105.6" height="12" rx="2" fill="#94A3B8"/><text x="295.6" y="236" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#475569">6.40 (82)</text>
+
+<text x="174" y="280" text-anchor="end" font-size="10.6" font-weight="600" fill="#1E293B">Contrast-FEL (Pcon&gt;Ref)</text>
+<rect x="184" y="260" width="113.7" height="12" rx="2" fill="#1E40AF"/><text x="303.7" y="270" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#1E40AF">1.72/1k (45:0)</text>
+<rect x="184" y="274" width="94.5" height="12" rx="2" fill="#0F766E"/><text x="284.5" y="284" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#0F766E">1.43/1k (34:0)</text>
+<rect x="184" y="288" width="36.1" height="12" rx="2" fill="#94A3B8"/><text x="226.1" y="298" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#475569">0.55/1k (7:0)</text>
+
+<text x="174" y="342" text-anchor="end" font-size="10.6" font-weight="600" fill="#1E293B">RELAX Median K (Pcon)</text>
+<rect x="184" y="322" width="114.2" height="12" rx="2" fill="#1E40AF"/><text x="304.2" y="332" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#1E40AF">K=0.865 (11 rel)</text>
+<rect x="184" y="336" width="122.9" height="12" rx="2" fill="#0F766E"/><text x="312.9" y="346" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#0F766E">K=0.931 (7 rel)</text>
+<rect x="184" y="350" width="133.2" height="12" rx="2" fill="#94A3B8"/><text x="323.2" y="360" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#475569">K=1.009 (4 rel)</text>
+
+<rect x="40" y="388" width="432" height="54" rx="5" fill="#EFF6FF"/>
+<text x="52" y="407" font-size="10.2" font-weight="700" fill="#1E3A8A">PRIME --branches All Biophysical Constraints:</text>
+<text x="52" y="424" font-family="ui-monospace,monospace" font-size="9.6" fill="#334155">Joined Z Volume=770, Helix=745, pI=744, Sheet=741, Hydro=729 (p&#x2264;0.05)</text>
+
+<rect x="502" y="68" width="454" height="390" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="518" y="92" font-size="13" font-weight="700" fill="#0F172A">B. 5&#x2032; Bypassed vs. 3&#x2032; Retained Exons (17 Joined Z Loci)</text>
+<text x="518" y="109" font-size="10.3" fill="#475569">Upstream 5&#x2032; exons retain stronger purifying constraint (needed in ZW &amp; canonical ZZ)</text>
+
+<text x="668" y="156" text-anchor="end" font-size="10.8" font-weight="600" fill="#1E293B">5&#x2032; Bypassed (7,082 cod)</text>
+<rect x="676" y="142" width="160" height="18" rx="3" fill="#F1F5F9"/>
+<rect x="676" y="142" width="122.0" height="18" rx="3" fill="#1E40AF"/>
+<text x="842" y="155" font-family="ui-monospace,monospace" font-size="10.2" font-weight="700" fill="#1E40AF">34.3% FEL pur</text>
+
+<text x="668" y="196" text-anchor="end" font-size="10.8" font-weight="600" fill="#1E293B">3&#x2032; Retained (4,249 cod)</text>
+<rect x="676" y="182" width="160" height="18" rx="3" fill="#F1F5F9"/>
+<rect x="676" y="182" width="84.0" height="18" rx="3" fill="#D97706"/>
+<text x="842" y="195" font-family="ui-monospace,monospace" font-size="10.2" font-weight="700" fill="#D97706">23.6% FEL pur</text>
+
+<text x="668" y="236" text-anchor="end" font-size="10.8" font-weight="600" fill="#1E293B">Acceptor &#x00B1;50 (1,700 cod)</text>
+<rect x="676" y="222" width="160" height="18" rx="3" fill="#F1F5F9"/>
+<rect x="676" y="222" width="128.0" height="18" rx="3" fill="#0F766E"/>
+<text x="842" y="235" font-family="ui-monospace,monospace" font-size="10.2" font-weight="700" fill="#0F766E">36.0% FEL pur</text>
+
+<rect x="518" y="264" width="422" height="114" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="532" y="286" font-size="11.2" font-weight="700" fill="#0F172A">WALRUS Synonymous Constraint (dS) &amp; Spatial Domains</text>
+<text x="532" y="306" font-family="ui-monospace,monospace" font-size="10.0" fill="#334155">5&#x2032; Bypassed: med dS=1.042 | dS&lt;0.5=32.2% | 42 Purifying Core</text>
+<text x="532" y="325" font-family="ui-monospace,monospace" font-size="10.0" fill="#334155">3&#x2032; Retained: med dS=1.132 | dS&lt;0.5=32.8% | 25 Purifying Core</text>
+<text x="532" y="344" font-family="ui-monospace,monospace" font-size="10.0" fill="#0F766E">Acc &#x00B1;50 Win: q25 dS=0.307 | dS&lt;0.5=32.2% | 14 Purifying Core</text>
+<text x="532" y="364" font-size="10" fill="#475569">Intronic PPT/YUNAY drives acceptor choice without broad exonic dS valleys.</text>
+
+<rect x="518" y="390" width="422" height="52" rx="5" fill="#ECFDF5"/>
+<text x="530" y="409" font-size="10.2" font-weight="700" fill="#065F46">Why 5&#x2032; Upstream Exons Stay Conserved:</text>
+<text x="530" y="427" font-size="9.8" fill="#334155">Trans-splicing affects ~10–15% of Z transcripts in males; 100% of ZW females</text>
+<text x="530" y="439" font-size="9.8" fill="#334155">and ~85% of male canonical transcripts still require intact 5&#x2032; coding exons.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Wave-2 <code>HyPhy 3</code> selection across 107 Trichoptera orthogroups and 17 exon-partitioned Z genes.</strong> Panel A contrasts Joined Z, Unjoined Z, and Autosomal controls across <code>BUSTED</code>, <code>MEME</code>, <code>Contrast-FEL</code>, <code>RELAX</code>, and <code>PRIME</code>. Panel B compares 5&prime; bypassed exons, 3&prime; retained exons, and <code>&plusmn;50</code>-codon acceptor windows.
+            </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Gene Class</th>
+                        <th>OGs</th>
+                        <th>Codons</th>
+                        <th>FEL Purifying</th>
+                        <th>MEME / 1k</th>
+                        <th>BUSTED (p&le;0.05)</th>
+                        <th>CFEL (Pcon&gt;:&lt;)</th>
+                        <th>RELAX Med K</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Joined Z-linked</strong></td><td>45</td><td>26,121</td><td>30.9% (8,064)</td><td>7.20 (188)</td><td>8/45 (17.8%)</td><td>45 / 0</td><td><strong>0.865</strong> (11 rel)</td></tr><tr><td><strong>Unjoined Z-linked</strong></td><td>42</td><td>23,751</td><td>34.1% (8,106)</td><td>5.01 (119)</td><td>5/42 (11.9%)</td><td>34 / 0</td><td><strong>0.931</strong> (7 rel)</td></tr><tr><td><strong>Autosomal controls</strong></td><td>20</td><td>12,812</td><td>29.9% (3,831)</td><td>6.40 (82)</td><td>1/20 (5.0%)</td><td>7 / 0</td><td><strong>1.009</strong> (4 rel)</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>4. Module 4: <code>Focaloop v0.5.4</code> Exon-Partitioned Dosage Test &amp; Wet-Lab Triage</h2>
+        <p>
+            Streaming 71,139.44 MB of raw Illumina RNA, genomic DNA, and outgroup reads across 51 runs into a single persistent state bundle (<code>c88.focaloop.tar.zst</code>, 363,420 bytes) achieves a <strong>195,750&times;</strong> wire-reduction ratio. Zero-download <code>focaloop query --mode contrast</code> interrogates the warm bundle in 0.13 seconds (<code>new_bytes=0</code>), recovering a massive male enrichment of <code>lncRNA A&rarr;Z</code> joins (<code>log2FC=+8.43</code>, discovery <code>p=3.29e-18</code>, holdout <code>log2FC=+6.34</code>, <code>p=1.46e-13</code>).
+        </p>
+        <p>
+            An exon-partitioned male-to-female expression test across 106 Joined Z, 111 Unjoined Z, and 400 Autosomal control genes solves Conjecture #88&rsquo;s inconclusive dosage test. Whole-gene mRNA ratios are identical and still male-biased in both groups (Joined Z median 1.256 vs. Unjoined Z 1.235, Mann-Whitney <code>p=0.569</code>; Autosomes 0.913). However, splitting transcripts along the splice junction reveals opposite directional shifts: at the <strong>canonical cis junction</strong>, Joined Z drops to <strong>1.028</strong> versus <strong>1.367</strong> in Unjoined Z (<code>p=0.0085</code>; upstream Exon 1: 1.078 vs. 1.267, <code>p=0.047</code>). Downstream at the 3&prime; terminal exon, Joined Z rebounds to <strong>1.371</strong> (vs. 1.194 in Unjoined Z, <code>p=0.976</code>). Both paired tissues (silk gland <code>S</code> and thorax <code>T</code>) reproduce this pattern. Trans-splicing diverts 5&prime; ends into uORF-rich chimeric molecules without reducing steady-state 3&prime; mRNA abundance, meaning any dosage buffering must act post-transcriptionally via translation blockade or NMD.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="460" fill="#F8FAFC" rx="10"/>
+<text x="24" y="32" font-size="17.5" font-weight="700" fill="#0F172A">Figure 4. Exon-Partitioned Dosage Resolution &amp; Focaloop v0.5.4 Zero-Byte Contrasts</text>
+<text x="24" y="52" font-size="12" fill="#475569">Trans-splicing depletes canonical 5&#x2032; cis junctions (1.028) while retaining 3&#x2032; exons (1.371), refuting mRNA-abundance dosage compensation</text>
+
+<rect x="24" y="68" width="504" height="370" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="40" y="92" font-size="13" font-weight="700" fill="#0F172A">A. Median Male : Female Expression Ratio (16 M vs. 23 F)</text>
+<rect x="40" y="104" width="11" height="11" rx="2" fill="#1E40AF"/><text x="56" y="114" font-size="10.2" fill="#334155">Joined Z (106)</text>
+<rect x="155" y="104" width="11" height="11" rx="2" fill="#0F766E"/><text x="171" y="114" font-size="10.2" fill="#334155">Unjoined Z (111)</text>
+<rect x="285" y="104" width="11" height="11" rx="2" fill="#94A3B8"/><text x="301" y="114" font-size="10.2" fill="#334155">Autosomal Ref (400)</text>
+<line x1="340.0" y1="132" x2="340.0" y2="412" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="340.0" y="426" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#64748B">1.0 (equal M:F)</text>
+<text x="180" y="168" text-anchor="end" font-size="11" font-weight="700" fill="#1E293B">Upstream 5' Exons</text><text x="180" y="182" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.5" fill="#64748B">p=0.047</text><rect x="190" y="148" width="161.7" height="12" rx="2" fill="#1E40AF"/><text x="357.7" y="158" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#1E40AF">1.078</text><rect x="190" y="163" width="190.0" height="12" rx="2" fill="#0F766E"/><text x="386.0" y="173" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#0F766E">1.267</text><rect x="190" y="178" width="157.3" height="12" rx="2" fill="#94A3B8"/><text x="353.3" y="188" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#94A3B8">1.049</text><text x="180" y="234" text-anchor="end" font-size="11" font-weight="700" fill="#1E293B">Canonical Cis Junction</text><text x="180" y="248" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.5" fill="#64748B">p=0.0085</text><rect x="190" y="214" width="154.2" height="12" rx="2" fill="#1E40AF"/><text x="350.2" y="224" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#1E40AF">1.028</text><rect x="190" y="229" width="205.1" height="12" rx="2" fill="#0F766E"/><text x="401.1" y="239" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#0F766E">1.367</text><rect x="190" y="244" width="148.7" height="12" rx="2" fill="#94A3B8"/><text x="344.6" y="254" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#94A3B8">0.991</text><text x="180" y="300" text-anchor="end" font-size="11" font-weight="700" fill="#1E293B">Whole Gene Output</text><text x="180" y="314" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.5" fill="#64748B">p=0.569 ns</text><rect x="190" y="280" width="188.4" height="12" rx="2" fill="#1E40AF"/><text x="384.4" y="290" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#1E40AF">1.256</text><rect x="190" y="295" width="185.2" height="12" rx="2" fill="#0F766E"/><text x="381.2" y="305" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#0F766E">1.235</text><rect x="190" y="310" width="136.9" height="12" rx="2" fill="#94A3B8"/><text x="332.9" y="320" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#94A3B8">0.913</text><text x="180" y="366" text-anchor="end" font-size="11" font-weight="700" fill="#1E293B">Downstream 3' Exons</text><text x="180" y="380" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.5" fill="#64748B">p=0.976 ns</text><rect x="190" y="346" width="205.6" height="12" rx="2" fill="#1E40AF"/><text x="401.6" y="356" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#1E40AF">1.371</text><rect x="190" y="361" width="179.1" height="12" rx="2" fill="#0F766E"/><text x="375.1" y="371" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#0F766E">1.194</text><rect x="190" y="376" width="130.1" height="12" rx="2" fill="#94A3B8"/><text x="326.1" y="386" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#94A3B8">0.867</text>
+
+<rect x="542" y="68" width="414" height="370" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="558" y="92" font-size="13" font-weight="700" fill="#0F172A">B. Focaloop v0.5.4 State Archive &amp; Tissue Split</text>
+<rect x="558" y="108" width="382" height="84" rx="6" fill="#EFF6FF"/>
+<text x="570" y="128" font-size="11" font-weight="700" fill="#1E3A8A">c88.focaloop.tar.zst (363,420 bytes | 51 runs)</text>
+<text x="570" y="146" font-family="ui-monospace,monospace" font-size="9.8" fill="#0F172A">Streamed FASTQ: 71,139.44 MB -&gt; 195,750x reduction</text>
+<text x="570" y="164" font-family="ui-monospace,monospace" font-size="9.8" fill="#0F766E">q0001 Male vs Female lncA-&gt;Z: log2FC=+8.43 (p=3.29e-18)</text>
+<text x="570" y="182" font-family="ui-monospace,monospace" font-size="9.6" fill="#475569">Holdout: log2FC=+6.34 (p=1.46e-13) | new_bytes=0 (0.131s)</text>
+
+<rect x="558" y="204" width="382" height="106" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="570" y="224" font-size="11" font-weight="700" fill="#0F172A">Paired-Tissue Consistency (Silk Gland S vs. Thorax T)</text>
+<text x="570" y="244" font-family="ui-monospace,monospace" font-size="9.4" fill="#334155">Tissue S (8M vs 11F): cis=1.056 vs 1.115 | up=1.045 vs 1.339</text>
+<text x="570" y="262" font-family="ui-monospace,monospace" font-size="9.4" fill="#334155">Tissue T (8M vs 12F): cis=0.972 vs 1.249 (p=0.007) | dn=1.436</text>
+<text x="570" y="280" font-family="ui-monospace,monospace" font-size="9.4" fill="#334155">Whole-gene M:F: S=1.189 vs 1.281 | T=1.298 vs 1.399 (both ns)</text>
+<text x="570" y="298" font-size="9.3" fill="#64748B">5&#x2032; swap drops canonical cis ratio without cutting total mRNA.</text>
+
+<rect x="558" y="322" width="382" height="100" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+<text x="570" y="342" font-size="11" font-weight="700" fill="#991B1B">Mechanism Verdict (Resolves Inconclusive Dosage Test)</text>
+<text x="570" y="361" font-size="10.0" fill="#334155">1. Whole-gene Z output stays ~1.25x male-biased in both groups.</text>
+<text x="570" y="379" font-size="10.0" fill="#334155">2. Trans-splicing diverts 5&#x2032; exons into uORF-rich chimeric RNAs.</text>
+<text x="570" y="397" font-size="10.0" fill="#334155">3. Dosage effect, if any, acts via translation / NMD, not mRNA count.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Exon-partitioned male:female dosage test and <code>Focaloop v0.5.4</code> warm-state contrasts.</strong> Panel A shows why whole-gene counts appear uncompensated (1.256 vs. 1.235): 5&prime; exon replacement depletes canonical cis junctions (1.028, <code>p=0.0085</code>) while chimeric reads retain 3&prime; exons (1.371). Panel B summarizes <code>c88.focaloop.tar.zst</code> compression and paired-tissue replication.
+            </figcaption>
+        </figure>
+
+        <h3>U.S. Academic &amp; CRO Wet-Lab Triage: Cutting Budget by 85.4% ($318.5k &rarr; $46.4k)</h3>
+        <p>
+            Validating this mechanism at the bench does not require blind multi-species insect CRISPR or whole-proteome screens ($318,500). Focusing directly on sex-sorted <em>P. conspersa</em> larvae replaces four costly steps with targeted assays totaling <strong>$46,400</strong> (saving <strong>$272,100</strong>, or <strong>85.4%</strong>, in 4&ndash;6 months):
+        </p>
+        <ul>
+            <li><strong>Sex-sorted RT-free ONT Direct-RNA ($14,800):</strong> Sequence 4 male and 4 female <em>P. conspersa</em> libraries natively without reverse transcription, eliminating RT template-switching and quantifying full-length <code>lncRNA A/B&rarr;Z</code> stoichiometry.</li>
+            <li><strong>Cycloheximide / SMG1i NMD-block + polysome profiling ($12,400):</strong> Test Follow-up #1 directly in 2 male and 2 female pools by checking whether chimeric transcripts accumulate upon NMD inhibition and shift out of heavy polysomes.</li>
+            <li><strong>Targeted PRM mass spectrometry ($11,200) &amp; Cas9 DNA check ($8,000):</strong> Screen 12 high-join Z loci (<code>meigo</code>, <code>LOC148234287</code>, <code>trc</code>, <code>pico</code>, <code>Plod</code>, <code>roq</code>, <code>p23</code>, <code>Drat</code>) for internal-<code>ATG</code> truncated peptides while verifying zero somatic DNA junctions in male tissues.</li>
+        </ul>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="460" fill="#F8FAFC" rx="10"/>
+<text x="24" y="32" font-size="17.5" font-weight="700" fill="#0F172A">Figure 5. U.S. Academic/CRO Wet-Lab Triage: Priority Z Loci &amp; 85.4% Cost Reduction</text>
+<text x="24" y="52" font-size="12" fill="#475569">Replacing blind insect transgenics with sex-sorted P. conspersa ONT Direct-RNA + CHX/NMD polysome profiling cuts budget from $318,500 to $46,400</text>
+
+<rect x="24" y="68" width="496" height="368" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="40" y="92" font-size="13" font-weight="700" fill="#0F172A">A. U.S. Academic / CRO Budget Comparison</text>
+<rect x="40" y="106" width="10" height="10" rx="2" fill="#EF4444"/><text x="56" y="115" font-size="10.2" fill="#475569">Naive Screen ($318,500)</text>
+<rect x="195" y="106" width="10" height="10" rx="2" fill="#10B981"/><text x="211" y="115" font-size="10.2" fill="#475569">Triaged Plan ($46,400)</text>
+<text x="252" y="162" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">Transgenic CRISPR vs. RT-Free DRS</text><rect x="260" y="148" width="188.0" height="12" rx="2" fill="#EF4444"/><text x="454.0" y="158" font-family="ui-monospace,monospace" font-size="9.8" fill="#B91C1C">$128,000</text><rect x="260" y="163" width="21.7" height="12" rx="2" fill="#10B981"/><text x="287.7" y="173" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#047857">$14,800</text><text x="252" y="220" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">Bulk RNA + Hi-C vs. CHX + Polysome</text><rect x="260" y="206" width="106.5" height="12" rx="2" fill="#EF4444"/><text x="372.5" y="216" font-family="ui-monospace,monospace" font-size="9.8" fill="#B91C1C">$72,500</text><rect x="260" y="221" width="18.2" height="12" rx="2" fill="#10B981"/><text x="284.2" y="231" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#047857">$12,400</text><text x="252" y="278" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">Whole Proteome vs. 12-Locus PRM MS</text><rect x="260" y="264" width="94.0" height="12" rx="2" fill="#EF4444"/><text x="360.0" y="274" font-family="ui-monospace,monospace" font-size="9.8" fill="#B91C1C">$64,000</text><rect x="260" y="279" width="16.4" height="12" rx="2" fill="#10B981"/><text x="282.4" y="289" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#047857">$11,200</text><text x="252" y="336" text-anchor="end" font-size="10.4" font-weight="600" fill="#1E293B">183-Locus Cloning vs. Cas9 DNA Check</text><rect x="260" y="322" width="79.3" height="12" rx="2" fill="#EF4444"/><text x="345.3" y="332" font-family="ui-monospace,monospace" font-size="9.8" fill="#B91C1C">$54,000</text><rect x="260" y="337" width="11.8" height="12" rx="2" fill="#10B981"/><text x="277.8" y="347" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#047857">$8,000</text>
+<rect x="40" y="388" width="464" height="32" rx="5" fill="#ECFDF5"/>
+<text x="272" y="408" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">Net Savings: $272,100 (85.4% reduction | 4-6 months)</text>
+
+<rect x="534" y="68" width="422" height="368" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="550" y="92" font-size="13" font-weight="700" fill="#0F172A">B. Priority Joined Z Targets (Male Reads &amp; Fate)</text>
+<text x="550" y="109" font-size="10.2" fill="#475569">Replicated across Illumina males + SRR40468194 Iso-Seq (0 female reads)</text>
+<text x="692" y="150" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.4" font-weight="600" fill="#1E293B">meigo (CDS ex5/7)</text><rect x="698" y="138" width="110" height="15" rx="3" fill="#F1F5F9"/><rect x="698" y="138" width="110.0" height="15" rx="3" fill="#0F766E"/><text x="814" y="149" font-family="ui-monospace,monospace" font-size="9.2" fill="#0F172A">70 | NMD + alt-ATG (2 aa)</text><text x="692" y="182" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.4" font-weight="600" fill="#1E293B">LOC148234287 (CDS ex5/8)</text><rect x="698" y="170" width="110" height="15" rx="3" fill="#F1F5F9"/><rect x="698" y="170" width="105.3" height="15" rx="3" fill="#0F766E"/><text x="814" y="181" font-family="ui-monospace,monospace" font-size="9.2" fill="#0F172A">67 | NMD + alt-ATG (24 aa)</text><text x="692" y="214" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.4" font-weight="600" fill="#1E293B">trc (5' UTR ex2/11)</text><rect x="698" y="202" width="110" height="15" rx="3" fill="#F1F5F9"/><rect x="698" y="202" width="100.6" height="15" rx="3" fill="#0F766E"/><text x="814" y="213" font-family="ui-monospace,monospace" font-size="9.2" fill="#0F172A">64 | 12-15 donor uORFs</text><text x="692" y="246" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.4" font-weight="600" fill="#1E293B">LOC148234663 (ex15/18)</text><rect x="698" y="234" width="110" height="15" rx="3" fill="#F1F5F9"/><rect x="698" y="234" width="92.7" height="15" rx="3" fill="#0F766E"/><text x="814" y="245" font-family="ui-monospace,monospace" font-size="9.2" fill="#0F172A">59 | Pure PTC / NMD</text><text x="692" y="278" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.4" font-weight="600" fill="#1E293B">pico (CDS ex8/16)</text><rect x="698" y="266" width="110" height="15" rx="3" fill="#F1F5F9"/><rect x="698" y="266" width="88.0" height="15" rx="3" fill="#0F766E"/><text x="814" y="277" font-family="ui-monospace,monospace" font-size="9.2" fill="#0F172A">56 | NMD (dist 1,394 nt)</text><text x="692" y="310" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.4" font-weight="600" fill="#1E293B">Plod (CDS ex11/13)</text><rect x="698" y="298" width="110" height="15" rx="3" fill="#F1F5F9"/><rect x="698" y="298" width="83.3" height="15" rx="3" fill="#0F766E"/><text x="814" y="309" font-family="ui-monospace,monospace" font-size="9.2" fill="#0F172A">53 | NMD + alt-ATG (54 aa)</text><text x="692" y="342" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.4" font-weight="600" fill="#1E293B">roq (CDS ex8/14)</text><rect x="698" y="330" width="110" height="15" rx="3" fill="#F1F5F9"/><rect x="698" y="330" width="77.0" height="15" rx="3" fill="#0F766E"/><text x="814" y="341" font-family="ui-monospace,monospace" font-size="9.2" fill="#0F172A">49 | NMD (dist 1,307 nt)</text><text x="692" y="374" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.4" font-weight="600" fill="#1E293B">p23 / Drat (CDS ex3)</text><rect x="698" y="362" width="110" height="15" rx="3" fill="#F1F5F9"/><rect x="698" y="362" width="75.4" height="15" rx="3" fill="#0F766E"/><text x="814" y="373" font-family="ui-monospace,monospace" font-size="9.2" fill="#0F172A">48 | Iso-Seq + Illumina</text>
+<rect x="550" y="396" width="390" height="26" rx="4" fill="#EFF6FF"/>
+<text x="745" y="413" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">First-wave assays: RT-free DRS + CHX/SMG1i polysome + PRM MS</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | U.S. academic/CRO wet-lab triage budget and top replicated Z-linked targets.</strong> Panel A contrasts a naive $318,500 transgenic/proteomic campaign against the triaged $46,400 validation plan (85.4% savings). Panel B ranks top male-specific Z targets replicated across Illumina and PacBio Iso-Seq.
+            </figcaption>
+        </figure>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">What Remains Open &amp; Tooling Engineering Gaps Surfaced</div>
+            <p style="margin-bottom: 0.6rem; font-size: 0.94rem;">
+                Independent sequencing, splice-grammar, and selection audits establish male-specific RNA trans-splicing and translational frame disruption. Two physical steps await bench data: RT-free direct-RNA confirmation in wild-caught male larvae, and polysome/NMD assays testing whether uORF-laden chimeras repress Z protein output.
+            </p>
+            <p style="margin-bottom: 0; font-size: 0.9rem; color: #78350f;">
+                <strong>Tooling engineering gaps surfaced:</strong> (1) <code>SQUINT v0.2.2</code> whole-protein RBH misses fast-evolving <em>Bombyx</em> <code>Masc</code> across Trichoptera (0 hits at <code>MDL &ge; 40</code>), requiring multi-CCCH domain scanning; (2) Wave-2 <code>HyPhy 3</code> accepts <code>--no-html</code> only on <code>walrus</code>, stores <code>site_results.data</code> as columnar dicts, and nests <code>busted</code> p-values under <code>gene_level</code>; (3) <code>Focaloop v0.5.4</code> <code>focaloop query</code> requires an explicit <code>samples</code> array inside <code>focaloop_state.json</code> and inflates <code>se_discovery=91,694.9</code> when all DNA controls equal zero (<code>n=3</code>); (4) unspliced short-read DNA mapping misses canonical cis exon-exon junctions without an explicit 30-mer splice-junction index, while public DNA run <code>SRR12518621</code> (deposited as <em>P. conspersa</em>) maps 0.41% to <em>P. conspersa</em> versus 11.01% to <em>Limnephilus</em>.
+            </p>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="2026-12-20-spider-horseshoe-crab-trans-splicing-conjecture-297.html" class="link-pill">#297 Spider Trans-Splicing</a>
+            <a href="2026-12-18-hsp70-trans-splicing-conjecture-144.html" class="link-pill">#144 HSP70 Trans-Splicing</a>
+            <a href="2026-12-20-asgard-enda-rtcb-mrna-splicing-conjecture-69.html" class="link-pill">#69 Asgard mRNA Splicing</a>
+            <a href="2026-12-20-asgard-permuted-circular-5s-rrna-conjecture-143.html" class="link-pill">#143 Circular 5S rRNA</a>
+            <a href="2026-12-20-cladophora-frameshifted-chloroplast-mrna-conjecture-2.html" class="link-pill">#2 Cladophora Plastid</a>
+            <a href="2026-12-20-human-rnasel-mrna-religation-conjecture-26.html" class="link-pill">#26 Human RNase L</a>
+            <a href="2026-12-20-animal-polinton-intein-homing-conjecture-34.html" class="link-pill">#34 Polinton Inteins</a>
+            <a href="2026-12-20-eukaryote-third-spliceosome-conjecture-122.html" class="link-pill">#122 Third Spliceosome</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure in-house stack audit of Claude Conjecture #88 &middot; Tools: SQUINT v0.2.2, BUSHWHACKER, Wave-2 HyPhy 3 (WALRUS, GARD, FEL, MEME, BUSTED, Contrast-FEL, PRIME, RELAX), Focaloop v0.5.4 (<code>c88.focaloop.tar.zst</code>), <code>riboloop.py</code>, &amp; NCBI/ENA SRA.
+        </div>
+    </footer>
+</body>
+
+</html>
