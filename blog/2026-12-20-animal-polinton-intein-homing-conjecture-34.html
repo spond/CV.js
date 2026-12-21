@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Polinton pPolB Inteins: Homing vs Recombination (Claude Conjecture #34) &middot; Sergei L. Kosakovsky Pond</title>
+    <meta name="description" content="Pure-stack 4-module comparative audit of Claude Conjecture #34 across 18 genomes, 63-taxon cophylogeny, HyPhy 3 Wave-2 selection scans, and 10 Logan/SRA runs.">
+    <meta property="og:title" content="Animal Polinton pPolB Inteins: Homing vs Recombination (Claude Conjecture #34)">
+    <meta property="og:description" content="Split YMD|[S/C...HN/KN]|[T/S/C]D[S/A] pocket, 46 hard cophylogenetic conflicts, sharp GARD breakpoints, RELAX K=2.82 (p=1.55e-14), and 86.4% wet-lab budget savings.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="images/animal_polinton_intein_conjecture34_card.png">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        .container-narrow {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.25rem 0;
+            margin-bottom: 2.2rem;
+            background: var(--bg-light);
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.85rem;
+        }
+        .badge-confirm {
+            background: rgba(15, 118, 110, 0.12);
+            color: #0f766e;
+            border: 1px solid rgba(15, 118, 110, 0.35);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.76rem;
+        }
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.75rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.15rem;
+            color: #000000;
+        }
+        .lead {
+            font-size: 1.12rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.62;
+        }
+        .kpi-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 20px 22px;
+            margin: 1.5rem 0 1.8rem 0;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+        }
+        .kpi-hero-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .kpi-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #134e4a;
+            color: #5eead4;
+            border: 1px solid #14b8a6;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+        @media (max-width: 720px) {
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            h1.post-title { font-size: 2.15rem; }
+        }
+        .kpi-card {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 12px 13px;
+        }
+        .kpi-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.28rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+        .kpi-label {
+            font-size: 0.76rem;
+            color: #cbd5e1;
+            margin-top: 5px;
+            line-height: 1.35;
+        }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.0rem;
+        }
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+        h2 {
+            font-weight: 700;
+            font-size: 1.54rem;
+            margin-top: 2.6rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+        h3 {
+            font-weight: 700;
+            font-size: 1.14rem;
+            margin-top: 1.65rem;
+            margin-bottom: 0.55rem;
+            color: var(--text-dark);
+        }
+        p {
+            margin-bottom: 1.05rem;
+            font-size: 1.02rem;
+        }
+        ul, ol {
+            margin-bottom: 1.2rem;
+            padding-left: 1.35rem;
+        }
+        li {
+            margin-bottom: 0.48rem;
+            font-size: 1.0rem;
+        }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            background: #f3f4f6;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.15rem 1.35rem;
+            margin: 1.6rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.6rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.6rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.45rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+        .figure-container {
+            margin: 1.9rem -16px;
+            text-align: center;
+            background: #ffffff;
+            padding: 14px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+        @media (max-width: 860px) {
+            .figure-container { margin: 1.6rem 0; padding: 10px; }
+        }
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .figure-caption {
+            margin-top: 0.8rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.35rem;
+            line-height: 1.55;
+        }
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.25rem 0;
+            font-size: 0.81rem;
+        }
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 6px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 6px;
+            vertical-align: top;
+        }
+        .interactive-panel {
+            border: 1px solid var(--border-gray);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 1.5rem 0;
+            background: #f8fafc;
+        }
+        .filter-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background: var(--clade-teal);
+            border-color: var(--clade-teal);
+            color: #ffffff;
+        }
+        footer.blog-footer {
+            margin-top: 3.8rem;
+            padding: 2.2rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<header class="blog-header">
+    <div class="container-narrow header-nav">
+        <a href="../index.html" class="back-link">&larr; Sergei L. Kosakovsky Pond</a>
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Conjectures Scorecard &rarr;</a>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <p class="lead">
+        <a href="https://conjectures.claude.com/genome-gazing/34" target="_blank" rel="noopener">Claude Conjecture #34</a> proposes that animal Polinton transposons carry mobile inteins inside their protein-primed DNA polymerases (<code>pPolB</code>). Anthropic confirmed protein splicing for five candidates in cell-free <code>SNAP-GFP</code> reporters in December 2026. Yet two key gaps remained untested: physical inter-Polinton transfer and whether broad recombination mimics targeted homing. A four-module audit across 18 genomes, 63-taxon cophylogenies, <code>HyPhy 3</code> scans, and 10 <code>Logan</code>/SRA runs resolves both questions.
+    </p>
+
+    <div class="kpi-hero">
+        <div class="kpi-hero-header">
+            <span style="font-weight:700; font-size:0.92rem; color:#f8fafc;">PURE IN-HOUSE STACK AUDIT LEDGER (CONJECTURE #34)</span>
+            <span class="kpi-badge">EVOMETER 81 / 100 &middot; H4 I4 N4 T4 D5</span>
+        </div>
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-num">46</div>
+                <div class="kpi-label">Hard topological conflicts (&ge;0.90) in 63-taxon <code>BUSHWHACKER</code> tree</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-num">K = 2.82</div>
+                <div class="kpi-label"><code>RELAX</code> intensification on intact <em>Ophioderma</em> inteins (<code>p = 1.55e-14</code>)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-num">75.4%</div>
+                <div class="kpi-label">Cleavable (0&ndash;3 mm) empty pockets in <em>Tubulanus</em> vs 0% in <em>Phyllidia</em>/<em>Tylodina</em></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-num">86.4%</div>
+                <div class="kpi-label">Wet-lab savings ($284k &rarr; $38.6k); <code>13.1x</code> <code>Focaloop</code> wire reduction</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+        <a href="https://conjectures.claude.com/genome-gazing/34" target="_blank" rel="noopener" class="link-pill">Original Conjecture #34</a>
+        <a href="2026-12-13-squint.html" class="link-pill">SQUINT v0.2.2</a>
+        <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+        <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+    </div>
+
+    <section>
+        <h2>1. Why Post-Anthropic Intein Validation Still Had Two Open Holes</h2>
+        <p>
+            Inteins are self-splicing protein elements embedded inside host proteins. They normally live inside microbial enzymes or giant viruses rather than animal nuclear chromosomes. Polintons are 15&ndash;25 kb eukaryotic DNA transposons related to virophages.
+        </p>
+        <p>
+            Anthropic excised five animal Polinton inteins in vitro using synthetic <code>SNAP-GFP</code> reporters. That bench test left two major claims open. First, splicing in a reporter does not prove active homing between transposon copies. Second, whole-element recombination could shuffle divergent flanks without any homing endonuclease (HEN) activity.
+        </p>
+    </section>
+
+    <section>
+        <h2>2. Module 1: Nuclear Polinton Verification &amp; Split Motif Architecture</h2>
+        <p>
+            A C++ zlib six-frame extractor and <code>SQUINT v0.2.2</code> screened 18 assemblies across seven animal phyla plus viral, vertebrate, and archaeal controls. Naive scans for intact <code>DTDS</code> motifs miss every occupied Polinton copy. Animal Polinton inteins cleave the polymerase palm Motif C directly: <code>YMD | [S/C ··· TxxH ··· LAGLIDADG×2 ··· HN/KN] | [T/S/C]D[S/A]</code>.
+        </p>
+        <p>
+            Chromosomal integration holds cleanly across molluscs, echinoderms, nemerteans, xenacoelomorphs, platyhelminths, and cnidarians. Occupied copies carry 89&ndash;4,324 bp terminal inverted repeats (TIRs, 88&ndash;100% identity) and 6-bp target site duplications (TSDs) like <code>CACCCC</code> in <em>Acrocnida</em> and <code>GGGTTT</code> in <em>Tylodina</em>. Up to 777 occupied or neighboring loci sit on megabase contigs carrying host <code>BUSCO</code> genes. Host flanks match genomic GC (34.1&ndash;41.5% vs 34.8&ndash;41.0%), whereas Polinton ORFs are AT-rich (23.4&ndash;36.3% GC).
+        </p>
+        <p>
+            In silico excision restores a 0-gap Motif C core across most intact loci. Restoration holds in 22/24 loci in <em>Phyllidia flava</em>, 24/24 in <em>Amphiscolops</em>, 28/28 in <em>Tubulanus polymorphus</em>, 25/25 in <em>Solen grandis</em>, and 83/83 in <em>Tylodina perversa</em>. Nemertean (<em>Tubulanus</em>, 30/30) and bivalve (<em>Solen</em>, 26/26) inteins substitute <code>KN</code> for canonical <code>HN</code> at the C-terminus, matching Mimivirus (<code>KN:1</code>).
+        </p>
+        <p>
+            The audit also clears the disputed <em>Podonomus</em> sp. <code>PRP8</code> intein (<code>SRR6155949</code>) of contamination. Its 456-aa intein spans residues 821&ndash;1,277 (<code>C1</code>, <code>TPNH</code>, dual <code>LAGLIDADG</code> helices, <code>HN | CQVFD</code>). Flanking midge exons share 98.35% 5&prime;-flank (121 codons) and 94.87% 3&prime;-flank (760 codons) identity with intein-free <em>Telmatogeton</em> (<code>SRR6155952</code>). Furthermore, Antarctic midge <em>Parochlus steinenii</em> (<code>GCA_038502155.1</code>) retains a broken <code>GLID</code> relic in the exact same intron.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; background: #ffffff;">
+<title>Module 1 Pan-Metazoan Polinton Intein Atlas</title>
+
+<rect x="12" y="10" width="896" height="132" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="26" y="33" font-size="14" font-weight="700" fill="#0f172a">Nuclear Animal Polinton pPolB Motif C Insertion Signature &amp; Podonomus PRP8 Control</text>
+<rect x="26" y="46" width="62" height="36" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<text x="57.0" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f172a">6bp TSD</text>
+<text x="57.0" y="75" text-anchor="middle" font-size="8.6" fill="#475569">CACCCC</text>
+<rect x="92" y="46" width="56" height="36" rx="5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+<text x="120.0" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0c4a6e">TIR-L</text>
+<text x="120.0" y="75" text-anchor="middle" font-size="8.6" fill="#475569">89–4324bp</text>
+<rect x="152" y="46" width="118" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="211.0" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e3a8a">pPolB Extein-N</text>
+<text x="211.0" y="75" text-anchor="middle" font-size="8.6" fill="#475569">ends ...YMD</text>
+<rect x="274" y="46" width="324" height="36" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+<text x="436.0" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#115e59">Intein: [S/C] ··· [TxxH] ··· [LAGLIDADG×2] ··· [HN/KN]</text>
+<text x="436.0" y="75" text-anchor="middle" font-size="8.6" fill="#475569">HN (mollusc/echino) | KN (Tubulanus/Solen)</text>
+<rect x="602" y="46" width="122" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="663.0" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e3a8a">pPolB Extein-C</text>
+<text x="663.0" y="75" text-anchor="middle" font-size="8.6" fill="#475569">starts [T/S/C]D[S/A]</text>
+<rect x="728" y="46" width="58" height="36" rx="5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+<text x="757.0" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0c4a6e">TIR-R</text>
+<text x="757.0" y="75" text-anchor="middle" font-size="8.6" fill="#475569">88–100% id</text>
+<rect x="790" y="46" width="104" height="36" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="842.0" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#78350f">Host BUSCO</text>
+<text x="842.0" y="75" text-anchor="middle" font-size="8.6" fill="#475569">Same chr contig</text>
+<text x="26" y="102" font-size="11" fill="#334155"><tspan font-weight="700" fill="#0f172a">GC Stratification:</tspan> AT-rich Polinton ORFs (23.4%–36.3% GC) sit inside host chromosomal flanks (34.1%–41.5% GC ≈ genome 34.8%–41.0% GC).</text>
+<text x="26" y="120" font-size="11" fill="#334155"><tspan font-weight="700" fill="#0f172a">Podonomus PRP8:</tspan> 456-aa intact intein (C1, TPNH, LALLAGLID, HN | CQVFD) in SRR6155949; nuclear flanks 98.4% (5') &amp; 94.9% (3') aa id to Telmatogeton;</text>
+<text x="26" y="135" font-size="11" fill="#334155">Parochlus steinenii retains a frame-broken GLID relic inside the same PRP8 intron (2 codons upstream of CQVFD).</text>
+<text x="20" y="168" font-size="14" font-weight="700" fill="#0f172a">Polinton pPolB Copy Composition Across 11 Metazoan Assemblies (Log-Scaled Bar + Exact Counts)</text>
+<text x="20" y="190" text-anchor="start" font-size="10.8" font-weight="700" fill="#475569">Species</text>
+<text x="208" y="190" text-anchor="end" font-size="10.8" font-weight="700" fill="#475569">Empty</text>
+<text x="258" y="190" text-anchor="end" font-size="10.8" font-weight="700" fill="#475569">Intact</text>
+<text x="320" y="190" text-anchor="end" font-size="10.8" font-weight="700" fill="#475569">Disrupted</text>
+<text x="338" y="190" text-anchor="start" font-size="10.8" font-weight="700" fill="#475569">Composition (log10(N+1))</text>
+<text x="602" y="190" text-anchor="start" font-size="10.8" font-weight="700" fill="#475569">C2 Motif</text>
+<text x="738" y="190" text-anchor="end" font-size="10.8" font-weight="700" fill="#475569">TIR</text>
+<text x="798" y="190" text-anchor="end" font-size="10.8" font-weight="700" fill="#475569">BUSCO</text>
+<text x="900" y="190" text-anchor="end" font-size="10.8" font-weight="700" fill="#475569">0-Gap Splice</text>
+<line x1="16" y1="196" x2="904" y2="196" stroke="#cbd5e1" stroke-width="1"/>
+<text x="20" y="216" font-size="11.2" font-weight="600" fill="#0f172a">Acrocnida brachiata</text>
+<text x="208" y="216" text-anchor="end" font-size="10.8" fill="#475569">19</text>
+<text x="258" y="216" text-anchor="end" font-size="10.8" font-weight="700" fill="#0f766e">87</text>
+<text x="320" y="216" text-anchor="end" font-size="10.8" fill="#b45309">2367</text>
+<rect x="338.0" y="206" width="1.9" height="13" fill="#94a3b8"/>
+<rect x="339.9" y="206" width="8.6" height="13" fill="#0d9488"/>
+<rect x="348.5" y="206" width="235.1" height="13" fill="#fda4af"/>
+<text x="602" y="216" font-size="10.2" font-weight="600" fill="#0f766e">KN:33/HN:54</text>
+<text x="738" y="216" text-anchor="end" font-size="10.2" fill="#334155">1147</text>
+<text x="798" y="216" text-anchor="end" font-size="10.2" fill="#334155">777</text>
+<text x="900" y="216" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">50/82</text>
+<rect x="14" y="232" width="892" height="28" rx="4" fill="#f8fafc"/>
+<text x="20" y="246" font-size="11.2" font-weight="600" fill="#0f172a">Ophioderma longicauda</text>
+<text x="208" y="246" text-anchor="end" font-size="10.8" fill="#475569">17</text>
+<text x="258" y="246" text-anchor="end" font-size="10.8" font-weight="700" fill="#0f766e">138</text>
+<text x="320" y="246" text-anchor="end" font-size="10.8" fill="#b45309">1290</text>
+<rect x="338.0" y="236" width="2.7" height="13" fill="#94a3b8"/>
+<rect x="340.7" y="236" width="21.8" height="13" fill="#0d9488"/>
+<rect x="362.5" y="236" width="204.2" height="13" fill="#fda4af"/>
+<text x="602" y="246" font-size="10.2" font-weight="600" fill="#0f766e">HN:138</text>
+<text x="738" y="246" text-anchor="end" font-size="10.2" fill="#334155">638</text>
+<text x="798" y="246" text-anchor="end" font-size="10.2" fill="#334155">412</text>
+<text x="900" y="246" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">70/129</text>
+<text x="20" y="276" font-size="11.2" font-weight="600" fill="#0f172a">Gorgonocephalus arcticus</text>
+<text x="208" y="276" text-anchor="end" font-size="10.8" fill="#475569">48</text>
+<text x="258" y="276" text-anchor="end" font-size="10.8" font-weight="700" fill="#0f766e">0</text>
+<text x="320" y="276" text-anchor="end" font-size="10.8" fill="#b45309">2108</text>
+<rect x="338.0" y="266" width="5.4" height="13" fill="#94a3b8"/>
+<rect x="343.4" y="266" width="236.0" height="13" fill="#fda4af"/>
+<text x="602" y="276" font-size="10.2" font-weight="600" fill="#0f766e">—</text>
+<text x="738" y="276" text-anchor="end" font-size="10.2" fill="#334155">854</text>
+<text x="798" y="276" text-anchor="end" font-size="10.2" fill="#334155">25</text>
+<text x="900" y="276" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">0/0</text>
+<rect x="14" y="292" width="892" height="28" rx="4" fill="#f8fafc"/>
+<text x="20" y="306" font-size="11.2" font-weight="600" fill="#0f172a">Prostheceraeus crozeri</text>
+<text x="208" y="306" text-anchor="end" font-size="10.8" fill="#475569">1783</text>
+<text x="258" y="306" text-anchor="end" font-size="10.8" font-weight="700" fill="#0f766e">2</text>
+<text x="320" y="306" text-anchor="end" font-size="10.8" fill="#b45309">3</text>
+<rect x="338.0" y="296" width="234.8" height="13" fill="#94a3b8"/>
+<text x="602" y="306" font-size="10.2" font-weight="600" fill="#b45309">KN:2</text>
+<text x="738" y="306" text-anchor="end" font-size="10.2" fill="#334155">3</text>
+<text x="798" y="306" text-anchor="end" font-size="10.2" fill="#334155">4</text>
+<text x="900" y="306" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">0/2</text>
+<text x="20" y="336" font-size="11.2" font-weight="600" fill="#0f172a">Phyllidia flava</text>
+<text x="208" y="336" text-anchor="end" font-size="10.8" fill="#475569">165</text>
+<text x="258" y="336" text-anchor="end" font-size="10.8" font-weight="700" fill="#0f766e">30</text>
+<text x="320" y="336" text-anchor="end" font-size="10.8" fill="#b45309">598</text>
+<rect x="338.0" y="326" width="43.7" height="13" fill="#94a3b8"/>
+<rect x="381.7" y="326" width="7.9" height="13" fill="#0d9488"/>
+<rect x="389.6" y="326" width="158.3" height="13" fill="#fda4af"/>
+<text x="602" y="336" font-size="10.2" font-weight="600" fill="#0f766e">HN:28/KN:2</text>
+<text x="738" y="336" text-anchor="end" font-size="10.2" fill="#334155">440</text>
+<text x="798" y="336" text-anchor="end" font-size="10.2" fill="#334155">422</text>
+<text x="900" y="336" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">22/24</text>
+<rect x="14" y="352" width="892" height="28" rx="4" fill="#f8fafc"/>
+<text x="20" y="366" font-size="11.2" font-weight="600" fill="#0f172a">Amphiscolops sp.</text>
+<text x="208" y="366" text-anchor="end" font-size="10.8" fill="#475569">182</text>
+<text x="258" y="366" text-anchor="end" font-size="10.8" font-weight="700" fill="#0f766e">24</text>
+<text x="320" y="366" text-anchor="end" font-size="10.8" fill="#b45309">540</text>
+<rect x="338.0" y="356" width="50.8" height="13" fill="#94a3b8"/>
+<rect x="388.8" y="356" width="6.7" height="13" fill="#0d9488"/>
+<rect x="395.4" y="356" width="150.6" height="13" fill="#fda4af"/>
+<text x="602" y="366" font-size="10.2" font-weight="600" fill="#0f766e">HN:24</text>
+<text x="738" y="366" text-anchor="end" font-size="10.2" fill="#334155">200</text>
+<text x="798" y="366" text-anchor="end" font-size="10.2" fill="#334155">393</text>
+<text x="900" y="366" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">24/24</text>
+<text x="20" y="396" font-size="11.2" font-weight="600" fill="#0f172a">Tubulanus polymorphus</text>
+<text x="208" y="396" text-anchor="end" font-size="10.8" fill="#475569">144</text>
+<text x="258" y="396" text-anchor="end" font-size="10.8" font-weight="700" fill="#0f766e">30</text>
+<text x="320" y="396" text-anchor="end" font-size="10.8" fill="#b45309">438</text>
+<rect x="338.0" y="386" width="47.5" height="13" fill="#94a3b8"/>
+<rect x="385.5" y="386" width="9.9" height="13" fill="#d97706"/>
+<rect x="395.4" y="386" width="144.4" height="13" fill="#fda4af"/>
+<text x="602" y="396" font-size="10.2" font-weight="600" fill="#b45309">KN:30</text>
+<text x="738" y="396" text-anchor="end" font-size="10.2" fill="#334155">214</text>
+<text x="798" y="396" text-anchor="end" font-size="10.2" fill="#334155">248</text>
+<text x="900" y="396" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">28/28</text>
+<rect x="14" y="412" width="892" height="28" rx="4" fill="#f8fafc"/>
+<text x="20" y="426" font-size="11.2" font-weight="600" fill="#0f172a">Solen grandis</text>
+<text x="208" y="426" text-anchor="end" font-size="10.8" fill="#475569">85</text>
+<text x="258" y="426" text-anchor="end" font-size="10.8" font-weight="700" fill="#0f766e">26</text>
+<text x="320" y="426" text-anchor="end" font-size="10.8" fill="#b45309">214</text>
+<rect x="338.0" y="416" width="47.6" height="13" fill="#94a3b8"/>
+<rect x="385.6" y="416" width="14.6" height="13" fill="#d97706"/>
+<rect x="400.1" y="416" width="119.8" height="13" fill="#fda4af"/>
+<text x="602" y="426" font-size="10.2" font-weight="600" fill="#b45309">KN:26</text>
+<text x="738" y="426" text-anchor="end" font-size="10.2" fill="#334155">76</text>
+<text x="798" y="426" text-anchor="end" font-size="10.2" fill="#334155">91</text>
+<text x="900" y="426" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">25/25</text>
+<text x="20" y="456" font-size="11.2" font-weight="600" fill="#0f172a">Tylodina perversa</text>
+<text x="208" y="456" text-anchor="end" font-size="10.8" fill="#475569">60</text>
+<text x="258" y="456" text-anchor="end" font-size="10.8" font-weight="700" fill="#0f766e">92</text>
+<text x="320" y="456" text-anchor="end" font-size="10.8" fill="#b45309">117</text>
+<rect x="338.0" y="446" width="39.3" height="13" fill="#94a3b8"/>
+<rect x="377.3" y="446" width="60.2" height="13" fill="#0d9488"/>
+<rect x="437.5" y="446" width="76.6" height="13" fill="#fda4af"/>
+<text x="602" y="456" font-size="10.2" font-weight="600" fill="#0f766e">HN:92</text>
+<text x="738" y="456" text-anchor="end" font-size="10.2" fill="#334155">144</text>
+<text x="798" y="456" text-anchor="end" font-size="10.2" fill="#334155">69</text>
+<text x="900" y="456" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">83/83</text>
+<rect x="14" y="472" width="892" height="28" rx="4" fill="#f8fafc"/>
+<text x="20" y="486" font-size="11.2" font-weight="600" fill="#0f172a">Tylodina rafinesquii</text>
+<text x="208" y="486" text-anchor="end" font-size="10.8" fill="#475569">74</text>
+<text x="258" y="486" text-anchor="end" font-size="10.8" font-weight="700" fill="#0f766e">81</text>
+<text x="320" y="486" text-anchor="end" font-size="10.8" fill="#b45309">108</text>
+<rect x="338.0" y="476" width="49.3" height="13" fill="#94a3b8"/>
+<rect x="387.3" y="476" width="54.0" height="13" fill="#0d9488"/>
+<rect x="441.3" y="476" width="72.0" height="13" fill="#fda4af"/>
+<text x="602" y="486" font-size="10.2" font-weight="600" fill="#0f766e">HN:81</text>
+<text x="738" y="486" text-anchor="end" font-size="10.2" fill="#334155">130</text>
+<text x="798" y="486" text-anchor="end" font-size="10.2" fill="#334155">106</text>
+<text x="900" y="486" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">75/77</text>
+<text x="20" y="516" font-size="11.2" font-weight="600" fill="#0f172a">Morbakka virulenta</text>
+<text x="208" y="516" text-anchor="end" font-size="10.8" fill="#475569">55</text>
+<text x="258" y="516" text-anchor="end" font-size="10.8" font-weight="700" fill="#0f766e">2</text>
+<text x="320" y="516" text-anchor="end" font-size="10.8" fill="#b45309">63</text>
+<rect x="338.0" y="506" width="69.1" height="13" fill="#94a3b8"/>
+<rect x="407.1" y="506" width="2.5" height="13" fill="#0d9488"/>
+<rect x="409.6" y="506" width="79.2" height="13" fill="#fda4af"/>
+<text x="602" y="516" font-size="10.2" font-weight="600" fill="#0f766e">HN:1/KN:1</text>
+<text x="738" y="516" text-anchor="end" font-size="10.2" fill="#334155">20</text>
+<text x="798" y="516" text-anchor="end" font-size="10.2" fill="#334155">2</text>
+<text x="900" y="516" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">1/2</text>
+<rect x="20" y="547" width="11" height="10" fill="#94a3b8"/><text x="35" y="556" font-size="10.2" fill="#334155">Empty pPolB</text>
+<rect x="130" y="547" width="11" height="10" fill="#0d9488"/><text x="145" y="556" font-size="10.2" fill="#334155">Intact Occupied (HN)</text>
+<rect x="285" y="547" width="11" height="10" fill="#d97706"/><text x="300" y="556" font-size="10.2" fill="#334155">Intact Occupied (KN variant)</text>
+<rect x="480" y="547" width="11" height="10" fill="#fda4af"/><text x="495" y="556" font-size="10.2" fill="#334155">Disrupted Occupied</text>
+<text x="20" y="573" font-size="9.8" fill="#64748b">Outgroup Controls: Danio rerio (9 empty, 0 occ) | Mimivirus (1 KN occ) | IIV-6 (1 empty) | Haloferax / Thermococcus (0 pPolB occ)</text>
+</svg>
+            <p class="figure-caption"><strong>Figure 1.</strong> Nuclear Polinton <code>pPolB</code> Motif C split architecture, host chromosomal linkage, and copy census across 11 metazoan assemblies. <em>Danio rerio</em> holds only 9 empty copies, while <em>Ophioderma</em> (138) and <em>Acrocnida</em> (87) carry large intact pools.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>3. Module 2: Solving Recombination vs Inter-Polinton Homing</h2>
+        <p>
+            Across 63 extein and intein pairs, <code>BUSHWHACKER --protein</code> detects <strong>46 hard topological conflicts</strong> at &ge;0.90 support (54 at &ge;0.70). Intra-species trees also clash sharply. Hard conflicts reach 94 in <em>Ophioderma</em>, 68 in <em>Tubulanus</em>, 13 in <em>Tylodina</em>, and 11 in <em>Solen</em>. Inteins from cnidarian <em>Morbakka</em> even nest inside echinoderm <em>Acrocnida</em> clades (support 1.000).
+        </p>
+        <p>
+            Does this signal reflect local homing or Polinton-wide recombination? Running <code>hyphy3 gard</code> across seven species proves that both forces coexist. Every genome shows domain recombination inside <code>pPolB</code> (first-split &Delta;AICc = 156 to 3,008). Yet in five of seven species, <code>GARD</code> also drops sharp breakpoints within 2&ndash;73 nucleotides of intein splice junctions. Examples include <code>nt 5840</code> vs <code>B2 = 5838</code> in <em>Phyllidia</em>, <code>5118</code> vs <code>B1 = 5100</code> in <em>Acrocnida</em>, <code>3725</code> vs <code>B1 = 3717</code> in <em>Tubulanus</em>, and <code>4667</code> vs <code>B2 = 4674</code> in <em>Solen</em>.
+        </p>
+        <p>
+            Outer Polinton ORFs (&ge;150 aa within &plusmn;20 kb) cleanly separate modular swaps from true homing. In <em>Phyllidia</em> pairs like <code>OZ184106.1</code> vs <code>OZ184098.1</code>, both the intein (<code>dS = 0.000</code>) and outer ORFs (<code>dS = 0.004&ndash;0.111</code>) remain nearly identical while <code>pPolB</code> diverges (<code>dS_N = 0.60</code>, <code>dS_C = 0.57</code>). That pattern reflects modular cassette replacement. Conversely, <code>OZ184106.1</code> vs <code>OZ184107.1</code> pairs diverged outer ORFs (<code>dS = 0.073&ndash;1.140</code>, median <code>0.293</code>) and diverged <code>pPolB</code> flanks (<code>0.394</code>, <code>0.572</code>) with a <code>dS = 0.000</code> intein.
+        </p>
+        <p>
+            Adjacent 45-bp co-conversion tracts confirm ultra-short junction transfer. In <em>Phyllidia</em>, 3&prime;-flank synonymous divergence stays <code>pS = 0.000</code> across <code>0..45 bp</code> before rising to <code>0.551</code>, while the 5&prime; flank hits <code>0.625</code> at <code>-45..0 bp</code>. In <em>Tylodina rafinesquii</em>, <code>pS</code> remains <code>0.000</code> across <code>-90..0 bp</code> before jumping to <code>0.439</code>. Short, asymmetric tracts thus explain why neighboring bases vary across lineages sharing an identical intein.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 510" width="920" height="510" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; background: #ffffff;">
+<title>Module 2 Recombination vs Intein Homing Resolution</title>
+
+<text x="20" y="28" font-size="15" font-weight="700" fill="#0f172a">Resolving Anthropic's Recombination Limitation: GARD Junctions, Outer ORFs &amp; 45-bp Tracts</text>
+<rect x="16" y="42" width="445" height="452" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="30" y="65" font-size="13" font-weight="700" fill="#0f172a">A. HyPhy3 GARD Breakpoints vs Intein Edges (B1, B2)</text>
+<text x="30" y="82" font-size="10.5" fill="#475569">63-taxon BUSHWHACKER pan-phylum conflicts: 46 (&gt;=0.90) / 54 (&gt;=0.70)</text>
+<text x="30" y="115" font-size="11" font-weight="700" fill="#0f172a">Phyllidia flava <tspan font-weight="400" fill="#64748b">(n=13, ΔAICc₁=556, hc=3)</tspan></text>
+<rect x="30" y="123" width="414" height="14" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+<rect x="254.5" y="122" width="155.0" height="16" rx="2" fill="#99f6e4" stroke="#0d9488" stroke-width="1.3"/>
+<line x1="168.6" y1="119" x2="168.6" y2="141" stroke="#475569" stroke-width="1.1"/>
+<line x1="175.9" y1="119" x2="175.9" y2="141" stroke="#475569" stroke-width="1.1"/>
+<line x1="205.1" y1="119" x2="205.1" y2="141" stroke="#475569" stroke-width="1.1"/>
+<line x1="212.3" y1="119" x2="212.3" y2="141" stroke="#475569" stroke-width="1.1"/>
+<line x1="339.6" y1="119" x2="339.6" y2="141" stroke="#475569" stroke-width="1.1"/>
+<line x1="409.6" y1="119" x2="409.6" y2="141" stroke="#dc2626" stroke-width="2.2"/>
+<text x="444" y="152" text-anchor="end" font-size="9.5" font-weight="600" fill="#dc2626">GARD 5840 ≈ B2=5838 | dsI/dsExt=0.016/0.48</text>
+<text x="30" y="167" font-size="11" font-weight="700" fill="#0f172a">Acrocnida brachiata <tspan font-weight="400" fill="#64748b">(n=24, ΔAICc₁=627, hc=7)</tspan></text>
+<rect x="30" y="175" width="414" height="14" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+<rect x="306.4" y="174" width="74.0" height="16" rx="2" fill="#99f6e4" stroke="#0d9488" stroke-width="1.3"/>
+<line x1="132.3" y1="171" x2="132.3" y2="193" stroke="#475569" stroke-width="1.1"/>
+<line x1="147.3" y1="171" x2="147.3" y2="193" stroke="#475569" stroke-width="1.1"/>
+<line x1="176.7" y1="171" x2="176.7" y2="193" stroke="#475569" stroke-width="1.1"/>
+<line x1="198.4" y1="171" x2="198.4" y2="193" stroke="#475569" stroke-width="1.1"/>
+<line x1="251.7" y1="171" x2="251.7" y2="193" stroke="#475569" stroke-width="1.1"/>
+<line x1="282.8" y1="171" x2="282.8" y2="193" stroke="#475569" stroke-width="1.1"/>
+<line x1="307.4" y1="171" x2="307.4" y2="193" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="314.2" y1="171" x2="314.2" y2="193" stroke="#475569" stroke-width="1.1"/>
+<line x1="340.5" y1="171" x2="340.5" y2="193" stroke="#475569" stroke-width="1.1"/>
+<line x1="394.0" y1="171" x2="394.0" y2="193" stroke="#475569" stroke-width="1.1"/>
+<line x1="420.5" y1="171" x2="420.5" y2="193" stroke="#475569" stroke-width="1.1"/>
+<line x1="434.4" y1="171" x2="434.4" y2="193" stroke="#475569" stroke-width="1.1"/>
+<text x="444" y="204" text-anchor="end" font-size="9.5" font-weight="600" fill="#dc2626">GARD 5118 ≈ B1=5100 | dsI/dsExt=0.026/0.32</text>
+<text x="30" y="219" font-size="11" font-weight="700" fill="#0f172a">Tubulanus polymorphus <tspan font-weight="400" fill="#64748b">(n=21, ΔAICc₁=341, hc=68)</tspan></text>
+<rect x="30" y="227" width="414" height="14" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+<rect x="312.8" y="226" width="82.2" height="16" rx="2" fill="#99f6e4" stroke="#0d9488" stroke-width="1.3"/>
+<line x1="41.7" y1="223" x2="41.7" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="59.7" y1="223" x2="59.7" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="151.1" y1="223" x2="151.1" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="163.0" y1="223" x2="163.0" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="187.9" y1="223" x2="187.9" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="225.8" y1="223" x2="225.8" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="239.5" y1="223" x2="239.5" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="286.7" y1="223" x2="286.7" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="297.6" y1="223" x2="297.6" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="308.0" y1="223" x2="308.0" y2="245" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="313.4" y1="223" x2="313.4" y2="245" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="319.7" y1="223" x2="319.7" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="330.7" y1="223" x2="330.7" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="334.2" y1="223" x2="334.2" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="343.7" y1="223" x2="343.7" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="355.4" y1="223" x2="355.4" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="359.8" y1="223" x2="359.8" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="372.7" y1="223" x2="372.7" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="379.6" y1="223" x2="379.6" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="389.8" y1="223" x2="389.8" y2="245" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="402.7" y1="223" x2="402.7" y2="245" stroke="#475569" stroke-width="1.1"/>
+<line x1="423.9" y1="223" x2="423.9" y2="245" stroke="#475569" stroke-width="1.1"/>
+<text x="444" y="256" text-anchor="end" font-size="9.5" font-weight="600" fill="#dc2626">GARD 3725 ≈ B1=3717 | dsI/dsExt=0.112/0.30</text>
+<text x="30" y="271" font-size="11" font-weight="700" fill="#0f172a">Solen grandis <tspan font-weight="400" fill="#64748b">(n=11, ΔAICc₁=156, hc=11)</tspan></text>
+<rect x="30" y="279" width="414" height="14" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+<rect x="296.3" y="278" width="100.8" height="16" rx="2" fill="#99f6e4" stroke="#0d9488" stroke-width="1.3"/>
+<line x1="57.4" y1="275" x2="57.4" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="72.6" y1="275" x2="72.6" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="122.6" y1="275" x2="122.6" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="136.7" y1="275" x2="136.7" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="164.2" y1="275" x2="164.2" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="172.9" y1="275" x2="172.9" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="189.0" y1="275" x2="189.0" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="203.2" y1="275" x2="203.2" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="208.8" y1="275" x2="208.8" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="215.8" y1="275" x2="215.8" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="221.0" y1="275" x2="221.0" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="225.0" y1="275" x2="225.0" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="232.7" y1="275" x2="232.7" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="247.9" y1="275" x2="247.9" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="262.9" y1="275" x2="262.9" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="267.1" y1="275" x2="267.1" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="281.3" y1="275" x2="281.3" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="292.8" y1="275" x2="292.8" y2="297" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="307.6" y1="275" x2="307.6" y2="297" stroke="#475569" stroke-width="1.1"/>
+<line x1="396.6" y1="275" x2="396.6" y2="297" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="421.5" y1="275" x2="421.5" y2="297" stroke="#475569" stroke-width="1.1"/>
+<text x="444" y="308" text-anchor="end" font-size="9.5" font-weight="600" fill="#dc2626">GARD 4667 ≈ B2=4674 | dsI/dsExt=0.060/0.26</text>
+<text x="30" y="323" font-size="11" font-weight="700" fill="#0f172a">Amphiscolops sp <tspan font-weight="400" fill="#64748b">(n=13, ΔAICc₁=303, hc=7)</tspan></text>
+<rect x="30" y="331" width="414" height="14" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+<rect x="307.9" y="330" width="93.0" height="16" rx="2" fill="#99f6e4" stroke="#0d9488" stroke-width="1.3"/>
+<line x1="84.0" y1="327" x2="84.0" y2="349" stroke="#475569" stroke-width="1.1"/>
+<line x1="165.7" y1="327" x2="165.7" y2="349" stroke="#475569" stroke-width="1.1"/>
+<line x1="298.7" y1="327" x2="298.7" y2="349" stroke="#475569" stroke-width="1.1"/>
+<line x1="314.3" y1="327" x2="314.3" y2="349" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="340.1" y1="327" x2="340.1" y2="349" stroke="#475569" stroke-width="1.1"/>
+<line x1="363.8" y1="327" x2="363.8" y2="349" stroke="#475569" stroke-width="1.1"/>
+<line x1="383.5" y1="327" x2="383.5" y2="349" stroke="#475569" stroke-width="1.1"/>
+<line x1="437.5" y1="327" x2="437.5" y2="349" stroke="#475569" stroke-width="1.1"/>
+<text x="444" y="360" text-anchor="end" font-size="9.5" font-weight="600" fill="#dc2626">GARD 3202 ≈ B1=3129 | dsI/dsExt=0.000/0.00</text>
+<text x="30" y="375" font-size="11" font-weight="700" fill="#0f172a">Tylodina rafinesquii <tspan font-weight="400" fill="#64748b">(n=24, ΔAICc₁=310, hc=13)</tspan></text>
+<rect x="30" y="383" width="414" height="14" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+<rect x="302.3" y="382" width="98.6" height="16" rx="2" fill="#99f6e4" stroke="#0d9488" stroke-width="1.3"/>
+<line x1="70.4" y1="379" x2="70.4" y2="401" stroke="#475569" stroke-width="1.1"/>
+<line x1="151.9" y1="379" x2="151.9" y2="401" stroke="#475569" stroke-width="1.1"/>
+<line x1="197.7" y1="379" x2="197.7" y2="401" stroke="#475569" stroke-width="1.1"/>
+<line x1="241.0" y1="379" x2="241.0" y2="401" stroke="#475569" stroke-width="1.1"/>
+<line x1="284.0" y1="379" x2="284.0" y2="401" stroke="#475569" stroke-width="1.1"/>
+<line x1="313.5" y1="379" x2="313.5" y2="401" stroke="#475569" stroke-width="1.1"/>
+<line x1="349.3" y1="379" x2="349.3" y2="401" stroke="#475569" stroke-width="1.1"/>
+<line x1="362.5" y1="379" x2="362.5" y2="401" stroke="#475569" stroke-width="1.1"/>
+<line x1="408.3" y1="379" x2="408.3" y2="401" stroke="#475569" stroke-width="1.1"/>
+<text x="444" y="412" text-anchor="end" font-size="9.5" font-weight="600" fill="#dc2626">GARD 4710 ≈ B2=4617 | dsI/dsExt=0.092/0.36</text>
+<text x="30" y="427" font-size="11" font-weight="700" fill="#0f172a">Ophioderma longicauda <tspan font-weight="400" fill="#64748b">(n=24, ΔAICc₁=3008, hc=94)</tspan></text>
+<rect x="30" y="435" width="414" height="14" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+<rect x="279.3" y="434" width="121.4" height="16" rx="2" fill="#99f6e4" stroke="#0d9488" stroke-width="1.3"/>
+<line x1="68.4" y1="431" x2="68.4" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="80.5" y1="431" x2="80.5" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="89.7" y1="431" x2="89.7" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="108.3" y1="431" x2="108.3" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="122.6" y1="431" x2="122.6" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="130.1" y1="431" x2="130.1" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="136.1" y1="431" x2="136.1" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="157.6" y1="431" x2="157.6" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="166.9" y1="431" x2="166.9" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="180.2" y1="431" x2="180.2" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="190.1" y1="431" x2="190.1" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="200.5" y1="431" x2="200.5" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="205.8" y1="431" x2="205.8" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="220.4" y1="431" x2="220.4" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="226.9" y1="431" x2="226.9" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="262.7" y1="431" x2="262.7" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="319.8" y1="431" x2="319.8" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="339.4" y1="431" x2="339.4" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="343.4" y1="431" x2="343.4" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="350.5" y1="431" x2="350.5" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="360.0" y1="431" x2="360.0" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="369.8" y1="431" x2="369.8" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="382.5" y1="431" x2="382.5" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="396.7" y1="431" x2="396.7" y2="453" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="406.2" y1="431" x2="406.2" y2="453" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="416.4" y1="431" x2="416.4" y2="453" stroke="#475569" stroke-width="1.1"/>
+<line x1="432.0" y1="431" x2="432.0" y2="453" stroke="#475569" stroke-width="1.1"/>
+<text x="444" y="464" text-anchor="end" font-size="9.5" font-weight="600" fill="#dc2626">GARD 5309 ≈ B2=5367 | dsI/dsExt=0.088/0.37</text>
+<line x1="30" y1="479" x2="48" y2="479" stroke="#dc2626" stroke-width="2.2"/><text x="53" y="482" font-size="10" fill="#334155">GARD bp ≤80 nt of B1/B2 junction</text>
+<line x1="250" y1="479" x2="268" y2="479" stroke="#475569" stroke-width="1.2"/><text x="273" y="482" font-size="10" fill="#334155">Internal domain recombination bp</text>
+<rect x="475" y="42" width="429" height="214" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="489" y="65" font-size="13" font-weight="700" fill="#0f172a">B. Two Coexisting Modes in Phyllidia Transfer Pairs</text>
+<text x="489" y="82" font-size="10.5" fill="#475569">Outer Polinton ORFs (±20 kb) distinguish cassette swap vs homing</text>
+<text x="489" y="104" font-size="11" font-weight="700" fill="#0f172a">OZ184106 vs OZ184098 <tspan font-weight="500" fill="#64748b">(Modular Polinton Swap)</tspan></text>
+<rect x="489" y="127.3" width="44" height="28.7" rx="2" fill="#3b82f6"/>
+<text x="511" y="123.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">0.599</text>
+<text x="511" y="168" text-anchor="middle" font-size="9.2" fill="#475569">pPolB_N</text>
+<rect x="591" y="156.0" width="44" height="2.0" rx="2" fill="#0d9488"/>
+<text x="613" y="152.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">0.000</text>
+<text x="613" y="168" text-anchor="middle" font-size="9.2" fill="#475569">Intein</text>
+<rect x="693" y="128.7" width="44" height="27.3" rx="2" fill="#2563eb"/>
+<text x="715" y="124.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">0.569</text>
+<text x="715" y="168" text-anchor="middle" font-size="9.2" fill="#475569">pPolB_C</text>
+<rect x="795" y="154.5" width="44" height="2.0" rx="2" fill="#f59e0b"/>
+<text x="817" y="150.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">0.032</text>
+<text x="817" y="168" text-anchor="middle" font-size="9.2" fill="#475569">Outer ORF med</text>
+<text x="489" y="182" font-size="11" font-weight="700" fill="#0f172a">OZ184106 vs OZ184107 <tspan font-weight="500" fill="#64748b">(True Homing (Diverged Backbone))</tspan></text>
+<rect x="489" y="215.1" width="44" height="18.9" rx="2" fill="#3b82f6"/>
+<text x="511" y="211.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">0.394</text>
+<text x="511" y="246" text-anchor="middle" font-size="9.2" fill="#475569">pPolB_N</text>
+<rect x="591" y="234.0" width="44" height="2.0" rx="2" fill="#0d9488"/>
+<text x="613" y="230.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">0.000</text>
+<text x="613" y="246" text-anchor="middle" font-size="9.2" fill="#475569">Intein</text>
+<rect x="693" y="206.6" width="44" height="27.4" rx="2" fill="#2563eb"/>
+<text x="715" y="202.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">0.572</text>
+<text x="715" y="246" text-anchor="middle" font-size="9.2" fill="#475569">pPolB_C</text>
+<rect x="795" y="219.9" width="44" height="14.1" rx="2" fill="#f59e0b"/>
+<text x="817" y="215.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">0.293</text>
+<text x="817" y="246" text-anchor="middle" font-size="9.2" fill="#475569">Outer ORF med</text>
+<rect x="475" y="268" width="429" height="226" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="489" y="291" font-size="13" font-weight="700" fill="#0f172a">C. 45-bp Co-Conversion Tract Decay Around Junctions</text>
+<text x="489" y="307" font-size="10.5" fill="#475569">Median synonymous divergence (pS) in 45-bp ungapped windows</text>
+<line x1="505" y1="452" x2="885" y2="452" stroke="#94a3b8"/>
+<line x1="505" y1="337" x2="505" y2="452" stroke="#94a3b8"/>
+<line x1="501" y1="452.0" x2="885" y2="452.0" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="498" y="455.0" text-anchor="end" font-size="9" fill="#64748b">0.0</text>
+<line x1="501" y1="397.9" x2="885" y2="397.9" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="498" y="400.9" text-anchor="end" font-size="9" fill="#64748b">0.4</text>
+<line x1="501" y1="343.8" x2="885" y2="343.8" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="498" y="346.8" text-anchor="end" font-size="9" fill="#64748b">0.8</text>
+<rect x="655" y="337" width="55" height="115" fill="#ccfbf1" opacity="0.6"/>
+<text x="682" y="351" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">INTEIN</text>
+<text x="682" y="363" text-anchor="middle" font-size="9" fill="#0f766e">pS≈0</text>
+<polyline points="515.0,359.0 536.0,351.9 557.0,368.0 578.0,357.6 599.0,364.2 620.0,419.5 641.0,367.4" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+<circle cx="515.0" cy="359.0" r="3.2" fill="#0d9488"/>
+<circle cx="536.0" cy="351.9" r="3.2" fill="#0d9488"/>
+<circle cx="557.0" cy="368.0" r="3.2" fill="#0d9488"/>
+<circle cx="578.0" cy="357.6" r="3.2" fill="#0d9488"/>
+<circle cx="599.0" cy="364.2" r="3.2" fill="#0d9488"/>
+<circle cx="620.0" cy="419.5" r="3.2" fill="#0d9488"/>
+<circle cx="641.0" cy="367.4" r="3.2" fill="#0d9488"/>
+<polyline points="720.0,452.0 747.0,377.5 774.0,434.4 801.0,355.4 828.0,421.9 855.0,401.3" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+<circle cx="720.0" cy="452.0" r="3.2" fill="#0d9488"/>
+<circle cx="747.0" cy="377.5" r="3.2" fill="#0d9488"/>
+<circle cx="774.0" cy="434.4" r="3.2" fill="#0d9488"/>
+<circle cx="801.0" cy="355.4" r="3.2" fill="#0d9488"/>
+<circle cx="828.0" cy="421.9" r="3.2" fill="#0d9488"/>
+<circle cx="855.0" cy="401.3" r="3.2" fill="#0d9488"/>
+<polyline points="515.0,402.3 536.0,436.4 557.0,452.0 578.0,392.6 599.0,409.3 620.0,452.0 641.0,452.0" fill="none" stroke="#d97706" stroke-width="2.2"/>
+<circle cx="515.0" cy="402.3" r="3.2" fill="#d97706"/>
+<circle cx="536.0" cy="436.4" r="3.2" fill="#d97706"/>
+<circle cx="557.0" cy="452.0" r="3.2" fill="#d97706"/>
+<circle cx="578.0" cy="392.6" r="3.2" fill="#d97706"/>
+<circle cx="599.0" cy="409.3" r="3.2" fill="#d97706"/>
+<circle cx="620.0" cy="452.0" r="3.2" fill="#d97706"/>
+<circle cx="641.0" cy="452.0" r="3.2" fill="#d97706"/>
+<polyline points="720.0,437.5 747.0,416.7 774.0,363.4 801.0,392.6 828.0,369.4 855.0,423.0" fill="none" stroke="#d97706" stroke-width="2.2"/>
+<circle cx="720.0" cy="437.5" r="3.2" fill="#d97706"/>
+<circle cx="747.0" cy="416.7" r="3.2" fill="#d97706"/>
+<circle cx="774.0" cy="363.4" r="3.2" fill="#d97706"/>
+<circle cx="801.0" cy="392.6" r="3.2" fill="#d97706"/>
+<circle cx="828.0" cy="369.4" r="3.2" fill="#d97706"/>
+<circle cx="855.0" cy="423.0" r="3.2" fill="#d97706"/>
+<text x="515.0" y="465" text-anchor="middle" font-size="8.5" fill="#475569">-315</text>
+<text x="557.0" y="465" text-anchor="middle" font-size="8.5" fill="#475569">-225</text>
+<text x="599.0" y="465" text-anchor="middle" font-size="8.5" fill="#475569">-135</text>
+<text x="641.0" y="465" text-anchor="middle" font-size="8.5" fill="#475569">-45</text>
+<text x="720.0" y="465" text-anchor="middle" font-size="8.5" fill="#475569">+0</text>
+<text x="747.0" y="465" text-anchor="middle" font-size="8.5" fill="#475569">+45</text>
+<text x="801.0" y="465" text-anchor="middle" font-size="8.5" fill="#475569">+135</text>
+<text x="855.0" y="465" text-anchor="middle" font-size="8.5" fill="#475569">+225</text>
+<circle cx="515" cy="480" r="4" fill="#0d9488"/><text x="524" y="483" font-size="10" font-weight="600" fill="#0f766e">Phyllidia (+0bp=0.000 vs -45bp=0.625)</text>
+<circle cx="745" cy="480" r="4" fill="#d97706"/><text x="754" y="483" font-size="10" font-weight="600" fill="#b45309">Tylodina (-90..-45=0.000)</text>
+</svg>
+            <p class="figure-caption"><strong>Figure 2.</strong> Modular Polinton cassette exchange vs junction homing. (A) <code>hyphy3 gard</code> hits intein edges in five species. (B) Outer Polinton ORF <code>dS</code> separates modular swaps (<code>0.032</code>) from homing on diverged backbones (<code>0.293</code>). (C) Ultra-short 45&ndash;90 bp tracts explain flank turnover.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Module 3: Goddard&ndash;Burt Selection Cycle &amp; Empty Target Escape</h2>
+        <p>
+            The Goddard &amp; Burt cycle predicts purifying selection on active endonucleases during invasion, followed by neutral decay once empty targets vanish. Comparing 16 intact versus 16 frame-broken inteins in <em>Ophioderma longicauda</em> with <code>HyPhy 3 Wave-2</code> confirms this model. <code>RELAX --branch-lengths scaled</code> reveals strong intensification on intact branches (<code>K = 2.82, p = 1.55e-14</code>). Both <em>Ophioderma</em> (<code>LRT = 649.0, p = 5.91e-142</code>) and <em>Acrocnida</em> (<code>p = 0.0189</code>) also pass <code>BUSTED</code>.
+        </p>
+        <p>
+            Site-level selection partitions localize evolution directly onto the endonuclease rather than the splicing fold. Across 587 aligned codons in <em>Ophioderma</em>, <strong>11 of 14</strong> <code>Contrast-FEL</code> sites (<code>p &lt; 0.05</code>) sit in the 432-codon <code>HEN</code> core. That same core holds <strong>52 of 59</strong> <code>MEME</code> episodic sites and <strong>14 of 16</strong> <code>PRIME</code> property-shifting sites (isoelectric point <code>17</code>, volume <code>14</code>). Meanwhile, the 46-codon <code>pPolB</code> pocket undergoes strict purifying selection (<code>20/46</code> sites, mean <code>&omega; = 0.13</code>, zero diversifying sites).
+        </p>
+        <p>
+            Empty 30-bp DNA recognition windows explain why most lineages sit in late-cycle decay. Zero empty copies retain a 0-mismatch target in <em>Phyllidia</em> (<code>0/165</code>), <em>Amphiscolops</em> (<code>0/182</code>), <em>Tylodina</em> (<code>0/74</code>, <code>0/60</code>), or <em>Solen v2</em> (<code>0/85</code>). Median divergence reaches 11&ndash;15 mismatches via third-codon wobble (<code>H3 &approx; 2&times; H12</code>). By contrast, nemertean <em>Tubulanus polymorphus</em> retains <strong>30 exact 0-mm</strong> and <strong>77 near-exact 1&ndash;3 mm</strong> empty pockets (<code>107/142 = 75.4%</code>, median 3 mm, entropy <code>0.467 bits</code>).
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" width="920" height="475" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; background: #ffffff;">
+<title>Module 3 Goddard-Burt Selection &amp; Empty Target Pocket Audit</title>
+
+<text x="20" y="28" font-size="15" font-weight="700" fill="#0f172a">Goddard-Burt Selection on Intact vs Broken Inteins &amp; Empty pPolB Target Escape</text>
+<rect x="16" y="42" width="440" height="418" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="28" y="64" font-size="12" font-weight="700" fill="#0f172a">A. Ophioderma Domain Selection (16 Intact vs 16 Broken)</text>
+<text x="28" y="81" font-size="10.2" fill="#0f766e" font-weight="600">RELAX K = 2.82 (p = 1.55e-14) | BUSTED LRT = 649.0 (p = 5.9e-142)</text>
+<text x="28" y="110" font-size="11.2" font-weight="700" fill="#0f172a">HINT_N (110 sites)</text>
+<text x="128" y="129" text-anchor="end" font-size="9.5" fill="#475569">FEL Purifying</text>
+<rect x="136" y="120" width="28.0" height="10" rx="2" fill="#64748b"/>
+<text x="170.0" y="129" font-size="9.5" font-weight="700" fill="#0f172a">16</text>
+<text x="128" y="143" text-anchor="end" font-size="9.5" fill="#475569">Contrast-FEL</text>
+<rect x="136" y="134" width="2.0" height="10" rx="2" fill="#dc2626"/>
+<text x="142.0" y="143" font-size="9.5" font-weight="700" fill="#0f172a">0</text>
+<text x="128" y="157" text-anchor="end" font-size="9.5" fill="#475569">MEME Episodic</text>
+<rect x="136" y="148" width="8.8" height="10" rx="2" fill="#d97706"/>
+<text x="150.8" y="157" font-size="9.5" font-weight="700" fill="#0f172a">5</text>
+<text x="128" y="171" text-anchor="end" font-size="9.5" fill="#475569">PRIME Prop-Shift</text>
+<rect x="136" y="162" width="3.5" height="10" rx="2" fill="#0d9488"/>
+<text x="145.5" y="171" font-size="9.5" font-weight="700" fill="#0f172a">2</text>
+<text x="28" y="188" font-size="11.2" font-weight="700" fill="#0f172a">HEN Core (432 sites)</text>
+<text x="128" y="207" text-anchor="end" font-size="9.5" fill="#475569">FEL Purifying</text>
+<rect x="136" y="198" width="208.2" height="10" rx="2" fill="#64748b"/>
+<text x="350.2" y="207" font-size="9.5" font-weight="700" fill="#0f172a">119</text>
+<text x="128" y="221" text-anchor="end" font-size="9.5" fill="#475569">Contrast-FEL</text>
+<rect x="136" y="212" width="19.2" height="10" rx="2" fill="#dc2626"/>
+<text x="161.2" y="221" font-size="9.5" font-weight="700" fill="#0f172a">11</text>
+<text x="128" y="235" text-anchor="end" font-size="9.5" fill="#475569">MEME Episodic</text>
+<rect x="136" y="226" width="91.0" height="10" rx="2" fill="#d97706"/>
+<text x="233.0" y="235" font-size="9.5" font-weight="700" fill="#0f172a">52</text>
+<text x="128" y="249" text-anchor="end" font-size="9.5" fill="#475569">PRIME Prop-Shift</text>
+<rect x="136" y="240" width="24.5" height="10" rx="2" fill="#0d9488"/>
+<text x="166.5" y="249" font-size="9.5" font-weight="700" fill="#0f172a">14</text>
+<text x="28" y="266" font-size="11.2" font-weight="700" fill="#0f172a">HINT_C (45 sites)</text>
+<text x="128" y="285" text-anchor="end" font-size="9.5" fill="#475569">FEL Purifying</text>
+<rect x="136" y="276" width="14.0" height="10" rx="2" fill="#64748b"/>
+<text x="156.0" y="285" font-size="9.5" font-weight="700" fill="#0f172a">8</text>
+<text x="128" y="299" text-anchor="end" font-size="9.5" fill="#475569">Contrast-FEL</text>
+<rect x="136" y="290" width="5.2" height="10" rx="2" fill="#dc2626"/>
+<text x="147.2" y="299" font-size="9.5" font-weight="700" fill="#0f172a">3</text>
+<text x="128" y="313" text-anchor="end" font-size="9.5" fill="#475569">MEME Episodic</text>
+<rect x="136" y="304" width="3.5" height="10" rx="2" fill="#d97706"/>
+<text x="145.5" y="313" font-size="9.5" font-weight="700" fill="#0f172a">2</text>
+<text x="128" y="327" text-anchor="end" font-size="9.5" fill="#475569">PRIME Prop-Shift</text>
+<rect x="136" y="318" width="2.0" height="10" rx="2" fill="#0d9488"/>
+<text x="142.0" y="327" font-size="9.5" font-weight="700" fill="#0f172a">0</text>
+<text x="28" y="344" font-size="11.2" font-weight="700" fill="#0f172a">pPolB Pocket (46 sites)</text>
+<text x="128" y="363" text-anchor="end" font-size="9.5" fill="#475569">FEL Purifying</text>
+<rect x="136" y="354" width="35.0" height="10" rx="2" fill="#64748b"/>
+<text x="177.0" y="363" font-size="9.5" font-weight="700" fill="#0f172a">20</text>
+<text x="128" y="377" text-anchor="end" font-size="9.5" fill="#475569">Contrast-FEL</text>
+<rect x="136" y="368" width="2.0" height="10" rx="2" fill="#dc2626"/>
+<text x="142.0" y="377" font-size="9.5" font-weight="700" fill="#0f172a">0</text>
+<text x="128" y="391" text-anchor="end" font-size="9.5" fill="#475569">MEME Episodic</text>
+<rect x="136" y="382" width="2.0" height="10" rx="2" fill="#d97706"/>
+<text x="142.0" y="391" font-size="9.5" font-weight="700" fill="#0f172a">0</text>
+<text x="128" y="405" text-anchor="end" font-size="9.5" fill="#475569">PRIME Prop-Shift</text>
+<rect x="136" y="396" width="2.0" height="10" rx="2" fill="#0d9488"/>
+<text x="142.0" y="405" font-size="9.5" font-weight="700" fill="#0f172a">0</text>
+<text x="28" y="432" font-size="9.8" fill="#334155">PRIME clusters in HEN (14/16 sites: pI=17, Vol=14).</text>
+<text x="28" y="447" font-size="9.8" fill="#334155">pPolB pocket purified (20/46 sites, mean ω=0.13, 0 diversifying).</text>
+<rect x="470" y="42" width="434" height="418" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="484" y="64" font-size="12.5" font-weight="700" fill="#0f172a">B. Empty pPolB 30-bp Target Window Divergence</text>
+<text x="484" y="81" font-size="10.2" fill="#475569">Mismatch bins vs occupied targets; H₃ ≈ 2× H₁₂ (synonymous wobble)</text>
+<text x="637" y="116" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">Tubulanus polymorphus (n=142)</text>
+<rect x="645.0" y="104" width="39.1" height="16" fill="#0d9488"/>
+<rect x="684.1" y="104" width="100.3" height="16" fill="#38bdf8"/>
+<rect x="784.4" y="104" width="27.4" height="16" fill="#fbbf24"/>
+<rect x="811.8" y="104" width="18.2" height="16" fill="#e11d48"/>
+<text x="838" y="116" font-size="9.8" font-weight="700" fill="#0f172a">75.4% ≤3mm</text>
+<text x="637" y="128" text-anchor="end" font-size="8.6" fill="#64748b">H=0.47 bits | med=3 mm</text>
+<text x="637" y="154" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">Ophioderma longicauda (n=17)</text>
+<rect x="645.0" y="142" width="174.1" height="16" fill="#fbbf24"/>
+<rect x="819.1" y="142" width="10.9" height="16" fill="#e11d48"/>
+<text x="838" y="154" font-size="9.8" font-weight="700" fill="#0f172a">0.0% ≤3mm</text>
+<text x="637" y="166" text-anchor="end" font-size="8.6" fill="#64748b">H=0.65 bits | med=6 mm</text>
+<text x="637" y="192" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">Acrocnida brachiata (n=19)</text>
+<rect x="645.0" y="180" width="9.7" height="16" fill="#0d9488"/>
+<rect x="654.7" y="180" width="87.6" height="16" fill="#fbbf24"/>
+<rect x="742.4" y="180" width="87.6" height="16" fill="#e11d48"/>
+<text x="838" y="192" font-size="9.8" font-weight="700" fill="#0f172a">5.3% ≤3mm</text>
+<text x="637" y="204" text-anchor="end" font-size="8.6" fill="#64748b">H=0.93 bits | med=8 mm</text>
+<text x="637" y="230" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">Phyllidia flava (n=165)</text>
+<rect x="645.0" y="218" width="3.4" height="16" fill="#38bdf8"/>
+<rect x="648.4" y="218" width="23.5" height="16" fill="#fbbf24"/>
+<rect x="671.9" y="218" width="158.1" height="16" fill="#e11d48"/>
+<text x="838" y="230" font-size="9.8" font-weight="700" fill="#0f172a">1.8% ≤3mm</text>
+<text x="637" y="242" text-anchor="end" font-size="8.6" fill="#64748b">H=0.84 bits | med=14 mm</text>
+<text x="637" y="268" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">Amphiscolops sp. (n=182)</text>
+<rect x="645.0" y="256" width="47.8" height="16" fill="#fbbf24"/>
+<rect x="692.8" y="256" width="137.2" height="16" fill="#e11d48"/>
+<text x="838" y="268" font-size="9.8" font-weight="700" fill="#0f172a">0.0% ≤3mm</text>
+<text x="637" y="280" text-anchor="end" font-size="8.6" fill="#64748b">H=0.88 bits | med=11 mm</text>
+<text x="637" y="306" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">Tylodina rafinesquii (n=74)</text>
+<rect x="645.0" y="294" width="12.5" height="16" fill="#fbbf24"/>
+<rect x="657.5" y="294" width="172.5" height="16" fill="#e11d48"/>
+<text x="838" y="306" font-size="9.8" font-weight="700" fill="#0f172a">0.0% ≤3mm</text>
+<text x="637" y="318" text-anchor="end" font-size="8.6" fill="#64748b">H=0.67 bits | med=15 mm</text>
+<text x="637" y="344" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">Tylodina perversa (n=60)</text>
+<rect x="645.0" y="332" width="15.4" height="16" fill="#fbbf24"/>
+<rect x="660.4" y="332" width="169.6" height="16" fill="#e11d48"/>
+<text x="838" y="344" font-size="9.8" font-weight="700" fill="#0f172a">0.0% ≤3mm</text>
+<text x="637" y="356" text-anchor="end" font-size="8.6" fill="#64748b">H=0.68 bits | med=14 mm</text>
+<text x="637" y="382" text-anchor="end" font-size="10.2" font-weight="600" fill="#0f172a">Solen grandis v2 (n=85)</text>
+<rect x="645.0" y="370" width="21.8" height="16" fill="#fbbf24"/>
+<rect x="666.8" y="370" width="163.2" height="16" fill="#e11d48"/>
+<text x="838" y="382" font-size="9.8" font-weight="700" fill="#0f172a">0.0% ≤3mm</text>
+<text x="637" y="394" text-anchor="end" font-size="8.6" fill="#64748b">H=0.85 bits | med=15 mm</text>
+<rect x="484" y="433" width="11" height="11" fill="#0d9488"/><text x="499" y="442" font-size="10" fill="#334155">0 mm (exact)</text>
+<rect x="575" y="433" width="11" height="11" fill="#38bdf8"/><text x="590" y="442" font-size="10" fill="#334155">1–3 mm</text>
+<rect x="655" y="433" width="11" height="11" fill="#fbbf24"/><text x="670" y="442" font-size="10" fill="#334155">4–8 mm</text>
+<rect x="740" y="433" width="11" height="11" fill="#e11d48"/><text x="755" y="442" font-size="10" fill="#334155">≥9 mm (escaped)</text>
+</svg>
+            <p class="figure-caption"><strong>Figure 3.</strong> (A) <em>Ophioderma</em> <code>HyPhy 3</code> scans focus selection on the <code>HEN</code> core while purifying the <code>pPolB</code> pocket. (B) Empty 30-bp pocket divergence leaves <em>Tubulanus</em> as the lone active homing reservoir.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>5. Module 4: <code>Focaloop</code> Archive, Stranded Expression &amp; Bench Triage</h2>
+        <p>
+            <code>Focaloop v0.5.4 expressionloop</code> streamed 10 <code>Logan</code> k=31 unitig runs totaling <code>4,281.25 MB</code> against <code>55,921.68 MB</code> of raw FASTQ reads (<strong>13.1x wire reduction</strong> in 76.0s). All 67 locus groups fit inside a <code>115,649</code>-byte (113 KB) archive (<code>c34.focaloop.tar.zst</code>). Three offline zero-byte <code>focaloop query</code> replays completed in 1.7&ndash;2.4s with network sockets blocked. The mollusc contrast surfaced 15 FDR &lt; 0.05 genes led by <code>Phyllidia_DIS_3</code> (<code>log2FC = 17.23, p = 2.79e-09</code>).
+        </p>
+        <p>
+            Because <code>Logan</code> unitigs are unstranded, paired <code>F1R2</code> RNA-seq runs (<code>ERR14129536/39</code>, <code>ERR16343683/84</code>) were calibrated on host <code>BUSCO</code> transcripts. Controls show <strong>100.0% sense</strong> in <em>Phyllidia</em> (220:0) and <strong>99.85% sense</strong> in <em>Tylodina</em> (164,441:241). Inside transposon CDS windows, clean intact copies (<code>Phyllidia OCC_1..4,6</code>) reach <strong>90.6% sense</strong> (193:20). Conversely, broken relic <code>DIS_3</code> runs <strong>88.2% antisense</strong> (233:1,743), while <code>DIS_1</code> is swamped by 95,535 host flank reads.
+        </p>
+        <p>
+            Junction read mapping detects <strong>21 unspliced</strong> junction reads and <strong>187 intein-body</strong> reads across mollusc RNA. Similarly, <em>Podonomus</em> <code>PRP8</code> RNA yields <strong>325 unspliced</strong> junctions (<code>170</code> 5&prime; + <code>155</code> 3&prime;) and <strong>760 intein-body</strong> reads. Both datasets contain <strong>zero spliced</strong> RNA junction reads, whereas <em>Acrocnida</em> gDNA (<code>ERR14113998</code>) registers 54 hits on the spliced-decoy sequence from empty genomic alleles. Native mRNA turnover thus masks steady-state spliced transcripts even when protein splicing works in vitro.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 475" width="920" height="475" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; background: #ffffff;">
+<title>Module 4 Focaloop Archive &amp; Stranded Junction RNA-Seq</title>
+
+<text x="20" y="28" font-size="15" font-weight="700" fill="#0f172a">Focaloop v0.5.4 Logan Streaming (13.1x) &amp; Stranded Locus-Level Intein Expression</text>
+<rect x="16" y="42" width="405" height="418" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="30" y="65" font-size="12.5" font-weight="700" fill="#0f172a">A. Focaloop v0.5.4 Wire Reduction &amp; Replays</text>
+<text x="30" y="100" font-size="11" font-weight="700" fill="#0f172a">Raw 10 SRA/ENA FASTQs</text>
+<rect x="30" y="107" width="352.7" height="18" rx="3" fill="#94a3b8"/>
+<text x="30" y="138" font-size="10.2" font-weight="600" fill="#334155">55,921.7 MB</text>
+<text x="30" y="154" font-size="11" font-weight="700" fill="#0f172a">Logan k=31 Unitigs Streamed</text>
+<rect x="30" y="161" width="269.8" height="18" rx="3" fill="#0d9488"/>
+<text x="30" y="192" font-size="10.2" font-weight="600" fill="#334155">4,281.3 MB (13.1× smaller, 76s)</text>
+<text x="30" y="208" font-size="11" font-weight="700" fill="#0f172a">c34.focaloop.tar.zst Archive</text>
+<rect x="30" y="215" width="6.0" height="18" rx="3" fill="#0369a1"/>
+<text x="30" y="246" font-size="10.2" font-weight="600" fill="#334155">115.6 KB (67 locus groups)</text>
+<line x1="30" y1="272" x2="405" y2="272" stroke="#cbd5e1"/>
+<text x="30" y="294" font-size="12" font-weight="700" fill="#0f172a">Offline Zero-Byte Queries (sockets_blocked=true)</text>
+<rect x="30" y="309" width="375" height="33" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="40" y="322" font-size="10.5" font-weight="700" fill="#0f766e">q_global_all</text>
+<text x="395" y="322" text-anchor="end" font-size="10" font-weight="700" fill="#0369a1">0 B | 2.4s</text>
+<text x="40" y="335" font-size="9.5" fill="#475569">10 samples, 1 DEG (EF1A1 log2FC=17.50)</text>
+<rect x="30" y="351" width="375" height="33" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="40" y="364" font-size="10.5" font-weight="700" fill="#0f766e">q_mollusc_subset</text>
+<text x="395" y="364" text-anchor="end" font-size="10" font-weight="700" fill="#0369a1">0 B | 1.7s</text>
+<text x="40" y="377" font-size="9.5" fill="#475569">5 samples, 15 DEGs (DIS_3 log2FC=17.23)</text>
+<rect x="30" y="393" width="375" height="33" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="40" y="406" font-size="10.5" font-weight="700" fill="#0f766e">q_gastropod_vs_midge</text>
+<text x="395" y="406" text-anchor="end" font-size="10" font-weight="700" fill="#0369a1">0 B | 1.8s</text>
+<text x="40" y="419" font-size="9.5" fill="#475569">5 samples, 11 DEGs (DIS_3 log2FC=12.71)</text>
+<rect x="435" y="42" width="469" height="418" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="449" y="65" font-size="12.5" font-weight="700" fill="#0f172a">B. F1R2 Strand Deconvolution &amp; Splicing Junction Audit</text>
+<text x="618" y="100" text-anchor="end" font-size="10" font-weight="600" fill="#0f172a">Phyllidia BUSCO (PRP8+RPB1)</text>
+<rect x="626" y="89" width="118.0" height="13" fill="#0d9488"/>
+<rect x="744.0" y="89" width="0.0" height="13" fill="#e11d48"/>
+<text x="751" y="100" font-size="9.5" font-weight="600" fill="#334155">100.0% sense</text>
+<text x="618" y="131" text-anchor="end" font-size="10" font-weight="600" fill="#0f172a">Tylodina BUSCO (EF1A1+RPB1)</text>
+<rect x="626" y="120" width="117.8" height="13" fill="#0d9488"/>
+<rect x="743.8" y="120" width="0.2" height="13" fill="#e11d48"/>
+<text x="751" y="131" font-size="9.5" font-weight="600" fill="#334155">99.85% sense</text>
+<text x="618" y="162" text-anchor="end" font-size="10" font-weight="600" fill="#0f172a">Phyllidia Clean Intact (OCC_1..4,6)</text>
+<rect x="626" y="151" width="106.9" height="13" fill="#0d9488"/>
+<rect x="732.9" y="151" width="11.1" height="13" fill="#e11d48"/>
+<text x="751" y="162" font-size="9.5" font-weight="600" fill="#334155">90.6% sense</text>
+<text x="618" y="193" text-anchor="end" font-size="10" font-weight="600" fill="#0f172a">Phyllidia OCC_5 (host read-through)</text>
+<rect x="626" y="182" width="54.2" height="13" fill="#0d9488"/>
+<rect x="680.2" y="182" width="63.8" height="13" fill="#e11d48"/>
+<text x="751" y="193" font-size="9.5" font-weight="600" fill="#334155">45.9% sense (+20k flank)</text>
+<text x="618" y="224" text-anchor="end" font-size="10" font-weight="600" fill="#0f172a">Phyllidia DIS_3 (silenced relic)</text>
+<rect x="626" y="213" width="13.9" height="13" fill="#0d9488"/>
+<rect x="639.9" y="213" width="104.1" height="13" fill="#e11d48"/>
+<text x="751" y="224" font-size="9.5" font-weight="600" fill="#334155">88.2% antisense</text>
+<text x="618" y="255" text-anchor="end" font-size="10" font-weight="600" fill="#0f172a">Tylodina EMP_3 (empty silenced)</text>
+<rect x="626" y="244" width="2.7" height="13" fill="#0d9488"/>
+<rect x="628.7" y="244" width="115.3" height="13" fill="#e11d48"/>
+<text x="751" y="255" font-size="9.5" font-weight="600" fill="#334155">97.7% antisense</text>
+<line x1="449" y1="290" x2="890" y2="290" stroke="#cbd5e1"/>
+<text x="449" y="310" font-size="12" font-weight="700" fill="#0f172a">Intein-Extein Junction Read Spanning (Unspliced vs Spliced)</text>
+<rect x="449" y="323" width="441" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="459" y="336" font-size="10.4" font-weight="700" fill="#0f172a">Mollusc RNA (Phyllidia + Tylodina, 4 runs)</text>
+<text x="459" y="350" font-size="10" fill="#334155">Unspliced Jxn: <tspan font-weight="700" fill="#0d9488">21</tspan>  |  Intein Body: <tspan font-weight="700">187</tspan>  |  Spliced-Match: <tspan font-weight="700" fill="#dc2626">0</tspan> (0 spliced)</text>
+<rect x="449" y="364" width="441" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="459" y="377" font-size="10.4" font-weight="700" fill="#0f172a">Podonomus PRP8 RNA (SRR6155949)</text>
+<text x="459" y="391" font-size="10" fill="#334155">Unspliced Jxn: <tspan font-weight="700" fill="#0d9488">325</tspan>  |  Intein Body: <tspan font-weight="700">760</tspan>  |  Spliced-Match: <tspan font-weight="700" fill="#dc2626">0</tspan> (0 spliced)</text>
+<rect x="449" y="405" width="441" height="34" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="459" y="418" font-size="10.4" font-weight="700" fill="#0f172a">Acrocnida gDNA Control (ERR14113998)</text>
+<text x="459" y="432" font-size="10" fill="#334155">Unspliced Jxn: <tspan font-weight="700" fill="#0d9488">211</tspan>  |  Intein Body: <tspan font-weight="700">491</tspan>  |  Spliced-Match: <tspan font-weight="700" fill="#dc2626">54</tspan> (54 empty-copy alleles)</text>
+</svg>
+            <p class="figure-caption"><strong>Figure 4.</strong> (A) <code>Focaloop v0.5.4</code> compresses 55.9 GB into a 115.6 KB archive supporting zero-byte replays. (B) Stranded deconvolution isolates sense-transcribed intact Polintons (90.6% sense) from antisense relics and unspliced junctions.</p>
+        </div>
+
+        <div class="callout-teal">
+            <div class="callout-title">Post-Anthropic Wet-Lab Triage ($284,000 &rarr; $38,600)</div>
+            <p style="margin-bottom:0.5rem;">
+                Anthropic already proved cell-free splicing for five animal Polinton inteins. A naive $284,000 plan wasting funds on redundant <code>SNAP-GFP</code> panels ($38k), non-model marine transgenics ($146k), 18-kb helper rescues ($64k), and blind proteomics ($36k) is unnecessary.
+            </p>
+            <p style="margin-bottom:0;">
+                A lean <strong>$38,600</strong> (6&ndash;8 week, <strong>86.4% cheaper</strong>) budget isolates the missing causal experiments. First, test purified <em>Tubulanus</em> (<code>KN</code>), <em>Acrocnida</em> (<code>HN</code>), and <em>Phyllidia</em> (<code>HN</code>) <code>LAGLIDADG</code> HEN cleavage across 0/3/6/12-mm empty pockets ($14,200). Second, phase 45&ndash;180 bp conversion tracts in <em>Tubulanus</em> and <em>Phyllidia</em> via duplex amplicon sequencing ($18,600). Third, run <em>Podonomus</em> <code>PRP8</code> split-junction RT-PCR ($5,800).
+            </p>
+        </div>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 415" width="920" height="415" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; background: #ffffff;">
+<title>Post-Anthropic Wet-Lab Budget Triage</title>
+
+<text x="20" y="28" font-size="15" font-weight="700" fill="#0f172a">Post-Anthropic Wet-Lab Budget Triage: $284,000 → $38,600 (86.4% Reduction, 7.36× Leaner)</text>
+<rect x="16" y="44" width="438" height="356" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+<text x="30" y="68" font-size="13" font-weight="700" fill="#991b1b">Naive Pre-Anthropic Bench Plan ($284,000 | 18–24 mo)</text>
+<text x="30" y="96" font-size="10.8" font-weight="600" fill="#0f172a">Cell-free SNAP-GFP splicing panel (12 inteins)</text>
+<rect x="30" y="104" width="81.1" height="18" rx="3" fill="#ef4444"/>
+<text x="117.1" y="117" font-size="10.8" font-weight="700" fill="#7f1d1d">$38,000</text>
+<text x="30" y="135" font-size="9.5" font-weight="600" fill="#b91c1c">Redundant with Anthropic Dec 2026 assay</text>
+<text x="30" y="167" font-size="10.8" font-weight="600" fill="#0f172a">Marine microinjection &amp; F1 mobilization transgenics</text>
+<rect x="30" y="175" width="311.5" height="18" rx="3" fill="#ef4444"/>
+<text x="347.5" y="188" font-size="10.8" font-weight="700" fill="#7f1d1d">$146,000</text>
+<text x="30" y="206" font-size="9.5" font-weight="600" fill="#b91c1c">Deferred: low marine genetic tractability</text>
+<text x="30" y="238" font-size="10.8" font-weight="600" fill="#0f172a">18-kb autonomous Polinton helper plasmid rescue</text>
+<rect x="30" y="246" width="136.5" height="18" rx="3" fill="#ef4444"/>
+<text x="172.5" y="259" font-size="10.8" font-weight="700" fill="#7f1d1d">$64,000</text>
+<text x="30" y="277" font-size="9.5" font-weight="600" fill="#b91c1c">Cancelled: high cloning/host-factor risk</text>
+<text x="30" y="309" font-size="10.8" font-weight="600" fill="#0f172a">Shotgun proteomics &amp; untargeted bulk RNA-seq</text>
+<rect x="30" y="317" width="76.8" height="18" rx="3" fill="#ef4444"/>
+<text x="112.8" y="330" font-size="10.8" font-weight="700" fill="#7f1d1d">$36,000</text>
+<text x="30" y="348" font-size="9.5" font-weight="600" fill="#b91c1c">Cancelled: host read-through drowns signal</text>
+<rect x="466" y="44" width="438" height="356" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+<text x="480" y="68" font-size="13" font-weight="700" fill="#115e59">Focused Post-Anthropic Plan ($38,600 | 6–8 wk)</text>
+<text x="480" y="96" font-size="10.8" font-weight="600" fill="#0f172a">Purified HEN cleavage vs 0/3/6/12-mm empty pockets</text>
+<rect x="480" y="104" width="30.3" height="18" rx="3" fill="#0d9488"/>
+<text x="516.3" y="117" font-size="10.8" font-weight="700" fill="#0f766e">$14,200</text>
+<text x="480" y="135" font-size="9.5" font-weight="600" fill="#0f766e">Solves cleavage barrier across HN &amp; KN variants</text>
+<text x="480" y="170" font-size="10.8" font-weight="600" fill="#0f172a">Tubulanus &amp; Phyllidia duplex conversion-tract amplicons</text>
+<rect x="480" y="178" width="39.7" height="18" rx="3" fill="#0d9488"/>
+<text x="525.7" y="191" font-size="10.8" font-weight="700" fill="#0f766e">$18,600</text>
+<text x="480" y="209" font-size="9.5" font-weight="600" fill="#0f766e">Solves native 45–180 bp junction haplotype conversion</text>
+<text x="480" y="244" font-size="10.8" font-weight="600" fill="#0f172a">Podonomus vs Telmatogeton PRP8 split-junction RT-PCR</text>
+<rect x="480" y="252" width="12.4" height="18" rx="3" fill="#0d9488"/>
+<text x="498.4" y="265" font-size="10.8" font-weight="700" fill="#0f766e">$5,800</text>
+<text x="480" y="283" font-size="9.5" font-weight="600" fill="#0f766e">Orthogonal confirmation of nuclear midge intein</text>
+<rect x="480" y="326" width="410" height="56" rx="6" fill="#0f172a"/>
+<text x="685" y="349" text-anchor="middle" font-size="13" font-weight="800" fill="#5eead4">NET SAVED: $245,400 (86.4%) — ZERO TRANSGENICS</text>
+<text x="685" y="368" text-anchor="middle" font-size="10.5" fill="#cbd5e1">Prioritizes Tubulanus 75.4% cleavable 0–3mm empty pockets</text>
+</svg>
+            <p class="figure-caption"><strong>Figure 5.</strong> Post-Anthropic wet-lab budget comparison cutting naive marine transgenics down to $38,600 ($245,400 saved, 7.36x leaner) on cleavable <em>Tubulanus</em> pockets.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>6. Interactive Species &amp; Selection Ledger</h2>
+        <div class="interactive-panel">
+            <div style="margin-bottom:10px; font-weight:700; font-size:0.9rem; color:#0f172a;">Filter Audit Panel by Regime:</div>
+            <button class="filter-btn active" onclick="filterC34('ALL', this)">All 13 Taxa</button>
+            <button class="filter-btn" onclick="filterC34('occupied_active', this)">HN Occupied Active</button>
+            <button class="filter-btn" onclick="filterC34('kn_variant', this)">KN Splice Variant</button>
+            <button class="filter-btn" onclick="filterC34('control', this)">Outgroup Controls</button>
+            <div style="overflow-x:auto;">
+                <table class="blog-table">
+                    <thead>
+                        <tr>
+                            <th>Species</th>
+                            <th>Phylum</th>
+                            <th>Empty</th>
+                            <th>Intact</th>
+                            <th>Disrupt</th>
+                            <th>TIR / BUSCO</th>
+                            <th>C2</th>
+                            <th>0-Gap</th>
+                            <th>med dS<sub>I</sub> / dS<sub>Ext</sub></th>
+                            <th>&le;3mm Empty</th>
+                        </tr>
+                    </thead>
+                    <tbody id="c34Ledger"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>7. Engineering Gaps Surfaced in the Pure Stack</h2>
+        <div class="callout-amber">
+            <div class="callout-title">Tooling Diagnostics &amp; Workarounds Logged</div>
+            <ul style="margin-bottom:0;">
+                <li><strong><code>SQUINT v0.2.2</code> 6-frame &amp; seed bias:</strong> Protein search lacked raw-genome 6-frame translation and dropped paralogs at default <code>--min-margin 10.0</code>. Microbial <code>PF14890</code> baits also missed &gt;95% of animal inteins. A custom C++ zlib 6-frame extractor, <code>--min-margin 0.0</code>, and 2-pass animal self-seeding resolved recall.</li>
+                <li><strong><code>HyPhy 3 Wave-2</code> MSA &amp; parser schema:</strong> <code>gard</code> aborts silently if concatenated codon alignments differ by 1&ndash;2 nt after trimming. Output <code>site_results</code> also uses columnar <code>data</code> arrays instead of HyPhy 2.5 row lists. Strict modulo-3 codon padding and columnar parsing fixed both issues.</li>
+                <li><strong><code>Focaloop v0.5.4</code> unitig unstrandedness:</strong> <code>logan_only</code> k=31 counts hide antisense silencing, and <code>expressionloop</code> drops DNA controls from contrast subsets. Calibrating F1R2 RNA-seq on host <code>BUSCO</code> genes restored locus-level strand resolution.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="blog-footer">
+    <div class="container-narrow">
+        <p style="margin-bottom:0.75rem; font-weight:600; color:#334155;">Related Conjecture Audits &amp; Master Scorecard</p>
+        <div class="pill-row" style="margin-bottom:0;">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="2026-12-20-eukaryote-smc7-smc8-kleisin-complex-conjecture-103.html" class="link-pill">#103 SMC7/SMC8 Complex</a>
+            <a href="2026-12-20-asgard-enda-rtcb-mrna-splicing-conjecture-69.html" class="link-pill">#69 Asgard mRNA Splicing</a>
+            <a href="2026-12-20-asgard-permuted-circular-5s-rrna-conjecture-143.html" class="link-pill">#143 Circular 5S rRNA</a>
+            <a href="2026-12-20-giant-virus-dual-genetic-code-conjecture-182.html" class="link-pill">#182 Giant Virus Code</a>
+            <a href="2026-12-20-human-rnasel-mrna-religation-conjecture-26.html" class="link-pill">#26 Human RNase L</a>
+            <span class="link-pill" style="opacity:0.75; cursor:default;">#122 (Audit Pending)</span>
+            <span class="link-pill" style="opacity:0.75; cursor:default;">#2 (Audit Pending)</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+const C34_DATA = [{"sp": "Acrocnida brachiata", "acc": "GCA_973358045.1", "phylum": "Echinodermata", "cat": "occupied_active", "emp": 19, "oi": 87, "od": 2367, "tir": 1147, "busco": 777, "c2": "KN:33/HN:54", "gap0": "50/82", "dsi": 0.0256, "dse": 0.317, "cleav": 5.3}, {"sp": "Ophioderma longicauda", "acc": "GCA_965120465.1", "phylum": "Echinodermata", "cat": "occupied_active", "emp": 17, "oi": 138, "od": 1290, "tir": 638, "busco": 412, "c2": "HN:138", "gap0": "70/129", "dsi": 0.0879, "dse": 0.37, "cleav": 0.0}, {"sp": "Gorgonocephalus arcticus", "acc": "GCA_046119055.2", "phylum": "Echinodermata", "cat": "relic_only", "emp": 48, "oi": 0, "od": 2108, "tir": 854, "busco": 25, "c2": "\u2014", "gap0": "0/0", "dsi": null, "dse": null, "cleav": 0.0}, {"sp": "Phyllidia flava", "acc": "GCA_964266695.1", "phylum": "Mollusca", "cat": "occupied_active", "emp": 165, "oi": 30, "od": 598, "tir": 440, "busco": 422, "c2": "HN:28/KN:2", "gap0": "22/24", "dsi": 0.0161, "dse": 0.477, "cleav": 1.8}, {"sp": "Tylodina perversa", "acc": "GCA_977019725.1", "phylum": "Mollusca", "cat": "occupied_active", "emp": 60, "oi": 92, "od": 117, "tir": 144, "busco": 69, "c2": "HN:92", "gap0": "83/83", "dsi": null, "dse": null, "cleav": 0.0}, {"sp": "Tylodina rafinesquii", "acc": "GCA_978679055.1", "phylum": "Mollusca", "cat": "occupied_active", "emp": 74, "oi": 81, "od": 108, "tir": 130, "busco": 106, "c2": "HN:81", "gap0": "75/77", "dsi": 0.0925, "dse": 0.364, "cleav": 0.0}, {"sp": "Solen grandis", "acc": "GCA_051362365.1", "phylum": "Mollusca", "cat": "kn_variant", "emp": 85, "oi": 26, "od": 214, "tir": 76, "busco": 91, "c2": "KN:26", "gap0": "25/25", "dsi": 0.0597, "dse": 0.261, "cleav": 0.0}, {"sp": "Tubulanus polymorphus", "acc": "GCF_964204645.1", "phylum": "Nemertea", "cat": "kn_variant", "emp": 144, "oi": 30, "od": 438, "tir": 214, "busco": 248, "c2": "KN:30", "gap0": "28/28", "dsi": 0.1124, "dse": 0.299, "cleav": 75.4}, {"sp": "Amphiscolops sp.", "acc": "GCA_964187785.1", "phylum": "Xenacoelomorpha", "cat": "occupied_active", "emp": 182, "oi": 24, "od": 540, "tir": 200, "busco": 393, "c2": "HN:24", "gap0": "24/24", "dsi": null, "dse": null, "cleav": 0.0}, {"sp": "Morbakka virulenta", "acc": "GCA_003991215.1", "phylum": "Cnidaria", "cat": "occupied_active", "emp": 55, "oi": 2, "od": 63, "tir": 20, "busco": 2, "c2": "HN:1/KN:1", "gap0": "1/2", "dsi": null, "dse": null, "cleav": null}, {"sp": "Prostheceraeus crozeri", "acc": "GCA_907163375.1", "phylum": "Platyhelminthes", "cat": "kn_variant", "emp": 1783, "oi": 2, "od": 3, "tir": 3, "busco": 4, "c2": "KN:2", "gap0": "0/2", "dsi": null, "dse": null, "cleav": null}, {"sp": "Danio rerio (ctrl)", "acc": "GCF_000002035.6", "phylum": "Chordata (Ctrl)", "cat": "control", "emp": 9, "oi": 0, "od": 0, "tir": 0, "busco": 3, "c2": "\u2014", "gap0": "0/0", "dsi": null, "dse": null, "cleav": null}, {"sp": "Acanthamoeba Mimivirus (ctrl)", "acc": "GCF_000888735.1", "phylum": "Mimiviridae (Ctrl)", "cat": "control", "emp": 0, "oi": 1, "od": 0, "tir": 0, "busco": 1, "c2": "KN:1", "gap0": "0/1", "dsi": null, "dse": null, "cleav": null}];
+function filterC34(mode, btn) {
+    if (btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+    const tb = document.getElementById('c34Ledger');
+    const rows = C34_DATA.filter(r => mode === 'ALL' || r.cat === mode);
+    tb.innerHTML = rows.map(r => {
+        const dsTxt = (r.dsi !== null && r.dse !== null) ? r.dsi.toFixed(3) + ' / ' + r.dse.toFixed(3) : '—';
+        const clTxt = r.cleav !== null ? r.cleav.toFixed(1) + '%' : '—';
+        return '<tr>' +
+            '<td><strong>' + r.sp + '</strong><br><span style="color:#64748b;font-size:0.72rem">' + r.acc + '</span></td>' +
+            '<td>' + r.phylum + '</td>' +
+            '<td>' + r.emp + '</td>' +
+            '<td><strong>' + r.oi + '</strong></td>' +
+            '<td>' + r.od + '</td>' +
+            '<td>' + r.tir + ' / ' + r.busco + '</td>' +
+            '<td><code>' + r.c2 + '</code></td>' +
+            '<td>' + r.gap0 + '</td>' +
+            '<td>' + dsTxt + '</td>' +
+            '<td><strong>' + clTxt + '</strong></td>' +
+            '</tr>';
+    }).join('');
+}
+filterC34('ALL', null);
+</script>
+</body>
+</html>
