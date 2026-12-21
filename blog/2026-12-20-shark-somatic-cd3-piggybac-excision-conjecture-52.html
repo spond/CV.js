@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shark CD3-piggyBac Excision Audit (#52) | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Shark CD3-piggyBac Excision Audit (#52)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-shark-somatic-cd3-piggybac-excision-conjecture-52.html">
+    <meta name="twitter:description" content="Pure in-house audit across 45 genomes, HyPhy 3 selection, Focaloop transcriptomics, and 453.7 GB PacBio HiFi DNA resolves CD3-PGBD excision-only domestication and the Haplotype-B inversion paradox.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/shark_cd3_piggybac_conjecture52_card.png">
+
+    <meta property="og:title" content="Shark CD3-piggyBac Excision Audit (#52)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-shark-somatic-cd3-piggybac-excision-conjecture-52.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/shark_cd3_piggybac_conjecture52_card.png">
+    <meta property="og:description" content="Four-module comparative-genomics audit of Claude Conjecture #52 using SQUINT v0.2.2, BUSHWHACKER, HyPhy 3 Wave-2, and Focaloop v0.5.4.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.7; color: var(--text-dark); background-color: #ffffff; }
+        .container-narrow { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+        header.blog-header { padding: 1.4rem 0; border-bottom: 1px solid var(--border-gray); margin-bottom: 2.2rem; }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.85rem; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .badge-teal { background: #ccfbf1; color: #0f766e; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+        .badge-amber { background: #fef3c7; color: #92400e; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+        .badge-indigo { background: #e0e7ff; color: #1e40af; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+        h1.post-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 2.7rem; line-height: 1.12; margin-bottom: 1rem; color: #0f172a; }
+        p.lead { font-size: 1.13rem; color: #334155; line-height: 1.62; margin-bottom: 1.35rem; }
+        h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.95rem; margin-top: 2.5rem; margin-bottom: 0.9rem; color: #0f172a; border-bottom: 1px solid var(--border-gray); padding-bottom: 0.35rem; }
+        h3 { font-size: 1.18rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.65rem; color: #0f172a; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.1rem 0 1.6rem 0; }
+        .link-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; text-decoration: none; }
+        a.link-pill:hover { background: #e2e8f0; text-decoration: none; color: #0f172a; }
+        .link-pill-primary { background: var(--core-indigo); color: #ffffff; border-color: var(--core-indigo); }
+        a.link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff; }
+        .hero-dark-card { background: linear-gradient(135deg, #0f2326 0%, #133336 100%); color: #f8fafc; border-radius: 12px; padding: 1.4rem 1.5rem; margin: 1.5rem 0; }
+        .hero-dark-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4; margin-bottom: 0.9rem; font-weight: 700; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .kpi-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(94,234,212,0.22); border-radius: 8px; padding: 0.9rem 1rem; }
+        .kpi-num { font-family: 'JetBrains Mono', monospace; font-size: 1.45rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .kpi-label { font-size: 0.8rem; color: #cbd5e1; line-height: 1.4; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #991b1b; }
+        .hero-dark-card code { background: rgba(255,255,255,0.12); color: #99f6e4; }
+        .callout-box { background-color: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background-color: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.45rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .callout-amber .callout-title { color: #92400e; }
+        .figure-container { margin: 1.9rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        .figure-container svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.8rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.52; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0 0.8rem 0; }
+        .filter-btn { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 5px 11px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; cursor: pointer; }
+        .filter-btn.active { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff; }
+        table.blog-table { width: 100%; border-collapse: collapse; margin: 1.1rem 0 1.6rem 0; font-size: 0.81rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        .sub-note { font-size: 0.75rem; color: #64748b; }
+        .hypothesis-card { border: 1px solid var(--border-gray); border-left: 4px solid var(--core-indigo); border-radius: 0 8px 8px 0; padding: 0.95rem 1.15rem; margin-bottom: 1.2rem; background: #fafafa; }
+        .hypothesis-card h4 { font-size: 1rem; font-weight: 700; margin-top: 0; margin-bottom: 0.45rem; color: #0f172a; }
+        .evometer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 1rem 0; }
+        .evo-cell { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.65rem; text-align: center; }
+        .evo-letter { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 700; color: var(--clade-teal); }
+        .evo-score { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+        footer.blog-footer { margin-top: 3.5rem; padding: 2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.88rem; }
+        @media (max-width: 760px) {
+            .figure-container { margin: 1.4rem 0; padding: 10px; }
+            .evometer-grid { grid-template-columns: repeat(2, 1fr); }
+            h1.post-title { font-size: 2.1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Scorecard</a>
+                <span class="sub-note">Batch 9 Empirical Audit &middot; Conjecture #52 (Problem #47)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">
+            <span class="badge-amber">Conjecture #52 &middot; Mechanism Confirmed / Somatic Scar Unverified</span>
+            <span class="badge-indigo">45 Genomes &middot; 14 Orders &middot; 453.7 GB HiFi</span>
+            <span>December 20, 2026</span>
+        </div>
+
+        <h1 class="post-title">Do Sharks Delete CD3 Genes by Excising a piggyBac Transposon?</h1>
+        <p class="lead">
+            Claude Conjecture #52 proposes that cartilaginous fishes delete upstream <code>CD3</code> paralogs in somatic cells using an embedded <code>piggyBac</code> transposase. This audit tests that claim across 45 genomes, HyPhy 3 selection models, and Focaloop transcriptomes. It also scans 93 GB of Hi-C reads and 453.7 GB of PacBio HiFi DNA. Every evolutionary test confirms an ancient excision-only enzyme. Yet zero de novo somatic excision scars appear in unfractionated public DNA. The apparent Haplotype-A bias in sevengill shark turns out to be a germline inversion.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard</a>
+            <a href="2026-12-20-shark-fifth-tcr-chain-conjecture-207.html" class="link-pill">#207 Shark TCR5</a>
+            <a href="2026-12-20-shark-gpr139-olfactory-receptors-conjecture-22.html" class="link-pill">#22 Shark GPR139</a>
+            <a href="2026-12-20-hippo-heavy-chain-igg-conjecture-111.html" class="link-pill">#111 Hippo IgG</a>
+            <a href="2026-12-20-spider-horseshoe-crab-trans-splicing-conjecture-297.html" class="link-pill">#297 Spider Trans-Splicing</a>
+            <a href="2026-12-20-asgard-enda-rtcb-mrna-splicing-conjecture-69.html" class="link-pill">#69 Asgard Splicing</a>
+            <a href="2026-12-20-sponge-cnidarian-histidine-pathway-conjecture-35.html" class="link-pill">#35 Sponge Histidine</a>
+            <a href="2026-12-20-eukaryote-third-spliceosome-conjecture-122.html" class="link-pill">#122 Third Spliceosome</a>
+            <a href="2026-12-20-caddisfly-male-z-trans-splicing-conjecture-88.html" class="link-pill">#88 Caddisfly Z Trans-Splicing</a>
+        </div>
+
+        <div class="hero-dark-card">
+            <div class="hero-dark-label">Pure In-House Stack Verdict &middot; SQUINT v0.2.2 &middot; BUSHWHACKER &middot; HyPhy 3 Wave-2 &middot; Focaloop v0.5.4</div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-num">14 / 14</div>
+                    <div class="kpi-label">Chondrichthyan orders retain <code>CD3-PGBD</code> with invariant <code>DDD</code>; 0/3 jawless outgroups</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">K = 2.35</div>
+                    <div class="kpi-label"><code>RELAX</code> intensified purifying lock (<code>p = 0.00128</code>) + <code>Exc+Int-</code> loop loss</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">dAICc 891</div>
+                    <div class="kpi-label"><code>GARD</code> nt 53/54 breakpoint + 5/5 <code>BUSHWHACKER</code> shunts at shared leader</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">0 / 453.7 GB</div>
+                    <div class="kpi-label">De novo somatic <code>TTAA</code> scars across 37.05M single-copy PacBio reads</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout-amber">
+            <div class="callout-title">Audit Verdict: Domesticated Excision Enzyme Confirmed, Bulk Somatic Excision Refuted</div>
+            <p style="margin-bottom: 0;">
+                The evolutionary case for <code>CD3-PGBD</code> domestication is strong. Every tested chondrichthyan order keeps the enzyme under intensified purifying selection. At the same time, the protein deletes the target-capture and zinc-finger residues needed for re-integration. Its transcription peaks specifically in nurse shark thymus and sevengill shark spleen alongside shared-leader splicing. However, strict repeat-filtered auditing of 453.66 GB of PacBio reads finds zero de novo somatic excisions. In sevengill shark, apparent <code>37.53 kb</code> excision reads belong to a germline inversion on Haplotype B. That inversion also drives constitutive <code>175.6:1</code> allele-biased expression of downstream <code>Gene 3</code>.
+            </p>
+        </div>
+
+        <h2>1. Pan-Chondrichthyan Synteny and Exc+Int- Architecture</h2>
+        <p>
+            Hybrid <code>SQUINT v0.2.2</code> scans covered 45 reference genomes. Those genomes span 42 Chondrichthyes across 14 orders plus three jawless outgroups. Syntenic single-copy <code>CD3-PGBD</code> sits between <code>BUD13</code> and <code>CD3E</code> in 37 chondrichthyan assemblies. Three more assemblies carry an unplaced or transposed copy. That group includes elephant shark <em>Callorhinchus milii</em> on scaffold <code>KI636651.1</code>.
+        </p>
+        <p>
+            Zero syntenic hits appear in hagfish or lampreys. Across sharks and skates, the 5&prime; and 3&prime; terminal inverted repeats carry <code>TTAA</code>, <code>CTAA</code>, or <code>ATAA</code> ends rather than <code>CAC</code> RAG motifs. Every <code>CD3-PGBD</code> ortholog preserves the catalytic <code>DDD</code> triad (<code>D268</code>, <code>D346</code>, and <code>D447/D450</code>). In contrast, autonomous shark <code>piggyBac</code> copies decay into <code>GDY</code> or <code>GHY</code> pseudogenes.
+        </p>
+        <p>
+            Alignment against <em>Trichoplusia ni</em> transposase reveals two surgical deletions. Both match known excision-competent, integration-defective (<code>Exc+Int-</code>) mutations. First, all shark and skate <code>CD3-PGBD</code> proteins delete 37 residues spanning the basic target-capture patch (<code>R372-K375-R376</code>). Second, the C-terminal zinc-finger domain shrinks from seven cysteines to five. That loss removes the internal basic hairpin (<code>SKIRRKANASCKK</code>) required for chromosomal re-integration.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" width="960" height="610">
+  <rect width="960" height="610" fill="#f7f9f8" rx="10"/>
+  <rect x="14" y="14" width="932" height="582" fill="#ffffff" stroke="#d5e0de" stroke-width="1.5" rx="8"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142628">Figure 1. Pan-Chondrichthyan CD3-piggyBac Microsynteny, Non-CAC TTAA TIRs, and Exc+Int- Motif Audit</text>
+  <text x="32" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4f6668">SQUINT v0.2.2 hybrid CDS scan across 45 reference genomes (14/14 chondrichthyan orders vs 3 jawless outgroups) &amp; catalytic/target-capture audit</text>
+
+  <!-- Panel A: Canonical Synteny Architecture -->
+  <rect x="30" y="76" width="900" height="170" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="96" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">A. Conserved ~400-Myr Chondrichthyan CD3-piggyBac Microsynteny (Heptranchias perlo NC_090357.1: 650–718 kb)</text>
+
+  <!-- Splicing arc placed cleanly ABOVE TIR labels -->
+  <path d="M 175 148 Q 438 86 703 148" fill="none" stroke="#0d7377" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <rect x="276" y="100" width="324" height="17" rx="3" fill="#e6f4f1"/>
+  <text x="438" y="112" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#0d7377">Shared Leader Splicing (Spleen peak: L-&gt;G3 = 1,800; L-&gt;G1 = 550)</text>
+
+  <line x1="48" y1="166" x2="912" y2="166" stroke="#64748b" stroke-width="2.5"/>
+
+  <!-- Gene blocks -->
+  <rect x="50" y="148" width="70" height="36" rx="4" fill="#cbd5e1" stroke="#475569"/>
+  <text x="85" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">BUD13</text>
+
+  <rect x="136" y="148" width="78" height="36" rx="4" fill="#0d7377" stroke="#095256"/>
+  <text x="175" y="164" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">Shared</text>
+  <text x="175" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">Leader (E1)</text>
+
+  <!-- Left TIR flag -->
+  <polygon points="232,144 244,166 232,188 226,188 226,144" fill="#c05621"/>
+  <rect x="195" y="129" width="80" height="13" rx="2" fill="#f8fbfa"/>
+  <text x="235" y="139" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#c05621">5' TIR (TTAA)</text>
+
+  <!-- Excised bracket -->
+  <path d="M 236 196 L 236 205 L 610 205 L 610 196" fill="none" stroke="#c05621" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="423" y="220" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c05621">Excisable piggyBac Interval (14–48 kb across sharks/skates; non-CAC ends)</text>
+
+  <rect x="260" y="148" width="102" height="36" rx="4" fill="#d97706" stroke="#92400e"/>
+  <text x="311" y="164" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">CD3gd G1</text>
+  <text x="311" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#fef3c7">YQDL + DKQSLV</text>
+
+  <rect x="378" y="146" width="120" height="40" rx="5" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.5"/>
+  <text x="438" y="163" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">CD3-PGBD</text>
+  <text x="438" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#ede9fe">530–557 aa (DDD)</text>
+
+  <rect x="514" y="148" width="82" height="36" rx="4" fill="#d97706" stroke="#92400e"/>
+  <text x="555" y="164" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">CD3gd G2</text>
+  <text x="555" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#fef3c7">IYSG / VYTGI</text>
+
+  <!-- Right TIR flag -->
+  <polygon points="614,144 602,166 614,188 620,188 620,144" fill="#c05621"/>
+  <rect x="574" y="129" width="80" height="13" rx="2" fill="#f8fbfa"/>
+  <text x="614" y="139" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#c05621">3' TIR (TTAA)</text>
+
+  <rect x="646" y="148" width="114" height="36" rx="4" fill="#1f7a4c" stroke="#14532d"/>
+  <text x="703" y="164" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">CD3gd G3 (Ret.)</text>
+  <text x="703" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#dcfce7">VYSH + KRRR</text>
+
+  <rect x="780" y="148" width="114" height="36" rx="4" fill="#0f766e" stroke="#115e59"/>
+  <text x="837" y="164" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">CD3E</text>
+  <text x="837" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#ccfbf1">Downstream</text>
+
+  <text x="44" y="237" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#475569">Note: RefSeq GFF merges Hper XP_067826911 (CD3-PGBD) under host CD3 gene ID; C. carcharias also carries a transposed copy on NC_054486.1 (87.04–87.06 Mb).</text>
+
+  <!-- Panel B: Taxonomic Prevalence -->
+  <rect x="30" y="258" width="420" height="324" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="280" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">B. 45-Assembly Scan Across 14 Orders</text>
+  <text x="44" y="297" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Syntenic single-copy CD3-PGBD vs multi-copy AutoPGB</text>
+
+  <!-- Horizontal bars sized to fit labels cleanly inside Panel B (x <= 438) -->
+  <text x="44" y="325" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#142628">Selachii (Sharks, 8 orders)</text>
+  <rect x="44" y="331" width="210" height="17" rx="3" fill="#e2e8f0"/>
+  <rect x="44" y="331" width="192" height="17" rx="3" fill="#0d7377"/>
+  <rect x="236" y="331" width="18" height="17" rx="3" fill="#7c3aed"/>
+  <text x="262" y="343" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#142628">24/24 spp (22 syn, 2 unpl.)</text>
+
+  <text x="44" y="369" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#142628">Batoidea (Skates/Rays, 4 orders)</text>
+  <rect x="44" y="375" width="210" height="17" rx="3" fill="#e2e8f0"/>
+  <rect x="44" y="375" width="210" height="17" rx="3" fill="#0d7377"/>
+  <text x="262" y="387" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#142628">10/10 spp (10 syn; 2 w/ 2x)</text>
+
+  <text x="44" y="413" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#142628">Holocephali (Chimaera, 1 sp.)</text>
+  <rect x="44" y="419" width="210" height="17" rx="3" fill="#e2e8f0"/>
+  <rect x="44" y="419" width="210" height="17" rx="3" fill="#7c3aed"/>
+  <text x="262" y="431" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#142628">1/1 sp (KI636651.1, 557aa)</text>
+
+  <text x="44" y="457" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#142628">Jawless Outgroups (3 spp.)</text>
+  <rect x="44" y="463" width="210" height="17" rx="3" fill="#e2e8f0"/>
+  <text x="262" y="475" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">0/3 syntenic CD3-PGBD</text>
+
+  <!-- Representative TIR examples -->
+  <rect x="44" y="496" width="392" height="74" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="54" y="513" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#c05621">Sample Non-CAC TIRs (14-Species Key Audit: 100% CAC=False)</text>
+  <text x="54" y="530" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#1e293b">L. erinaceus (16/16) : TTAA-ATCGAAGGTAGACACAAAATGCTG ... 34.6 kb</text>
+  <text x="54" y="545" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#1e293b">P. japonicus (16/16) : CTAA-TTCTTATGTTCTTATGTTTAGCGC ... 47.3 kb</text>
+  <text x="54" y="560" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#1e293b">H. perlo     (14/16) : TTAA-TCTTTAATTCCTGGAGACGCTCGG ... 14.3 kb</text>
+
+  <!-- Panel C: Catalytic DDD + Exc+Int- Motif Comparison -->
+  <rect x="466" y="258" width="464" height="324" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="480" y="280" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">C. Catalytic Triad &amp; Exc+Int- Loop Audit</text>
+  <text x="480" y="297" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Invariant DDD core vs truncated target-capture &amp; C-terminal CRD ZnF</text>
+
+  <rect x="480" y="309" width="436" height="82" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="492" y="326" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1f7a4c">Catalytic DDD Triad (D268 / D346 / D447 + D450)</text>
+  <text x="492" y="343" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.6" fill="#1e293b">T. ni piggyBac : D268 (DEGMV) | D346 (FDRFF) | D447/D450 (GGVDI..SDQ)</text>
+  <text x="492" y="359" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.6" fill="#0d7377">CD3-PGBD (All) : D268 (DNGMV) | D346 (FDRFF) | D447/D450 (GGVDM..SDQ)</text>
+  <text x="492" y="375" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.6" fill="#b91c1c">Shark AutoPGB  : GDY / GHY triad decay (non-functional fossils)</text>
+
+  <rect x="480" y="401" width="436" height="90" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="492" y="418" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#c05621">Target-Capture Loop (Li et al. 2013 / Chen et al. 2020 Exc+Int-)</text>
+  <text x="492" y="435" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#1e293b">T. ni WT (Int+): CRNITCDNWFTSIPLAKNLLQEPYKLTIVGTVRSNKREIPEVLKNS</text>
+  <text x="492" y="450" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#c05621">CD3-PGBD Hper  : ACATVHLNR-----------------------------EEVLNRS</text>
+  <text x="492" y="465" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#c05621">CD3-PGBD Ccar  : ACSTTHLNR-----------------------------KSVLKEI</text>
+  <text x="492" y="481" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">Deletes R372-K375-R376 basic patch; PRIME top shift at codon 335 (q=0.0197)</text>
+
+  <rect x="480" y="499" width="436" height="72" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="492" y="516" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#7c3aed">C-Terminal CRD Zn-Finger (DNA Integration Clamp)</text>
+  <text x="492" y="533" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#1e293b">T. ni (7 Cys) : KRTYCTYCPSKIRRKANASCKKCKKVICREHNIDMCQSCF</text>
+  <text x="492" y="548" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#7c3aed">CD3-PGBD (5C) : CRECS--------------FKCE-CEVPLCRV-RLRPL-QCW</text>
+  <text x="492" y="563" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">Deletes internal basic hairpin (SKIRRKANASCKK) required for target re-integration</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 1.</strong> Pan-chondrichthyan microsynteny, <code>TTAA</code> terminal repeats, and <code>Exc+Int-</code> protein remodeling across 45 assemblies. RefSeq groups sevengill shark <code>CD3-PGBD</code> (<code>XP_067826911.1</code>) under the host <code>CD3</code> gene identifier. White shark also harbors a secondary transposed copy on <code>NC_054486.1</code>.
+            </div>
+        </div>
+
+        <h2>2. Vertical Co-Divergence and Shared-Leader Homogenization</h2>
+        <p>
+            Protein Minimum Description Length reconstruction in <code>BUSHWHACKER --protein</code> resolves one monophyletic <code>CD3-PGBD</code> clade. That clade unites chimaera, batoid, and shark orthologs with <code>1.000</code> branch support. It sits cleanly outside autonomous shark <code>AutoPGB</code> copies, human <code>PGBD1–5</code>, and ciliate <code>TPB1/TPB6</code>. A single domestication event occurred at the chondrichthyan stem roughly 400 million years ago. Zero horizontal transfers followed that split.
+        </p>
+        <p>
+            RefSeq gene grouping initially mixed two 530-aa transposase transcripts into the <code>CD3gd</code> alignment. Those came from sevengill and epaulette sharks. After isolating 27 pure <code>CD3gd</code> coding sequences spanning 200 codons, <code>hyphy3 gard</code> identifies one dominant recombination breakpoint at nucleotides <code>53/54</code> (<code>delta_AICc = 891.14</code>, Kishino-Hasegawa and Shimodaira-Hasegawa <code>p = 0.000</code>). Five out of five <code>BUSHWHACKER</code> MDL shunts map to codons <code>2–17</code> with posterior probabilities of <code>0.999–1.000</code>.
+        </p>
+        <p>
+            In the 18-codon leader partition, paralogs from the same species cluster at near-zero branch length (<code>0.0001</code>). Downstream of nucleotide 54, however, the topology flips. Excised <code>Gene 1</code>, excised <code>Gene 2</code>, and retained <code>Gene 3</code> sort into separate cross-order clades. Shared-leader splicing and local gene conversion homogenize only the signal-peptide exon. Meanwhile, the extracellular and signaling domains evolve independently.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580">
+  <rect width="960" height="580" fill="#f7f9f8" rx="10"/>
+  <rect x="14" y="14" width="932" height="552" fill="#ffffff" stroke="#d5e0de" stroke-width="1.5" rx="8"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142628">Figure 2. ~400-Myr Vertical Residency &amp; Shared-Leader Concerted Evolution (BUSHWHACKER + GARD)</text>
+  <text x="32" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4f6668">Protein MDL phylogeny proves single chimaera-shark-skate origin; GARD &amp; BUSHWHACKER shunts localize homogenization to nt 1–54 (leader exon)</text>
+
+  <!-- Panel A: BUSHWHACKER protein Phylogeny -->
+  <rect x="30" y="78" width="440" height="474" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="99" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">A. BUSHWHACKER --protein Phylogeny (pgbd_family_all)</text>
+  <text x="44" y="117" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Monophyletic CD3-PGBD clade distinct from AutoPGB &amp; PGBD1–5</text>
+
+  <!-- Cladogram lines -->
+  <line x1="56" y1="240" x2="86" y2="240" stroke="#475569" stroke-width="2"/>
+  <line x1="86" y1="148" x2="86" y2="392" stroke="#475569" stroke-width="2"/>
+
+  <!-- Outgroups top -->
+  <line x1="86" y1="148" x2="150" y2="148" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="150" y1="135" x2="150" y2="164" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="150" y1="135" x2="210" y2="135" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="150" y1="164" x2="210" y2="164" stroke="#94a3b8" stroke-width="2"/>
+  <text x="218" y="139" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">Tetrahymena TPB1 / TPB6 (1.000)</text>
+  <text x="218" y="168" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">Human PGBD1 / PGBD2 / PGBD3 (0.996–1.000)</text>
+
+  <!-- AutoPGB clade -->
+  <line x1="86" y1="210" x2="150" y2="210" stroke="#b91c1c" stroke-width="2"/>
+  <line x1="150" y1="192" x2="150" y2="228" stroke="#b91c1c" stroke-width="2"/>
+  <line x1="150" y1="192" x2="210" y2="192" stroke="#b91c1c" stroke-width="2"/>
+  <line x1="150" y1="228" x2="210" y2="228" stroke="#b91c1c" stroke-width="2"/>
+  <text x="218" y="196" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#991b1b">T. ni piggyBac &amp; Human PGBD4/5</text>
+  <text x="218" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">Autonomous Shark AutoPGB (0.995, GDY/GHY)</text>
+
+  <!-- CD3-PGBD Monophyletic Root -->
+  <line x1="86" y1="392" x2="136" y2="392" stroke="#0d7377" stroke-width="3"/>
+  <circle cx="136" cy="392" r="5" fill="#0d7377"/>
+  <text x="92" y="410" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0d7377">1.000</text>
+  <text x="92" y="423" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#0d7377">(~400M)</text>
+
+  <line x1="136" y1="274" x2="136" y2="498" stroke="#0d7377" stroke-width="2.5"/>
+  <!-- Chimaera -->
+  <line x1="136" y1="274" x2="188" y2="274" stroke="#7c3aed" stroke-width="2.5"/>
+  <rect x="192" y="259" width="266" height="30" rx="4" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="200" y="278" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#4c1d95">Chimaera (C. milii KI636651 + A0A4W3GL10, 1.00)</text>
+
+  <!-- Batoidea -->
+  <line x1="136" y1="336" x2="188" y2="336" stroke="#0d7377" stroke-width="2.5"/>
+  <rect x="192" y="302" width="266" height="68" rx="4" fill="#e6f4f1" stroke="#0d7377"/>
+  <text x="200" y="320" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0d7377">Batoidea (Skates, Rays, Sawfish, Torpedo)</text>
+  <text x="200" y="337" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#142628">Rajiformes (5 spp, 1.00) | Myliobatiformes (3 spp)</text>
+  <text x="200" y="353" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#142628">Pristis zijsron + Torpedo marmorata (1.000)</text>
+
+  <!-- Selachii -->
+  <line x1="136" y1="454" x2="188" y2="454" stroke="#0f766e" stroke-width="2.5"/>
+  <rect x="192" y="384" width="266" height="148" rx="4" fill="#ecfdf5" stroke="#0f766e"/>
+  <text x="200" y="402" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#065f46">Selachii (Sharks — 8 Orders, 0.956–1.000)</text>
+  <text x="200" y="422" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#142628">Hexanchiformes: H. perlo Hap1/Hap2 (1.000)</text>
+  <text x="200" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#142628">Heterodontiformes: H. francisci (1.000)</text>
+  <text x="200" y="458" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#142628">Squalomorphii: Squalus, Somniosus, Squatina,</text>
+  <text x="210" y="473" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#142628">Pristiophorus, Echinorhinus (0.943–1.000)</text>
+  <text x="200" y="493" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#142628">Galeomorphii: Carcharhiniformes, Lamniformes,</text>
+  <text x="210" y="508" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#142628">Orectolobiformes (1.000)</text>
+  <text x="200" y="525" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#0d7377">0 horizontal transfers since gnathostome split</text>
+
+  <!-- Panel B: GARD Breakpoint & BUSHWHACKER Shunts -->
+  <rect x="486" y="78" width="444" height="474" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="500" y="99" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">B. Shared-Leader Gene Conversion / Exon Sharing (cd3gd_pure)</text>
+  <text x="500" y="117" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">27 pure CD3gd CDS (200 codons / 600 nt; PGBD_CD3 contaminants removed)</text>
+
+  <!-- GARD AICc / Breakpoint chart -->
+  <rect x="500" y="130" width="416" height="175" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="514" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#142628">GARD Single-Breakpoint Scan (701 models; KH/SH p = 0.000)</text>
+
+  <!-- CDS bar -->
+  <rect x="518" y="168" width="38" height="24" rx="3" fill="#0d7377"/>
+  <rect x="556" y="168" width="210" height="24" rx="3" fill="#d97706"/>
+  <rect x="766" y="168" width="60" height="24" rx="3" fill="#64748b"/>
+  <rect x="826" y="168" width="76" height="24" rx="3" fill="#1f7a4c"/>
+  <text x="537" y="184" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">L (18c)</text>
+  <text x="661" y="184" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">Ig Ectodomain (19–128c)</text>
+  <text x="796" y="184" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">TM</text>
+  <text x="864" y="184" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">ITAM Tail</text>
+
+  <!-- Breakpoint spike -->
+  <line x1="556" y1="158" x2="556" y2="285" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="4,2"/>
+  <circle cx="556" cy="212" r="5" fill="#b91c1c"/>
+  <text x="564" y="216" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#b91c1c">GARD Breakpoint nt 53/54 (codon 18)</text>
+  <text x="564" y="233" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.4" fill="#142628">delta_AICc = 891.14 (13,435.94 -&gt; 12,544.80)</text>
+  <text x="564" y="248" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#142628">Topo dAICc = 872.11 | dLL_L = 437.9 | dLL_R = 1,977.2</text>
+
+  <!-- BUSHWHACKER shunts -->
+  <rect x="518" y="264" width="38" height="10" rx="2" fill="#7c3aed"/>
+  <text x="564" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#7c3aed">5/5 BUSHWHACKER MDL Shunts map to codons 2–17 (post. 0.999–1.0)</text>
+
+  <!-- Bottom comparison: Partition 0 vs Partition 1 topologies -->
+  <rect x="500" y="316" width="202" height="222" rx="5" fill="#ffffff" stroke="#0d7377" stroke-width="1.5"/>
+  <text x="510" y="335" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0d7377">Partition 0 (nt 1–54: Leader)</text>
+  <text x="510" y="351" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">Clusters BY SPECIES (bl = 0.0001)</text>
+  <text x="512" y="376" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#142628">|-- Hper (G1, G2, G3): 0.0001</text>
+  <text x="512" y="396" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#142628">|-- Cmax (G1, G2, G3): 0.0001</text>
+  <text x="512" y="416" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#142628">|-- Hoce (G1, G2, G3): 0.0001</text>
+  <text x="512" y="436" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#142628">|-- Leri (G1, G2, G3): 0.0001</text>
+  <text x="512" y="456" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#142628">|-- Stig (G1, G2, G3): 0.0001</text>
+  <text x="512" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#7c3aed">MDL Net Gain: 6.7–24.2 nats</text>
+  <text x="512" y="504" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">Shared leader exon splicing</text>
+  <text x="512" y="519" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">+ local gene conversion</text>
+
+  <rect x="714" y="316" width="202" height="222" rx="5" fill="#ffffff" stroke="#c05621" stroke-width="1.5"/>
+  <text x="724" y="335" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#c05621">Partition 1 (nt 55–600: Body)</text>
+  <text x="724" y="351" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">Clusters BY PARALOG CLADE</text>
+  <rect x="724" y="366" width="182" height="44" rx="4" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="732" y="382" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#c05621">Excised G1 Clade</text>
+  <text x="732" y="398" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#475569">Hper, Pjap, Smic, Cmax, Leri, Stig</text>
+  <rect x="724" y="420" width="182" height="44" rx="4" fill="#fef3c7" stroke="#fde68a"/>
+  <text x="732" y="436" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">Excised G2 Clade</text>
+  <text x="732" y="452" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#475569">Hper, Pjap, Cmax, Leri, Hoce, Stig</text>
+  <rect x="724" y="474" width="182" height="44" rx="4" fill="#ecfdf5" stroke="#bbf7d0"/>
+  <text x="732" y="490" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1f7a4c">Retained G3 Clade</text>
+  <text x="732" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#475569">Hper, Pjap, Scan, Cmax, Hoce</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 2.</strong> <code>BUSHWHACKER --protein</code> vertical phylogeny of <code>CD3-PGBD</code> (Panel A) paired with <code>GARD</code> breakpoint scanning and <code>BUSHWHACKER</code> MDL shunts across 27 clean <code>CD3gd</code> sequences (Panel B).
+            </div>
+        </div>
+
+        <h2>3. Selection Lock on the Enzyme and Signaling Non-Redundancy</h2>
+        <p>
+            <code>HyPhy 3</code> Wave-2 tests verify purifying domestication across the 43-sequence <code>CD3-PGBD</code> versus <code>AutoPGB</code> alignment. <code>RELAX</code> detects significant selection intensification on <code>CD3-PGBD</code> branches (<code>K = 2.35</code>, <code>LRT = 10.38</code>, <code>p = 0.00128</code>). Across the 37 pure <code>CD3-PGBD</code> orthologs, <code>WALRUS</code> splits the gene into two clear domains. The N-terminal tail (codons <code>1–80</code>) evolves fast (mean <code>omega = 1.137</code>) and hosts <code>MEME</code> adaptive codons <code>33</code>, <code>40</code>, and <code>41</code>. The catalytic core (codons <code>81–567</code>) stays locked under purifying constraint (mean <code>omega = 0.255</code>).
+        </p>
+        <p>
+            Fixed-effects likelihood finds 325 purifying codons versus 7 diversifying sites. <code>BUSTED</code> rejects gene-wide episodic positive selection (<code>p = 0.343</code>). Property-informed modeling in <code>PRIME</code> flags codon <code>335</code> as its top target (omnibus <code>p = 3e-5</code>, <code>q = 0.0197</code>). That codon sits inside the truncated <code>LMEHLEKSGTKACATT</code> target-capture loop. Substitutions there shift volume (<code>+1.38</code>) and sheet propensity (<code>+1.39</code>) while depleting positive charge (<code>pI -0.91</code>).
+        </p>
+        <p>
+            Clean <code>CD3gd</code> paralogs show positive selection (<code>WALRUS p = 9.74e-7</code>; <code>BUSTED p = 0.034</code>). Their cytoplasmic tails stay conserved and non-redundant across four tested orders. Excised <code>Gene 1</code> carries a dileucine endocytosis motif (<code>DKQSLV</code>) and a canonical <code>YQDL...YSEL</code> ITAM. Excised <code>Gene 2</code> pairs <code>DRQALV</code> with an atypical <code>IYSG</code> or <code>VYTGI</code> motif. Retained <code>Gene 3</code> swaps in <code>DRHPLM</code>, <code>VYSHL</code>, and a poly-basic <code>KRRR</code> tail.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#f7f9f8" rx="10"/>
+  <rect x="14" y="14" width="932" height="572" fill="#ffffff" stroke="#d5e0de" stroke-width="1.5" rx="8"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142628">Figure 3. HyPhy 3 Wave-2 Selection Audit: Excision-Only Domestication &amp; CD3gd ITAM Divergence</text>
+  <text x="32" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4f6668">RELAX confirms intensified selection (K=2.35, p=0.00128) on CD3-PGBD; PRIME flags codon 335 in the target-capture loop</text>
+
+  <!-- Panel A: CD3-PGBD Selection Profile -->
+  <rect x="30" y="78" width="900" height="236" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="99" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">A. CD3-PGBD Domain Selection Regime (WALRUS + RELAX + FEL + MEME + PRIME across 567–569 codons)</text>
+
+  <!-- Domain Track -->
+  <rect x="52" y="122" width="120" height="32" rx="4" fill="#c05621"/>
+  <text x="112" y="137" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">N-Term IDR (1–80)</text>
+  <text x="112" y="150" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#ffedd5">omega = 1.137</text>
+
+  <rect x="174" y="122" width="730" height="32" rx="4" fill="#0d7377"/>
+  <text x="539" y="137" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">WALRUS Purifying Core (Codons 81–567): mean omega = 0.2554 | FEL 325 purifying vs 7 diversifying | BUSTED p = 0.343 (NS)</text>
+  <text x="539" y="150" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#ccfbf1">RELAX (CD3-PGBD vs AutoPGB, 43 seqs): K = 2.347, LRT = 10.38, p = 0.00128 (Intensified Purifying Lock)</text>
+
+  <!-- Site Pins -->
+  <line x1="102" y1="154" x2="102" y2="176" stroke="#c05621" stroke-width="2"/>
+  <circle cx="102" cy="176" r="4" fill="#c05621"/>
+  <text x="52" y="192" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#c05621">MEME c.33,40,41 (p=0.0015–0.023)</text>
+
+  <line x1="406" y1="154" x2="406" y2="176" stroke="#1f7a4c" stroke-width="2"/>
+  <circle cx="406" cy="176" r="4" fill="#1f7a4c"/>
+  <text x="406" y="192" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1f7a4c">D268 / c.277 (PRIME q=0.097)</text>
+
+  <line x1="600" y1="154" x2="600" y2="176" stroke="#7c3aed" stroke-width="2.5"/>
+  <circle cx="600" cy="176" r="5" fill="#7c3aed"/>
+  <text x="600" y="192" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#7c3aed">D346 + c.335 (PRIME p=3e-5, q=0.0197)</text>
+
+  <line x1="785" y1="154" x2="785" y2="176" stroke="#1f7a4c" stroke-width="2"/>
+  <circle cx="785" cy="176" r="4" fill="#1f7a4c"/>
+  <text x="785" y="192" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1f7a4c">D447 / D450 + CRD</text>
+
+  <!-- 4 KPI Cards inside Panel A -->
+  <rect x="52" y="212" width="198" height="86" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="64" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0d7377">RELAX Intensification</text>
+  <text x="64" y="256" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#142628">K = 2.35</text>
+  <text x="64" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">p = 0.00128 vs AutoPGB</text>
+  <text x="64" y="289" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">Prevents pseudogenization</text>
+
+  <rect x="266" y="212" width="206" height="86" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="278" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#7c3aed">S-PRIME Target Loop Shift</text>
+  <text x="278" y="256" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#142628">c.335 (q=0.02)</text>
+  <text x="278" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">LMEHLEKSGTKACATT loop</text>
+  <text x="278" y="289" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">Vol +1.38 | Sheet +1.39 | pI -0.91</text>
+
+  <rect x="488" y="212" width="202" height="86" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="500" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1f7a4c">Global Constraint (FEL)</text>
+  <text x="500" y="256" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#142628">omega = 0.184</text>
+  <text x="500" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">325/567 purifying (q&lt;0.1)</text>
+  <text x="500" y="289" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">38 strictly invariant AAs</text>
+
+  <rect x="706" y="212" width="198" height="86" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="718" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#c05621">Gene-Wide Positive (BUSTED)</text>
+  <text x="718" y="256" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#142628">p = 0.343 (NS)</text>
+  <text x="718" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">vs AutoPGB p = 0.448 (NS)</text>
+  <text x="718" y="289" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">No episodic burst on CD3-PGBD</text>
+
+  <!-- Panel B: CD3gd Paralog Functional Non-Redundancy -->
+  <rect x="30" y="330" width="900" height="240" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="352" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">B. CD3gd Paralog Non-Redundancy: Endocytosis + ITAM Architecture Across 4 Chondrichthyan Orders</text>
+  <text x="44" y="370" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">cd3gd_pure (27 seqs, 200 codons): WALRUS GWS p = 9.74e-7, BUSTED p = 0.034 (FG vs BG), MEME c.148/150 (TM/ITAM boundary)</text>
+
+  <!-- 3 Paralog rows -->
+  <rect x="44" y="384" width="872" height="54" rx="5" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="58" y="405" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#c05621">Gene 1 (Excised)</text>
+  <text x="58" y="423" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#7c2d12">Hper, Pjap, Cmax, Leri</text>
+  <text x="235" y="405" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e293b">DKQSLV / DEQHLV ... HNDLYQDLGKRRASCEYSELAPRLKI</text>
+  <text x="235" y="425" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">Canonical dileucine endocytosis motif (DKQSLV) + strict YxxL ITAM (YQDL...YSEL) + hydrophobic tail</text>
+
+  <rect x="44" y="446" width="872" height="54" rx="5" fill="#fefce8" stroke="#fde047"/>
+  <text x="58" y="467" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">Gene 2 (Excised)</text>
+  <text x="58" y="485" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#713f12">Hper, Pjap, Cmax, Leri</text>
+  <text x="235" y="467" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e293b">DRQALV / DRQMLV ... ATSKIYSGIKQSDRQEYSELEPRRKK</text>
+  <text x="235" y="487" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">Atypical proximal YxxG/I motif (IYSG / VYTGI / ALYSG) paired with distal YSEL + basic RRKK tail</text>
+
+  <rect x="44" y="508" width="872" height="54" rx="5" fill="#ecfdf5" stroke="#86efac"/>
+  <text x="58" y="529" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1f7a4c">Gene 3 (Retained)</text>
+  <text x="58" y="547" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#14532d">Hper, Pjap, Cmax, Scan</text>
+  <text x="235" y="529" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1e293b">DRHPLM / DKHPLM ... NEGVYSHLNNDTKSTYSELGKKRRR</text>
+  <text x="235" y="549" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">Replaces canonical DxxL with HPLM + YSHL + conserved poly-Arg/Lys (RRR / KRRR) signaling tail</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 3.</strong> <code>HyPhy 3</code> Wave-2 selection domains across <code>CD3-PGBD</code> (Panel A) and conserved signaling-motif differentiation among excised <code>Gene 1/2</code> and retained <code>Gene 3</code> paralogs (Panel B).
+            </div>
+        </div>
+
+        <h2>4. Lymphoid Transcription, Haplotype Inversion, and 453.7 GB HiFi Audit</h2>
+        <p>
+            Deduplicating the 145-target <code>Focaloop v0.5.4</code> panel removed duplicate-target multi-mapping ties. That step recovered 1,003 nonzero unique-sense expression measurements across 26 Logan runs. Logan unitig streaming cut transfer size 12.6-fold, reading <code>24.87 GB</code> instead of <code>313.63 GB</code> of raw FASTQ. All outputs pack into a <code>126.1 KB</code> state archive. Zero-byte follow-up queries run in 1.72–3.70 seconds with network sockets disabled.
+        </p>
+        <p>
+            Expression data confirm lymphoid enrichment of <code>CD3-PGBD</code> and its spliced neighbors. Nurse shark thymus expresses the <code>SQUINT</code>-recovered <code>Gcir_CD3_PGBD</code> target at <code>992.6</code> counts alongside <code>RAG1/2</code> and <code>ZAP70</code>. In sevengill shark, locus-resident <code>CD3-PGBD</code> (<code>XP_067826911.1</code>) hits <code>550.4</code> in spleen versus <code>8.5–48.1</code> in gills, heart, muscle, and ovary. An unlinked <code>NC_090333.1</code> <code>PGBD</code> copy shows the reverse profile (<code>4.4</code> spleen vs <code>192.8</code> heart). Direct 31-mer probes in C confirm spleen enrichment of shared-leader splicing to <code>Gene 3</code> (<code>1,800.0</code> vs <code>4.2</code> in muscle) and <code>Gene 1</code> (<code>550.0</code> vs <code>0.0</code>).
+        </p>
+        <p>
+            To test somatic DNA loss, 21 single-copy SNVs distinguishing sevengill shark Haplotypes A and B were counted in RNA and Hi-C DNA. In <code>93.02 GB</code> of Hi-C reads (<code>SRR28576692</code>), genomic DNA shows balanced <code>1:1</code> diploid parity at <code>BUD13</code> (<code>65:88</code>) and <code>Gene 3</code> (<code>145:139</code>). Yet spleen RNA is skewed <code>175.6:1</code> toward Haplotype B at <code>Gene 3</code> (<code>6,375.9</code> vs <code>36.3</code>). Milder Haplotype-B dominance also appears across all six non-lymphoid tissues.
+        </p>
+        <p>
+            Single-copy PacBio auditing across 13 full AWS S3 runs (<code>37,048,018</code> reads, <code>453.66 GB</code>) resolves that paradox. Filtering out <code>47.5%–77.7%</code> dispersed repeat 21-mers isolates 579 authentic <code>CD3</code> locus reads across four species. Those include 40 internal and 38 spanning reads, with zero de novo somatic <code>TTAA</code> excision scars. Two <code>37.53 kb</code> jump reads in sevengill shark actually match a germline inversion on Haplotype B (<code>CM079308.1:159,331..159,399</code>). That inversion flips the <code>G1–PGBD–G2</code> block and moves the upstream promoter region <code>68 bp</code> from <code>Gene 3</code>.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620">
+  <rect width="960" height="620" fill="#f7f9f8" rx="10"/>
+  <rect x="14" y="14" width="932" height="592" fill="#ffffff" stroke="#d5e0de" stroke-width="1.5" rx="8"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142628">Figure 4. Focaloop Lymphoid Expression, Haplotype-B Inversion Paradox &amp; 453.7-GB HiFi Audit</text>
+  <text x="32" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4f6668">Focaloop v0.5.4 (12.6x Logan wire reduction, 126.1 KB archive), 93-GB Hi-C DNA parity, and 37.05M single-copy PacBio reads</text>
+
+  <!-- Panel A: Focaloop Tissue Expression -->
+  <rect x="30" y="78" width="452" height="270" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="99" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">A. Lymphoid Peak of CD3-PGBD vs Unlinked PGBD</text>
+  <text x="44" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#475569">Focaloop effective counts across H. perlo 7 tissues + G. cirratum thymus</text>
+
+  <!-- Bar chart for H. perlo CD3-PGBD (XP_067826911) vs Gcir thymus -->
+  <text x="46" y="144" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0d7377">Gcir Thymus (SRR652971)</text>
+  <rect x="200" y="133" width="210" height="14" rx="3" fill="#0d7377"/>
+  <text x="416" y="144" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0d7377">992.6</text>
+
+  <text x="46" y="168" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#7c3aed">Hper Spleen (CD3-PGBD)</text>
+  <rect x="200" y="157" width="116" height="14" rx="3" fill="#7c3aed"/>
+  <text x="322" y="168" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#7c3aed">550.4 (11.8x–64.8x)</text>
+
+  <text x="46" y="191" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#142628">Hper Kidney (lymphoid)</text>
+  <rect x="200" y="180" width="28" height="14" rx="3" fill="#6366f1"/>
+  <text x="234" y="191" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#475569">134.0</text>
+
+  <text x="46" y="214" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#142628">Hper Liver / Ovary / Heart</text>
+  <rect x="200" y="203" width="16" height="14" rx="3" fill="#94a3b8"/>
+  <text x="222" y="214" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#475569">46.5–74.0 (Gills 8.5, Muscle 41.2)</text>
+
+  <!-- Contrast: Unlinked PGBD + Splice junctions -->
+  <rect x="44" y="226" width="424" height="114" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="56" y="244" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#c05621">Inverse Control: Unlinked NC_090333.1 PGBD (XP_067845828)</text>
+  <text x="56" y="260" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#142628">Spleen: 4.4 vs Heart: 192.8 (43.8x higher in non-lymphoid heart!)</text>
+  <text x="56" y="280" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0d7377">H. perlo Shared-Leader Splice Junctions (C kmer_fast, Spleen)</text>
+  <text x="56" y="296" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#142628">L-&gt;G3 (XM_067970816): 1,800.0 Spleen vs 4.2 Muscle (428x!)</text>
+  <text x="56" y="311" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#142628">L-&gt;G1 (XM_067970813):   550.0 Spleen vs 0.0 Muscle</text>
+  <text x="56" y="326" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#7c3aed">L-&gt;PGBD (XM_067970812):  37.2 Spleen ONLY (0 in all 6 others)</text>
+
+  <!-- Panel B: Haplotype-B Inversion Paradox -->
+  <rect x="498" y="78" width="432" height="270" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="512" y="99" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#7c3aed">B. H. perlo HapA vs HapB Inversion Paradox Resolved</text>
+  <text x="512" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#475569">21 dual-unique SNVs: 1:1 Hi-C genomic DNA vs 175.6:1 RNA skew</text>
+
+  <!-- HapA vs HapB structural schematic -->
+  <rect x="512" y="128" width="404" height="92" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="522" y="146" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#0d7377">HapA (NC_090357): G3(650k)--[37.6kb G2/PGBD/G1]--L(716k)-BUD13</text>
+  <text x="522" y="164" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#c05621">HapB (CM079308): G3(160k-)-[68bp]-inv[L..G1..PGBD..G2]-BUD13</text>
+  <text x="522" y="185" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#142628">Germline inversion at CM079308:159,331..159,399 places HapA:715,122</text>
+  <text x="522" y="200" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#142628">adjacent (68 bp) to HapA:677,518, mimicking a 37.53-kb excision on HapA!</text>
+
+  <!-- DNA vs RNA parity bars -->
+  <rect x="512" y="226" width="404" height="114" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="522" y="246" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#142628">Gene 3 (XM_067970816) Dual-Unique Allele Ratio (HapA vs HapB)</text>
+
+  <text x="522" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0d7377">Hi-C DNA (93.02 GB)</text>
+  <rect x="640" y="258" width="68" height="14" rx="2" fill="#0d7377"/>
+  <rect x="710" y="258" width="65" height="14" rx="2" fill="#c05621"/>
+  <text x="782" y="269" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#142628">145 : 139 (1.04:1)</text>
+
+  <text x="522" y="295" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#7c3aed">Spleen RNA (Logan)</text>
+  <rect x="640" y="284" width="3" height="14" rx="1" fill="#0d7377"/>
+  <rect x="645" y="284" width="130" height="14" rx="2" fill="#c05621"/>
+  <text x="782" y="295" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#c05621">36.3 : 6,375.9</text>
+
+  <text x="522" y="321" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">All 7 tissues skew HapB (Liver 8:687, Ovary 0:196, Heart 0:179) = cis-eQTL</text>
+
+  <!-- Panel C: 453.66 GB HiFi Table -->
+  <rect x="30" y="362" width="900" height="230" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="384" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">C. Genome-Wide Single-Copy PacBio HiFi Audit (13 Full AWS S3 Runs: 37,048,018 Reads / 453.66 GB)</text>
+  <text x="44" y="401" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Repeat 21-mer removal eliminates ~48–78% TE noise, leaving 579 single-copy CD3 locus reads &amp; 0 de novo TTAA somatic scars</text>
+
+  <!-- Table Header -->
+  <rect x="44" y="414" width="872" height="26" rx="4" fill="#e2ece9"/>
+  <text x="54" y="431" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#142628">Species (Runs)</text>
+  <text x="242" y="431" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#142628">Reads / GB</text>
+  <text x="366" y="431" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#142628">Single-Copy 21m</text>
+  <text x="488" y="431" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#142628">Locus / Int / Span</text>
+  <text x="630" y="431" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#142628">De Novo TTAA Scars</text>
+  <text x="772" y="431" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#142628">Jump Audit</text>
+
+  <!-- Row 1 -->
+  <rect x="44" y="444" width="872" height="32" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="54" y="464" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#142628">H. perlo (6 VGP runs)</text>
+  <text x="242" y="464" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#142628">10.08M / 173.7 GB</text>
+  <text x="366" y="464" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#142628">2,454 / 4,675</text>
+  <text x="488" y="464" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#0d7377">212 / 22 / 26</text>
+  <text x="630" y="464" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">0 somatic scars</text>
+  <text x="772" y="464" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">2 HapB germline inv.</text>
+
+  <!-- Row 2 -->
+  <rect x="44" y="479" width="872" height="32" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="54" y="499" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#142628">P. japonicus (3 VGP runs)</text>
+  <text x="242" y="499" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#142628">10.54M /  91.7 GB</text>
+  <text x="366" y="499" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#142628">2,195 / 5,093</text>
+  <text x="488" y="499" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#0d7377"> 91 / 11 /  7</text>
+  <text x="630" y="499" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">0 somatic scars</text>
+  <text x="772" y="499" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">0 jumps</text>
+
+  <!-- Row 3 -->
+  <rect x="44" y="514" width="872" height="32" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="54" y="534" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#142628">C. carcharias (2 VGP runs)</text>
+  <text x="242" y="534" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#142628">12.92M / 132.6 GB</text>
+  <text x="366" y="534" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#142628">3,027 / 5,188</text>
+  <text x="488" y="534" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#0d7377">202 /  7 /  3</text>
+  <text x="630" y="534" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">0 somatic scars</text>
+  <text x="772" y="534" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">0 jumps</text>
+
+  <!-- Row 4 -->
+  <rect x="44" y="549" width="872" height="32" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="54" y="569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#142628">L. ocellata (2 VGP runs)</text>
+  <text x="242" y="569" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#142628"> 3.51M /  55.7 GB</text>
+  <text x="366" y="569" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#142628">1,171 / 5,259</text>
+  <text x="488" y="569" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#0d7377"> 74 /  0 /  2</text>
+  <text x="630" y="569" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">0 somatic scars</text>
+  <text x="772" y="569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">1 collinear syn=2</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 4.</strong> Multi-omic audit of <code>Focaloop</code> lymphoid enrichment (Panel A), resolution of the sevengill shark Haplotype-B inversion and cis-eQTL skew (Panel B), and the 453.66 GB single-copy PacBio HiFi screen (Panel C).
+            </div>
+        </div>
+
+        <h2>5. EvoMeter Assessment and Triaged Wet-Lab Budget</h2>
+        <p>
+            On the EvoMeter rubric, Conjecture #52 scores <code>21 / 25</code> overall. Historical depth (<code>H = 4/5</code>), integration (<code>I = 5/5</code>), novelty (<code>N = 4/5</code>), and testability (<code>T = 5/5</code>) remain high. <code>CD3-PGBD</code> is clearly a conserved, thymus-expressed, excision-primed enzyme. Direct somatic scar evidence drops to <code>D = 3/5</code>. Unfractionated VGP blood mostly samples nucleated erythrocytes and reveals germline structural variation rather than active excision.
+        </p>
+
+        <div class="evometer-grid">
+            <div class="evo-cell"><div class="evo-letter">H</div><div class="evo-score">4 / 5</div><div class="sub-note">400 Myr · K=2.35</div></div>
+            <div class="evo-cell"><div class="evo-letter">I</div><div class="evo-score">5 / 5</div><div class="sub-note">Synteny+HyPhy+RNA</div></div>
+            <div class="evo-cell"><div class="evo-letter">N</div><div class="evo-score">4 / 5</div><div class="sub-note">Exc+Int- CD3 role</div></div>
+            <div class="evo-cell"><div class="evo-letter">T</div><div class="evo-score">5 / 5</div><div class="sub-note">3-Gate $12.6k test</div></div>
+            <div class="evo-cell"><div class="evo-letter">D</div><div class="evo-score">3 / 5</div><div class="sub-note">0 scars in bulk HiFi</div></div>
+        </div>
+
+        <p>
+            A naive screen would cost <code>$98,400</code> over 12–15 months. That includes shark BAC transgenics (<code>$42,000</code>), blind multi-tissue single-cell long-read DNA (<code>$40,800</code>), and extra bulk Hi-C/RNA (<code>$15,600</code>). Comparative-genomics triage cuts direct cost to <code>$12,590</code> over 6–8 weeks, saving <code>$85,810</code> (<code>87.2%</code>). Gate 1 runs digital PCR across <code>TTAA</code> scars in FACS-sorted <code>Ig+/TCR+</code> thymocytes and splenocytes. Gate 2 then tests purified <code>CD3-PGBD</code> cleavage versus integration in vitro.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect width="960" height="440" fill="#f7f9f8" rx="10"/>
+  <rect x="14" y="14" width="932" height="412" fill="#ffffff" stroke="#d5e0de" stroke-width="1.5" rx="8"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142628">Figure 5. U.S. Academic/CRO Wet-Lab Validation Triage Budget ($98.4k Naive vs $12.6k Focused)</text>
+  <text x="32" y="62" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4f6668">Computational triage avoids unfocused bulk scDNA-seq and shark transgenics, saving $85,810 (87.2%) before bench testing</text>
+
+  <!-- Left: Cost Bars -->
+  <rect x="30" y="78" width="440" height="332" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="100" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#142628">Direct-Cost Comparison (USD, 2026 U.S. Core Rates)</text>
+
+  <!-- Naive bar -->
+  <text x="48" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">Naive Shotgun / Transgenic Path — $98,400 (12–15 mo)</text>
+  <rect x="48" y="142" width="166" height="38" fill="#dc2626"/>
+  <rect x="214" y="142" width="162" height="38" fill="#ef4444"/>
+  <rect x="376" y="142" width="62" height="38" fill="#f87171"/>
+  <text x="131" y="165" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">BAC/Transg. $42k</text>
+  <text x="295" y="165" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">Bulk scDNA $40.8k</text>
+  <text x="407" y="165" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">$15.6k</text>
+
+  <!-- Focused bar -->
+  <text x="48" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d7377">Focused Comparative-Genomics Triage — $12,590 (6–8 wk)</text>
+  <rect x="48" y="228" width="27" height="38" fill="#0d7377"/>
+  <rect x="75" y="228" width="18" height="38" fill="#14b8a6"/>
+  <rect x="93" y="228" width="6" height="38" fill="#5eead4"/>
+  <text x="112" y="251" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d7377">$12,590 total (87.2% saved)</text>
+
+  <!-- Savings Callout -->
+  <rect x="48" y="294" width="398" height="98" rx="6" fill="#ecfdf5" stroke="#1f7a4c" stroke-width="1.5"/>
+  <text x="64" y="320" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f7a4c">Net Direct Savings: $85,810 (87.2% Reduction)</text>
+  <text x="64" y="341" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#142628">• Eliminates redundant multi-tissue Hi-C &amp; short-read RNA ($15.6k)</text>
+  <text x="64" y="359" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#142628">• Replaces $40.8k blind bulk scDNA-seq with sorted TCR+ ddPCR</text>
+  <text x="64" y="377" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#142628">• Replaces $42.0k shark BAC transgenics with in vitro Exc/Int trap</text>
+
+  <!-- Right: 3-Gate Protocol -->
+  <rect x="486" y="78" width="444" height="332" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="500" y="100" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">Three-Gate Decision Protocol ($12,590 Total)</text>
+
+  <rect x="500" y="114" width="416" height="88" rx="5" fill="#ffffff" stroke="#0d7377" stroke-width="1.5"/>
+  <text x="514" y="134" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0d7377">Gate 1: Sorted Thymocyte / Splenocyte ddPCR ($6,640 | 3 wk)</text>
+  <text x="514" y="152" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#142628">FACS/lectin enrichment of Ig+/TCR+ lymphocytes vs muscle/RBC controls</text>
+  <text x="514" y="168" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#142628">Quantify TTAA scar vs intact CD3-PGBD vs Gene3/BUD13 (12 fractions)</text>
+  <text x="514" y="185" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#c05621">Stop/Pivot: If scar &lt;0.01% in TCR+ cells, test HapA/B cis-epigenetics instead</text>
+
+  <rect x="500" y="212" width="416" height="90" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="514" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed">Gate 2: In Vitro CD3-PGBD Exc+ vs Int- Assay ($4,350 | 4 wk)</text>
+  <text x="514" y="250" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#142628">H. perlo WT vs D268A/D346A mutant vs T. ni R372-K375-R376 loop swap</text>
+  <text x="514" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#142628">Split-GFP/KanR excision readout paired with puromycin integration trap</text>
+  <text x="514" y="283" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f7a4c">Tests exact Module 1/3 prediction: Excision active, integration disabled</text>
+
+  <rect x="500" y="312" width="416" height="82" rx="5" fill="#ffffff" stroke="#1f7a4c" stroke-width="1.5"/>
+  <text x="514" y="332" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1f7a4c">Gate 3: Phased ONT Long-Read Breakpoint Amplicons ($1,600 | 2 wk)</text>
+  <text x="514" y="350" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#142628">Single multiplexed MinION run across 14–47 kb HapA vs HapB amplicons</text>
+  <text x="514" y="366" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#142628">Confirms precise TTAA scar symmetry &amp; rules out germline structural mosaicism</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 5.</strong> United States academic and CRO wet-lab validation budget comparing a naive <code>$98,400</code> screen against a focused three-gate <code>$12,590</code> triage plan (<code>87.2%</code> direct savings).
+            </div>
+        </div>
+
+        <div class="hypothesis-card">
+            <h4>Surfacer Notes: Pure In-House Stack Engineering Gaps Caught</h4>
+            <p>
+                <strong>SQUINT v0.2.2 &amp; RefSeq GFF3:</strong> Indexing protein FASTA with <code>--mode protein</code> yields zero nucleotide seed keys under <code>--mode hybrid</code>. Scans of raw genomes require codon-aligned CDS baits instead. In RefSeq GFF3, antisense <code>CD3-PGBD</code> transcripts (<code>XM_067970810.1</code>) share the host <code>CD3gd</code> gene identifier and must be length-filtered before paralog modeling.
+            </p>
+            <p>
+                <strong>Focaloop v0.5.4 &amp; HyPhy 3 Schema:</strong> Identical CDS targets under two identifiers cause duplicate-target <code>MAPQ=0</code> ties that zero <code>unique_sense</code> until deduplicated. Modern <code>HyPhy 3</code> outputs store site results in columnar dictionaries with <code>omnibus_p_value</code> rather than flat row arrays.
+            </p>
+            <p>
+                <strong>SRA Streaming &amp; Repeat-Induced Split Artifacts:</strong> ENA HTTP throttles concurrent bulk streams. AWS S3 Open Data sustains <code>~53 MB/s</code> per stream into NVMe <code>fasterq-dump</code> and 2-bit C <code>kmer_fast</code>. Window-local 21-mer uniqueness retained up to <code>77.7%</code> dispersed LINE/SINE repeats. Enforcing genome-wide single-copy (<code>count == 1</code>) filtering and haplotype coordinate checks eliminated every false jump.
+            </p>
+        </div>
+
+        <h2>6. Interactive Audit Tables</h2>
+        <h3>Table 1. Pan-Chondrichthyan 45-Assembly Microsynteny &amp; Copy-Number Audit</h3>
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterAssm('all', this)">All Assemblies (45)</button>
+            <button class="filter-btn" onclick="filterAssm('syntenic', this)">Syntenic CD3-PGBD (37)</button>
+            <button class="filter-btn" onclick="filterAssm('transposed', this)">Unplaced / Transposed Only (3)</button>
+            <button class="filter-btn" onclick="filterAssm('outgroup', this)">Outgroups / Missing Hap2 (5)</button>
+        </div>
+        <table class="blog-table" id="assmTable">
+            <thead>
+                <tr>
+                    <th>Accession</th>
+                    <th>Species &amp; Order</th>
+                    <th>CD3-PGBD Status</th>
+                    <th>Genomic Coordinates</th>
+                    <th>Cluster / AutoPGB / PGBD5</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-group="syntenic"><td><code>GCF_965287045.1</code></td><td><em>Carcharhinus amblyrhynchos</em><br><span class="sub-note">Carcharhiniformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NW_027650377.1</code>:86,862–88,428</td><td>2 CD3 / 0 AutoPGB / 5 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_030264375.1</code></td><td><em>Carcharhinus longimanus</em><br><span class="sub-note">Carcharhiniformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>JASCQW010000160.1</code>:38,232,781–38,234,347</td><td>5 CD3 / 1 AutoPGB / 2 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_977071755.1</code></td><td><em>Galeorhinus galeus</em><br><span class="sub-note">Carcharhiniformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>CDRVKG010001481.1</code>:192,139–193,717</td><td>2 CD3 / 0 AutoPGB / 4 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_964213995.1</code></td><td><em>Mustelus asterias</em><br><span class="sub-note">Carcharhiniformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_135827.1</code>:42,648,207–42,649,314</td><td>2 CD3 / 1 AutoPGB / 3 PGBD5</td></tr><tr data-group="transposed"><td><code>GCA_030324005.1</code></td><td><em>Negaprion brevirostris</em><br><span class="sub-note">Carcharhiniformes</span></td><td>Unplaced/Transposed (1x)</td><td><code>JARDVH010003363.1</code>:878–2,120</td><td>3 CD3 / 0 AutoPGB / 3 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_902713615.2</code></td><td><em>Scyliorhinus canicula</em><br><span class="sub-note">Carcharhiniformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_052164.1</code>:105,787,557–105,788,946</td><td>2 CD3 / 0 AutoPGB / 4 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_047496885.1</code></td><td><em>Scyliorhinus torazame</em><br><span class="sub-note">Carcharhiniformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_092727.1</code>:1,472,531–1,474,142</td><td>3 CD3 / 0 AutoPGB / 4 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_024679065.1</code></td><td><em>Sphyrna mokarran</em><br><span class="sub-note">Carcharhiniformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>JAGIQG010000029.1</code>:38,551,106–38,552,675</td><td>2 CD3 / 0 AutoPGB / 4 PGBD5</td></tr><tr data-group="outgroup"><td><code>GCF_018977255.1</code></td><td><em>Callorhinchus milii</em><br><span class="sub-note">Chimaeriformes</span></td><td>Missing in hap2</td><td>—</td><td>1 CD3 / 3 AutoPGB / 0 PGBD5</td></tr><tr data-group="transposed"><td><code>GCA_000165045.2</code></td><td><em>Callorhinchus milii v6.1.3</em><br><span class="sub-note">Chimaeriformes</span></td><td>Unplaced/Transposed (1x)</td><td><code>KI636651.1</code>:7,868–9,539</td><td>1 CD3 / 3 AutoPGB / 0 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_057877045.1</code></td><td><em>Echinorhinus cookei_hap1</em><br><span class="sub-note">Echinorhiniformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>CM174772.1</code>:933,247–934,915</td><td>2 CD3 / 2 AutoPGB / 2 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_057876775.1</code></td><td><em>Echinorhinus cookei_hap2</em><br><span class="sub-note">Echinorhiniformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>JBYQQP010001003.1</code>:45,186–46,854</td><td>2 CD3 / 2 AutoPGB / 2 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_036365525.1</code></td><td><em>Heterodontus francisci hap1</em><br><span class="sub-note">Heterodontiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_090392.1</code>:82,351,163–82,352,828</td><td>2 CD3 / 2 AutoPGB / 1 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_036365495.1</code></td><td><em>Heterodontus francisci hap2</em><br><span class="sub-note">Heterodontiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>CM070983.1</code>:66,367,902–66,369,567</td><td>2 CD3 / 3 AutoPGB / 0 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_035084215.1</code></td><td><em>Heptranchias perlo</em><br><span class="sub-note">Hexanchiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_090357.1</code>:709,646–711,236</td><td>2 CD3 / 1 AutoPGB / 3 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_035084135.2</code></td><td><em>Heptranchias perlo hap2</em><br><span class="sub-note">Hexanchiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>CM079308.1</code>:209,996–211,586</td><td>2 CD3 / 1 AutoPGB / 2 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_055471145.1</code></td><td><em>Carcharias taurus</em><br><span class="sub-note">Lamniformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>CM144525.1</code>:47,428,600–47,430,268</td><td>2 CD3 / 0 AutoPGB / 2 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_017639515.1</code></td><td><em>Carcharodon carcharias</em><br><span class="sub-note">Lamniformes</span></td><td>Syntenic (1x CD3-PGBD) + 1 tr.</td><td><code>NC_054491.1</code>:26,191,251–26,192,919</td><td>2 CD3 / 1 AutoPGB / 4 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_964194155.1</code></td><td><em>Cetorhinus maximus</em><br><span class="sub-note">Lamniformes</span></td><td>Syntenic (1x CD3-PGBD) + 1 tr.</td><td><code>NC_135880.1</code>:227,854,488–227,856,156</td><td>2 CD3 / 1 AutoPGB / 3 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_026770705.1</code></td><td><em>Isurus oxyrinchus</em><br><span class="sub-note">Lamniformes</span></td><td>Syntenic (1x CD3-PGBD) + 1 tr.</td><td><code>JANJGN010000024.1</code>:25,945,697–25,947,365</td><td>2 CD3 / 0 AutoPGB / 2 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_054367945.1</code></td><td><em>Fontitrygon garouaensis</em><br><span class="sub-note">Myliobatiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>CM136002.1</code>:27,014,121–27,015,711</td><td>2 CD3 / 4 AutoPGB / 0 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_048418815.1</code></td><td><em>Hemitrygon akajei</em><br><span class="sub-note">Myliobatiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_133149.1</code>:34,524,301–34,525,891</td><td>2 CD3 / 2 AutoPGB / 1 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_030144855.1</code></td><td><em>Hypanus sabinus hap1</em><br><span class="sub-note">Myliobatiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_082739.1</code>:13,964,735–13,966,325</td><td>2 CD3 / 3 AutoPGB / 0 PGBD5</td></tr><tr data-group="outgroup"><td><code>GCA_030144785.1</code></td><td><em>Hypanus sabinus hap2</em><br><span class="sub-note">Myliobatiformes</span></td><td>Missing in hap2</td><td>—</td><td>1 CD3 / 3 AutoPGB / 0 PGBD5</td></tr><tr data-group="outgroup"><td><code>GCA_035128595.1</code></td><td><em>Eptatretus atami</em><br><span class="sub-note">Myxiniformes</span></td><td>Outgroup (jawless)</td><td>—</td><td>0 CD3 / 1 AutoPGB / 0 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_004010195.1</code></td><td><em>Chiloscyllium plagiosum</em><br><span class="sub-note">Orectolobiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_057744.1</code>:218,113–219,703</td><td>2 CD3 / 0 AutoPGB / 4 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_024137785.1</code></td><td><em>Ginglymostoma cirratum</em><br><span class="sub-note">Orectolobiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>JAHRHZ010000042.1</code>:856,123–857,713</td><td>2 CD3 / 3 AutoPGB / 1 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_020745735.1</code></td><td><em>Hemiscyllium ocellatum</em><br><span class="sub-note">Orectolobiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_083429.1</code>:56,094,088–56,095,678</td><td>2 CD3 / 2 AutoPGB / 3 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_021869965.1</code></td><td><em>Rhincodon typus</em><br><span class="sub-note">Orectolobiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_063363.1</code>:1,472,028–1,473,618</td><td>3 CD3 / 3 AutoPGB / 1 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_030684315.1</code></td><td><em>Stegostoma tigrinum</em><br><span class="sub-note">Orectolobiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_081385.1</code>:528,160–529,750</td><td>2 CD3 / 1 AutoPGB / 3 PGBD5</td></tr><tr data-group="outgroup"><td><code>GCF_015708825.1</code></td><td><em>Lethenteron reissneri</em><br><span class="sub-note">Petromyzontiformes</span></td><td>Outgroup (jawless)</td><td><code>NC_083799.1</code>:10,116,048–10,117,377</td><td>0 CD3 / 3 AutoPGB / 0 PGBD5</td></tr><tr data-group="outgroup"><td><code>GCA_046128765.1</code></td><td><em>Petromyzon marinus</em><br><span class="sub-note">Petromyzontiformes</span></td><td>Outgroup (jawless)</td><td><code>JBIOKW010000103.1</code>:5,535,276–5,538,083</td><td>0 CD3 / 2 AutoPGB / 0 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_044704955.1</code></td><td><em>Pristiophorus japonicus</em><br><span class="sub-note">Pristiophoriformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_091987.1</code>:219,792,947–219,794,615</td><td>2 CD3 / 1 AutoPGB / 5 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_010909765.2</code></td><td><em>Amblyraja radiata</em><br><span class="sub-note">Rajiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_045988.1</code>:12,065,976–12,067,554</td><td>2 CD3 / 3 AutoPGB / 1 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_028641065.1</code></td><td><em>Leucoraja erinaceus</em><br><span class="sub-note">Rajiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_073408.1</code>:11,106,311–11,107,952</td><td>2 CD3 / 3 AutoPGB / 1 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_036785375.1</code></td><td><em>Leucoraja ocellata</em><br><span class="sub-note">Rajiformes</span></td><td>Syntenic (2x CD3-PGBD)</td><td><code>JAWMAR010000034.1</code>:201,796–203,437</td><td>3 CD3 / 6 AutoPGB / 2 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_963514005.1</code></td><td><em>Raja brachyura</em><br><span class="sub-note">Rajiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_137386.1</code>:23,783,075–23,784,743</td><td>2 CD3 / 3 AutoPGB / 1 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_053455715.1</code></td><td><em>Rhinoraja longicauda</em><br><span class="sub-note">Rajiformes</span></td><td>Syntenic (2x CD3-PGBD)</td><td><code>NC_135984.1</code>:13,390,762–13,392,430</td><td>4 CD3 / 2 AutoPGB / 0 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_988281265.1</code></td><td><em>Pristis zijsron</em><br><span class="sub-note">Rhinopristiformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>OZ558765.1</code>:19,174,421–19,176,011</td><td>2 CD3 / 3 AutoPGB / 1 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_051313645.2</code></td><td><em>Centroscyllium fabricii</em><br><span class="sub-note">Squaliformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>JBNRSN020000177.1</code>:417,524–419,189</td><td>3 CD3 / 2 AutoPGB / 3 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCF_052327205.1</code></td><td><em>Somniosus microcephalus</em><br><span class="sub-note">Squaliformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>NC_141012.1</code>:1,334,047–1,335,715</td><td>2 CD3 / 3 AutoPGB / 29 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_030390025.1</code></td><td><em>Squalus acanthias</em><br><span class="sub-note">Squaliformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>CM059445.1</code>:64,197,394–64,199,062</td><td>2 CD3 / 2 AutoPGB / 3 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_050613895.1</code></td><td><em>Squalus suckleyi</em><br><span class="sub-note">Squaliformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>CM115726.1</code>:44,438,339–44,440,007</td><td>2 CD3 / 2 AutoPGB / 3 PGBD5</td></tr><tr data-group="transposed"><td><code>GCA_031763465.1</code></td><td><em>Squatina squatina</em><br><span class="sub-note">Squatiniformes</span></td><td>Unplaced/Transposed (1x)</td><td><code>JARFOE010328478.1</code>:353–1,937</td><td>3 CD3 / 2 AutoPGB / 2 PGBD5</td></tr><tr data-group="syntenic"><td><code>GCA_977017645.1</code></td><td><em>Torpedo marmorata</em><br><span class="sub-note">Torpediniformes</span></td><td>Syntenic (1x CD3-PGBD)</td><td><code>OZ360229.1</code>:100,777,558–100,779,148</td><td>1 CD3 / 3 AutoPGB / 0 PGBD5</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Table 2. Genome-Unique PacBio HiFi (453.66 GB) &amp; Hi-C (93.02 GB) Audit</h3>
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Run ID</th>
+                    <th>Species</th>
+                    <th>Reads</th>
+                    <th>Bases</th>
+                    <th>Locus / Phased Parity</th>
+                    <th>Excision &amp; Scar Resolution</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>SRR28576687</code></td><td><em>Heptranchias perlo</em></td><td>1,751,695</td><td>32.30 Gb</td><td>32 (2 int / 3 span)</td><td>0 scars (1 raw jumps)</td></tr><tr><td><code>SRR28576688</code></td><td><em>Heptranchias perlo</em></td><td>1,432,181</td><td>26.49 Gb</td><td>20 (3 int / 1 span)</td><td>0 scars (0 raw jumps)</td></tr><tr><td><code>SRR28576693</code></td><td><em>Heptranchias perlo</em></td><td>1,397,195</td><td>25.80 Gb</td><td>34 (3 int / 7 span)</td><td>0 scars (1 raw jumps)</td></tr><tr><td><code>SRR28576694</code></td><td><em>Heptranchias perlo</em></td><td>1,710,883</td><td>30.10 Gb</td><td>42 (6 int / 6 span)</td><td>0 scars (1 raw jumps)</td></tr><tr><td><code>SRR28576695</code></td><td><em>Heptranchias perlo</em></td><td>1,458,502</td><td>25.10 Gb</td><td>28 (2 int / 3 span)</td><td>0 scars (0 raw jumps)</td></tr><tr><td><code>SRR28576696</code></td><td><em>Heptranchias perlo</em></td><td>2,331,777</td><td>33.89 Gb</td><td>56 (6 int / 6 span)</td><td>0 scars (0 raw jumps)</td></tr><tr><td><code>SRR31369023</code></td><td><em>Pristiophorus japonicus</em></td><td>5,607,544</td><td>42.31 Gb</td><td>44 (7 int / 4 span)</td><td>0 scars (0 raw jumps)</td></tr><tr><td><code>SRR31369024</code></td><td><em>Pristiophorus japonicus</em></td><td>1,033,535</td><td>13.05 Gb</td><td>9 (0 int / 0 span)</td><td>0 scars (0 raw jumps)</td></tr><tr><td><code>SRR31369026</code></td><td><em>Pristiophorus japonicus</em></td><td>3,898,833</td><td>36.31 Gb</td><td>38 (4 int / 3 span)</td><td>0 scars (0 raw jumps)</td></tr><tr><td><code>SRR28477130</code></td><td><em>Carcharodon carcharias</em></td><td>7,144,841</td><td>71.19 Gb</td><td>117 (5 int / 3 span)</td><td>0 scars (0 raw jumps)</td></tr><tr><td><code>SRR28477131</code></td><td><em>Carcharodon carcharias</em></td><td>5,775,630</td><td>61.44 Gb</td><td>85 (2 int / 0 span)</td><td>0 scars (0 raw jumps)</td></tr><tr><td><code>SRR25635662</code></td><td><em>Leucoraja ocellata</em></td><td>1,247,570</td><td>21.92 Gb</td><td>18 (0 int / 0 span)</td><td>0 scars (1 raw jumps)</td></tr><tr><td><code>SRR26071864</code></td><td><em>Leucoraja ocellata</em></td><td>2,257,832</td><td>33.76 Gb</td><td>56 (0 int / 2 span)</td><td>0 scars (0 raw jumps)</td></tr><tr><td><code>SRR28576692</code> (Hi-C)</td><td><em>Heptranchias perlo</em></td><td>616,018,288</td><td>93.02 Gb</td><td>BUD13 A/B = 65 : 88; Gene 3 A/B = 145 : 139</td><td>1.04:1 diploid DNA parity</td></tr>
+            </tbody>
+        </table>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Master Scorecard</a>
+            <a href="2026-12-20-shark-fifth-tcr-chain-conjecture-207.html" class="link-pill">#207 Shark TCR5</a>
+            <a href="2026-12-20-shark-gpr139-olfactory-receptors-conjecture-22.html" class="link-pill">#22 Shark GPR139</a>
+            <a href="2026-12-20-hippo-heavy-chain-igg-conjecture-111.html" class="link-pill">#111 Hippo IgG</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics audit of Claude Conjecture #52 &middot; Tools: SQUINT v0.2.2, BUSHWHACKER, WALRUS, HyPhy 3 Wave-2 (GARD, RELAX, Contrast-FEL, FEL, MEME, BUSTED, PRIME), Focaloop v0.5.4 (<code>c52.focaloop.tar.zst</code>, 126.1 KB, 12.6x wire reduction), C <code>kmer_fast</code>, NCBI RefSeq/GenBank, Logan S3, AWS S3 Open Data SRA.
+        </div>
+    </footer>
+
+    <script>
+        function filterAssm(group, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#assmTable tbody tr').forEach(tr => {
+                const g = tr.getAttribute('data-group');
+                tr.style.display = (group === 'all' || g === group) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
