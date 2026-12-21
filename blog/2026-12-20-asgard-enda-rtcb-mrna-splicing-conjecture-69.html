@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asgard EndA and RtcB Splice Coding mRNAs (Claude Conjecture #69) &middot; Sergei L. Kosakovsky Pond</title>
+    <meta name="description" content="Pure-stack audit of Claude Conjecture #69 across 76 genomes, 13 orthologous families, and 28 SRA runs using SQUINT v0.2.2, BUSHWHACKER, HyPhy 3, and Focaloop v0.5.4.">
+    <meta property="og:title" content="Asgard EndA and RtcB Splice Coding mRNAs (Claude Conjecture #69)">
+    <meta property="og:description" content="57 strict BHB>=17 coding introns, stitched-frame purifying selection (p = 0.000122), 93.2% L. ossiferum splicing vs 0% hairpin control, and resolution of environmental DNA traps.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="images/asgard_mrna_splicing_conjecture69_card.png">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .kpi-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 20px 22px;
+            margin: 1.6rem 0 2.0rem 0;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+        }
+
+        .kpi-hero-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .kpi-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #134e4a;
+            color: #5eead4;
+            border: 1px solid #14b8a6;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (max-width: 720px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .kpi-card {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 12px 13px;
+        }
+
+        .kpi-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .kpi-label {
+            font-size: 0.76rem;
+            color: #cbd5e1;
+            margin-top: 5px;
+            line-height: 1.35;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.0rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .interactive-panel {
+            border: 1px solid var(--border-gray);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 1.5rem 0;
+            background: #f8fafc;
+        }
+
+        .filter-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--clade-teal);
+            border-color: var(--clade-teal);
+            color: #ffffff;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+    <style>
+        .svg-wrap svg { width: 100%; height: auto; display: block; }
+        .badge-confirm { background: rgba(12, 166, 120, 0.14); color: #087f5b; border: 1px solid rgba(12, 166, 120, 0.35); padding: 0.25rem 0.65rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+        .mono-tbl { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+    </style>
+</head>
+<body>
+<div class="container-narrow">
+    <header class="hero">
+        <div class="hero-top">
+            <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub &rarr;</a>
+        </div>
+        <div class="meta-bar" style="margin-bottom:0.8rem;">
+            <span class="badge-confirm">CONFIRMED WITH METAGENOMIC CAVEATS</span>
+            <span>&middot;</span>
+            <span>Claude Conjecture #69 (Problem #44)</span>
+            <span>&middot;</span>
+            <span>December 20, 2026</span>
+        </div>
+        <h1>Asgard <code>EndA</code> and <code>RtcB</code> Splice Coding mRNAs Across Orders</h1>
+        <p class="subtitle">
+            <a href="https://conjectures.claude.com/genome-gazing/69" target="_blank" rel="noopener">Claude Conjecture #69</a> proposes that archaeal tRNA-splicing enzymes <code>EndA</code> and <code>RtcB</code> excise bulge-helix-bulge (BHB) introns from Asgard coding mRNAs. A pure-stack audit spans 76 genomes, 13 gene families, and 28 SRA runs. Authentic mRNA splicing holds even without direct repeats, alongside two major metagenomic confounding traps.
+        </p>
+        <div class="kpi-hero">
+            <div class="kpi-card">
+                <div class="kpi-num">57</div>
+                <div class="kpi-label">Strict <code>k=2</code> BHB&ge;17 coding introns (20 with 0-nt repeat)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-num">0.080</div>
+                <div class="kpi-label">Stitched CDS <code>dN/dS</code> vs 0.82 / 1.31 frameshifts</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-num">93.2%</div>
+                <div class="kpi-label">Pure <em>L. ossiferum</em> spliced vs 0% hairpin control</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-num">83.5%</div>
+                <div class="kpi-label">U.S. wet-lab savings ($210.5k &rarr; $34.8k)</div>
+            </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.1rem;">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/69" target="_blank" rel="noopener" class="link-pill">Original Conjecture #69</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT v0.2.2</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+            <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+        </div>
+    </header>
+
+    <section class="prose-section">
+        <h2>1. Why Asgard mRNA Introns Need an Adversarial Audit</h2>
+        <p>
+            Archaeal tRNA splicing uses two conserved enzymes. The endonuclease <code>EndA</code> cuts a symmetric bulge-helix-bulge (BHB) RNA fold at 2-nt offset positions. Then RNA ligase <code>RtcB</code> joins the free exons with cofactor <code>Archease</code>. Outside tRNAs and rRNAs, coding mRNA BHB introns looked scarce until recent Asgard genome scans suggested broader use.
+        </p>
+        <p>
+            Three serious pitfalls threaten short-read and comparative splicing claims. First, reverse transcriptases can template-switch across short direct repeats flanking hairpins, creating fake junctions in cDNA. Second, marine sediments mix RNA from intron-bearing and intronless strains. Intronless sister strains yield reads that look spliced without cutting an intron. Third, weak DNase treatment mimics biological intron retention.
+        </p>
+    </section>
+
+    <section class="prose-section">
+        <h2>2. Genomic Census and Decoy Resolution</h2>
+        <p>
+            <code>SQUINT v0.2.2</code> (<code>--mode hybrid</code>) paired with an OpenMP two-piece Smith-Waterman DP scanner screened 76 genomes against 127,563 deduplicated Asgard proteins. The panel covered 72 Asgard assemblies across 19 orders plus 4 archaeal outgroups. Dual-strand scanning fixed a 6.6-fold minus-strand deficit in raw <code>SQUINT</code> hybrid calls. Combined, both strands yielded 403 unique 13&ndash;70 nt coding interruptions (216 plus-strand, 187 minus-strand).
+        </p>
+        <p>
+            Applying strict canonical <code>EndA</code> <code>k5=2, k3=2</code> BHB rules isolated 57 coding introns (<code>BHB &ge; 17</code>) across 22 genomes. Median intron length is 31 nt, and mean folding energy reaches <code>&Delta;G = -57.64 kcal/mol</code>. Exactly 71.9% shift the reading frame, and 75.4% carry in-frame stop codons. Lokiarchaeia lead with 24 introns, topped by <code>GCA_030605085.1</code> (18 loci). Notably, <code>GCA_030605085.1</code> carries a 29-nt BHB&ge;25.0 intron inside its own <code>RtcB</code> ligase gene (<code>JAFGHK010000028.1:81694..81723</code>).
+        </p>
+
+        <div class="figure-container svg-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="980" height="460" fill="#fafbfc" rx="12"/>
+<text x="28" y="34" font-size="17" font-weight="700" fill="#182026">Figure 1. Asgard BHB&gt;=17 Coding-Intron Census and Shifted/Antisense Decoy Resolution</text>
+<text x="28" y="54" font-size="12" fill="#5c7080">76 genomes scanned dual-strand (SQUINT v0.2.2 + 2-piece DP): 403 interruptions -&gt; 57 strict k=2 BHB&gt;=17 introns (71.9% frameshifting, 75.4% stop)</text>
+<rect x="24" y="72" width="462" height="364" fill="#ffffff" stroke="#d8e1e8" rx="8"/>
+<text x="42" y="98" font-size="13.5" font-weight="700" fill="#1f2933">A. BHB&gt;=17 Count by Order &amp; Microhomology (n=57)</text>
+<rect x="242" y="110" width="12" height="12" fill="#d9480f" rx="2"/><text x="259" y="120" font-size="11" fill="#334155">0-nt MH (n=20)</text>
+<rect x="355" y="110" width="12" height="12" fill="#0ca678" rx="2"/><text x="372" y="120" font-size="11" fill="#334155">&gt;=1-nt MH (n=37)</text>
+<text x="172" y="158" text-anchor="end" font-size="12" font-weight="600" fill="#334155">Lokiarchaeia (+TEKIR)</text>
+<rect x="182" y="144" width="103.7" height="20" fill="#d9480f" rx="2"/>
+<rect x="285.7" y="144" width="122.5" height="20" fill="#0ca678" rx="2"/>
+<text x="416.2" y="158" font-size="11.5" font-weight="600" fill="#182026">24 (11 mh0)</text>
+<text x="172" y="196" text-anchor="end" font-size="12" font-weight="600" fill="#334155">Jordarchaeia</text>
+<rect x="182" y="182" width="18.8" height="20" fill="#d9480f" rx="2"/>
+<rect x="200.8" y="182" width="66.0" height="20" fill="#0ca678" rx="2"/>
+<text x="274.8" y="196" font-size="11.5" font-weight="600" fill="#182026">9 (2 mh0)</text>
+<text x="172" y="234" text-anchor="end" font-size="12" font-weight="600" fill="#334155">Borrarchaeia</text>
+<rect x="182" y="220" width="9.4" height="20" fill="#d9480f" rx="2"/>
+<rect x="191.4" y="220" width="47.1" height="20" fill="#0ca678" rx="2"/>
+<text x="246.5" y="234" font-size="11.5" font-weight="600" fill="#182026">6 (1 mh0)</text>
+<text x="172" y="272" text-anchor="end" font-size="12" font-weight="600" fill="#334155">Baldrarchaeia</text>
+<rect x="182" y="258" width="28.3" height="20" fill="#d9480f" rx="2"/>
+<rect x="210.3" y="258" width="28.3" height="20" fill="#0ca678" rx="2"/>
+<text x="246.5" y="272" font-size="11.5" font-weight="600" fill="#182026">6 (3 mh0)</text>
+<text x="172" y="310" text-anchor="end" font-size="12" font-weight="600" fill="#334155">Odinarchaeia</text>
+<rect x="182.0" y="296" width="47.1" height="20" fill="#0ca678" rx="2"/>
+<text x="237.1" y="310" font-size="11.5" font-weight="600" fill="#182026">5</text>
+<text x="172" y="348" text-anchor="end" font-size="12" font-weight="600" fill="#334155">Atabey/Frey</text>
+<rect x="182" y="334" width="28.3" height="20" fill="#d9480f" rx="2"/>
+<rect x="210.3" y="334" width="9.4" height="20" fill="#0ca678" rx="2"/>
+<text x="227.7" y="348" font-size="11.5" font-weight="600" fill="#182026">4 (3 mh0)</text>
+<text x="172" y="386" text-anchor="end" font-size="12" font-weight="600" fill="#334155">Sif/Gerd/Outgrp</text>
+<rect x="182.0" y="372" width="28.3" height="20" fill="#0ca678" rx="2"/>
+<text x="218.3" y="386" font-size="11.5" font-weight="600" fill="#182026">3</text>
+<text x="42" y="422" font-size="11" fill="#64748b">Peak: Lokiarchaeia GCA_030605085.1 (18 introns, incl. RtcB 29-nt self-intron)</text>
+<rect x="502" y="72" width="454" height="364" fill="#ffffff" stroke="#d8e1e8" rx="8"/>
+<text x="520" y="98" font-size="13.5" font-weight="700" fill="#1f2933">B. Real Candidates vs Calibration Controls (All 403 Loci)</text>
+<text x="520" y="152" font-size="12" font-weight="600" fill="#1e293b">Real BHB&gt;=17 (k=2)</text>
+<text x="938" y="152" text-anchor="end" font-size="11" fill="#64748b">35.1% 0-nt MH (n=20)</text>
+<rect x="520" y="159" width="350" height="16" fill="#f1f5f9" rx="3"/>
+<rect x="520" y="159" width="332.5" height="16" fill="#0b7285" rx="3"/>
+<text x="860.5" y="171" font-size="12" font-weight="700" fill="#182026">57</text>
+<text x="520" y="204" font-size="12" font-weight="600" fill="#1e293b">Antisense (k=2 strict)</text>
+<text x="938" y="204" text-anchor="end" font-size="11" fill="#64748b">40 under relaxed pol.</text>
+<rect x="520" y="211" width="350" height="16" fill="#f1f5f9" rx="3"/>
+<rect x="520" y="211" width="87.5" height="16" fill="#5c7cfa" rx="3"/>
+<text x="615.5" y="223" font-size="12" font-weight="700" fill="#182026">15</text>
+<text x="520" y="256" font-size="12" font-weight="600" fill="#1e293b">+2 nt Shift</text>
+<text x="938" y="256" text-anchor="end" font-size="11" fill="#64748b">7/10 overlap real stems</text>
+<rect x="520" y="263" width="350" height="16" fill="#f1f5f9" rx="3"/>
+<rect x="520" y="263" width="58.3" height="16" fill="#f08c00" rx="3"/>
+<text x="586.3" y="275" font-size="12" font-weight="700" fill="#182026">10</text>
+<text x="520" y="308" font-size="12" font-weight="600" fill="#1e293b">-2 nt Shift (k=2)</text>
+<text x="938" y="308" text-anchor="end" font-size="11" fill="#64748b">9 relaxed; 0 real overlap</text>
+<rect x="520" y="315" width="350" height="16" fill="#f1f5f9" rx="3"/>
+<rect x="520" y="315" width="29.2" height="16" fill="#e8590c" rx="3"/>
+<text x="557.2" y="327" font-size="12" font-weight="700" fill="#182026">5</text>
+<text x="520" y="360" font-size="12" font-weight="600" fill="#1e293b">Shuffled Intron Exp.</text>
+<text x="938" y="360" text-anchor="end" font-size="11" fill="#64748b">8.6% FDR baseline</text>
+<rect x="520" y="367" width="350" height="16" fill="#f1f5f9" rx="3"/>
+<rect x="520" y="367" width="28.6" height="16" fill="#868e96" rx="3"/>
+<text x="556.6" y="379" font-size="12" font-weight="700" fill="#182026">4.9</text>
+<text x="520" y="422" font-size="11" fill="#64748b">Enforcing EndA k=2 polarity cuts antisense decoys 2.7x (40 -&gt; 15) and -2 nt to 5</text>
+</svg>
+            <p class="figure-caption"><strong>Figure 1.</strong> Left: 57 strict <code>k=2</code> BHB&ge;17 coding introns split by order and flanking microhomology. Right: Enforcing canonical <code>EndA</code> polarity suppresses antisense decoys 2.7-fold (40 &rarr; 15) and explains +2 nt shifted hits via stem overlap (7/10).</p>
+        </div>
+
+        <p>
+            Decoy benchmarks across all 403 loci resolve the shifted-control puzzle from the original conjecture. Shuffled introns produce just 4.9 BHB&ge;17 hits (8.6% FDR baseline). Enforcing strict <code>k=2</code> cleavage polarity reduces antisense decoys from 40 to 15. It also reduces <code>-2 nt</code> decoys to 5 (9 under relaxed polarity, 0 overlapping real stems). Meanwhile, 7 of 10 <code>+2 nt</code> shifted hits physically overlap the true BHB central helix.
+        </p>
+        <p>
+            Importantly, 20 of the 57 strict introns (35.1%) lack flanking direct repeats (<code>0-nt</code> microhomology). That zero-repeat subset yields only 3.2 shuffled matches and 1 antisense decoy. Reverse-transcriptase repeat jumping cannot generate these zero-repeat junctions.
+        </p>
+    </section>
+
+    <section class="prose-section">
+        <h2>3. Machinery Architecture and Co-Evolution</h2>
+        <p>
+            <code>SQUINT v0.2.2</code> (<code>--mode codon</code>) aligned catalytic <code>EndA</code>, <code>RtcB</code>, <code>Archease</code>, and <code>Cbf5</code> sequences. <code>BUSHWHACKER</code> then built Minimum Description Length phylogenies for each protein. Concatenating six single-copy markers across 51 genomes (2,334 amino-acid sites) resolves 48 of 48 internal splits with zero polytomies. On this <code>Core6</code> tree, intron-rich TEKIR-8 (<code>GCA_046497275.1</code>) and sister <code>GCA_964385245.1</code> sit just 0.00032 substitutions per site apart.
+        </p>
+
+        <div class="figure-container svg-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 450" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="980" height="450" fill="#fafbfc" rx="12"/>
+<text x="28" y="34" font-size="17" font-weight="700" fill="#182026">Figure 2. EndA Subunit Architecture vs Intron Load and Machinery Co-Evolution</text>
+<text x="28" y="54" font-size="12" fill="#5c7080">BUSHWHACKER Core6 resolves 48/48 binary splits (0 polytomies); HyPhy 3 RELAX tests selection intensity K</text>
+<rect x="24" y="72" width="462" height="354" fill="#ffffff" stroke="#d8e1e8" rx="8"/>
+<text x="42" y="98" font-size="13.5" font-weight="700" fill="#1f2933">A. EndA Architecture Classes &amp; BHB&gt;=17 Burden</text>
+<text x="42" y="138" font-size="12" font-weight="600" fill="#1e293b">(alpha-beta)2 heterotetramer</text>
+<text x="468" y="138" text-anchor="end" font-size="11" fill="#475569">31 genomes | 17 BHB17 (8 mh0)</text>
+<rect x="42" y="146" width="163.9" height="14" fill="#cbd5e1" rx="2"/>
+<text x="211.9" y="157" font-size="10.5" fill="#475569">31 spp</text>
+<rect x="260" y="146" width="140.2" height="14" fill="#0b7285" rx="2"/>
+<text x="406.2" y="157" font-size="10.5" font-weight="700" fill="#0b7285">17 BHB</text>
+<text x="42" y="194" font-size="12" font-weight="600" fill="#1e293b">alpha4 homotetramer</text>
+<text x="468" y="194" text-anchor="end" font-size="11" fill="#475569">14 genomes | 9 BHB17 (0 mh0)</text>
+<rect x="42" y="202" width="74.0" height="14" fill="#cbd5e1" rx="2"/>
+<text x="122.0" y="213" font-size="10.5" fill="#475569">14 spp</text>
+<rect x="260" y="202" width="74.2" height="14" fill="#1098ad" rx="2"/>
+<text x="340.2" y="213" font-size="10.5" font-weight="700" fill="#1098ad">9 BHB</text>
+<text x="42" y="250" font-size="12" font-weight="600" fill="#1e293b">epsilon2 fused (270+ aa)</text>
+<text x="468" y="250" text-anchor="end" font-size="11" fill="#475569">3 genomes | 0 BHB17 (0 mh0)</text>
+<rect x="42" y="258" width="15.9" height="14" fill="#cbd5e1" rx="2"/>
+<text x="63.9" y="269" font-size="10.5" fill="#475569">3 spp</text>
+<text x="260" y="269" font-size="10.5" fill="#94a3b8">0 BHB&gt;=17 introns</text>
+<text x="42" y="306" font-size="12" font-weight="600" fill="#1e293b">beta-only / partial</text>
+<text x="468" y="306" text-anchor="end" font-size="11" fill="#475569">7 genomes | 0 BHB17 (0 mh0)</text>
+<rect x="42" y="314" width="37.0" height="14" fill="#cbd5e1" rx="2"/>
+<text x="85.0" y="325" font-size="10.5" fill="#475569">7 spp</text>
+<text x="260" y="325" font-size="10.5" fill="#94a3b8">0 BHB&gt;=17 introns</text>
+<rect x="40" y="354" width="430" height="56" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="52" y="375" font-size="10.8" font-weight="600" fill="#334155">BUSHWHACKER MDL: Core6=48/48 splits | EndA_alpha=42/45 | RtcB=49/50</text>
+<text x="52" y="395" font-size="10.5" fill="#64748b">7/9 multi-intron OGs conserve exact orthologous codon sites across clades</text>
+<rect x="502" y="72" width="454" height="354" fill="#ffffff" stroke="#d8e1e8" rx="8"/>
+<text x="520" y="98" font-size="13.5" font-weight="700" fill="#1f2933">B. HyPhy 3 RELAX Selection Intensity (K vs K=1.0)</text>
+<line x1="695.5" y1="118" x2="695.5" y2="376" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="1.5"/>
+<text x="695.5" y="395" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">K = 1.0</text>
+<text x="615" y="395" text-anchor="end" font-size="10" fill="#94a3b8">&lt;1 Relaxed</text>
+<text x="760" y="395" font-size="10" fill="#0ca678">Intensified &gt;1</text>
+<text x="618" y="148" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">EndA alpha (Loki)</text>
+<rect x="695.5" y="138" width="58.9" height="12" fill="#0ca678" rx="2"/>
+<circle cx="754.4" cy="144" r="5" fill="#0ca678" stroke="#ffffff" stroke-width="1.5"/>
+<text x="764.4" y="148" font-size="10.8" font-weight="600" fill="#334155">K=1.218 Intensified (p=0.030)</text>
+<text x="618" y="188" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">EndA alpha (BHB+)</text>
+<rect x="695.5" y="178" width="15.4" height="12" fill="#66d9e8" rx="2"/>
+<circle cx="710.9" cy="184" r="5" fill="#66d9e8" stroke="#ffffff" stroke-width="1.5"/>
+<text x="720.9" y="188" font-size="10.8" font-weight="600" fill="#334155">K=1.057 NS (p=0.415)</text>
+<text x="618" y="228" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">RtcB (Loki)</text>
+<rect x="695.5" y="218" width="4.0" height="12" fill="#4dabf7" rx="2"/>
+<circle cx="698.3" cy="224" r="5" fill="#4dabf7" stroke="#ffffff" stroke-width="1.5"/>
+<text x="708.3" y="228" font-size="10.8" font-weight="600" fill="#334155">K=1.010 NS (p=0.754; 1 CFEL)</text>
+<text x="618" y="268" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">RtcB (BHB+)</text>
+<rect x="663.2" y="258" width="32.3" height="12" fill="#f08c00" rx="2"/>
+<circle cx="663.2" cy="264" r="5" fill="#f08c00" stroke="#ffffff" stroke-width="1.5"/>
+<text x="705.5" y="268" font-size="10.8" font-weight="600" fill="#334155">K=0.880 Relaxed (p=2.2e-5)</text>
+<text x="618" y="308" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Archease (Loki)</text>
+<rect x="695.5" y="298" width="4.0" height="12" fill="#adb5bd" rx="2"/>
+<circle cx="697.0" cy="304" r="5" fill="#adb5bd" stroke="#ffffff" stroke-width="1.5"/>
+<text x="707.0" y="308" font-size="10.8" font-weight="600" fill="#334155">K=1.006 NS (p=0.950)</text>
+<text x="618" y="348" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Archease (BHB+)</text>
+<rect x="695.5" y="338" width="10.0" height="12" fill="#ced4da" rx="2"/>
+<circle cx="705.5" cy="344" r="5" fill="#ced4da" stroke="#ffffff" stroke-width="1.5"/>
+<text x="715.5" y="348" font-size="10.8" font-weight="600" fill="#334155">K=1.037 NS (p=0.798)</text>
+</svg>
+            <p class="figure-caption"><strong>Figure 2.</strong> Left: BHB&ge;17 introns concentrate in <code>(&alpha;&beta;)2</code> and <code>&alpha;4</code> <code>EndA</code> architectures, while fused <code>&epsilon;2</code> genomes carry zero. Right: <code>HyPhy 3 RELAX</code> finds intensified purifying selection on Lokiarchaeia <code>EndA_alpha</code> (<code>K = 1.218, p = 0.0303</code>).</p>
+        </div>
+
+        <p>
+            Among 55 classified assemblies, 31 encode heterotetrameric <code>(&alpha;&beta;)2</code> <code>EndA</code> enzymes (17 BHB&ge;17 introns, including 8 zero-repeat). Fourteen encode homotetrameric <code>&alpha;4</code> complexes (9 BHB&ge;17 introns). Three genomes with fused <code>&epsilon;2</code> enzymes and seven partial assemblies harbor zero BHB&ge;17 introns. Across 13 orthologous BHB-bearing families, 7 of 9 multi-intron families conserve identical insertion codons across clades. Two families (<code>AcylCoA_dehydrogenase</code> and <code>RtcB</code>) gained mobile introns at distinct sites.
+        </p>
+        <p>
+            <code>HyPhy 3 RELAX</code> detects intensified selection on catalytic <code>EndA_alpha</code> across intron-rich Lokiarchaeia (<code>K = 1.2183, LRT = 4.69, p = 0.0303</code>). Foreground <code>&omega;</code> drops to 0.0697 versus 0.0915 on background branches. Conversely, <code>RtcB</code> shows mild relaxation across BHB-bearing tips (<code>K = 0.8804, p = 2.22e-5</code>), while <code>Archease</code> stays neutral (<code>K = 1.006, p = 0.950</code>). <code>Contrast-FEL</code> highlights one differentially evolving site in Lokiarchaeia <code>RtcB</code> (codon 991, <code>q = 0.0080</code>).
+        </p>
+    </section>
+
+    <section class="prose-section">
+        <h2>4. Stitched-Frame Purifying Selection and Exon-Junction <code>dS</code> Test</h2>
+        <p>
+            Functional mRNA splicing must preserve the stitched <code>5&prime; + 3&prime;</code> reading frame under purifying selection. Across all 13 orthologous families, <code>HyPhy 3 FEL</code> confirms strong purifying selection on restored stitched CDS alignments. Mean <code>dN/dS</code> equals 0.0799 (median 0.0232), with 57.7% purifying codons. Even upstream 3&prime; gaps before the first downstream <code>ATG</code> show <code>dN/dS = 0.0114</code> (81.0% purifying), ruling out downstream translation re-initiation.
+        </p>
+
+        <div class="figure-container svg-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="980" height="460" fill="#fafbfc" rx="12"/>
+<text x="28" y="34" font-size="17" font-weight="700" fill="#182026">Figure 3. HyPhy 3 Stitched-Frame Purifying Selection and Exon-Junction dS Test (13 OGs)</text>
+<text x="28" y="54" font-size="12" fill="#5c7080">Restoring the spliced frame recovers purifying constraint (p = 0.000122 vs +1/+2 frameshifts); 17/17 junctions lie in WALRUS Purifying Core</text>
+<rect x="24" y="72" width="462" height="364" fill="#ffffff" stroke="#d8e1e8" rx="8"/>
+<text x="42" y="98" font-size="13.5" font-weight="700" fill="#1f2933">A. Mean dN/dS Across Reading Frames (FEL, 13 OGs)</text>
+<text x="168" y="148" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">3&#x27; pre-ATG gap</text>
+<rect x="178" y="136" width="162" height="18" fill="#f1f5f9" rx="3"/>
+<rect x="178" y="136" width="3.0" height="18" fill="#087f5b" rx="3"/>
+<text x="187.0" y="149" font-size="11" font-weight="700" fill="#182026">0.0114 (81.0% purif.)</text>
+<text x="168" y="194" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">5&#x27; Exon (in-frame)</text>
+<rect x="178" y="182" width="162" height="18" fill="#f1f5f9" rx="3"/>
+<rect x="178" y="182" width="3.7" height="18" fill="#0ca678" rx="3"/>
+<text x="187.7" y="195" font-size="11" font-weight="700" fill="#182026">0.0331</text>
+<text x="168" y="240" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">3&#x27; Exon (in-frame)</text>
+<rect x="178" y="228" width="162" height="18" fill="#f1f5f9" rx="3"/>
+<rect x="178" y="228" width="4.1" height="18" fill="#12b886" rx="3"/>
+<text x="188.1" y="241" font-size="11" font-weight="700" fill="#182026">0.0370</text>
+<text x="168" y="286" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">Spliced 5&#x27;+3&#x27; CDS</text>
+<rect x="178" y="274" width="162" height="18" fill="#f1f5f9" rx="3"/>
+<rect x="178" y="274" width="8.9" height="18" fill="#0b7285" rx="3"/>
+<text x="192.9" y="287" font-size="11" font-weight="700" fill="#182026">0.0799 (57.7% purif.)</text>
+<text x="168" y="332" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">+1 Frameshift Ctrl</text>
+<rect x="178" y="320" width="162" height="18" fill="#f1f5f9" rx="3"/>
+<rect x="178" y="320" width="91.5" height="18" fill="#f08c00" rx="3"/>
+<text x="275.5" y="333" font-size="11" font-weight="700" fill="#182026">0.8194 (3.3% purif.)</text>
+<text x="168" y="378" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">+2 Frameshift Ctrl</text>
+<rect x="178" y="366" width="162" height="18" fill="#f1f5f9" rx="3"/>
+<rect x="178" y="366" width="145.9" height="18" fill="#e03131" rx="3"/>
+<text x="329.9" y="379" font-size="11" font-weight="700" fill="#182026">1.3063 (2.0% purif.)</text>
+<text x="42" y="420" font-size="11" fill="#64748b">Wilcoxon 3&apos; Exon &lt; +1 FS: p = 1.22e-4  |  3&apos; Exon &lt; +2 FS: p = 1.22e-4</text>
+<rect x="502" y="72" width="454" height="364" fill="#ffffff" stroke="#d8e1e8" rx="8"/>
+<text x="520" y="98" font-size="13.5" font-weight="700" fill="#1f2933">B. WALRUS &amp; FEL Junction vs Body Synonymous Rate (dS)</text>
+<text x="520" y="144" font-size="12" font-weight="600" fill="#1e293b">FEL Junction (|d|&lt;=4, n=116)</text>
+<rect x="520" y="150" width="300" height="16" fill="#f1f5f9" rx="3"/>
+<rect x="520" y="150" width="248.0" height="16" fill="#e8590c" rx="3"/>
+<text x="776.0" y="162" font-size="11.5" font-weight="700" fill="#182026">2.48x (med=0.53)</text>
+<text x="520" y="196" font-size="12" font-weight="600" fill="#1e293b">FEL Gene Body (|d|&gt;10, n=8,143)</text>
+<rect x="520" y="202" width="300" height="16" fill="#f1f5f9" rx="3"/>
+<rect x="520" y="202" width="97.2" height="16" fill="#0b7285" rx="3"/>
+<text x="625.2" y="214" font-size="11.5" font-weight="700" fill="#182026">0.97x (med=0.17)</text>
+<text x="520" y="248" font-size="12" font-weight="600" fill="#1e293b">WALRUS Junction (|d|&lt;=4)</text>
+<rect x="520" y="254" width="300" height="16" fill="#f1f5f9" rx="3"/>
+<rect x="520" y="254" width="210.5" height="16" fill="#f76707" rx="3"/>
+<text x="738.5" y="266" font-size="11.5" font-weight="700" fill="#182026">2.10x</text>
+<text x="520" y="300" font-size="12" font-weight="600" fill="#1e293b">WALRUS Gene Body (|d|&gt;10)</text>
+<rect x="520" y="306" width="300" height="16" fill="#f1f5f9" rx="3"/>
+<rect x="520" y="306" width="98.1" height="16" fill="#1098ad" rx="3"/>
+<text x="626.1" y="318" font-size="11.5" font-weight="700" fill="#182026">0.98x</text>
+<rect x="518" y="346" width="422" height="74" fill="#fff9db" stroke="#ffe066" rx="6"/>
+<text x="530" y="366" font-size="11.5" font-weight="700" fill="#7c2d12">Synonymous dS Island Hypothesis Falsified:</text>
+<text x="530" y="384" font-size="10.5" fill="#451a03">0/163 codons within +/-5 of junctions fall in WALRUS constraint islands</text>
+<text x="530" y="402" font-size="10.5" fill="#451a03">(Fisher p = 1.00; MW dS_junc &lt; dS_body p = 1.00) -&gt; intronic BHB stem</text>
+</svg>
+            <p class="figure-caption"><strong>Figure 3.</strong> Left: Restored frames maintain low <code>dN/dS</code> (0.011&ndash;0.080), while <code>+1</code> and <code>+2</code> shifted controls jump to 0.819 and 1.306 (paired Wilcoxon <code>p = 0.000122</code>). Right: Exon junctions sit inside <code>WALRUS</code> Purifying Core domains without local <code>dS</code> islands.</p>
+        </div>
+
+        <p>
+            Shifting the 3&prime; exon into <code>+1</code> or <code>+2</code> reading frames collapses selection in every family. Mean <code>dN/dS</code> rises to 0.8194 and 1.3063 (paired Wilcoxon <code>p = 0.000122</code>), leaving only 3.3% and 2.0% purifying codons. Next, <code>HyPhy 3 WALRUS</code> tested whether exonic BHB pairing suppresses synonymous rates (<code>dS</code>) near splice junctions. All 17 junction codons occupy <code>WALRUS</code> Purifying Core domains, yet 0 of 163 boundary codons enter synonymous constraint islands (Fisher <code>p = 1.00</code>). Normalized junction <code>dS</code> averages 2.48x versus 0.97x in gene bodies (Mann-Whitney <code>p = 1.00</code>), proving BHB base-pairing remains largely intronic.
+        </p>
+
+        <div class="interactive-panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.8rem;">
+                <h3 style="margin:0; font-size:1.05rem;">Interactive 13-Family Ortholog Selection Ledger (HyPhy 3)</h3>
+                <select id="orthoFilter" class="form-control form-control-sm" style="width:auto; min-width:210px;" onchange="filterLedger()">
+                    <option value="ALL">All 13 Orthologous Families</option>
+                    <option value="conserved_orthologous">Conserved Orthologous Site (7)</option>
+                    <option value="mobile_independent_sites">Mobile Independent Sites (2)</option>
+                    <option value="single_taxon">Single-Taxon Intron (4)</option>
+                </select>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover mono-tbl" style="margin-bottom:0;">
+                    <thead>
+                        <tr>
+                            <th>Ortholog Family</th>
+                            <th>Taxa (Int+)</th>
+                            <th>Status (Codon)</th>
+                            <th>Spliced &omega;</th>
+                            <th>pre-ATG &omega;</th>
+                            <th>+1 FS &omega;</th>
+                            <th>+2 FS &omega;</th>
+                            <th>WALRUS p</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledgerBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="prose-section">
+        <h2>5. Focaloop Audit: Zero-Repeat Splicing and Metagenomic Traps</h2>
+        <p>
+            Module 4 packed a persistent <code>Focaloop v0.5.4</code> archive (<code>c69.focaloop.tar.zst</code>) across 28 SRA runs from five BioProjects. Native <code>Focaloop KmerEqKernel</code> mapping and a flat 12-mer cis-SNP auditor quantified spliced and unspliced reads. In pure cultured <em>Lokiarchaeum ossiferum</em> (<code>PRJNA847409</code>), mRNA BHB introns splice at 93.2% (3,763 spliced vs 276 unspliced across <code>SRR32148620/21/24</code>). Chained zero-new-byte <code>focaloop query --mode contrast</code> measures <code>log2FC = +8.217</code> RNA enrichment over matched DNA (<code>discovery p = 4.15e-6</code>, <code>holdout p = 1.35e-4</code>). Across 73 expressed non-intron hairpins (<code>&Delta;G &le; -14 kcal/mol</code>), 0 of 9,656 reads are spliced.
+        </p>
+
+        <div class="figure-container svg-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="980" height="470" fill="#fafbfc" rx="12"/>
+<text x="28" y="34" font-size="17" font-weight="700" fill="#182026">Figure 4. Focaloop v0.5.4 Cohort Audit, 0-nt Microhomology Splicing, and Aarhus Cis-SNP Phasing</text>
+<text x="28" y="54" font-size="12" fill="#5c7080">Focaloop contrast q1 (Loki RNA vs DNA): log2FC = +8.22 (p = 4.15e-6); 0-nt repeat introns splice cleanly with diverse read starts</text>
+<rect x="24" y="72" width="462" height="374" fill="#ffffff" stroke="#d8e1e8" rx="8"/>
+<text x="42" y="98" font-size="13.5" font-weight="700" fill="#1f2933">A. Spliced Fraction Across RNA, DNA, and Hairpin Controls</text>
+<text x="42" y="135" font-size="11.5" font-weight="600" fill="#1e293b">L. ossiferum RNA (BHB)</text>
+<text x="468" y="135" text-anchor="end" font-size="11" fill="#475569">3763/276 (spl/uns)</text>
+<rect x="42" y="141" width="340" height="15" fill="#f1f5f9" rx="3"/>
+<rect x="42" y="141" width="316.8" height="15" fill="#0b7285" rx="3"/>
+<text x="366.8" y="153" font-size="11.5" font-weight="700" fill="#182026">93.2%</text>
+<text x="42" y="179" font-size="11.5" font-weight="600" fill="#1e293b">L. ossiferum Hairpin Ctrl</text>
+<text x="468" y="179" text-anchor="end" font-size="11" fill="#475569">0/9656 (spl/uns)</text>
+<rect x="42" y="185" width="340" height="15" fill="#f1f5f9" rx="3"/>
+<text x="50.0" y="197" font-size="11.5" font-weight="700" fill="#182026">0.0%</text>
+<text x="42" y="223" font-size="11.5" font-weight="600" fill="#1e293b">L. ossiferum DNA (gDNA)</text>
+<text x="468" y="223" text-anchor="end" font-size="11" fill="#475569">0/429 (spl/uns)</text>
+<rect x="42" y="229" width="340" height="15" fill="#f1f5f9" rx="3"/>
+<text x="50.0" y="241" font-size="11.5" font-weight="700" fill="#182026">0.0%</text>
+<text x="42" y="267" font-size="11.5" font-weight="600" fill="#1e293b">TEKIR-8 Salt Lake (0-nt MH)</text>
+<text x="468" y="267" text-anchor="end" font-size="11" fill="#475569">42/0 (spl/uns)</text>
+<rect x="42" y="273" width="340" height="15" fill="#f1f5f9" rx="3"/>
+<rect x="42" y="273" width="340.0" height="15" fill="#d9480f" rx="3"/>
+<text x="390.0" y="285" font-size="11.5" font-weight="700" fill="#182026">100.0%</text>
+<text x="42" y="311" font-size="11.5" font-weight="600" fill="#1e293b">Hot-Spring Jord. RNA (0-nt MH)</text>
+<text x="468" y="311" text-anchor="end" font-size="11" fill="#475569">1512/310 (spl/uns)</text>
+<rect x="42" y="317" width="340" height="15" fill="#f1f5f9" rx="3"/>
+<rect x="42" y="317" width="282.2" height="15" fill="#f08c00" rx="3"/>
+<text x="332.2" y="329" font-size="11.5" font-weight="700" fill="#182026">83.0%</text>
+<text x="42" y="355" font-size="11.5" font-weight="600" fill="#1e293b">Hot-Spring Bulk RNA (WGS mix)</text>
+<text x="468" y="355" text-anchor="end" font-size="11" fill="#475569">1938/2400 (spl/uns)</text>
+<rect x="42" y="361" width="340" height="15" fill="#f1f5f9" rx="3"/>
+<rect x="42" y="361" width="151.9" height="15" fill="#e8590c" rx="3"/>
+<text x="201.9" y="373" font-size="11.5" font-weight="700" fill="#182026">44.7%</text>
+<text x="42" y="399" font-size="11.5" font-weight="600" fill="#1e293b">Hot-Spring Paired DNA</text>
+<text x="468" y="399" text-anchor="end" font-size="11" fill="#475569">3/479 (spl/uns)</text>
+<rect x="42" y="405" width="340" height="15" fill="#f1f5f9" rx="3"/>
+<rect x="42" y="405" width="3.0" height="15" fill="#868e96" rx="3"/>
+<text x="52.1" y="417" font-size="11.5" font-weight="700" fill="#182026">0.6%</text>
+<rect x="502" y="72" width="454" height="374" fill="#ffffff" stroke="#d8e1e8" rx="8"/>
+<text x="520" y="98" font-size="13.5" font-weight="700" fill="#1f2933">B. Aarhus Bay Cis-SNP Phasing &amp; Start-Offset Entropy</text>
+<rect x="518" y="114" width="422" height="150" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+<text x="528" y="134" font-size="11.5" font-weight="700" fill="#0b7285">SAMN37573267 (BHB_002 AAA+ ATPase): 35-nt 5&apos; Exon Match</text>
+<text x="528" y="155" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#64748b">Ref: AGTCGTTCTACTTATCGATGAAATCGATAAAGCAG | [32-nt BHB]</text>
+<text x="528" y="174" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0ca678" font-weight="700">DNA: GGTTGTTCTTCTTATCGATGAAATCGATAAAGCAG | ATATAATG.. (n=2)</text>
+<text x="528" y="193" font-size="9.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0b7285" font-weight="700">RNA: GGTTGTTCTTCTTATCGATGAAATCGATAAAGCAG | ATATAGAA.. (n=1)</text>
+<text x="528" y="216" font-size="10.2" fill="#1e293b">3 shared cis-SNPs (A&gt;G, C&gt;T, A&gt;T); 0 intronless DNA reads on this allele</text>
+<text x="528" y="234" font-size="10.2" fill="#c92a2a">Confounded allele (SAMN37573270): AGTCGTCCTTCTT.. matches 8 gDNA reads</text>
+<text x="528" y="252" font-size="10" fill="#64748b">Phasing separates true splicing from co-existing intronless sister strains</text>
+<text x="520" y="286" font-size="12.5" font-weight="700" fill="#1f2933">riboloop.py Spliced Read Start-Offset Entropy (Bits)</text>
+<text x="520" y="313" font-size="11.5" font-weight="600" fill="#334155">L. ossiferum 8620 (all)</text>
+<rect x="690" y="302" width="155" height="14" fill="#f1f5f9" rx="2"/>
+<rect x="690" y="302" width="139.3" height="14" fill="#0b7285" rx="2"/>
+<text x="835.3" y="313" font-size="11" font-weight="700" fill="#182026">6.29 b (110 pos)</text>
+<text x="520" y="349" font-size="11.5" font-weight="600" fill="#334155">L. ossiferum 8621 (all)</text>
+<rect x="690" y="338" width="155" height="14" fill="#f1f5f9" rx="2"/>
+<rect x="690" y="338" width="138.1" height="14" fill="#1098ad" rx="2"/>
+<text x="834.1" y="349" font-size="11" font-weight="700" fill="#182026">6.24 b (107 pos)</text>
+<text x="520" y="385" font-size="11.5" font-weight="600" fill="#334155">Hot-Spring 378 (0-nt MH)</text>
+<rect x="690" y="374" width="155" height="14" fill="#f1f5f9" rx="2"/>
+<rect x="690" y="374" width="130.6" height="14" fill="#f08c00" rx="2"/>
+<text x="826.6" y="385" font-size="11" font-weight="700" fill="#182026">5.90 b (95 pos)</text>
+<text x="520" y="421" font-size="11.5" font-weight="600" fill="#334155">TEKIR-8 1028 (0-nt MH)</text>
+<rect x="690" y="410" width="155" height="14" fill="#f1f5f9" rx="2"/>
+<rect x="690" y="410" width="87.8" height="14" fill="#d9480f" rx="2"/>
+<text x="783.8" y="421" font-size="11" font-weight="700" fill="#182026">3.97 b (19 pos)</text>
+</svg>
+            <p class="figure-caption"><strong>Figure 4.</strong> Left: Spliced fractions in pure <em>L. ossiferum</em>, zero-repeat <code>TEKIR-8</code>, and Hot-spring <em>Jordarchaeum</em> vs non-intron hairpins (0%) and DNA (0%&ndash;0.6%). Right: Cis-SNP phasing in Aarhus Bay <code>SAMN37573267</code> matches 3 SNPs between spliced RNA and intron-bearing DNA, plus <code>riboloop.py</code> start-offset entropy.</p>
+        </div>
+
+        <p>
+            Split discovery in salt-lake <code>TEKIR-8</code> (<code>PRJNA1300806</code>, <code>SRR34851028</code>) yielded 161 spliced versus 12 unspliced reads across 10 probes. Translation elongation factor <code>EF-1&alpha;</code> (<code>1732215</code>) contributes 94 spliced reads and 0 unspliced. Strict zero-repeat (<code>0-nt</code> microhomology) mRNAs yield 42 spliced and 0 unspliced reads (100%), led by cold-shock gene <code>285460</code> (32/0) and <code>cdhA</code>-linked <code>905857</code> (5/0). Start-offset diversity from <code>riboloop.py</code> rules out clonal RT artifacts: 110 unique start positions in <em>L. ossiferum</em> (6.29 bits entropy), 95 positions in Hot-spring <code>0-nt</code> mRNAs (5.90 bits), and 19 positions in <code>TEKIR-8</code> <code>0-nt</code> reads (3.97 bits).
+        </p>
+
+        <div class="callout-amber">
+            <strong>Two Metagenomic Traps Exposed (Hot Springs &amp; Aarhus Bay):</strong>
+            <ul style="margin:0.5rem 0 0 1.2rem; padding:0;">
+                <li><strong>Hot-Spring DNA-Laden "RNA" (<code>PRJNA1338850</code>):</strong> Runs <code>SRR28530378</code> and <code>SRR28530379</code> carry <code>METATRANSCRIPTOMIC</code> text yet list <code>library_strategy=WGS</code> in metadata. High-expression <code>0-nt</code> <em>Jordarchaeum</em> mRNAs (<code>2297795</code>, <code>1028059</code>, <code>492326</code>) splice at 83%&ndash;99% (1,512/310). However, low-expression loci (<code>805416</code>: 43/895; <code>BHB_047</code>: 2/19) are swamped by residual genomic DNA, inflating bulk apparent retention to 55.3% versus 6.8% in pure <em>L. ossiferum</em>.</li>
+                <li><strong>Aarhus Bay Strain Confounding (<code>PRJNA1021937</code>):</strong> Exon-anchored cis-SNP phasing resolves true splicing from strain mixing at <code>BHB_002</code> (AAA+ ATPase). In <code>SAMN37573267</code>, spliced RNA read <code>GGTTGTTCTTCTTATCGATGAAATCGATAAAGCAG</code> shares 3 SNPs across 35/35 nt with 2 intron-bearing DNA reads in <code>SRR26215683</code> and 0 intronless DNA reads. Meanwhile, other alleles in <code>SAMN37573270</code> and <code>BHB_043</code> match 8 intronless genomic DNA reads in the same sediment.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="prose-section">
+        <h2>6. U.S. Academic / CRO Wet-Lab Triage Plan and Engineering Gaps</h2>
+        <p>
+            Multi-sediment anaerobic culturing, RIP-seq, and bulk metatranscriptomics waste budget on hot-spring DNA contamination and Aarhus Bay intronless strains. Focusing on pure cultured <em>L. ossiferum</em> RT-free Oxford Nanopore direct-RNA sequencing cuts reverse-transcription risk completely. Pairing that with recombinant Asgard <code>(&alpha;&beta;)2</code>/<code>&alpha;4</code> <code>EndA</code> and <code>RtcB</code> assays on six zero-repeat reporters lowers U.S. wet-lab cost by 83.5% ($210,500 down to $34,800).
+        </p>
+
+        <div class="figure-container svg-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="980" height="410" fill="#fafbfc" rx="12"/>
+<text x="28" y="34" font-size="17" font-weight="700" fill="#182026">Figure 5. US Academic / CRO Wet-Lab Verification Budget: Naive vs Triaged Strategy</text>
+<text x="28" y="54" font-size="12" fill="#5c7080">In-house Focaloop + HyPhy 3 + SQUINT triage cuts verification cost from $210,500 to $34,800 (83.47% savings)</text>
+<rect x="24" y="72" width="462" height="314" fill="#ffffff" stroke="#d8e1e8" rx="8"/>
+<text x="42" y="98" font-size="13.5" font-weight="700" fill="#c92a2a">Naive Multi-Sediment Plan ($210,500)</text>
+<text x="42" y="136" font-size="11.5" font-weight="600" fill="#334155">Multi-sediment anoxic culturing (4 niches x 12 mo)</text>
+<rect x="42" y="144" width="340" height="16" fill="#fff5f5" rx="3"/>
+<rect x="42" y="144" width="308.3" height="16" fill="#e03131" rx="3"/>
+<text x="358.3" y="156" font-size="11.5" font-weight="700" fill="#c92a2a">$68,000</text>
+<text x="42" y="198" font-size="11.5" font-weight="600" fill="#334155">Bulk sediment RIP-seq &amp; pull-downs (24 libraries)</text>
+<rect x="42" y="206" width="340" height="16" fill="#fff5f5" rx="3"/>
+<rect x="42" y="206" width="201.3" height="16" fill="#e03131" rx="3"/>
+<text x="251.3" y="218" font-size="11.5" font-weight="700" fill="#c92a2a">$44,400</text>
+<text x="42" y="260" font-size="11.5" font-weight="600" fill="#334155">Deep un-triaged sediment metatranscriptomics (30 lanes)</text>
+<rect x="42" y="268" width="340" height="16" fill="#fff5f5" rx="3"/>
+<rect x="42" y="268" width="285.6" height="16" fill="#e03131" rx="3"/>
+<text x="335.6" y="280" font-size="11.5" font-weight="700" fill="#c92a2a">$63,000</text>
+<text x="42" y="322" font-size="11.5" font-weight="600" fill="#334155">Shotgun cloning / RT-PCR of 20 unranked candidates</text>
+<rect x="42" y="330" width="340" height="16" fill="#fff5f5" rx="3"/>
+<rect x="42" y="330" width="159.1" height="16" fill="#e03131" rx="3"/>
+<text x="209.1" y="342" font-size="11.5" font-weight="700" fill="#c92a2a">$35,100</text>
+<rect x="502" y="72" width="454" height="314" fill="#ffffff" stroke="#d8e1e8" rx="8"/>
+<text x="520" y="98" font-size="13.5" font-weight="700" fill="#087f5b">Triaged RT-Free &amp; Biochemical Plan ($34,800)</text>
+<text x="520" y="136" font-size="11.5" font-weight="600" fill="#334155">L. ossiferum DNase + RT-free ONT direct-RNA (4 cells)</text>
+<rect x="520" y="144" width="340" height="16" fill="#f3f0ff" rx="3"/>
+<rect x="520" y="144" width="44.4" height="16" fill="#0ca678" rx="3"/>
+<text x="572.4" y="156" font-size="11.5" font-weight="700" fill="#087f5b">$9,800</text>
+<text x="520" y="198" font-size="11.5" font-weight="600" fill="#334155">Recombinant Asgard EndA &amp; RtcB/Archease kinetics</text>
+<rect x="520" y="206" width="340" height="16" fill="#f3f0ff" rx="3"/>
+<rect x="520" y="206" width="50.8" height="16" fill="#0ca678" rx="3"/>
+<text x="578.8" y="218" font-size="11.5" font-weight="700" fill="#087f5b">$11,200</text>
+<text x="520" y="260" font-size="11.5" font-weight="600" fill="#334155">6 prioritized 0-nt BHB IVT reporters + hairpin ctrl</text>
+<rect x="520" y="268" width="340" height="16" fill="#f3f0ff" rx="3"/>
+<rect x="520" y="268" width="33.5" height="16" fill="#0ca678" rx="3"/>
+<text x="561.5" y="280" font-size="11.5" font-weight="700" fill="#087f5b">$7,400</text>
+<text x="520" y="322" font-size="11.5" font-weight="600" fill="#334155">Targeted Sanger phasing on L. ossiferum 46/31-nt loci</text>
+<rect x="520" y="330" width="340" height="16" fill="#f3f0ff" rx="3"/>
+<rect x="520" y="330" width="29.0" height="16" fill="#0ca678" rx="3"/>
+<text x="557.0" y="342" font-size="11.5" font-weight="700" fill="#087f5b">$6,400</text>
+<text x="520" y="372" font-size="11.5" font-weight="700" fill="#0b7285">Net Savings: $175,700 (83.47%) | Eliminates DNA &amp; RT-switching pitfalls</text>
+</svg>
+            <p class="figure-caption"><strong>Figure 5.</strong> U.S. academic/CRO budget breakdown: naive multi-sediment testing ($210,500) versus triaged RT-free ONT direct-RNA and recombinant <code>EndA/RtcB</code> kinetics ($34,800; $175,700 saved).</p>
+        </div>
+
+        <p>
+            Running the pure in-house stack end-to-end also surfaced five concrete engineering gaps resolved during this audit:
+        </p>
+        <ul>
+            <li><strong><code>SQUINT v0.2.2</code> strand asymmetry:</strong> <code>--mode hybrid</code> rejected 2,433/2,434 minus-strand self-hits as internal stops vs 1,563/2,338 plus-strand hits (6.6:1 split recall bias), fixed by running paired forward and reverse-complement scans.</li>
+            <li><strong><code>HyPhy 3 WALRUS</code> Gate 3 paralog filter:</strong> Mixed <code>EndA &alpha;/&beta;</code> paralogs fell below Gate 3 homology (<code>Z=4.33 &lt; 4.50</code>), resolved by isolating 48 catalytic <code>EndA_alpha</code> subunits with <code>SQUINT --mode codon</code>.</li>
+            <li><strong><code>HyPhy 3 relax</code> reference tagging:</strong> Passing <code>--reference BG</code> when only <code>&#123;FG&#125;</code> tags exist in Newick fails; omitting <code>--reference</code> defaults unlabeled branches to reference cleanly.</li>
+            <li><strong><code>Focaloop v0.5.4</code> offline aligner dependency &amp; cis-SNPs:</strong> Missing Python <code>mappy</code>/<code>bowtie2</code> binaries block <code>expressionloop</code>, while generic exact 20-mers miss environmental strains with 5&ndash;12 SNPs; solved via native <code>KmerEqKernel</code>, packed archive <code>c69.focaloop.tar.zst</code>, and flat 12-mer/10-mer C++ phasing.</li>
+            <li><strong>Global k-mer uniqueness trap:</strong> Concatenating sister MAGs (<code>0.0003</code> sub/site apart) blacklisted conserved anchors in split discovery until run per genome.</li>
+        </ul>
+    </section>
+
+    <footer class="blog-footer">
+        <p style="margin-bottom:0.75rem; font-weight:600; color:#334155;">Related Conjecture Audits &amp; Master Scorecard</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="2026-12-20-archaea-cag-glutamate-code-conjecture-199.html" class="link-pill">#199 Sukunaarchaeum CAG</a>
+            <a href="2026-12-20-spider-horseshoe-crab-trans-splicing-conjecture-297.html" class="link-pill">#297 Spider Trans-Splicing</a>
+            <a href="2026-12-20-ciliate-subcodon-microexons-conjecture-1.html" class="link-pill">#1 Ciliate Microexons</a>
+            <a href="2026-12-20-human-rnasel-mrna-religation-conjecture-26.html" class="link-pill">#26 Human RNase L</a>
+            <a href="2026-12-20-sponge-cnidarian-histidine-pathway-conjecture-35.html" class="link-pill">#35 Sponge Histidine</a>
+            <span class="link-pill" style="opacity:0.75; cursor:default;">#122 (Audit Pending)</span>
+            <a href="2026-12-20-asgard-permuted-circular-5s-rrna-conjecture-143.html" class="link-pill">#143 Asgard Circular 5S</a>
+            <a href="2026-12-20-eukaryote-smc7-smc8-kleisin-complex-conjecture-103.html" class="link-pill">#103 SMC7/SMC8 Complex</a>
+        </div>
+    </footer>
+</div>
+
+<script>
+const OG_DATA = [{"og": "AcylCoA_dehydrogenase", "taxa": 24, "intr": 2, "ortho": "mobile_independent_sites", "j": "528,522", "spl_w": 0.0201, "e3_w": 0.0189, "pre_w": null, "fs1_w": 0.6988, "fs2_w": 0.6965, "gws_p": 0.005795}, {"og": "CTP_synthase", "taxa": 24, "intr": 1, "ortho": "single_taxon", "j": "92", "spl_w": 0.2676, "e3_w": 0.0225, "pre_w": 0.0146, "fs1_w": 0.9638, "fs2_w": 1.0537, "gws_p": 0.001399}, {"og": "Cbf5_pseudouridine_synthase", "taxa": 24, "intr": 3, "ortho": "conserved_orthologous", "j": "168,168,168", "spl_w": 0.0232, "e3_w": 0.0205, "pre_w": 0.0206, "fs1_w": 0.8972, "fs2_w": 1.6594, "gws_p": 0.001874}, {"og": "GTPase_family", "taxa": 11, "intr": 2, "ortho": "conserved_orthologous", "j": "42,42", "spl_w": 0.3312, "e3_w": 0.1307, "pre_w": null, "fs1_w": 0.6118, "fs2_w": 1.16, "gws_p": 1.0}, {"og": "IF2_translation_init", "taxa": 24, "intr": 2, "ortho": "conserved_orthologous", "j": "95,96", "spl_w": 0.1127, "e3_w": 0.0231, "pre_w": 0.022, "fs1_w": 0.9647, "fs2_w": 1.2058, "gws_p": 0.007864}, {"og": "Lokiactin", "taxa": 24, "intr": 1, "ortho": "single_taxon", "j": "418", "spl_w": 0.0065, "e3_w": 0.0185, "pre_w": 0.0185, "fs1_w": 0.8613, "fs2_w": 1.8112, "gws_p": 0.000419}, {"og": "PEP_synthase", "taxa": 20, "intr": 2, "ortho": "conserved_orthologous", "j": "353,353", "spl_w": 0.023, "e3_w": 0.036, "pre_w": 0.0056, "fs1_w": 0.8044, "fs2_w": 1.0919, "gws_p": 2e-06}, {"og": "RFC_small_subunit", "taxa": 24, "intr": 4, "ortho": "conserved_orthologous", "j": "80,80,80,80", "spl_w": 0.0256, "e3_w": 0.1394, "pre_w": 0.0019, "fs1_w": 0.8084, "fs2_w": 1.523, "gws_p": 5.2e-05}, {"og": "RNA_polymerase_subunit", "taxa": 7, "intr": 1, "ortho": "single_taxon", "j": "13", "spl_w": 0.0052, "e3_w": 0.0042, "pre_w": 0.0072, "fs1_w": 0.658, "fs2_w": 1.5623, "gws_p": 1.0}, {"og": "Roadblock_LC7", "taxa": 24, "intr": 3, "ortho": "conserved_orthologous", "j": "72,72,70", "spl_w": 0.0098, "e3_w": 0.0087, "pre_w": 0.0001, "fs1_w": 0.981, "fs2_w": 1.4847, "gws_p": 0.074971}, {"og": "RtcB_RNA_ligase", "taxa": 24, "intr": 2, "ortho": "mobile_independent_sites", "j": "174,142", "spl_w": 0.0173, "e3_w": 0.0162, "pre_w": 0.0259, "fs1_w": 0.983, "fs2_w": 1.3694, "gws_p": 0.00898}, {"og": "Transketolase_C", "taxa": 24, "intr": 2, "ortho": "conserved_orthologous", "j": "90,90", "spl_w": 0.1097, "e3_w": 0.0291, "pre_w": 0.0072, "fs1_w": 0.8567, "fs2_w": 1.8033, "gws_p": 0.000106}, {"og": "VWA_domain_ATPase", "taxa": 7, "intr": 1, "ortho": "single_taxon", "j": "427", "spl_w": 0.0874, "e3_w": 0.0132, "pre_w": 0.0021, "fs1_w": 0.5626, "fs2_w": 0.5613, "gws_p": 1.0}];
+function filterLedger() {
+    const val = document.getElementById('orthoFilter').value;
+    const tbody = document.getElementById('ledgerBody');
+    const rows = OG_DATA.filter(r => val === 'ALL' || r.ortho === val);
+    tbody.innerHTML = rows.map(r => {
+        const badge = r.ortho === 'conserved_orthologous' ? 'Orthologous' : (r.ortho === 'mobile_independent_sites' ? 'Mobile' : 'Single');
+        return '<tr>' +
+            '<td><strong>' + r.og.replace(/_/g, ' ') + '</strong></td>' +
+            '<td>' + r.taxa + ' (' + r.intr + ')</td>' +
+            '<td>' + badge + ' [' + r.j + ']</td>' +
+            '<td>' + (r.spl_w !== null ? r.spl_w.toFixed(4) : '—') + '</td>' +
+            '<td>' + (r.pre_w !== null ? r.pre_w.toFixed(4) : '—') + '</td>' +
+            '<td>' + (r.fs1_w !== null ? r.fs1_w.toFixed(3) : '—') + '</td>' +
+            '<td>' + (r.fs2_w !== null ? r.fs2_w.toFixed(3) : '—') + '</td>' +
+            '<td>' + (r.gws_p !== null ? r.gws_p.toExponential(2) : '—') + '</td>' +
+            '</tr>';
+    }).join('');
+}
+filterLedger();
+</script>
+</body>
+</html>
