@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Human Cells Religate and Translate RNASEL-Cleaved mRNAs? Auditing Conjecture #26 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Human RNASEL Cleavage-Ligation Is Not Translated In Vivo (#26)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-human-rnasel-mrna-religation-conjecture-26.html">
+    <meta name="twitter:description" content="Auditing Conjecture #26 across 882 mammals, 38 bulk &amp; pre-lysis controls, 8 Nanopore direct-RNA libraries, and 24 Ribo-seq runs (~3.0B footprints).">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/human_rnasel_religation_conjecture26_card.png">
+
+    <meta property="og:title" content="Do Human Cells Religate and Translate RNASEL-Cleaved mRNAs? Auditing Conjecture #26">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-human-rnasel-mrna-religation-conjecture-26.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/human_rnasel_religation_conjecture26_card.png">
+    <meta property="og:description" content="Pure-stack evolutionary, cell-free biochemical, Nanopore direct-RNA, and FL-07 RiboLoop audit of Claude Conjecture #26.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.75rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+        }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+        .hero-kpi {
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 1.6rem 1.75rem;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+        }
+        .hero-kpi-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: #991b1b;
+            color: #fee2e2;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 0.9rem;
+            letter-spacing: 0.04em;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 1rem;
+        }
+        @media (max-width: 720px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .kpi-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .kpi-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+        .kpi-lbl {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+        @media (max-width: 860px) {
+            .figure-container { margin: 1.8rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.2rem; }
+        }
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .figure-caption {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: left;
+            line-height: 1.52;
+        }
+        .blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0 2rem;
+            font-size: 0.9rem;
+        }
+        .blog-table th, .blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 9px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .blog-table th {
+            background: var(--bg-light);
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .sub-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        footer.blog-footer {
+            border-top: 1px solid var(--border-gray);
+            margin-top: 3.5rem;
+            padding: 2rem 0 3rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow header-nav">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Back to Master Scorecard</a>
+            <span class="sub-note">Claude Conjecture #26 Audit &middot; December 20, 2026</span>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">Pure-Stack Evolutionary &amp; Ribosome Footprinting Audit &middot; Problem #38</div>
+        <h1 class="post-title">Do Human Cells Religate and Translate mRNAs Cleaved by the Antiviral Enzyme RNASEL?</h1>
+        <p class="lead">
+            Public RNA-seq reads contain thousands of internal <code>UU/UA</code> coding deletions during innate immune activation. Yet comparative genomics across <code>882</code> mammals, cell-free controls, RT-free Nanopore reads, and three Ribo-seq cohorts refute translated religation.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Scorecard</a>
+            <a href="2026-12-18-hsp70-trans-splicing-conjecture-144.html" class="link-pill">#144 HSP70 Trans-Splicing</a>
+            <a href="2026-12-18-linc03112-microprotein-conjecture-25.html" class="link-pill">#25 LINC03112 Microprotein</a>
+            <a href="2026-12-17-pd1-loss-conjecture-252.html" class="link-pill">#252 PD-1 Loss</a>
+            <a href="2026-12-20-ciliate-subcodon-microexons-conjecture-1.html" class="link-pill">#1 Ciliate Subcodon Microexons</a>
+            <a href="2026-12-20-archaea-cag-glutamate-code-conjecture-199.html" class="link-pill">#199 Archaea CAG&rarr;Glu</a>
+            <a href="2026-12-20-shark-fifth-tcr-chain-conjecture-207.html" class="link-pill">#207 Shark Fifth TCR</a>
+            <a href="2026-12-20-spider-horseshoe-crab-trans-splicing-conjecture-297.html" class="link-pill">#297 Spider Trans-Splicing</a>
+        </div>
+
+        <section class="hero-kpi">
+            <span class="hero-kpi-badge">CONJECTURE #26 VERDICT: REFUTED AS TRANSLATED PATHWAY</span>
+            <p style="margin-bottom:0.4rem;color:#e2e8f0;font-size:0.98rem;">
+                Trace <code>UU/UA</code> junctions appear in active cells, lysates, and naked RNA digests. Ribosomes do not queue across them.
+            </p>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-val">882</div>
+                    <div class="kpi-lbl">Mammals tested. 52 RNASEL-loss taxa show zero RTCB relaxation (K=1.50).</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val">+168.9</div>
+                    <div class="kpi-lbl">UU/UA excess per 100M reads in cell-free active RNASEL lysates.</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val">32.3%</div>
+                    <div class="kpi-lbl">Frame-0 share in RT-free Nanopore WT + 2-5A reads (67.7% out of frame).</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val">0 / 29</div>
+                    <div class="kpi-lbl">Tiled ribosome queues across 3 Ribo-seq cohorts (~3.0B reads).</div>
+                </div>
+            </div>
+        </section>
+
+        <h2>1. The Hypothesis and Four Empirical Tests</h2>
+        <p>
+            Viral dsRNA triggers human 2&prime;,5&prime;-oligoadenylate activation of endoribonuclease <code>RNASEL</code>. Active <code>RNASEL</code> cuts single-stranded mRNAs after <code>UU</code> and <code>UA</code> motifs. Cleavage leaves <code>2&prime;,3&prime;</code>-cyclic phosphate and <code>5&prime;-OH</code> ends. Those ends match the tRNA splicing ligase complex <code>RTCB</code> and cofactor <code>ARCHEASE</code> (<code>ZBTB8OS</code>).
+        </p>
+        <p>
+            Conjecture #26 predicts cells religate cleaved mRNAs into shorter reading frames and translate novel proteins. Four tests audit every step using pure in-house tools. The stack combines <code>SQUINT</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3 Wave-2</code>, <code>Focaloop</code>, and <code>FL-07 RiboLoop</code>.
+        </p>
+
+        <h2>2. Mammalian Evolution Separates RNASEL Arms Races From Housekeeping RTCB</h2>
+        <p>
+            If <code>RTCB</code> and <code>ARCHEASE</code> maintained ligated mRNAs, mammals losing <code>RNASEL</code> should shift ligase selection. Screening <code>882</code> mammalian genomes from <code>SQUINT-TOGA2</code> flags <code>52</code> lineages with absent or truncated <code>RNASEL</code>. Each retained at least four intact housekeeping controls.
+        </p>
+        <p>
+            Loss clusters in shrews. All six <code>Sorex</code> species retain <code>95%&ndash;96%</code> intact <code>OAS1</code> and <code>OAS3</code> without <code>RNASEL</code>. Other losses span <code>14</code> cricetid rodents, six lagomorphs, four bats, three cetaceans, and two mustelids. Yet <code>HyPhy 3 Wave-2</code> finds zero ligase relaxation across those <code>52</code> lineages. On <code>RTCB</code> (<code>799</code> taxa, <code>505</code> codons), <code>WALRUS</code> detects zero selection (<code>p = 1.0</code>). <code>BUSTED</code> stays null (<code>p = 0.401</code>). <code>Contrast-FEL</code> finds zero divergent sites (<code>q &lt; 0.20</code>). <code>RELAX</code> detects mild tightening instead of relaxation (<code>K = 1.505, p = 0.0052</code>).
+        </p>
+        <p>
+            Cofactor <code>ZBTB8OS</code> (<code>804</code> taxa, <code>167</code> codons) stays neutral (<code>RELAX K = 1.049, p = 0.697</code>; <code>Contrast-FEL 0/167</code>; <code>BUSTED p = 0.315</code>). Meanwhile, <code>RNASEL</code> evolves rapidly (<code>WALRUS LRT = 2,140.8</code>, <code>153</code> branches, <code>56</code> <code>FEL</code> sites, <code>158</code> <code>MEME</code> sites). <code>OAS1</code>, <code>OAS2</code>, and <code>OAS3</code> also diversify. Ribotoxic stress kinase <code>MAP3K20</code> intensifies in <code>RNASEL</code>-loss mammals (<code>K = 4.510, p = 1.5e-5</code>).
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="Arial, Helvetica, sans-serif">
+  <rect width="920" height="420" fill="#ffffff" rx="8"/>
+  <rect x="0" y="0" width="920" height="52" fill="#0f172a" rx="8"/>
+  <rect x="0" y="42" width="920" height="10" fill="#0f172a"/>
+  <text x="20" y="24" font-size="15" font-weight="bold" fill="#f8fafc">Module 1: Comparative Genomics Across 882 Mammals (HyPhy 3 Wave-2 / WALRUS)</text>
+  <text x="20" y="42" font-size="11.5" fill="#94a3b8">RNASEL is lost in 52 high-quality lineages, yet RTCB and ARCHEASE show zero co-evolutionary relaxation</text>
+
+  <rect x="16" y="66" width="414" height="338" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+  <text x="30" y="88" font-size="12.5" font-weight="bold" fill="#0f172a">RNASEL-Loss Lineages (52 with &gt;=4/5 HK Intact)</text>
+  <text x="190" y="123" text-anchor="end" font-size="11.5" fill="#1e293b">Other mammals</text><rect x="198" y="108" width="185.0" height="22" rx="4" fill="#64748b"/><text x="389.0" y="123" font-size="11.5" font-weight="bold" fill="#0f172a">17</text><text x="190" y="159" text-anchor="end" font-size="11.5" fill="#1e293b">Cricetidae (voles)</text><rect x="198" y="144" width="152.4" height="22" rx="4" fill="#c2410c"/><text x="356.4" y="159" font-size="11.5" font-weight="bold" fill="#0f172a">14</text><text x="190" y="195" text-anchor="end" font-size="11.5" fill="#1e293b">Lagomorpha (pikas/hares)</text><rect x="198" y="180" width="65.3" height="22" rx="4" fill="#c2410c"/><text x="269.3" y="195" font-size="11.5" font-weight="bold" fill="#0f172a">6</text><text x="190" y="231" text-anchor="end" font-size="11.5" fill="#1e293b">Sorex (shrews)</text><rect x="198" y="216" width="65.3" height="22" rx="4" fill="#c2410c"/><text x="269.3" y="231" font-size="11.5" font-weight="bold" fill="#0f172a">6</text><text x="190" y="267" text-anchor="end" font-size="11.5" fill="#1e293b">Chiroptera (bats)</text><rect x="198" y="252" width="43.5" height="22" rx="4" fill="#64748b"/><text x="247.5" y="267" font-size="11.5" font-weight="bold" fill="#0f172a">4</text><text x="190" y="303" text-anchor="end" font-size="11.5" fill="#1e293b">Cetacea (cetaceans)</text><rect x="198" y="288" width="32.6" height="22" rx="4" fill="#64748b"/><text x="236.6" y="303" font-size="11.5" font-weight="bold" fill="#0f172a">3</text><text x="190" y="339" text-anchor="end" font-size="11.5" fill="#1e293b">Mustela (ferret)</text><rect x="198" y="324" width="21.8" height="22" rx="4" fill="#64748b"/><text x="225.8" y="339" font-size="11.5" font-weight="bold" fill="#0f172a">2</text>
+  <text x="30" y="376" font-size="10.5" fill="#475569">Total TOGA2 mammals: 882 | Intact: 792 | Absent: 55 | Truncated: 20</text>
+  <text x="30" y="393" font-size="10.5" fill="#475569">All 6 Sorex shrews lose RNASEL (0% cov) while keeping OAS1/OAS3 intact.</text>
+
+  <rect x="442" y="66" width="462" height="338" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+  <text x="456" y="84" font-size="12.5" font-weight="bold" fill="#0f172a">WALRUS Episodic Selection (LRT) &amp; RELAX K in Loss Mammals</text>
+  <text x="572" y="106" text-anchor="end" font-size="11" fill="#1e293b">RNASEL (effector)</text><rect x="580" y="92" width="140.0" height="18" rx="3" fill="#dc2626"/><text x="726.0" y="105" font-size="10.5" fill="#0f172a">2140.8 | Focal gene</text><text x="572" y="134" text-anchor="end" font-size="11" fill="#1e293b">OAS1 (sensor)</text><rect x="580" y="120" width="85.9" height="18" rx="3" fill="#dc2626"/><text x="671.9" y="133" font-size="10.5" fill="#0f172a">1313.5 | Focal gene</text><text x="572" y="162" text-anchor="end" font-size="11" fill="#1e293b">OAS2 (sensor)</text><rect x="580" y="148" width="57.0" height="18" rx="3" fill="#dc2626"/><text x="643.0" y="161" font-size="10.5" fill="#0f172a">872.3 | Focal gene</text><text x="572" y="190" text-anchor="end" font-size="11" fill="#1e293b">OAS3 (sensor)</text><rect x="580" y="176" width="18.9" height="18" rx="3" fill="#dc2626"/><text x="604.9" y="189" font-size="10.5" fill="#0f172a">289.0 | Focal gene</text><text x="572" y="218" text-anchor="end" font-size="11" fill="#1e293b">XRN1 (exonuclease)</text><rect x="580" y="204" width="6.1" height="18" rx="3" fill="#2563eb"/><text x="592.1" y="217" font-size="10.5" fill="#0f172a">92.7 | K=1.17, p=0.2048</text><text x="572" y="246" text-anchor="end" font-size="11" fill="#1e293b">MAP3K20 (ZAKalpha)</text><rect x="580" y="232" width="4.6" height="18" rx="3" fill="#2563eb"/><text x="590.6" y="245" font-size="10.5" fill="#0f172a">69.6 | K=4.51, p=1.5e-5</text><text x="572" y="274" text-anchor="end" font-size="11" fill="#1e293b">PDE12 (2'-5' PDE)</text><rect x="580" y="260" width="3.7" height="18" rx="3" fill="#2563eb"/><text x="589.7" y="273" font-size="10.5" fill="#0f172a">55.8 | K=1.06, p=0.8450</text><text x="572" y="302" text-anchor="end" font-size="11" fill="#1e293b">RTCB (tRNA ligase)</text><rect x="580" y="288" width="3.0" height="18" rx="3" fill="#94a3b8"/><text x="589.0" y="301" font-size="10.5" fill="#0f172a">0.0 | K=1.50, p=0.0052</text><text x="572" y="330" text-anchor="end" font-size="11" fill="#1e293b">ARCHEASE (ZBTB8OS)</text><rect x="580" y="316" width="3.0" height="18" rx="3" fill="#94a3b8"/><text x="589.0" y="329" font-size="10.5" fill="#0f172a">0.0 | K=1.05, p=0.6972</text><text x="572" y="358" text-anchor="end" font-size="11" fill="#1e293b">DDX1 (cofactor)</text><rect x="580" y="344" width="3.0" height="18" rx="3" fill="#94a3b8"/><text x="589.0" y="357" font-size="10.5" fill="#0f172a">0.0 | K=1.12, p=0.4018</text>
+  <text x="456" y="388" font-size="10" fill="#475569">Contrast-FEL (loss vs intact): 0/505 in RTCB, 0/167 in ARCHEASE, 0/all 6 at q&lt;0.20.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Comparative mammalian genomics across 882 TOGA2 assemblies.</strong> Fifty-two mammalian lineages lose <code>RNASEL</code>, including all six <code>Sorex</code> shrews. Ligase <code>RTCB</code> and cofactor <code>ARCHEASE</code> show zero relaxation or site divergence.
+            </figcaption>
+        </figure>
+
+        <h2>3. Cell-Free Lysates and Naked RNA Create Motif-Specific Junctions</h2>
+        <p>
+            Bulk RNA-seq of cultured <code>A549</code> cells confirms active <code>RNASEL</code> raises internal <code>UU/UA</code> deletions (<code>15&ndash;3,000 nt</code>). Reads are scored after subtracting GENCODE v44 colinear transcripts. In <code>PRJNA510831</code>, wild-type poly(I:C) replicates yield <code>+42.5</code> to <code>+95.7</code> excess <code>UU/UA</code> junctions per <code>100M</code> positions. Control and <code>RNASEL</code> knockout cells stay negative (<code>-5.8</code> to <code>-12.0</code>). In <code>PRJNA1021271</code>, active cells reach <code>+52.7</code> to <code>+251.0</code> per <code>100M</code>. Nascent nuclear <code>4sU</code>-RNA in <code>SRP587888</code> stays flat (<code>+1.76</code> per <code>100M</code>).
+        </p>
+        <p>
+            Three non-living biochemical controls show this signature forms outside intact cellular translation.
+        </p>
+        <ul>
+            <li><strong>Cell-free HEK293 lysates (<code>PRJNA1435780</code>):</strong> Extracts with active <code>RNASEL(410-741)</code> yield <code>+139.2</code> and <code>+168.9</code> excess junctions per <code>100M</code> positions. Wild-type lysates add <code>+94.4</code> and <code>+115.9</code>, outpacing intact <code>A549</code> cells. Inactive <code>RNASEL(1-409)</code> stays negative (<code>-1.4</code> and <code>-1.8</code>). Roughly <code>68%&ndash;70%</code> of multi-read active-lysate hits share one PCR start offset (entropy <code>0.45&ndash;0.47</code> bits).</li>
+            <li><strong>Naked purified RNA + RNase A (<code>SRP564862</code>):</strong> Protein-free RNA cut by RNase A holds <code>2&prime;,3&prime;</code>-cyclic phosphate <code>U/C</code> ends. Dual <code>U/C</code> deletions jump from <code>8.5%</code> to <code>33.7%</code> in HCT116 RNA (<code>+739</code> excess). HT29 RNA jumps from <code>10.2%</code> to <code>40.1%</code> (<code>+728</code> excess). Zero cells or ligases are present.</li>
+            <li><strong>Fused human-mouse heterokaryons (<code>PRJNA470651</code>):</strong> Exact <code>24-mer</code> probes require at least two species-diagnostic mismatches. Three fused <code>Het_4hr</code> replicates yield <code>8,675</code> cross-species chimeras (<code>10.6%&ndash;28.5%</code> of random mixing). Pure human PEG-treated B cells show only <code>337&ndash;355</code> background hits.</li>
+        </ul>
+        <p>A pure k-mer <code>Focaloop panexpr</code> index over <code>PRJNA510831</code> streamed <code>1,161,396</code> reads across <code>12</code> runs (<code>36.1%</code> map rate, archived in <code>c26.focaloop.tar.zst</code>). Active wild-type cells spare mitochondrial mRNAs such as <code>MT-ND4</code> (<code>log2FC = +2.48, padj = 0.017</code>). Chained zero-byte queries confirm strong poly(I:C) induction of <code>IFIT2</code> (discovery <code>log2FC = +8.50, p = 2.4e-12</code>; holdout <code>p = 2.7e-09</code>). Meanwhile, ligase subunits <code>RTCB</code> (<code>padj = 0.55</code>) and <code>ZBTB8OS</code> (<code>padj = 0.65</code>) stay unchanged.</p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th style="width:24%;">Run &amp; Preparation</th>
+                    <th style="width:15%;">Colinear Reads</th>
+                    <th style="width:18%;">UU/UA Excess (/100M)</th>
+                    <th style="width:16%;">Jackpots (&gt;=80%)</th>
+                    <th style="width:27%;">Top 2 of 256 Cut Pairs</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>SRR37574306</code><br><span class='sub-note'>Cell-free HEK293 active RNASEL(410-741) r2</span></td><td>39,436,814</td><td><strong>+2096.5</strong><br><span class='sub-note'>+168.94 / 100M</span></td><td>148 / 217<br><span class='sub-note'>H=0.47</span></td><td><code>TA_TT (1375), TT_TA (1364)</code></td></tr>
+<tr><td><code>SRR37574309</code><br><span class='sub-note'>Cell-free HEK293 WT RNASEL lysate r1</span></td><td>40,437,730</td><td><strong>+1473.0</strong><br><span class='sub-note'>+115.85 / 100M</span></td><td>143 / 217<br><span class='sub-note'>H=0.48</span></td><td><code>TA_TT (964), TT_TA (928)</code></td></tr>
+<tr><td><code>SRR37574305</code><br><span class='sub-note'>Cell-free HEK293 inactive RNASEL(1-409) r1</span></td><td>44,676,848</td><td><strong>-25.2</strong><br><span class='sub-note'>-1.79 / 100M</span></td><td>21 / 37<br><span class='sub-note'>H=0.66</span></td><td><code>AA_AG (672), AG_AA (554)</code></td></tr>
+<tr><td><code>SRR26186551</code><br><span class='sub-note'>Intact A549 WT + poly(I:C) r1</span></td><td>42,076,067</td><td><strong>+5069.7</strong><br><span class='sub-note'>+251.02 / 100M</span></td><td>28 / 135<br><span class='sub-note'>H=1.26</span></td><td><code>TT_TA (3312), TA_TT (3157)</code></td></tr>
+<tr><td><code>SRR26186555</code><br><span class='sub-note'>Intact A549 WT + 2-5A r2</span></td><td>28,612,330</td><td><strong>+2306.3</strong><br><span class='sub-note'>+167.93 / 100M</span></td><td>7 / 49<br><span class='sub-note'>H=1.34</span></td><td><code>TT_TA (1636), TA_TT (1390)</code></td></tr>
+<tr><td><code>SRR28561883</code><br><span class='sub-note'>Intact A549 WT Control r3</span></td><td>121,783,347</td><td><strong>-127.8</strong><br><span class='sub-note'>-4.56 / 100M</span></td><td>0 / 3<br><span class='sub-note'>H=2.39</span></td><td><code>AA_AG (193), AG_AA (153)</code></td></tr>
+<tr><td><code>SRR8356479</code><br><span class='sub-note'>Intact A549 WT + poly(I:C) r3</span></td><td>13,429,773</td><td><strong>+623.8</strong><br><span class='sub-note'>+95.74 / 100M</span></td><td>2 / 5<br><span class='sub-note'>H=0.95</span></td><td><code>TT_TA (475), TA_TT (441)</code></td></tr>
+<tr><td><code>SRR8356473</code><br><span class='sub-note'>Intact A549 RNASEL KO + poly(I:C) r3</span></td><td>20,050,028</td><td><strong>-114.5</strong><br><span class='sub-note'>-11.77 / 100M</span></td><td>0 / 10<br><span class='sub-note'>H=1.91</span></td><td><code>AA_AG (340), AG_AA (291)</code></td></tr>
+<tr><td><code>SRR33713778</code><br><span class='sub-note'>Nascent nuclear 4sU-RNA WT + poly(I:C) r2</span></td><td>14,690,745</td><td><strong>+32.0</strong><br><span class='sub-note'>+1.76 / 100M</span></td><td>2 / 8<br><span class='sub-note'>H=0.94</span></td><td><code>AA_AG (140), AG_AA (107)</code></td></tr>
+<tr><td><code>SRR33713783</code><br><span class='sub-note'>Nascent nuclear 4sU-RNA WT Mock r1</span></td><td>12,578,437</td><td><strong>-95.2</strong><br><span class='sub-note'>-6.10 / 100M</span></td><td>1 / 7<br><span class='sub-note'>H=1.45</span></td><td><code>AG_AA (192), AA_AG (189)</code></td></tr>
+            </tbody>
+        </table>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="Arial, Helvetica, sans-serif">
+  <rect width="920" height="440" fill="#ffffff" rx="8"/>
+  <rect x="0" y="0" width="920" height="52" fill="#0f172a" rx="8"/>
+  <rect x="0" y="42" width="920" height="10" fill="#0f172a"/>
+  <text x="20" y="24" font-size="15" font-weight="bold" fill="#f8fafc">Module 2: Cell-Free Lysates, Naked RNA, and Chimeric Controls (38 Runs)</text>
+  <text x="20" y="42" font-size="11.5" fill="#94a3b8">Cleavage-ligation junctions form post-lysis in cell-free extracts, in naked RNA + RNase A, and across fused human-mouse genomes</text>
+
+  <rect x="14" y="62" width="600" height="364" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+  <line x1="300" y1="72" x2="300" y2="416" stroke="#64748b" stroke-dasharray="3,3"/>
+  <text x="260" y="88" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA1435780 active lysate r2</text><rect x="300.0" y="78" width="136.4" height="13" rx="2" fill="#dc2626"/><text x="441.4" y="88" text-anchor="start" font-size="10" fill="#0f172a">+168.9 /100M (+2096)</text><text x="260" y="108" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA1435780 active lysate r1</text><rect x="300.0" y="98" width="112.4" height="13" rx="2" fill="#dc2626"/><text x="417.4" y="108" text-anchor="start" font-size="10" fill="#0f172a">+139.2 /100M (+1907)</text><text x="260" y="128" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA1435780 WT lysate r1</text><rect x="300.0" y="118" width="93.6" height="13" rx="2" fill="#ea580c"/><text x="398.6" y="128" text-anchor="start" font-size="10" fill="#0f172a">+115.8 /100M (+1473)</text><text x="260" y="148" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA1435780 WT lysate r2</text><rect x="300.0" y="138" width="76.2" height="13" rx="2" fill="#ea580c"/><text x="381.2" y="148" text-anchor="start" font-size="10" fill="#0f172a">+94.3 /100M (+1230)</text><text x="260" y="168" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA1435780 dead 1-409 lysate r1</text><rect x="298.0" y="158" width="2.0" height="13" rx="2" fill="#94a3b8"/><text x="306.0" y="168" text-anchor="start" font-size="10" fill="#0f172a">-1.8 /100M (-25)</text><text x="260" y="188" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA1021271 WT+poly(I:C) r1</text><rect x="300.0" y="178" width="202.7" height="13" rx="2" fill="#2563eb"/><text x="507.7" y="188" text-anchor="start" font-size="10" fill="#0f172a">+251.0 /100M (+5070)</text><text x="260" y="208" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA1021271 WT+2-5A r2</text><rect x="300.0" y="198" width="135.6" height="13" rx="2" fill="#2563eb"/><text x="440.6" y="208" text-anchor="start" font-size="10" fill="#0f172a">+167.9 /100M (+2306)</text><text x="260" y="228" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA1021271 WT+2-5A r1</text><rect x="300.0" y="218" width="94.1" height="13" rx="2" fill="#2563eb"/><text x="399.1" y="228" text-anchor="start" font-size="10" fill="#0f172a">+116.5 /100M (+1215)</text><text x="260" y="248" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA1021271 WT+2-5A r4</text><rect x="300.0" y="238" width="42.6" height="13" rx="2" fill="#2563eb"/><text x="347.6" y="248" text-anchor="start" font-size="10" fill="#0f172a">+52.7 /100M (+1437)</text><text x="260" y="268" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA1021271 WT Ctrl r3</text><rect x="296.3" y="258" width="3.7" height="13" rx="2" fill="#94a3b8"/><text x="306.0" y="268" text-anchor="start" font-size="10" fill="#0f172a">-4.6 /100M (-128)</text><text x="260" y="288" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA1021271 KO+RNaseA electro r1</text><rect x="296.5" y="278" width="3.5" height="13" rx="2" fill="#94a3b8"/><text x="306.0" y="288" text-anchor="start" font-size="10" fill="#0f172a">-4.3 /100M (-12)</text><text x="260" y="308" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA510831 WT+poly(I:C) r3</text><rect x="300.0" y="298" width="77.3" height="13" rx="2" fill="#0284c7"/><text x="382.3" y="308" text-anchor="start" font-size="10" fill="#0f172a">+95.7 /100M (+624)</text><text x="260" y="328" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA510831 WT+poly(I:C) r2</text><rect x="300.0" y="318" width="66.6" height="13" rx="2" fill="#0284c7"/><text x="371.6" y="328" text-anchor="start" font-size="10" fill="#0f172a">+82.5 /100M (+529)</text><text x="260" y="348" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA510831 WT+poly(I:C) r1</text><rect x="300.0" y="338" width="34.3" height="13" rx="2" fill="#0284c7"/><text x="339.3" y="348" text-anchor="start" font-size="10" fill="#0f172a">+42.5 /100M (+225)</text><text x="260" y="368" text-anchor="end" font-size="10.5" fill="#1e293b">PRJNA510831 KO+poly(I:C) mean (n=3)</text><rect x="290.6" y="358" width="9.4" height="13" rx="2" fill="#94a3b8"/><text x="306.0" y="368" text-anchor="start" font-size="10" fill="#0f172a">-11.6 /100M (-119)</text><text x="260" y="388" text-anchor="end" font-size="10.5" fill="#1e293b">SRP587888 WT+poly(I:C) 4sU nascent</text><rect x="300.0" y="378" width="2.0" height="13" rx="2" fill="#0d9488"/><text x="307.0" y="388" text-anchor="start" font-size="10" fill="#0f172a">+1.8 /100M (+32)</text><text x="260" y="408" text-anchor="end" font-size="10.5" fill="#1e293b">SRP587888 WT mock 4sU nascent</text><rect x="295.1" y="398" width="4.9" height="13" rx="2" fill="#94a3b8"/><text x="306.0" y="408" text-anchor="start" font-size="10" fill="#0f172a">-6.1 /100M (-95)</text>
+
+  <rect x="626" y="62" width="280" height="176" fill="#fff7ed" stroke="#fed7aa" rx="6"/>
+  <text x="638" y="82" font-size="12" font-weight="bold" fill="#9a3412">Naked Purified RNA + RNase A (SRP564862)</text>
+  <text x="638" y="98" font-size="10.5" fill="#431407">Zero cells, zero RTCB: U/C-bounded deletions jump</text>
+  <text x="638" y="122" font-size="11" fill="#1e293b">HCT116 NT: 8.5% U/C (excess -838)</text>
+  <text x="638" y="140" font-size="11" font-weight="bold" fill="#c2410c">HCT116 RNase A: 33.7% U/C (excess +739)</text>
+  <text x="638" y="164" font-size="11" fill="#1e293b">HT29 NT: 10.2% U/C (excess -482)</text>
+  <text x="638" y="182" font-size="11" font-weight="bold" fill="#c2410c">HT29 RNase A: 40.1% U/C (excess +728)</text>
+  <text x="638" y="206" font-size="10.5" fill="#7c2d12">PCR jackpots in cell-free active lysates:</text>
+  <text x="638" y="222" font-size="10.5" font-weight="bold" fill="#7c2d12">68-70% of multi-read hits (H=0.45-0.47 bits)</text>
+
+  <rect x="626" y="248" width="280" height="178" fill="#eff6ff" stroke="#bfdbfe" rx="6"/>
+  <text x="638" y="268" font-size="12" font-weight="bold" fill="#1e3a8a">Human-Mouse Chimeras (PRJNA470651)</text>
+  <text x="638" y="284" font-size="10.5" fill="#1e40af">&gt;=2 diagnostic bases, colinear-subtracted</text>
+  <text x="638" y="308" font-size="11" font-weight="bold" fill="#1d4ed8">Het 4h rep1: 2,943 HM (24.6% rand)</text>
+  <text x="638" y="326" font-size="11" font-weight="bold" fill="#1d4ed8">Het 4h rep2: 4,283 HM (28.5% rand)</text>
+  <text x="638" y="344" font-size="11" font-weight="bold" fill="#1d4ed8">Het 4h rep3: 1,449 HM (10.6% rand)</text>
+  <text x="638" y="368" font-size="11" fill="#334155">Pure human PEG B rep1: 355 HM</text>
+  <text x="638" y="386" font-size="11" fill="#334155">Pure human PEG B rep2: 337 HM</text>
+  <text x="638" y="410" font-size="10.5" fill="#1e3a8a">8,675 cross-species chimeras across fused cells</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Bulk RNA-seq and non-cellular controls across 38 public libraries.</strong> Active cell-free extracts, naked purified RNA digested with RNase A, and fused human-mouse cells generate motif-matched junctions without intact cellular translation.
+            </figcaption>
+        </figure>
+
+        <h2>4. Native RT-Free Nanopore Reads Carry Unframed UU/UA Deletions</h2>
+        <p>
+            Reverse transcriptase template switching cannot explain direct-RNA Nanopore reads. All eight libraries of <code>PRJNA1269731</code> were audited directly. Wild-type <code>A549</code> cells with <code>2-5A</code> (<code>SRR33793356</code>, <code>4.14M</code> reads) contain <code>1,012</code> distinct <code>UU/UA</code> coding deletions versus <code>524.0</code> background sites (<code>+488.0</code> excess). Untreated control cells stay negative (<code>-146.5</code>).
+        </p>
+        <p>
+            Two features rule out selective coding rescue. First, knocking out cytoplasmic 5&prime;-3&prime; exonuclease <code>XRN1</code> (<code>SRR33793364</code>, <code>3.40M</code> reads, <code>+418.3</code> excess) does not raise religation rates per mapped read (<code>23.6</code> vs <code>24.4</code> per <code>100k</code> reads). Second, coding frame offsets split uniformly into thirds: <code>32.3%</code> frame-0, <code>33.2%</code> frame-+1, and <code>34.5%</code> frame-+2 in wild-type <code>2-5A</code> (<code>33.6% / 34.7% / 31.7%</code> in <code>XRN1</code> knockout). Most ligated coding RNAs cause frameshifts and premature stops.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" font-family="Arial, Helvetica, sans-serif">
+  <rect width="920" height="390" fill="#ffffff" rx="8"/>
+  <rect x="0" y="0" width="920" height="52" fill="#0f172a" rx="8"/>
+  <rect x="0" y="42" width="920" height="10" fill="#0f172a"/>
+  <text x="20" y="24" font-size="15" font-weight="bold" fill="#f8fafc">Module 3: RT-Free Nanopore Direct-RNA Native Strand Audit (PRJNA1269731)</text>
+  <text x="20" y="42" font-size="11.5" fill="#94a3b8">Internal UU/UA CDS deletions exist in native RT-free reads (+488 excess), independent of XRN1 and uniformly out of frame</text>
+
+  <rect x="16" y="64" width="530" height="312" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+  <text x="30" y="84" font-size="12.5" font-weight="bold" fill="#0f172a">UU/UA CDS Deletion Excess Over +3..+8 nt Background</text>
+  <line x1="250" y1="90" x2="250" y2="365" stroke="#64748b" stroke-dasharray="3,3"/>
+  <text x="164" y="109" text-anchor="end" font-size="11" fill="#1e293b">WT + 2-5A (polyA)</text><rect x="250.0" y="95" width="168.9" height="20" rx="3" fill="#dc2626"/><text x="423.9" y="109" text-anchor="start" font-size="10.5" font-weight="bold" fill="#0f172a">+488.0 (obs 1012)</text><text x="164" y="144" text-anchor="end" font-size="11" fill="#1e293b">XRN1 KO + 2-5A (polyA)</text><rect x="250.0" y="130" width="144.8" height="20" rx="3" fill="#ea580c"/><text x="399.8" y="144" text-anchor="start" font-size="10.5" font-weight="bold" fill="#0f172a">+418.3 (obs 803)</text><text x="164" y="179" text-anchor="end" font-size="11" fill="#1e293b">XRN1 KO + 2-5A (total r2)</text><rect x="250.0" y="165" width="25.7" height="20" rx="3" fill="#f97316"/><text x="280.7" y="179" text-anchor="start" font-size="10.5" font-weight="bold" fill="#0f172a">+74.2 (obs 195)</text><text x="164" y="214" text-anchor="end" font-size="11" fill="#1e293b">XRN1 KO + 2-5A (total r3)</text><rect x="250.0" y="200" width="21.1" height="20" rx="3" fill="#f97316"/><text x="276.1" y="214" text-anchor="start" font-size="10.5" font-weight="bold" fill="#0f172a">+60.8 (obs 171)</text><text x="164" y="249" text-anchor="end" font-size="11" fill="#1e293b">XRN1 KO Ctrl (total r2)</text><rect x="239.3" y="235" width="10.7" height="20" rx="3" fill="#94a3b8"/><text x="256.0" y="249" text-anchor="start" font-size="10.5" font-weight="bold" fill="#0f172a">-31.0 (obs 37)</text><text x="164" y="284" text-anchor="end" font-size="11" fill="#1e293b">XRN1 KO Ctrl (total r3)</text><rect x="185.0" y="270" width="65.0" height="20" rx="3" fill="#94a3b8"/><text x="256.0" y="284" text-anchor="start" font-size="10.5" font-weight="bold" fill="#0f172a">-187.7 (obs 182)</text><text x="164" y="319" text-anchor="end" font-size="11" fill="#1e293b">WT Ctrl (polyA)</text><rect x="199.3" y="305" width="50.7" height="20" rx="3" fill="#94a3b8"/><text x="256.0" y="319" text-anchor="start" font-size="10.5" font-weight="bold" fill="#0f172a">-146.5 (obs 229)</text><text x="164" y="354" text-anchor="end" font-size="11" fill="#1e293b">XRN1 KO Ctrl (polyA)</text><rect x="165.3" y="340" width="84.7" height="20" rx="3" fill="#94a3b8"/><text x="256.0" y="354" text-anchor="start" font-size="10.5" font-weight="bold" fill="#0f172a">-244.8 (obs 274)</text>
+
+  <rect x="558" y="64" width="346" height="312" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+  <text x="574" y="84" font-size="12" font-weight="bold" fill="#0f172a">WT + 2-5A (polyA) (n=1126)</text><line x1="574" y1="132" x2="814" y2="132" stroke="#94a3b8" stroke-dasharray="3,3"/><text x="574" y="116" font-size="11" fill="#1e293b">F0 (in-frame)</text><rect x="666" y="102" width="103.4" height="18" rx="3" fill="#2563eb"/><text x="775.4" y="116" font-size="11" font-weight="bold" fill="#0f172a">32.3%</text><text x="574" y="146" font-size="11" fill="#1e293b">F+1 (shift)</text><rect x="666" y="132" width="106.3" height="18" rx="3" fill="#64748b"/><text x="778.3" y="146" font-size="11" font-weight="bold" fill="#0f172a">33.2%</text><text x="574" y="176" font-size="11" fill="#1e293b">F+2 (shift)</text><rect x="666" y="162" width="110.3" height="18" rx="3" fill="#94a3b8"/><text x="782.3" y="176" font-size="11" font-weight="bold" fill="#0f172a">34.5%</text>
+  <text x="574" y="222" font-size="12" font-weight="bold" fill="#0f172a">XRN1 KO + 2-5A (polyA) (n=874)</text><line x1="574" y1="270" x2="814" y2="270" stroke="#94a3b8" stroke-dasharray="3,3"/><text x="574" y="254" font-size="11" fill="#1e293b">F0 (in-frame)</text><rect x="666" y="240" width="107.6" height="18" rx="3" fill="#2563eb"/><text x="779.6" y="254" font-size="11" font-weight="bold" fill="#0f172a">33.6%</text><text x="574" y="284" font-size="11" fill="#1e293b">F+1 (shift)</text><rect x="666" y="270" width="110.9" height="18" rx="3" fill="#64748b"/><text x="782.9" y="284" font-size="11" font-weight="bold" fill="#0f172a">34.7%</text><text x="574" y="314" font-size="11" fill="#1e293b">F+2 (shift)</text><rect x="666" y="300" width="101.4" height="18" rx="3" fill="#94a3b8"/><text x="773.4" y="314" font-size="11" font-weight="bold" fill="#0f172a">31.7%</text>
+  <text x="574" y="346" font-size="10.5" fill="#475569">Random cleavage/religation expects 33.3% per frame.</text>
+  <text x="574" y="362" font-size="10.5" font-weight="bold" fill="#1e293b">~67% of ligated CDS mRNAs are frameshifted.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | RT-free Nanopore direct-RNA audit of PRJNA1269731.</strong> Native poly(A)+ and total-RNA libraries hold real <code>UU/UA</code> coding deletions under <code>2-5A</code>. Abundance ignores <code>XRN1</code> loss and reading frames remain random.
+            </figcaption>
+        </figure>
+
+        <h2>5. Hardened FL-07 RiboLoop Audit Finds Zero Tiled Translation</h2>
+        <p>
+            The decisive test checks whether ribosomes translate across ligated <code>UU/UA</code> junctions in cells. Three Ribo-seq cohorts totaling <code>24</code> runs (<code>~3.0 billion</code> reads) underwent empirical per-length calibration. Each run required at least <code>65%</code> frame-0 purity on <code>44</code> housekeeping genes and sharp <code>-12 nt</code> start-codon peaks.
+        </p>
+        <ul>
+            <li><strong>Cohort 1 (<code>PRJNA1021597</code>, <code>13</code> runs):</strong> Active wild-type cells yield <code>15</code> exclusive <code>UU/UA</code> junctions versus <code>255</code> non-<code>UU/UA</code> controls. All <code>9/9</code> multi-read <code>UU/UA</code> hits share one <code>5&prime;</code> start offset. Deduplicated A-site stop pausing is null (<code>2/14</code> vs <code>8/257</code>, Fisher <code>p = 0.088</code>).</li>
+            <li><strong>Cohort 2 (<code>PRJNA663848</code>, <code>7</code> runs with dead <code>H672N</code> controls):</strong> Active libraries reach <code>78.8%&ndash;84.6%</code> frame-0 purity. Yet only <code>50</code> exclusive <code>UU/UA</code> junctions appear versus <code>632</code> non-<code>UU/UA</code> controls. All <code>20/20</code> multi-read <code>UU/UA</code> hits are single-start PCR jackpots.</li>
+            <li><strong>Cohort 3 (<code>SRP113333</code>, <code>4</code> Influenza A runs):</strong> Zero exclusive <code>UU/UA</code> coding junctions appear (<code>0</code> vs <code>47</code> controls). Calibration also flagged a <code>5-nt</code> 3&prime; adapter residual before final trimming.</li>
+        </ul>
+        <div class="callout-amber">
+            <div class="callout-title">Why Naive A-Site Stop Pausing Looks Deceptively Significant</div>
+            <p style="margin-bottom:0;">
+                Cohort 2 naive deduplicated counts show <code>28.6%</code> stop codons on <code>UU/UA</code> junctions (<code>14/49</code>). Non-<code>UU/UA</code> controls sit at <code>10.9%</code> (<code>71/649</code>, <code>p = 0.0011</code>). Two geometric rules drive that gap. First, a <code>3&prime;-UA</code> edge supplies the first two bases (<code>TA</code>) of <code>TAA</code> and <code>TAG</code> stops at codon <code>c0</code>. Second, requiring <code>10&ndash;12 nt</code> flanks on a <code>28-nt</code> read locks the A-site (<code>+15 nt</code>) onto <code>c0..c0+3</code>. Matched to controls with stops at <code>c0..c0+3</code>, non-<code>UU/UA</code> occupancy is <code>91.9%</code> (<code>68/74</code>) vs <code>100%</code> (<code>14/14</code>, <code>p = 0.342</code>). Cohort 1 yields <code>p = 0.429</code>. Sense junctions match at <code>98.0%&ndash;99.0%</code> (<code>p = 0.700&ndash;0.785</code>).
+            </p>
+        </div>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" font-family="Arial, Helvetica, sans-serif">
+  <rect width="920" height="400" fill="#ffffff" rx="8"/>
+  <rect x="0" y="0" width="920" height="52" fill="#0f172a" rx="8"/>
+  <rect x="0" y="42" width="920" height="10" fill="#0f172a"/>
+  <text x="20" y="24" font-size="15" font-weight="bold" fill="#f8fafc">Module 4: FL-07 RiboLoop Audit Across 24 Ribo-Seq Runs (~3.0B Reads)</text>
+  <text x="20" y="42" font-size="11.5" fill="#94a3b8">Exclusive UU/UA junction footprints are rare, 100% single-start PCR jackpots, and fail geometry-matched stop pausing</text>
+
+  <rect x="16" y="64" width="490" height="320" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+  <text x="28" y="88" font-size="11.5" font-weight="bold" fill="#0f172a">Cohort 1: PRJNA1021597 (WT 2-5A/polyIC vs KO/RNaseA) (13 runs)</text><text x="28" y="105" font-size="10.5" fill="#334155">Excl. CDS junctions: <tspan font-weight="bold" fill="#dc2626">15 UU/UA</tspan> vs <tspan font-weight="bold">255 non-UU/UA</tspan> | Single-start jackpots: <tspan font-weight="bold">9/9</tspan></text><text x="28" y="122" font-size="10" fill="#475569">Naive dedup stop: UU/UA [2, 12] (14.3%) vs non [8, 249] (3.1%), p=0.0880</text><text x="28" y="139" font-size="10" font-weight="bold" fill="#0f766e">Geometry-matched (c0..c0+3): Stop [2, 0] vs [8, 5] (p=0.429) | Sense p=0.785</text>
+  <line x1="28" y1="158" x2="492" y2="158" stroke="#cbd5e1"/>
+  <text x="28" y="180" font-size="11.5" font-weight="bold" fill="#0f172a">Cohort 2: PRJNA663848 (WT Rescue vs H672N Dead Mutant) (7 runs)</text><text x="28" y="197" font-size="10.5" fill="#334155">Excl. CDS junctions: <tspan font-weight="bold" fill="#dc2626">50 UU/UA</tspan> vs <tspan font-weight="bold">632 non-UU/UA</tspan> | Single-start jackpots: <tspan font-weight="bold">20/20</tspan></text><text x="28" y="214" font-size="10" fill="#475569">Naive dedup stop: UU/UA [14, 35] (28.6%) vs non [71, 578] (10.9%), p=0.0011</text><text x="28" y="231" font-size="10" font-weight="bold" fill="#0f766e">Geometry-matched (c0..c0+3): Stop [14, 0] vs [68, 6] (p=0.342) | Sense p=0.700</text>
+  <line x1="28" y1="250" x2="492" y2="250" stroke="#cbd5e1"/>
+  <text x="30" y="274" font-size="12" font-weight="bold" fill="#0f172a">Cohort 3: SRP113333 Influenza A PR8 / deltaNS1 (4 runs)</text>
+  <text x="30" y="294" font-size="11" fill="#334155">Exclusive CDS junctions: <tspan font-weight="bold" fill="#dc2626">0 UU/UA</tspan> vs <tspan font-weight="bold">47 non-UU/UA</tspan> (zero RNASEL signal)</text>
+  <rect x="28" y="314" width="464" height="56" fill="#fef2f2" stroke="#fecaca" rx="4"/>
+  <text x="38" y="334" font-size="11" font-weight="bold" fill="#991b1b">Why naive stop fractions look elevated (28.6% vs 10.9%):</text>
+  <text x="38" y="350" font-size="10.5" fill="#7f1d1d">UA supplies the first two bases of TAA/TAG at c0, while 28-nt spanning</text>
+  <text x="38" y="364" font-size="10.5" fill="#7f1d1d">reads geometrically lock the A-site (+15 nt) onto c0..c0+3 (92-100% even for sense).</text>
+
+  <rect x="518" y="64" width="386" height="320" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+  <text x="532" y="84" font-size="12" font-weight="bold" fill="#0f172a">UU/UA (Red) vs Non-UU/UA Controls (Slate)</text>
+  <text x="656" y="117" text-anchor="end" font-size="10" fill="#1e293b">PRJNA1021597 Naive</text><rect x="662" y="104" width="16.6" height="11" rx="2" fill="#dc2626"/><rect x="662" y="118" width="3.6" height="11" rx="2" fill="#64748b"/><text x="683.6" y="120" font-size="9.5" font-weight="bold" fill="#0f172a">14% vs 3% (p=0.088)</text><text x="656" y="161" text-anchor="end" font-size="10" fill="#1e293b">PRJNA1021597 Geom Stop</text><rect x="662" y="148" width="116.0" height="11" rx="2" fill="#dc2626"/><rect x="662" y="162" width="71.4" height="11" rx="2" fill="#64748b"/><text x="783.0" y="164" font-size="9.5" font-weight="bold" fill="#0f172a">100% vs 62% (p=0.429)</text><text x="656" y="205" text-anchor="end" font-size="10" fill="#1e293b">PRJNA1021597 Geom Sense</text><rect x="662" y="192" width="116.0" height="11" rx="2" fill="#dc2626"/><rect x="662" y="206" width="113.6" height="11" rx="2" fill="#64748b"/><text x="783.0" y="208" font-size="9.5" font-weight="bold" fill="#0f172a">100% vs 98% (p=0.785)</text><text x="656" y="249" text-anchor="end" font-size="10" fill="#1e293b">PRJNA663848 Naive</text><rect x="662" y="236" width="33.1" height="11" rx="2" fill="#dc2626"/><rect x="662" y="250" width="12.7" height="11" rx="2" fill="#64748b"/><text x="700.1" y="252" font-size="9.5" font-weight="bold" fill="#0f172a">29% vs 11% (p=0.0011)</text><text x="656" y="293" text-anchor="end" font-size="10" fill="#1e293b">PRJNA663848 Geom Stop</text><rect x="662" y="280" width="116.0" height="11" rx="2" fill="#dc2626"/><rect x="662" y="294" width="106.6" height="11" rx="2" fill="#64748b"/><text x="783.0" y="296" font-size="9.5" font-weight="bold" fill="#0f172a">100% vs 92% (p=0.342)</text><text x="656" y="337" text-anchor="end" font-size="10" fill="#1e293b">PRJNA663848 Geom Sense</text><rect x="662" y="324" width="116.0" height="11" rx="2" fill="#dc2626"/><rect x="662" y="338" width="114.8" height="11" rx="2" fill="#64748b"/><text x="783.0" y="340" font-size="9.5" font-weight="bold" fill="#0f172a">100% vs 99% (p=0.700)</text>
+  <text x="532" y="372" font-size="10.5" fill="#475569">Deduplicated by unique (run, tx, cut5, cut3, read_5p, len).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | FL-07 RiboLoop audit across PRJNA1021597, PRJNA663848, and SRP113333.</strong> Exclusive <code>UU/UA</code> junctions lack tiled ribosome queues (<code>0/29</code> multi-start). Stop pausing vanishes after matching spanning-read geometry.
+            </figcaption>
+        </figure>
+
+        <h2>6. Verdict and Triaged Wet-Lab Plan</h2>
+        <div class="callout-teal">
+            <div class="callout-title">Final Audit Verdict</div>
+            <p style="margin-bottom:0;">
+                Conjecture #26 is <strong>refuted as a biologically translated cellular pathway</strong>. Human cells do hold trace RT-free <code>UU/UA</code> coding deletions during acute <code>RNASEL</code> activation, alongside strong lysate and RNA-prep ligation. Yet <code>RTCB</code> and <code>ARCHEASE</code> show zero evolutionary coupling across <code>882</code> mammals. Native Nanopore junctions preserve zero reading frame, and <code>~3.0 billion</code> ribosome footprints show zero tiled queues or geometry-controlled pausing.
+            </p>
+        </div>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 365" width="920" height="365" font-family="Arial, Helvetica, sans-serif">
+  <rect width="920" height="365" fill="#ffffff" rx="8"/>
+  <rect x="0" y="0" width="920" height="52" fill="#0f172a" rx="8"/>
+  <rect x="0" y="42" width="920" height="10" fill="#0f172a"/>
+  <text x="20" y="24" font-size="15" font-weight="bold" fill="#f8fafc">Conjecture #26 Synthesis &amp; Wet-Lab Triage Impact</text>
+  <text x="20" y="42" font-size="11.5" fill="#94a3b8">In-house genomic triage eliminates multi-gene knockout screens in favor of one targeted cell-free cyclophosphate control</text>
+
+  <rect x="24" y="78" width="460" height="44" rx="6" fill="#334155"/><text x="38" y="96" font-size="11.5" font-weight="bold" fill="#ffffff">1. Comparative Evolution (882 mammals)</text><text x="38" y="112" font-size="10.5" fill="#e2e8f0">RTCB K=1.50 (p=0.005), ARCHEASE K=1.05 (p=0.70)</text><rect x="38" y="132" width="432" height="44" rx="6" fill="#0284c7"/><text x="52" y="150" font-size="11.5" font-weight="bold" fill="#ffffff">2. Pre-Lysis &amp; Naked RNA (38 bulk runs)</text><text x="52" y="166" font-size="10.5" fill="#e2e8f0">Active lysates +169/100M; naked RNA+RNaseA +739</text><rect x="52" y="186" width="404" height="44" rx="6" fill="#ea580c"/><text x="66" y="204" font-size="11.5" font-weight="bold" fill="#ffffff">3. Native Nanopore RNA (PRJNA1269731)</text><text x="66" y="220" font-size="10.5" fill="#e2e8f0">1,012 UU/UA CDS dels, 32.3% F0 (2/3 frameshifted)</text><rect x="66" y="240" width="376" height="44" rx="6" fill="#dc2626"/><text x="80" y="258" font-size="11.5" font-weight="bold" fill="#ffffff">4. FL-07 RiboLoop (24 runs, ~3.0B reads)</text><text x="80" y="274" font-size="10.5" fill="#e2e8f0">0 tiled queues (29/29 jackpots); geom stop p=0.34-0.43</text><rect x="80" y="294" width="348" height="44" rx="6" fill="#991b1b"/><text x="94" y="312" font-size="11.5" font-weight="bold" fill="#ffffff">5. Verdict: REFUTED as Translated Pathway</text><text x="94" y="328" font-size="10.5" fill="#e2e8f0">Residual junctions = biochemical / low-level noise</text>
+
+  <rect x="514" y="76" width="388" height="270" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+  <text x="530" y="100" font-size="13" font-weight="bold" fill="#0f172a">Ballpark Academic / CRO Wet-Lab Budget</text>
+  <text x="530" y="128" font-size="11.5" fill="#334155">Naive Plan (RTCB/ARCHEASE CRISPR, polysome, MS):</text>
+  <rect x="530" y="138" width="320" height="24" rx="4" fill="#ef4444"/>
+  <text x="540" y="155" font-size="12" font-weight="bold" fill="#ffffff">$340k</text>
+
+  <text x="530" y="190" font-size="11.5" fill="#334155">Triaged Plan (1 spike-in lysis + splint-ligation PCR):</text>
+  <rect x="530" y="200" width="45" height="24" rx="4" fill="#0d9488"/>
+  <text x="582" y="217" font-size="12" font-weight="bold" fill="#0f766e">$48k</text>
+
+  <rect x="530" y="244" width="356" height="84" fill="#ecfdf5" stroke="#a7f3d0" rx="6"/>
+  <text x="544" y="268" font-size="14" font-weight="bold" fill="#065f46">Estimated Wet-Lab Savings: 85.9% ($292k)</text>
+  <text x="544" y="288" font-size="10.5" fill="#047857">Skips RTCB/ARCHEASE double-KO viability rescues,</text>
+  <text x="544" y="304" font-size="10.5" fill="#047857">di-ribosome profiling, and custom fusion-peptide MS</text>
+  <text x="544" y="320" font-size="10.5" fill="#047857">until synthetic RNA spike-ins rule out library capture.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | Evidence attrition funnel and academic/CRO budget triage.</strong> Computational triage cuts estimated wet-lab validation costs from <code>$340k</code> to <code>$48k</code> (<code>85.9%</code> saved) using one spike-in lysis control.
+            </figcaption>
+        </figure>
+
+        <h3>Minimal Experimental Verification Before Closing the Book</h3>
+        <p>
+            A full rescue campaign costs roughly <code>$340k</code> across CRISPR knockouts, di-ribosome profiling, and custom fusion proteomics. One <code>$48k</code> biochemical spike-in assay tests the last physical gap cleanly. Add synthetic <code>2&prime;,3&prime;</code>-cyclic phosphate <code>RNASEL</code> fragments into lysis buffer before RNA extraction, then run splint-ligation direct-RNA sequencing in intact versus <code>RTCB</code>-depleted cells.
+        </p>
+
+        <div class="pill-row" style="margin-top:2rem;">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Master Scorecard</a>
+            <a href="2026-12-18-hsp70-trans-splicing-conjecture-144.html" class="link-pill">#144 HSP70 Trans-Splicing</a>
+            <a href="2026-12-18-linc03112-microprotein-conjecture-25.html" class="link-pill">#25 LINC03112 Microprotein</a>
+            <a href="2026-12-17-pd1-loss-conjecture-252.html" class="link-pill">#252 PD-1 Loss</a>
+            <a href="2026-12-20-ciliate-subcodon-microexons-conjecture-1.html" class="link-pill">#1 Ciliate Subcodon Microexons</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack evolutionary, transcriptomic, and ribosome footprinting audit of Claude Conjecture #26 (Problem #38) &middot; Tools: SQUINT, BUSHWHACKER, HyPhy 3 Wave-2, Focaloop v0.5.4, FL-07 RiboLoop.
+        </div>
+    </footer>
+</body>
+
+</html>
