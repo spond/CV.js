@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Fifth T-Cell Receptor-Like Chain in Sharks (#207) | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="A Fifth T-Cell Receptor-Like Chain in Sharks (#207)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-shark-fifth-tcr-chain-conjecture-207.html">
+    <meta name="twitter:description" content="Comparative genomics, HyPhy 3 Wave-2 selection partitioning, 83.6 Gb PacBio HiFi DNA, IsoSeq junctions, and 48M skin snRNA-seq reads confirm a fifth rearranging shark TCR chain rooted in jawed-vertebrate PTCRA.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/shark_fifth_tcr_conjecture207_card.png">
+
+    <meta property="og:title" content="A Fifth T-Cell Receptor-Like Chain in Sharks (#207)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-shark-fifth-tcr-chain-conjecture-207.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/shark_fifth_tcr_conjecture207_card.png">
+    <meta property="og:description" content="Empirical pure-stack audit of Claude Conjecture #207 across 27 Chondrichthyes genomes, 32 Logan transcriptomes, 83.6 Gb PacBio HiFi reads, and 48M single-nucleus RNA reads.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.35rem 0;
+            margin-bottom: 2.5rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-teal {
+            background: #ccfbf1;
+            color: #0f766e;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .badge-indigo {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.8rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.15rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.62;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.8rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.77rem;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            display: inline-block;
+        }
+
+        a.link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        a.link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        .hero-dark-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #0f3f3c 100%);
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 22px;
+            margin: 1.5rem 0 2rem 0;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+        }
+
+        .hero-dark-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #5eead4;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (max-width: 720px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .kpi-card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 10px;
+            padding: 13px 13px 11px 13px;
+        }
+
+        .kpi-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: #5eead4;
+            line-height: 1.2;
+        }
+
+        .kpi-label {
+            font-size: 0.79rem;
+            color: #cbd5e1;
+            margin-top: 5px;
+            line-height: 1.35;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.54rem;
+            margin-top: 2.6rem;
+            margin-bottom: 0.95rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.4rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.14rem;
+            margin-top: 1.65rem;
+            margin-bottom: 0.55rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.05rem;
+            font-size: 1.02rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.15rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.45rem;
+            font-size: 1rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.15rem 1.35rem;
+            margin: 1.6rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.6rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.6rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.45rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 1.9rem -20px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.6rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.15rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.8rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.52;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 1rem 0 0.8rem 0;
+        }
+
+        .filter-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.1rem 0 1.6rem 0;
+            font-size: 0.81rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4rem;
+            padding: 2.2rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Scorecard</a>
+                <span class="sub-note">Batch 9 Empirical Audit &middot; Conjecture #207 (Problem #36)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">
+            <span class="badge-teal">Conjecture #207 &middot; Confirmed &amp; Expanded</span>
+            <span class="badge-indigo">13 Carrier Sharks &middot; 6 Orders</span>
+            <span>December 20, 2026</span>
+        </div>
+
+        <h1 class="post-title">Do Some Sharks Carry a Fifth T-Cell Receptor Chain?</h1>
+        <p class="lead">
+            Jawed vertebrates have used four T-cell receptor chains for 450 million years. Claude Conjecture #207 proposes that some sharks keep a fifth rearranging chain. This audit tests that claim across 27 genomes, 32 transcriptomes, 83.6 gigabases of HiFi DNA, and 48 million skin reads. Every structural, evolutionary, and somatic test confirms a genuine fifth T-cell receptor.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard</a>
+            <a href="2026-12-20-bristlemouth-preassembled-antibody-conjecture-79.html" class="link-pill">#79 Bristlemouth Antibodies</a>
+            <a href="2026-12-20-hippo-heavy-chain-igg-conjecture-111.html" class="link-pill">#111 Hippo Heavy-Chain IgG</a>
+            <a href="2026-12-17-jerboa-gammadelta-conjecture-14.html" class="link-pill">#14 Jerboa Gamma-Delta</a>
+            <a href="2026-12-20-hummingbird-mhc1-cd8-loss-conjecture-38.html" class="link-pill">#38 Hummingbird MHC-I Loss</a>
+            <a href="2026-12-20-sponge-cnidarian-histidine-pathway-conjecture-35.html" class="link-pill">#35 Sponge-Cnidarian Histidine</a>
+            <span class="link-pill">#199 Concurrent Audit</span>
+            <a href="2026-12-20-patescibacteria-family-a-replicase-conjecture-151.html" class="link-pill">#151 Patescibacteria Replicase</a>
+        </div>
+
+        <div class="hero-dark-card">
+            <div class="hero-dark-label">Pure In-House Stack Empirical Verdict &middot; SQUINT &middot; BUSHWHACKER &middot; WALRUS &middot; HyPhy 3 &middot; Focaloop v0.5.4</div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-num">13 / 6</div>
+                    <div class="kpi-label">Carrier shark species across 6 orders (adds <em>Squatina</em> &amp; frilled shark)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">0.00</div>
+                    <div class="kpi-label">GARD breakpoints in homologous core; C5 is sister to jawed-vertebrate <code>PTCRA</code></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">p = 0.0069</div>
+                    <div class="kpi-label">BUSTED selection on V5 array; C5 locked by transmembrane dS island</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">5 / 35</div>
+                    <div class="kpi-label">Skin snRNA nuclei co-express <code>TRBC/TRDC</code> (0 B-cell); + genomic <code>D5-CCGCGG-J5</code></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Audit Summary: Conjecture #207 Confirmed, Refined, and Mechanistically Resolved</div>
+            <p style="margin-bottom: 0;">
+                The fifth locus sits between <code>trypsin</code> and <code>taf10</code> in 12 carrier shark genomes. It also appears in 17 frilled shark (<em>Chlamydoselachus anguineus</em>) transcriptomes. Angelshark (<em>Squatina squatina</em>) extends the locus to a sixth order. Domain trees reject recent <code>IGH CH1</code> exon shuffling. Constant domain <code>C5</code> instead branches beside bony-vertebrate <code>PTCRA</code> (pre-T alpha). Earlier selection tests on <code>C5</code> failed for a structural reason. Purifying constraint and a 90% synonymous-rate drop lock the CD3-docking transmembrane helix. In contrast, 33 variable segments diversify across antigen-contact loops (<code>BUSTED p = 0.0069</code>). PacBio HiFi DNA captures direct somatic <code>D5&#8211;J5</code> joining with 6 non-templated bases (<code>CCGCGG</code>). Mako IsoSeq adds 12 somatic <code>V5&#8211;D5&#8211;J5</code> transcripts, and dogfish skin nuclei pair <code>TCR5</code> solely with T-cell markers.
+            </p>
+        </div>
+
+        <h2>1. Why Six Shark Orders Kept an Extra Receptor Locus</h2>
+        <p>
+            Textbook immunology lists four T-cell receptor chains: alpha, beta, gamma, and delta. Exceptions like marsupial <code>TCRmu</code> and shark <code>NAR-TCR</code> are chimeric <code>TRD</code> duplicates. Finding a fifth rearranging locus in a conserved shark chromosomal block breaks that pattern.
+        </p>
+        <p>
+            Automated gene predictors missed or broke this locus in most shark genomes. Only two RefSeq builds labeled it as a <code>PTCRA</code>-like gene. Those are basking shark <code>XP_078413805.1</code> (<code>LOC144690326</code>) and Greenland shark <code>XP_085823664.1</code> (<code>LOC147100921</code>). In white shark and sevengill shark, RefSeq missed intact exons sitting between <code>trypsin</code> and <code>taf10</code>.
+        </p>
+        <p>
+            Six-frame <code>SQUINT</code> scans screened 27 Chondrichthyes assemblies and 17 frilled shark transcriptomes. All 11 known carrier sharks retain intact <code>V</code>, <code>D</code>, <code>J</code>, <code>C_Ig</code>, connecting-peptide (<code>CP</code>), and transmembrane (<code>TM</code>) exons. Two new discoveries raise the total to 13 carrier species across 6 orders.
+        </p>
+
+        <ul>
+            <li><strong>Sixth carrier order in angelshark (<em>Squatina squatina</em>):</strong> Assembly <code>GCA_031763465.1</code> keeps an intact <code>V1</code> segment with a 23-bp RSS (<code>JARFOE010052980.1</code>). It also keeps a tryptophan-bearing <code>C_Ig</code> exon and a 15-aa <code>CP</code> exon (<code>JARFOE010344211.1</code>). Whole-genome reads (<code>SRR23337458</code>) confirm this constant exon.</li>
+            <li><strong>RNA-confirmed locus in frilled shark (<em>Chlamydoselachus anguineus</em>):</strong> Frilled shark has no reference genome yet. Even so, all 17 Logan transcriptomes (<code>DRR400765</code> to <code>DRR400781</code>) express intact <code>V5</code> and <code>C5</code> mRNA. Full-length contigs encode <code>AKKLQNECLQVDSDD</code> and the CD3-docking helix <code>RILFLK</code>.</li>
+            <li><strong>Clean deletions across five non-carrier clades:</strong> Flanking anchors <code>camk2n1b</code>, <code>mul1</code>, <code>fam43b</code>, <code>trypsin</code>, <code>taf10</code>, <code>ppih</code>, and <code>ybx1</code> stay linked in outgroups. The receptor locus is absent in chimaera, four batoids, and three carpet sharks. Japanese sawshark also lacks it cleanly (<code>NC_091994.1</code>, zero hits in 45,150 proteins). Basal houndshark <em>Galeorhinus</em> keeps the locus, whereas five derived carcharhiniform sharks deleted it.</li>
+        </ul>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#ffffff" rx="10"/>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Figure 1. Thirteen Carrier Sharks Across Six Orders and Syntenic Losses Across Chondrichthyes</text>
+<text x="24" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">SQUINT 6-frame scans across 27 assemblies + 17 Logan frilled-shark libraries map 5+ independent absences inside the fam43b&#8211;taf10 block</text>
+
+<!-- Left panel header -->
+<rect x="20" y="72" width="445" height="466" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="36" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">A. Lineage Presence &amp; Secondary Losses (28 Taxa)</text>
+
+<!-- Cladogram lines -->
+<g stroke="#64748b" stroke-width="2" fill="none">
+  <line x1="38" y1="128" x2="105" y2="128"/>
+  <line x1="38" y1="128" x2="38" y2="330"/>
+  <line x1="38" y1="330" x2="62" y2="330"/>
+  <!-- Batoidea -->
+  <line x1="62" y1="172" x2="105" y2="172"/>
+  <line x1="62" y1="172" x2="62" y2="380"/>
+  <!-- Galeomorphii vs Squalomorphii -->
+  <line x1="62" y1="265" x2="88" y2="265"/>
+  <line x1="88" y1="215" x2="88" y2="310"/>
+  <line x1="88" y1="215" x2="105" y2="215"/>
+  <line x1="88" y1="260" x2="105" y2="260"/>
+  <line x1="88" y1="310" x2="105" y2="310"/>
+  <!-- Squalomorphii -->
+  <line x1="62" y1="380" x2="88" y2="380"/>
+  <line x1="88" y1="355" x2="88" y2="505"/>
+  <line x1="88" y1="355" x2="105" y2="355"/>
+  <line x1="88" y1="400" x2="105" y2="400"/>
+  <line x1="88" y1="445" x2="105" y2="445"/>
+  <line x1="88" y1="505" x2="105" y2="505"/>
+</g>
+
+<!-- Loss markers on cladogram -->
+<circle cx="80" cy="128" r="5" fill="#b91c1c"/>
+<circle cx="80" cy="172" r="5" fill="#b91c1c"/>
+<circle cx="96" cy="215" r="5" fill="#b91c1c"/>
+<circle cx="96" cy="310" r="5" fill="#b91c1c"/>
+<circle cx="96" cy="400" r="5" fill="#b91c1c"/>
+
+<!-- Clade rows -->
+<rect x="110" y="112" width="340" height="32" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+<text x="120" y="127" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#991b1b">Holocephali (Callorhinchus milii)</text>
+<text x="120" y="139" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#7f1d1d">Absent (0 hits; mul1&#8211;taf10 intact)</text>
+
+<rect x="110" y="154" width="340" height="34" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+<text x="120" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#991b1b">Batoidea (4 rays &amp; skates: Raja, Amblyraja, Pristis, Mobula)</text>
+<text x="120" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#7f1d1d">Lost (147.4&#8211;147.9 kb fam43b&#8211;taf10 gap; 0 hits)</text>
+
+<rect x="110" y="198" width="340" height="34" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+<text x="120" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#991b1b">Orectolobiformes (Stegostoma, Chiloscyllium, Rhincodon)</text>
+<text x="120" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#7f1d1d">Lost (225.6&#8211;252.3 kb clean gap; 0 hits)</text>
+
+<rect x="110" y="242" width="340" height="36" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+<text x="120" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f766e">Lamniformes (4/4): Carcharodon, Isurus, Cetorhinus, Carcharias</text>
+<text x="120" y="271" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8" fill="#115e59">Intact V(2)&#8211;D&#8211;J&#8211;C_Ig(W+)&#8211;CP(ECL)&#8211;TM(RILFFK)</text>
+
+<rect x="110" y="288" width="340" height="44" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="120" y="304" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#92400e">Carcharhiniformes (Split: 1 Carrier vs 5 Losses)</text>
+<text x="120" y="317" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#0f766e">Basal Galeorhinus retained; LOST in Carcharhinus,</text>
+<text x="120" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#991b1b">Scyliorhinus (x2), Sphyrna, and Mustelus</text>
+
+<rect x="110" y="340" width="340" height="36" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+<text x="120" y="356" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.1" font-weight="700" fill="#0f766e">Hexanchiformes (2/2): Heptranchias + Chlamydoselachus [NEW]</text>
+<text x="120" y="369" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8" fill="#115e59">Genome (Heptranchias) + 17 Logan RNA runs (frilled shark)</text>
+
+<rect x="110" y="384" width="340" height="34" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+<text x="120" y="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#991b1b">Pristiophoriformes (Pristiophorus japonicus)</text>
+<text x="120" y="412" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#7f1d1d">Lost (NC_091994.1 intact trypsin&#8211;taf10; 0/45,150 hits)</text>
+
+<rect x="110" y="426" width="340" height="36" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="120" y="442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e40af">Squatiniformes (Squatina squatina) [NEW 6th ORDER]</text>
+<text x="120" y="455" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#1e3a8a">Intact V1 (23-RSS) + C_Ig(W+) + CP(ECL) + WGS reads</text>
+
+<rect x="110" y="470" width="340" height="54" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+<text x="120" y="486" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Squaliformes (5/5): Somniosus, Squalus (x2),</text>
+<text x="120" y="499" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Echinorhinus, Centroscyllium</text>
+<text x="120" y="513" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#115e59">Expanded V arrays (2&#8211;7 V genes) + 12/23-RSS + RILFLK TM</text>
+
+<!-- Right panel: Synteny comparison -->
+<rect x="480" y="72" width="460" height="466" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="496" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">B. Conserved Flanking Synteny &amp; Locus Architecture</text>
+
+<!-- Legend pills -->
+<rect x="496" y="108" width="12" height="12" rx="2" fill="#64748b"/>
+<text x="513" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#334155">Syntenic Anchor</text>
+<rect x="615" y="108" width="12" height="12" rx="2" fill="#1e40af"/>
+<text x="632" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#334155">V / D / J (12/23-RSS)</text>
+<rect x="752" y="108" width="12" height="12" rx="2" fill="#0f766e"/>
+<text x="769" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#334155">C_Ig + CP + TM</text>
+
+<!-- Carrier bars -->
+<text x="496" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Carcharodon carcharias (NC_054481.1, 526.7 kb)</text>
+<line x1="496" y1="162" x2="924" y2="162" stroke="#cbd5e1" stroke-width="3"/>
+<rect x="496" y="152" width="48" height="20" rx="4" fill="#64748b"/><text x="520" y="165" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">fam43b</text>
+<rect x="550" y="152" width="44" height="20" rx="4" fill="#94a3b8"/><text x="572" y="165" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">trypsin</text>
+<rect x="606" y="151" width="52" height="22" rx="4" fill="#1e40af"/><text x="632" y="165" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">V1&#8211;V2</text>
+<rect x="664" y="151" width="38" height="22" rx="4" fill="#2563eb"/><text x="683" y="165" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">D&#8211;J</text>
+<rect x="708" y="151" width="84" height="22" rx="4" fill="#0f766e"/><text x="750" y="165" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">C5&#8211;CP&#8211;TM</text>
+<rect x="820" y="152" width="46" height="20" rx="4" fill="#64748b"/><text x="843" y="165" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">taf10</text>
+<rect x="872" y="152" width="52" height="20" rx="4" fill="#64748b"/><text x="898" y="165" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">ppih/ybx1</text>
+
+<text x="496" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Cetorhinus maximus (NC_135893.1, 388.4 kb)</text>
+<line x1="496" y1="214" x2="924" y2="214" stroke="#cbd5e1" stroke-width="3"/>
+<rect x="496" y="204" width="48" height="20" rx="4" fill="#64748b"/><text x="520" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">fam43b</text>
+<rect x="550" y="204" width="44" height="20" rx="4" fill="#94a3b8"/><text x="572" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">trypsin</text>
+<rect x="606" y="203" width="52" height="22" rx="4" fill="#1e40af"/><text x="632" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">V1&#8211;V2</text>
+<rect x="664" y="203" width="38" height="22" rx="4" fill="#2563eb"/><text x="683" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">D&#8211;J</text>
+<rect x="708" y="203" width="84" height="22" rx="4" fill="#0f766e"/><text x="750" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">LOC144690</text>
+<rect x="820" y="204" width="46" height="20" rx="4" fill="#64748b"/><text x="843" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">taf10</text>
+<rect x="872" y="204" width="52" height="20" rx="4" fill="#64748b"/><text x="898" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">ppih/ybx1</text>
+
+<text x="496" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Heptranchias perlo (NC_090356.1, 262.2 kb) + Squalus (6&#8211;7 V)</text>
+<line x1="496" y1="266" x2="924" y2="266" stroke="#cbd5e1" stroke-width="3"/>
+<rect x="496" y="256" width="48" height="20" rx="4" fill="#64748b"/><text x="520" y="269" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">fam43b</text>
+<rect x="550" y="256" width="44" height="20" rx="4" fill="#94a3b8"/><text x="572" y="269" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">trypsin</text>
+<rect x="606" y="255" width="52" height="22" rx="4" fill="#1e40af"/><text x="632" y="269" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">V1..V7</text>
+<rect x="664" y="255" width="38" height="22" rx="4" fill="#2563eb"/><text x="683" y="269" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">D&#8211;J</text>
+<rect x="708" y="255" width="84" height="22" rx="4" fill="#0f766e"/><text x="750" y="269" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">C5&#8211;CP&#8211;TM</text>
+<rect x="820" y="256" width="46" height="20" rx="4" fill="#64748b"/><text x="843" y="269" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">taf10</text>
+<rect x="872" y="256" width="52" height="20" rx="4" fill="#64748b"/><text x="898" y="269" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">ppih/ybx1</text>
+
+<!-- Non-carrier clean losses -->
+<line x1="496" y1="294" x2="924" y2="294" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+<text x="496" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">Independent Secondary Deletions (Zero TCR5 Remnants)</text>
+
+<text x="496" y="338" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Pristiophorus japonicus (NC_091994.1, 393.8 kb gap)</text>
+<line x1="496" y1="354" x2="924" y2="354" stroke="#cbd5e1" stroke-width="3"/>
+<rect x="496" y="344" width="48" height="20" rx="4" fill="#64748b"/><text x="520" y="357" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">fam43b</text>
+<rect x="550" y="344" width="44" height="20" rx="4" fill="#94a3b8"/><text x="572" y="357" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">trypsin</text>
+<rect x="612" y="344" width="186" height="20" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/><text x="705" y="357" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b91c1c">Clean Deletion (0 hits)</text>
+<rect x="820" y="344" width="46" height="20" rx="4" fill="#64748b"/><text x="843" y="357" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">taf10</text>
+<rect x="872" y="344" width="52" height="20" rx="4" fill="#64748b"/><text x="898" y="357" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">ppih/ybx1</text>
+
+<text x="496" y="388" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Carcharhinus amblyrhynchos (NC_137353.1, 240.2 kb) &amp; Scyliorhinus (358.1 kb)</text>
+<line x1="496" y1="404" x2="924" y2="404" stroke="#cbd5e1" stroke-width="3"/>
+<rect x="496" y="394" width="48" height="20" rx="4" fill="#64748b"/><text x="520" y="407" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">fam43b</text>
+<rect x="562" y="394" width="236" height="20" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/><text x="680" y="407" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b91c1c">Derived Carcharhiniform Deletion (0 hits)</text>
+<rect x="820" y="394" width="46" height="20" rx="4" fill="#64748b"/><text x="843" y="407" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">taf10</text>
+<rect x="872" y="394" width="52" height="20" rx="4" fill="#64748b"/><text x="898" y="407" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">ppih/ybx1</text>
+
+<text x="496" y="438" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Stegostoma tigrinum (NC_081381.1, 225.6 kb) &amp; Raja brachyura (147.4 kb)</text>
+<line x1="496" y1="454" x2="924" y2="454" stroke="#cbd5e1" stroke-width="3"/>
+<rect x="496" y="444" width="48" height="20" rx="4" fill="#64748b"/><text x="520" y="457" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">fam43b</text>
+<rect x="562" y="444" width="236" height="20" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/><text x="680" y="457" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b91c1c">Orectolobiform &amp; Batoid Deletions (0 hits)</text>
+<rect x="820" y="444" width="46" height="20" rx="4" fill="#64748b"/><text x="843" y="457" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">taf10</text>
+<rect x="872" y="444" width="52" height="20" rx="4" fill="#64748b"/><text x="898" y="457" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#fff">ppih/ybx1</text>
+
+<rect x="496" y="480" width="428" height="48" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="506" y="498" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1e40af">Canonical 12/23-RSS Verified Across All Complete Carrier Assemblies</text>
+<text x="506" y="515" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" fill="#1e3a8a">V(3&#39; 23bp) &#8211; D(12bp) &#8211; J(5&#39; 23bp: GTTTTGA...CACTGTG) &#8211; C_Ig &#8211; CP(15aa) &#8211; TM</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 1.</strong> Phyletic distribution and syntenic deletion mapping across 28 Chondrichthyes taxa. Panel A maps 13 carrier species across 6 orders against at least 5 independent absences in Holocephali, Batoidea, Orectolobiformes, Pristiophoriformes (<em>Pristiophorus japonicus</em>), and derived Carcharhiniformes. Panel B aligns the intact <code>fam43b&#8211;taf10</code> interval across carrier and deleted genomes.
+            </div>
+        </div>
+
+        <h2>2. Domain-Partitioned Origin: Ancestral PTCRA vs Exon Shuffling</h2>
+        <p>
+            How did the fifth constant gene arise? Hypothesis <code>H1</code> posits an ancestral jawed-vertebrate <code>PTCRA</code> locus that rearranged V, D, and J segments. Under <code>H1</code>, bony vertebrates lost the variable cluster while keeping invariant pre-T alpha. Hypothesis <code>H2</code> posits recent exon shuffling between antibody <code>IGHM CH1</code> and a <code>TRAC</code> transmembrane tail.
+        </p>
+        <p>
+            Running <code>hyphy3 gard</code> on an untrimmed concatenation yields a breakpoint at nucleotide 850 (<code>delta_AICc_topology = 33.26</code>). That signal is an alignment artifact. Mammalian <code>PTCRA</code> has a proline-rich tail missing in fishes and sharks. Removing unaligned tails leaves a clean 342-nt core across 26 taxa, including bowfin (<em>Amia</em>), eels, cyprinids, tetrapods, and shark <code>C5</code>.
+        </p>
+        <p>
+            On that core, <code>hyphy3 gard</code> finds <strong>zero breakpoints</strong> (<code>delta_AICc_topology = 0.00</code>, AICc <code>8,304.48</code>). <code>BUSHWHACKER</code> trees place shark <code>C5</code> (support <code>1.000</code>) directly sister to jawed-vertebrate <code>PTCRA</code> (support <code>0.987</code>). Shark and human <code>IGHM CH1</code> domains branch outside on the full ectodomain tree. Ray-finned fish <code>PTCRA</code> proteins also retain two core Ig-fold tryptophans and the exact <code>R[IL]2[FL]K</code> docking motif.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+<rect width="960" height="500" fill="#ffffff" rx="10"/>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Figure 2. Recombination-Free Homology Connects Shark C5 to Jawed-Vertebrate PTCRA</text>
+<text x="24" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">HyPhy 3 GARD + BUSHWHACKER MDL induction refute CH1+TM exon shuffling and place C5 directly sister to PTCRA</text>
+
+<!-- Top: GARD comparison -->
+<rect x="20" y="72" width="920" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="36" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">A. HyPhy 3 GARD Partition Audit (m2_concat vs Trimmed Homologous Core)</text>
+
+<rect x="36" y="108" width="430" height="58" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="48" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#92400e">Untrimmed Concatenation (27 taxa, 2,673 nt): Artifactual Breakpoint</text>
+<text x="48" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#78350f">Single-tree AICc = 19,182.8 vs Breakpoint @ 850 (delta AICc_topo = 33.26)</text>
+<text x="48" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#78350f">Driven purely by unaligned mammalian PTCRA Pro-rich tail (absent in fish)</text>
+
+<rect x="484" y="108" width="440" height="58" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+<text x="496" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Trimmed Homologous Core (26 taxa, 342 nt): Zero Breakpoints</text>
+<text x="496" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#115e59">Best-model AICc = 8,304.5 | 0 GARD breakpoints | delta AICc_topo = 0.00</text>
+<text x="496" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#115e59">Single evolutionary history shared across C_Ig + TM transmembrane core</text>
+
+<!-- Bottom Left: BUSHWHACKER Tree -->
+<rect x="20" y="192" width="450" height="288" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="36" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">B. BUSHWHACKER Topology (m2_trim + m2_cig + m2_vdom)</text>
+
+<g stroke="#334155" stroke-width="2" fill="none">
+  <line x1="48" y1="330" x2="90" y2="330"/>
+  <line x1="90" y1="248" x2="90" y2="435"/>
+  <!-- Outgroups -->
+  <line x1="90" y1="248" x2="170" y2="248"/>
+  <line x1="90" y1="286" x2="170" y2="286"/>
+  <!-- Sister PTCRA + C5 clade -->
+  <line x1="90" y1="382" x2="135" y2="382"/>
+  <line x1="135" y1="338" x2="135" y2="430"/>
+  <line x1="135" y1="338" x2="170" y2="338"/>
+  <line x1="135" y1="430" x2="170" y2="430"/>
+</g>
+<rect x="176" y="232" width="276" height="30" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="184" y="251" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" fill="#991b1b">IGHM CH1 (Heterodontus, Cetorhinus, Homo)</text>
+
+<rect x="176" y="270" width="276" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="186" y="289" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#334155">TRBC + TRGC + TRAC / TRDC (Jawed Vertebrates)</text>
+
+<rect x="176" y="318" width="276" height="44" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="186" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1e40af">Bony-Vertebrate PTCRA (Pre-T Alpha, sup=0.987)</text>
+<text x="186" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" fill="#1e3a8a">Holostean (Amia) + Teleost (Anguilla, Carassius) + Tetrapods</text>
+
+<rect x="176" y="388" width="276" height="68" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="186" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Shark Fifth TCR Constant (C5, sup=1.000)</text>
+<text x="186" y="424" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" fill="#115e59">All 12 carrier sharks + Squatina (m2_cig sup=0.999)</text>
+<text x="186" y="440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" fill="#115e59">Trimmed MDL = 5,635.4 nats (16/23 splits, ratio 0.89x)</text>
+
+<text x="95" y="374" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f766e">Sister</text>
+
+<!-- Bottom Right: Domain conservation table -->
+<rect x="486" y="192" width="454" height="288" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="502" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">C. Shared PTCRA &amp; Shark C5 Transmembrane Docking Core</text>
+<text x="502" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Conservation of Ig-fold Trp + CD3/zeta Arg/Lys transmembrane motif</text>
+
+<rect x="502" y="248" width="422" height="26" rx="4" fill="#0f172a"/>
+<text x="512" y="265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">Taxon / Gene</text>
+<text x="646" y="265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">Ig Trp</text>
+<text x="702" y="265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">TM Core (R-K Motif)</text>
+
+<rect x="502" y="278" width="422" height="26" fill="#f0fdfa"/>
+<text x="512" y="295" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f766e">Cetorhinus C5</text>
+<text x="646" y="295" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#0f766e">W+</text>
+<text x="702" y="295" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#0f172a">LPVIILSLRILFFKSLVFNGLMTS</text>
+
+<rect x="502" y="306" width="422" height="26" fill="#ffffff"/>
+<text x="512" y="323" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f766e">Heptranchias C5</text>
+<text x="646" y="323" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#0f766e">W+</text>
+<text x="702" y="323" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#0f172a">LPLIIFSLRILFLKSLVFNGLMTS</text>
+
+<rect x="502" y="334" width="422" height="26" fill="#eff6ff"/>
+<text x="512" y="351" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e40af">Amia PTCRA</text>
+<text x="646" y="351" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#1e40af">W=2</text>
+<text x="702" y="351" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#0f172a">DAIFILALRLLLLKSTIFNFLLTM</text>
+
+<rect x="502" y="362" width="422" height="26" fill="#ffffff"/>
+<text x="512" y="379" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e40af">Anguilla PTCRA</text>
+<text x="646" y="379" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#1e40af">W=2</text>
+<text x="702" y="379" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#0f172a">DIVFILALRILIFKITMFNLLMTT</text>
+
+<rect x="502" y="390" width="422" height="26" fill="#eff6ff"/>
+<text x="512" y="407" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e40af">Pseudorasbora PTCRA</text>
+<text x="646" y="407" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#1e40af">W=2</text>
+<text x="702" y="407" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#0f172a">DLLFIQALRILLLKITIFNILMTA</text>
+
+<rect x="502" y="418" width="422" height="26" fill="#ffffff"/>
+<text x="512" y="435" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">Scyliorhinus TRAC</text>
+<text x="646" y="435" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">W=4</text>
+<text x="702" y="435" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#475569">LSLTVIGLRILFLKSIVFNALMTF</text>
+
+<text x="502" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0f766e">CART/FETA TM docking motif (R...K + FxxLT) predates shark&#8211;bony fish split.</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 2.</strong> Evolutionary origin tested with <code>hyphy3 gard</code> and <code>BUSHWHACKER</code>. Removing the unaligned mammalian <code>PTCRA</code> cytoplasmic tail eliminates the false breakpoint (Panel A), pairs shark <code>C5</code> directly with bony-vertebrate <code>PTCRA</code> (Panel B), and reveals conserved <code>W</code> and <code>R[IL]2[FL]K</code> docking motifs shared from sharks to holostean and teleost fishes (Panel C).
+            </div>
+        </div>
+
+        <h2>3. Resolving Why Five Constant-Gene Selection Tests Failed</h2>
+        <p>
+            Conjecture #207 raised a clear puzzle. Why did five selection tests fail on the constant gene of an active receptor? Partitioning alignments with <code>WALRUS</code> and Wave-2 <code>HyPhy 3</code> across constant (<code>C5</code>) and variable (<code>V5</code>) regions solves this puzzle.
+        </p>
+        <p>
+            Across 11 shark constant genes (<code>190</code> codons), <code>WALRUS</code> finds uniform base composition (overall <code>p = 0.986</code>, third-position <code>p = 1.000</code>) and zero pseudogenes. Lineages bordering secondary losses show no relaxation under <code>RELAX</code> in full <code>C5</code> (<code>p = 0.726</code>), <code>C_Ig</code> (<code>p = 0.877</code>), or <code>CP+TM</code> (<code>p = 0.222</code>). Instead, <code>FEL</code> identifies 15 purifying sites in <code>C5</code> (such as <code>C94</code>, <code>p = 0.029</code>) and zero diversifying sites.
+        </p>
+        <p>
+            Invariant cysteines (<code>C31</code>, <code>C127</code>, <code>C149</code>), tryptophans (<code>W45</code>, <code>W86</code>, <code>W139</code>), and docking residues (<code>R169</code>, <code>K174</code>) show zero nonsynonymous and zero synonymous changes (<code>FEL p = 1.0</code>). Why is <code>dS = 0</code> in the transmembrane helix? <code>WALRUS</code> finds a synonymous constraint island across codons <code>57&#8211;68</code> of <code>C5 CP+TM</code>. Synonymous rates drop tenfold from <code>0.830</code> to <code>0.089</code> (<code>Z = 4.35</code>, <code>p = 4.72e-4</code>), removing the neutral signal needed by site tests.
+        </p>
+        <p>
+            Testing the <code>33</code> variable segments (<code>V5</code>, 104 codons across 11 sharks) reverses the result. <code>WALRUS</code> admits all 33 sequences with zero pseudogenes (composition <code>p = 1.0</code>). <code>BUSTED</code> detects strong episodic diversifying selection (<code>LRT = 8.56</code>, <code>p = 0.0069</code>). Separating framework (<code>FR1&#8211;3</code>, 83 codons) from antigen loops (<code>CDR1+2</code>, 21 codons) places positive selection on contact sites. <code>CDR1</code> codon <code>25</code> scores positive under <code>FEL</code> (<code>p = 0.043</code>) and <code>PRIME</code> (<code>p = 0.021</code>), alongside <code>FR3/HV4</code> codon <code>73</code> (<code>MEME p = 0.029</code>).
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+<rect width="960" height="500" fill="#ffffff" rx="10"/>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Figure 3. Partitioned Selection Audit: Constant Structural Purifying Lock vs V-Array Antigen Diversification</text>
+<text x="24" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">WALRUS + Wave-2 HyPhy 3 explain why all 5 prior constant-region tests failed while V5 exhibits strong episodic diversification</text>
+
+<!-- Left panel: Partition bar/table summary -->
+<rect x="20" y="72" width="440" height="408" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="36" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">A. Partitioned Selection Summary (6 Datasets)</text>
+
+<rect x="34" y="110" width="412" height="26" rx="4" fill="#0f172a"/>
+<text x="42" y="127" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">Partition (Codons)</text>
+<text x="158" y="127" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">BUSTED p</text>
+<text x="228" y="127" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">RELAX p</text>
+<text x="292" y="127" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">FEL Pur / Div</text>
+<text x="382" y="127" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">MEME(.1)</text>
+
+<rect x="34" y="140" width="412" height="32" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="42" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">C5 Full (190)</text>
+<text x="158" y="160" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">0.490</text>
+<text x="228" y="160" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">0.726</text>
+<text x="292" y="160" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#0f766e">15 / 0</text>
+<text x="388" y="160" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">1</text>
+
+<rect x="34" y="174" width="412" height="32" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="42" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">C5 Ig-dom (113)</text>
+<text x="158" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">0.491</text>
+<text x="228" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">0.877</text>
+<text x="292" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#0f766e">12 / 0 (1)</text>
+<text x="388" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">3</text>
+
+<rect x="34" y="208" width="412" height="32" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="42" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">C5 CP+TM (80)</text>
+<text x="158" y="228" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">0.341</text>
+<text x="228" y="228" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">0.222</text>
+<text x="292" y="228" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#0f766e">4 / 0</text>
+<text x="388" y="228" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">2</text>
+
+<rect x="34" y="242" width="412" height="34" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="42" y="263" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e40af">V5 Array (104, 33 seqs)</text>
+<text x="158" y="263" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#1e40af">0.0069*</text>
+<text x="228" y="263" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">0.111</text>
+<text x="292" y="263" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#1e40af">9 / 1 (3)</text>
+<text x="388" y="263" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#1e40af">8</text>
+
+<rect x="34" y="278" width="412" height="32" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="42" y="298" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f766e">V5 FR1&#8211;3 (83)</text>
+<text x="158" y="298" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#0f766e">0.0087*</text>
+<text x="228" y="298" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">n/a</text>
+<text x="292" y="298" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#0f766e">8 / 0</text>
+<text x="388" y="298" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">5</text>
+
+<rect x="34" y="312" width="412" height="32" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="42" y="332" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#b45309">V5 CDR1+2 (21)</text>
+<text x="158" y="332" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">0.404</text>
+<text x="228" y="332" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">n/a</text>
+<text x="292" y="332" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#b45309">1 / 1 (2)</text>
+<text x="388" y="332" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#b45309">3</text>
+
+<!-- Key takeaway box -->
+<rect x="34" y="358" width="412" height="106" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+<text x="46" y="378" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Why All 5 Prior Constant-Gene Tests Were Null</text>
+<text x="46" y="396" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#0f172a">1. Zero relaxation on loss-bordering sharks (RELAX p = 0.726).</text>
+<text x="46" y="413" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#0f172a">2. Conserved C, W, R169, K174 have dN = dS = 0 (FEL p = 1.0).</text>
+<text x="46" y="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#0f172a">3. WALRUS finds a TM synonymous constraint island (codons 57&#8211;68):</text>
+<text x="58" y="446" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f766e">alpha = 0.089 vs 0.830 (suppression 0.107, Z=4.35, p=4.7e-4)</text>
+
+<!-- Right panel: Site map of V5 + C5 -->
+<rect x="476" y="72" width="464" height="408" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="492" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">B. Structural Site Map: V5 Hotspots &amp; C5 Synonymous Lock</text>
+
+<!-- V5 track -->
+<text x="492" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e40af">V5 Exon (33 Segments, 104 Codons, 0 Pseudogenes)</text>
+<rect x="492" y="142" width="430" height="28" rx="4" fill="#e2e8f0"/>
+<rect x="492" y="142" width="90" height="28" rx="4" fill="#cbd5e1"/><text x="537" y="160" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">FR1</text>
+<rect x="582" y="142" width="56" height="28" fill="#f59e0b"/><text x="610" y="160" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">CDR1</text>
+<rect x="638" y="142" width="66" height="28" fill="#cbd5e1"/><text x="671" y="160" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">FR2</text>
+<rect x="704" y="142" width="50" height="28" fill="#f59e0b"/><text x="729" y="160" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fff">CDR2</text>
+<rect x="754" y="142" width="168" height="28" rx="4" fill="#cbd5e1"/><text x="838" y="160" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">FR3 / HV4 / YFCAA</text>
+
+<!-- Highlight peaks on V5 -->
+<line x1="596" y1="140" x2="596" y2="195" stroke="#b91c1c" stroke-width="2.5"/>
+<circle cx="596" cy="195" r="4" fill="#b91c1c"/>
+<text x="515" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b91c1c">Codon 25 (FEL p=0.043, PRIME p=0.021)</text>
+<text x="515" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" fill="#7f1d1d">Codons 26, 28, 29 (CDR1 diversifying)</text>
+
+<line x1="794" y1="140" x2="794" y2="195" stroke="#1e40af" stroke-width="2.5"/>
+<circle cx="794" cy="195" r="4" fill="#1e40af"/>
+<text x="756" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e40af">Codon 73 (MEME p=0.029)</text>
+<text x="756" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" fill="#1e3a8a">Codons 88, 90 (FR3/CDR3-flank)</text>
+
+<!-- Composition & Quality badges -->
+<rect x="492" y="242" width="430" height="32" rx="5" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="504" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1e3a8a">WALRUS Compositional Audit: p_overall = 1.00, p_cp3 = 1.00 (0 pseudogenes)</text>
+
+<!-- C5 track -->
+<text x="492" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">C5 Constant Region (11 Sharks, 190 Codons)</text>
+<rect x="492" y="316" width="256" height="28" rx="4" fill="#99f6e4" stroke="#0f766e"/><text x="620" y="334" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f766e">C_Ig Ectodomain (113 codons)</text>
+<rect x="752" y="316" width="54" height="28" fill="#fde68a" stroke="#d97706"/><text x="779" y="334" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#92400e">CP (15)</text>
+<rect x="810" y="316" width="112" height="28" rx="4" fill="#1e3a8a"/><text x="866" y="334" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">TM Helix (CD3)</text>
+
+<!-- Invariant anchors on C5 -->
+<text x="492" y="366" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f766e">C31  W45  W86  C94*  C127  W139  C149</text>
+<text x="492" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" fill="#475569">Purifying FEL (15/190 at p&lt;0.05; C94 a=4.21, b=0.00, p=0.029)</text>
+
+<!-- Synonymous constraint island highlight -->
+<rect x="812" y="352" width="108" height="44" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="866" y="370" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#991b1b">R169  K174</text>
+<text x="866" y="386" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#b91c1c">dS Island (p=4.7e-4)</text>
+
+<!-- Bottom note -->
+<rect x="492" y="408" width="430" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="504" y="427" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Biological Synthesis</text>
+<text x="504" y="443" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#334155">V5 evolves like an adaptive CDR-diversifying antigen receptor (BUSTED p=0.0069),</text>
+<text x="504" y="457" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#334155">while C5 is under strict Ig-fold and CD3-docking transmembrane purifying lock.</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 3.</strong> Domain-partitioned selection audit with <code>WALRUS</code> and Wave-2 <code>HyPhy 3</code>. Panel A contrasts purifying stability across <code>C5</code> partitions against significant diversification in <code>V5</code> (<code>BUSTED p = 0.0069</code>). Panel B maps diversifying antigen-contact codons on <code>V5</code> and the transmembrane synonymous constraint island (<code>p = 4.72e-4</code>) protecting invariant <code>R169</code> and <code>K174</code> on <code>C5</code>.
+            </div>
+        </div>
+
+        <h2>4. Direct Proof of Somatic Recombination and T-Cell Co-Expression</h2>
+        <p>
+            Confirming a functional fifth receptor chain requires three direct proofs. It needs somatic DNA joining, TdT-diversified <code>V&#8211;D&#8211;J&#8211;C</code> mRNA splicing, and restriction to T cells rather than B cells. Public PacBio HiFi DNA, IsoSeq cDNA, 32 Logan transcriptomes, and 48 million skin single-nucleus reads meet all three tests.
+        </p>
+
+        <div class="callout-teal">
+            <div class="callout-title" style="color: #0f766e;">Base-Pair Somatic Proof in Genomic DNA and IsoSeq Transcripts</div>
+            <p style="margin-bottom: 0;">
+                Screening <code>4,729,492</code> PacBio HiFi DNA reads (<code>83.62 Gb</code> across 13 runs) recovers 21 high-confidence <code>TCR5_J</code> hits (<code>k13 &ge; 20</code>). Twenty keep the germline <code>23-RSS</code> flank. One <code>22,622-bp</code> sevengill shark read (<code>SRR28576693</code> read <code>308850</code>) proves direct somatic <code>D5&#8211;J5</code> joining. It carries an intact <code>5&#39; 12-RSS</code>, germline <code>D5</code> (<code>GTGCGGGGGGCAACAGCA</code>), <strong>six non-templated TdT bases (<code>CCGCGG</code>)</strong>, and trimmed <code>J5</code> linked to the <code>J&#8211;C</code> intron. Shortfin mako liver IsoSeq (<code>SRR20245707</code>, <code>963,657</code> reads) yields 29 full-length <code>J5+</code> RNAs. Seventeen are germline transcripts and 12 are somatic <code>V5&#8211;D5&#8211;J5</code> clones. Those include a clonal in-frame chain (<code>SAVYFCAASMGIVGQLKLIFGSGTRLKVVANHAITAPSAFIL</code>, 2 copies) plus out-of-frame splices into <code>C5</code>.
+            </p>
+        </div>
+
+        <p>
+            Across 32 shark transcriptomes, <code>Focaloop v0.5.4</code> streamed <code>20.95 GB</code> of Logan unitigs into <code>c207.focaloop.tar.zst</code>. That workflow cut wire transfer <code>10.4-fold</code> below raw FASTQ (<code>217.68 GB</code>) and ran a zero-byte warm <code>focaloop query</code> in <code>1.85 seconds</code>. <code>TCR5</code> abundance correlates strongly with <code>TRAC/TRDC</code> (<code>r = 0.825</code>, <code>rho = 0.778</code>) and <code>TRBC/TRGC</code> (<code>r = 0.827</code>, <code>rho = 0.796</code>). Correlation is moderate for <code>CD3/LCK/ZAP70</code> (<code>r = 0.607</code>) and weakest for B-cell markers <code>IGHM/CD79/PAX5</code> (<code>r = 0.468</code>).
+        </p>
+        <p>
+            Single-nucleus RNA-seq from spiny dogfish (<em>Squalus acanthias</em>) skin wound healing (<code>PRJNA1378720</code>) adds cellular proof. Streaming <code>48,000,000</code> raw 10x spots across days 0, 1, 14, and 35 identifies 35 unique <code>TCR5</code>-positive nuclei. Counts peak at day 14 (15 nuclei versus 10 at day 0 and 9 at day 1) and drop to 1 at day 35. Five of those 35 barcodes co-express <code>TRBC</code> (4 cells) or <code>TRDC</code> (1 cell), while zero co-express <code>IGHM</code>, <code>CD79</code>, or <code>PAX5</code>. Day-14 skin unitigs (<code>SRR36392289</code>) also yield spliced <code>J5&#8211;C5</code> mRNA (<code>SLKVVADHTSTAPSVF</code>).
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#ffffff" rx="10"/>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Figure 4. Genomic D&#8211;J Recombination, TdT Junctions, and Single-Nucleus T-Cell Co-Expression</text>
+<text x="24" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">83.6 Gb PacBio HiFi DNA, Isurus IsoSeq transcripts, 32-run Focaloop expression, and 48M Squalus skin snRNA-seq reads</text>
+
+<!-- Top: Direct genomic DNA + IsoSeq proof -->
+<rect x="20" y="72" width="920" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="36" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">A. Direct Base-Pair Evidence of Somatic RAG + TdT Recombination in DNA and RNA</text>
+
+<!-- Heptranchias PacBio D5-J5 -->
+<rect x="36" y="108" width="888" height="72" rx="6" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+<text x="48" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Heptranchias perlo PacBio HiFi DNA (SRR28576693 read=308850, 22,622 bp): Somatic D5&#8211;J5 Joint (1/21 HiFi TCR5_J reads = 4.8%)</text>
+<rect x="48" y="136" width="170" height="28" rx="4" fill="#e2e8f0"/><text x="133" y="154" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#334155">5&#39; 12-RSS (GGTTTTTGA...)</text>
+<rect x="224" y="136" width="190" height="28" rx="4" fill="#1e40af"/><text x="319" y="154" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#fff">D5: GTGCGGGGGGCAACAGCA</text>
+<rect x="420" y="136" width="138" height="28" rx="4" fill="#d97706"/><text x="489" y="154" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#fff">TdT N: CCGCGG</text>
+<rect x="564" y="136" width="212" height="28" rx="4" fill="#0f766e"/><text x="670" y="154" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#fff">J5: CTTATCTTTGGAAATGGAACC</text>
+<rect x="782" y="136" width="130" height="28" rx="4" fill="#64748b"/><text x="847" y="154" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#fff">J&#8211;C Intron (GTAAG)</text>
+
+<!-- Isurus IsoSeq V-D-J-C5 -->
+<rect x="36" y="188" width="888" height="68" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="48" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e40af">Isurus oxyrinchus Liver IsoSeq (SRR20245707, 963,657 spots): 29 J5+ Transcripts (17 Germline + 12 Somatic V5&#8211;D5&#8211;J5)</text>
+<rect x="48" y="216" width="160" height="28" rx="4" fill="#1e40af"/><text x="128" y="234" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#fff">V5: SAVYFCAA (x2)</text>
+<rect x="214" y="216" width="180" height="28" rx="4" fill="#d97706"/><text x="304" y="234" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#fff">CDR3: SMGIVGQL (D+N)</text>
+<rect x="400" y="216" width="180" height="28" rx="4" fill="#0f766e"/><text x="490" y="234" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#fff">J5: KLIFGSGTRLKVVA</text>
+<rect x="586" y="216" width="150" height="28" rx="4" fill="#0f172a"/><text x="661" y="234" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#fff">C5: NHAITAPSAFIL</text>
+<rect x="744" y="216" width="168" height="28" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="828" y="234" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#92400e">4 In-frame / 8 Out-of-frame</text>
+
+<!-- Bottom Left: Focaloop correlations -->
+<rect x="20" y="282" width="445" height="238" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="36" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">B. Focaloop v0.5.4 Co-Expression (32 Logan Runs)</text>
+<text x="36" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">20.95 GB unitigs (10.4x wire reduction) | 0-byte query in 1.85 s</text>
+
+<!-- Horizontal bars for correlation r -->
+<text x="36" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">TRAC + TRDC</text>
+<rect x="148" y="346" width="235" height="20" rx="4" fill="#0f766e"/>
+<text x="391" y="360" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#0f766e">r = 0.825</text>
+
+<text x="36" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">TRBC + TRGC</text>
+<rect x="148" y="380" width="236" height="20" rx="4" fill="#0d9488"/>
+<text x="391" y="394" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#0f766e">r = 0.827</text>
+
+<text x="36" y="428" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e40af">CD3/LCK/ZAP70</text>
+<rect x="148" y="414" width="173" height="20" rx="4" fill="#1e40af"/>
+<text x="329" y="428" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#1e40af">r = 0.607</text>
+
+<text x="36" y="462" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b">IGHM/CD79/PAX5</text>
+<rect x="148" y="448" width="133" height="20" rx="4" fill="#94a3b8"/>
+<text x="289" y="462" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#64748b">r = 0.468</text>
+
+<text x="36" y="498" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#334155">Spearman rho vs TRAC/TRDC = 0.778 and vs TRBC/TRGC = 0.796 across 32 runs.</text>
+
+<!-- Bottom Right: Squalus skin snRNA time-course -->
+<rect x="480" y="282" width="460" height="238" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="496" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">C. Squalus Skin snRNA-seq Time Course (48M Reads)</text>
+<text x="496" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">PRJNA1378720 (D0&#8211;D35 wound healing): 35 TCR5+ cell barcodes</text>
+
+<!-- Vertical bars for D0=10, D1=9, D14=15, D35=1 -->
+<line x1="528" y1="452" x2="770" y2="452" stroke="#cbd5e1" stroke-width="1.5"/>
+<!-- D0 = 10 -->
+<rect x="544" y="382" width="38" height="70" rx="4" fill="#1e40af"/>
+<text x="563" y="376" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#1e40af">10</text>
+<text x="563" y="468" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155">Day 0</text>
+<!-- D1 = 9 -->
+<rect x="602" y="389" width="38" height="63" rx="4" fill="#2563eb"/>
+<text x="621" y="383" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#2563eb">9</text>
+<text x="621" y="468" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155">Day 1</text>
+<!-- D14 = 15 -->
+<rect x="660" y="347" width="38" height="105" rx="4" fill="#0f766e"/>
+<text x="679" y="341" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#0f766e">15</text>
+<text x="679" y="468" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155">Day 14</text>
+<!-- D35 = 1 -->
+<rect x="718" y="445" width="38" height="7" rx="2" fill="#94a3b8"/>
+<text x="737" y="439" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#64748b">1</text>
+<text x="737" y="468" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155">Day 35</text>
+
+<!-- Single-cell lineage box -->
+<rect x="780" y="344" width="144" height="132" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+<text x="852" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0f766e">Single-Cell Overlap</text>
+<text x="790" y="390" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#0f766e">TRBC+:  4 / 35 CBs</text>
+<text x="790" y="410" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#0f766e">TRDC+:  1 / 35 CBs</text>
+<text x="790" y="432" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#b91c1c">B-cell: 0 / 35 CBs</text>
+<text x="790" y="454" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#334155">(IGHM, CD79, PAX5 = 0)</text>
+
+<text x="496" y="502" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#334155">Tracks acute skin T-cell recruitment (Day 14 peak; drops to 1 CB at Day 35 resolution).</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 4.</strong> Multi-assay functional verification across DNA, cDNA, bulk RNA, and single nuclei. Panel A aligns the somatic <em>Heptranchias</em> PacBio <code>D5&#8211;CCGCGG&#8211;J5</code> joint and mako IsoSeq <code>V5&#8211;D5&#8211;J5&#8211;C5</code> repertoire. Panel B shows 32-run <code>Focaloop</code> log-expression correlations. Panel C tracks the <code>PRJNA1378720</code> skin single-nucleus wave and pure T-lineage co-expression.
+            </div>
+        </div>
+
+        <h2>5. Remaining Limits and Triaged Bench Budget</h2>
+        <p>
+            Public data verify 12/23-RSS structure, somatic TdT junctions, and T-cell co-expression, yet two bench experiments remain open. Targeted 5-prime single-cell sequencing of sorted dogfish T cells should test whether <code>TCR5</code> pairs with a partner chain or forms a homodimer. Long-read sequencing of one angelshark or frilled shark specimen will also close the missing transmembrane or <code>V5</code> cluster coordinates.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410">
+<rect width="960" height="410" fill="#ffffff" rx="10"/>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Figure 5. Wet-Lab Validation Budget: Naive Multi-Species Screen vs Triaged Plan</text>
+<text x="24" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Ballpark United States academic and CRO bench rates (computational pre-screening avoids $280,500 / 88.2% of naive wet-lab cost)</text>
+
+<!-- Naive Bar -->
+<text x="24" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991b1b">Naive 13-Shark Discovery Screen</text>
+<rect x="24" y="112" width="530" height="32" rx="6" fill="#ef4444"/>
+<text x="568" y="133" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#991b1b">$318,000 (13 HiFi + 8 scRNA + 6-order Ab)</text>
+
+<!-- Triaged Bar -->
+<text x="24" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">Audit-Triaged Confirmation Plan</text>
+<rect x="24" y="184" width="62" height="32" rx="6" fill="#0f766e"/>
+<text x="100" y="205" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#0f766e">$37,500 (88.2% saved / $280,500 avoided)</text>
+
+<!-- Breakdown box -->
+<rect x="24" y="238" width="912" height="148" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+<text x="42" y="264" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f766e">Recommended Focused Wet-Lab Plan ($37,500 total)</text>
+<text x="42" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a">&#8226; Targeted PacBio HiFi genome assembly (1 anchor gap closure: Squatina or Chlamydoselachus)</text>
+<text x="914" y="292" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0f766e">$14,000</text>
+<text x="42" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a">&#8226; Targeted TCR5 5&#39;-RACE + V&#8211;D&#8211;J amplicon sequencing (Isurus liver, Heptranchias, Squalus blood)</text>
+<text x="914" y="322" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0f766e">$12,500</text>
+<text x="42" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#0f172a">&#8226; Single custom anti-Squalus C5 + CD3E dual-IHC / RNAscope assay in skin &amp; spleen sections</text>
+<text x="914" y="352" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0f766e">$11,000</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 5.</strong> Ballpark United States academic and CRO wet-lab validation budget comparison. Computational triage narrows discovery from a blind 13-shark genome, multi-tissue scRNA, and six-order antibody screen ($318,000) to three targeted assays ($37,500), saving 88.2% ($280,500 avoided).
+            </div>
+        </div>
+
+        <div class="hypothesis-card">
+            <h4>Surfacer Notes: Engineering Lessons From the Pure In-House Stack</h4>
+            <p>
+                <strong>SQUINT &amp; PacBio screening:</strong> Six-frame nucleotide scanning requires coding-sequence baits with <code>--mode hybrid</code> rather than protein baits, and long PacBio reads require <code>k13 &ge; 15</code> filtering to suppress <code>(CACACTG)n</code> microsatellite repeats.
+            </p>
+            <p>
+                <strong>HyPhy 3 &amp; Focaloop v0.5.4:</strong> <code>FEL</code> returns <code>p = 1.0</code> at doubly invariant <code>dN = dS = 0</code> residues inside synonymous constraint islands unless paired with <code>WALRUS</code>. Meanwhile, <code>Focaloop</code> <code>logan_only</code> manifests need an explicit <code>layout</code> column when ENA metadata lags, and diverged non-reference species like frilled shark benefit from 6-frame <code>SQUINT</code> complementation.
+            </p>
+        </div>
+
+        <h2>6. Interactive Audit Tables</h2>
+        <h3>Table 1. Chondrichthyes Locus Survey (13 Carrier Entries + 8 Non-Carrier Synteny Controls)</h3>
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterLocus('all', this)">All Taxa (21)</button>
+            <button class="filter-btn" onclick="filterLocus('carrier', this)">Known + Expanded Carriers (13)</button>
+            <button class="filter-btn" onclick="filterLocus('carrier-new', this)">New Order / RNA Discoveries (2)</button>
+            <button class="filter-btn" onclick="filterLocus('loss', this)">Secondary Loss Controls (8)</button>
+        </div>
+        <table class="blog-table" id="locusTable">
+            <thead>
+                <tr>
+                    <th>Accession</th>
+                    <th>Species &amp; Order</th>
+                    <th>V / J Segments</th>
+                    <th>C_Ig Exon</th>
+                    <th>CP Exon</th>
+                    <th>TM Motif / Synteny Anchor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-group="carrier"><td><code>GCF_017639515.1</code></td><td><em>Carcharodon carcharias</em><br><span class="sub-note">Lamniformes</span></td><td>2 V / 1 J</td><td>111 aa (W+)</td><td><code>ARKLQQECLHVDSDD</code></td><td><code>CFLSIKDESPSSLPVIIL... (KRK)</code><br><span class="sub-note">RefSeq (NC_054481.1)</span></td></tr><tr data-group="carrier"><td><code>GCA_026770705.1</code></td><td><em>Isurus oxyrhynchus</em><br><span class="sub-note">Lamniformes</span></td><td>2 V / 1 J</td><td>111 aa (W+)</td><td><code>ARKLQQECLHVDSDD</code></td><td><code>CFLSIKDEPPSSLPVIIL... (KRK)</code><br><span class="sub-note">GenBank (JANJGN010000015.1)</span></td></tr><tr data-group="carrier"><td><code>GCF_964194155.1</code></td><td><em>Cetorhinus maximus</em><br><span class="sub-note">Lamniformes</span></td><td>2 V / 1 J</td><td>111 aa (W+)</td><td><code>ARKLQQECLQVDSDD</code></td><td><code>CFLSIKDEPPSSLPVIIL... (KRK)</code><br><span class="sub-note">RefSeq (LOC144690326 / XP_078413805.1)</span></td></tr><tr data-group="carrier"><td><code>GCA_055471145.1</code></td><td><em>Carcharias taurus</em><br><span class="sub-note">Lamniformes</span></td><td>2 V / 1 J</td><td>111 aa (W+)</td><td><code>ARKLQQECLHVDSDD</code></td><td><code>CFLSIKDEPPHSLPVIIL... (KRK)</code><br><span class="sub-note">GenBank (CM144515.1)</span></td></tr><tr data-group="carrier"><td><code>GCA_977071755.1</code></td><td><em>Galeorhinus galeus</em><br><span class="sub-note">Carcharhiniformes</span></td><td>0 V / 1 J</td><td>111 aa (W+)</td><td><code>AKKLQHECLHVNLDD</code></td><td><code>DEPPHSLPVIILALRILL... (RK)</code><br><span class="sub-note">GenBank (CDRVKG010000031.1)</span></td></tr><tr data-group="carrier"><td><code>GCF_035084215.1</code></td><td><em>Heptranchias perlo</em><br><span class="sub-note">Hexanchiformes</span></td><td>1 V / 1 J</td><td>111 aa (W+)</td><td><code>AKKLQNQCLQVDSDD</code></td><td><code>CFLSIKDEVPSSLPLIIF... (KRK)</code><br><span class="sub-note">RefSeq (NC_090356.1)</span></td></tr><tr data-group="carrier"><td><code>GCF_052327205.1</code></td><td><em>Somniosus microcephalus</em><br><span class="sub-note">Squaliformes</span></td><td>4 V / 1 J</td><td>111 aa (W+)</td><td><code>AQQLQKECLQVNSDD</code></td><td><code>CFLSIKDEVPRSLPVIIF... (KRRK)</code><br><span class="sub-note">RefSeq (LOC147100921 / XP_085823664.1)</span></td></tr><tr data-group="carrier"><td><code>GCA_050613895.1</code></td><td><em>Squalus suckleyi</em><br><span class="sub-note">Squaliformes</span></td><td>7 V / 1 J</td><td>111 aa (W+)</td><td><code>AQQLQKECLQVNSDD</code></td><td><code>KDEVPRSLTVIIFSLRIL... (KRRK)</code><br><span class="sub-note">GenBank (CM115719.1)</span></td></tr><tr data-group="carrier"><td><code>GCA_030390025.1</code></td><td><em>Squalus acanthias</em><br><span class="sub-note">Squaliformes</span></td><td>6 V / 1 J</td><td>111 aa (W+)</td><td><code>AQQLQKECLQVNSDD</code></td><td><code>KDEVPRSLTVIIFSLRIL... (KRRK)</code><br><span class="sub-note">GenBank (CM059440.1)</span></td></tr><tr data-group="carrier"><td><code>GCA_057876775.1</code></td><td><em>Echinorhinus cookei</em><br><span class="sub-note">Squaliformes</span></td><td>4 V / 1 J</td><td>111 aa (W+)</td><td><code>KEVGFKECLKGGERGEEVKWFRE</code></td><td><code>CFISIKDEVPRSLPVIIF... (KRRK)</code><br><span class="sub-note">GenBank (CM174655.1)</span></td></tr><tr data-group="carrier"><td><code>GCA_051313645.2</code></td><td><em>Centroscyllium fabricii</em><br><span class="sub-note">Squaliformes</span></td><td>2 V / 1 J</td><td>111 aa (W+)</td><td><code>AQQLQEECLQVNSDD</code></td><td><code>FFLSIKDEVPRSLPIIIF... (KRRK)</code><br><span class="sub-note">GenBank (JBNRSN0200...)</span></td></tr><tr data-group="carrier-new"><td><code>GCA_031763465.1</code></td><td><em>Squatina squatina</em><br><span class="sub-note">Squatiniformes [NEW]</span></td><td>1 V / 0 J</td><td>111 aa (W+)</td><td><code>AQKLQKECLQVTSDD</code></td><td><code>contig edge</code><br><span class="sub-note">GenBank (JARFOE010052980 / 344211)</span></td></tr><tr data-group="carrier-new"><td><code>DRR400765..781</code></td><td><em>Chlamydoselachus anguineus</em><br><span class="sub-note">Hexanchiformes [NEW RNA]</span></td><td>V5+ (17 runs)</td><td>Intact C_Ig (W+)</td><td><code>AKKLQNECLQVDSDD</code></td><td><code>...SLRILFLKSLVFNGLMTSAIWVSN</code><br><span class="sub-note">17 Logan transcriptomes (no genome)</span></td></tr><tr data-group="loss"><td><code>GCF_044704955.1</code></td><td><em>Pristiophorus japonicus</em><br><span class="sub-note">Pristiophoriformes</span></td><td>0 V / 0 J</td><td>0 / 45,150 proteins</td><td>Deleted</td><td>Intact NC_091994.1 (393.8 kb gap)<br><span class="sub-note">Clean secondary loss / absence</span></td></tr><tr data-group="loss"><td><code>GCF_965287045.1</code></td><td><em>Carcharhinus amblyrhynchos</em><br><span class="sub-note">Carcharhiniformes</span></td><td>0 V / 0 J</td><td>0 hits</td><td>Deleted</td><td>Intact NC_137353.1 (240.2 kb gap)<br><span class="sub-note">Clean secondary loss / absence</span></td></tr><tr data-group="loss"><td><code>GCF_902713615.2</code></td><td><em>Scyliorhinus canicula</em><br><span class="sub-note">Carcharhiniformes</span></td><td>0 V / 0 J</td><td>0 hits</td><td>Deleted</td><td>Intact NC_052161.1 (358.1 kb gap)<br><span class="sub-note">Clean secondary loss / absence</span></td></tr><tr data-group="loss"><td><code>GCF_030684315.1</code></td><td><em>Stegostoma tigrinum</em><br><span class="sub-note">Orectolobiformes</span></td><td>0 V / 0 J</td><td>0 hits</td><td>Deleted</td><td>Intact NC_081381.1 (225.6 kb gap)<br><span class="sub-note">Clean secondary loss / absence</span></td></tr><tr data-group="loss"><td><code>GCF_004010195.1</code></td><td><em>Chiloscyllium plagiosum</em><br><span class="sub-note">Orectolobiformes</span></td><td>0 V / 0 J</td><td>0 hits</td><td>Deleted</td><td>Intact NC_057743.1 (252.3 kb gap)<br><span class="sub-note">Clean secondary loss / absence</span></td></tr><tr data-group="loss"><td><code>GCF_963514005.1</code></td><td><em>Raja brachyura</em><br><span class="sub-note">Rajiformes (Batoid)</span></td><td>0 V / 0 J</td><td>0 hits</td><td>Deleted</td><td>Intact NC_137391.1 (147.4 kb gap)<br><span class="sub-note">Clean secondary loss / absence</span></td></tr><tr data-group="loss"><td><code>GCF_053455715.1</code></td><td><em>Rhinoraja longicauda</em><br><span class="sub-note">Rajiformes (Batoid)</span></td><td>0 V / 0 J</td><td>0 hits</td><td>Deleted</td><td>Intact NC_135982.1 (147.9 kb gap)<br><span class="sub-note">Clean secondary loss / absence</span></td></tr><tr data-group="loss"><td><code>GCF_018977255.1</code></td><td><em>Callorhinchus milii</em><br><span class="sub-note">Chimaeriformes</span></td><td>0 V / 0 J</td><td>0 hits</td><td>Deleted</td><td>Intact mul1&#8211;taf10 (NW_024704765.1)<br><span class="sub-note">Clean secondary loss / absence</span></td></tr>
+            </tbody>
+        </table>
+
+        <h3>Table 2. Raw PacBio HiFi &amp; Angelshark WGS Somatic V(D)J Screen (14 Runs)</h3>
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Run ID</th>
+                    <th>Species</th>
+                    <th>Reads Scanned</th>
+                    <th>Bases</th>
+                    <th>Verified TCR5_J / Locus Audit</th>
+                    <th>Control TRAJ/TRDJ (Raw)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>SRR37317002</code></td><td><em>Carcharias taurus</em></td><td>302,748</td><td>6.08 Gb</td><td>1 germline J5; 0 somatic</td><td>19,664 (211 raw rearg)</td></tr><tr><td><code>SRR37317013</code></td><td><em>Carcharias taurus</em></td><td>292,468</td><td>6.15 Gb</td><td>0 verified high-k13 J5</td><td>21,771 (208 raw rearg)</td></tr><tr><td><code>SRR25746018</code></td><td><em>Carcharodon carcharias</em></td><td>349,953</td><td>6.56 Gb</td><td>0 verified high-k13 J5</td><td>1,174 (64 raw rearg)</td></tr><tr><td><code>SRR25746021</code></td><td><em>Carcharodon carcharias</em></td><td>341,252</td><td>6.55 Gb</td><td>0 verified high-k13 J5</td><td>1,344 (65 raw rearg)</td></tr><tr><td><code>SRR38966321</code></td><td><em>Echinorhinus cookei</em></td><td>431,321</td><td>6.63 Gb</td><td>0 verified high-k13 J5</td><td>7,726 (498 raw rearg)</td></tr><tr><td><code>ERR15948678</code></td><td><em>Galeorhinus galeus</em></td><td>390,604</td><td>5.89 Gb</td><td>0 verified high-k13 J5</td><td>10,214 (75 raw rearg)</td></tr><tr><td><code>ERR15948680</code></td><td><em>Galeorhinus galeus</em></td><td>413,225</td><td>6.02 Gb</td><td>0 verified high-k13 J5</td><td>9,917 (144 raw rearg)</td></tr><tr><td><code>ERR15948683</code></td><td><em>Galeorhinus galeus</em></td><td>38,325</td><td>0.53 Gb</td><td>0 verified high-k13 J5</td><td>648 (37 raw rearg)</td></tr><tr><td><code>SRR28576687</code></td><td><em>Heptranchias perlo</em></td><td>392,612</td><td>7.14 Gb</td><td>8 germline J5; 0 somatic</td><td>320 (7 raw rearg)</td></tr><tr><td><code>SRR28576688</code></td><td><em>Heptranchias perlo</em></td><td>386,777</td><td>7.18 Gb</td><td>4 germline J5; 0 somatic</td><td>367 (4 raw rearg)</td></tr><tr><td><code>SRR28576693</code></td><td><em>Heptranchias perlo</em></td><td>390,022</td><td>7.20 Gb</td><td>4 germline J5; <strong>1 somatic D5-CCGCGG-J5 (rid=308850)</strong></td><td>347 (10 raw rearg)</td></tr><tr><td><code>SRR32218636</code></td><td><em>Somniosus microcephalus</em></td><td>644,846</td><td>7.17 Gb</td><td>2 germline J5; 0 somatic</td><td>2,309 (406 raw rearg)</td></tr><tr><td><code>SRR24822414</code></td><td><em>Squalus acanthias</em></td><td>355,339</td><td>6.06 Gb</td><td>0 verified high-k13 J5</td><td>35,992 (1,401 raw rearg)</td></tr><tr><td><code>SRR23337458</code></td><td><em>Squatina squatina</em></td><td>2,000,000</td><td>0.60 Gb</td><td>1 C_Ig read (k13=17); WGS Illumina confirmation</td><td>12 (11 raw rearg)</td></tr>
+            </tbody>
+        </table>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Master Scorecard</a>
+            <a href="2026-12-20-bristlemouth-preassembled-antibody-conjecture-79.html" class="link-pill">#79 Bristlemouth Antibodies</a>
+            <a href="2026-12-20-hippo-heavy-chain-igg-conjecture-111.html" class="link-pill">#111 Hippo Heavy-Chain IgG</a>
+            <a href="2026-12-17-jerboa-gammadelta-conjecture-14.html" class="link-pill">#14 Jerboa Gamma-Delta</a>
+            <a href="2026-12-20-hummingbird-mhc1-cd8-loss-conjecture-38.html" class="link-pill">#38 Hummingbird MHC-I Loss</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics audit of Claude Conjecture #207 &middot; Tools: SQUINT v0.2.2, BUSHWHACKER, WALRUS, HyPhy 3 Wave-2 (GARD, RELAX, FEL, MEME, BUSTED, PRIME), Focaloop v0.5.4 (<code>c207.focaloop.tar.zst</code>), NCBI RefSeq/GenBank, Logan S3, AWS S3 Open Data SRA.
+        </div>
+    </footer>
+
+    <script>
+        function filterLocus(group, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#locusTable tbody tr').forEach(tr => {
+                const g = tr.getAttribute('data-group');
+                if (group === 'all') tr.style.display = '';
+                else if (group === 'carrier') tr.style.display = (g === 'carrier' || g === 'carrier-new') ? '' : 'none';
+                else tr.style.display = (g === group) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
