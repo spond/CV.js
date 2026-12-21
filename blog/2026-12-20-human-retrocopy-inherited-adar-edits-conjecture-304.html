@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Are ADAR RNA Edits Inherited as DNA Changes in Human Retrocopies? Auditing Conjecture #304 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Inherited ADAR Edits in Human Retrocopies? Conjecture #304">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-human-retrocopy-inherited-adar-edits-conjecture-304.html">
+    <meta name="twitter:description" content="Pure-stack audit across 13,867 GRCh38 retrocopies, 14 primates, 10 flatworms/nematodes, 35 ADAR1-KO/oocyte runs, and 81 GB PacBio Revio CCS clones.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/human_retrocopy_adar_conjecture304_card.png">
+
+    <meta property="og:title" content="Are ADAR RNA Edits Inherited as DNA Changes in Human Retrocopies? Auditing Conjecture #304">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-human-retrocopy-inherited-adar-edits-conjecture-304.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/human_retrocopy_adar_conjecture304_card.png">
+    <meta property="og:description" content="Four-module comparative genomic, phylogenetic, transcriptomic, and long-read audit of Claude Conjecture #304 (Problem #48).">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.75rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+        }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+        a.link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+        a.link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+        .link-pill-muted {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #475569 !important;
+        }
+        .hero-kpi {
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 1.6rem 1.75rem;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+        }
+        .hero-kpi-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: #92400e;
+            color: #fef3c7;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 0.9rem;
+            letter-spacing: 0.04em;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 1rem;
+        }
+        @media (max-width: 720px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .kpi-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .kpi-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+        .kpi-lbl {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+        @media (max-width: 860px) {
+            .figure-container { margin: 1.8rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.2rem; }
+        }
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .figure-caption {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: left;
+            line-height: 1.52;
+        }
+        .blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0 2rem;
+            font-size: 0.9rem;
+        }
+        .blog-table th, .blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 9px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .blog-table th {
+            background: var(--bg-light);
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .sub-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        footer.blog-footer {
+            border-top: 1px solid var(--border-gray);
+            margin-top: 3.5rem;
+            padding: 2rem 0 3rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow header-nav">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Back to Master Scorecard</a>
+            <span class="sub-note">Claude Conjecture #304 Audit &middot; December 20, 2026</span>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">Pure-Stack Comparative Genomics &amp; Transcriptomics Audit &middot; Problem #48</div>
+        <h1 class="post-title">Can ADAR RNA Edits Be Inherited as Permanent DNA Changes in Human Retrocopies?</h1>
+        <p class="lead">
+            Inverted <code>Alu</code> hairpins inside human processed pseudogenes show a <code>+0.34 pp</code> excess of <code>A&rarr;G</code> over <code>T&rarr;C</code> substitutions. Four pure-stack audits show that top-gene skew, segmental duplications, and paralog cross-mapping drive most of this signal.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Scorecard</a>
+            <a href="2026-12-20-animal-polinton-intein-homing-conjecture-34.html" class="link-pill">#34 Polinton Intein</a>
+            <a href="2026-12-20-human-rnasel-mrna-religation-conjecture-26.html" class="link-pill">#26 RNASEL Religation</a>
+            <a href="2026-12-20-spider-horseshoe-crab-trans-splicing-conjecture-297.html" class="link-pill">#297 Spider Trans-Splicing</a>
+            <a href="2026-12-20-asgard-enda-rtcb-mrna-splicing-conjecture-69.html" class="link-pill">#69 Asgard EndA/RtcB</a>
+            <a href="2026-12-20-asgard-permuted-circular-5s-rrna-conjecture-143.html" class="link-pill">#143 Circular 5S rRNA</a>
+            <a href="2026-12-20-cladophora-frameshifted-chloroplast-mrna-conjecture-2.html" class="link-pill">#2 Cladophora Frameshifts</a>
+            <a href="2026-12-20-eukaryote-third-spliceosome-conjecture-122.html" class="link-pill">#122 Third Spliceosome</a>
+            <a href="2026-12-20-shark-somatic-cd3-piggybac-excision-conjecture-52.html" class="link-pill">#52 Shark CD3 PiggyBac</a>
+            <a href="2026-12-20-caddisfly-male-z-trans-splicing-conjecture-88.html" class="link-pill">#88 Caddisfly Trans-Splicing</a>
+            <a href="2026-12-20-cloned-ant-maternal-mrna-retrocopy-conjecture-305.html" class="link-pill">#305 Cloned Ant Chimera</a>
+            <a href="2026-12-21-primate-line1-egg-pirna-inserts-conjecture-300.html" class="link-pill">#300 Egg piRNA L1</a>
+            <a href="2026-12-20-calcareous-sponge-3prime-trans-splicing-conjecture-226.html" class="link-pill">#226 Calcarea Trans-Splicing</a>
+        </div>
+
+        <section class="hero-kpi">
+            <span class="hero-kpi-badge">CONJECTURE #304 VERDICT: PARTIALLY SUPPORTED, STRONGLY CONFOUNDED</span>
+            <p style="margin-bottom:0.4rem;color:#e2e8f0;font-size:0.98rem;">
+                Genuine <code>ADAR1</code> footprints occur in <code>ZNF493</code> and rhesus <code>ZNF669-like</code>. Bulk human signals vanish after removing duplicated clusters and cross-mapping.
+            </p>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-val">+0.34 pp</div>
+                    <div class="kpi-lbl">GRCh38 hairpin A&rarr;G excess (1,564 copies). Drops to +0.15 pp (NS) minus top 14 genes.</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val">1&ndash;6 bps</div>
+                    <div class="kpi-lbl">GARD breakpoints in CIC, SOD2, HMGB3, LYRM2, and ENSG00000291007.</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val">3.2&times;&ndash;5.5&times;</div>
+                    <div class="kpi-lbl">WT vs ADAR1-KO ratio after 13,867 retrocopy decoys and MAPQ&ge;20 filtering.</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val">3.2&ndash;3.3%</div>
+                    <div class="kpi-lbl">RPE-1 PacBio CCS L1 A&rarr;G rate. Matches 3.38% DMSO and 3.7&ndash;3.9% T&rarr;C.</div>
+                </div>
+            </div>
+        </section>
+
+        <h2>1. The Hypothesis and Four-Module Audit Design</h2>
+        <p>
+            <code>ADAR1</code> and <code>ADAR2</code> convert adenosines to inosines inside double-stranded RNA stems, especially inverted <code>Alu</code> pairs. Reverse transcriptases read inosine as guanosine. When germline <code>LINE-1</code> machinery integrates edited mRNA into genomic DNA, those edits become permanent <code>A&rarr;G</code> substitutions.
+        </p>
+        <p>
+            Conjecture #304 (Problem #48) predicts strand-biased <code>A&rarr;G</code> enrichment inside germline hairpin retrocopies. Four independent modules test this claim. The pure-stack pipeline uses <code>SQUINT v0.2.2</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3 Wave-2</code>, and <code>Focaloop v0.5.4</code>.
+        </p>
+
+        <h2>2. Module 1: GRCh38 Census, Mmul_10 Controls, and Deamination Deconvolution</h2>
+        <p>
+            Scanning <code>GRCh38</code> against <code>GENCODE v44</code> recovers <code>13,867</code> retrocopies across <code>4,465</code> parent genes. Of these, <code>13,721</code> pass <code>SQUINT v0.2.2</code> verification with <code>--min-margin 0.0</code>. Exactly <code>6,959</code> retain poly(A) tails, and <code>2,060</code> carry target-site duplications (<code>TSD &ge; 7 nt</code>).
+        </p>
+        <p>
+            Across <code>1,564</code> hairpin retrocopies, <code>A&rarr;G</code> reaches <code>3.1043%</code> versus <code>2.7607%</code> <code>T&rarr;C</code> (<code>+0.3436 pp</code>, <code>95% CI [0.1662, 0.5300]</code>). Double-arm hairpins (<code>n=995</code>) show <code>+0.3668 pp</code>. Single-arm hairpins (<code>+0.2396 pp</code>) and unpaired <code>Alu</code> controls (<code>+0.2079 pp</code>) span zero. Non-repetitive coding regions (<code>n=10,225</code>) show <code>-0.1908 pp</code>.
+        </p>
+        <p>
+            Top-gene skew dominates this genome-wide excess. Just five parent families (<code>CIC</code>, <code>SOD2</code>, <code>ZNF493</code>, <code>ENSG00000291007</code>, and <code>LYRM2</code>) supply <code>16.7%</code> of hairpin <code>A&rarr;G</code> events. Excluding those five cuts excess to <code>+0.1940 pp</code> (<code>CI [-0.0029, 0.3938]</code>). Removing the top <code>14</code> genes (<code>25.35%</code> of edits) leaves <code>+0.1501 pp</code> (<code>CI [-0.0374, 0.3438]</code>).
+        </p>
+
+        <div class="callout-amber">
+            <div class="callout-title">Biochemical Co-Existence Inside Human Hairpins</div>
+            <p style="margin-bottom:0;">
+                Human hairpins mix real <code>ADAR</code> biochemistry with stronger confounding signatures. Unpaired <code>A:C</code> mismatches mutate at <code>6.29%</code> versus <code>2.34%</code> for <code>A:T</code> pairs (<code>2.69&times;</code> preference). Non-<code>CpG</code> <code>5&prime; U(T)</code> edits reach <code>5.12%</code> over <code>5&prime; A</code> at <code>3.82%</code>, while <code>6.90%</code> of <code>CpA</code> sites restore <code>CpG</code>. Meanwhile, <code>G&rarr;A</code> (<code>4,494</code>) and <code>C&rarr;T</code> (<code>4,151</code>) outnumber <code>A&rarr;G</code> (<code>2,813</code>). Exactly <code>1,997 / 4,494</code> (<code>44.4%</code>) of <code>G&rarr;A</code> edits match <code>WGA/GG</code> <code>APOBEC3</code> motifs.
+            </p>
+        </div>
+
+        <p>
+            By contrast, rhesus <code>Mmul_10</code> chromosome <code>NC_041754.1</code> separates RNA insertions from DNA duplicates at <code>ZNF669-like</code>. Five poly(A)/<code>TSD</code> RNA copies average <code>13.60%</code> <code>A&rarr;G</code> versus <code>7.45%</code> <code>T&rarr;C</code>. Polarized bias peaks in <code>ZNF_017</code> (<code>6 vs 1</code>) and <code>ZNF_025</code> (<code>9 vs 1</code>, Jaccard <code>0.3636</code>). Sixty-one DNA duplicates show lower rates (<code>6.67%</code> vs <code>3.68%</code>).
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="Arial, Helvetica, sans-serif">
+<rect width="920" height="420" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="920" height="52" fill="#0f172a" rx="8"/>
+<rect x="0" y="42" width="920" height="10" fill="#0f172a"/>
+<text x="20" y="23" font-size="14.5" font-weight="bold" fill="#f8fafc">Module 1A+1B: GRCh38 (13,867 Retrocopies) &amp; Mmul_10 ZNF669-like Substitution Deconvolution</text>
+<text x="20" y="41" font-size="11" fill="#94a3b8">Hairpin A-to-G excess (+0.34 pp) collapses without top 5-14 genes; ADAR A:C and CpG signatures coexist with APOBEC3</text>
+<rect x="14" y="62" width="496" height="344" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="26" y="83" font-size="12" font-weight="bold" fill="#0f172a">A. A-to-G (Amber) vs. T-to-C Control (Slate) Rates</text>
+<rect x="26" y="92" width="10" height="8" rx="2" fill="#d97706"/><text x="40" y="99" font-size="9.5" fill="#334155">A-to-G (%)</text>
+<rect x="112" y="92" width="10" height="8" rx="2" fill="#64748b"/><text x="126" y="99" font-size="9.5" fill="#334155">T-to-C (%)</text>
+<text x="220" y="99" font-size="9.5" fill="#475569">Scale: 0-15%</text>
+<text x="190" y="124" text-anchor="end" font-size="9.5" fill="#1e293b">Human Hairpins All (n=1,564)</text>
+<rect x="196" y="112" width="36.2" height="9" rx="2" fill="#d97706"/>
+<rect x="196" y="123" width="32.2" height="9" rx="2" fill="#64748b"/>
+<text x="238.2" y="125" font-size="9" font-weight="bold" fill="#0f766e">3.10% vs 2.76% (+0.34 pp)</text>
+<text x="190" y="156" text-anchor="end" font-size="9.5" fill="#1e293b">Both Arms Paired (n=995)</text>
+<rect x="196" y="144" width="32.2" height="9" rx="2" fill="#d97706"/>
+<rect x="196" y="155" width="27.9" height="9" rx="2" fill="#64748b"/>
+<text x="234.2" y="157" font-size="9" font-weight="bold" fill="#0f766e">2.76% vs 2.39% (+0.37 pp)</text>
+<text x="190" y="188" text-anchor="end" font-size="9.5" fill="#1e293b">Single-Arm Hairpins (n=569)</text>
+<rect x="196" y="176" width="50.9" height="9" rx="2" fill="#d97706"/>
+<rect x="196" y="187" width="48.2" height="9" rx="2" fill="#64748b"/>
+<text x="252.9" y="189" font-size="9" font-weight="bold" fill="#64748b">4.37% vs 4.13% (+0.24 pp)</text>
+<text x="190" y="220" text-anchor="end" font-size="9.5" fill="#1e293b">Unpaired Alu Ctrl (n=779)</text>
+<rect x="196" y="208" width="40.7" height="9" rx="2" fill="#d97706"/>
+<rect x="196" y="219" width="38.3" height="9" rx="2" fill="#64748b"/>
+<text x="242.7" y="221" font-size="9" font-weight="bold" fill="#64748b">3.49% vs 3.28% (+0.21 pp)</text>
+<text x="190" y="252" text-anchor="end" font-size="9.5" fill="#1e293b">Non-Repetitive CDS (n=10,225)</text>
+<rect x="196" y="240" width="31.0" height="9" rx="2" fill="#d97706"/>
+<rect x="196" y="251" width="33.2" height="9" rx="2" fill="#64748b"/>
+<text x="235.2" y="253" font-size="9" font-weight="bold" fill="#b91c1c">2.65% vs 2.84% (-0.19 pp)</text>
+<text x="190" y="284" text-anchor="end" font-size="9.5" fill="#1e293b">Hairpins Minus Top 5 (n=1,456)</text>
+<rect x="196" y="272" width="34.8" height="9" rx="2" fill="#d97706"/>
+<rect x="196" y="283" width="32.5" height="9" rx="2" fill="#64748b"/>
+<text x="236.8" y="285" font-size="9" font-weight="bold" fill="#64748b">2.98% vs 2.79% (+0.19 pp)</text>
+<text x="190" y="316" text-anchor="end" font-size="9.5" fill="#1e293b">Hairpins Minus Top 14 (n=1,401)</text>
+<rect x="196" y="304" width="33.6" height="9" rx="2" fill="#d97706"/>
+<rect x="196" y="315" width="31.8" height="9" rx="2" fill="#64748b"/>
+<text x="235.6" y="317" font-size="9" font-weight="bold" fill="#64748b">2.88% vs 2.73% (+0.15 pp)</text>
+<line x1="24" y1="331" x2="496" y2="331" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+<text x="190" y="348" text-anchor="end" font-size="9.5" fill="#1e293b">Mmul_10 ZNF669 RNA (n=5)</text>
+<rect x="196" y="336" width="158.7" height="9" rx="2" fill="#d97706"/>
+<rect x="196" y="347" width="86.9" height="9" rx="2" fill="#64748b"/>
+<text x="360.7" y="349" font-size="9" font-weight="bold" fill="#0f766e">13.60% vs 7.45% (+6.15 pp)</text>
+<text x="190" y="380" text-anchor="end" font-size="9.5" fill="#1e293b">Mmul_10 ZNF669 DNA (n=61)</text>
+<rect x="196" y="368" width="77.8" height="9" rx="2" fill="#d97706"/>
+<rect x="196" y="379" width="42.9" height="9" rx="2" fill="#64748b"/>
+<text x="279.8" y="381" font-size="9" font-weight="bold" fill="#0f766e">6.67% vs 3.68% (+2.99 pp)</text>
+<rect x="522" y="62" width="384" height="344" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="534" y="83" font-size="12" font-weight="bold" fill="#0f172a">B. Biochemical &amp; Deamination Deconvolution</text>
+<text x="534" y="114" font-size="10.5" font-weight="bold" fill="#0f172a">A:C Mismatch vs A:T Base Pair</text>
+<text x="894" y="114" text-anchor="end" font-size="9.5" fill="#0f766e" font-weight="bold">2.69x ADAR preference</text>
+<rect x="534" y="122" width="173.0" height="11" rx="2" fill="#0f766e"/>
+<rect x="534" y="136" width="64.4" height="11" rx="2" fill="#94a3b8"/>
+<text x="713.0" y="136" font-size="9.5" font-weight="bold" fill="#0f172a">6.29% vs 2.34%</text>
+<text x="534" y="176" font-size="10.5" font-weight="bold" fill="#0f172a">5' Neighbor U(T) vs 5' A (non-CpG)</text>
+<text x="894" y="176" text-anchor="end" font-size="9.5" fill="#1e40af" font-weight="bold">5' U &gt; G &gt; A ADAR1/2 motif</text>
+<rect x="534" y="184" width="140.8" height="11" rx="2" fill="#1e40af"/>
+<rect x="534" y="198" width="105.0" height="11" rx="2" fill="#94a3b8"/>
+<text x="680.8" y="198" font-size="9.5" font-weight="bold" fill="#0f172a">5.12% vs 3.82%</text>
+<text x="534" y="238" font-size="10.5" font-weight="bold" fill="#0f172a">CpG Restoration (CA-&gt;CG) vs All A-&gt;G</text>
+<text x="894" y="238" text-anchor="end" font-size="9.5" fill="#0284c7" font-weight="bold">1,801 / 26,116 CpA repaired</text>
+<rect x="534" y="246" width="189.6" height="11" rx="2" fill="#0284c7"/>
+<rect x="534" y="260" width="85.4" height="11" rx="2" fill="#94a3b8"/>
+<text x="729.6" y="260" font-size="9.5" font-weight="bold" fill="#0f172a">6.90% vs 3.10%</text>
+<rect x="534" y="294" width="360" height="98" fill="#fffbeb" stroke="#fde68a" rx="5"/>
+<text x="546" y="313" font-size="10.5" font-weight="bold" fill="#92400e">12-Channel Hairpin Substitution &amp; Top-Gene Skew</text>
+<text x="546" y="331" font-size="9.5" fill="#78350f">Hairpin transitions: G&gt;A (4,494) &amp; C&gt;T (4,151) &gt; A&gt;G (2,813) &amp; T&gt;C (2,610)</text>
+<text x="546" y="347" font-size="9.5" fill="#78350f">APOBEC3 WGA/GG context accounts for 1,997 / 4,494 (44.4%) G&gt;A</text>
+<text x="546" y="363" font-size="9.5" fill="#78350f">Top 5 genes (CIC, SOD2, ZNF493, 291007, LYRM2) = 16.7% of A&gt;G</text>
+<text x="546" y="379" font-size="9.5" font-weight="bold" fill="#991b1b">Top 14 genes = 25.35% of A&gt;G; excluding them renders CI95=[-0.04, +0.34]</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Module 1A+1B GRCh38 census and biochemical deconvolution.</strong> Panel A compares <code>A&rarr;G</code> and <code>T&rarr;C</code> across hairpin tiers, top-gene exclusions, and rhesus <code>ZNF669-like</code> controls. Panel B contrasts <code>A:C</code> preference (<code>2.69&times;</code>), <code>5&prime; U</code> specificity, and <code>CpG</code> repair against higher-volume <code>APOBEC3</code> transitions.
+            </figcaption>
+        </figure>
+
+        <h3>Paired Mammals and ADAR-Loss Flatworm/Nematode Clades</h3>
+        <p>
+            Four completed mammalian pairs show weak or null hairpin enrichment across RNA-derived copies (<code>13&ndash;30</code> copies per genome). Rates are <code>0.56%</code> vs <code>0.31%</code> in <code>Bos</code>, <code>0.88%</code> vs <code>0.88%</code> in <code>Macaca</code>, <code>0.06%</code> vs <code>0.28%</code> in <code>Camelus</code>, and <code>1.34%</code> vs <code>1.46%</code> in <code>Oryctolagus</code>. Paired <code>Pan</code> and <code>Mus</code> jobs continue running on SLURM.
+        </p>
+        <p>
+            Ten flatworm and nematode genomes confirm expected <code>ADAR</code> coupling in most lineages. <code>ADAR+</code> taxa carry verified <code>ADAR1/2</code> domains and <code>&ge;8</code> transition repeat runs: <em>Macrostomum lignano</em> (<code>9</code> protein hits, <code>77+95</code> runs), <em>Caenorhabditis elegans</em> (<code>7</code> hits, <code>12+11</code>), <em>C. briggsae</em> (<code>3</code> hits, <code>27+16</code>), <em>Brugia malayi</em> (<code>1</code> hit, <code>45+43</code>), and <em>Schmidtea mediterranea</em> (<code>5</code> six-frame hits, <code>6+5</code>). Parasitic tapeworms (<em>Echinococcus granulosus</em>, <em>E. multilocularis</em>), <em>Fasciola hepatica</em>, and <em>Trichinella spiralis</em> lack functional <code>ADAR</code> hits and show <code>0&ndash;1</code> repeat runs. Outlier <em>Schistosoma mansoni</em> lacks catalytic <code>CHAE/HAE/PCG</code> motifs yet carries <code>18+1</code> <code>A&rarr;G</code> repeat runs.
+        </p>
+
+        <h2>3. Module 2: Primate Orthology, BUSHWHACKER Trees, and GARD Breakpoints</h2>
+        <p>
+            Ortholog polarization across <code>14</code> primates places <code>12,611</code> (<code>63.78%</code>) human hairpin <code>A&rarr;G</code> sites on ancestral branches. Only <code>7,161</code> changes and <code>83</code> copies are human-specific.
+        </p>
+        <p>
+            <code>BUSHWHACKER</code> trees and <code>hyphy3 gard</code> scans expose rampant post-insertion duplication inside top human clusters. <code>CIC</code> (<code>24</code> copies, <code>1</code> breakpoint, <code>&Delta;AICc = 163.84</code>) and <code>LYRM2</code> (<code>8</code> copies, <code>3</code> breakpoints, <code>&Delta;AICc = 799.41</code>) hold near-identical pericentromeric or sex-linked pairs (branch lengths <code>0.000078&ndash;0.000118</code>). <code>SOD2</code> (<code>49</code> copies, <code>3</code> breakpoints), <code>HMGB3</code> (<code>15</code> copies, <code>4</code> breakpoints), and <code>ENSG00000291007</code> (<code>24</code> copies, <code>6</code> breakpoints) form multi-locus mosaics. Only <code>ZNF493</code> (<code>3</code> copies, <code>0</code> breakpoints) and rhesus <code>ZNF669-like</code> (<code>0</code> breakpoints) reflect independent RNA insertions.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 415" width="920" height="415" font-family="Arial, Helvetica, sans-serif">
+<rect width="920" height="415" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="920" height="52" fill="#0f172a" rx="8"/>
+<rect x="0" y="42" width="920" height="10" fill="#0f172a"/>
+<text x="20" y="23" font-size="14.5" font-weight="bold" fill="#f8fafc">Module 2: 14-Primate Orthology, BUSHWHACKER Clonal Duplicates &amp; hyphy3 GARD</text>
+<text x="20" y="41" font-size="11" fill="#94a3b8">63.8% of A-to-G changes date to primate insertion, yet top multi-copy clusters carry 1-6 GARD recombination breakpoints</text>
+<rect x="14" y="62" width="420" height="338" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="26" y="83" font-size="12" font-weight="bold" fill="#0f172a">A. Most-Distant Primate Ortholog (n=1,564 Hairpins)</text>
+<text x="115" y="106" text-anchor="end" font-size="9.5" fill="#1e293b">Mouse lemur</text>
+<rect x="122" y="96" width="2.0" height="12" rx="2" fill="#64748b"/>
+<text x="129.0" y="106" font-size="9" font-weight="bold" fill="#0f172a">3</text>
+<text x="115" y="126" text-anchor="end" font-size="9.5" fill="#1e293b">Marmoset</text>
+<rect x="122" y="116" width="117.8" height="12" rx="2" fill="#1e40af"/>
+<text x="244.8" y="126" font-size="9" font-weight="bold" fill="#0f172a">280</text>
+<text x="115" y="146" text-anchor="end" font-size="9.5" fill="#1e293b">Red colobus</text>
+<rect x="122" y="136" width="210.0" height="12" rx="2" fill="#1e40af"/>
+<text x="337.0" y="146" font-size="9" font-weight="bold" fill="#0f172a">499</text>
+<text x="115" y="166" text-anchor="end" font-size="9.5" fill="#1e293b">Vervet</text>
+<rect x="122" y="156" width="53.4" height="12" rx="2" fill="#1e40af"/>
+<text x="180.4" y="166" font-size="9" font-weight="bold" fill="#0f172a">127</text>
+<text x="115" y="186" text-anchor="end" font-size="9.5" fill="#1e293b">Baboon</text>
+<rect x="122" y="176" width="7.6" height="12" rx="2" fill="#64748b"/>
+<text x="134.6" y="186" font-size="9" font-weight="bold" fill="#0f172a">18</text>
+<text x="115" y="206" text-anchor="end" font-size="9.5" fill="#1e293b">Rhesus</text>
+<rect x="122" y="196" width="8.8" height="12" rx="2" fill="#64748b"/>
+<text x="135.8" y="206" font-size="9" font-weight="bold" fill="#0f172a">21</text>
+<text x="115" y="226" text-anchor="end" font-size="9.5" fill="#1e293b">Cynomolgus</text>
+<rect x="122" y="216" width="2.0" height="12" rx="2" fill="#64748b"/>
+<text x="129.0" y="226" font-size="9" font-weight="bold" fill="#0f172a">1</text>
+<text x="115" y="246" text-anchor="end" font-size="9.5" fill="#1e293b">Siamang</text>
+<rect x="122" y="236" width="105.6" height="12" rx="2" fill="#1e40af"/>
+<text x="232.6" y="246" font-size="9" font-weight="bold" fill="#0f172a">251</text>
+<text x="115" y="266" text-anchor="end" font-size="9.5" fill="#1e293b">B. orangutan</text>
+<rect x="122" y="256" width="42.9" height="12" rx="2" fill="#1e40af"/>
+<text x="169.9" y="266" font-size="9" font-weight="bold" fill="#0f172a">102</text>
+<text x="115" y="286" text-anchor="end" font-size="9.5" fill="#1e293b">S. orangutan</text>
+<rect x="122" y="276" width="2.5" height="12" rx="2" fill="#64748b"/>
+<text x="129.5" y="286" font-size="9" font-weight="bold" fill="#0f172a">6</text>
+<text x="115" y="306" text-anchor="end" font-size="9.5" fill="#1e293b">Gorilla</text>
+<rect x="122" y="296" width="58.5" height="12" rx="2" fill="#1e40af"/>
+<text x="185.5" y="306" font-size="9" font-weight="bold" fill="#0f172a">139</text>
+<text x="115" y="326" text-anchor="end" font-size="9.5" fill="#1e293b">Bonobo</text>
+<rect x="122" y="316" width="13.0" height="12" rx="2" fill="#64748b"/>
+<text x="140.0" y="326" font-size="9" font-weight="bold" fill="#0f172a">31</text>
+<text x="115" y="346" text-anchor="end" font-size="9.5" fill="#1e293b">Chimp</text>
+<rect x="122" y="336" width="2.0" height="12" rx="2" fill="#64748b"/>
+<text x="129.0" y="346" font-size="9" font-weight="bold" fill="#0f172a">3</text>
+<text x="115" y="366" text-anchor="end" font-size="9.5" fill="#1e293b">Human-specific</text>
+<rect x="122" y="356" width="34.9" height="12" rx="2" fill="#0f766e"/>
+<text x="161.9" y="366" font-size="9" font-weight="bold" fill="#0f172a">83</text>
+<text x="26" y="389" font-size="9.5" font-weight="bold" fill="#0f766e">Polarized A-to-G: 12,611 shared (63.78%) vs 7,161 human-only</text>
+<rect x="446" y="62" width="460" height="338" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="458" y="83" font-size="12" font-weight="bold" fill="#0f172a">B. hyphy3 GARD Recombination &amp; BUSHWHACKER Duplication</text>
+<text x="458" y="101" font-size="9.5" fill="#475569">Cumulative delta-AICc (bars) and GARD breakpoints (bps) across retrocopy clusters</text>
+<text x="582" y="127" text-anchor="end" font-size="9.5" font-weight="bold" fill="#1e293b">Mmul_10 ZNF669-like (67)</text>
+<rect x="588" y="117" width="2.0" height="12" rx="2" fill="#0f766e"/>
+<text x="595.0" y="127" font-size="9" font-weight="bold" fill="#0f766e">0 bps | 0.0</text>
+<text x="588" y="140" font-size="8.5" fill="#475569">5 RNA vs 61 DNA; ZNF017/25 Jaccard 0.36</text>
+<text x="582" y="160" text-anchor="end" font-size="9.5" font-weight="bold" fill="#1e293b">ZNF493 (3 copies)</text>
+<rect x="588" y="150" width="2.0" height="12" rx="2" fill="#0f766e"/>
+<text x="595.0" y="160" font-size="9" font-weight="bold" fill="#0f766e">0 bps | 0.0</text>
+<text x="588" y="173" font-size="8.5" fill="#475569">Independent retrocopies (37 A-&gt;G in R_06163)</text>
+<text x="582" y="193" text-anchor="end" font-size="9.5" font-weight="bold" fill="#1e293b">CIC (24 copies)</text>
+<rect x="588" y="183" width="37.9" height="12" rx="2" fill="#dc2626"/>
+<text x="630.9" y="193" font-size="9" font-weight="bold" fill="#dc2626">1 bps | 163.8</text>
+<text x="588" y="206" font-size="8.5" fill="#475569">chr1/5/19/3 &amp; Y/Y clonal pairs (0.00012 BL)</text>
+<text x="582" y="226" text-anchor="end" font-size="9.5" font-weight="bold" fill="#1e293b">SOD2 (49 copies)</text>
+<rect x="588" y="216" width="30.9" height="12" rx="2" fill="#d97706"/>
+<text x="623.9" y="226" font-size="9" font-weight="bold" fill="#d97706">3 bps | 133.6</text>
+<text x="588" y="239" font-size="8.5" fill="#475569">Dispersed pericentromeric duplications</text>
+<text x="582" y="259" text-anchor="end" font-size="9.5" font-weight="bold" fill="#1e293b">HMGB3 (15 copies)</text>
+<rect x="588" y="249" width="24.3" height="12" rx="2" fill="#d97706"/>
+<text x="617.3" y="259" font-size="9" font-weight="bold" fill="#d97706">4 bps | 104.9</text>
+<text x="588" y="272" font-size="8.5" fill="#475569">Gene conversion + multi-locus expansion</text>
+<text x="582" y="292" text-anchor="end" font-size="9.5" font-weight="bold" fill="#1e293b">ENSG00000291007 (24)</text>
+<rect x="588" y="282" width="142.1" height="12" rx="2" fill="#dc2626"/>
+<text x="735.1" y="292" font-size="9" font-weight="bold" fill="#dc2626">6 bps | 614.2</text>
+<text x="588" y="305" font-size="8.5" fill="#475569">6 breakpoints; chr2/3/4/8/9/11/14 mosaic</text>
+<text x="582" y="325" text-anchor="end" font-size="9.5" font-weight="bold" fill="#1e293b">LYRM2 (8 copies)</text>
+<rect x="588" y="315" width="185.0" height="12" rx="2" fill="#dc2626"/>
+<text x="778.0" y="325" font-size="9" font-weight="bold" fill="#dc2626">3 bps | 799.4</text>
+<text x="588" y="338" font-size="8.5" fill="#475569">chr16 &amp; chrX 0.000078 BL tandem dups</text>
+<rect x="458" y="346" width="436" height="44" fill="#fef2f2" stroke="#fecaca" rx="4"/>
+<text x="468" y="363" font-size="9.5" font-weight="bold" fill="#991b1b">Key Consequence: Top genes are NOT independent single-mRNA insertions</text>
+<text x="468" y="379" font-size="9" fill="#7f1d1d">BUSHWHACKER confirms CIC/LYRM2 duplications (BL 0.000078-0.000118) inflate human A-to-G counts.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Module 2 primate polarization, BUSHWHACKER trees, and hyphy3 GARD recombination.</strong> Panel A dates <code>63.78%</code> of hairpin <code>A&rarr;G</code> variants to ancestral primate insertions. Panel B separates unconfounded retrocopies (<code>ZNF493</code>, <code>ZNF669-like</code>) from duplicated clusters carrying <code>1&ndash;6</code> GARD breakpoints.
+            </figcaption>
+        </figure>
+
+        <h2>4. Module 3: HyPhy 3 Wave-2 ADAR Evolution and Intact Retrocopy ORFs</h2>
+        <p>
+            <code>HyPhy 3 Wave-2</code> confirms deep purifying constraint across <code>ADAR1</code> (<code>21</code> metazoans, <code>1,440</code> codons) and <code>ADAR2</code> (<code>24</code> metazoans, <code>814</code> codons). <code>ADAR1</code> shows <code>394</code> purifying versus <code>18</code> diversifying <code>FEL</code> sites, <code>37</code> <code>MEME</code> sites, <code>BUSTED p = 0.0139</code>, and <code>WALRUS p = 3.27e-6</code> (<code>4</code> bridges). <code>ADAR2</code> shows <code>423</code> purifying versus <code>4</code> diversifying sites, <code>20</code> <code>MEME</code> sites, <code>BUSTED p = 0.0090</code>, and <code>1</code> <code>PRIME</code> site. Neither gene relaxes selection in <code>RELAX</code> (<code>K = 1.023, p = 0.665</code>; <code>K = 1.136, p = 0.190</code>).
+        </p>
+        <p>
+            Across human hairpin retrocopies, <code>429</code> retain intact ORFs of <code>&ge;150</code> codons. Three primate-orthologous ORFs carry sufficient divergence for codon testing: <code>TLR1</code> (<code>RETRO_09457</code>, <code>796</code> aa, <code>7</code> primates), <code>DEPDC1</code> (<code>RETRO_13853</code>, <code>434</code> aa, <code>6</code> primates), and <code>GK</code> (<code>RETRO_09826</code>, <code>559</code> aa, <code>7</code> primates). They show <code>24</code>, <code>4</code>, and <code>12</code> purifying <code>FEL</code> sites with zero diversifying sites. All three fail <code>BUSTED</code> adaptive selection (<code>p = 0.382&ndash;0.493</code>), indicating purifying conservation rather than rapid exaptation.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="Arial, Helvetica, sans-serif">
+<rect width="920" height="420" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="920" height="52" fill="#0f172a" rx="8"/>
+<rect x="0" y="42" width="920" height="10" fill="#0f172a"/>
+<text x="20" y="23" font-size="14.5" font-weight="bold" fill="#f8fafc">Module 1C &amp; 3: Flatworm/Nematode ADAR Loss vs. Repeat Runs &amp; HyPhy 3 Wave-2 Conservation</text>
+<text x="20" y="41" font-size="11" fill="#94a3b8">SQUINT verifies ADAR loss in parasitic flatworms &amp; basal nematode; intact retrocopy ORFs show purifying sites</text>
+<rect x="14" y="62" width="484" height="344" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="26" y="83" font-size="12" font-weight="bold" fill="#0f172a">A. SQUINT ADAR Hits vs. Repeat Runs &gt;=8 (A-&gt;G Blue | T-&gt;C Slate)</text>
+<text x="150" y="109" text-anchor="end" font-size="9.5" font-style="italic" fill="#1e293b">Macrostomum lignano</text>
+<rect x="156" y="99" width="38" height="14" rx="3" fill="#0f766e"/>
+<text x="175" y="109" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">ADAR+</text>
+<rect x="200" y="98" width="129.7" height="7" rx="1.5" fill="#1e40af"/>
+<rect x="200" y="107" width="160.0" height="7" rx="1.5" fill="#64748b"/>
+<text x="365.0" y="109" font-size="8.5" fill="#334155">77+95 (&gt;=20: 28+34) | prot=9 6f=0</text>
+<text x="150" y="138" text-anchor="end" font-size="9.5" font-style="italic" fill="#1e293b">Schmidtea mediterranea</text>
+<rect x="156" y="128" width="38" height="14" rx="3" fill="#0f766e"/>
+<text x="175" y="138" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">ADAR+</text>
+<rect x="200" y="127" width="10.1" height="7" rx="1.5" fill="#1e40af"/>
+<rect x="200" y="136" width="8.4" height="7" rx="1.5" fill="#64748b"/>
+<text x="215.1" y="138" font-size="8.5" fill="#334155">6+5 (&gt;=20: 5+5) | prot=0 6f=5</text>
+<text x="150" y="167" text-anchor="end" font-size="9.5" font-style="italic" fill="#1e293b">Caenorhabditis elegans</text>
+<rect x="156" y="157" width="38" height="14" rx="3" fill="#0f766e"/>
+<text x="175" y="167" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">ADAR+</text>
+<rect x="200" y="156" width="20.2" height="7" rx="1.5" fill="#1e40af"/>
+<rect x="200" y="165" width="18.5" height="7" rx="1.5" fill="#64748b"/>
+<text x="225.2" y="167" font-size="8.5" fill="#334155">12+11 (&gt;=20: 5+1) | prot=7 6f=9</text>
+<text x="150" y="196" text-anchor="end" font-size="9.5" font-style="italic" fill="#1e293b">Caenorhabditis briggsae</text>
+<rect x="156" y="186" width="38" height="14" rx="3" fill="#0f766e"/>
+<text x="175" y="196" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">ADAR+</text>
+<rect x="200" y="185" width="45.5" height="7" rx="1.5" fill="#1e40af"/>
+<rect x="200" y="194" width="26.9" height="7" rx="1.5" fill="#64748b"/>
+<text x="250.5" y="196" font-size="8.5" fill="#334155">27+16 (&gt;=20: 16+0) | prot=3 6f=7</text>
+<text x="150" y="225" text-anchor="end" font-size="9.5" font-style="italic" fill="#1e293b">Brugia malayi</text>
+<rect x="156" y="215" width="38" height="14" rx="3" fill="#0f766e"/>
+<text x="175" y="225" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">ADAR+</text>
+<rect x="200" y="214" width="75.8" height="7" rx="1.5" fill="#1e40af"/>
+<rect x="200" y="223" width="72.4" height="7" rx="1.5" fill="#64748b"/>
+<text x="280.8" y="225" font-size="8.5" fill="#334155">45+43 (&gt;=20: 9+20) | prot=1 6f=1</text>
+<line x1="24" y1="239" x2="486" y2="239" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+<text x="150" y="254" text-anchor="end" font-size="9.5" font-style="italic" fill="#1e293b">Trichinella spiralis</text>
+<rect x="156" y="244" width="38" height="14" rx="3" fill="#b91c1c"/>
+<text x="175" y="254" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">ADAR-</text>
+<rect x="200" y="243" width="1.5" height="7" rx="1.5" fill="#1e40af"/>
+<rect x="200" y="252" width="1.5" height="7" rx="1.5" fill="#64748b"/>
+<text x="206.5" y="254" font-size="8.5" fill="#334155">0+0 (&gt;=20: 0+0) | prot=0 6f=0</text>
+<text x="150" y="283" text-anchor="end" font-size="9.5" font-style="italic" fill="#1e293b">Schistosoma mansoni</text>
+<rect x="156" y="273" width="38" height="14" rx="3" fill="#b91c1c"/>
+<text x="175" y="283" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">ADAR-</text>
+<rect x="200" y="272" width="30.3" height="7" rx="1.5" fill="#1e40af"/>
+<rect x="200" y="281" width="1.7" height="7" rx="1.5" fill="#64748b"/>
+<text x="235.3" y="283" font-size="8.5" fill="#334155">18+1 (&gt;=20: 11+0) | prot=0 6f=4</text>
+<text x="150" y="312" text-anchor="end" font-size="9.5" font-style="italic" fill="#1e293b">Fasciola hepatica</text>
+<rect x="156" y="302" width="38" height="14" rx="3" fill="#b91c1c"/>
+<text x="175" y="312" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">ADAR-</text>
+<rect x="200" y="301" width="1.5" height="7" rx="1.5" fill="#1e40af"/>
+<rect x="200" y="310" width="1.5" height="7" rx="1.5" fill="#64748b"/>
+<text x="206.5" y="312" font-size="8.5" fill="#334155">0+0 (&gt;=20: 0+0) | prot=0 6f=3</text>
+<text x="150" y="341" text-anchor="end" font-size="9.5" font-style="italic" fill="#1e293b">Echinococcus multilocularis</text>
+<rect x="156" y="331" width="38" height="14" rx="3" fill="#b91c1c"/>
+<text x="175" y="341" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">ADAR-</text>
+<rect x="200" y="330" width="1.7" height="7" rx="1.5" fill="#1e40af"/>
+<rect x="200" y="339" width="1.5" height="7" rx="1.5" fill="#64748b"/>
+<text x="206.7" y="341" font-size="8.5" fill="#334155">1+0 (&gt;=20: 0+0) | prot=0 6f=0</text>
+<text x="150" y="370" text-anchor="end" font-size="9.5" font-style="italic" fill="#1e293b">Echinococcus granulosus</text>
+<rect x="156" y="360" width="38" height="14" rx="3" fill="#b91c1c"/>
+<text x="175" y="370" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">ADAR-</text>
+<rect x="200" y="359" width="1.5" height="7" rx="1.5" fill="#1e40af"/>
+<rect x="200" y="368" width="1.5" height="7" rx="1.5" fill="#64748b"/>
+<text x="206.5" y="370" font-size="8.5" fill="#334155">0+0 (&gt;=20: 0+0) | prot=0 6f=0</text>
+<rect x="510" y="62" width="396" height="344" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="522" y="83" font-size="12" font-weight="bold" fill="#0f172a">B. HyPhy 3 Wave-2: ADAR1/2 &amp; Retrocopy ORFs</text>
+<rect x="522" y="98" width="372" height="58" rx="5" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="532" y="115" font-size="10.5" font-weight="bold" fill="#1e3a8a">ADAR1 (21 metazoans, 1,440 codons)</text>
+<text x="532" y="132" font-size="9.2" fill="#1e293b">FEL: 394 purifying / 18 diversifying | MEME: 37 episodic</text>
+<text x="532" y="147" font-size="8.8" fill="#475569">BUSTED p=0.0139 | RELAX K=1.023 (p=0.665) | WALRUS p=3.3e-06</text>
+<rect x="522" y="166" width="372" height="58" rx="5" fill="#f0fdfa" stroke="#99f6e4"/>
+<text x="532" y="183" font-size="10.5" font-weight="bold" fill="#0f766e">ADAR2 (24 metazoans, 814 codons)</text>
+<text x="532" y="200" font-size="9.2" fill="#1e293b">FEL: 423 purifying / 4 diversifying | MEME: 20 episodic</text>
+<text x="532" y="215" font-size="8.8" fill="#475569">BUSTED p=0.0090 | RELAX K=1.136 (p=0.190) | PRIME=1 sig (23 inv)</text>
+<text x="522" y="252" font-size="11" font-weight="bold" fill="#0f172a">Intact Hairpin Retrocopy ORFs (&gt;=150 codons: n=429)</text>
+<text x="522" y="268" font-size="9.2" fill="#475569">Primate-conserved ORFs tested with WALRUS, FEL, MEME, BUSTED, PRIME:</text>
+<rect x="522" y="278" width="372" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="532" y="292" font-size="9.8" font-weight="bold" fill="#0f172a">TLR1 (RETRO_09457, 796 aa, 7 primates)</text>
+<text x="532" y="305" font-size="8.8" fill="#334155">Hairpin A-&gt;G=9 vs T-&gt;C=5 | FEL pur=24, div=0 | BUSTED p=0.382</text>
+<rect x="522" y="316" width="372" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="532" y="330" font-size="9.8" font-weight="bold" fill="#0f172a">DEPDC1 (RETRO_13853, 434 aa, 6 primates)</text>
+<text x="532" y="343" font-size="8.8" fill="#334155">Hairpin A-&gt;G=13 vs T-&gt;C=5 | FEL pur=4, div=0 | BUSTED p=0.435</text>
+<rect x="522" y="354" width="372" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="532" y="368" font-size="9.8" font-weight="bold" fill="#0f172a">GK (RETRO_09826, 559 aa, 7 primates)</text>
+<text x="532" y="381" font-size="8.8" fill="#334155">Hairpin A-&gt;G=2 vs T-&gt;C=0 | FEL pur=12, div=0 | BUSTED p=0.493</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Module 1C flatworm/nematode scan and Module 3 HyPhy 3 Wave-2 selection profiles.</strong> Parasitic flatworms and <em>Trichinella</em> lose <code>ADAR</code> hits and repeat runs (except repeat-rich <em>S. mansoni</em>). Right panel reports <code>ADAR1/2</code> constraint and primate-conserved retrocopy ORFs.
+            </figcaption>
+        </figure>
+
+        <h2>5. Module 4: Focaloop Expression, Decoy Deconvolution, and RPE-1 L1 Clones</h2>
+        <p>
+            Streaming <code>173.9 million</code> reads across <code>35</code> RNA-seq runs built <code>c304.focaloop.tar.zst</code> (<code>5,836,267</code> bytes) via <code>mappy</code>. Five differential contrasts ran cleanly using zero-byte <code>focaloop query</code> calls (<code>new_bytes = 0</code>). Housekeeping genes verify <code>F2R1</code> strandedness (<code>R1+ = 0.00</code>) in somatic cohorts and unstranded libraries in oocytes. <code>ADAR</code> falls in <code>HAP1 ADAR1_KO</code> (<code>log2FC = -3.23, padj = 8.2e-128</code>), <code>H9 ADAR1_KD</code> (<code>-1.75, padj = 6.2e-4</code>), and <code>HAP1 E912A_KI</code> (<code>-0.41, padj = 0.0386</code>). Oocyte maturation shows stable <code>ADAR</code> expression (<code>log2FC = -0.14, padj = 0.804</code>).
+        </p>
+
+        <div class="callout-box">
+            <div class="callout-title">Cross-Mapping Artifact Resolved by 13,867 Retrocopy Decoys</div>
+            <p style="margin-bottom:0;">
+                Parent-only RNA-seq mapping leaked <code>4.03%&ndash;8.37%</code> apparent editing into <code>ADAR1-KO</code> and catalytic-dead <code>E912A-KI</code> samples. Retrocopy RNAs carrying fixed <code>G</code> alleles cross-mapped onto parent coordinates. Adding all <code>13,867</code> retrocopy decoys with <code>MAPQ &ge; 20</code> and SNP exclusion collapses knockout rates to <code>0.14%&ndash;0.59%</code>. This correction restores clean <code>3.14&times;&ndash;5.51&times;</code> wild-type excess across <code>HAP1</code> and <code>HEK293T</code>. Removing top <code>10&ndash;14</code> genes does not alter global editing rates.
+            </p>
+        </div>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Cohort &amp; Condition</th>
+                    <th>Run ID</th>
+                    <th>Naive Parent-Only</th>
+                    <th>Decoy + MAPQ&ge;20 Clean</th>
+                    <th>Control A (%)</th>
+                    <th>WT / KO Ratio</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>H9_SRP295571 WT</td>
+                    <td><code>SRR13187478</code></td>
+                    <td>8.84%</td>
+                    <td><strong>1.775%</strong></td>
+                    <td>0.364%</td>
+                    <td>&mdash;</td>
+                </tr>
+                <tr>
+                    <td>HAP1 WT + dsRNA</td>
+                    <td><code>SRR32907303</code></td>
+                    <td>9.77%</td>
+                    <td><strong>3.269%</strong></td>
+                    <td>0.433%</td>
+                    <td><strong>5.51&times;</strong> vs KO_dsRNA</td>
+                </tr>
+                <tr>
+                    <td>HAP1 ADAR1-KO + dsRNA</td>
+                    <td><code>SRR32907294</code></td>
+                    <td>8.78%</td>
+                    <td><strong>0.593%</strong></td>
+                    <td>0.136%</td>
+                    <td>baseline</td>
+                </tr>
+                <tr>
+                    <td>HAP1 WT</td>
+                    <td><code>SRR32907290</code></td>
+                    <td>4.98%</td>
+                    <td><strong>0.795%</strong></td>
+                    <td>0.189%</td>
+                    <td><strong>3.23&times;</strong> vs KO / <strong>3.46&times;</strong> vs KI</td>
+                </tr>
+                <tr>
+                    <td>HAP1 ADAR1-KO</td>
+                    <td><code>SRR32907282</code></td>
+                    <td>4.51%</td>
+                    <td><strong>0.246%</strong></td>
+                    <td>0.106%</td>
+                    <td>baseline</td>
+                </tr>
+                <tr>
+                    <td>HAP1 ADAR1-E912A-KI</td>
+                    <td><code>SRR32907286</code></td>
+                    <td>4.03%</td>
+                    <td><strong>0.230%</strong></td>
+                    <td>0.103%</td>
+                    <td>catalytic null</td>
+                </tr>
+                <tr>
+                    <td>HEK293T WT + IFN&beta;</td>
+                    <td><code>SRR5564270</code></td>
+                    <td>3.44%</td>
+                    <td><strong>0.452%</strong></td>
+                    <td>0.116%</td>
+                    <td><strong>3.14&times;</strong> vs KO_IFNb</td>
+                </tr>
+                <tr>
+                    <td>HEK293T ADAR1-KO + IFN&beta;</td>
+                    <td><code>SRR5564260</code></td>
+                    <td>3.31%</td>
+                    <td><strong>0.144%</strong></td>
+                    <td>0.070%</td>
+                    <td>baseline</td>
+                </tr>
+                <tr>
+                    <td>Human Oocyte GV &rarr; MII</td>
+                    <td><code>SRR14362698/702</code></td>
+                    <td>2.87% &rarr; 4.87%</td>
+                    <td><strong>0.393% &rarr; 0.543%</strong></td>
+                    <td>0.172% &rarr; 0.231%</td>
+                    <td>1.38&times; maturation shift</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="Arial, Helvetica, sans-serif">
+<rect width="920" height="420" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="920" height="52" fill="#0f172a" rx="8"/>
+<rect x="0" y="42" width="920" height="10" fill="#0f172a"/>
+<text x="20" y="23" font-size="14.5" font-weight="bold" fill="#f8fafc">Module 4A+4B: Focaloop v0.5.4 ADAR1 Contrasts &amp; Retrocopy-Decoy Editing Deconvolution</text>
+<text x="20" y="41" font-size="11" fill="#94a3b8">Adding 13,867 GRCh38 retrocopy decoys + MAPQ&gt;=20 resolves residual ADAR1-KO/E912A signal and restores 3.2x-5.5x WT contrast</text>
+<rect x="14" y="62" width="388" height="344" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="26" y="83" font-size="11.5" font-weight="bold" fill="#0f172a">A. Zero-Byte focaloop query: ADAR1 Expression</text>
+<text x="26" y="99" font-size="9" fill="#475569">Archive c304.focaloop.tar.zst (5.84 MB) | all queries new_bytes=0</text>
+<text x="26" y="128" font-size="9.5" font-weight="bold" fill="#0f172a">HAP1 ADAR1_KO vs WT</text>
+<text x="390" y="128" text-anchor="end" font-size="9" fill="#475569">base=858 | padj=8.2e-128</text>
+<rect x="26" y="134" width="133.7" height="12" rx="2" fill="#b91c1c"/>
+<text x="165.7" y="144" font-size="9.5" font-weight="bold" fill="#b91c1c">log2FC = -3.23</text>
+<text x="26" y="172" font-size="9.5" font-weight="bold" fill="#0f172a">H9 ADAR1_KD vs WT</text>
+<text x="390" y="172" text-anchor="end" font-size="9" fill="#475569">base=913 | padj=6.2e-04</text>
+<rect x="26" y="178" width="72.5" height="12" rx="2" fill="#dc2626"/>
+<text x="104.5" y="188" font-size="9.5" font-weight="bold" fill="#dc2626">log2FC = -1.75</text>
+<text x="26" y="216" font-size="9.5" font-weight="bold" fill="#0f172a">HEK293T KO_IFNb vs WT</text>
+<text x="390" y="216" text-anchor="end" font-size="9" fill="#475569">base=1721 | padj=1.000</text>
+<rect x="26" y="222" width="72.0" height="12" rx="2" fill="#ea580c"/>
+<text x="104.0" y="232" font-size="9.5" font-weight="bold" fill="#ea580c">log2FC = -1.74</text>
+<text x="26" y="260" font-size="9.5" font-weight="bold" fill="#0f172a">HAP1 E912A_KI vs WT</text>
+<text x="390" y="260" text-anchor="end" font-size="9" fill="#475569">base=1361 | padj=0.039</text>
+<rect x="26" y="266" width="16.8" height="12" rx="2" fill="#d97706"/>
+<text x="48.8" y="276" font-size="9.5" font-weight="bold" fill="#d97706">log2FC = -0.41</text>
+<text x="26" y="304" font-size="9.5" font-weight="bold" fill="#0f172a">Oocyte MII vs GV</text>
+<text x="390" y="304" text-anchor="end" font-size="9" fill="#475569">base=601 | padj=0.804</text>
+<rect x="26" y="310" width="5.8" height="12" rx="2" fill="#0f766e"/>
+<text x="37.8" y="320" font-size="9.5" font-weight="bold" fill="#0f766e">log2FC = -0.14</text>
+<rect x="26" y="340" width="364" height="54" fill="#eff6ff" stroke="#bfdbfe" rx="4"/>
+<text x="36" y="357" font-size="9.5" font-weight="bold" fill="#1e3a8a">Global ExpressionLoop &amp; Strand Calibration</text>
+<text x="36" y="372" font-size="8.8" fill="#1e40af">173.9M reads streamed (mappy) | Global ADAR log2FC=-2.85 (p=4.5e-16)</text>
+<text x="36" y="386" font-size="8.8" fill="#1e40af">HK calibration: F2R1 (R1+=0.00) in H9/HAP1/HEK/RPE1; unstranded Oocyte</text>
+<rect x="414" y="62" width="492" height="344" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="426" y="83" font-size="11.5" font-weight="bold" fill="#0f172a">B. Retrocopy-Decoy + MAPQ&gt;=20 Deconvolution at Edited A Sites</text>
+<rect x="426" y="92" width="10" height="8" rx="2" fill="#94a3b8"/><text x="440" y="99" font-size="9" fill="#334155">Naive Parent-Only (%)</text>
+<rect x="572" y="92" width="10" height="8" rx="2" fill="#0f766e"/><text x="586" y="99" font-size="9" fill="#334155">Decoy + MAPQ&gt;=20 + Clean (%)</text>
+<rect x="752" y="92" width="10" height="8" rx="2" fill="#dc2626"/><text x="766" y="99" font-size="9" fill="#334155">Control A (%)</text>
+<text x="530" y="124" text-anchor="end" font-size="9" font-weight="bold" fill="#1e293b">H9_SRP295571 WT</text>
+<rect x="536" y="112" width="164.2" height="8" rx="1.5" fill="#94a3b8"/>
+<rect x="536" y="121" width="33.0" height="8" rx="1.5" fill="#0f766e"/>
+<rect x="536" y="130" width="6.8" height="5" rx="1" fill="#dc2626"/>
+<text x="705.2" y="127" font-size="8.6" font-weight="bold" fill="#0f172a">8.84% -&gt; 1.77% (ctrl 0.36%)</text>
+<text x="530" y="152" text-anchor="end" font-size="9" font-weight="bold" fill="#1e293b">HAP1 WT_dsRNA</text>
+<rect x="536" y="140" width="181.4" height="8" rx="1.5" fill="#94a3b8"/>
+<rect x="536" y="149" width="60.7" height="8" rx="1.5" fill="#0f766e"/>
+<rect x="536" y="158" width="8.0" height="5" rx="1" fill="#dc2626"/>
+<text x="722.4" y="155" font-size="8.6" font-weight="bold" fill="#0f172a">9.77% -&gt; 3.27% (ctrl 0.43%)</text>
+<text x="530" y="180" text-anchor="end" font-size="9" font-weight="bold" fill="#1e293b">HAP1 KO_dsRNA</text>
+<rect x="536" y="168" width="163.1" height="8" rx="1.5" fill="#94a3b8"/>
+<rect x="536" y="177" width="11.0" height="8" rx="1.5" fill="#0f766e"/>
+<rect x="536" y="186" width="2.5" height="5" rx="1" fill="#dc2626"/>
+<text x="704.1" y="183" font-size="8.6" font-weight="bold" fill="#0f172a">8.78% -&gt; 0.59% (ctrl 0.14%)</text>
+<text x="530" y="208" text-anchor="end" font-size="9" font-weight="bold" fill="#1e293b">HAP1 WT</text>
+<rect x="536" y="196" width="92.4" height="8" rx="1.5" fill="#94a3b8"/>
+<rect x="536" y="205" width="14.8" height="8" rx="1.5" fill="#0f766e"/>
+<rect x="536" y="214" width="3.5" height="5" rx="1" fill="#dc2626"/>
+<text x="633.4" y="211" font-size="8.6" font-weight="bold" fill="#0f172a">4.98% -&gt; 0.80% (ctrl 0.19%)</text>
+<text x="530" y="236" text-anchor="end" font-size="9" font-weight="bold" fill="#1e293b">HAP1 ADAR1_KO</text>
+<rect x="536" y="224" width="83.8" height="8" rx="1.5" fill="#94a3b8"/>
+<rect x="536" y="233" width="4.6" height="8" rx="1.5" fill="#0f766e"/>
+<rect x="536" y="242" width="2.0" height="5" rx="1" fill="#dc2626"/>
+<text x="624.8" y="239" font-size="8.6" font-weight="bold" fill="#0f172a">4.51% -&gt; 0.25% (ctrl 0.11%)</text>
+<text x="530" y="264" text-anchor="end" font-size="9" font-weight="bold" fill="#1e293b">HAP1 E912A_KI</text>
+<rect x="536" y="252" width="74.9" height="8" rx="1.5" fill="#94a3b8"/>
+<rect x="536" y="261" width="4.3" height="8" rx="1.5" fill="#0f766e"/>
+<rect x="536" y="270" width="1.9" height="5" rx="1" fill="#dc2626"/>
+<text x="615.9" y="267" font-size="8.6" font-weight="bold" fill="#0f172a">4.03% -&gt; 0.23% (ctrl 0.10%)</text>
+<text x="530" y="292" text-anchor="end" font-size="9" font-weight="bold" fill="#1e293b">HEK293T WT_IFNb</text>
+<rect x="536" y="280" width="63.9" height="8" rx="1.5" fill="#94a3b8"/>
+<rect x="536" y="289" width="8.4" height="8" rx="1.5" fill="#0f766e"/>
+<rect x="536" y="298" width="2.2" height="5" rx="1" fill="#dc2626"/>
+<text x="604.9" y="295" font-size="8.6" font-weight="bold" fill="#0f172a">3.44% -&gt; 0.45% (ctrl 0.12%)</text>
+<text x="530" y="320" text-anchor="end" font-size="9" font-weight="bold" fill="#1e293b">HEK293T KO_IFNb</text>
+<rect x="536" y="308" width="61.6" height="8" rx="1.5" fill="#94a3b8"/>
+<rect x="536" y="317" width="2.7" height="8" rx="1.5" fill="#0f766e"/>
+<rect x="536" y="326" width="1.5" height="5" rx="1" fill="#dc2626"/>
+<text x="602.6" y="323" font-size="8.6" font-weight="bold" fill="#0f172a">3.31% -&gt; 0.14% (ctrl 0.07%)</text>
+<text x="530" y="348" text-anchor="end" font-size="9" font-weight="bold" fill="#1e293b">Oocyte GV</text>
+<rect x="536" y="336" width="53.2" height="8" rx="1.5" fill="#94a3b8"/>
+<rect x="536" y="345" width="7.3" height="8" rx="1.5" fill="#0f766e"/>
+<rect x="536" y="354" width="3.2" height="5" rx="1" fill="#dc2626"/>
+<text x="594.2" y="351" font-size="8.6" font-weight="bold" fill="#0f172a">2.87% -&gt; 0.39% (ctrl 0.17%)</text>
+<text x="530" y="376" text-anchor="end" font-size="9" font-weight="bold" fill="#1e293b">Oocyte MII</text>
+<rect x="536" y="364" width="90.4" height="8" rx="1.5" fill="#94a3b8"/>
+<rect x="536" y="373" width="10.1" height="8" rx="1.5" fill="#0f766e"/>
+<rect x="536" y="382" width="4.3" height="5" rx="1" fill="#dc2626"/>
+<text x="631.4" y="379" font-size="8.6" font-weight="bold" fill="#0f172a">4.87% -&gt; 0.54% (ctrl 0.23%)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Module 4A+4B zero-byte Focaloop queries and retrocopy-decoy deconvolution.</strong> Panel A queries <code>ADAR1</code> expression directly from the <code>5.84 MB</code> archive. Panel B shows how <code>13,867</code> retrocopy decoys remove spurious <code>4%&ndash;8.8%</code> <code>ADAR1-KO</code> alleles.
+            </figcaption>
+        </figure>
+
+        <h3>Direct Test in Active LINE-1 RPE-1 PacBio Revio Clones (PRJNA1197453)</h3>
+        <p>
+            Multi-exon spliced PacBio Revio CCS reads (median <code>Q38.65&ndash;Q39.10</code>) test active retrotransposition across three <code>RPE-1</code> clones (<code>81 GB</code> total). Split-junction candidate insertions match uninduced controls: <code>L1_GFP_pos_F4</code> (<code>SRR31904704</code>, <code>615</code> reads: <code>3.208%</code> <code>A&rarr;G</code> vs <code>3.651%</code> <code>T&rarr;C</code>), <code>L1_GFP_pos_E2</code> (<code>SRR31904711</code>, <code>641</code> reads: <code>3.319%</code> vs <code>3.797%</code>), and <code>DMSO_ctrl_E9</code> (<code>SRR31904765</code>, <code>603</code> reads: <code>3.376%</code> vs <code>3.919%</code>). Across all clones, <code>T&rarr;C</code> equals or exceeds <code>A&rarr;G</code>. Thus, active <code>LINE-1</code> mobilization captures zero detectable de novo <code>ADAR</code> bias above background.
+        </p>
+
+        <h2>6. Engineering Gaps Surfaced and U.S. Wet-Lab Triage Plan</h2>
+        <div class="callout-teal">
+            <div class="callout-title">Engineering Gaps Surfaced During Pure-Stack Execution</div>
+            <ul>
+                <li><strong>Focaloop v0.5.4 Mapper Gap:</strong> The shared <code>focaloop</code> conda environment lacked Python <code>mappy</code>, <code>bwa</code>, and <code>bowtie2</code>. An isolated <code>mappy 2.31</code> overlay resolved streaming, and <code>--organism-mode eukaryotic</code> fixed misclassified single-exon GTF panels.</li>
+                <li><strong>Parent-Only Mapping Leakage:</strong> Omitting germline retrocopies from RNA-seq references leaked <code>2.6%&ndash;6.1%</code> pseudo-editing into catalytic-dead <code>ADAR1-E912A</code> and knockout libraries.</li>
+                <li><strong>Repeat-Rich Alignment Timeouts:</strong> Full-genome self-alignment stalled on repeat-rich flatworm genomes and dropped mammalian paralogs under aggressive primary-score masking. A <code>3 kb</code> windowed paralog scanner solved both bottlenecks.</li>
+                <li><strong>HyPhy 3 Wave-2 Cluster Dependencies:</strong> Multi-copy <code>BUSHWHACKER</code> and <code>GARD</code> workflows required high-memory <code>40 GB</code> paralog alignment staging for <em>Macaca mulatta</em>.</li>
+            </ul>
+        </div>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="Arial, Helvetica, sans-serif">
+<rect width="920" height="420" fill="#ffffff" rx="8"/>
+<rect x="0" y="0" width="920" height="52" fill="#0f172a" rx="8"/>
+<rect x="0" y="42" width="920" height="10" fill="#0f172a"/>
+<text x="20" y="23" font-size="14.5" font-weight="bold" fill="#f8fafc">Module 1D, 4C &amp; Triage: Mammalian Pairs, RPE-1 Revio LINE-1 Clones &amp; Bench Budget</text>
+<text x="20" y="41" font-size="11" fill="#94a3b8">Paired-assembly mRNA/TE hairpins, 81 GB PacBio CCS L1 clones vs DMSO, and $295k -> $38.5k experimental triage</text>
+<rect x="14" y="62" width="444" height="172" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="26" y="82" font-size="11.5" font-weight="bold" fill="#0f172a">A. Paired-Assembly Hairpins: RNA-Derived vs DNA Ctrl</text>
+<text x="26" y="106" font-size="9.5" font-weight="bold" fill="#1e293b">Bos_taurus vs indicus</text>
+<text x="26" y="119" font-size="8.8" fill="#475569">RNA (n=30): A-&gt;G 0.56% vs T-&gt;C 0.31% | DNA (n=286): 0.65% vs 0.62%</text>
+<text x="26" y="138" font-size="9.5" font-weight="bold" fill="#1e293b">Macaca_mulatta vs fascicularis</text>
+<text x="26" y="151" font-size="8.8" fill="#475569">RNA (n=13): A-&gt;G 0.88% vs T-&gt;C 0.88% | DNA (n=303): 2.28% vs 2.23%</text>
+<text x="26" y="170" font-size="9.5" font-weight="bold" fill="#1e293b">Camelus_bactrianus vs ferus</text>
+<text x="26" y="183" font-size="8.8" fill="#475569">RNA (n=29): A-&gt;G 0.06% vs T-&gt;C 0.28% | DNA (n=281): 0.39% vs 0.42%</text>
+<text x="26" y="202" font-size="9.5" font-weight="bold" fill="#1e293b">Oryctolagus_cuniculus</text>
+<text x="26" y="215" font-size="8.8" fill="#475569">RNA (n=21): A-&gt;G 1.34% vs T-&gt;C 1.46% | DNA (n=722): 1.20% vs 1.22%</text>
+<rect x="14" y="244" width="444" height="162" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="26" y="264" font-size="11.5" font-weight="bold" fill="#0f172a">B. RPE-1 PacBio Revio CCS (PRJNA1197453, Q38.7-39.1)</text>
+<text x="26" y="280" font-size="8.8" fill="#475569">Multi-exon spliced reads mapped to GRCh38 for novel flank vs germline retrocopy</text>
+<rect x="26" y="292" width="420" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="34" y="305" font-size="9.5" font-weight="bold" fill="#1e40af">L1_GFP_pos_F4 (SRR31904704): 72,125 spliced CCS reads</text>
+<text x="34" y="317" font-size="8.6" fill="#334155">De novo split: n=615 (3.21% A-&gt;G vs 3.65% T-&gt;C, 71 loci) | Germline: 70,824</text>
+<rect x="26" y="328" width="420" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="34" y="341" font-size="9.5" font-weight="bold" fill="#1e40af">L1_GFP_pos_E2 (SRR31904711): 67,211 spliced CCS reads</text>
+<text x="34" y="353" font-size="8.6" fill="#334155">De novo split: n=641 (3.32% A-&gt;G vs 3.80% T-&gt;C, 70 loci) | Germline: 65,880</text>
+<rect x="26" y="364" width="420" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="34" y="377" font-size="9.5" font-weight="bold" fill="#0f766e">DMSO_ctrl_E9 (SRR31904765): 69,103 spliced CCS reads</text>
+<text x="34" y="389" font-size="8.6" fill="#334155">De novo split: n=603 (3.38% A-&gt;G vs 3.92% T-&gt;C, 74 loci) | Germline: 67,787</text>
+<rect x="470" y="62" width="436" height="344" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+<text x="484" y="83" font-size="11.5" font-weight="bold" fill="#0f172a">C. U.S. Academic / CRO Wet-Lab Triage Budget</text>
+<text x="484" y="108" font-size="10" fill="#334155">Naive Multi-Gene KO + 6x WGS PacBio + Proteomics:</text>
+<rect x="484" y="116" width="350" height="22" rx="4" fill="#ef4444"/>
+<text x="494" y="132" font-size="11.5" font-weight="bold" fill="#ffffff">$295,000</text>
+<text x="484" y="164" font-size="10" fill="#334155">Triaged Isogenic ADAR1-WT/E912A/KO + Hybrid-Bait HiFi:</text>
+<rect x="484" y="172" width="46" height="22" rx="4" fill="#0f766e"/>
+<text x="538" y="188" font-size="11.5" font-weight="bold" fill="#0f766e">$38,500 (86.9% Saved)</text>
+<rect x="484" y="210" width="408" height="182" fill="#ecfdf5" stroke="#a7f3d0" rx="5"/>
+<text x="496" y="229" font-size="10.5" font-weight="bold" fill="#065f46">Triaged 4-Step Validation Protocol ($38.5k):</text>
+<text x="496" y="248" font-size="9" fill="#047857">1. Isogenic RPE-1 TetOn-L1 in ADAR1-WT vs E912A vs KO ($11.5k)</text>
+<text x="496" y="264" font-size="9" fill="#047857">2. Hybrid-bait PacBio HiFi on ZNF493 &amp; Alu-hairpin loci ($14.0k)</text>
+<text x="496" y="280" font-size="9" fill="#047857">3. Trio gDNA-vs-cDNA amplicon phasing at pre-insertion site ($7.5k)</text>
+<text x="496" y="296" font-size="9" fill="#047857">4. dsRNA-IP + synthetic spike-in strand control ($5.5k)</text>
+<line x1="496" y1="312" x2="880" y2="312" stroke="#a7f3d0"/>
+<text x="496" y="330" font-size="9.5" font-weight="bold" fill="#065f46">Audit Verdict: PARTIALLY SUPPORTED, STRONGLY CONFOUNDED</text>
+<text x="496" y="346" font-size="8.8" fill="#047857">Eliminates uninformative bulk genome scans and skips $256.5k</text>
+<text x="496" y="361" font-size="8.8" fill="#047857">of triple-KO/proteomic assays until isogenic E912A L1 clones</text>
+<text x="496" y="376" font-size="8.8" fill="#047857">isolate true co-transcriptional ADAR editing from RT noise.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | Module 1D mammalian pairs, Module 4C RPE-1 Revio CCS L1 clones, and wet-lab triage budget.</strong> Paired mammals and <code>81 GB</code> <code>RPE-1</code> clones reveal no elevated de novo retrocopy <code>A&rarr;G</code> signal. Computational triage cuts bench validation from <code>$295,000</code> to <code>$38,500</code> (<code>86.9%</code> saved).
+            </figcaption>
+        </figure>
+
+        <h3>Triaged $38.5k Academic / CRO Protocol vs. $295k Naive Screen</h3>
+        <p>
+            A naive campaign spans CRISPR triple knockouts (<code>$95,000</code>), <code>6&times;</code> whole-genome PacBio HiFi (<code>$120,000</code>), SLAM-seq timecourses (<code>$55,000</code>), and ORF proteomics (<code>$25,000</code>). That plan totals <code>$295,000</code>. Triage skips genome-wide sequencing and proteomics in favor of a targeted <code>$38,500</code> four-step U.S. CRO protocol (saving <code>$256,500</code>, or <code>86.9%</code>):
+        </p>
+        <ol>
+            <li><strong>Isogenic L1 Rescue (<code>$11,500</code>):</strong> Express <code>Tet-On LINE-1</code> inside isogenic <code>RPE-1</code> <code>ADAR1-WT</code>, catalytic-dead <code>E912A</code>, and <code>ADAR1-KO</code> clones.</li>
+            <li><strong>Hybrid-Bait HiFi Capture (<code>$14,000</code>):</strong> Enrich de novo insertions at <code>ZNF493</code>, <code>ZNF669-like</code>, and active hairpin loci instead of whole-genome HiFi.</li>
+            <li><strong>Trio cDNA-vs-gDNA Phasing (<code>$7,500</code>):</strong> Phase parental edited mRNA, pre-insertion gDNA, and new retrocopy haplotypes via targeted amplicons.</li>
+            <li><strong>RNase-A / dsRNA-IP Spike-In (<code>$5,500</code>):</strong> Calibrate residual cross-mapping and non-enzymatic damage before claiming germline inheritance.</li>
+        </ol>
+
+        <div class="pill-row" style="margin-top:2rem;">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Master Scorecard</a>
+            <a href="2026-12-20-animal-polinton-intein-homing-conjecture-34.html" class="link-pill">#34 Polinton Intein</a>
+            <a href="2026-12-20-human-rnasel-mrna-religation-conjecture-26.html" class="link-pill">#26 RNASEL Religation</a>
+            <a href="2026-12-20-spider-horseshoe-crab-trans-splicing-conjecture-297.html" class="link-pill">#297 Spider Trans-Splicing</a>
+            <a href="2026-12-20-asgard-enda-rtcb-mrna-splicing-conjecture-69.html" class="link-pill">#69 Asgard EndA/RtcB</a>
+            <a href="2026-12-20-asgard-permuted-circular-5s-rrna-conjecture-143.html" class="link-pill">#143 Circular 5S rRNA</a>
+            <a href="2026-12-20-cladophora-frameshifted-chloroplast-mrna-conjecture-2.html" class="link-pill">#2 Cladophora Frameshifts</a>
+            <a href="2026-12-20-eukaryote-third-spliceosome-conjecture-122.html" class="link-pill">#122 Third Spliceosome</a>
+            <a href="2026-12-20-shark-somatic-cd3-piggybac-excision-conjecture-52.html" class="link-pill">#52 Shark CD3 PiggyBac</a>
+            <a href="2026-12-20-caddisfly-male-z-trans-splicing-conjecture-88.html" class="link-pill">#88 Caddisfly Trans-Splicing</a>
+            <a href="2026-12-20-cloned-ant-maternal-mrna-retrocopy-conjecture-305.html" class="link-pill">#305 Cloned Ant Chimera</a>
+            <a href="2026-12-21-primate-line1-egg-pirna-inserts-conjecture-300.html" class="link-pill">#300 Egg piRNA L1</a>
+            <a href="2026-12-20-calcareous-sponge-3prime-trans-splicing-conjecture-226.html" class="link-pill">#226 Calcarea Trans-Splicing</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack evolutionary, phylogenetic, and long-read audit of Claude Conjecture #304 (Problem #48) &middot; Tools: SQUINT v0.2.2, BUSHWHACKER, HyPhy 3 Wave-2, Focaloop v0.5.4 (<code>c304.focaloop.tar.zst</code>, <code>5.84 MB</code>).
+        </div>
+    </footer>
+</body>
+
+</html>
