@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Calcareous Sponges Share 3&#39; Coding Exons by Trans-Splicing? Auditing Conjecture #226 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Calcareous Sponge 3&#39; Exon Trans-Splicing (#226)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-calcareous-sponge-3prime-trans-splicing-conjecture-226.html">
+    <meta name="twitter:description" content="Across 18.9M raw reads, 4 Calcarea genera, and 29 WGS DNA runs, 101 phase-1 donors trans-splice onto conserved exon T2_EGF_TM_141aa with zero DNA fusions, while 79/60 dual-tail and 4x copy-spike claims fail.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/calcareous_sponge_transsplicing_conjecture226_card.png">
+
+    <meta property="og:title" content="Do Calcareous Sponges Share 3&#39; Coding Exons by Trans-Splicing? Auditing Conjecture #226">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-calcareous-sponge-3prime-trans-splicing-conjecture-226.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/calcareous_sponge_transsplicing_conjecture226_card.png">
+    <meta property="og:description" content="Pure in-house SQUINT, BUSHWHACKER, Wave-2 HyPhy 3, and Focaloop v0.5.4 audit of Claude Conjecture #226 (Problem #50) for wet-lab triage.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.5rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.7rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.2rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.6rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        a.link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        a.link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        .kpi-hero {
+            background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 1.5rem 1.65rem;
+            margin: 1.75rem 0 2.2rem 0;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+        }
+
+        .kpi-hero-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+            padding-bottom: 0.75rem;
+        }
+
+        .kpi-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #d97706;
+            color: #ffffff;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 720px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .kpi-card {
+            background: rgba(17, 24, 39, 0.75);
+            border: 1px solid rgba(71, 85, 105, 0.6);
+            border-radius: 10px;
+            padding: 0.85rem 0.9rem;
+        }
+
+        .kpi-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.24rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.25rem;
+        }
+
+        .kpi-lbl {
+            font-size: 0.81rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .kpi-sub {
+            font-size: 0.73rem;
+            color: #94a3b8;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.54rem;
+            margin-top: 2.75rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.14rem;
+            margin-top: 1.7rem;
+            margin-bottom: 0.55rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.1rem;
+            font-size: 1.02rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.2rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.48rem;
+            font-size: 1rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.15rem 1.35rem;
+            margin: 1.7rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.7rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.7rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -20px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.7rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.15rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.4rem 0;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .donor-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .donor-controls input {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            min-width: 240px;
+        }
+
+        footer.blog-footer {
+            margin-top: 4rem;
+            padding: 2.2rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 20, 2026 &middot; Claude Conjecture #226 (Problem #50) &middot; Calcarea Wet-Lab Triage</div>
+        <h1 class="post-title">Do Calcareous Sponges Share 3&#39; Coding Exons by Trans-Splicing? Auditing Conjecture #226</h1>
+        <p class="lead">
+            Spliced-leader addition attaches short invariant 5&#39; caps across metazoan transcripts. <a href="https://conjectures.claude.com/genome-gazing/226" target="_blank" rel="noopener">Claude Conjecture #226</a> (Problem #50) proposes the mirror topology in calcareous sponges. It claims unlinked surface genes splice onto shared 3&#39; constant tails. The conjecture further splits those tails across soluble (79 donors) and GPI-anchored (60 donors) forms with a 3.5&ndash;4.2x DNA copy spike.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/226" target="_blank" rel="noopener" class="link-pill">Original Conjecture #226</a>
+            <a href="2026-12-20-sponge-cnidarian-histidine-pathway-conjecture-35.html" class="link-pill">#35 Sponge Histidine</a>
+            <a href="2026-12-20-spider-horseshoe-crab-trans-splicing-conjecture-297.html" class="link-pill">#297 Chelicerate Trans-Splicing</a>
+            <a href="2026-12-20-caddisfly-male-z-trans-splicing-conjecture-88.html" class="link-pill">#88 Caddisfly Trans-Splicing</a>
+            <a href="2026-12-20-eukaryote-third-spliceosome-conjecture-122.html" class="link-pill">#122 Third Spliceosome</a>
+            <a href="2026-12-20-asgard-enda-rtcb-mrna-splicing-conjecture-69.html" class="link-pill">#69 Asgard mRNA Splicing</a>
+            <a href="2026-12-20-asgard-permuted-circular-5s-rrna-conjecture-143.html" class="link-pill">#143 Circular 5S rRNA</a>
+            <a href="2026-12-20-cladophora-frameshifted-chloroplast-mrna-conjecture-2.html" class="link-pill">#2 Cladophora Indel Excision</a>
+            <a href="2026-12-20-cnidarian-potassium-iglur-channels-conjecture-271.html" class="link-pill">#271 Cnidarian K+ iGluRs</a>
+            <a href="2026-12-20-shark-somatic-cd3-piggybac-excision-conjecture-52.html" class="link-pill">#52 Shark CD3 Excision</a>
+        </div>
+
+        <section class="kpi-hero" aria-label="Audit key metrics">
+            <div class="kpi-hero-header">
+                <span style="font-weight:700; font-size:0.95rem;">Pure In-House Stack Verdict: Core Confirmed, Specifics Revised</span>
+                <span class="kpi-badge">EVOMETER 77% &middot; H3&middot;I4&middot;N5&middot;T4&middot;D5</span>
+            </div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-val" style="color:#34d399;">101 / 101</div>
+                    <div class="kpi-lbl">Phase-1 <code>-A</code> 5&#39; Donors</div>
+                    <div class="kpi-sub">14/30 dual cis+trans &middot; 0 SL</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val" style="color:#38bdf8;">0 / 29 WGS</div>
+                    <div class="kpi-lbl">Genomic DNA Fusions</div>
+                    <div class="kpi-sub">0.52&ndash;1.60x single-copy <code>T2</code></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val" style="color:#c084fc;">+339.3</div>
+                    <div class="kpi-lbl">GARD Junction &Delta;AICc</div>
+                    <div class="kpi-sub">3&#39; tail d=0.000881 &middot; 15 FEL</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val" style="color:#fbbf24;">84.9% Saved</div>
+                    <div class="kpi-lbl">$318k &rarr; $48k Triage</div>
+                    <div class="kpi-sub">13.4x Logan wire reduction</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>3&#39; trans-splicing is real across Calcarea.</strong> Exhaustive scans of 18.93M raw reads and 13 <em>Leucetta chagosensis</em> transcriptomes isolate 101 distinct 5&#39; donor exons. Every donor joins a conserved 420-nt coding tail (<code>T2_EGF_TM_141aa</code>). All 101 donors end in adenine (84 <code>GA</code>, 10 <code>AA</code>), completing a phase-1 Asp or Asn junction codon.</li>
+                <li><strong>Dual cis and trans expression refutes artifact claims.</strong> Among the top 30 donors, 14 retain canonical downstream cis exons alongside <code>T2</code> fusions. Zero donors carry a 5&#39; spliced-leader tag. Meanwhile, <code>riboloop.py</code> detects 0 of 30 dinucleotide microhomology matches against 2.67 expected by chance.</li>
+                <li><strong>Two quantitative conjecture claims fail scrutiny.</strong> No symmetric 79-donor soluble versus 60-donor GPI-anchored tail pair appears in exhaustive one-sided scans. Instead, one dominant transmembrane-cytoplasmic exon (<code>T2</code>) drives the signal alongside minor candidates <code>Cand_os12</code> and <code>Cand_os0</code>.</li>
+                <li><strong>No genomic DNA amplification spike exists.</strong> Across 29 calcareous sponge genomic runs, zero donor-to-<code>T2</code> fusions occur. Single-copy <em>Antarctic leucettid</em> exons span 0.52&ndash;1.60x background depth (<code>ka = 2.5&ndash;7.7</code> versus genome median <code>4.8</code>). Intact intronic splice motifs flank those genomic exons.</li>
+            </ul>
+        </div>
+
+        <h2>1. What Survives and What Fails in Conjecture #226</h2>
+        <p>
+            Auditing biological claims requires separating core mechanisms from brittle parameter estimates. Conjecture #226 correctly predicts non-SL 3&#39; exon trans-splicing onto a conserved receptor tail in calcareous sponges. That architecture parallels chelicerate interchromosomal trans-splicing (<a href="2026-12-20-spider-horseshoe-crab-trans-splicing-conjecture-297.html">#297</a>). Here, polarity flips from shared 5&#39; BTB leaders to one shared 3&#39; signaling module.
+        </p>
+        <p>
+            Exhaustive raw-read and assembly audits nonetheless overturn three specific claims. First, <code>T2_EGF_TM_141aa</code> encodes an EGF repeat, a single-pass transmembrane helix, and a cytoplasmic <code>MTENVVYGQ</code> motif rather than a GPI anchor. Second, no matched 79-donor soluble partner co-shares those donors. Third, genomic DNA coverage remains single-copy rather than showing a 3.5&ndash;4.2x tail expansion.
+        </p>
+
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Claim Element</th>
+                        <th>Conjecture #226 Prediction</th>
+                        <th>Pure In-House Stack Measurement</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>3&#39; Exon Trans-Splicing</strong></td>
+                        <td>Unlinked 5&#39; donors share 3&#39; coding tail</td>
+                        <td>101 phase-1 donors join <code>T2_EGF_TM_141aa</code> (425 unitigs)</td>
+                        <td><span style="color:#047857;font-weight:700;">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Calcarea Conservation</strong></td>
+                        <td>Shared across calcareous sponges</td>
+                        <td><em>L. chagosensis</em> (101), <em>Pericharax</em> (10), <em>Clathrina</em>, <em>Nicola</em>, <em>Antarctic leucettid</em></td>
+                        <td><span style="color:#047857;font-weight:700;">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Genomic DNA Exclusion</strong></td>
+                        <td>Separate chromosomal donor loci</td>
+                        <td>0 donor-to-<code>T2</code> fusions across 29 WGS runs; 13 <em>Sycon</em> chrs</td>
+                        <td><span style="color:#047857;font-weight:700;">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dual 79 / 60 Sol-GPI Tails</strong></td>
+                        <td>79 soluble vs 60 GPI donors</td>
+                        <td>1 TM-cyto tail (101 donors) + minor <code>Cand_os12</code> (25 pre15) + <code>Cand_os0</code></td>
+                        <td><span style="color:#b91c1c;font-weight:700;">Refuted</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3.5&ndash;4.2x DNA Spike</strong></td>
+                        <td>Tail DNA 3.5&ndash;4.2x background</td>
+                        <td>0.52&ndash;1.60x single-copy (<code>ka = 2.5&ndash;7.7</code> vs median <code>4.8</code>)</td>
+                        <td><span style="color:#b91c1c;font-weight:700;">Refuted</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>2. Module 1: Chromosomal Scattering and Single-Copy DNA Exclusion</h2>
+        <p>
+            To test tandem cis clustering, <code>SQUINT v0.2.2</code> mapped all walked donors against the <em>Sycon ciliatum</em> genome (<code>GCF_964019385.1</code>). Chromosome 6 (<code>NC_088648.1</code>) clearly enriches surface receptors. It carries 124 surface-domain loci across 1,151 coding genes (10.8% versus 4.44% genome-wide), including 70 EGF and 77 Sushi/CCP genes.
+        </p>
+        <p>
+            Yet <code>T2</code> 5&#39; donor homologs scoring at least 15 nats never stay confined to Chr6. Hits scatter across all 13 <em>Sycon</em> chromosomes. Counts peak on Chr2 (23 hits), Chr6 (18), Chr10 (15), Chr3 (14), and Chr1 (10). Walked 848-aa Fibrillin and Sushi/vWA donors span seven chromosomes.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" role="img">
+<rect x="0" y="0" width="960" height="490" rx="10" fill="#F8FAFC"/>
+<text x="26" y="34" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Figure 1. Chromosomal Scattering vs. Chr6 Surface Enrichment &amp; Single-Copy DNA</text>
+<text x="26" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.4" fill="#475569">Sycon Chr6 enriches surface genes 2.4x (10.8% vs 4.4%), yet T2 donor homologs scatter across all 13 chromosomes with 0 WGS DNA fusions</text>
+<rect x="26" y="72" width="466" height="402" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">A. Sycon Chromosomes: Surface Density vs. Donor Scatter</text>
+<rect x="42" y="107" width="10" height="10" rx="2" fill="#0284C7"/>
+<text x="56" y="116" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" fill="#475569">Surface % (Chr6 = 10.8%)</text>
+<rect x="195" y="107" width="10" height="10" rx="2" fill="#0F766E"/>
+<text x="209" y="116" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" fill="#475569">Walked Donor Hits &#8805;15 nats (13/13 Chrs)</text>
+<text x="78" y="143" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr1</text>
+<rect x="86" y="132" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="132" width="29.5" height="14" rx="2" fill="#0284C7"/>
+<text x="119.5" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">2.6%</text>
+<rect x="275" y="132" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="132" width="54.0" height="14" rx="2" fill="#0F766E"/>
+<text x="333.0" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">10 hits</text>
+<text x="78" y="167" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr2</text>
+<rect x="86" y="156" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="156" width="47.4" height="14" rx="2" fill="#0284C7"/>
+<text x="137.4" y="167" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">4.2%</text>
+<rect x="275" y="156" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="156" width="124.2" height="14" rx="2" fill="#0F766E"/>
+<text x="403.2" y="167" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">23 hits</text>
+<text x="78" y="191" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr3</text>
+<rect x="86" y="180" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="180" width="72.2" height="14" rx="2" fill="#0284C7"/>
+<text x="162.2" y="191" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">6.4%</text>
+<rect x="275" y="180" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="180" width="75.6" height="14" rx="2" fill="#0F766E"/>
+<text x="354.6" y="191" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">14 hits</text>
+<text x="78" y="215" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr4</text>
+<rect x="86" y="204" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="204" width="29.1" height="14" rx="2" fill="#0284C7"/>
+<text x="119.1" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">2.6%</text>
+<rect x="275" y="204" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="204" width="16.2" height="14" rx="2" fill="#0F766E"/>
+<text x="295.2" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">3 hits</text>
+<text x="78" y="239" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr5</text>
+<rect x="86" y="228" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="228" width="26.9" height="14" rx="2" fill="#0284C7"/>
+<text x="116.9" y="239" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">2.4%</text>
+<rect x="275" y="228" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="228" width="21.6" height="14" rx="2" fill="#0F766E"/>
+<text x="300.6" y="239" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">4 hits</text>
+<text x="78" y="263" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="700" fill="#B91C1C">Chr6</text>
+<rect x="86" y="252" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="252" width="121.2" height="14" rx="2" fill="#DC2626"/>
+<text x="211.2" y="263" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#B91C1C">10.8%</text>
+<rect x="275" y="252" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="252" width="97.2" height="14" rx="2" fill="#0F766E"/>
+<text x="376.2" y="263" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">18 hits</text>
+<text x="78" y="287" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr7</text>
+<rect x="86" y="276" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="276" width="48.8" height="14" rx="2" fill="#0284C7"/>
+<text x="138.8" y="287" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">4.3%</text>
+<rect x="275" y="276" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="276" width="32.4" height="14" rx="2" fill="#0F766E"/>
+<text x="311.4" y="287" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">6 hits</text>
+<text x="78" y="311" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr8</text>
+<rect x="86" y="300" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="300" width="32.7" height="14" rx="2" fill="#0284C7"/>
+<text x="122.7" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">2.9%</text>
+<rect x="275" y="300" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="300" width="43.2" height="14" rx="2" fill="#0F766E"/>
+<text x="322.2" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">8 hits</text>
+<text x="78" y="335" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr9</text>
+<rect x="86" y="324" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="324" width="75.8" height="14" rx="2" fill="#0284C7"/>
+<text x="165.8" y="335" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">6.7%</text>
+<rect x="275" y="324" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="324" width="37.8" height="14" rx="2" fill="#0F766E"/>
+<text x="316.8" y="335" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">7 hits</text>
+<text x="78" y="359" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr10</text>
+<rect x="86" y="348" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="348" width="104.9" height="14" rx="2" fill="#0284C7"/>
+<text x="194.9" y="359" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">9.3%</text>
+<rect x="275" y="348" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="348" width="81.0" height="14" rx="2" fill="#0F766E"/>
+<text x="360.0" y="359" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">15 hits</text>
+<text x="78" y="383" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr11</text>
+<rect x="86" y="372" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="372" width="89.6" height="14" rx="2" fill="#0284C7"/>
+<text x="179.6" y="383" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">8.0%</text>
+<rect x="275" y="372" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="372" width="32.4" height="14" rx="2" fill="#0F766E"/>
+<text x="311.4" y="383" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">6 hits</text>
+<text x="78" y="407" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr12</text>
+<rect x="86" y="396" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="396" width="52.5" height="14" rx="2" fill="#0284C7"/>
+<text x="142.5" y="407" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">4.7%</text>
+<rect x="275" y="396" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="396" width="32.4" height="14" rx="2" fill="#0F766E"/>
+<text x="311.4" y="407" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">6 hits</text>
+<text x="78" y="431" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#1E293B">Chr13</text>
+<rect x="86" y="420" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="86" y="420" width="55.8" height="14" rx="2" fill="#0284C7"/>
+<text x="145.8" y="431" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">5.0%</text>
+<rect x="275" y="420" width="135" height="14" rx="2" fill="#F1F5F9"/>
+<rect x="275" y="420" width="10.8" height="14" rx="2" fill="#0F766E"/>
+<text x="289.8" y="431" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" fill="#0F766E">2 hits</text>
+<rect x="38" y="446" width="442" height="20" rx="4" fill="#EFF6FF"/>
+<text x="259" y="459" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#1E3A8A">Genome: 912 / 20,530 (4.44%) surface genes; Chr6 = 70 EGF + 77 Sushi + 17 Lectin</text>
+<rect x="508" y="72" width="426" height="402" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="524" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">B. Single-Copy DNA Depth &amp; Calcarea Exclusion</text>
+<text x="524" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" fill="#475569">Antarctic leucettid WGS (SRR25758462, 351,958 unitigs) vs. Conjecture</text>
+<text x="524" y="138" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="600" fill="#1E293B">Conjecture Claim (Tail DNA)</text>
+<rect x="524" y="143" width="200" height="14" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="143" width="183.3" height="14" rx="3" fill="#EF4444"/>
+<text x="713.3" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#B91C1C">3.5-4.2x (Refuted)</text>
+<text x="524" y="174" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="600" fill="#1E293B">Genome Background Median</text>
+<rect x="524" y="179" width="200" height="14" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="179" width="47.6" height="14" rx="3" fill="#64748B"/>
+<text x="577.6" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#334155">1.00x (ka = 4.8)</text>
+<text x="524" y="210" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="600" fill="#1E293B">274 Walked 5' Donor Unitigs</text>
+<rect x="524" y="215" width="200" height="14" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="215" width="43.8" height="14" rx="3" fill="#0284C7"/>
+<text x="573.8" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0369A1">0.92x (ka = 4.4)</text>
+<text x="524" y="246" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="600" fill="#1E293B">11 T2 Genomic Exon Unitigs</text>
+<rect x="524" y="251" width="200" height="14" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="251" width="41.9" height="14" rx="3" fill="#0F766E"/>
+<text x="571.9" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F766E">0.52-1.60x (ka 2.5-7.7)</text>
+<rect x="524" y="290" width="394" height="86" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+<text x="536" y="309" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0F766E">Antarctic Leucettid DNA Exon Architecture (SRR25758462)</text>
+<text x="536" y="328" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" fill="#1E293B">SA: CAAAATGTTGGTTTATAG|[GVPV...WLANERYRSV]|GTATAGGGTC (SD)</text>
+<text x="536" y="346" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#334155">11 single-copy DNA exon unitigs (mdl = 46.76 nats) + C-term MTENVV</text>
+<text x="536" y="364" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#047857">Genomic T2 fusions: 0 across 29 WGS runs (26 Pericharax + 3 outgroups)</text>
+<rect x="524" y="388" width="394" height="72" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+<text x="536" y="407" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#92400E">Deep Calcarea T2 Conservation vs. Missing Dual-Tail Claim</text>
+<text x="536" y="425" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#78350F">T2 conserved in L. chagosensis (101 donors), Pericharax (10), Clathrina &amp; Nicola.</text>
+<text x="536" y="443" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#78350F">No 79-donor soluble vs 60-donor GPI pair found; T2 is TM-cytoplasmic (not GPI).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Chromosomal scattering, single-copy DNA coverage, and Calcarea conservation.</strong> Panel A contrasts surface-gene enrichment on <em>Sycon</em> Chr6 (10.8%) against 13-chromosome donor scattering. Panel B refutes the 3.5&ndash;4.2x tail copy spike using 351,958 <em>Antarctic leucettid</em> WGS unitigs (<code>ka = 2.5&ndash;7.7</code>). Zero genomic fusions appear across 29 WGS runs.
+            </figcaption>
+        </figure>
+
+        <p>
+            Cross-order scans recover intact <code>T2</code> orthologs across every sampled calcareous lineage. <em>Pericharax</em> transcriptomes (<code>ERR5523721..23</code>) yield 172 <code>T2</code> unitigs carrying 10 distinct 5&#39; donor junctions onto a 300-nt tail. <em>Clathrina lutea</em> (20 hits), <em>Nicola tetela</em> (18 hits), and <em>Clathrina</em> RNA (<code>ERR5279461</code>, 4 hits) retain the same EGF-TM-cytoplasmic cassette.
+        </p>
+        <p>
+            Genomic DNA scanning rules out cis-fusion artifacts across 29 WGS runs. Those runs cover 26 <em>Pericharax</em> libraries (<code>ERR500*</code>) plus <em>Antarctic leucettid</em> (<code>SRR25758462</code>), <em>Clathrina</em> (<code>SRR11651077</code>), and <em>Nicola</em> (<code>SRR11454623</code>). Zero donor-to-<code>T2</code> DNA fusions occur. One 45-nt unitig (<code>ERR5003477_790163</code>, <code>ka = 1.9</code>) captures an unrelated donor tip ending before its intron. Meanwhile, <code>SRR25758462_9498588</code> resolves the transmembrane exon flanked by <code>CAAAATGTTGGTTTATAG|</code> (3&#39; SA) and <code>|GTATAGGGTC</code> (5&#39; SD) splice motifs (<code>mdl = 46.76</code> nats).
+        </p>
+
+        <h2>3. Module 2: Discovery Funnel, RT Controls, and Cophylogeny Switch</h2>
+        <p>
+            An exhaustive raw-read C scanner evaluated all 18,933,592 reads from <code>SRR13528356_1</code> at step <code>pos += 1</code> (69.3% hash fill, zero overflow). Filtering for one-sided hubs (left degree &ge; 8, right degree &le; 4) yielded 12,411 raw candidates matching 12,284 Logan de Bruijn graph hubs.
+        </p>
+        <p>
+            Probing all 13 <em>L. chagosensis</em> runs recovered 425 unitigs and 101 unique 15-bp 5&#39; donors converging onto a monomorphic <code>T2</code> tail (<code>suf18 = 3</code>). All 101 donors terminate in adenine (84 <code>GA</code>, 10 <code>AA</code>, 4 <code>CA</code>, 3 <code>TA</code>; 51 ending in <code>AGA</code>). That terminal adenine completes a phase-1 Asp (<code>GAT</code>) or Asn (<code>AAT</code>) codon across the <code>|T</code> exon boundary.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" role="img">
+<rect x="0" y="0" width="960" height="490" rx="10" fill="#F8FAFC"/>
+<text x="26" y="34" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Figure 2. Exhaustive Raw-Read Funnel, Phase-1 Splice Rule &amp; RT-Artifact Controls</text>
+<text x="26" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" fill="#475569">Scanning 18.93M raw reads and 13 transcriptomes isolates 101 phase-1 donors splicing onto T2 while riboloop.py refutes RT artifacts</text>
+<rect x="26" y="72" width="466" height="402" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">A. Discovery Convergence &amp; Phase-1 Boundary Rule</text>
+<rect x="42" y="114" width="268" height="28" rx="5" fill="#CBD5E1"/>
+<text x="51" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#1E293B">18,933,592 R1 Reads</text>
+<text x="318" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#475569">pos+=1, 0 overflow</text>
+<rect x="42" y="158" width="242" height="28" rx="5" fill="#93C5FD"/>
+<text x="51" y="176" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#1E3A8A">12,411 One-Sided Hubs</text>
+<text x="292" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#475569">nl&gt;=8, nr&lt;=4; 12,284 DBG</text>
+<rect x="42" y="202" width="216" height="28" rx="5" fill="#38BDF8"/>
+<text x="51" y="220" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#0C4A6E">425 T2_EGF_TM Unitigs</text>
+<text x="266" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#475569">13 runs; 3' suf18 = 3</text>
+<rect x="42" y="246" width="190" height="28" rx="5" fill="#0F766E"/>
+<text x="51" y="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#FFFFFF">101 Unique 15-bp Donors</text>
+<text x="240" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#475569">0/101 carry 5' SL leader</text>
+<rect x="42" y="290" width="172" height="28" rx="5" fill="#047857"/>
+<text x="51" y="308" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#FFFFFF">101/101 End in -A (84 GA)</text>
+<text x="222" y="308" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#475569">Phase-1 Asp/Asn |T codon</text>
+<rect x="42" y="334" width="156" height="28" rx="5" fill="#4F46E5"/>
+<text x="51" y="352" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#FFFFFF">14/30 Dual Cis + Trans</text>
+<text x="206" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#475569">46.7% keep cis exons</text>
+<rect x="42" y="384" width="434" height="74" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+<text x="54" y="403" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#991B1B">Audit vs. Claimed Architecture</text>
+<text x="54" y="422" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.7" fill="#7F1D1D">Claimed: symmetric 79-donor soluble Tail 1 vs 60-donor GPI Tail 2.</text>
+<text x="54" y="440" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.7" fill="#7F1D1D">Observed: 1 primary TM-cyto T2 (101 donors) + minor Cand_os12 (25) + Cand_os0.</text>
+<rect x="508" y="72" width="426" height="402" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="524" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">B. riboloop.py Controls &amp; Gametic Switching</text>
+<text x="524" y="122" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#1E293B">256-Dinucleotide RT Microhomology Screen (30 Junctions)</text>
+<text x="688" y="148" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#334155">Observed Target Pair Hits</text>
+<rect x="698" y="136" width="165" height="15" rx="3" fill="#F1F5F9"/>
+<rect x="698" y="136" width="4" height="15" rx="2" fill="#0F766E"/>
+<text x="708" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0F766E">0 / 30 (excess = -2.67)</text>
+<text x="688" y="174" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#334155">Shifted-Null Mean Hits</text>
+<rect x="698" y="162" width="165" height="15" rx="3" fill="#F1F5F9"/>
+<rect x="698" y="162" width="108" height="15" rx="3" fill="#94A3B8"/>
+<text x="812" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#475569">2.67 / 30</text>
+<rect x="524" y="194" width="394" height="72" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+<text x="536" y="213" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#1E40AF">Junction Read Fragmentation Entropy (n = 177 Raw Reads)</text>
+<text x="536" y="233" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">Unique Offsets: 42 / 130 (32.3% cov) | Entropy: 4.72 bits</text>
+<text x="536" y="251" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" fill="#1E293B">Max Pileup: 15.8% | Top 256-Dinuc Pair: AG_GA (7 / 30)</text>
+<rect x="524" y="280" width="394" height="178" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="536" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0F172A">Multi-Haplotype Switching Across 3 L. chagosensis Genotypes</text>
+<text x="536" y="320" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#334155">31 SNPs define 3 genotype classes across 13 PRJNA689294 runs:</text>
+<text x="536" y="339" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#0F766E">- Class 1 (GTAAACCAG, pos185 C/T): SRR13528346,51,52,54,58</text>
+<text x="536" y="357" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#0284C7">- Class 2 (TACCGATTC, pos185 C/T): SRR13528345,47,48,55,56</text>
+<text x="536" y="375" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#7C3AED">- Heterozygote Block (pos56 A/C): 6 runs het at pos 117-150</text>
+<line x1="536" y1="388" x2="904" y2="388" stroke="#E2E8F0"/>
+<text x="536" y="407" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#B91C1C">Direct Raw-Read Allelic Trans-Splicing Switch:</text>
+<text x="536" y="426" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#1E293B">SRR13528357 TTTTCCCACATCAGA -&gt; pos56=A (1) &amp; pos56=C (1)</text>
+<text x="536" y="444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#1E293B">SRR13528349 TTCTCCCACATCAGA -&gt; pos56=A (5) &amp; pos56=G (1)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Exhaustive raw-read convergence, phase-1 splice rule, and artifact controls.</strong> Panel A tracks read-to-donor collapse without SL leaders. Fourteen of 30 top donors show dual cis+trans expression. Panel B summarizes <code>riboloop.py</code> fragmentation entropy (4.72 bits across 42 start offsets) and rejects reverse-transcriptase template switching (0/30 microhomology hits).
+            </figcaption>
+        </figure>
+
+        <p>
+            Three molecular controls exclude reverse-transcriptase template switching and clonal PCR pileup. First, <code>riboloop.py</code> measures 42 distinct start offsets across 177 raw junction reads (entropy 4.72 bits, max pileup 15.8%). Second, 256-dinucleotide screening across 30 junctions finds 0 target pair hits versus 2.67 expected in shifted nulls (excess &minus;2.67). Third, 31 <code>T2</code> SNPs stratify the 13 runs into three individual genotypes across <code>PRJNA689294</code>. Two raw reads show direct allelic trans-splicing switches at position 56 (<code>SRR13528357</code> and <code>SRR13528349</code>).
+        </p>
+
+        <div class="callout-teal">
+            <div class="callout-title" style="color:#0f766e;">Interactive Top-Donor Explorer (L. chagosensis)</div>
+            <div class="donor-controls">
+                <input type="search" id="donor-filter" placeholder="Filter 15-bp junction prefix or last-3 motif..." aria-label="Filter walked donors">
+                <span id="donor-count" style="font-size:0.82rem;color:#0f766e;font-weight:600;">Showing 12 of 101 walked donors</span>
+            </div>
+            <div class="table-wrap" style="margin:0;">
+                <table class="blog-table" id="donor-table">
+                    <thead>
+                        <tr>
+                            <th>5&#39; Donor Prefix (15 bp)</th>
+                            <th>Terminal Codon Tip</th>
+                            <th>SRA Runs</th>
+                            <th>Walked ORF (aa)</th>
+                            <th>5&#39; SL Tag</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <p>
+            Phylogenetic concordance cleanly snaps at the splice junction. Using <code>BUSHWHACKER --protein</code> across seven homologous EGF/Sushi taxa, the 5&#39; donor tree (1,149 nt, <code>MDL = 7,016.36</code> nats) pairs <code>Trans_TGCCTTGA</code> robustly with <code>Sycon_XP065191612_cis</code> (1.000 support), remote from <code>Trans_TGTGAAGA</code>. On the 3&#39; tail tree (750 nt, <code>MDL = 3,929.03</code> nats), both chimeras collapse onto a single stem with 0.000881 substitutions per site each.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" role="img">
+<rect x="0" y="0" width="960" height="490" rx="10" fill="#F8FAFC"/>
+<text x="26" y="34" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Figure 3. BUSHWHACKER Cophylogeny Discordance &amp; HyPhy 3 GARD Breakpoint</text>
+<text x="26" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" fill="#475569">Trans-spliced chimeras cluster with distinct Sycon cis paralogs in 5&#39; exons yet collapse to 0.000881 subst/site in 3&#39; tails</text>
+<rect x="26" y="72" width="466" height="402" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">A. BUSHWHACKER --protein 5&#39; Donor vs. 3&#39; Tail Trees</text>
+<text x="42" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" fill="#475569">5&#39; Donors (1,149 nt, MDL 7,016) vs. 3&#39; Tails (750 nt, MDL 3,929)</text>
+<path d="M42,272 L42,167 L74,167 M74,148 L74,186 L106,186 M74,148 L106,148" fill="none" stroke="#94A3B8" stroke-width="1.8"/>
+<path d="M42,272 L58,272 L58,232 L106,232 M58,272 L58,318 L76,318 M76,291 L76,350 L106,350 M76,291 L90,291 M90,272 L90,310 L106,310 M90,272 L106,272" fill="none" stroke="#94A3B8" stroke-width="1.8"/>
+<path d="M42,272 L42,396 L106,396" fill="none" stroke="#0F766E" stroke-width="2.4"/>
+<path d="M74,186 L106,186" fill="none" stroke="#B91C1C" stroke-width="2.4"/>
+<text x="58" y="161" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="700" fill="#0F172A">1.000</text>
+<text x="72" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" fill="#475569">1.000</text>
+<text x="112" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="500" fill="#475569">Sycon_XP065191612</text>
+<text x="112" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#B91C1C">Trans_TGCCTTGA</text>
+<text x="112" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="500" fill="#475569">Sycon_XP065194300</text>
+<text x="112" y="276" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="500" fill="#475569">Cis_don12_EGF</text>
+<text x="112" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="500" fill="#475569">Sycon_XP065195503</text>
+<text x="112" y="354" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="500" fill="#475569">Sycon_XP065198932</text>
+<text x="112" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0F766E">Trans_TGTGAAGA</text>
+<path d="M214,186 C235,186 245,268 336,268" fill="none" stroke="#FCA5A5" stroke-width="2.5" stroke-dasharray="4,3"/>
+<path d="M214,396 C235,396 245,304 336,304" fill="none" stroke="#6EE7B7" stroke-width="2.5" stroke-dasharray="4,3"/>
+<path d="M262,272 L262,148 L334,148 M262,272 L262,396 L334,396 M262,272 L280,272 L280,348 L334,348 M280,272 L280,245 L298,245 M298,205 L298,286 M298,205 L314,205 M314,186 L314,224 M314,186 L334,186 M314,224 L334,224" fill="none" stroke="#94A3B8" stroke-width="1.8"/>
+<path d="M298,286 L326,286 M326,268 L326,304 M326,268 L334,268" fill="none" stroke="#B91C1C" stroke-width="2.4"/>
+<path d="M326,304 L334,304" fill="none" stroke="#0F766E" stroke-width="2.4"/>
+<text x="292" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="700" fill="#B91C1C">1.000</text>
+<text x="282" y="239" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" fill="#475569">1.000</text>
+<text x="340" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="500" fill="#475569">Cis_don12_EGF</text>
+<text x="340" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="500" fill="#475569">Sycon_XP065194300</text>
+<text x="340" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="500" fill="#475569">Sycon_XP065191612</text>
+<text x="340" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#B91C1C">Trans_TGCCTTGA</text>
+<text x="340" y="308" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0F766E">Trans_TGTGAAGA</text>
+<text x="340" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="500" fill="#475569">Sycon_XP065195503</text>
+<text x="340" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="500" fill="#475569">Sycon_XP065198932</text>
+<rect x="42" y="424" width="434" height="34" rx="5" fill="#FEF2F2"/>
+<text x="259" y="445" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#991B1B">3&#39; Tail Collapse: d = 0.000881 + 0.000881 = 0.00176 subst/site (1.000 clade)</text>
+<rect x="508" y="72" width="426" height="402" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="524" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">B. HyPhy 3 GARD Recombination &amp; Topology Test</text>
+<text x="524" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" fill="#475569">1,899-nt (633-codon) chimera alignment; splice junction at nt 1,149</text>
+<rect x="532.2" y="142" width="62.2" height="24" rx="3" fill="#CBD5E1"/>
+<text x="564.3" y="157" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" fill="#1E293B">P0</text>
+<rect x="596.5" y="142" width="112.0" height="24" rx="3" fill="#93C5FD"/>
+<text x="653.6" y="157" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" fill="#1E3A8A">P1: 5&#39; Donor (326-902)</text>
+<rect x="710.8" y="142" width="197.2" height="24" rx="3" fill="#0F766E"/>
+<text x="809.4" y="157" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">P2: Junction + 3&#39; Tail</text>
+<line x1="749.6" y1="134" x2="749.6" y2="192" stroke="#D97706" stroke-width="2" stroke-dasharray="4,2"/>
+<text x="744.6" y="186" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="700" fill="#B45309">GARD 1-bp: 1,099</text>
+<line x1="759.5" y1="134" x2="759.5" y2="192" stroke="#DC2626" stroke-width="2.2"/>
+<text x="764.5" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="700" fill="#B91C1C">Splice: 1,149</text>
+<text x="524" y="218" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#0F172A">GARD Model Fit &amp; Kishino-Hasegawa / Shimodaira-Hasegawa Tests</text>
+<text x="524" y="236" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1E293B">1-Breakpoint (nt 1,099)</text>
+<rect x="524" y="241" width="228" height="14" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="241" width="228.0" height="14" rx="3" fill="#4F46E5"/>
+<text x="758.0" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#4F46E5">+339.26 dAICc</text>
+<text x="524" y="280" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1E293B">Right-Side Topo Shift (bp 902)</text>
+<rect x="524" y="285" width="228" height="14" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="285" width="123.0" height="14" rx="3" fill="#0F766E"/>
+<text x="653.0" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#0F766E">+22.23 dlogL (KH p=0.015, SH p=0.011)</text>
+<text x="524" y="324" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1E293B">2nd Breakpoint Increment (324,901)</text>
+<rect x="524" y="329" width="228" height="14" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="329" width="56.6" height="14" rx="3" fill="#0284C7"/>
+<text x="586.6" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#0284C7">+3.25 dAICc (total AICc = 10,154.55)</text>
+<rect x="524" y="370" width="394" height="88" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+<text x="536" y="389" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#1E3A8A">Partition 2 [903..1,899] Rejects Donor Trees (1,000 Bootstraps)</text>
+<text x="536" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#1E293B">vs. Tree 0 (1..325):   dlogL = -21.48 | KH p=0.010 | SH p=0.007</text>
+<text x="536" y="426" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#1E293B">vs. Tree 1 (326..902): dlogL = -22.23 | KH p=0.009 | SH p=0.005</text>
+<text x="536" y="445" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" fill="#0F766E">topological_incongruence_supported = TRUE (dAICc_topo = 4.49)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | BUSHWHACKER cophylogeny discordance and HyPhy 3 GARD breakpoint support.</strong> Panel A illustrates exact topological switching between 5&#39; donor exons and collapsed 3&#39; <code>T2</code> tails. Panel B maps the <code>GARD</code> single-breakpoint improvement (+339.26 &Delta;AICc at nt 1,099 near the nt 1,149 splice junction) and significant Kishino-Hasegawa/Shimodaira-Hasegawa topological discordance.
+            </figcaption>
+        </figure>
+
+        <p>
+            Running <code>hyphy3 gard</code> across the 1,899-nt chimera alignment confirms topological recombination around the splice site. Adding a single breakpoint at nt 1,099 (49 nt from the nt 1,149 splice junction) improves AICc by +339.26 points. Partition 2 (nt 903&ndash;1,899) significantly rejects both 5&#39; donor trees across 1,000 bootstraps (KH <em>p</em> = 0.009&ndash;0.010, SH <em>p</em> = 0.005&ndash;0.007).
+        </p>
+
+        <h2>4. Module 3: Wave-2 HyPhy 3 Selection Audit</h2>
+        <p>
+            If <code>T2</code> serves 101 surface receptors, its transmembrane and cytoplasmic cores must evolve under purifying selection. Across six Calcarea sequences (201 codons), <code>WALRUS</code> assigns 87.8% of sites to &omega; = 0.0. Clade rates remain homogeneous with stationary composition (<em>p</em> = 0.172).
+        </p>
+        <p>
+            <code>FEL</code> identifies 15 purifying sites (<em>p</em> &le; 0.10; 9 at <em>p</em> &le; 0.05) and zero diversifying sites. Constraint clusters inside the cytoplasmic <code>MTENVVYGQ</code> endocytosis motif (codons 171&ndash;183; minimum <em>p</em> = 0.00055). <code>MEME</code> flags episodic diversification at EGF codon 16 (<em>p</em> = 0.0461), matching gene-wide <code>BUSTED</code> signal (LRT = 10.73, <em>p</em> = 0.00233).
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" role="img">
+<rect x="0" y="0" width="960" height="490" rx="10" fill="#F8FAFC"/>
+<text x="26" y="34" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Figure 4. HyPhy 3 Wave-2 Selection: Cytoplasmic Constraint on T2 &amp; No Donor Relaxation</text>
+<text x="26" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" fill="#475569">Calcarea T2 (201 codons) locks 15 purifying sites &amp; episodic BUSTED signal (p=0.0023), while trans-spliced donors match cis paralogs</text>
+<rect x="26" y="72" width="466" height="402" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">A. T2 Calcarea Exon (201 Codons): FEL &amp; MEME Site Profile</text>
+<text x="42" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" fill="#475569">WALRUS omega=[0.0 (87.8%), 1.0 (12.2%)] | BUSTED LRT=10.73, p=0.00233</text>
+<rect x="66" y="128" width="178.9" height="18" rx="3" fill="#DBEAFE"/>
+<text x="156.4" y="140" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#1E40AF">EGF Module</text>
+<rect x="246.9" y="128" width="88.4" height="18" rx="3" fill="#FEF3C7"/>
+<text x="292.1" y="140" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#B45309">TM</text>
+<rect x="337.3" y="128" width="132.7" height="18" rx="3" fill="#D1FAE5"/>
+<text x="403.7" y="140" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#047857">Cyto MTENVV</text>
+<rect x="66" y="152" width="180.9" height="132" fill="#EFF6FF" opacity="0.5"/>
+<rect x="246.9" y="152" width="90.4" height="132" fill="#FEF3C7" opacity="0.4"/>
+<rect x="337.3" y="152" width="132.7" height="132" fill="#ECFDF5" opacity="0.55"/>
+<line x1="66" y1="238.9" x2="470" y2="238.9" stroke="#EF4444" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="62" y="241.9" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" fill="#B91C1C">0.05</text>
+<line x1="66" y1="250.3" x2="470" y2="250.3" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="62" y="253.3" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" fill="#64748B">0.10</text>
+<line x1="66" y1="288" x2="470" y2="288" stroke="#475569" stroke-width="1.2"/>
+<line x1="66" y1="152" x2="66" y2="288" stroke="#475569" stroke-width="1.2"/>
+<line x1="92.1" y1="288" x2="92.1" y2="225.0" stroke="#0F766E" stroke-width="2.6"/>
+<line x1="96.1" y1="288" x2="96.1" y2="277.4" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="98.2" y1="288" x2="98.2" y2="257.2" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="106.2" y1="288" x2="106.2" y2="283.0" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="108.2" y1="288" x2="108.2" y2="258.7" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="110.2" y1="288" x2="110.2" y2="251.8" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="112.2" y1="288" x2="112.2" y2="271.7" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="114.2" y1="288" x2="114.2" y2="269.6" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="116.2" y1="288" x2="116.2" y2="248.4" stroke="#0F766E" stroke-width="2.6"/>
+<line x1="118.3" y1="288" x2="118.3" y2="228.1" stroke="#0F766E" stroke-width="2.6"/>
+<line x1="120.3" y1="288" x2="120.3" y2="247.9" stroke="#0F766E" stroke-width="2.6"/>
+<line x1="122.3" y1="288" x2="122.3" y2="258.7" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="124.3" y1="288" x2="124.3" y2="255.6" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="126.3" y1="288" x2="126.3" y2="246.8" stroke="#0F766E" stroke-width="2.6"/>
+<line x1="128.3" y1="288" x2="128.3" y2="258.4" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="130.3" y1="288" x2="130.3" y2="279.8" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="136.3" y1="288" x2="136.3" y2="260.0" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="138.4" y1="288" x2="138.4" y2="251.8" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="142.4" y1="288" x2="142.4" y2="261.2" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="144.4" y1="288" x2="144.4" y2="251.2" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="146.4" y1="288" x2="146.4" y2="272.9" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="148.4" y1="288" x2="148.4" y2="255.9" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="150.4" y1="288" x2="150.4" y2="283.1" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="152.4" y1="288" x2="152.4" y2="256.0" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="170.5" y1="288" x2="170.5" y2="275.3" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="172.5" y1="288" x2="172.5" y2="276.1" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="174.5" y1="288" x2="174.5" y2="239.2" stroke="#0F766E" stroke-width="2.6"/>
+<line x1="208.7" y1="288" x2="208.7" y2="241.1" stroke="#0F766E" stroke-width="2.6"/>
+<line x1="220.8" y1="288" x2="220.8" y2="287.7" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="222.8" y1="288" x2="222.8" y2="286.5" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="224.8" y1="288" x2="224.8" y2="270.8" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="246.9" y1="288" x2="246.9" y2="287.6" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="248.9" y1="288" x2="248.9" y2="286.6" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="250.9" y1="288" x2="250.9" y2="271.5" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="254.9" y1="288" x2="254.9" y2="257.5" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="261.0" y1="288" x2="261.0" y2="269.9" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="263.0" y1="288" x2="263.0" y2="229.7" stroke="#0F766E" stroke-width="2.6"/>
+<line x1="265.0" y1="288" x2="265.0" y2="208.5" stroke="#0F766E" stroke-width="2.6"/>
+<circle cx="265.0" cy="208.5" r="3.2" fill="#0F766E"/>
+<line x1="267.0" y1="288" x2="267.0" y2="287.8" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="269.0" y1="288" x2="269.0" y2="270.6" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="271.0" y1="288" x2="271.0" y2="260.6" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="273.0" y1="288" x2="273.0" y2="286.1" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="403.7" y1="288" x2="403.7" y2="273.0" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="405.7" y1="288" x2="405.7" y2="265.6" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="407.7" y1="288" x2="407.7" y2="286.7" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="409.7" y1="288" x2="409.7" y2="211.5" stroke="#0F766E" stroke-width="2.6"/>
+<circle cx="409.7" cy="211.5" r="3.2" fill="#0F766E"/>
+<line x1="411.7" y1="288" x2="411.7" y2="238.4" stroke="#0F766E" stroke-width="2.6"/>
+<line x1="413.7" y1="288" x2="413.7" y2="165.2" stroke="#0F766E" stroke-width="2.6"/>
+<circle cx="413.7" cy="165.2" r="3.2" fill="#0F766E"/>
+<line x1="415.7" y1="288" x2="415.7" y2="286.2" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="417.7" y1="288" x2="417.7" y2="272.5" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="419.8" y1="288" x2="419.8" y2="192.1" stroke="#0F766E" stroke-width="2.6"/>
+<circle cx="419.8" cy="192.1" r="3.2" fill="#0F766E"/>
+<line x1="421.8" y1="288" x2="421.8" y2="252.5" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="423.8" y1="288" x2="423.8" y2="227.0" stroke="#0F766E" stroke-width="2.6"/>
+<line x1="425.8" y1="288" x2="425.8" y2="286.3" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="427.8" y1="288" x2="427.8" y2="264.9" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="429.8" y1="288" x2="429.8" y2="280.4" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="431.8" y1="288" x2="431.8" y2="256.9" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="433.8" y1="288" x2="433.8" y2="247.7" stroke="#0F766E" stroke-width="2.6"/>
+<line x1="441.9" y1="288" x2="441.9" y2="281.2" stroke="#CBD5E1" stroke-width="1.4"/>
+<line x1="443.9" y1="288" x2="443.9" y2="274.6" stroke="#CBD5E1" stroke-width="1.4"/>
+<circle cx="98.2" cy="237.6" r="4.0" fill="#DC2626"/>
+<line x1="98.2" y1="233.6" x2="110.2" y2="213.6" stroke="#DC2626" stroke-width="1"/>
+<text x="112.2" y="213.6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#B91C1C">MEME 16 (p=0.046)</text>
+<text x="407.7" y="171.1" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#0F766E">FEL 173 (0.0006)</text>
+<text x="265.0" y="202.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" fill="#0F766E">99 (0.008)</text>
+<rect x="42" y="308" width="434" height="150" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="54" y="328" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">T2 Constant Exon Selection Summary (6 Calcarea Taxa)</text>
+<text x="54" y="348" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#1E293B">FEL:     15 purifying (p&lt;=0.10; 9 p&lt;=0.05), 0 div. (a=13.15, b=4.74)</text>
+<text x="54" y="366" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#1E293B">Hotspot: codons 171-183 (cytoplasmic MTENVV motif, min p=0.0006)</text>
+<text x="54" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#1E293B">MEME:    1 episodic diversifying site (codon 16, p=0.0461)</text>
+<text x="54" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#1E293B">BUSTED:  Episodic diversifying selection (LRT=10.73, p=0.00233)</text>
+<text x="54" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#1E293B">WALRUS:  Homogeneous clade regime, stationary comp (p=0.172)</text>
+<text x="54" y="438" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.9" fill="#64748B">PRIME:   141/201 invariant codons (0 property shifts)</text>
+<rect x="508" y="72" width="426" height="402" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="524" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">B. Trans Donors (FG) vs. Cis Paralogs (BG)</text>
+<text x="524" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" fill="#475569">8 homologous EGF/Sushi taxa (383 codons) show intact purifying parity</text>
+<text x="524" y="136" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#1E293B">Contrast-FEL (beta_FG vs BG)</text>
+<rect x="524" y="142" width="390" height="16" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="142" width="195.0" height="16" rx="3" fill="#0284C7" opacity="0.22"/>
+<rect x="524" y="142" width="5" height="16" rx="2" fill="#0284C7"/>
+<text x="534" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#0F172A">0.8602 vs 0.8602 (0 sig sites)</text>
+<text x="524" y="180" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#1E293B">RELAX (Test K intensity)</text>
+<rect x="524" y="186" width="390" height="16" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="186" width="46.8" height="16" rx="3" fill="#64748B" opacity="0.22"/>
+<rect x="524" y="186" width="5" height="16" rx="2" fill="#64748B"/>
+<text x="534" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#0F172A">K = 0.124, LRT = 0.519, p = 0.471</text>
+<text x="524" y="224" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#1E293B">BUSTED (Donor branch-site)</text>
+<rect x="524" y="230" width="390" height="16" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="230" width="19.5" height="16" rx="3" fill="#94A3B8" opacity="0.22"/>
+<rect x="524" y="230" width="5" height="16" rx="2" fill="#94A3B8"/>
+<text x="534" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#0F172A">LRT = 0.0, p = 0.500 (No div.)</text>
+<text x="524" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#1E293B">FEL (All 8 donor taxa)</text>
+<rect x="524" y="274" width="390" height="16" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="274" width="253.5" height="16" rx="3" fill="#0F766E" opacity="0.22"/>
+<rect x="524" y="274" width="5" height="16" rx="2" fill="#0F766E"/>
+<text x="534" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#0F172A">3 purifying (118, 127, 154; p&lt;=0.023)</text>
+<text x="524" y="312" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#1E293B">PRIME (AlphaHelix Propensity)</text>
+<rect x="524" y="318" width="390" height="16" rx="3" fill="#F1F5F9"/>
+<rect x="524" y="318" width="319.8" height="16" rx="3" fill="#7C3AED" opacity="0.22"/>
+<rect x="524" y="318" width="5" height="16" rx="2" fill="#7C3AED"/>
+<text x="534" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#0F172A">2 hits: codon 146 (0.024) &amp; 375 (0.091)</text>
+<rect x="524" y="360" width="394" height="98" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+<text x="536" y="380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0F766E">Biological Interpretation of Selection Parity</text>
+<text x="536" y="399" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" fill="#1E293B">Trans-spliced 5&#39; donor genes suffer zero relaxed selection (Contrast-FEL</text>
+<text x="536" y="416" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" fill="#1E293B">mean beta FG=BG=0.8602), preserve EGF structural constraints, and retain</text>
+<text x="536" y="433" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" fill="#1E293B">PRIME AlphaHelix propensity near the splice boundary (codon 375 / 383).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Wave-2 HyPhy 3 selection profile across T2 and homologous 5&#39; donor paralogs.</strong> Panel A charts <code>FEL</code> purifying constraint across EGF, transmembrane, and cytoplasmic <code>MTENVV</code> domains alongside <code>MEME</code> site 16. Panel B verifies zero selection relaxation (<code>Contrast-FEL</code>, <code>RELAX</code>) between trans-spliced donors and cis paralogs.
+            </figcaption>
+        </figure>
+
+        <p>
+            Comparing trans-spliced donors against cis paralogs across 383 codons reveals selection parity. <code>Contrast-FEL</code> finds zero differing codons (mean &beta; = 0.8602 in both sets). <code>RELAX</code> detects no shift (<em>K</em> = 0.124, <em>p</em> = 0.4713). <code>PRIME</code> flags two alpha-helix propensity sites at codons 146 (<em>p</em> = 0.0237) and 375 (<em>p</em> = 0.0907) near the junction.
+        </p>
+
+        <h2>5. Module 4: Focaloop Cohort Contrasts and Wet-Lab Triage</h2>
+        <p>
+            <code>Focaloop v0.5.4</code> streamed 17 calcareous sponge RNA runs across 100.0% of compressed Logan unitigs in 64.8 seconds. That run processed 2,684.91 MB of unitigs instead of 35,948.57 MB raw FASTQ (13.4x wire reduction). The saved state archive (<code>c226.focaloop.tar.zst</code>) occupies 39,212 bytes, achieving 71,798x compression against Logan unitigs.
+        </p>
+        <p>
+            All follow-up contrast queries ran offline with zero additional network bytes (<code>alpha_wealth = 0.05</code>). Thermal stress (<code>warming</code> vs <code>presentday</code>) induces 7 DEGs (FDR &lt; 0.05). Leading shifts hit <code>Cand_os0_Cys_tail</code> (+1.43 log2FC, <em>p</em><sub>adj</sub> = 5.40 &times; 10<sup>&minus;5</sup>) and <code>Donor_CACCACTACACAAGA</code> (+1.97 log2FC, <em>p</em><sub>adj</sub> = 1.96 &times; 10<sup>&minus;4</sup>). <code>RCP85</code> recovers 11 DEGs, whereas acidification triggers 0 DEGs. Meanwhile, <code>T2_EGF_TM_tail</code> stays constitutively expressed (20,952&ndash;33,264 TPM).
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" role="img">
+<rect x="0" y="0" width="960" height="490" rx="10" fill="#F8FAFC"/>
+<text x="26" y="34" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Figure 5. Focaloop v0.5.4 Zero-Byte Cohort Contrasts &amp; 84.9% Wet-Lab Triage</text>
+<text x="26" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" fill="#475569">Streaming 100% of 17 Logan unitigs (13.4x wire reduction; 39.2 KB archive) reveals thermal induction and cuts bench costs from $318k to $48k</text>
+<rect x="26" y="72" width="466" height="402" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">A. Focaloop TPM Across Climate Arms &amp; Species</text>
+<text x="42" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" fill="#475569">All follow-up query contrasts consume 0 new bytes (alpha_wealth = 0.05)</text>
+<line x1="68" y1="286" x2="468" y2="286" stroke="#475569" stroke-width="1.2"/>
+<line x1="68" y1="138" x2="68" y2="286" stroke="#475569" stroke-width="1.2"/>
+<line x1="68" y1="243.7" x2="468" y2="243.7" stroke="#E2E8F0" stroke-width="1"/>
+<text x="63" y="246.7" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" fill="#64748B">10k</text>
+<line x1="68" y1="201.4" x2="468" y2="201.4" stroke="#E2E8F0" stroke-width="1"/>
+<text x="63" y="204.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" fill="#64748B">20k</text>
+<line x1="68" y1="159.1" x2="468" y2="159.1" stroke="#E2E8F0" stroke-width="1"/>
+<text x="63" y="162.1" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" fill="#64748B">30k</text>
+<text x="106.0" y="301" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1E293B">Pres</text>
+<rect x="76.0" y="191.1" width="10" height="94.9" rx="1.5" fill="#0F766E"/>
+<rect x="88.0" y="236.2" width="10" height="49.8" rx="1.5" fill="#0284C7"/>
+<rect x="100.0" y="252.6" width="10" height="33.4" rx="1.5" fill="#7C3AED"/>
+<rect x="112.0" y="243.8" width="10" height="42.2" rx="1.5" fill="#D97706"/>
+<rect x="124.0" y="269.6" width="10" height="16.4" rx="1.5" fill="#DC2626"/>
+<text x="186.0" y="301" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1E293B">Warm</text>
+<rect x="156.0" y="185.2" width="10" height="100.8" rx="1.5" fill="#0F766E"/>
+<rect x="168.0" y="160.8" width="10" height="125.2" rx="1.5" fill="#0284C7"/>
+<rect x="180.0" y="173.5" width="10" height="112.5" rx="1.5" fill="#7C3AED"/>
+<rect x="192.0" y="248.8" width="10" height="37.2" rx="1.5" fill="#D97706"/>
+<rect x="204.0" y="245.9" width="10" height="40.1" rx="1.5" fill="#DC2626"/>
+<text x="266.0" y="301" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1E293B">Acid</text>
+<rect x="236.0" y="145.3" width="10" height="140.7" rx="1.5" fill="#0F766E"/>
+<rect x="248.0" y="175.5" width="10" height="110.5" rx="1.5" fill="#0284C7"/>
+<rect x="260.0" y="239.4" width="10" height="46.6" rx="1.5" fill="#7C3AED"/>
+<rect x="272.0" y="233.0" width="10" height="53.0" rx="1.5" fill="#D97706"/>
+<rect x="284.0" y="262.9" width="10" height="23.1" rx="1.5" fill="#DC2626"/>
+<text x="346.0" y="301" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1E293B">RCP60</text>
+<rect x="316.0" y="148.8" width="10" height="137.2" rx="1.5" fill="#0F766E"/>
+<rect x="328.0" y="194.5" width="10" height="91.5" rx="1.5" fill="#0284C7"/>
+<rect x="340.0" y="203.3" width="10" height="82.7" rx="1.5" fill="#7C3AED"/>
+<rect x="352.0" y="233.4" width="10" height="52.6" rx="1.5" fill="#D97706"/>
+<rect x="364.0" y="256.9" width="10" height="29.1" rx="1.5" fill="#DC2626"/>
+<text x="426.0" y="301" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1E293B">RCP85</text>
+<rect x="396.0" y="197.4" width="10" height="88.6" rx="1.5" fill="#0F766E"/>
+<rect x="408.0" y="229.3" width="10" height="56.7" rx="1.5" fill="#0284C7"/>
+<rect x="420.0" y="195.9" width="10" height="90.1" rx="1.5" fill="#7C3AED"/>
+<rect x="432.0" y="247.6" width="10" height="38.4" rx="1.5" fill="#D97706"/>
+<rect x="444.0" y="250.2" width="10" height="35.8" rx="1.5" fill="#DC2626"/>
+<rect x="44" y="318" width="10" height="10" rx="2" fill="#0F766E"/>
+<text x="58" y="327" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#1E293B">T2 Constant Exon (Lcha)</text>
+<rect x="266" y="318" width="10" height="10" rx="2" fill="#0284C7"/>
+<text x="280" y="327" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#1E293B">Donor AACGCAGAGTGGAGA</text>
+<rect x="44" y="337" width="10" height="10" rx="2" fill="#7C3AED"/>
+<text x="58" y="346" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#1E293B">Donor CACCACTACACAAGA*</text>
+<rect x="266" y="337" width="10" height="10" rx="2" fill="#D97706"/>
+<text x="280" y="346" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#1E293B">Cand_os12 (Minor Sol.)</text>
+<rect x="44" y="356" width="10" height="10" rx="2" fill="#DC2626"/>
+<text x="58" y="365" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#1E293B">Cand_os0_Cys_tail*</text>
+<rect x="42" y="382" width="434" height="76" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+<text x="54" y="401" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0F766E">*Warming &amp; RCP8.5 Contrasts (new_bytes = 0) vs. Acidification Null</text>
+<text x="54" y="419" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.7" fill="#1E293B">Warming (7 DEGs): Cand_os0 +1.43 (5.4e-5); Donor_CACC +1.97 (2.0e-4)</text>
+<text x="54" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.7" fill="#1E293B">Acidification: 0 DEGs (FDR&lt;0.05) | Peri_T2 in Peri RNA: 216,800 TPM</text>
+<rect x="508" y="72" width="426" height="402" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="524" y="96" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">B. U.S. Academic / CRO Wet-Lab Triage Plan</text>
+<rect x="524" y="108" width="10" height="10" rx="2" fill="#EF4444"/>
+<text x="538" y="117" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#475569">Naive Plan ($318,000)</text>
+<rect x="662" y="108" width="10" height="10" rx="2" fill="#10B981"/>
+<text x="676" y="117" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#475569">Triaged 8-Target Plan ($48,000)</text>
+<text x="698" y="156" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1E293B">5'-RACE &amp; Iso-Seq (139 vs 7)</text>
+<rect x="708" y="141" width="149.5" height="12" rx="2" fill="#EF4444"/>
+<text x="863.5" y="151" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#B91C1C">$88,500</text>
+<rect x="708" y="156" width="18.9" height="12" rx="2" fill="#10B981"/>
+<text x="732.9" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#047857">$11,200</text>
+<text x="698" y="206" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1E293B">gDNA Fusion PCR (139 vs 8)</text>
+<rect x="708" y="191" width="117.4" height="12" rx="2" fill="#EF4444"/>
+<text x="831.4" y="201" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#B91C1C">$69,500</text>
+<rect x="708" y="206" width="14.2" height="12" rx="2" fill="#10B981"/>
+<text x="728.2" y="216" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#047857">$8,400</text>
+<text x="698" y="256" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1E293B">Functional Perturbation Panel</text>
+<rect x="708" y="241" width="108.1" height="12" rx="2" fill="#EF4444"/>
+<text x="822.1" y="251" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#B91C1C">$64,000</text>
+<rect x="708" y="256" width="23.3" height="12" rx="2" fill="#10B981"/>
+<text x="737.3" y="266" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#047857">$13,800</text>
+<text x="698" y="306" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1E293B">GPI MS vs. Targeted PRM-MS</text>
+<rect x="708" y="291" width="91.2" height="12" rx="2" fill="#EF4444"/>
+<text x="805.2" y="301" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#B91C1C">$54,000</text>
+<rect x="708" y="306" width="24.7" height="12" rx="2" fill="#10B981"/>
+<text x="738.7" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#047857">$14,600</text>
+<text x="698" y="356" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1E293B">HiFi + Hi-C Copy-Spike Chase</text>
+<rect x="708" y="341" width="70.9" height="12" rx="2" fill="#EF4444"/>
+<text x="784.9" y="351" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#B91C1C">$42,000</text>
+<text x="712" y="366" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#047857">$0 (Skipped)</text>
+<rect x="524" y="396" width="394" height="24" rx="4" fill="#ECFDF5"/>
+<text x="721" y="412" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#065F46">Net Savings: $270,000 (84.9% Reduction) via In-Silico Triage</text>
+<rect x="524" y="428" width="394" height="28" rx="4" fill="#EFF6FF"/>
+<text x="721" y="446" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1E3A8A">Archive: c226.focaloop.tar.zst (39,212 B) | 71,798x vs Logan unitigs</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | Focaloop v0.5.4 zero-byte cohort contrasts and U.S. wet-lab triage budget.</strong> Panel A tracks steady <code>T2</code> expression alongside thermal upregulation of <code>Donor_CACCACTACACAAGA</code> and <code>Cand_os0_Cys_tail</code>. Panel B replaces a $318,000 campaign with a targeted $48,000 confirmation plan (84.9% net savings).
+            </figcaption>
+        </figure>
+
+        <h3>Actionable U.S. Wet-Lab Confirmation Triage ($318,000 &rarr; $48,000)</h3>
+        <p>
+            Chasing all 139 hypothesized donor pairs plus a phantom 4x DNA copy spike would cost roughly $318,000. That naive budget wastes funds on HiFi/Hi-C assemblies, 139-locus RACE panels, and GPI-cleavage proteomics. An eight-target validation wave delivers decisive molecular proof for $48,000 (an 84.9% reduction):
+        </p>
+        <ul>
+            <li><strong>Targeted 5&#39;-RACE and amplicon sequencing ($11,200).</strong> Verify full-length chimera junctions for the top 6 dual cis+trans <code>L. chagosensis</code> donors onto <code>T2</code> plus minor <code>Cand_os12</code>.</li>
+            <li><strong>Genomic DNA exon-boundary PCR ($8,400).</strong> Confirm intronic splice borders and exclude genomic fusions on those 6 donor loci plus outgroup <code>T2</code> exons.</li>
+            <li><strong>Targeted PRM mass spectrometry ($14,600).</strong> Detect chimeric tryptic peptides spanning <code>D|INECSSNP</code> alongside cytoplasmic <code>MTENVVYGQ</code> peptides, replacing recombinant GPI screens.</li>
+            <li><strong>Focused RNase-protection assay ($13,800).</strong> Measure trans-spliced versus cis isoform ratios under thermal stress on <code>T2</code>, <code>Donor_CACCACTACACAAGA</code>, and <code>Cand_os0_Cys_tail</code>.</li>
+        </ul>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color:#92400e;">Engineering Gaps Surfaced During the Audit</div>
+            <p style="margin-bottom:0.5rem;font-size:0.93rem;">
+                Four tooling details emerged from executing the pure in-house pipeline end to end:
+            </p>
+            <ul style="margin-bottom:0;font-size:0.91rem;color:#78350f;">
+                <li><strong>Focaloop factor naming and WGS filtering.</strong> <code>Focaloop v0.5.4</code> rejects periods in condition labels (<code>RCP8.5</code> becomes <code>RCP85</code>). It also filters out WGS runs absent from Logan RNA unitigs (<code>peri_dna</code>), requiring Module 1 WGS exon scans.</li>
+                <li><strong>Unitig k-mer splice resolution.</strong> In <code>logan_only</code> mode, <code>Focaloop</code> quantifies gene groups cleanly (13.4x wire reduction) while omitting isoform PSI (#10). Small replicate counts requiring <code>--no-bio-holdout</code> leave inferential holdouts uncomputed.</li>
+                <li><strong>SQUINT multi-component separation.</strong> Setting <code>--min-margin 0.0</code> preserves multicopy hubs accurately. External graph clustering is still required to separate 6 unrelated donor superfamilies.</li>
+                <li><strong>HyPhy 3 Wave-2 schema quirks.</strong> Only <code>walrus</code> accepts <code>--no-html</code>. Moreover, <code>site_results.data</code> stores columnar JSON arrays, and <code>gard</code> requires strict modulo-3 codon padding.</li>
+            </ul>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="2026-12-20-spider-horseshoe-crab-trans-splicing-conjecture-297.html" class="link-pill">#297 Chelicerate Trans-Splicing</a>
+            <a href="2026-12-20-caddisfly-male-z-trans-splicing-conjecture-88.html" class="link-pill">#88 Caddisfly Trans-Splicing</a>
+            <a href="2026-12-20-sponge-cnidarian-histidine-pathway-conjecture-35.html" class="link-pill">#35 Sponge Histidine</a>
+            <a href="2026-12-20-eukaryote-third-spliceosome-conjecture-122.html" class="link-pill">#122 Third Spliceosome</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure in-house stack audit of Claude Conjecture #226 &middot; Tools: SQUINT v0.2.2, BUSHWHACKER, Wave-2 HyPhy 3 (GARD, WALRUS, FEL, MEME, BUSTED, Contrast-FEL, RELAX, PRIME), Focaloop v0.5.4 (<code>c226.focaloop.tar.zst</code>, 39,212 B), <code>riboloop.py</code>, NCBI/ENA &amp; Logan S3.
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const donors = [{"pre15": "CCCTGTTTGTGAAGA", "runs": 12, "aa": 17, "last3": "AGA", "sl": "No"}, {"pre15": "TTCTCCCACATCAGA", "runs": 11, "aa": 54, "last3": "AGA", "sl": "No"}, {"pre15": "AACGCAGAGTGGAGA", "runs": 10, "aa": 35, "last3": "AGA", "sl": "No"}, {"pre15": "ATCCTCTTTGAAAGA", "runs": 6, "aa": 21, "last3": "AGA", "sl": "No"}, {"pre15": "TCATAATTACGAAGA", "runs": 6, "aa": 227, "last3": "AGA", "sl": "No"}, {"pre15": "GCATCTAACATTTAA", "runs": 5, "aa": 163, "last3": "TAA", "sl": "No"}, {"pre15": "CACCACCACTGCAGA", "runs": 5, "aa": 44, "last3": "AGA", "sl": "No"}, {"pre15": "TCTTGCGGTTTGCTA", "runs": 4, "aa": 58, "last3": "CTA", "sl": "No"}, {"pre15": "AGGTGTTATGTGTGA", "runs": 4, "aa": 15, "last3": "TGA", "sl": "No"}, {"pre15": "CGACAACACTACAGA", "runs": 4, "aa": 38, "last3": "AGA", "sl": "No"}, {"pre15": "TGTCTGTAAAAAAGA", "runs": 4, "aa": 18, "last3": "AGA", "sl": "No"}, {"pre15": "AACAATAGCCAACAA", "runs": 3, "aa": 249, "last3": "CAA", "sl": "No"}];
+            const tbody = document.querySelector('#donor-table tbody');
+            const filterEl = document.getElementById('donor-filter');
+            const countEl = document.getElementById('donor-count');
+
+            function render(q) {
+                const term = (q || '').trim().toUpperCase();
+                const rows = term
+                    ? donors.filter(d => d.pre15.includes(term) || d.last3.includes(term))
+                    : donors;
+                tbody.innerHTML = rows.map(d =>
+                    '<tr>' +
+                    '<td><code>' + d.pre15 + '</code></td>' +
+                    '<td><code>' + d.last3 + '|T</code></td>' +
+                    '<td>' + d.runs + ' / 13</td>' +
+                    '<td>' + d.aa + ' aa</td>' +
+                    '<td>' + d.sl + '</td>' +
+                    '</tr>'
+                ).join('');
+                countEl.textContent = 'Showing ' + rows.length + ' of 101 walked donors (top 12 loaded)';
+            }
+
+            if (tbody && filterEl) {
+                filterEl.addEventListener('input', function () {
+                    render(filterEl.value);
+                });
+                render('');
+            }
+        })();
+    </script>
+</body>
+
+</html>
