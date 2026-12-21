@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Did Ancestral Sponges and Corals Keep Histidine Biosynthesis? Auditing Conjecture #35</title>
+    <meta name="description"
+        content="Empirical comparative genomics, BUSHWHACKER phylogenetics, HyPhy 3 Wave-2 selection, and Focaloop v0.5.4 transcriptome audit of Claude Conjecture #35 across 47 assemblies and 123.9 million Logan unitigs.">
+    <meta property="og:title" content="Did Ancestral Sponges and Corals Keep Histidine Biosynthesis? Auditing Conjecture #35">
+    <meta property="og:description"
+        content="Homoscleromorph sponges, calcareous sponges, and diverse cnidarians retain a 7-enzyme metazoan histidine pathway under strong purifying selection (76.1% FEL codons), while triaging Anthropic wet-lab cloning cuts validation cost by 81.5%.">
+    <meta property="og:image" content="https://hyphy.org/blog/images/sponge_coral_histidine_conjecture35_card.png">
+    <meta property="og:url" content="https://hyphy.org/blog/2026-12-20-sponge-cnidarian-histidine-pathway-conjecture-35.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.85rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .badge-teal {
+            background: #ccfbf1;
+            color: #115e59;
+            border: 1px solid #5eead4;
+        }
+
+        .badge-amber {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .post-subtitle {
+            font-size: 1.12rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        a.link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        a.link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-dark-card {
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+            color: #f8fafc;
+            border-radius: 12px;
+            padding: 1.35rem 1.5rem;
+            margin: 1.6rem 0 2rem 0;
+            border: 1px solid #0d9488;
+        }
+
+        .hero-dark-card h4 {
+            margin: 0 0 0.75rem 0;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #5eead4;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (max-width: 720px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .kpi-card {
+            border: 1px solid rgba(94, 234, 212, 0.25);
+            border-radius: 10px;
+            padding: 12px 14px;
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .kpi-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.24rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .kpi-label {
+            font-size: 0.77rem;
+            color: #cbd5e1;
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <article>
+            <div class="post-meta">
+                <span class="badge badge-teal">Conjecture #35 &middot; Problem #33 &middot; Strong Corroboration</span>
+                <span class="badge badge-amber">Being Tested by Anthropic</span>
+                <span>December 20, 2026</span>
+            </div>
+
+            <h1 class="post-title">Did Ancestral Sponges and Corals Keep Histidine Biosynthesis? Four Forensic Audits and a Wet-Lab Triage Plan</h1>
+            <p class="post-subtitle">
+                <a href="https://conjectures.claude.com/genome-gazing/35" target="_blank" rel="noopener">Claude Conjecture #35</a> (Problem #33) proposes that the last common ancestor of sponges and cnidarians retained an endogenous animal histidine biosynthesis pathway. Textbooks say animals lost the capacity to make essential amino acids long before multicellularity arose. This independent audit tests every enzyme across 47 genomes, 123.9 million Logan RNA unitigs, <code>SQUINT</code>, <code>BUSHWHACKER</code>, <code>Focaloop v0.5.4</code>, <code>WALRUS</code>, and <code>HyPhy 3</code> Wave-2. The core hypothesis holds up strongly, two mysterious coral and sponge anomalies are solved, and wet-lab cloning costs drop by 81.5%.
+            </p>
+
+            <div class="pill-row">
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Scorecard Hub</a>
+                <a href="2026-12-20-moss-caspase-gasdermin-conjecture-166.html" class="link-pill">#166 Moss Caspase-GSDM</a>
+                <a href="2026-12-20-x11-eukaryote-stem-conjecture-161.html" class="link-pill">#161 X11 Ancestor</a>
+                <a href="2026-12-20-soil-bacteria-gaa-23rd-amino-acid-conjecture-4.html" class="link-pill">#4 Soil Bacteria GAA</a>
+                <a href="2026-12-20-bristlemouth-preassembled-antibody-conjecture-79.html" class="link-pill">#79 Bristlemouth Ig</a>
+                <a href="2026-12-20-hummingbird-mhc1-cd8-loss-conjecture-38.html" class="link-pill">#38 Hummingbird MHC-I</a>
+                <a href="2026-12-20-fish-lhb-coelacanth-fshb-loss-conjecture-289.html" class="link-pill">#289 Deep-Sea Fish LHB</a>
+                <a href="2026-12-20-rotifer-shikimate-pathway-conjecture-36.html" class="link-pill">#36 Rotifer Shikimate</a>
+                <a href="2026-12-20-ciliate-subcodon-microexons-conjecture-1.html" class="link-pill">#1 Ciliate Subcodon Microexons</a>
+                <span class="link-pill">#199 Concurrent</span>
+            </div>
+
+            <div class="hero-dark-card">
+                <h4>Audit Scorecard &amp; Experimental Triage Summary</h4>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-num">97 / 111</div>
+                        <div class="kpi-label">Animal-flanked His loci across 16 focal genomes (87.4% vs 92.1% Ord)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">76.1%</div>
+                        <div class="kpi-label">Codons under purifying selection (2,207 / 2,901 FEL sites, p &le; 0.10)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">311 / 579</div>
+                        <div class="kpi-label">Spliced exon junctions in Logan RNA (0 / 579 swapped decoys)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">81.5%</div>
+                        <div class="kpi-label">Wet-lab budget saved ($31,200 triaged vs $168,400 naive screen)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout-teal">
+                <div class="callout-title">Bottom Line for Wet-Lab Validation</div>
+                <p>
+                    Early animals genuinely retained endogenous histidine synthesis from a common ancestor. Across six pathway enzymes, stony corals keep 94.4% (17/18) of conserved sponge spliceosomal introns. Strong purifying selection still preserves the catalytic machinery across both phyla. Because Anthropic is actively testing this pathway, active-site audits single out <em>Pocillopora verrucosa</em> (97.4% coverage, 7/7 intact motifs), <em>Siderastrea siderea</em> (94.2%), and calcareous sponge <em>Sycon ciliatum</em> (89.6%) as top clones. Avoiding truncated jellyfish loci, bacterial cobionts, and a homoscleromorph <code>HisC</code> active-site substitution cuts experimental costs by 81.5%.
+                </p>
+            </div>
+
+            <h2>1. Why Textbooks Rule Out Animal Histidine Synthesis</h2>
+            <p>
+                Every biology textbook lists histidine among the nine essential amino acids animals must eat. Plants, fungi, bacteria, and many single-celled protists build histidine from ribose-5-phosphate and ATP. That pathway relies on seven enzymes: <code>HisG</code>, fused <code>HisIE-HisD</code>, <code>HisA</code>, fused <code>HisHF</code>, <code>HisB</code>, <code>HisC</code>, and histidinol-phosphatase (<code>HolPase</code>). Standard evolutionary models assume early animals lost those genes before multicellularity arose.
+            </p>
+            <p>
+                Two genome assembly traps regularly fool bioinformaticians into false claims of animal synthesis. Coral cells house dense photosynthetic dinoflagellate symbionts (<em>Symbiodiniaceae</em>). Marine sponges host rich bacterial microbiomes. Without testing neighboring genes, shared splice sites, and spliced host mRNA, microbial genes look like animal discoveries. This audit ran four independent checks on the <code>silverback</code> cluster using a pure in-house toolkit: <code>SQUINT v0.2.2</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3</code> Wave-2, and <code>Focaloop v0.5.4</code>.
+            </p>
+
+            <h2>2. Module 1: Synteny, Animal Flanks, and Intron Memory Across 47 Genomes</h2>
+            <p>
+                All 47 genome assemblies were scanned with <code>SQUINT</code> hybrid searches, a six-frame reduced-alphabet pass, and codon-phase <code>GT-AG</code> spliced exon reconstruction. Eight conserved animal metabolic genes (<code>ALAD</code>, <code>DHPS</code>, <code>DPH5</code>, <code>PBGD</code>, <code>PSAT</code>, <code>RPE</code>, <code>SRM</code>, and <code>UROD</code>) served as internal benchmarks. Those controls separate genuine pathway deletions from poor genome assemblies.
+            </p>
+
+            <figure class="figure-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 740" width="960" height="740" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+<rect width="960" height="740" fill="#ffffff" rx="8"/>
+<text x="20" y="28" font-size="16" font-weight="700" fill="#0f172a">Figure 1. Pathway Completeness, Exon Structure, and 50-kb Animal-Flank Audit (47 Assemblies)</text>
+<text x="20" y="47" font-size="11.5" fill="#475569">Numbers inside cells denote reconstructed exon count; 8 ordinary metabolic controls (Ord) separate true loss from assembly gaps.</text>
+<text x="272.0" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">HisG</text>
+<text x="320.0" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">HisIE-D</text>
+<text x="368.0" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">HisA</text>
+<text x="416.0" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">HisHF</text>
+<text x="464.0" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">HisB</text>
+<text x="512.0" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">HisC</text>
+<text x="560.0" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">HolP</text>
+<text x="606" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Ord</text>
+<rect x="14" y="85" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="100" font-size="10.8" font-weight="600" fill="#1e293b">Corticium candelabrum (Homoscler.)</text>
+<rect x="250" y="87" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="272.0" y="99.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">14e</text>
+<rect x="298" y="87" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="99.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">29e</text>
+<rect x="346" y="87" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="99.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">2e</text>
+<rect x="394" y="87" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="99.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<rect x="442" y="87" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="99.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="87" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="99.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">5e</text>
+<rect x="538" y="87" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="99.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<text x="606" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<text x="20" y="123" font-size="10.8" font-weight="600" fill="#1e293b">Oscarella lobularis (Homoscler.)</text>
+<rect x="250" y="110" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="272.0" y="122.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">15e</text>
+<rect x="298" y="110" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="122.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">27e</text>
+<rect x="346" y="110" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="122.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">2e</text>
+<rect x="394" y="110" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="122.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">4e</text>
+<rect x="442" y="110" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="122.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="110" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="122.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">4e</text>
+<rect x="538" y="110" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="122.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<text x="606" y="123" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<rect x="14" y="131" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="146" font-size="10.8" font-weight="600" fill="#1e293b">Sycon ciliatum (Calcarea)</text>
+<rect x="250" y="133" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="272.0" y="145.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">16e</text>
+<rect x="298" y="133" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="145.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">33e</text>
+<rect x="346" y="133" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="145.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="394" y="133" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="416.0" y="145.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="442" y="133" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="145.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="133" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="145.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">6e</text>
+<rect x="538" y="133" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="145.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<text x="606" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<text x="20" y="169" font-size="10.8" font-weight="600" fill="#1e293b">Leucosolenia botryoides (Calcarea)</text>
+<rect x="250" y="156" width="44" height="18" rx="3" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+<text x="272.0" y="168.5" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">1e*</text>
+<rect x="298" y="156" width="44" height="18" rx="3" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+<text x="320.0" y="168.5" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">10e*</text>
+<rect x="346" y="156" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="168.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">2e</text>
+<rect x="394" y="156" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="416.0" y="168.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="442" y="156" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="168.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="156" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="168.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">7e</text>
+<rect x="538" y="156" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="168.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<text x="606" y="169" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<rect x="14" y="177" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="192" font-size="10.8" font-weight="600" fill="#1e293b">Plakortis sp. GHC (Putative loss)</text>
+<rect x="250" y="179" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="272.0" y="191.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="298" y="179" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="320.0" y="191.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="346" y="179" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="368.0" y="191.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="394" y="179" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="416.0" y="191.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="442" y="179" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="464.0" y="191.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="490" y="179" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="512.0" y="191.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="538" y="179" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="560.0" y="191.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<text x="606" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<text x="20" y="215" font-size="10.8" font-weight="600" fill="#1e293b">Pocillopora verrucosa (Robust)</text>
+<rect x="250" y="202" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="272.0" y="214.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">16e</text>
+<rect x="298" y="202" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="214.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="346" y="202" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="214.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="394" y="202" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="214.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<rect x="442" y="202" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="214.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="202" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="214.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">6e</text>
+<rect x="538" y="202" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="214.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<text x="606" y="215" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<rect x="14" y="223" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="238" font-size="10.8" font-weight="600" fill="#1e293b">Siderastrea siderea (Complex)</text>
+<rect x="250" y="225" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="272.0" y="237.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">16e</text>
+<rect x="298" y="225" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="237.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="346" y="225" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="237.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="394" y="225" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="237.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<rect x="442" y="225" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="237.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="225" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="237.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">6e</text>
+<rect x="538" y="225" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="237.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<text x="606" y="238" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<text x="20" y="261" font-size="10.8" font-weight="600" fill="#1e293b">Duncanopsammia axifuga (Complex)</text>
+<rect x="250" y="248" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="272.0" y="260.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">17e</text>
+<rect x="298" y="248" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="260.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="346" y="248" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="260.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="394" y="248" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="260.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<rect x="442" y="248" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="260.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="248" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="260.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">6e</text>
+<rect x="538" y="248" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="260.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">4e</text>
+<text x="606" y="261" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<rect x="14" y="269" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="284" font-size="10.8" font-weight="600" fill="#1e293b">Rhodactis sp. (Corallimorph)</text>
+<rect x="250" y="271" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="272.0" y="283.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">16e</text>
+<rect x="298" y="271" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="283.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="346" y="271" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="283.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">10e</text>
+<rect x="394" y="271" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="283.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<rect x="442" y="271" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="283.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="271" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="283.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">7e</text>
+<rect x="538" y="271" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="283.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<text x="606" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<text x="20" y="307" font-size="10.8" font-weight="600" fill="#1e293b">Plumapathes sp. (Black coral)</text>
+<rect x="250" y="294" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="272.0" y="306.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">13e</text>
+<rect x="298" y="294" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="306.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">8e</text>
+<rect x="346" y="294" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="306.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="394" y="294" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="306.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<rect x="442" y="294" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="306.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="294" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="306.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">6e</text>
+<rect x="538" y="294" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="306.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">4e</text>
+<text x="606" y="307" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<rect x="14" y="315" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="330" font-size="10.8" font-weight="600" fill="#1e293b">Palythoa sp. (Zoanthid)</text>
+<rect x="250" y="317" width="44" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="272.0" y="329.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">8e?</text>
+<rect x="298" y="317" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="329.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">11e</text>
+<rect x="346" y="317" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="329.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="394" y="317" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="329.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<rect x="442" y="317" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="329.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="317" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="329.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="538" y="317" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="329.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">4e</text>
+<text x="606" y="330" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<text x="20" y="353" font-size="10.8" font-weight="600" fill="#1e293b">Umimayanthus sp. (Zoanthid)</text>
+<rect x="250" y="340" width="44" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="272.0" y="352.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">9e?</text>
+<rect x="298" y="340" width="44" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="320.0" y="352.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">13e?</text>
+<rect x="346" y="340" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="352.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">8e</text>
+<rect x="394" y="340" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="416.0" y="352.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="442" y="340" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="352.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="340" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="352.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">7e</text>
+<rect x="538" y="340" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="352.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">5e</text>
+<text x="606" y="353" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">7/8</text>
+<rect x="14" y="361" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="376" font-size="10.8" font-weight="600" fill="#1e293b">Actinernus sp. (Anemone)</text>
+<rect x="250" y="363" width="44" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="272.0" y="375.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">11e?</text>
+<rect x="298" y="363" width="44" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="320.0" y="375.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">10e?</text>
+<rect x="346" y="363" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="375.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="394" y="363" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="375.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<rect x="442" y="363" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="375.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="363" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="375.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">5e</text>
+<rect x="538" y="363" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="375.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<text x="606" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<text x="20" y="399" font-size="10.8" font-weight="600" fill="#1e293b">Nausithoe sp. (Scyphozoa)</text>
+<rect x="250" y="386" width="44" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="272.0" y="398.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">9e?</text>
+<rect x="298" y="386" width="44" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="320.0" y="398.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">13e?</text>
+<rect x="346" y="386" width="44" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="368.0" y="398.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">5e?</text>
+<rect x="394" y="386" width="44" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="416.0" y="398.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">5e?</text>
+<rect x="442" y="386" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="398.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="386" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="398.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">8e</text>
+<rect x="538" y="386" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="560.0" y="398.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<text x="606" y="399" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">7/8</text>
+<rect x="14" y="407" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="422" font-size="10.8" font-weight="600" fill="#1e293b">Calvadosia cruxmelitensis (Stauro.)</text>
+<rect x="250" y="409" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="272.0" y="421.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="298" y="409" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="421.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">12e</text>
+<rect x="346" y="409" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="421.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">8e</text>
+<rect x="394" y="409" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="421.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<rect x="442" y="409" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="421.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="409" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="421.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">7e</text>
+<rect x="538" y="409" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="421.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">4e</text>
+<text x="606" y="422" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">6/8</text>
+<text x="20" y="445" font-size="10.8" font-weight="600" fill="#1e293b">Eunicea clavigera hap1 (Antipath.!)</text>
+<rect x="250" y="432" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="272.0" y="444.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">13e</text>
+<rect x="298" y="432" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="444.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">7e</text>
+<rect x="346" y="432" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="444.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">9e</text>
+<rect x="394" y="432" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="444.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<rect x="442" y="432" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="444.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="432" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="444.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">5e</text>
+<rect x="538" y="432" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="444.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<text x="606" y="445" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<rect x="14" y="453" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="468" font-size="10.8" font-weight="600" fill="#1e293b">Geodia barretti (Bact. cobiont!)</text>
+<rect x="250" y="455" width="44" height="18" rx="3" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+<text x="272.0" y="467.5" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">2e*</text>
+<rect x="298" y="455" width="44" height="18" rx="3" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+<text x="320.0" y="467.5" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">1e*</text>
+<rect x="346" y="455" width="44" height="18" rx="3" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+<text x="368.0" y="467.5" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">2e*</text>
+<rect x="394" y="455" width="44" height="18" rx="3" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+<text x="416.0" y="467.5" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">1e*</text>
+<rect x="442" y="455" width="44" height="18" rx="3" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+<text x="464.0" y="467.5" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">1e*</text>
+<rect x="490" y="455" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="512.0" y="467.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="538" y="455" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="560.0" y="467.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<text x="606" y="468" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<text x="20" y="491" font-size="10.8" font-weight="600" fill="#1e293b">Acropora millepora (Complex loss)</text>
+<rect x="250" y="478" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="272.0" y="490.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="298" y="478" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="320.0" y="490.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="346" y="478" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="368.0" y="490.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="394" y="478" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="416.0" y="490.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="442" y="478" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="464.0" y="490.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="490" y="478" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="512.0" y="490.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="538" y="478" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="490.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<text x="606" y="491" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<rect x="14" y="499" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="514" font-size="10.8" font-weight="600" fill="#1e293b">Nematostella vectensis (Anemone loss)</text>
+<rect x="250" y="501" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="272.0" y="513.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="298" y="501" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="320.0" y="513.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="346" y="501" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="368.0" y="513.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="394" y="501" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="513.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">4e</text>
+<rect x="442" y="501" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="464.0" y="513.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="490" y="501" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="512.0" y="513.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="538" y="501" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="560.0" y="513.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<text x="606" y="514" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<text x="20" y="537" font-size="10.8" font-weight="600" fill="#1e293b">Trichoplax adhaerens (Placozoa)</text>
+<rect x="250" y="524" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="272.0" y="536.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="298" y="524" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="320.0" y="536.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="346" y="524" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="368.0" y="536.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="394" y="524" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="416.0" y="536.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="442" y="524" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="464.0" y="536.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="490" y="524" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="512.0" y="536.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="538" y="524" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="536.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">3e</text>
+<text x="606" y="537" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">7/8</text>
+<rect x="14" y="545" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="560" font-size="10.8" font-weight="600" fill="#1e293b">Amphimedon queenslandica (Demosponge)</text>
+<rect x="250" y="547" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="272.0" y="559.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="298" y="547" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="320.0" y="559.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="346" y="547" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="368.0" y="559.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="394" y="547" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="416.0" y="559.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="442" y="547" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="464.0" y="559.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="490" y="547" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="512.0" y="559.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="538" y="547" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="560.0" y="559.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<text x="606" y="560" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<text x="20" y="583" font-size="10.8" font-weight="600" fill="#1e293b">Eunicea knighti (True Octocoral)</text>
+<rect x="250" y="570" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="272.0" y="582.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="298" y="570" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="320.0" y="582.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="346" y="570" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="368.0" y="582.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="394" y="570" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="416.0" y="582.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="442" y="570" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="464.0" y="582.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="490" y="570" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="512.0" y="582.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="538" y="570" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="560.0" y="582.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<text x="606" y="583" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">7/8</text>
+<rect x="14" y="591" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="606" font-size="10.8" font-weight="600" fill="#1e293b">Branchiostoma floridae (Chordata)</text>
+<rect x="250" y="593" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="272.0" y="605.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="298" y="593" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="320.0" y="605.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="346" y="593" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="368.0" y="605.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="394" y="593" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="416.0" y="605.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="442" y="593" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="464.0" y="605.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="490" y="593" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="512.0" y="605.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="538" y="593" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="560.0" y="605.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<text x="606" y="606" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<text x="20" y="629" font-size="10.8" font-weight="600" fill="#1e293b">Capsaspora owczarzaki (Filasterea)</text>
+<rect x="250" y="616" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="272.0" y="628.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">6e</text>
+<rect x="298" y="616" width="44" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="320.0" y="628.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">8e?</text>
+<rect x="346" y="616" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="628.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">5e</text>
+<rect x="394" y="616" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="628.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">2e</text>
+<rect x="442" y="616" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="464.0" y="628.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">2e</text>
+<rect x="490" y="616" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="512.0" y="628.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">6e</text>
+<rect x="538" y="616" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="560.0" y="628.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">4e</text>
+<text x="606" y="629" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">8/8</text>
+<rect x="14" y="637" width="596" height="21" fill="#f8fafc" rx="2"/>
+<text x="20" y="652" font-size="10.8" font-weight="600" fill="#1e293b">Cladocopium goreaui (Dinoflagellate)</text>
+<rect x="250" y="639" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="272.0" y="651.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">2e</text>
+<rect x="298" y="639" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="320.0" y="651.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">41e</text>
+<rect x="346" y="639" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="368.0" y="651.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">65e</text>
+<rect x="394" y="639" width="44" height="18" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="416.0" y="651.5" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">32e</text>
+<rect x="442" y="639" width="44" height="18" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="464.0" y="651.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">1e</text>
+<rect x="490" y="639" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="512.0" y="651.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<rect x="538" y="639" width="44" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="560.0" y="651.5" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8">—</text>
+<text x="606" y="652" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">6/8</text>
+<rect x="20" y="671" width="12" height="12" rx="2" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+<text x="36" y="681" font-size="10" fill="#334155">Multi-exon intact</text>
+<rect x="152.0" y="671" width="12" height="12" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="168.0" y="681" font-size="10" fill="#334155">Intronless (1e)</text>
+<rect x="272.0" y="671" width="12" height="12" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="288.0" y="681" font-size="10" fill="#334155">Partial/scaffold edge</text>
+<rect x="428.0" y="671" width="12" height="12" rx="2" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+<text x="444.0" y="681" font-size="10" fill="#334155">Bacterial cobiont (*)</text>
+<rect x="584.0" y="671" width="12" height="12" rx="2" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="600.0" y="681" font-size="10" fill="#334155">Absent (0)</text>
+<rect x="632" y="68" width="310" height="590" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="646" y="90" font-size="12.5" font-weight="700" fill="#0f172a">50-kb Flanking Neighbor Origin</text>
+<text x="646" y="106" font-size="10.5" fill="#475569">SQUINT protein search against 2.40M ref proteomes</text>
+<text x="646" y="128" font-size="10.8" font-weight="600" fill="#1e293b">Focal 16: His pathway</text>
+<rect x="646" y="134" width="268" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="646" y="134" width="234.2" height="14" rx="3" fill="#0d9488"/>
+<text x="646" y="161" font-size="10" fill="#475569">97/111 (87.4% animal)</text>
+<text x="646" y="178" font-size="10.8" font-weight="600" fill="#1e293b">Focal 16: Ord controls</text>
+<rect x="646" y="184" width="268" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="646" y="184" width="246.9" height="14" rx="3" fill="#0f766e"/>
+<text x="646" y="211" font-size="10" fill="#475569">117/127 (92.1% animal)</text>
+<text x="646" y="228" font-size="10.8" font-weight="600" fill="#1e293b">Pocillopora His flanks</text>
+<rect x="646" y="234" width="268" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="646" y="234" width="268.0" height="14" rx="3" fill="#059669"/>
+<text x="646" y="261" font-size="10" fill="#475569">225/225 (100% Metazoa)</text>
+<text x="646" y="278" font-size="10.8" font-weight="600" fill="#1e293b">Corticium His flanks</text>
+<rect x="646" y="284" width="268" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="646" y="284" width="249.3" height="14" rx="3" fill="#0d9488"/>
+<text x="646" y="311" font-size="10" fill="#475569">147/158 (93.0% Metazoa)</text>
+<text x="646" y="328" font-size="10.8" font-weight="600" fill="#1e293b">Eunicea clavigera hap1</text>
+<rect x="646" y="334" width="268" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="646" y="334" width="246.4" height="14" rx="3" fill="#0284c7"/>
+<text x="646" y="361" font-size="10" fill="#475569">80/87 (92.0% Metazoa!)</text>
+<text x="646" y="378" font-size="10.8" font-weight="600" fill="#1e293b">Leucosolenia HisHF..HolP</text>
+<rect x="646" y="384" width="268" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="646" y="384" width="253.1" height="14" rx="3" fill="#0d9488"/>
+<text x="646" y="411" font-size="10" fill="#475569">34/36 (94.4% Metazoa)</text>
+<text x="646" y="428" font-size="10.8" font-weight="600" fill="#1e293b">Leucosolenia HisG/HisIE-D</text>
+<rect x="646" y="434" width="268" height="14" rx="3" fill="#e2e8f0"/>
+<text x="646" y="461" font-size="10" fill="#475569">0/16 Metazoa (metagenome)</text>
+<text x="646" y="478" font-size="10.8" font-weight="600" fill="#1e293b">Geodia barretti His flanks</text>
+<rect x="646" y="484" width="268" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="646" y="484" width="25.8" height="14" rx="3" fill="#dc2626"/>
+<text x="646" y="511" font-size="10" fill="#475569">10/104 Metazoa (57 Bact!)</text>
+<rect x="646" y="534" width="282" height="110" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1"/>
+<text x="656" y="553" font-size="11" font-weight="700" fill="#92400e">Chromosomal Linkage &amp; Dinoflagellate Contrast</text>
+<text x="656" y="571" font-size="10" fill="#78350f">• Pocillopora: HisG &amp; HisIE-D linked 570 kb apart</text>
+<text x="656" y="586" font-size="10" fill="#78350f">  on NC_089323.1; Oscarella HisHF &amp; HisB 225 kb apart.</text>
+<text x="656" y="604" font-size="10" fill="#78350f">• Symbiont Cladocopium carries 41 exons in HisIE-D,</text>
+<text x="656" y="619" font-size="10" fill="#78350f">  65 in HisA, 32 in HisHF vs coral 9 / 9 / 3 exons.</text>
+<text x="656" y="634" font-size="10" fill="#78350f">• Plakortis sp. GHC: 0/7 His loci with 8/8 Ord intact.</text>
+</svg>
+                <figcaption class="figure-caption">
+                    <strong>Figure 1 | Pathway completeness, exon structure, and 50-kb animal-flank classification across representative assemblies.</strong> Homoscleromorph sponges, calcareous sponges, robust stony corals, complex corals (<em>Siderastrea</em>, <em>Duncanopsammia</em>), black corals, corallimorphs, and zoanthids encode multi-exon metazoan-flanked enzymes. Flagged <em>Geodia barretti</em> hits are 1&ndash;2 exon bacterial sequences, while flagged <em>Eunicea clavigera</em> nests with black corals rather than octocorals.
+                </figcaption>
+            </figure>
+
+            <h3>Host Neighborhoods and Chromosomal Linkage</h3>
+            <p>
+                Each reconstructed histidine locus sits inside a 50-kb genomic neighborhood. Flanking proteins were searched with <code>SQUINT</code> against 2.40 million curated metazoan, holozoan, fungal, dinoflagellate, and bacterial proteins. Across the 16 focal sponge and cnidarian genomes, 97 of 111 histidine loci (87.4%) border metazoan genes. Ordinary control genes score virtually the same at 117 of 127 (92.1%). Chromosome assemblies even reveal physical linkage between pathway steps. <em>Pocillopora verrucosa</em> encodes <code>HisG</code> and <code>HisIE-HisD</code> 570 kb apart on chromosome <code>NC_089323.1</code>. Sponge <em>Oscarella lobularis</em> places <code>HisHF</code> and <code>HisB</code> 225 kb apart on <code>NC_089184.1</code>.
+            </p>
+            <p>
+                Non-animal assemblies look starkly different. Dinoflagellate symbiont <em>Cladocopium goreaui</em> breaks its enzymes into huge exon arrays: 41 exons in <code>HisIE-HisD</code>, 65 in <code>HisA</code>, and 32 in <code>HisHF</code>. Stony corals use just 9, 9, and 3 exons for those same enzymes. Ctenophores, true octocorals, demosponges (<em>Amphimedon</em>, <em>Halichondria</em>, <em>Ephydatia</em>, <em>Terpios</em>), hydrozoans, chordates, and homoscleromorph sponge <em>Plakortis sp. GHC</em> carry zero histidine genes. Yet those negative controls preserve 6 to 8 of the 8 ordinary benchmarks.
+            </p>
+
+            <h3>Why Did Corals Keep 94% of Sponge Introns in Six Enzymes Yet Only 22% in HisIE-HisD?</h3>
+            <p>
+                Shared spliceosomal <code>GT-AG</code> intron positions rule out bacterial horizontal gene transfer. Across six pathway enzymes outside <code>HisIE-HisD</code>, corals keep 17 of 18 (94.4%) introns shared by two sponge classes. That includes 14 of 14 conserved introns in <code>HisG</code> and 3 of 4 in <code>HisC</code>. Ordinary housekeeping genes match that rate at 42 of 42 (100%) across <code>ALAD</code>, <code>DPH5</code>, <code>PSAT</code>, <code>SRM</code>, and <code>UROD</code>. In <em>Pocillopora verrucosa</em>, 29 of 32 non-<code>HisIE-HisD</code> introns (90.6%) align to sponge positions, including 8 of 8 <code>HisA</code> introns shared with <em>Sycon ciliatum</em>.
+            </p>
+
+            <figure class="figure-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+<rect width="960" height="540" fill="#ffffff" rx="8"/>
+<text x="20" y="28" font-size="16" font-weight="700" fill="#0f172a">Figure 2. Shared GT-AG Intron Conservation and the HisIE-HisD Intron-Loss Sweep</text>
+<text x="20" y="47" font-size="11.5" fill="#475569">MSA-projected spliceosomal introns show 94.4% sponge-coral conservation in 6 His genes (and 100% in 7 Ord genes) vs 22.2% in HisIE-HisD.</text>
+<rect x="20" y="64" width="445" height="232" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="84" font-size="12" font-weight="700" fill="#0f172a">A. Sponge-Shared Introns (2+ sponges) Retained in Corals</text>
+<text x="34" y="115" font-size="10.5" font-weight="600" fill="#1e293b">HisG (pathway)</text>
+<rect x="178" y="104" width="205" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="178" y="104" width="205.0" height="14" rx="3" fill="#0d9488"/>
+<text x="390" y="115" font-size="10.5" font-weight="700" fill="#0d9488">14/14 (100%)</text>
+<text x="34" y="138" font-size="10.5" font-weight="600" fill="#1e293b">HisC (pathway)</text>
+<rect x="178" y="127" width="205" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="178" y="127" width="153.8" height="14" rx="3" fill="#0d9488"/>
+<text x="390" y="138" font-size="10.5" font-weight="700" fill="#0d9488">3/4 (75%)</text>
+<text x="34" y="161" font-size="10.5" font-weight="600" fill="#1e293b">HisIE-HisD (sweep!)</text>
+<rect x="178" y="150" width="205" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="178" y="150" width="45.6" height="14" rx="3" fill="#dc2626"/>
+<text x="390" y="161" font-size="10.5" font-weight="700" fill="#dc2626">4/18 (22%)</text>
+<text x="34" y="184" font-size="10.5" font-weight="600" fill="#1e293b">ALAD (housekeeping)</text>
+<rect x="178" y="173" width="205" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="178" y="173" width="205.0" height="14" rx="3" fill="#64748b"/>
+<text x="390" y="184" font-size="10.5" font-weight="700" fill="#64748b">10/10 (100%)</text>
+<text x="34" y="207" font-size="10.5" font-weight="600" fill="#1e293b">DPH5 (housekeeping)</text>
+<rect x="178" y="196" width="205" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="178" y="196" width="205.0" height="14" rx="3" fill="#64748b"/>
+<text x="390" y="207" font-size="10.5" font-weight="700" fill="#64748b">5/5 (100%)</text>
+<text x="34" y="230" font-size="10.5" font-weight="600" fill="#1e293b">PSAT (housekeeping)</text>
+<rect x="178" y="219" width="205" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="178" y="219" width="205.0" height="14" rx="3" fill="#64748b"/>
+<text x="390" y="230" font-size="10.5" font-weight="700" fill="#64748b">11/11 (100%)</text>
+<text x="34" y="253" font-size="10.5" font-weight="600" fill="#1e293b">SRM (housekeeping)</text>
+<rect x="178" y="242" width="205" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="178" y="242" width="205.0" height="14" rx="3" fill="#64748b"/>
+<text x="390" y="253" font-size="10.5" font-weight="700" fill="#64748b">6/6 (100%)</text>
+<text x="34" y="276" font-size="10.5" font-weight="600" fill="#1e293b">UROD (housekeeping)</text>
+<rect x="178" y="265" width="205" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="178" y="265" width="205.0" height="14" rx="3" fill="#64748b"/>
+<text x="390" y="276" font-size="10.5" font-weight="700" fill="#64748b">10/10 (100%)</text>
+<rect x="480" y="64" width="460" height="232" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="494" y="84" font-size="12" font-weight="700" fill="#0f172a">B. Pocillopora Introns Matching Sponge Ortholog Union</text>
+<text x="494" y="115" font-size="10.5" font-weight="600" fill="#1e293b">HisG</text>
+<rect x="622" y="104" width="150" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="622" y="104" width="140.0" height="14" rx="3" fill="#0d9488"/>
+<text x="779" y="115" font-size="10" font-weight="700" fill="#0d9488">93.3% match</text>
+<text x="494" y="138" font-size="10.5" font-weight="600" fill="#1e293b">HisA (vs Sycon)</text>
+<rect x="622" y="127" width="150" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="622" y="127" width="150.0" height="14" rx="3" fill="#0d9488"/>
+<text x="779" y="138" font-size="10" font-weight="700" fill="#0d9488">100% match</text>
+<text x="494" y="161" font-size="10.5" font-weight="600" fill="#1e293b">HisHF</text>
+<rect x="622" y="150" width="150" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="622" y="150" width="75.0" height="14" rx="3" fill="#0d9488"/>
+<text x="779" y="161" font-size="10" font-weight="700" fill="#0d9488">50.0% match</text>
+<text x="494" y="184" font-size="10.5" font-weight="600" fill="#1e293b">HisB</text>
+<rect x="622" y="173" width="150" height="14" rx="3" fill="#e2e8f0"/>
+<text x="779" y="184" font-size="10" font-weight="700" fill="#94a3b8">0/0 (intronless in both)</text>
+<text x="494" y="207" font-size="10.5" font-weight="600" fill="#1e293b">HisC</text>
+<rect x="622" y="196" width="150" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="622" y="196" width="120.0" height="14" rx="3" fill="#0d9488"/>
+<text x="779" y="207" font-size="10" font-weight="700" fill="#0d9488">80.0% match</text>
+<text x="494" y="230" font-size="10.5" font-weight="600" fill="#1e293b">HolPase</text>
+<rect x="622" y="219" width="150" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="622" y="219" width="150.0" height="14" rx="3" fill="#0d9488"/>
+<text x="779" y="230" font-size="10" font-weight="700" fill="#0d9488">100% match</text>
+<text x="494" y="253" font-size="10.5" font-weight="600" fill="#1e293b">Non-HisIE Subtotal</text>
+<rect x="622" y="242" width="150" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="622" y="242" width="135.9" height="14" rx="3" fill="#059669"/>
+<text x="779" y="253" font-size="10" font-weight="700" fill="#059669">90.6% retained</text>
+<text x="494" y="276" font-size="10.5" font-weight="600" fill="#1e293b">HisIE-HisD</text>
+<rect x="622" y="265" width="150" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="622" y="265" width="93.8" height="14" rx="3" fill="#d97706"/>
+<text x="779" y="276" font-size="10" font-weight="700" fill="#d97706">5/8 match (18 lost in coral stem)</text>
+<rect x="20" y="310" width="920" height="214" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="34" y="332" font-size="12.5" font-weight="700" fill="#0f172a">C. HisIE-HisD Architecture (2,619 nt CDS): Sponge Dense Introns vs Cnidarian Purge &amp; GARD Boundary</text>
+<rect x="248" y="348" width="195.8" height="24" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+<text x="345.9" y="364" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">HisIE (N-term, 1..761 nt)</text>
+<rect x="443.8" y="348" width="478.2" height="24" rx="4" fill="#ccfbf1" stroke="#0d9488"/>
+<text x="682.9" y="364" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">HisD Domain (Histidinol Dehydrogenase, 762..2,619 nt)</text>
+<line x1="443.8" y1="344" x2="443.8" y2="480" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+<rect x="313.8" y="482" width="320" height="34" rx="4" fill="#fef2f2" stroke="#dc2626"/>
+<text x="473.8" y="496" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">GARD Breakpoint 1: nt 761 (delta_AICc = +475.90)</text>
+<text x="473.8" y="509" text-anchor="middle" font-size="9.5" fill="#b91c1c">KH p = 0.003 (L) / 0.000 (R); both halves Metazoan</text>
+<text x="34" y="398" font-size="10.2" font-weight="600" fill="#1e293b">Sycon ciliatum (32 introns)</text>
+<line x1="248" y1="394" x2="922" y2="394" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="257.2" y1="388" x2="257.2" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="287.1" y1="388" x2="287.1" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="305.4" y1="388" x2="305.4" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="323.1" y1="388" x2="323.1" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="330.7" y1="388" x2="330.7" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="341.4" y1="388" x2="341.4" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="355.2" y1="388" x2="355.2" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="375.9" y1="388" x2="375.9" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="402.7" y1="388" x2="402.7" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="415.0" y1="388" x2="415.0" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="428.8" y1="388" x2="428.8" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="438.7" y1="388" x2="438.7" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="449.4" y1="388" x2="449.4" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="474.7" y1="388" x2="474.7" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="490.0" y1="388" x2="490.0" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="503.0" y1="388" x2="503.0" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="529.1" y1="388" x2="529.1" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="544.4" y1="388" x2="544.4" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="584.2" y1="388" x2="584.2" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="611.0" y1="388" x2="611.0" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="640.1" y1="388" x2="640.1" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="662.4" y1="388" x2="662.4" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="679.2" y1="388" x2="679.2" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="699.1" y1="388" x2="699.1" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="726.7" y1="388" x2="726.7" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="737.4" y1="388" x2="737.4" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="755.8" y1="388" x2="755.8" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="770.4" y1="388" x2="770.4" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="791.0" y1="388" x2="791.0" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="816.3" y1="388" x2="816.3" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="844.6" y1="388" x2="844.6" y2="400" stroke="#0284c7" stroke-width="2"/>
+<line x1="860.7" y1="388" x2="860.7" y2="400" stroke="#0284c7" stroke-width="2"/>
+<text x="34" y="422" font-size="10.2" font-weight="600" fill="#1e293b">Corticium candelabrum (28 introns)</text>
+<line x1="248" y1="418" x2="922" y2="418" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="262.6" y1="412" x2="262.6" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="294.8" y1="412" x2="294.8" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="312.4" y1="412" x2="312.4" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="337.7" y1="412" x2="337.7" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="346.9" y1="412" x2="346.9" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="360.7" y1="412" x2="360.7" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="373.8" y1="412" x2="373.8" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="395.2" y1="412" x2="395.2" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="420.5" y1="412" x2="420.5" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="432.8" y1="412" x2="432.8" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="446.6" y1="412" x2="446.6" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="456.6" y1="412" x2="456.6" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="467.3" y1="412" x2="467.3" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="492.6" y1="412" x2="492.6" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="507.9" y1="412" x2="507.9" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="547.0" y1="412" x2="547.0" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="560.1" y1="412" x2="560.1" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="581.5" y1="412" x2="581.5" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="639.8" y1="412" x2="639.8" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="663.6" y1="412" x2="663.6" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="681.2" y1="412" x2="681.2" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="701.2" y1="412" x2="701.2" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="739.5" y1="412" x2="739.5" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="772.5" y1="412" x2="772.5" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="793.2" y1="412" x2="793.2" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="818.5" y1="412" x2="818.5" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="846.9" y1="412" x2="846.9" y2="424" stroke="#0d9488" stroke-width="2"/>
+<line x1="863.0" y1="412" x2="863.0" y2="424" stroke="#0d9488" stroke-width="2"/>
+<text x="34" y="446" font-size="10.2" font-weight="600" fill="#1e293b">Oscarella lobularis (26 introns)</text>
+<line x1="248" y1="442" x2="922" y2="442" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="260.2" y1="436" x2="260.2" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="292.4" y1="436" x2="292.4" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="310.0" y1="436" x2="310.0" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="332.2" y1="436" x2="332.2" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="341.3" y1="436" x2="341.3" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="355.1" y1="436" x2="355.1" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="368.1" y1="436" x2="368.1" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="388.8" y1="436" x2="388.8" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="414.0" y1="436" x2="414.0" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="426.3" y1="436" x2="426.3" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="440.0" y1="436" x2="440.0" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="450.0" y1="436" x2="450.0" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="460.7" y1="436" x2="460.7" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="485.9" y1="436" x2="485.9" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="501.2" y1="436" x2="501.2" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="540.2" y1="436" x2="540.2" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="554.0" y1="436" x2="554.0" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="577.7" y1="436" x2="577.7" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="637.4" y1="436" x2="637.4" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="661.1" y1="436" x2="661.1" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="678.7" y1="436" x2="678.7" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="736.9" y1="436" x2="736.9" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="769.8" y1="436" x2="769.8" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="790.4" y1="436" x2="790.4" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="844.0" y1="436" x2="844.0" y2="448" stroke="#0d9488" stroke-width="2"/>
+<line x1="860.8" y1="436" x2="860.8" y2="448" stroke="#0d9488" stroke-width="2"/>
+<text x="34" y="470" font-size="10.2" font-weight="600" fill="#1e293b">Pocillopora verrucosa (8 introns)</text>
+<line x1="248" y1="466" x2="922" y2="466" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="419.6" y1="460" x2="419.6" y2="472" stroke="#d97706" stroke-width="2"/>
+<line x1="455.9" y1="460" x2="455.9" y2="472" stroke="#d97706" stroke-width="2"/>
+<line x1="539.4" y1="460" x2="539.4" y2="472" stroke="#d97706" stroke-width="2"/>
+<line x1="680.1" y1="460" x2="680.1" y2="472" stroke="#d97706" stroke-width="2"/>
+<line x1="728.0" y1="460" x2="728.0" y2="472" stroke="#d97706" stroke-width="2"/>
+<line x1="772.1" y1="460" x2="772.1" y2="472" stroke="#d97706" stroke-width="2"/>
+<line x1="806.1" y1="460" x2="806.1" y2="472" stroke="#d97706" stroke-width="2"/>
+<line x1="845.5" y1="460" x2="845.5" y2="472" stroke="#d97706" stroke-width="2"/>
+</svg>
+                <figcaption class="figure-caption">
+                    <strong>Figure 2 | Conserved spliceosomal intron retention and the <code>HisIE-HisD</code> intron purge.</strong> Top panels compare sponge-shared intron retention across pathway and ordinary genes. Bottom panel aligns sponge dense introns against <em>Pocillopora</em> (8 introns) and the primary <code>GARD</code> breakpoint at nucleotide 761 (<code>delta_AICc = +475.90</code>) separating the <code>HisIE</code> and <code>HisD</code> catalytic modules.
+                </figcaption>
+            </figure>
+
+            <p>
+                In contrast, <code>HisIE-HisD</code> experienced an early cnidarian intron-loss sweep. Sponges carry 26 to 32 introns across <code>HisIE-HisD</code>, with 18 shared across sponge classes. Stony corals carry only 8 introns and keep just 4 of those 18 (22.2%) shared sponge boundaries. Five <em>Pocillopora</em> splice sites still match sponge positions across both protein domains, proving vertical ancestry rather than replacement.
+            </p>
+
+            <h2>3. Module 2: BUSHWHACKER and GARD Solve Two Genome Traps</h2>
+            <p>
+                <code>BUSHWHACKER</code> protein phylogenies cover all 7 enzymes, concatenated alignments (<code>concat7</code>, 44 taxa, 2,746 residues; <code>concat4_noGHF</code>, 1,565 residues), and four nuclear controls (<code>ALAD</code>, <code>DHPS</code>, <code>PSAT</code>, <code>UROD</code>). Every tree groups sponges and cnidarians into one metazoan clade (<code>1.000 MDL</code> support). Metazoans branch sister to choanoflagellates and outside fungi, filastereans, ichthyosporeans, and dinoflagellates. Recombination testing with <code>hyphy3 gard</code> detects a sharp domain shift at nucleotide 761 of <code>HisIE-HisD</code> (<code>delta_AICc = +475.90</code>, Kishino-Hasegawa <code>p = 0.003</code> left / <code>0.000</code> right). Separate trees for <code>HisIE_Nterm</code> (264 aa) and <code>HisD_Cterm</code> (483 aa) both retain metazoan coral-sponge grouping without bacterial ancestry.
+            </p>
+
+            <figure class="figure-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+<rect width="960" height="560" fill="#ffffff" rx="8"/>
+<text x="20" y="28" font-size="16" font-weight="700" fill="#0f172a">Figure 3. BUSHWHACKER Multi-Kingdom Phylogeny and Forensic Taxon Resolution</text>
+<text x="20" y="47" font-size="11.5" fill="#475569">44-taxon concat7 phylogeny (2,746 aa) vs nuclear ALAD confirms vertical metazoan inheritance and resolves flagged artifacts.</text>
+<rect x="20" y="64" width="570" height="476" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="86" font-size="11.8" font-weight="700" fill="#0f172a">A. BUSHWHACKER concat7 Cladogram (MDL Support = 1.000 at all labeled nodes)</text>
+<path d="M36,304 L56,304 M56,193 L56,414" stroke="#334155" stroke-width="2" fill="none"/>
+<path d="M56,193 L92,193 M92,124 L92,262" stroke="#0d9488" stroke-width="2.5" fill="none"/>
+<path d="M56,296 L142,296" stroke="#64748b" stroke-width="2" fill="none"/>
+<path d="M56,414 L92,414 M92,324 L92,466" stroke="#475569" stroke-width="2" fill="none"/>
+<line x1="92" y1="124" x2="146" y2="124" stroke="#0d9488" stroke-width="2"/>
+<circle cx="146" cy="124" r="3.2" fill="#0d9488"/>
+<text x="154" y="127.5" font-size="9.8" font-weight="700" fill="#0d9488">Corals: Pocillopora, Stylophora, Orbicella, Oculina, Astrangia (Robust)</text>
+<line x1="92" y1="147" x2="146" y2="147" stroke="#0d9488" stroke-width="2"/>
+<circle cx="146" cy="147" r="3.2" fill="#0d9488"/>
+<text x="154" y="150.5" font-size="9.8" font-weight="700" fill="#0d9488">Corals: Siderastrea, Stephanocoenia, Duncanopsammia + Rhodactis</text>
+<line x1="92" y1="170" x2="146" y2="170" stroke="#0284c7" stroke-width="2"/>
+<circle cx="146" cy="170" r="3.2" fill="#0284c7"/>
+<text x="154" y="173.5" font-size="9.8" font-weight="700" fill="#0284c7">Black Corals: Antipathes + Plumapathes + Eunicea_clavigera [1.000]</text>
+<line x1="92" y1="193" x2="146" y2="193" stroke="#0d9488" stroke-width="2"/>
+<circle cx="146" cy="193" r="3.2" fill="#0d9488"/>
+<text x="154" y="196.5" font-size="9.8" font-weight="700" fill="#0d9488">Anemone &amp; Zoanthids: Actinernus + Palythoa + Umimayanthus [1.000]</text>
+<line x1="92" y1="216" x2="146" y2="216" stroke="#0d9488" stroke-width="2"/>
+<circle cx="146" cy="216" r="3.2" fill="#0d9488"/>
+<text x="154" y="219.5" font-size="9.8" font-weight="700" fill="#0d9488">Medusozoa: Nausithoe (Scyphozoa) + Calvadosia (Staurozoa) [1.000]</text>
+<line x1="92" y1="239" x2="146" y2="239" stroke="#059669" stroke-width="2"/>
+<circle cx="146" cy="239" r="3.2" fill="#059669"/>
+<text x="154" y="242.5" font-size="9.8" font-weight="700" fill="#059669">Calcareous Sponges: Sycon ciliatum + Leucosolenia botryoides [1.000]</text>
+<line x1="92" y1="262" x2="146" y2="262" stroke="#059669" stroke-width="2"/>
+<circle cx="146" cy="262" r="3.2" fill="#059669"/>
+<text x="154" y="265.5" font-size="9.8" font-weight="700" fill="#059669">Homoscleromorph Sponges: Corticium + Oscarella [1.000]</text>
+<line x1="56" y1="296" x2="146" y2="296" stroke="#64748b" stroke-width="2"/>
+<circle cx="146" cy="296" r="3.2" fill="#64748b"/>
+<text x="154" y="299.5" font-size="9.8" font-weight="500" fill="#64748b">Choanoflagellates: Monosiga brevicollis + Diaphanoeca grandis [1.000]</text>
+<line x1="92" y1="324" x2="146" y2="324" stroke="#64748b" stroke-width="2"/>
+<circle cx="146" cy="324" r="3.2" fill="#64748b"/>
+<text x="154" y="327.5" font-size="9.8" font-weight="500" fill="#64748b">Filasterea: Capsaspora owczarzaki + Parvularia atlantis [1.000]</text>
+<line x1="92" y1="348" x2="146" y2="348" stroke="#64748b" stroke-width="2"/>
+<circle cx="146" cy="348" r="3.2" fill="#64748b"/>
+<text x="154" y="351.5" font-size="9.8" font-weight="500" fill="#64748b">Ichthyosporea: Amoebidium + Sphaeroforma + Creolimax [1.000]</text>
+<line x1="92" y1="372" x2="146" y2="372" stroke="#64748b" stroke-width="2"/>
+<circle cx="146" cy="372" r="3.2" fill="#64748b"/>
+<text x="154" y="375.5" font-size="9.8" font-weight="500" fill="#64748b">Corallochytrea &amp; Syssomonas (Unicellular Holozoa)</text>
+<line x1="92" y1="400" x2="146" y2="400" stroke="#d97706" stroke-width="2"/>
+<circle cx="146" cy="400" r="3.2" fill="#d97706"/>
+<text x="154" y="403.5" font-size="9.8" font-weight="500" fill="#d97706">Dinoflagellate Symbiont: Cladocopium goreaui (outgroup to Metazoa)</text>
+<line x1="92" y1="428" x2="146" y2="428" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="146" cy="428" r="3.2" fill="#7c3aed"/>
+<text x="154" y="431.5" font-size="9.8" font-weight="500" fill="#7c3aed">Fungi + Nucleariida: Batrachochytrium, Rhizophagus, Fusarium</text>
+<line x1="92" y1="466" x2="146" y2="466" stroke="#dc2626" stroke-width="2"/>
+<circle cx="146" cy="466" r="3.2" fill="#dc2626"/>
+<text x="154" y="469.5" font-size="9.8" font-weight="700" fill="#dc2626">Bacteria + Cobiont: Escherichia coli + Geodia_barretti_bact [1.000!]</text>
+<rect x="64" y="183" width="38" height="15" rx="3" fill="#0d9488"/>
+<text x="83" y="194" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">1.000</text>
+<rect x="102" y="458" width="38" height="15" rx="3" fill="#dc2626"/>
+<text x="121" y="469" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">1.000</text>
+<rect x="138" y="106" width="442" height="170" rx="6" fill="none" stroke="#0d9488" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="444" y="98" width="128" height="15" rx="3" fill="#0d9488"/>
+<text x="508" y="109" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffffff">METAZOA MONOPHYLY</text>
+<rect x="600" y="64" width="340" height="152" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="614" y="86" font-size="11.8" font-weight="700" fill="#1e40af">1. Eunicea clavigera = Mislabeled Antipatharia</text>
+<text x="614" y="106" font-size="10.2" fill="#1e293b">• Flagged NCBI haplotypes GCA_976234745.1 &amp; 37775.1</text>
+<text x="614" y="123" font-size="10.2" fill="#1e293b">  carry 7/7 multi-exon animal-flanked His genes (80/87).</text>
+<text x="614" y="140" font-size="10.2" fill="#1e293b">• BUSHWHACKER nests E. clavigera 1.000 MDL inside</text>
+<text x="614" y="157" font-size="10.2" fill="#1e293b">  Antipatharia (Antipathes / Plumapathes) across concat7,</text>
+<text x="614" y="174" font-size="10.2" fill="#1e293b">  all 7 individual His trees, AND host housekeeping ALAD.</text>
+<text x="614" y="191" font-size="10.2" fill="#1e293b">• True Octocorallia (E. knighti, E. succinea, Xenia) = 0/7.</text>
+<rect x="600" y="228" width="340" height="148" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="614" y="250" font-size="11.8" font-weight="700" fill="#991b1b">2. Geodia barretti = Prokaryotic Cobiont</text>
+<text x="614" y="270" font-size="10.2" fill="#1e293b">• GCA_030341885.1 yields 1-2 exon hits in HisA, HisHF,</text>
+<text x="614" y="287" font-size="10.2" fill="#1e293b">  HisB, HisC &amp; HisIE-D, with 0/6 animal flanks (57</text>
+<text x="614" y="304" font-size="10.2" fill="#1e293b">  Swiss-Prot Bacteria flanks vs 7/8 animal Ord controls).</text>
+<text x="614" y="321" font-size="10.2" fill="#1e293b">• Nests 1.000 MDL with Escherichia coli in concat7 &amp; HisC.</text>
+<text x="614" y="338" font-size="10.2" fill="#1e293b">• Confirms microbiome binning artifact, not sponge gene.</text>
+<rect x="600" y="388" width="340" height="152" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+<text x="614" y="410" font-size="11.8" font-weight="700" fill="#166534">3. HisIE-HisD GARD Breakpoint vs Verticality</text>
+<text x="614" y="430" font-size="10.2" fill="#1e293b">• GARD identifies nt 761 domain split (delta_AICc=475.90,</text>
+<text x="614" y="447" font-size="10.2" fill="#1e293b">  KH p=0.003/0.000) plus 4 internal HisD breakpoints.</text>
+<text x="614" y="464" font-size="10.2" fill="#1e293b">• Splitting MSA into HisIE_Nterm (264 aa) &amp; HisD_Cterm</text>
+<text x="614" y="481" font-size="10.2" fill="#1e293b">  (483 aa) preserves Metazoan/Anthozoan monophyly in</text>
+<text x="614" y="498" font-size="10.2" fill="#1e293b">  BOTH halves — ruling out late bacterial HGT and pinning</text>
+<text x="614" y="515" font-size="10.2" fill="#1e293b">  cnidarian-stem intron purge + domain rate divergence.</text>
+</svg>
+                <figcaption class="figure-caption">
+                    <strong>Figure 3 | Multi-kingdom <code>BUSHWHACKER</code> phylogeny and forensic resolution of flagged assemblies.</strong> Both <em>Eunicea clavigera</em> haplotypes clade inside Antipatharia across pathway and nuclear housekeeping loci (<code>1.000 MDL</code>), whereas <em>Geodia barretti</em> hits represent genuine bacterial cobionts clustering with <em>Escherichia coli</em>.
+                </figcaption>
+            </figure>
+
+            <div class="hypothesis-card">
+                <h4>Mystery 1 Solved: Flagged Octocoral <em>Eunicea clavigera</em> Is a Mislabeled Black Coral</h4>
+                <p>
+                    Public assemblies <code>GCA_976234745.1</code> and <code>GCA_976237775.1</code> are labeled as the octocoral <em>Eunicea clavigera</em>. True octocorals (<em>E. knighti</em>, <em>E. succinea</em>, <em>Dendronephthya</em>, <em>Xenia</em>) have zero histidine enzymes, yet these two assemblies carry all 7. Flanking searches show 80 of 87 neighboring proteins are genuine animal genes. Both all 7 histidine enzymes and host nuclear <code>ALAD</code> place these haplotypes inside Antipatharia with black corals <em>Antipathes</em> and <em>Plumapathes</em> at <code>1.000 MDL</code> support. The two haplotypes differ by only 0.0017 substitutions per site in <code>ALAD</code> and sit far from true <em>Eunicea</em> octocorals. Those records are misidentified black coral assemblies, not microbiome contamination.
+                </p>
+            </div>
+            <div class="hypothesis-card" style="border-left-color: #b91c1c;">
+                <h4>Mystery 2 Solved: <em>Geodia barretti</em> Hits Are Bacterial Cobionts; <em>Leucosolenia</em> Splits Metagenomic Contigs</h4>
+                <p>
+                    Demosponge <em>Geodia barretti</em> (<code>GCA_030341885.1</code>) yields 1&ndash;2 exon hits in <code>HisG</code> through <code>HisC</code>. Zero of those six loci carry animal-majority neighbors, accumulating 57 Swiss-Prot bacterial flanks while host control loci show 7/8 animal flanks. Both <code>concat7</code> and <code>HisC</code> nest the <em>Geodia</em> sequences inside bacteria alongside <em>Escherichia coli</em> (<code>1.000 MDL</code>). Meanwhile, calcareous sponge metagenome <em>Leucosolenia botryoides</em> (<code>ERZ26858995</code>) encodes true <em>Sycon</em>-sister animal contigs for <code>HisHF</code> (11/12 animal flanks), <code>HisB</code> (5/5), <code>HisC</code> (9/9), and <code>HolPase</code> (9/10). Its reconstructed <code>HisG</code> and <code>HisIE-HisD</code> contigs carry bacterial and holozoan neighbors (0/16 Metazoa) and cluster near <em>Pigoraptor</em>.
+                </p>
+            </div>
+
+            <h2>4. Module 3: HyPhy 3 Wave-2 Selection &amp; Wet-Lab Expression Triage</h2>
+            <p>
+                Strong purifying selection preserves all seven pathway enzymes across sponges, cnidarians, and unicellular holozoans. Using <code>HyPhy 3</code> Wave-2 (<code>FEL</code>, <code>MEME</code>, <code>BUSTED</code>, <code>PRIME</code>, <code>RELAX</code>, and <code>WALRUS</code>), 2,207 of 2,901 codons (76.1%) show significant purifying selection (<code>FEL p &le; 0.10</code>). Only 8 sites (0.28%) show pervasive diversifying selection. Branch-scaled <code>RELAX</code> tests find no relaxed constraint in sponges relative to corals. Sponges actually exhibit intensified selection in <code>HisHF</code> (<code>K = 2.11</code>, <code>p = 6.55e-8</code>) and <code>HolPase</code> (<code>K = 1.33</code>, <code>p = 0.047</code>). Non-coral cnidarians show relaxed selection on <code>HisC</code> (<code>K = 0.785</code>, <code>p = 0.011</code>), matching gene truncations in <em>Nausithoe</em> and <em>Umimayanthus</em>.
+            </p>
+
+            <figure class="figure-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+<rect width="960" height="620" fill="#ffffff" rx="8"/>
+<text x="20" y="28" font-size="16" font-weight="700" fill="#0f172a">Figure 4. HyPhy 3 Wave-2 Selection Audit and Anthropic Wet-Lab Expression Shortlist</text>
+<text x="20" y="47" font-size="11.5" fill="#475569">76.1% of codons (2,207/2,901) are under purifying selection (FEL p &lt;= 0.10), enabling active-site triage across 26 focal metazoans.</text>
+<rect x="20" y="64" width="920" height="202" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="84" font-size="12" font-weight="700" fill="#0f172a">A. HyPhy 3 Wave-2 Per-Gene Selection Profile (FEL, MEME, PRIME, BUSTED, RELAX Sponges vs Corals)</text>
+<text x="34" y="114" font-size="10.8" font-weight="700" fill="#1e293b">HisG</text>
+<rect x="122" y="102" width="240" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="122" y="102" width="183.3" height="15" rx="3" fill="#0d9488"/>
+<text x="370" y="114" font-size="10" font-weight="700" fill="#0f766e">236/309 (76.4% FEL pur)</text>
+<text x="515" y="114" font-size="10" fill="#334155">div=0 | MEME= 5 | PRIME= 2</text>
+<text x="720" y="114" font-size="10" font-weight="500" fill="#475569">RELAX sponges K=0.92 (p=3.59e-01)</text>
+<text x="34" y="136" font-size="10.8" font-weight="700" fill="#1e293b">HisIE_HisD</text>
+<rect x="122" y="124" width="240" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="122" y="124" width="168.5" height="15" rx="3" fill="#0d9488"/>
+<text x="370" y="136" font-size="10" font-weight="700" fill="#0f766e">613/873 (70.2% FEL pur)</text>
+<text x="515" y="136" font-size="10" fill="#334155">div=6 | MEME=25 | PRIME= 8</text>
+<text x="720" y="136" font-size="10" font-weight="500" fill="#475569">RELAX sponges K=1.06 (p=5.11e-01)</text>
+<text x="34" y="158" font-size="10.8" font-weight="700" fill="#1e293b">HisA</text>
+<rect x="122" y="146" width="240" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="122" y="146" width="184.5" height="15" rx="3" fill="#0d9488"/>
+<text x="370" y="158" font-size="10" font-weight="700" fill="#0f766e">203/264 (76.9% FEL pur)</text>
+<text x="515" y="158" font-size="10" fill="#334155">div=0 | MEME= 7 | PRIME=31</text>
+<text x="720" y="158" font-size="10" font-weight="500" fill="#475569">RELAX sponges K=1.22 (p=5.81e-02)</text>
+<text x="34" y="180" font-size="10.8" font-weight="700" fill="#1e293b">HisHF</text>
+<rect x="122" y="168" width="240" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="122" y="168" width="189.3" height="15" rx="3" fill="#0d9488"/>
+<text x="370" y="180" font-size="10" font-weight="700" fill="#0f766e">459/582 (78.9% FEL pur)</text>
+<text x="515" y="180" font-size="10" fill="#334155">div=0 | MEME= 9 | PRIME=16</text>
+<text x="720" y="180" font-size="10" font-weight="700" fill="#059669">RELAX sponges K=2.11 (p=6.55e-08)</text>
+<text x="34" y="202" font-size="10.8" font-weight="700" fill="#1e293b">HisB</text>
+<rect x="122" y="190" width="240" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="122" y="190" width="207.8" height="15" rx="3" fill="#0d9488"/>
+<text x="370" y="202" font-size="10" font-weight="700" fill="#0f766e">174/201 (86.6% FEL pur)</text>
+<text x="515" y="202" font-size="10" fill="#334155">div=0 | MEME= 1 | PRIME=12</text>
+<text x="720" y="202" font-size="10" font-weight="500" fill="#475569">RELAX sponges K=1.39 (p=1.81e-01)</text>
+<text x="34" y="224" font-size="10.8" font-weight="700" fill="#1e293b">HisC</text>
+<rect x="122" y="212" width="240" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="122" y="212" width="189.5" height="15" rx="3" fill="#0d9488"/>
+<text x="370" y="224" font-size="10" font-weight="700" fill="#0f766e">285/361 (78.9% FEL pur)</text>
+<text x="515" y="224" font-size="10" fill="#334155">div=0 | MEME= 4 | PRIME= 8</text>
+<text x="720" y="224" font-size="10" font-weight="500" fill="#475569">RELAX sponges K=0.95 (p=6.59e-01)</text>
+<text x="34" y="246" font-size="10.8" font-weight="700" fill="#1e293b">HolPase</text>
+<rect x="122" y="234" width="240" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="122" y="234" width="182.9" height="15" rx="3" fill="#0d9488"/>
+<text x="370" y="246" font-size="10" font-weight="700" fill="#0f766e">237/311 (76.2% FEL pur)</text>
+<text x="515" y="246" font-size="10" fill="#334155">div=2 | MEME= 9 | PRIME=28</text>
+<text x="720" y="246" font-size="10" font-weight="700" fill="#059669">RELAX sponges K=1.33 (p=4.75e-02)</text>
+<rect x="20" y="280" width="920" height="322" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="302" font-size="12" font-weight="700" fill="#0f172a">B. Catalytic Motif &amp; Coverage Triage Matrix for Recombinant Expression (Gold Standard vs Skip)</text>
+<text x="346.0" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">HisG</text>
+<text x="408.0" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">HisIE-D</text>
+<text x="470.0" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">HisA</text>
+<text x="532.0" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">HisHF</text>
+<text x="594.0" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">HisB</text>
+<text x="656.0" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">HisC</text>
+<text x="718.0" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">HolP</text>
+<text x="845" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Recommendation</text>
+<text x="34" y="348" font-size="10.3" font-weight="600" fill="#1e293b">Pocillopora verrucosa (Robust coral)</text>
+<rect x="317" y="334" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="346.0" y="347" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">100%</text>
+<rect x="379" y="334" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="408.0" y="347" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">100%</text>
+<rect x="441" y="334" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="470.0" y="347" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">99%</text>
+<rect x="503" y="334" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="532.0" y="347" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">89%</text>
+<rect x="565" y="334" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="594.0" y="347" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">99%</text>
+<rect x="627" y="334" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="656.0" y="347" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">96%</text>
+<rect x="689" y="334" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="718.0" y="347" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">99%</text>
+<rect x="765" y="334" width="160" height="19" rx="3" fill="#059669"/>
+<text x="845" y="347" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">TIER 1 GOLD</text>
+<text x="34" y="371" font-size="10.3" font-weight="600" fill="#1e293b">Siderastrea siderea (Complex coral)</text>
+<rect x="317" y="357" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="346.0" y="370" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">91%</text>
+<rect x="379" y="357" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="408.0" y="370" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">93%</text>
+<rect x="441" y="357" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="470.0" y="370" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">95%</text>
+<rect x="503" y="357" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="532.0" y="370" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">89%</text>
+<rect x="565" y="357" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="594.0" y="370" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">99%</text>
+<rect x="627" y="357" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="656.0" y="370" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">93%</text>
+<rect x="689" y="357" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="718.0" y="370" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">100%</text>
+<rect x="765" y="357" width="160" height="19" rx="3" fill="#059669"/>
+<text x="845" y="370" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">TIER 1 GOLD</text>
+<text x="34" y="394" font-size="10.3" font-weight="600" fill="#1e293b">Plumapathes sp. (Black coral)</text>
+<rect x="317" y="380" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="346.0" y="393" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">86%</text>
+<rect x="379" y="380" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="408.0" y="393" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">99%</text>
+<rect x="441" y="380" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="470.0" y="393" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">95%</text>
+<rect x="503" y="380" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="532.0" y="393" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">89%</text>
+<rect x="565" y="380" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="594.0" y="393" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">100%</text>
+<rect x="627" y="380" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="656.0" y="393" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">95%</text>
+<rect x="689" y="380" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="718.0" y="393" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">94%</text>
+<rect x="765" y="380" width="160" height="19" rx="3" fill="#059669"/>
+<text x="845" y="393" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">TIER 1 GOLD</text>
+<text x="34" y="417" font-size="10.3" font-weight="600" fill="#1e293b">Sycon ciliatum (Calcarea sponge #1)</text>
+<rect x="317" y="403" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="346.0" y="416" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">96%</text>
+<rect x="379" y="403" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="408.0" y="416" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">82%</text>
+<rect x="441" y="403" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="470.0" y="416" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">97%</text>
+<rect x="503" y="403" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="532.0" y="416" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">83%</text>
+<rect x="565" y="403" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="594.0" y="416" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">95%</text>
+<rect x="627" y="403" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="656.0" y="416" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">93%</text>
+<rect x="689" y="403" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="718.0" y="416" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">81%</text>
+<rect x="765" y="403" width="160" height="19" rx="3" fill="#0284c7"/>
+<text x="845" y="416" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">TIER 2 SPONGE</text>
+<text x="34" y="440" font-size="10.3" font-weight="600" fill="#1e293b">Corticium candelabrum (HisC Arg2-&gt;Q)</text>
+<rect x="317" y="426" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="346.0" y="439" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">96%</text>
+<rect x="379" y="426" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="408.0" y="439" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">83%</text>
+<rect x="441" y="426" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="470.0" y="439" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">99%</text>
+<rect x="503" y="426" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="532.0" y="439" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">85%</text>
+<rect x="565" y="426" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="594.0" y="439" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">96%</text>
+<rect x="627" y="426" width="58" height="19" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text x="656.0" y="439" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">94%!</text>
+<rect x="689" y="426" width="58" height="19" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="718.0" y="439" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">76%?</text>
+<rect x="765" y="426" width="160" height="19" rx="3" fill="#d97706"/>
+<text x="845" y="439" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">CAVEAT</text>
+<text x="34" y="463" font-size="10.3" font-weight="600" fill="#1e293b">Oscarella lobularis (HisC N-trunc/Arg2-&gt;S)</text>
+<rect x="317" y="449" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="346.0" y="462" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">97%</text>
+<rect x="379" y="449" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="408.0" y="462" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">82%</text>
+<rect x="441" y="449" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="470.0" y="462" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">95%</text>
+<rect x="503" y="449" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="532.0" y="462" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">84%</text>
+<rect x="565" y="449" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="594.0" y="462" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">94%</text>
+<rect x="627" y="449" width="58" height="19" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="656.0" y="462" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">65%?</text>
+<rect x="689" y="449" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="718.0" y="462" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">84%</text>
+<rect x="765" y="449" width="160" height="19" rx="3" fill="#d97706"/>
+<text x="845" y="462" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">CAVEAT</text>
+<text x="34" y="486" font-size="10.3" font-weight="600" fill="#1e293b">Umimayanthus sp. (Missing HisHF)</text>
+<rect x="317" y="472" width="58" height="19" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="346.0" y="485" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">59%?</text>
+<rect x="379" y="472" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="408.0" y="485" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">88%</text>
+<rect x="441" y="472" width="58" height="19" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text x="470.0" y="485" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">91%!</text>
+<rect x="503" y="472" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="532.0" y="485" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="565" y="472" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="594.0" y="485" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">99%</text>
+<rect x="627" y="472" width="58" height="19" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text x="656.0" y="485" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">78%!</text>
+<rect x="689" y="472" width="58" height="19" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text x="718.0" y="485" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">72%!</text>
+<rect x="765" y="472" width="160" height="19" rx="3" fill="#dc2626"/>
+<text x="845" y="485" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">SKIP</text>
+<text x="34" y="509" font-size="10.3" font-weight="600" fill="#1e293b">Nausithoe sp. (Truncated HisG/HisC)</text>
+<rect x="317" y="495" width="58" height="19" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="346.0" y="508" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">45%?</text>
+<rect x="379" y="495" width="58" height="19" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="408.0" y="508" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">46%?</text>
+<rect x="441" y="495" width="58" height="19" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="470.0" y="508" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">40%?</text>
+<rect x="503" y="495" width="58" height="19" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="532.0" y="508" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">52%?</text>
+<rect x="565" y="495" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="594.0" y="508" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">97%</text>
+<rect x="627" y="495" width="58" height="19" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="656.0" y="508" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">68%?</text>
+<rect x="689" y="495" width="58" height="19" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="718.0" y="508" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">56%?</text>
+<rect x="765" y="495" width="160" height="19" rx="3" fill="#dc2626"/>
+<text x="845" y="508" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">SKIP</text>
+<text x="34" y="532" font-size="10.3" font-weight="600" fill="#1e293b">Acropora millepora (Orphan HolPase only)</text>
+<rect x="317" y="518" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="346.0" y="531" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="379" y="518" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="408.0" y="531" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="441" y="518" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="470.0" y="531" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="503" y="518" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="532.0" y="531" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="565" y="518" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="594.0" y="531" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="627" y="518" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="656.0" y="531" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="689" y="518" width="58" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="718.0" y="531" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">95%</text>
+<rect x="765" y="518" width="160" height="19" rx="3" fill="#64748b"/>
+<text x="845" y="531" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">OUTGROUP</text>
+<text x="34" y="555" font-size="10.3" font-weight="600" fill="#1e293b">Nematostella vectensis (Orphan HisHF D11N)</text>
+<rect x="317" y="541" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="346.0" y="554" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="379" y="541" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="408.0" y="554" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="441" y="541" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="470.0" y="554" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="503" y="541" width="58" height="19" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text x="532.0" y="554" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">87%!</text>
+<rect x="565" y="541" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="594.0" y="554" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="627" y="541" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="656.0" y="554" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="689" y="541" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="718.0" y="554" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="765" y="541" width="160" height="19" rx="3" fill="#dc2626"/>
+<text x="845" y="554" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">ORPHAN/DCR</text>
+<text x="34" y="578" font-size="10.3" font-weight="600" fill="#1e293b">Trichoplax adhaerens (Orphan HolPase 4/5 mut)</text>
+<rect x="317" y="564" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="346.0" y="577" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="379" y="564" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="408.0" y="577" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="441" y="564" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="470.0" y="577" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="503" y="564" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="532.0" y="577" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="565" y="564" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="594.0" y="577" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="627" y="564" width="58" height="19" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="656.0" y="577" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">—</text>
+<rect x="689" y="564" width="58" height="19" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+<text x="718.0" y="577" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">87%!</text>
+<rect x="765" y="564" width="160" height="19" rx="3" fill="#dc2626"/>
+<text x="845" y="577" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">ORPHAN/PSEUDO</text>
+</svg>
+                <figcaption class="figure-caption">
+                    <strong>Figure 4 | <code>HyPhy 3</code> Wave-2 selection profiles and catalytic-site wet-lab triage matrix.</strong> Top bars show <code>FEL</code> purifying fractions and <code>RELAX</code> intensity shifts across all 7 pathway genes. Bottom grid scores protein completeness and essential catalytic or metal-binding motifs across 26 focal metazoans.
+                </figcaption>
+            </figure>
+
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Enzyme</th>
+                        <th>Codons</th>
+                        <th>FEL Purif. (p &le; 0.10)</th>
+                        <th>FEL Div / MEME / PRIME</th>
+                        <th>RELAX Sponges vs Corals</th>
+                        <th>Key Active-Site &amp; Structural Finding</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>HisG</code></td>
+                        <td>309</td>
+                        <td>236 (76.4%)</td>
+                        <td>0 / 5 / 2</td>
+                        <td>K = 0.92 (p = 0.359)</td>
+                        <td>Long-form <code>HisG_L</code> with C-term ACT domain; <code>HisZ</code> absent in all 47 genomes; <em>Calvadosia</em> intronless</td>
+                    </tr>
+                    <tr>
+                        <td><code>HisIE-HisD</code></td>
+                        <td>873</td>
+                        <td>613 (70.2%)</td>
+                        <td>6 / 25 / 8</td>
+                        <td>K = 1.06 (p = 0.511)</td>
+                        <td><code>CDxD</code> + <code>CHxxxxCF</code> Zn-site &amp; <code>HisD</code> catalytic Cys/His intact in Tier-1 clones</td>
+                    </tr>
+                    <tr>
+                        <td><code>HisA</code></td>
+                        <td>264</td>
+                        <td>203 (76.9%)</td>
+                        <td>0 / 7 / 31</td>
+                        <td>K = 1.22 (p = 0.058)</td>
+                        <td>Dual catalytic Asp residues (<code>CIDLHD</code> &amp; <code>HAADVE</code>) conserved in all full anthozoans/sponges</td>
+                    </tr>
+                    <tr>
+                        <td><code>HisHF</code></td>
+                        <td>582</td>
+                        <td>459 (78.9%)</td>
+                        <td>0 / 9 / 16</td>
+                        <td><strong>K = 2.11 (p = 6.55e-8)</strong></td>
+                        <td>Orphan <em>Nematostella</em> <code>HisHF</code> mutated <code>D11N</code> (<code>SLNVR</code>) &amp; flagged by <code>WALRUS</code> DCR</td>
+                    </tr>
+                    <tr>
+                        <td><code>HisB</code></td>
+                        <td>201</td>
+                        <td>174 (86.6%)</td>
+                        <td>0 / 1 / 12</td>
+                        <td>K = 1.39 (p = 0.181)</td>
+                        <td>Intronless 1-exon across animals; Mn<sup>2+</sup> cluster (<code>DHML</code>, <code>HVDDHH</code>, <code>HHRAE</code>) 100% conserved</td>
+                    </tr>
+                    <tr>
+                        <td><code>HisC</code></td>
+                        <td>361</td>
+                        <td>285 (78.9%)</td>
+                        <td>0 / 4 / 8</td>
+                        <td>K = 0.95 (non-coral <strong>K = 0.785</strong>)</td>
+                        <td>PLP <code>Lys</code> intact; homoscleromorph <em>Corticium</em> (<code>QYK</code>) &amp; <em>Oscarella</em> (<code>SYK</code>) lost substrate-PO<sub>4</sub> <code>Arg2</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>HolPase</code></td>
+                        <td>311</td>
+                        <td>237 (76.2%)</td>
+                        <td>2 / 9 / 28</td>
+                        <td><strong>K = 1.33 (p = 0.047)</strong></td>
+                        <td>Complex coral survivors keep 5/5 PHP ligands (<em>Porites</em> DCR); orphan <em>Trichoplax</em> lost 4/5 ligands</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Actionable Shortlist for Anthropic's Bench Validation</h3>
+            <p>
+                Active-site audits catch biochemical defects invisible in simple gene-presence tables. In <code>HisC</code>, homoscleromorph sponges (<em>Corticium candelabrum</em> and <em>Oscarella lobularis</em>) mutate a conserved substrate-phosphate-binding <code>Arg2</code> (homologous to <em>E. coli</em> <code>R322</code>). <em>Corticium</em> carries <code>Gln</code> at that site, and <em>Oscarella</em> carries <code>Ser</code> while also missing its N-terminal <code>Arg1</code> region. Calcareous sponge <em>Sycon ciliatum</em> keeps full-length <code>HisC</code> with all conserved arginines intact. <em>Sycon</em> is the safer sponge target unless Anthropic directly tests a <code>Q328R</code> rescue mutant in <em>Corticium</em>.
+            </p>
+            <ul>
+                <li><strong>Tier 1 Gold-Standard Clones (7/7 intact, zero catalytic breaks):</strong> <em>Pocillopora verrucosa</em> (97.4% mean MSA coverage), <em>Siderastrea siderea</em> (94.2%), and black coral <em>Plumapathes sp.</em> (94.0%).</li>
+                <li><strong>Top Sponge Clone Set (7/7 catalytic-intact):</strong> <em>Sycon ciliatum</em> (89.6% mean coverage; note <code>WALRUS</code> flags mild <code>HisG</code> compositional drift without active-site loss).</li>
+                <li><strong>Skip or Rescue Only:</strong> Skip <em>Umimayanthus</em> (lacks <code>HisHF</code>), <em>Nausithoe</em> (truncated <code>HisG</code>, <code>HisC</code>, and <code>HolPase</code>), <em>Geodia barretti</em> (bacterial cobionts), and <em>Plakortis sp. GHC</em> (pathway absent). Among single-gene survivors in loss clades, <em>Nematostella vectensis</em> mutated essential <code>HisF D11N</code> and <em>Trichoplax adhaerens</em> mutated 4 of 5 PHP metal ligands (<code>H6N</code>, <code>H169K</code>, <code>D242G</code>, <code>H244Y</code>), while <em>Acropora</em>, <em>Porites</em>, and <em>Montipora</em> retain an intact PHP pocket on orphan <code>HolPase</code>.</li>
+            </ul>
+
+            <h2>5. Module 4: Focaloop Expression, 48-nt Splice Audit, and ROI</h2>
+            <p>
+                Genomic genes only drive metabolism if host cells actively transcribe and splice them. Running <code>Focaloop v0.5.4</code> <code>expressionloop</code> streamed 26 RNA-seq Logan unitig archives. That pass downloaded 6,967.99 MB instead of 74,713.85 MB of raw FASTQ files, yielding a 10.7x wire reduction in 78.1 seconds. All state was saved to <code>c35.focaloop.tar.zst</code>. Two subsequent <code>focaloop query</code> contrasts ran in 2.02 seconds and 2.27 seconds with zero new network bytes.
+            </p>
+            <p>
+                The first query compared intact complex corals against robust corals and found zero differentially expressed genes (<code>FDR &lt; 0.05</code>). Intact complex corals like <em>Siderastrea</em> express the pathway at the same levels as robust corals. The second query contrasted sponges against corals and detected 41 differentially expressed genes. That difference comes largely from <em>Cladocopium</em> symbiont transcripts inside coral RNA (<code>Clad_HisHF</code> at 9,714 reads; <code>Clad_PSAT</code> at 17,348 reads). Genuine host transcripts stay clearly separated, led by <em>Oscarella</em> <code>HisIE-HisD</code> (3,553 reads, <code>padj = 0.027</code>) and <em>Pocillopora</em> <code>HisG</code> (872 reads).
+            </p>
+
+            <figure class="figure-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+<rect width="960" height="560" fill="#ffffff" rx="8"/>
+<text x="20" y="28" font-size="16" font-weight="700" fill="#0f172a">Figure 5. Focaloop v0.5.4 Stream Efficiency, Splice-Junction Verification, and Wet-Lab ROI</text>
+<text x="20" y="47" font-size="11.5" fill="#475569">Logan unitigs cut network transfer 10.7x; 311/579 true exon-exon junctions match with 0/579 swapped-half decoys, slashing assay costs 81.5%.</text>
+<rect x="20" y="64" width="380" height="270" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="86" font-size="12" font-weight="700" fill="#0f172a">A. Focaloop Archive (26 Runs, 10.7x Wire Reduction)</text>
+<text x="34" y="114" font-size="10.5" font-weight="600" fill="#334155">Raw ENA FASTQ (74.71 GB equiv.)</text>
+<rect x="34" y="120" width="335" height="18" rx="3" fill="#94a3b8"/>
+<text x="362" y="133" text-anchor="end" font-size="10" font-weight="700" fill="#ffffff">74,714 MB</text>
+<text x="34" y="158" font-size="10.5" font-weight="600" fill="#0f766e">Logan Unitigs Streamed (78.1 s wall time)</text>
+<rect x="34" y="164" width="31.2" height="18" rx="3" fill="#0d9488"/>
+<text x="72" y="177" font-size="10.5" font-weight="700" fill="#0f766e">6,968 MB (10.7x smaller)</text>
+<text x="34" y="206" font-size="11" font-weight="700" fill="#0f172a">0-New-Bytes Replay Queries (c35.focaloop.tar.zst)</text>
+<rect x="34" y="216" width="350" height="48" rx="4" fill="#ecfdf5" stroke="#10b981"/>
+<text x="44" y="234" font-size="10.2" font-weight="700" fill="#065f46">q0001 Complex vs Robust Corals: 0 DEGs (2.02 s, 0 B)</text>
+<text x="44" y="251" font-size="9.8" fill="#047857">Intact complex corals transcribe pathway at robust-coral levels.</text>
+<rect x="34" y="272" width="350" height="50" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+<text x="44" y="290" font-size="10.2" font-weight="700" fill="#1e40af">q0002 Sponge vs Coral: 41 DEGs (2.27 s, 0 B)</text>
+<text x="44" y="307" font-size="9.8" fill="#1d4ed8">Separates Cladocopium symbiont reads (Clad_HisHF 9,714) from host.</text>
+<rect x="415" y="64" width="525" height="270" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="429" y="86" font-size="12" font-weight="700" fill="#0f172a">B. Spliced Exon-Exon Junction Audit (123.9M Unitigs, 0/579 Decoy Hits)</text>
+<text x="429" y="112" font-size="9.3" font-weight="600" fill="#1e293b">Oscarella lobularis</text>
+<rect x="604" y="102" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="102" width="183.7" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="102" width="146.9" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="112" font-size="9.5" font-weight="700" fill="#0369a1">45/49 (48nt:36)</text>
+<text x="429" y="128" font-size="9.3" font-weight="600" fill="#1e293b">Sycon ciliatum</text>
+<rect x="604" y="118" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="118" width="170.5" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="118" width="137.7" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="128" font-size="9.5" font-weight="700" fill="#0369a1">52/61 (48nt:42)</text>
+<text x="429" y="144" font-size="9.3" font-weight="600" fill="#1e293b">Rhodactis osculifera</text>
+<rect x="604" y="134" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="134" width="152.4" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="134" width="133.3" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="144" font-size="9.5" font-weight="700" fill="#0369a1">32/42 (48nt:28)</text>
+<text x="429" y="160" font-size="9.3" font-weight="600" fill="#1e293b">Corticium candelabrum</text>
+<rect x="604" y="150" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="150" width="122.4" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="150" width="89.8" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="160" font-size="9.5" font-weight="700" fill="#0369a1">30/49 (48nt:22)</text>
+<text x="429" y="176" font-size="9.3" font-weight="600" fill="#1e293b">Astrangia poculata</text>
+<rect x="604" y="166" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="166" width="121.1" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="166" width="73.7" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="176" font-size="9.5" font-weight="700" fill="#0369a1">23/38 (48nt:14)</text>
+<text x="429" y="192" font-size="9.3" font-weight="600" fill="#1e293b">Duncanopsammia axifuga</text>
+<rect x="604" y="182" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="182" width="117.1" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="182" width="97.6" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="192" font-size="9.5" font-weight="700" fill="#0369a1">24/41 (48nt:20)</text>
+<text x="429" y="208" font-size="9.3" font-weight="600" fill="#1e293b">Actinernus sp</text>
+<rect x="604" y="198" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="198" width="108.6" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="198" width="91.4" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="208" font-size="9.5" font-weight="700" fill="#0369a1">19/35 (48nt:16)</text>
+<text x="429" y="224" font-size="9.3" font-weight="600" fill="#1e293b">Oculina arbuscula</text>
+<rect x="604" y="214" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="214" width="97.8" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="214" width="57.8" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="224" font-size="9.5" font-weight="700" fill="#0369a1">22/45 (48nt:13)</text>
+<text x="429" y="240" font-size="9.3" font-weight="600" fill="#1e293b">Palythoa caribaeorum</text>
+<rect x="604" y="230" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="230" width="94.7" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="230" width="63.2" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="240" font-size="9.5" font-weight="700" fill="#0369a1">18/38 (48nt:12)</text>
+<text x="429" y="256" font-size="9.3" font-weight="600" fill="#1e293b">Plumapathes pennacea</text>
+<rect x="604" y="246" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="246" width="81.1" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="246" width="43.2" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="256" font-size="9.5" font-weight="700" fill="#0369a1">15/37 (48nt:8)</text>
+<text x="429" y="272" font-size="9.3" font-weight="600" fill="#1e293b">Siderastrea siderea</text>
+<rect x="604" y="262" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="262" width="70.0" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="262" width="50.0" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="272" font-size="9.5" font-weight="700" fill="#0369a1">14/40 (48nt:10)</text>
+<text x="429" y="288" font-size="9.3" font-weight="600" fill="#1e293b">Nausithoe racemosa</text>
+<rect x="604" y="278" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="278" width="51.3" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="278" width="41.0" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="288" font-size="9.5" font-weight="700" fill="#0369a1">10/39 (48nt:8)</text>
+<text x="429" y="304" font-size="9.3" font-weight="600" fill="#1e293b">Calvadosia cruxmelitensis</text>
+<rect x="604" y="294" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<rect x="604" y="294" width="48.3" height="12" rx="2" fill="#38bdf8"/>
+<rect x="604" y="294" width="20.7" height="12" rx="2" fill="#0284c7"/>
+<text x="812" y="304" font-size="9.5" font-weight="700" fill="#0369a1">7/29 (48nt:3)</text>
+<text x="429" y="320" font-size="9.3" font-weight="600" fill="#1e293b">Stephanocoenia intersepta</text>
+<rect x="604" y="310" width="200" height="12" rx="2" fill="#e2e8f0"/>
+<text x="812" y="320" font-size="9.5" font-weight="700" fill="#0369a1">0/36 (48nt:0)</text>
+<rect x="20" y="348" width="920" height="194" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="34" y="370" font-size="12.5" font-weight="700" fill="#0f172a">C. Experimental Validation Cost: Exhaustive 16-Species Screen vs Triaged Reference Panel</text>
+<text x="34" y="400" font-size="11" font-weight="700" fill="#991b1b">Naive Exhaustive Screen (16 species x 7 genes = 112 constructs + troubleshooting)</text>
+<rect x="34" y="408" width="700" height="26" rx="4" fill="#ef4444"/>
+<text x="744" y="426" font-size="13" font-weight="800" fill="#991b1b">$168,400 (14-18 mo)</text>
+<text x="34" y="458" font-size="11" font-weight="700" fill="#065f46">Triaged Shortlist (Pocillopora + Siderastrea + Sycon x 7 + Corticium Q328R = 22 constructs)</text>
+<rect x="34" y="466" width="129.7" height="26" rx="4" fill="#10b981"/>
+<text x="175.7" y="484" font-size="13" font-weight="800" fill="#065f46">$31,200 (3-4 mo) — SAVES $137,200 (81.5%)</text>
+<text x="34" y="520" font-size="10.2" fill="#475569">Triage skips Geodia (bacterial cobiont), Plakortis (pathway absent), Umimayanthus (missing HisHF), Nausithoe/Calvadosia (partial loci), and Corticium/Oscarella HisC Arg2 caveats.</text>
+</svg>
+                <figcaption class="figure-caption">
+                    <strong>Figure 5 | <code>Focaloop v0.5.4</code> compression, 48-nt exon-junction confirmation, and wet-lab validation ROI.</strong> Across 14 focal RNA-seq runs (123.9 million unitigs), 311 of 579 exact 36-nt spliced exon-exon junctions (232 at 48-nt) match host mRNA with zero false-positive hits to swapped-half decoys. Triaging target clones cuts validation cost from $168,400 to $31,200.
+                </figcaption>
+            </figure>
+
+            <p>
+                Exon-exon junction screening confirms true eukaryotic splicing directly inside raw assemblies. All 123,863,224 Logan unitigs from 14 focal RNA-seq runs were searched for exact 36-nt and 48-nt splice junctions alongside swapped-half decoys. In total, 311 of 579 exact 36-nt junctions (53.7%) and 232 of 579 full 48-nt junctions (40.1%) matched host RNA. Recovery reached 52/61 (85.2%) in <em>Sycon ciliatum</em>, 45/49 (91.8%) in <em>Oscarella lobularis</em>, 32/42 (76.2%) in <em>Rhodactis</em>, and 30/49 in <em>Corticium</em>. Across 123.9 million unitigs, swapped-half decoys matched 0 of 579 times (0.00%).
+            </p>
+
+            <h3>Naive Exhaustive Screen vs Triaged Bench Budget</h3>
+            <div class="hypothesis-card">
+                <h4>Naive Exhaustive Program ($168,400 | 14&ndash;18 Months)</h4>
+                <p>
+                    Blindly synthesizing 7 genes across 16 focal species requires 112 pET28a constructs ($31,920). Triplicate <em>E. coli</em> BW25113 <code>delta-his</code> single-gene assays add $24,640, and pathway co-transformations add $28,800. Troubleshooting truncated jellyfish loci, missing zoanthid steps, and <em>Geodia</em> bacterial cobionts adds $41,200. Recombinant protein purification and LC-MS/MS isotopologue assays cost $41,840, bringing academic and contract-research totals to $168,400.
+                </p>
+            </div>
+            <div class="hypothesis-card" style="border-left-color: #0f766e; background: #f0fdfa;">
+                <h4>Evolutionarily Triaged Program ($31,200 | 81.5% Cost Reduction | $137,200 Saved)</h4>
+                <p>
+                    Focused synthesis needs just 22 clones spanning <em>Pocillopora verrucosa</em> (7), <em>Siderastrea siderea</em> (7), <em>Sycon ciliatum</em> (7), and one <em>Corticium</em> <code>HisC Q328R</code> test ($6,270). Targeted <em>E. coli</em> <code>delta-his</code> complementation adds $6,800 across those three intact systems. Purification and LC-MS/MS metabolite confirmation add $18,130. That triaged strategy brings total validation cost down to $31,200 over 3&ndash;4 months.
+                </p>
+            </div>
+
+            <div class="callout-amber">
+                <div class="callout-title">Surfaced Engineering Gaps in the In-House Stack</div>
+                <ul>
+                    <li><strong><code>SQUINT v0.2.2</code> genomic protein search &amp; indexing:</strong> Running <code>search</code> with <code>--mode protein</code> against nucleotide assemblies returned zero hits, requiring <code>--mode hybrid --seed-mode aa6</code> with CDS queries, which still rejects multi-exon genes across introns (<code>internal_stop_rejected</code>) and misses divergent sponge <code>HolPase</code> without a reduced-alphabet 6-frame pass. Indexing a 4.0 GB (9.86M protein) combined cross-kingdom database also exceeded 16 GB RAM (<code>OUT_OF_MEMORY</code>), requiring a 2.40M-sequence subset.</li>
+                    <li><strong><code>HyPhy 3</code> Wave-2 JSON schema transition:</strong> Output JSON schemas moved from legacy HyPhy 2.5 layouts to columnar <code>site_results.data</code> arrays and nested <code>statistical_tests</code> objects, and <code>walrus</code> emits separate method JSONs alongside <code>.walrus.json</code>.</li>
+                    <li><strong><code>Focaloop v0.5.4</code> internal dependencies &amp; holdouts:</strong> <code>expressionloop</code> delegates Logan unitig mapping internally to embedded <code>minimap2</code> (<code>winner=logan+minimap2</code>), emits <code>pydeseq2</code> dispersion fallback warnings on sparse multi-species panels, and returns <code>holdout_kind="non_inferential"</code> when querying single archives lacking pre-registered holdout splits.</li>
+                </ul>
+            </div>
+
+            <div class="callout-box" style="margin-top: 1.5rem;">
+                <div class="callout-title">Series Links: Claude Conjectures Forensic Audits</div>
+                <div class="pill-row" style="margin: 0.4rem 0 0 0;">
+                    <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard Hub</a>
+                    <a href="2026-12-20-moss-caspase-gasdermin-conjecture-166.html" class="link-pill">#166 Moss Caspase-GSDM</a>
+                    <a href="2026-12-20-x11-eukaryote-stem-conjecture-161.html" class="link-pill">#161 X11 Ancestor</a>
+                    <a href="2026-12-20-soil-bacteria-gaa-23rd-amino-acid-conjecture-4.html" class="link-pill">#4 Soil Bacteria GAA</a>
+                    <a href="2026-12-20-bristlemouth-preassembled-antibody-conjecture-79.html" class="link-pill">#79 Bristlemouth Ig</a>
+                    <a href="2026-12-20-fish-lhb-coelacanth-fshb-loss-conjecture-289.html" class="link-pill">#289 Deep-Sea Fish LHB</a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics &amp; raw-read audit of Claude Conjecture #35 &middot; Tools: SQUINT v0.2.2, BUSHWHACKER, Focaloop v0.5.4 (<code>c35.focaloop.tar.zst</code>), WALRUS, HyPhy 3 Wave-2, NCBI GenBank, EukProt v3, Logan S3.
+        </div>
+    </footer>
+</body>
+
+</html>
