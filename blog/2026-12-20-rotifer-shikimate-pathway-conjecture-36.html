@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Bdelloid Rotifers Make Chorismate via Their Own Shikimate Pathway? Testing Conjecture #36 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Bdelloid Rotifers Encode a Functional Horizontal Shikimate Pathway (#36)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-rotifer-shikimate-pathway-conjecture-36.html">
+    <meta name="twitter:description" content="Across 91 genomes, 988 million raw FASTQ reads, Logan RNA unitigs, Focaloop fungal-challenge streams, and HyPhy 3 codon models, four bdelloid genera preserve an active-site-locked, spliced, hemizygous shikimate island.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/rotifer_shikimate_conjecture36_card.png">
+
+    <meta property="og:title" content="Bdelloid Rotifers Encode a Functional Horizontal Shikimate Pathway (#36)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-rotifer-shikimate-pathway-conjecture-36.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/rotifer_shikimate_conjecture36_card.png">
+    <meta property="og:description" content="Pure-stack comparative genomics and raw-read audit of Claude Conjecture #36 using SQUINT, BUSHWHACKER, Focaloop, WALRUS, and HyPhy 3.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 20, 2026 &middot; Claude Conjectures #36 (Problem #31) &middot; Metabolic HGT Audit</div>
+        <h1 class="post-title">Do Bdelloid Rotifers Make Chorismate via Their Own Shikimate Pathway? Testing Conjecture #36</h1>
+        <p class="lead">
+            Animals almost always eat aromatic amino acids instead of making them from scratch. Claude Conjecture #36
+            proposes that microscopic bdelloid rotifers broke that rule by encoding a complete shikimate pathway. An
+            audit across 91 genomes, 988 million raw reads, and HyPhy 3 models backs the core claim with four key updates.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/36" target="_blank" rel="noopener" class="link-pill">Original Conjecture #36</a>
+            <a href="2026-12-20-moss-caspase-gasdermin-conjecture-166.html" class="link-pill">#166 Moss Caspase</a>
+            <a href="2026-12-20-alga-deaminase-ung-fusion-conjecture-318.html" class="link-pill">#318 Alga Deam-UNG</a>
+            <a href="2026-12-20-frog-brca1-loss-conjecture-229.html" class="link-pill">#229 Frog BRCA1</a>
+            <a href="2026-12-20-soil-bacteria-gaa-23rd-amino-acid-conjecture-4.html" class="link-pill">#4 Soil GAA 23rd AA</a>
+            <a href="2026-12-20-bristlemouth-preassembled-antibody-conjecture-79.html" class="link-pill">#79 Bristlemouth Antibodies</a>
+            <a href="2026-12-20-ciliate-subcodon-microexons-conjecture-1.html" class="link-pill">#1 Ciliate Subcodon Microexons</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul>
+                <li><strong>Verdict — Supported with revisions:</strong> Intact seven-step clusters sit in all 4 assemblies of <em>Adineta ricciae</em>, 4 of <em>Didymodactylos carnosus</em>, and 3 of <em>Macrotrachela quadricornifera</em>. Only 3 of 6 <em>Adineta vaga</em> assemblies keep the pathway.</li>
+                <li><strong>Empty haplotype solved:</strong> In <em>A. ricciae</em>, Haplotype A (CAJNOR010000087.1) holds a 25,319 bp metabolic island. Haplotype B (CAJNOR010009390.1) bridges the same native flanks across an empty 2,419 bp span.</li>
+                <li><strong>Mosaic origin, not one fungal operon:</strong> BUSHWHACKER and GARD (codon 645 breakpoint, delta c-AIC = 556.8) split the island across bacteria, Alveolata protists, and fungi or Amoebozoa.</li>
+                <li><strong>Fungal-challenge link falsified:</strong> Focaloop streaming on PRJEB39927 (27.6x and 34.5x wire cuts) shows NRPS toxins jumping up to +9.60 log2FC. Every shikimate enzyme drops (-0.85 to -1.44 log2FC).</li>
+                <li><strong>Active-site lock vs decay:</strong> Catalytic codons show 11.4x tighter selection (sum beta/alpha = 0.0027 vs 0.0309 background). In contrast, <em>Rotaria sordida</em> decays under relaxed selection (RELAX K = 0.539, p = 0.0107).</li>
+            </ul>
+        </div>
+
+        <h2>1. 91-Genome Map: Intact Clusters, Strain Loss, and an Empty Haplotype</h2>
+        <p>
+            Plants, fungi, and microbes synthesize chorismate through seven chemical reactions. DAHP synthase catalyzes step 1.
+            A fused fungal-style enzyme called AROM handles steps 2 through 6. Chorismate synthase performs step 7.
+            SQUINT search scanned 84 Bdelloidea assemblies plus 5 Poduromorpha springtails, the annelid
+            <em>Owenia fusiformis</em>, and the fly <em>Trichosia splendens</em>.
+        </p>
+        <p>
+            Every <em>A. ricciae</em> (4/4), <em>D. carnosus</em> (4/4), and <em>M. quadricornifera</em> (3/3) assembly
+            retains the pathway. However, <em>A. vaga</em> splits down the middle. Three older assemblies
+            (GCA_000513175.1, GCA_900239655.1, and GCA_900239665.1) carry intact genes. Three chromosome-level strains
+            (AD008 GCA_021613535.1 and two L1 isolates) lack every step while keeping 6 to 11 flanking genes.
+            All eight <em>Adineta steineri</em> genomes also drop the cluster while retaining 6 to 9 neighbors.
+        </p>
+        <p>
+            Haplotype comparison explains why one <em>A. ricciae</em> chromosome copy lacks the cluster. Contig
+            CAJNOR010000087.1 (66,241 bp) anchors a 25,319 bp metabolic island between native TRIM-NHL, F-box, 14-3-3,
+            GPCR, and fem-1 genes. The island encodes AROM, isochorismate synthase, DAHP synthase, chorismate synthase,
+            and prephenate dehydratase. Sister contig CAJNOR010009390.1 (4,561 bp) links left flank XAT740_LOCUS53838
+            directly to right flank XAT740_LOCUS53837 across an empty 2,419 bp span. Logan k-mer depths in ERR2135445
+            confirm this hemizygous state: island genes average 55x to 81x, while diploid flanks reach 107x to 123x.
+        </p>
+        <p>
+            Three spliceosomal GT-AG introns also hold steady across rotifer genera. AROM intron 1 splits codon 826 in
+            phase 1 inside the IFLI motif. That intron measures 855 nt in <em>A. ricciae</em>, 355 nt in <em>A. vaga</em>,
+            49 nt in <em>D. carnosus</em>, and 444 nt in <em>M. quadricornifera</em>. Chorismate synthase keeps two
+            introns around a shared 352 nt middle exon (61/946 nt in <em>A. ricciae</em>; 62/112 nt in <em>D. carnosus</em>).
+            Moreover, <em>D. carnosus</em> contig CAJNOQ010001466.1 (31,282 bp) places DAHP synthase beside two PF00743
+            monooxygenases that match native <em>A. vaga</em> chromosome CP075494.1 (264.5 and 312.7 nats).
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #ffffff; border-radius: 10px;">
+
+<rect x="1" y="1" width="958" height="618" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="26" y="34" font-size="17" font-weight="700" fill="#0f172a">Figure 1. Phylogenomic Breadth (91 Assemblies), Hemizygous Island, and Shared Spliceosomal Introns</text>
+<text x="26" y="54" font-size="12" fill="#475569">84 Bdelloidea + 5 Collembola + Owenia + Trichosia: intact shikimate clusters anchor to metazoan flanks with 3 conserved GT-AG introns</text>
+<rect x="24" y="72" width="415" height="528" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="38" y="94" font-size="13" font-weight="700" fill="#0f172a">Taxon Screen (n = 91 Genomes)</text>
+<text x="242" y="114" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">N</text>
+<text x="282" y="114" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">DAHP</text>
+<text x="326" y="114" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">AROM</text>
+<text x="368" y="114" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">CS</text>
+<text x="408" y="114" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">Flank</text>
+<text x="36" y="144" font-size="11" font-weight="600" fill="#1e293b">Adineta ricciae</text>
+<text x="242" y="144" font-size="11" text-anchor="middle" fill="#475569">4</text>
+<rect x="265" y="130" width="34" height="20" rx="4" fill="#dcfce7"/>
+<text x="282" y="144" font-size="10" font-weight="700" text-anchor="middle" fill="#15803d">4/4</text>
+<rect x="309" y="130" width="34" height="20" rx="4" fill="#dcfce7"/>
+<text x="326" y="144" font-size="10" font-weight="700" text-anchor="middle" fill="#15803d">4/4</text>
+<rect x="351" y="130" width="34" height="20" rx="4" fill="#dcfce7"/>
+<text x="368" y="144" font-size="10" font-weight="700" text-anchor="middle" fill="#15803d">4/4</text>
+<text x="408" y="144" font-size="10.5" text-anchor="middle" fill="#334155">17-18</text>
+<rect x="30" y="155" width="403" height="27" rx="4" fill="#ffffff"/>
+<text x="36" y="173" font-size="11" font-weight="600" fill="#1e293b">Didymodactylos carnosus</text>
+<text x="242" y="173" font-size="11" text-anchor="middle" fill="#475569">4</text>
+<rect x="265" y="159" width="34" height="20" rx="4" fill="#dcfce7"/>
+<text x="282" y="173" font-size="10" font-weight="700" text-anchor="middle" fill="#15803d">4/4</text>
+<rect x="309" y="159" width="34" height="20" rx="4" fill="#dcfce7"/>
+<text x="326" y="173" font-size="10" font-weight="700" text-anchor="middle" fill="#15803d">4/4</text>
+<rect x="351" y="159" width="34" height="20" rx="4" fill="#dcfce7"/>
+<text x="368" y="173" font-size="10" font-weight="700" text-anchor="middle" fill="#15803d">4/4</text>
+<text x="408" y="173" font-size="10.5" text-anchor="middle" fill="#334155">1-4</text>
+<text x="36" y="202" font-size="11" font-weight="600" fill="#1e293b">Macrotrachela quadricornifera</text>
+<text x="242" y="202" font-size="11" text-anchor="middle" fill="#475569">3</text>
+<rect x="265" y="188" width="34" height="20" rx="4" fill="#ccfbf1"/>
+<text x="282" y="202" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">2/3</text>
+<rect x="309" y="188" width="34" height="20" rx="4" fill="#dcfce7"/>
+<text x="326" y="202" font-size="10" font-weight="700" text-anchor="middle" fill="#15803d">3/3</text>
+<rect x="351" y="188" width="34" height="20" rx="4" fill="#dcfce7"/>
+<text x="368" y="202" font-size="10" font-weight="700" text-anchor="middle" fill="#15803d">3/3</text>
+<text x="408" y="202" font-size="10.5" text-anchor="middle" fill="#334155">6-9</text>
+<rect x="30" y="213" width="403" height="27" rx="4" fill="#ffffff"/>
+<text x="36" y="231" font-size="11" font-weight="600" fill="#1e293b">Adineta vaga</text>
+<text x="242" y="231" font-size="11" text-anchor="middle" fill="#475569">6</text>
+<rect x="265" y="217" width="34" height="20" rx="4" fill="#ccfbf1"/>
+<text x="282" y="231" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">3/6</text>
+<rect x="309" y="217" width="34" height="20" rx="4" fill="#ccfbf1"/>
+<text x="326" y="231" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">3/6</text>
+<rect x="351" y="217" width="34" height="20" rx="4" fill="#ccfbf1"/>
+<text x="368" y="231" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">2/6</text>
+<text x="408" y="231" font-size="10.5" text-anchor="middle" fill="#334155">5-11</text>
+<text x="36" y="260" font-size="11" font-weight="600" fill="#1e293b">Adineta steineri</text>
+<text x="242" y="260" font-size="11" text-anchor="middle" fill="#475569">8</text>
+<rect x="265" y="246" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="282" y="260" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="309" y="246" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="326" y="260" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="351" y="246" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="368" y="260" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<text x="408" y="260" font-size="10.5" text-anchor="middle" fill="#334155">6-9</text>
+<rect x="30" y="271" width="403" height="27" rx="4" fill="#ffffff"/>
+<text x="36" y="289" font-size="11" font-weight="600" fill="#1e293b">Rotaria sordida</text>
+<text x="242" y="289" font-size="11" text-anchor="middle" fill="#475569">8</text>
+<rect x="265" y="275" width="34" height="20" rx="4" fill="#fef3c7"/>
+<text x="282" y="289" font-size="10" font-weight="700" text-anchor="middle" fill="#b45309">1/8*</text>
+<rect x="309" y="275" width="34" height="20" rx="4" fill="#fef3c7"/>
+<text x="326" y="289" font-size="10" font-weight="700" text-anchor="middle" fill="#b45309">8/8*</text>
+<rect x="351" y="275" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="368" y="289" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<text x="408" y="289" font-size="10.5" text-anchor="middle" fill="#334155">4-8</text>
+<text x="36" y="318" font-size="11" font-weight="600" fill="#1e293b">Rotaria sp. Silwood1</text>
+<text x="242" y="318" font-size="11" text-anchor="middle" fill="#475569">10</text>
+<rect x="265" y="304" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="282" y="318" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="309" y="304" width="34" height="20" rx="4" fill="#fef3c7"/>
+<text x="326" y="318" font-size="10" font-weight="700" text-anchor="middle" fill="#b45309">8/10*</text>
+<rect x="351" y="304" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="368" y="318" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<text x="408" y="318" font-size="10.5" text-anchor="middle" fill="#334155">6-10</text>
+<rect x="30" y="329" width="403" height="27" rx="4" fill="#ffffff"/>
+<text x="36" y="347" font-size="11" font-weight="600" fill="#1e293b">Rotaria macrura</text>
+<text x="242" y="347" font-size="11" text-anchor="middle" fill="#475569">2</text>
+<rect x="265" y="333" width="34" height="20" rx="4" fill="#fef3c7"/>
+<text x="282" y="347" font-size="10" font-weight="700" text-anchor="middle" fill="#b45309">2/2*</text>
+<rect x="309" y="333" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="326" y="347" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="351" y="333" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="368" y="347" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<text x="408" y="347" font-size="10.5" text-anchor="middle" fill="#334155">6-7</text>
+<text x="36" y="376" font-size="11" font-weight="600" fill="#1e293b">Rotaria socialis</text>
+<text x="242" y="376" font-size="11" text-anchor="middle" fill="#475569">15</text>
+<rect x="265" y="362" width="34" height="20" rx="4" fill="#fef3c7"/>
+<text x="282" y="376" font-size="10" font-weight="700" text-anchor="middle" fill="#b45309">1/15*</text>
+<rect x="309" y="362" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="326" y="376" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="351" y="362" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="368" y="376" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<text x="408" y="376" font-size="10.5" text-anchor="middle" fill="#334155">1-5</text>
+<rect x="30" y="387" width="403" height="27" rx="4" fill="#ffffff"/>
+<text x="36" y="405" font-size="11" font-weight="600" fill="#1e293b">Rotaria magnacalcarata</text>
+<text x="242" y="405" font-size="11" text-anchor="middle" fill="#475569">16</text>
+<rect x="265" y="391" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="282" y="405" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="309" y="391" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="326" y="405" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="351" y="391" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="368" y="405" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<text x="408" y="405" font-size="10.5" text-anchor="middle" fill="#334155">0-6</text>
+<text x="36" y="434" font-size="11" font-weight="600" fill="#1e293b">Rotaria sp. Silwood2</text>
+<text x="242" y="434" font-size="11" text-anchor="middle" fill="#475569">8</text>
+<rect x="265" y="420" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="282" y="434" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="309" y="420" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="326" y="434" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="351" y="420" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="368" y="434" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<text x="408" y="434" font-size="10.5" text-anchor="middle" fill="#334155">3-5</text>
+<rect x="30" y="445" width="403" height="27" rx="4" fill="#ffffff"/>
+<text x="36" y="463" font-size="11" font-weight="600" fill="#1e293b">Podura aquatica (Collembola)</text>
+<text x="242" y="463" font-size="11" text-anchor="middle" fill="#475569">1</text>
+<rect x="265" y="449" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="282" y="463" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="309" y="449" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="326" y="463" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="351" y="449" width="34" height="20" rx="4" fill="#dbeafe"/>
+<text x="368" y="463" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">indep</text>
+<text x="408" y="463" font-size="10.5" text-anchor="middle" fill="#334155">0</text>
+<text x="36" y="492" font-size="11" font-weight="600" fill="#1e293b">Mesaphorura yosii (Collembola)</text>
+<text x="242" y="492" font-size="11" text-anchor="middle" fill="#475569">1</text>
+<rect x="265" y="478" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="282" y="492" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<rect x="309" y="478" width="34" height="20" rx="4" fill="#dbeafe"/>
+<text x="326" y="492" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">indep</text>
+<rect x="351" y="478" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="368" y="492" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<text x="408" y="492" font-size="10.5" text-anchor="middle" fill="#334155">0</text>
+<rect x="30" y="503" width="403" height="27" rx="4" fill="#ffffff"/>
+<text x="36" y="521" font-size="11" font-weight="600" fill="#1e293b">Other Collembola (3 spp.)</text>
+<text x="242" y="521" font-size="11" text-anchor="middle" fill="#475569">3</text>
+<rect x="265" y="507" width="34" height="20" rx="4" fill="#dbeafe"/>
+<text x="282" y="521" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">6f</text>
+<rect x="309" y="507" width="34" height="20" rx="4" fill="#dbeafe"/>
+<text x="326" y="521" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">6f</text>
+<rect x="351" y="507" width="34" height="20" rx="4" fill="#dbeafe"/>
+<text x="368" y="521" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">6f</text>
+<text x="408" y="521" font-size="10.5" text-anchor="middle" fill="#334155">0</text>
+<text x="36" y="550" font-size="11" font-weight="600" fill="#1e293b">Owenia fusiformis (Annelid)</text>
+<text x="242" y="550" font-size="11" text-anchor="middle" fill="#475569">1</text>
+<rect x="265" y="536" width="34" height="20" rx="4" fill="#dbeafe"/>
+<text x="282" y="550" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">indep</text>
+<rect x="309" y="536" width="34" height="20" rx="4" fill="#dbeafe"/>
+<text x="326" y="550" font-size="10" font-weight="700" text-anchor="middle" fill="#1d4ed8">indep</text>
+<rect x="351" y="536" width="34" height="20" rx="4" fill="#e2e8f0"/>
+<text x="368" y="550" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">0</text>
+<text x="408" y="550" font-size="10.5" text-anchor="middle" fill="#334155">0</text>
+<text x="36" y="586" font-size="9.5" fill="#64748b">* Decaying/stop-interrupted; 6f = 6-frame chr hit; Flank = CAJNOR87 neighbors</text>
+<rect x="455" y="72" width="481" height="266" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="470" y="94" font-size="13" font-weight="700" fill="#0f172a">A. ricciae Hemizygous Haplotype Insertion (25,319 bp)</text>
+<text x="470" y="112" font-size="11" fill="#475569">Explains missing cluster on one haplotype (Logan ka = 55-81x vs 107-123x flanks)</text>
+<text x="470" y="138" font-size="11" font-weight="700" fill="#0f766e">Hap A: CAJNOR010000087.1 (66,241 bp)</text>
+<line x1="470" y1="164" x2="920" y2="164" stroke="#94a3b8" stroke-width="2"/>
+<rect x="472" y="148" width="90" height="30" rx="4" fill="#cbd5e1" stroke="#64748b"/>
+<text x="517" y="167" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">L2481-88 (ART)</text>
+<rect x="574" y="146" width="64" height="34" rx="4" fill="#0d9488"/>
+<text x="606.0" y="167" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">AROM</text>
+<text x="606.0" y="193" font-size="9" font-weight="600" text-anchor="middle" fill="#b45309">855nt</text>
+<rect x="642" y="146" width="42" height="34" rx="4" fill="#0284c7"/>
+<text x="663.0" y="167" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">IsoCS</text>
+<rect x="688" y="146" width="42" height="34" rx="4" fill="#0f766e"/>
+<text x="709.0" y="167" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">DAHP</text>
+<rect x="734" y="146" width="48" height="34" rx="4" fill="#0d9488"/>
+<text x="758.0" y="167" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">CS</text>
+<text x="758.0" y="193" font-size="9" font-weight="600" text-anchor="middle" fill="#b45309">61/946</text>
+<rect x="786" y="146" width="38" height="34" rx="4" fill="#0284c7"/>
+<text x="805.0" y="167" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">PDT</text>
+<rect x="830" y="148" width="90" height="30" rx="4" fill="#cbd5e1" stroke="#64748b"/>
+<text x="875" y="167" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">L2495-04</text>
+<text x="470" y="222" font-size="11" font-weight="700" fill="#be123c">Hap B: CAJNOR010009390.1 (4,561 bp) - Empty Bridge</text>
+<rect x="472" y="234" width="90" height="28" rx="4" fill="#cbd5e1" stroke="#64748b"/>
+<text x="517" y="252" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">L53838 (ART)</text>
+<line x1="564" y1="248" x2="828" y2="248" stroke="#be123c" stroke-width="2" stroke-dasharray="5,4"/>
+<rect x="636" y="237" width="120" height="22" rx="4" fill="#ffe4e6" stroke="#be123c"/>
+<text x="696" y="252" font-size="10" font-weight="700" text-anchor="middle" fill="#be123c">2,419 bp empty span</text>
+<rect x="830" y="234" width="90" height="28" rx="4" fill="#cbd5e1" stroke="#64748b"/>
+<text x="875" y="252" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">L53837 (2495)</text>
+<line x1="517" y1="178" x2="517" y2="234" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="875" y1="178" x2="875" y2="234" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="470" y="288" font-size="11" font-weight="700" fill="#0f172a">3 Shared Spliceosomal GT-AG Introns Across Genera:</text>
+<text x="470" y="306" font-size="10.5" fill="#334155">&#8226; AROM intron 1 (phase-1, codon 826 IFLI): 855 nt (Ar), 355 nt (Av), 49 nt (Dc), 444 nt (Mq)</text>
+<text x="470" y="324" font-size="10.5" fill="#334155">&#8226; CS introns 1 &amp; 2 (exon2 = 352 nt): 61 &amp; 946 nt (Ar) vs 62 &amp; 112 nt (Dc)</text>
+<rect x="455" y="352" width="481" height="248" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="470" y="376" font-size="13" font-weight="700" fill="#0f172a">D. carnosus Native Synteny &amp; A. vaga Polymorphic Loss</text>
+<text x="470" y="400" font-size="11" font-weight="700" fill="#1d4ed8">D. carnosus CAJNOQ010001466.1 (31,282 bp) resolves Limitation:</text>
+<line x1="470" y1="428" x2="920" y2="428" stroke="#94a3b8" stroke-width="2"/>
+<rect x="495" y="412" width="110" height="30" rx="4" fill="#0f766e"/>
+<text x="550" y="431" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">DAHP (CAF0896945)</text>
+<rect x="640" y="412" width="120" height="30" rx="4" fill="#1d4ed8"/>
+<text x="700" y="431" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">Monoox 1 (PF00743)</text>
+<rect x="785" y="412" width="120" height="30" rx="4" fill="#1d4ed8"/>
+<text x="845" y="431" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">Monoox 2 (PF00743)</text>
+<text x="470" y="462" font-size="10.5" fill="#334155">Both monooxygenases map natively to A. vaga chr CP075494.1 (264.5 &amp; 312.7 nats)</text>
+<line x1="470" y1="478" x2="920" y2="478" stroke="#cbd5e1"/>
+<text x="470" y="498" font-size="11" font-weight="700" fill="#0f172a">A. vaga Lineage Polymorphism (6 Assemblies) &amp; A. steineri (0/8):</text>
+<rect x="470" y="510" width="215" height="72" rx="6" fill="#dcfce7" stroke="#86efac"/>
+<text x="480" y="528" font-size="10.5" font-weight="700" fill="#15803d">Present in 3/6 A. vaga:</text>
+<text x="480" y="544" font-size="10" fill="#1e293b">Paris GCA_000513175.1 (AROM 2425)</text>
+<text x="480" y="559" font-size="10" fill="#1e293b">MBL GCA_900239655.1 (AROM 2580)</text>
+<text x="480" y="574" font-size="10" fill="#1e293b">MBL GCA_900239665.1 (AROM 2282)</text>
+<rect x="698" y="510" width="222" height="72" rx="6" fill="#ffe4e6" stroke="#fda4af"/>
+<text x="708" y="528" font-size="10.5" font-weight="700" fill="#be123c">Absent in 3/6 A. vaga &amp; 8/8 A. steineri:</text>
+<text x="708" y="544" font-size="10" fill="#1e293b">AD008 chr GCA_021613535.1 (0 nats)</text>
+<text x="708" y="559" font-size="10" fill="#1e293b">L1 GCA_013411005.1 &amp; GCA_021403095.1</text>
+<text x="708" y="574" font-size="10" fill="#1e293b">All retain 6-11 native flank genes</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Taxon breadth, hemizygous haplotype structure, and native synteny.</strong> Left:
+                distribution of DAHP synthase, AROM, chorismate synthase, and flanking native genes across 91 genomes.
+                Right: <em>A. ricciae</em> Haplotype A vs empty Haplotype B bridge (2,419 bp), shared GT-AG intron
+                positions, <em>D. carnosus</em> linkage to native monooxygenases, and <em>A. vaga</em> clonal loss.
+            </figcaption>
+        </figure>
+
+        <h2>2. BUSHWHACKER and GARD Reveal Mosaic Origins and Independent Animal HGT</h2>
+        <p>
+            Conjecture #36 left open whether the cluster arrived via one horizontal transfer or bacterial contamination.
+            BUSHWHACKER trees built from SQUINT protein alignments rule out sample contamination. Across all eight
+            phylogenies (DAHP synthase, chorismate synthase, joint AROM, and five single AROM domains), bdelloid
+            proteins form a single monophyletic clade with 1.0 support.
+        </p>
+        <p>
+            Even so, the pathway is a mosaic chimera rather than a single fungal import. Bdelloid DAHP synthase groups
+            with Type I bacterial enzymes such as <em>Thermotoga</em> and <em>Bacillus</em> (support = 1.0). Inside
+            AROM, the first three domains (DHQS, EPSPS, and SK) sister with Alveolata protists including
+            <em>Tetrahymena</em>, <em>Vitrella</em>, and <em>Blepharisma</em> (support = 1.0). Past codon 645, domains
+            DHQD and SDH shift toward <em>Owenia</em>, fungi, and Amoebozoa (support = 1.0). Chorismate synthase places
+            next to Amoebozoa (<em>Planoprotostelium</em> and <em>Acanthamoeba</em>, support = 0.999).
+        </p>
+        <p>
+            HyPhy 3 GARD evaluated 10,397 recombination models in 96.4 seconds and mirrored this domain split. A single
+            breakpoint at alignment site 645 improves c-AIC by 556.8 points (104,277.5 to 103,720.7; nine-breakpoint
+            total = 689.5). Corrected KH/SH topology tests stay non-significant because deep divergence saturates
+            synonymous substitutions. Still, GARD and BUSHWHACKER pinpoint the exact same seam inside AROM.
+        </p>
+        <p>
+            Chromosome-anchored Poduromorpha springtails and the annelid <em>Owenia fusiformis</em> show independent
+            captures. <em>Folsomia candida</em> shikimate kinase nests inside Oomycetes (<em>Phytophthora</em>,
+            support = 1.0). A stitched 3-exon chorismate synthase on <em>Podura aquatica</em> JBJWFB010000058.1
+            (15.37 Mb) groups with fungi. Similarly, <em>Mesaphorura yosii</em> CM102277.1 groups with Ascomycota
+            fungi, while <em>Owenia</em> genes split between bacteria and Alveolata. Animals acquired shikimate enzymes
+            on separate occasions.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #ffffff; border-radius: 10px;">
+
+<rect x="1" y="1" width="958" height="558" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="26" y="34" font-size="17" font-weight="700" fill="#0f172a">Figure 2. BUSHWHACKER Mosaic HGT Origins and GARD Recombination Scan</text>
+<text x="26" y="54" font-size="12" fill="#475569">All 8 bdelloid trees are 100% monophyletic (sup = 1.0) yet trace to distinct microbial clades; springtails &amp; Owenia acquire independently</text>
+<rect x="24" y="74" width="490" height="462" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="38" y="98" font-size="13" font-weight="700" fill="#0f172a">BUSHWHACKER Sister-Clade Placements</text>
+<rect x="36" y="114" width="466" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="36" y="114" width="7" height="42" rx="3" fill="#0f766e"/>
+<text x="52" y="131" font-size="11.5" font-weight="700" fill="#0f172a">DAHP (Step 1)</text>
+<text x="52" y="147" font-size="10" fill="#64748b">46 tips | Bdelloid sup = 1.00</text>
+<text x="230" y="131" font-size="11" font-weight="700" fill="#0f766e">Bacteria (Thermotoga / Bacillus)</text>
+<text x="230" y="147" font-size="10" fill="#475569">Type I bacterial; Owenia separate</text>
+<rect x="36" y="164" width="466" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="36" y="164" width="7" height="42" rx="3" fill="#0284c7"/>
+<text x="52" y="181" font-size="11.5" font-weight="700" fill="#0f172a">AROM Joint (2-6)</text>
+<text x="52" y="197" font-size="10" fill="#64748b">49 tips | Bdelloid sup = 1.00</text>
+<text x="230" y="181" font-size="11" font-weight="700" fill="#0284c7">Bacteria (Halobacteriovorax)</text>
+<text x="230" y="197" font-size="10" fill="#475569">Chimerism across 5 domains</text>
+<rect x="36" y="214" width="466" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="36" y="214" width="7" height="42" rx="3" fill="#7c3aed"/>
+<text x="52" y="231" font-size="11.5" font-weight="700" fill="#0f172a">AROM D1: DHQS</text>
+<text x="52" y="247" font-size="10" fill="#64748b">51 tips | Bdelloid sup = 1.00</text>
+<text x="230" y="231" font-size="11" font-weight="700" fill="#7c3aed">Alveolata (Vitrella / Blepharisma)</text>
+<text x="230" y="247" font-size="10" fill="#475569">N-terminal protist block</text>
+<rect x="36" y="264" width="466" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="36" y="264" width="7" height="42" rx="3" fill="#7c3aed"/>
+<text x="52" y="281" font-size="11.5" font-weight="700" fill="#0f172a">AROM D2: EPSPS</text>
+<text x="52" y="297" font-size="10" fill="#64748b">51 tips | Bdelloid sup = 1.00</text>
+<text x="230" y="281" font-size="11" font-weight="700" fill="#7c3aed">Alveolata (Tetrahymena clade)</text>
+<text x="230" y="297" font-size="10" fill="#475569">Collembola SK in Oomycetes</text>
+<rect x="36" y="314" width="466" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="36" y="314" width="7" height="42" rx="3" fill="#7c3aed"/>
+<text x="52" y="331" font-size="11.5" font-weight="700" fill="#0f172a">AROM D3: SK</text>
+<text x="52" y="347" font-size="10" fill="#64748b">41 tips | Bdelloid sup = 1.00</text>
+<text x="230" y="331" font-size="11" font-weight="700" fill="#7c3aed">Alveolata (Tetrahymena clade)</text>
+<text x="230" y="347" font-size="10" fill="#475569">N-terminal protist block</text>
+<rect x="36" y="364" width="466" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="36" y="364" width="7" height="42" rx="3" fill="#b45309"/>
+<text x="52" y="381" font-size="11.5" font-weight="700" fill="#0f172a">AROM D4: DHQD</text>
+<text x="52" y="397" font-size="10" fill="#64748b">40 tips | Bdelloid sup = 1.00</text>
+<text x="230" y="381" font-size="11" font-weight="700" fill="#b45309">Owenia / Fungi (Saccharomyces)</text>
+<text x="230" y="397" font-size="10" fill="#475569">Post-codon-645 shift</text>
+<rect x="36" y="414" width="466" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="36" y="414" width="7" height="42" rx="3" fill="#b45309"/>
+<text x="52" y="431" font-size="11.5" font-weight="700" fill="#0f172a">AROM D5: SDH</text>
+<text x="52" y="447" font-size="10" fill="#64748b">38 tips | Bdelloid sup = 1.00</text>
+<text x="230" y="431" font-size="11" font-weight="700" fill="#b45309">Owenia / Amoebozoa / Fungi</text>
+<text x="230" y="447" font-size="10" fill="#475569">Post-codon-645 shift</text>
+<rect x="36" y="464" width="466" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="36" y="464" width="7" height="42" rx="3" fill="#0d9488"/>
+<text x="52" y="481" font-size="11.5" font-weight="700" fill="#0f172a">CS (Step 7)</text>
+<text x="52" y="497" font-size="10" fill="#64748b">42 tips | Bdelloid sup = 0.999</text>
+<text x="230" y="481" font-size="11" font-weight="700" fill="#0d9488">Amoebozoa (Planoprotostelium)</text>
+<text x="230" y="497" font-size="10" fill="#475569">Podura 3-exon CS in Fungi</text>
+<rect x="530" y="74" width="406" height="238" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="546" y="98" font-size="13" font-weight="700" fill="#0f172a">HyPhy 3 GARD AROM Mosaicism Test</text>
+<text x="546" y="116" font-size="11" fill="#475569">10,397 models in 96.4 s | Baseline c-AIC: 104,277.5</text>
+<rect x="566" y="134" width="344" height="120" fill="#ffffff" stroke="#e2e8f0"/>
+<polyline points="586.0,238.0 619.8,171.2 653.6,168.0 687.3,165.9 890.0,155.3" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="586.0" cy="238.0" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="619.8" cy="171.2" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="653.6" cy="168.0" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="687.3" cy="165.9" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="890.0" cy="155.3" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="619.8" y1="175.2" x2="633.8" y2="193.2" stroke="#be123c" stroke-width="1"/>
+<text x="637.8" y="197.2" font-size="10.5" font-weight="700" fill="#be123c">BP1 codon 645: +556.8</text>
+<text x="805.0" y="146.3" font-size="10.5" font-weight="700" fill="#0f766e">9 BPs: +689.5</text>
+<text x="738.0" y="270" font-size="10.5" text-anchor="middle" fill="#475569">GARD Breakpoints (KH p=0.032/0.011; adj incongruence: False)</text>
+<text x="576" y="149" font-size="10" fill="#64748b">Delta c-AIC</text>
+<text x="546" y="294" font-size="10.5" fill="#334155">Codon 645 divides N-term Alveolata (D1-D3) from C-term (D4-D5)</text>
+<rect x="530" y="326" width="406" height="210" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="546" y="350" font-size="13" font-weight="700" fill="#0f172a">Metazoan Comparators: Independent Acquisitions</text>
+<circle cx="552" cy="374" r="4" fill="#1d4ed8"/>
+<text x="564" y="377" font-size="11" font-weight="700" fill="#0f172a">Folsomia candida (Collembola)</text>
+<text x="564" y="390" font-size="10" fill="#475569">SK nests in Oomycetes (Phytophthora, sup=1.0)</text>
+<circle cx="552" cy="407" r="4" fill="#1d4ed8"/>
+<text x="564" y="410" font-size="11" font-weight="700" fill="#0f172a">Podura aquatica (Collembola)</text>
+<text x="564" y="423" font-size="10" fill="#475569">3-exon CS (JBJWFB010000058.1) nests in Fungi</text>
+<circle cx="552" cy="440" r="4" fill="#1d4ed8"/>
+<text x="564" y="443" font-size="11" font-weight="700" fill="#0f172a">Mesaphorura yosii (Collembola)</text>
+<text x="564" y="456" font-size="10" fill="#475569">CM102277.1 fragment nests in Fungi (sup=1.0)</text>
+<circle cx="552" cy="473" r="4" fill="#7c3aed"/>
+<text x="564" y="476" font-size="11" font-weight="700" fill="#0f172a">Owenia fusiformis (Annelid)</text>
+<text x="564" y="489" font-size="10" fill="#475569">CAH1786315 in Bacteria; CAH1786519 in Alveolata</text>
+<circle cx="552" cy="506" r="4" fill="#15803d"/>
+<text x="564" y="509" font-size="11" font-weight="700" fill="#0f172a">Contamination Hypothesis</text>
+<text x="564" y="522" font-size="10" fill="#475569">Rejected: chr linkage + introns + Logan coverage</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Mosaic evolutionary history across BUSHWHACKER trees and GARD.</strong> Left: sister-clade
+                placements for each enzyme and individual AROM domain show distinct bacterial, Alveolata, and
+                fungal/amoebozoan affinities while keeping 1.0 support for bdelloid monophyly. Right: GARD c-AIC jump at
+                codon 645 and independent placements for Collembola and <em>Owenia</em> comparators.
+            </figcaption>
+        </figure>
+
+        <h2>3. Focaloop Streaming Falsifies Pathogen-Challenge Co-Activation</h2>
+        <p>
+            Follow-up #1 in Conjecture #36 proposed that shikimate genes co-activate with horizontally acquired NRPS and
+            PKS clusters during fungal attack. Focaloop v0.5.4 ExpressionLoop tested that idea across Nowell et al.
+            (2024) dataset PRJEB39927 by streaming k=31 Logan unitigs. In <em>A. ricciae</em>, Focaloop's homogeneity
+            gate halted 12-run auto mode when ERR4469904 (AD1X24d) returned HTTP 404 on Logan S3. Isolating the 11
+            available runs produced c36.focaloop.tar.zst (54 MB, 1,097.1 MB unitigs vs 30,219.4 MB FASTQ, 27.6x reduction
+            in 372.7 s). In <em>A. vaga</em>, all 12 runs streamed cleanly into c36_avag.focaloop.tar.zst (85 MB, 893.1 MB
+            vs 30,835.8 MB, 34.5x reduction in 297.5 s).
+        </p>
+        <p>
+            Differential expression at 24 hours post-infection (T24) flatly refutes co-activation in both rotifer
+            species. NRPS genes jump sharply upward: AVAG_g48151 climbs +2.44 log2FC (padj = 1.74e-11) and AVAG_g23567
+            climbs +2.28 log2FC (padj = 2.23e-8) in <em>A. vaga</em>. In <em>A. ricciae</em>, NRPS locus XAT740_LOCUS29689
+            surges +9.60 log2FC (padj = 2.00e-45). Native flanking gene XAT740_LOCUS2485 (14-3-3) on the exact same
+            <em>A. ricciae</em> contig also rises +2.19 log2FC (padj = 1.25e-20).
+        </p>
+        <p>
+            Meanwhile, every quantified shikimate gene shifts downward. In <em>A. vaga</em> T24, isochorismate synthase
+            (AVAG_g54003, -1.44 log2FC, padj = 2.20e-5), AROM-C (-1.41, padj = 2.22e-5), AROM-N (-1.38, padj = 6.61e-4),
+            and chorismate synthase (-0.85, padj = 7.40e-5) repress significantly. Candidate phenylpropanoid genes
+            (AVAG_g53579 and AVAG_g20492) remain barely expressed. In <em>A. ricciae</em>, chorismate synthase drops at
+            T24 (-1.30 log2FC, padj = 2.18e-4) and T7 (-1.07, padj = 6.96e-4). Offline focaloop query passes for T7 ran
+            in 157.6 s and 174.5 s with zero network bytes downloaded.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #ffffff; border-radius: 10px;">
+
+<rect x="1" y="1" width="958" height="558" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="26" y="34" font-size="17" font-weight="700" fill="#0f172a">Figure 3. Focaloop Fungal-Challenge Audit Falsifies Shikimate Co-Activation (PRJEB39927)</text>
+<text x="26" y="54" font-size="12" fill="#475569">Logan unitig streaming (27.6x &amp; 34.5x wire reduction) + 0 B offline query: NRPS/PKS &amp; native neighbor surge while shikimate represses</text>
+<rect x="24" y="72" width="446" height="416" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="38" y="95" font-size="12.5" font-weight="700" fill="#0f172a">A. vaga (c36_avag.focaloop.tar.zst, 34.5x)</text>
+<text x="38" y="112" font-size="10.5" fill="#475569">893.1 MB unitigs vs 30,835.8 MB FASTQ | 11,437 DEGs (T24)</text>
+<line x1="242" y1="126" x2="242" y2="462" stroke="#64748b" stroke-width="1.5"/>
+<text x="242" y="476" font-size="10" text-anchor="middle" fill="#475569">0 (log2FC)</text>
+<text x="36" y="150" font-size="10.5" font-weight="600" fill="#1e293b">AVAG_g48151 (NRPS)</text>
+<text x="36" y="162" font-size="9.5" fill="#64748b">padj=1.7e-11</text>
+<rect x="242.0" y="139" width="78.0" height="12" rx="2" fill="#0f766e"/>
+<rect x="242.0" y="153" width="46.4" height="10" rx="2" fill="#5eead4" stroke="#475569" stroke-width="0.4"/>
+<text x="324.0" y="150" font-size="9.5" font-weight="700" text-anchor="start" fill="#1e293b">+2.44</text>
+<text x="36" y="190" font-size="10.5" font-weight="600" fill="#1e293b">AVAG_g23567 (NRPS)</text>
+<text x="36" y="202" font-size="9.5" fill="#64748b">padj=2.2e-8</text>
+<rect x="242.0" y="179" width="72.8" height="12" rx="2" fill="#0f766e"/>
+<rect x="242.0" y="193" width="45.6" height="10" rx="2" fill="#5eead4" stroke="#475569" stroke-width="0.4"/>
+<text x="318.8" y="190" font-size="9.5" font-weight="700" text-anchor="start" fill="#1e293b">+2.28</text>
+<text x="36" y="230" font-size="10.5" font-weight="600" fill="#1e293b">AVAG_g53579 (PF00221)</text>
+<text x="36" y="242" font-size="9.5" fill="#64748b">padj=low_depth</text>
+<rect x="219.7" y="219" width="22.3" height="12" rx="2" fill="#94a3b8"/>
+<rect x="204.6" y="233" width="37.4" height="10" rx="2" fill="#fda4af" stroke="#475569" stroke-width="0.4"/>
+<text x="200.6" y="230" font-size="9.5" font-weight="700" text-anchor="end" fill="#1e293b">-0.70</text>
+<text x="36" y="270" font-size="10.5" font-weight="600" fill="#1e293b">AVAG_g56373 (CS, Step 7)</text>
+<text x="36" y="282" font-size="9.5" fill="#64748b">padj=7.4e-5</text>
+<rect x="214.8" y="259" width="27.2" height="12" rx="2" fill="#be123c"/>
+<rect x="232.9" y="273" width="9.1" height="10" rx="2" fill="#fda4af" stroke="#475569" stroke-width="0.4"/>
+<text x="210.8" y="270" font-size="9.5" font-weight="700" text-anchor="end" fill="#1e293b">-0.85</text>
+<text x="36" y="310" font-size="10.5" font-weight="600" fill="#1e293b">AVAG_g54002 (AROM-N)</text>
+<text x="36" y="322" font-size="9.5" fill="#64748b">padj=6.6e-4</text>
+<rect x="198.0" y="299" width="44.0" height="12" rx="2" fill="#be123c"/>
+<rect x="229.1" y="313" width="12.9" height="10" rx="2" fill="#fda4af" stroke="#475569" stroke-width="0.4"/>
+<text x="194.0" y="310" font-size="9.5" font-weight="700" text-anchor="end" fill="#1e293b">-1.38</text>
+<text x="36" y="350" font-size="10.5" font-weight="600" fill="#1e293b">AVAG_g54001 (AROM-C)</text>
+<text x="36" y="362" font-size="9.5" fill="#64748b">padj=2.2e-5</text>
+<rect x="196.8" y="339" width="45.2" height="12" rx="2" fill="#be123c"/>
+<rect x="229.0" y="353" width="13.0" height="10" rx="2" fill="#fda4af" stroke="#475569" stroke-width="0.4"/>
+<text x="192.8" y="350" font-size="9.5" font-weight="700" text-anchor="end" fill="#1e293b">-1.41</text>
+<text x="36" y="390" font-size="10.5" font-weight="600" fill="#1e293b">AVAG_g54003 (IsoCS)</text>
+<text x="36" y="402" font-size="9.5" fill="#64748b">padj=2.2e-5</text>
+<rect x="196.0" y="379" width="46.0" height="12" rx="2" fill="#be123c"/>
+<rect x="222.4" y="393" width="19.6" height="10" rx="2" fill="#fda4af" stroke="#475569" stroke-width="0.4"/>
+<text x="192.0" y="390" font-size="9.5" font-weight="700" text-anchor="end" fill="#1e293b">-1.44</text>
+<rect x="490" y="72" width="446" height="416" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="504" y="95" font-size="12.5" font-weight="700" fill="#0f172a">A. ricciae (c36.focaloop.tar.zst, 27.6x)</text>
+<text x="504" y="112" font-size="10.5" fill="#475569">1,097.1 MB unitigs vs 30,219.4 MB FASTQ | 16,842 DEGs (T24)</text>
+<line x1="708" y1="126" x2="708" y2="462" stroke="#64748b" stroke-width="1.5"/>
+<text x="708" y="476" font-size="10" text-anchor="middle" fill="#475569">0 (log2FC)</text>
+<text x="502" y="150" font-size="10.5" font-weight="600" fill="#1e293b">LOCUS29689 (NRPS)</text>
+<text x="502" y="162" font-size="9.5" fill="#64748b">padj=2.0e-45</text>
+<rect x="708.0" y="139" width="89.3" height="12" rx="2" fill="#0f766e"/>
+<rect x="708.0" y="153" width="54.4" height="10" rx="2" fill="#5eead4" stroke="#475569" stroke-width="0.4"/>
+<text x="801.3" y="150" font-size="9.5" font-weight="700" text-anchor="start" fill="#1e293b">+9.60</text>
+<text x="502" y="190" font-size="10.5" font-weight="600" fill="#1e293b">LOCUS29690 (NRPS)</text>
+<text x="502" y="202" font-size="9.5" fill="#64748b">padj=2.7e-8</text>
+<rect x="708.0" y="179" width="81.6" height="12" rx="2" fill="#0f766e"/>
+<rect x="708.0" y="193" width="55.3" height="10" rx="2" fill="#5eead4" stroke="#475569" stroke-width="0.4"/>
+<text x="793.6" y="190" font-size="9.5" font-weight="700" text-anchor="start" fill="#1e293b">+8.78</text>
+<text x="502" y="230" font-size="10.5" font-weight="600" fill="#1e293b">LOCUS53545 (NRPS)</text>
+<text x="502" y="242" font-size="9.5" fill="#64748b">padj=1.9e-10</text>
+<rect x="708.0" y="219" width="68.0" height="12" rx="2" fill="#0f766e"/>
+<rect x="708.0" y="233" width="35.1" height="10" rx="2" fill="#5eead4" stroke="#475569" stroke-width="0.4"/>
+<text x="780.0" y="230" font-size="9.5" font-weight="700" text-anchor="start" fill="#1e293b">+7.31</text>
+<text x="502" y="270" font-size="10.5" font-weight="600" fill="#1e293b">LOCUS2485 (14-3-3 flank)</text>
+<text x="502" y="282" font-size="9.5" fill="#64748b">padj=1.3e-20</text>
+<rect x="708.0" y="259" width="20.3" height="12" rx="2" fill="#0f766e"/>
+<rect x="708.0" y="273" width="15.1" height="10" rx="2" fill="#5eead4" stroke="#475569" stroke-width="0.4"/>
+<text x="732.3" y="270" font-size="9.5" font-weight="700" text-anchor="start" fill="#1e293b">+2.19</text>
+<text x="502" y="310" font-size="10.5" font-weight="600" fill="#1e293b">LOCUS2492 (DAHP)</text>
+<text x="502" y="322" font-size="9.5" fill="#64748b">padj=ns (0.72)</text>
+<rect x="705.0" y="299" width="3.0" height="12" rx="2" fill="#94a3b8"/>
+<rect x="700.6" y="313" width="7.4" height="10" rx="2" fill="#fda4af" stroke="#475569" stroke-width="0.4"/>
+<text x="696.6" y="310" font-size="9.5" font-weight="700" text-anchor="end" fill="#1e293b">-0.33</text>
+<text x="502" y="350" font-size="10.5" font-weight="600" fill="#1e293b">LOCUS2490 (AROM-N)</text>
+<text x="502" y="362" font-size="9.5" fill="#64748b">padj=ns (0.13)</text>
+<rect x="697.2" y="339" width="10.8" height="12" rx="2" fill="#94a3b8"/>
+<rect x="700.5" y="353" width="7.5" height="10" rx="2" fill="#fda4af" stroke="#475569" stroke-width="0.4"/>
+<text x="693.2" y="350" font-size="9.5" font-weight="700" text-anchor="end" fill="#1e293b">-1.16</text>
+<text x="502" y="390" font-size="10.5" font-weight="600" fill="#1e293b">LOCUS2493 (CS, Step 7)</text>
+<text x="502" y="402" font-size="9.5" fill="#64748b">padj=2.2e-4</text>
+<rect x="695.9" y="379" width="12.1" height="12" rx="2" fill="#be123c"/>
+<rect x="698.1" y="393" width="9.9" height="10" rx="2" fill="#fda4af" stroke="#475569" stroke-width="0.4"/>
+<text x="691.9" y="390" font-size="9.5" font-weight="700" text-anchor="end" fill="#1e293b">-1.30</text>
+<text x="502" y="430" font-size="10.5" font-weight="600" fill="#1e293b">LOCUS2489 (AROM-C)</text>
+<text x="502" y="442" font-size="9.5" fill="#64748b">padj=0.053</text>
+<rect x="695.3" y="419" width="12.7" height="12" rx="2" fill="#94a3b8"/>
+<rect x="697.4" y="433" width="10.6" height="10" rx="2" fill="#fda4af" stroke="#475569" stroke-width="0.4"/>
+<text x="691.3" y="430" font-size="9.5" font-weight="700" text-anchor="end" fill="#1e293b">-1.37</text>
+<rect x="24" y="498" width="912" height="46" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<rect x="40" y="514" width="12" height="12" rx="2" fill="#0f766e"/>
+<text x="58" y="524" font-size="11" fill="#1e293b">T24 Up (27.6x/34.5x pass)</text>
+<rect x="218" y="514" width="12" height="12" rx="2" fill="#be123c"/>
+<text x="236" y="524" font-size="11" fill="#1e293b">T24 Down (shikimate repressed)</text>
+<rect x="424" y="514" width="12" height="12" rx="2" fill="#fda4af" stroke="#475569" stroke-width="0.5"/>
+<text x="442" y="524" font-size="11" fill="#1e293b">T7 zero-download focaloop query (0 B network, 157-175 s)</text>
+<text x="920" y="524" font-size="11" font-weight="700" text-anchor="end" fill="#0f766e">ERR4469904 gate stopped leak</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Differential expression during fungal challenge (PRJEB39927).</strong> Solid bars show
+                T24 Focaloop ExpressionLoop log2FoldChange; pale bars show T7 zero-download focaloop query results (0 B
+                network traffic). NRPS toxin clusters and native neighbor LOCUS2485 surge while shikimate enzymes repress.
+            </figcaption>
+        </figure>
+
+        <h2>4. HyPhy 3 Codon Models: Catalytic Lock vs Rotaria Pseudogene Decay</h2>
+        <p>
+            Pairwise dN/dS averages can hide hypermutable bases or blend intact alleles with pseudogenes. Routing SQUINT
+            codon alignments through WALRUS and HyPhy 3 (FEL, MEME, BUSTED-E with SynREVCodon, and RELAX) solves both
+            biases. Across the four intact genera, BUSTED-E detects no gene-wide diversifying selection in DAHP synthase
+            (p = 0.150), intact AROM (p = 0.187), or chorismate synthase (p = 0.309).
+        </p>
+        <p>
+            Mapping Swiss-Prot active-site pockets shows strict purifying conservation. All four intact genera keep 7/7
+            DAHP catalytic residues, 20/20 EPSPS active sites, and 42/52 yeast ARO1 sites intact. Across 114 mapped
+            active codons, FEL flags 28.9% (33/114) as purifying at p &lt;= 0.05 vs 15.7% (376/2,402) in background
+            positions. Summed beta/alpha ratios drop 11.4-fold tighter inside active sites (0.0027 vs 0.0309 background),
+            hitting 100% (7/7 at p &lt;= 0.10) and 0.0001 beta/alpha in DAHP synthase.
+        </p>
+        <p>
+            By contrast, <em>Rotaria</em> genomes show widespread decay across 59 assemblies. <em>Rotaria sordida</em>
+            (8/8) and <em>Rotaria sp. Silwood1</em> (8/10) retain C-terminal AROM fragments with 36 to 95 genomic stop
+            codons and zero chorismate synthase. HyPhy 3 RELAX confirms relaxed selection on those <em>Rotaria</em>
+            branches (K = 0.5394, LRT = 6.52, p = 0.0107; MG94 omega rises from 0.197 to 0.329; BUSTED-E p = 0.0482).
+            Direct catalytic lesions include D102Y, G128S, and A130M in shikimate dehydrogenase plus D36N and G82D in
+            shikimate kinase. WALRUS also flags CpG hypermutation in 6 of 12 positive AROM sites (2.69x, p = 0.0142) and
+            compositional drift in <em>M. quadricornifera</em> (p = 2.66e-10).
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #ffffff; border-radius: 10px;">
+
+<rect x="1" y="1" width="958" height="518" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="26" y="34" font-size="17" font-weight="700" fill="#0f172a">Figure 4. HyPhy 3 Codon ML: Active-Site Lock vs Rotaria Decay and WALRUS CpG Confounding</text>
+<text x="26" y="54" font-size="12" fill="#475569">Replacing pairwise Nei-Gojobori dN/dS with FEL, MEME, BUSTED-E, RELAX (--branch-lengths scaled), and WALRUS mutational audits</text>
+<rect x="24" y="74" width="445" height="422" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="40" y="98" font-size="13" font-weight="700" fill="#0f172a">Panel A. Active-Site Purifying Lock (FEL + Swiss-Prot)</text>
+<text x="40" y="122" font-size="11" font-weight="700" fill="#334155">1) Fraction of Codons Under Significant FEL Purifying Selection (p &lt;= 0.05)</text>
+<text x="40" y="149" font-size="10.5" font-weight="600" fill="#1e293b">DAHP Active (n=7)</text>
+<rect x="206" y="138" width="157.1" height="15" rx="3" fill="#0f766e"/>
+<text x="369.1" y="149" font-size="10" font-weight="700" fill="#0f172a">71.4%</text>
+<text x="40" y="162" font-size="9.5" fill="#64748b">100% at p&lt;=0.10</text>
+<text x="40" y="187" font-size="10.5" font-weight="600" fill="#1e293b">AROM Active (n=90)</text>
+<rect x="206" y="176" width="58.7" height="15" rx="3" fill="#0d9488"/>
+<text x="270.7" y="187" font-size="10" font-weight="700" fill="#0f172a">26.7%</text>
+<text x="40" y="200" font-size="9.5" fill="#64748b">42/52 ARO1, 20/20 EPSPS</text>
+<text x="40" y="225" font-size="10.5" font-weight="600" fill="#1e293b">CS Active (n=17)</text>
+<rect x="206" y="214" width="51.7" height="15" rx="3" fill="#0284c7"/>
+<text x="263.7" y="225" font-size="10" font-weight="700" fill="#0f172a">23.5%</text>
+<text x="40" y="238" font-size="9.5" fill="#64748b">3/3 Scer active sites</text>
+<text x="40" y="263" font-size="10.5" font-weight="600" fill="#1e293b">Combined Active (n=114)</text>
+<rect x="206" y="252" width="63.6" height="15" rx="3" fill="#15803d"/>
+<text x="275.6" y="263" font-size="10" font-weight="700" fill="#0f172a">28.9%</text>
+<text x="40" y="276" font-size="9.5" fill="#64748b">46.5% invariant (beta=0)</text>
+<text x="40" y="301" font-size="10.5" font-weight="600" fill="#1e293b">Background Codons (n=2,402)</text>
+<rect x="206" y="290" width="34.5" height="15" rx="3" fill="#64748b"/>
+<text x="246.5" y="301" font-size="10" font-weight="700" fill="#0f172a">15.7%</text>
+<text x="40" y="314" font-size="9.5" fill="#64748b">376/2402 (1.84x lower)</text>
+<line x1="40" y1="334" x2="452" y2="334" stroke="#cbd5e1"/>
+<text x="40" y="354" font-size="11" font-weight="700" fill="#334155">2) Sum(beta) / Sum(alpha) Ratio: 11.4x Tighter at Active Sites</text>
+<text x="40" y="382" font-size="10.5" font-weight="600" fill="#1e293b">Active Sites (n=114)</text>
+<rect x="206" y="371" width="3.0" height="14" rx="3" fill="#15803d"/>
+<text x="215.0" y="382" font-size="10" font-weight="700" fill="#0f172a">0.0027</text>
+<text x="40" y="410" font-size="10.5" font-weight="600" fill="#1e293b">Background (n=2,402)</text>
+<rect x="206" y="399" width="28.6" height="14" rx="3" fill="#64748b"/>
+<text x="240.6" y="410" font-size="10" font-weight="700" fill="#0f172a">0.0309</text>
+<text x="40" y="438" font-size="10.5" font-weight="600" fill="#1e293b">DAHP Active vs Bg</text>
+<rect x="206" y="427" width="3.0" height="14" rx="3" fill="#0f766e"/>
+<text x="215.0" y="438" font-size="10" font-weight="700" fill="#0f172a">0.0001</text>
+<text x="40" y="466" font-size="10.5" font-weight="600" fill="#1e293b">DAHP Bg (all codons)</text>
+<rect x="206" y="455" width="171.5" height="14" rx="3" fill="#94a3b8"/>
+<text x="383.5" y="466" font-size="10" font-weight="700" fill="#0f172a">0.1854</text>
+<rect x="485" y="74" width="451" height="422" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="501" y="98" font-size="13" font-weight="700" fill="#0f172a">Panel B. Rotaria Pseudogene Decay &amp; WALRUS Mutational Audits</text>
+<rect x="501" y="114" width="419" height="82" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1"/>
+<text x="513" y="133" font-size="11.5" font-weight="700" fill="#be123c">AROM C-term: Rotaria sordida / Silwood1 Decay</text>
+<text x="513" y="150" font-size="10.5" font-weight="600" fill="#0f172a">RELAX K = 0.5394 (LRT = 6.52, p = 0.0107)</text>
+<text x="513" y="166" font-size="10" fill="#334155">MG94 omega: 0.197 -&gt; 0.329 | BUSTED-E p = 0.0482</text>
+<text x="513" y="182" font-size="10" fill="#475569">Catalytic hits: D102Y, G128S, A130M (SDH); D36N, G82D (SK)</text>
+<rect x="501" y="206" width="419" height="82" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+<text x="513" y="225" font-size="11.5" font-weight="700" fill="#b45309">AROM Intact (1,559 codons, 4 intact genera)</text>
+<text x="513" y="242" font-size="10.5" font-weight="600" fill="#0f172a">FEL purifying = 237 (p&lt;=0.05) | BUSTED-E p = 0.1868</text>
+<text x="513" y="258" font-size="10" fill="#334155">WALRUS CpG alert: 6/12 (50%) pos sites at CpG (2.69x, p = 0.0142)</text>
+<text x="513" y="274" font-size="10" fill="#475569">Compositional drift on Mq_AROM (cp3 p = 2.66e-10)</text>
+<rect x="501" y="298" width="419" height="82" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1"/>
+<text x="513" y="317" font-size="11.5" font-weight="700" fill="#0369a1">DAHP Synthase (581 codons, incl. Mq paralog &amp; Rmac)</text>
+<text x="513" y="334" font-size="10.5" font-weight="600" fill="#0f172a">FEL purifying = 115 (p&lt;=0.05) | BUSTED-E p = 0.1496</text>
+<text x="513" y="350" font-size="10" fill="#334155">RELAX (paralog|Rmac) p = 0.1139 (no shift)</text>
+<text x="513" y="366" font-size="10" fill="#475569">WALRUS CpG/APOBEC 2/3 sites (3.08x) | Mq drift p = 3.69e-06</text>
+<rect x="501" y="390" width="419" height="82" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+<text x="513" y="409" font-size="11.5" font-weight="700" fill="#15803d">Chorismate Synthase (376 codons)</text>
+<text x="513" y="426" font-size="10.5" font-weight="600" fill="#0f172a">FEL purifying = 57 (p&lt;=0.05) | BUSTED-E p = 0.3085</text>
+<text x="513" y="442" font-size="10" fill="#334155">RELAX (paralog) p = 0.6973 | 0 MEME sites</text>
+<text x="513" y="458" font-size="10" fill="#475569">WALRUS stationary (cp3 p = 0.926), zero CpG bias</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Codon selection intensity across catalytic pockets and <em>Rotaria</em> decay.</strong>
+                Panel A: active-site enrichment for FEL purifying sites and 11.4x tighter beta/alpha constraint. Panel B:
+                RELAX relaxation in decaying <em>Rotaria</em> C-terminal AROM vs stable purifying selection in intact
+                orthologs, alongside WALRUS CpG and compositional drift flags.
+            </figcaption>
+        </figure>
+
+        <h2>5. Raw FASTQ Read Proof Across 988 Million Reads &amp; Wet-Lab Triage</h2>
+        <p>
+            Assembly graphs can still contain chimeric joins. Direct C 31-mer counting across 988,274,194 raw reads
+            from AWS S3 SRA archives bypasses assembly altogether. In <em>A. ricciae</em> WGS runs ERR2135445 (381.3M
+            reads) and ERR4467412 (90.5M reads), raw reads span Haplotype A entry and exit borders (J1 = 63 and 25
+            reads; J2 = 83 and 23 reads). Raw reads also confirm Haplotype B's empty bridge (84/99 and 16/22 reads) plus
+            15 to 95 unspliced intron boundaries with zero spliced reads.
+        </p>
+        <p>
+            In <em>A. ricciae</em> RNA-seq ERR2135448 (250.2M reads), raw reads flip to spliced junctions. Direct reads
+            cross AROM intron 1 (5 spliced reads), CS intron 1 (28 spliced reads), and CS intron 2 (24 spliced reads),
+            matching Logan unitigs (ka = 4.8 to 20.6). In <em>M. quadricornifera</em> Logan unitigs (SRR16518226 to
+            SRR16518229), C 31-mer filtering extracts 708, 57, 1,061, and 749 matching unitigs with 70.7x to 206.7x WGS
+            coverage and RNA detection in SRR16518227.
+        </p>
+        <p>
+            Raw read pairs also settle Conjecture #36's limitation in <em>Didymodactylos carnosus</em>. Across
+            ERR4467385 (77.2M reads) and ERR4467442 (189.0M reads), raw reads cross the DAHP 3-prime boundary (11 and 62
+            reads), intergenic gap (5 and 64 reads), native monooxygenase junction (11 and 70 reads), and AROM 49 nt
+            intron (10 and 95 reads). Mate-pair checks across 38.6M pairs in ERR4467385 link every segment continuously
+            from left flank to DAHP (11 pairs), gap1 (42 pairs), Monoox 1 (29 pairs), gap2 (61 pairs), Monoox 2 (29
+            pairs), and right flank (50 pairs).
+        </p>
+        <p>
+            This digital triage cuts wet-lab validation costs sharply for academic or CRO teams. A naive all-claims plan
+            costs roughly $130k to $190k ($160k midpoint) across multi-strain sequencing, fungal-challenge RNA-seq, and
+            seven recombinant assays. Trimming redundant work yields a focused $26k to $42k ($34k midpoint) plan—a 79%
+            reduction (~$126k saved) centered on junction PCR, constitutive RT-PCR, 13C-glucose flux, and
+            <em>E. coli aro</em>- rescue.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #ffffff; border-radius: 10px;">
+
+<rect x="1" y="1" width="958" height="558" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="26" y="34" font-size="17" font-weight="700" fill="#0f172a">Figure 5. Raw FASTQ / Logan Audit and Wet-Lab Validation Triage Budget</text>
+<text x="26" y="54" font-size="12" fill="#475569">Direct unamplified read junctions, spliced RNA unitigs, Didymodactylos mate bridging, and academic/CRO cost reduction</text>
+<rect x="24" y="74" width="510" height="462" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="38" y="98" font-size="13" font-weight="700" fill="#0f172a">Raw-Read &amp; Logan Verification Ledger</text>
+<rect x="36" y="114" width="486" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="48" y="132" font-size="11.5" font-weight="700" fill="#0f172a">ERR2135445 (A. ricciae WGS, 381.3M reads)</text>
+<text x="48" y="148" font-size="9.6" fill="#334155">J1=63, J2=83, HapB=84/99; 53-95 unspliced intron reads (0 spliced)</text>
+<rect x="432" y="126" width="80" height="22" rx="4" fill="#dcfce7"/>
+<text x="472" y="141" font-size="9.8" font-weight="700" text-anchor="middle" fill="#15803d">CONFIRMED</text>
+<rect x="36" y="170" width="486" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="48" y="188" font-size="11.5" font-weight="700" fill="#0f172a">ERR4467412 (A. ricciae WGS, 90.5M reads)</text>
+<text x="48" y="204" font-size="9.6" fill="#334155">J1=25, J2=23, HapB=16/22; 15-37 unspliced intron reads (0 spliced)</text>
+<rect x="432" y="182" width="80" height="22" rx="4" fill="#dcfce7"/>
+<text x="472" y="197" font-size="9.8" font-weight="700" text-anchor="middle" fill="#15803d">CONFIRMED</text>
+<rect x="36" y="226" width="486" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="48" y="244" font-size="11.5" font-weight="700" fill="#0f172a">ERR2135448 (A. ricciae RNA, 250.2M reads)</text>
+<text x="48" y="260" font-size="9.6" fill="#334155">Spliced: Int1=5, Int2=28, Int3=24 (vs 0-1 unspliced); Logan unitigs ka=4.8-20.6</text>
+<rect x="432" y="238" width="80" height="22" rx="4" fill="#ccfbf1"/>
+<text x="472" y="253" font-size="9.8" font-weight="700" text-anchor="middle" fill="#0f766e">SPLICED</text>
+<rect x="36" y="282" width="486" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="48" y="300" font-size="11.5" font-weight="700" fill="#0f172a">ERR4467385 (D. carnosus WGS, 77.2M reads)</text>
+<text x="48" y="316" font-size="9.6" fill="#334155">DAHP_end=11, Monoox=11, Int49=10; mate chain 11-&gt;42-&gt;29-&gt;61-&gt;29-&gt;50 pairs</text>
+<rect x="432" y="294" width="80" height="22" rx="4" fill="#dbeafe"/>
+<text x="472" y="309" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1d4ed8">ANCHORED</text>
+<rect x="36" y="338" width="486" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="48" y="356" font-size="11.5" font-weight="700" fill="#0f172a">ERR4467442 (D. carnosus WGS, 189.0M reads)</text>
+<text x="48" y="372" font-size="9.6" fill="#334155">DAHP_end=62, gap=64, Monoox=70, Int49=95 (Logan E.coli 4.7x trace only)</text>
+<rect x="432" y="350" width="80" height="22" rx="4" fill="#dbeafe"/>
+<text x="472" y="365" font-size="9.8" font-weight="700" text-anchor="middle" fill="#1d4ed8">ANCHORED</text>
+<rect x="36" y="394" width="486" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="48" y="412" font-size="11.5" font-weight="700" fill="#0f172a">SRR16518226-29 (M. quadricornifera Logan)</text>
+<text x="48" y="428" font-size="9.6" fill="#334155">708+57+1061+749 unitigs; WGS ka=70.7-206.7x; RNA SRR27 DAHP/AROM/CS</text>
+<rect x="432" y="406" width="80" height="22" rx="4" fill="#dcfce7"/>
+<text x="472" y="421" font-size="9.8" font-weight="700" text-anchor="middle" fill="#15803d">VERIFIED</text>
+<rect x="36" y="450" width="486" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="48" y="468" font-size="11.5" font-weight="700" fill="#0f172a">ERR4469904 (AD1X24d, missing in Logan S3)</text>
+<text x="48" y="484" font-size="9.6" fill="#334155">Focaloop homogeneity gate stopped 12-run auto; isolated to 11 Logan runs</text>
+<rect x="432" y="462" width="80" height="22" rx="4" fill="#fef3c7"/>
+<text x="472" y="477" font-size="9.8" font-weight="700" text-anchor="middle" fill="#b45309">GATE PASS</text>
+<rect x="550" y="74" width="386" height="462" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="566" y="98" font-size="13" font-weight="700" fill="#0f172a">Wet-Lab Validation Budget (Academic / CRO)</text>
+<text x="566" y="116" font-size="10.5" fill="#475569">Ballpark assay triage across executed computational gates</text>
+<text x="566" y="148" font-size="11.5" font-weight="700" fill="#be123c">Naive All-Claims Plan (~$160k midpoint; $130k-$190k)</text>
+<rect x="566.0" y="158" width="80.8" height="24" fill="#94a3b8" stroke="#ffffff"/>
+<rect x="646.8" y="158" width="93.5" height="24" fill="#64748b" stroke="#ffffff"/>
+<rect x="740.2" y="158" width="68.0" height="24" fill="#475569" stroke="#ffffff"/>
+<rect x="808.2" y="158" width="97.7" height="24" fill="#334155" stroke="#ffffff"/>
+<rect x="566" y="194" width="10" height="10" fill="#94a3b8"/>
+<text x="582" y="203" font-size="10" fill="#334155">Multi-strain WGS/Hi-C (Ar/Av/As/Dc/Mq) (~$38k)</text>
+<rect x="566" y="212" width="10" height="10" fill="#64748b"/>
+<text x="582" y="221" font-size="10" fill="#334155">All 7 recombinant enzyme assays + mutants (~$44k)</text>
+<rect x="566" y="230" width="10" height="10" fill="#475569"/>
+<text x="582" y="239" font-size="10" fill="#334155">13C-shikimate LC-MS/MS + fungal infection (~$32k)</text>
+<rect x="566" y="248" width="10" height="10" fill="#334155"/>
+<text x="582" y="257" font-size="10" fill="#334155">Rotaria/springtail rescue + KO/CRISPR (~$46k)</text>
+<text x="566" y="286" font-size="11.5" font-weight="700" fill="#0f766e">Triaged Plan (~$34k midpoint; $26k-$42k) — 79% Saved</text>
+<rect x="566.0" y="296" width="7.4" height="24" fill="#0d9488" stroke="#ffffff"/>
+<rect x="573.4" y="296" width="5.3" height="24" fill="#0284c7" stroke="#ffffff"/>
+<rect x="578.8" y="296" width="29.7" height="24" fill="#0f766e" stroke="#ffffff"/>
+<rect x="608.5" y="296" width="29.7" height="24" fill="#15803d" stroke="#ffffff"/>
+<rect x="566" y="332" width="10" height="10" fill="#0d9488"/>
+<text x="582" y="341" font-size="10" fill="#334155">Junc-PCR + Sanger (Hap A/B + Dc monoox) (~$3.5k)</text>
+<rect x="566" y="350" width="10" height="10" fill="#0284c7"/>
+<text x="582" y="359" font-size="10" fill="#334155">RT-qPCR on spliced AROM/CS (constitutive) (~$2.5k)</text>
+<rect x="566" y="368" width="10" height="10" fill="#0f766e"/>
+<text x="582" y="377" font-size="10" fill="#334155">Targeted 13C-Glc -&gt; shikimate/Phe LC-MS (~$14k)</text>
+<rect x="566" y="386" width="10" height="10" fill="#15803d"/>
+<text x="582" y="395" font-size="10" fill="#334155">AROM-CS complementation in E. coli aro- (~$14k)</text>
+<rect x="566" y="418" width="354" height="102" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="580" y="444" font-size="22" font-weight="800" fill="#0f766e">79% Bench Cost Saved</text>
+<text x="580" y="466" font-size="10.5" fill="#134e4a">Drops redundant fungal-challenge RNA-seq (already falsified),</text>
+<text x="580" y="482" font-size="10.5" fill="#134e4a">drops lost strains (A. vaga AD008, A. steineri, R. magnacalcarata),</text>
+<text x="580" y="498" font-size="10.5" fill="#134e4a">and skips HGT-contamination re-sequencing already settled in Logan.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | Unamplified raw FASTQ verification and bench budget triage.</strong> Left: exact read and
+                mate-pair counts across 988M reads from five ENA runs plus <em>M. quadricornifera</em> Logan unitigs and
+                Focaloop's ERR4469904 availability gate. Right: ballpark academic/CRO budget breakdown comparing naive vs
+                triaged validation plans (79% savings).
+            </figcaption>
+        </figure>
+
+        <h2>6. Complete Audit Ledger</h2>
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Module</th>
+                        <th>Tool / Archive</th>
+                        <th>Target Cohort</th>
+                        <th>Key Measured Statistic</th>
+                        <th>Audit Conclusion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Synteny &amp; Loss</td>
+                        <td>SQUINT search</td>
+                        <td>84 Bdelloidea + 7 outgroups</td>
+                        <td>4/4 Ar, 4/4 Dc, 3/3 Mq, 3/6 Av; 25,319 bp indel vs 2,419 bp Hap B</td>
+                        <td>Genuine hemizygous cluster; polymorphic loss in Av/As</td>
+                    </tr>
+                    <tr>
+                        <td>Mosaic HGT</td>
+                        <td>BUSHWHACKER + GARD</td>
+                        <td>8 protein trees + 10,397 GARD</td>
+                        <td>1.0 monophyletic support; GARD bp 645 delta c-AIC 556.8</td>
+                        <td>Single ancient chimeric capture; independent in springtails/Owenia</td>
+                    </tr>
+                    <tr>
+                        <td>Fungal Challenge</td>
+                        <td>Focaloop v0.5.4</td>
+                        <td>c36.focaloop.tar.zst (54 MB) &amp; c36_avag (85 MB)</td>
+                        <td>27.6x/34.5x wire cut; NRPS +9.60 FC vs CS -1.30/-0.85 FC</td>
+                        <td>Shikimate represses during attack; Follow-up #1 falsified</td>
+                    </tr>
+                    <tr>
+                        <td>Codon ML</td>
+                        <td>WALRUS + HyPhy 3</td>
+                        <td>114 active codons vs <em>Rotaria</em> decay</td>
+                        <td>11.4x lower active-site b/a; <em>Rotaria</em> RELAX K = 0.539, p = 0.0107</td>
+                        <td>Catalytic pockets locked in intact genera; pseudogenized in Rotaria</td>
+                    </tr>
+                    <tr>
+                        <td>Raw Reads</td>
+                        <td>C 31-mer + Dcar mates</td>
+                        <td>988.3M FASTQ reads + Mq Logan</td>
+                        <td>ERR4467412 DNA unspliced vs ERR2135448 RNA spliced; ERR4467385 mate chain</td>
+                        <td>Conclusive splicing and physical linkage in <em>D. carnosus</em></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">What Remains Open (Wet-Lab Priority)</div>
+            <p style="margin-bottom: 0;">
+                Genomics and transcriptomics confirm spliced, catalytically intact enzymes and refute pathogen defense.
+                However, actual 13C-glucose flux into chorismate and aromatic amino acids in living rotifers remains
+                untested. Heterologous complementation of <em>A. ricciae</em> AROM and chorismate synthase in auxotrophic
+                <em>E. coli</em> plus 13C-tracing in axenic rotifers are the essential bench experiments.
+            </p>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Master Scorecard</a>
+            <a href="2026-12-20-moss-caspase-gasdermin-conjecture-166.html" class="link-pill">#166 Moss Caspase</a>
+            <a href="2026-12-20-alga-deaminase-ung-fusion-conjecture-318.html" class="link-pill">#318 Alga Deam-UNG</a>
+            <a href="2026-12-20-frog-brca1-loss-conjecture-229.html" class="link-pill">#229 Frog BRCA1</a>
+            <a href="2026-12-20-soil-bacteria-gaa-23rd-amino-acid-conjecture-4.html" class="link-pill">#4 Soil GAA 23rd AA</a>
+            <a href="2026-12-20-bristlemouth-preassembled-antibody-conjecture-79.html" class="link-pill">#79 Bristlemouth Antibodies</a>
+            <a href="2026-12-20-ciliate-subcodon-microexons-conjecture-1.html" class="link-pill">#1 Ciliate Subcodon Microexons</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics audit of Claude Conjecture #36 &middot; Tools: SQUINT, SQUINT search, BUSHWHACKER, Focaloop v0.5.4 (c36.focaloop.tar.zst, c36_avag.focaloop.tar.zst), WALRUS, HyPhy 3, NCBI GenBank, Logan S3, ENA/AWS SRA.
+        </div>
+    </footer>
+</body>
+
+</html>
