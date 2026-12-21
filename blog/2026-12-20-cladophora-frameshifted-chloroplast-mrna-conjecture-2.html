@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Frameshifted Cladophora Chloroplast Genes Yield In-Frame mRNAs? Testing Conjecture #2 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Cladophora Frameshifted Chloroplast mRNAs (#2)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-cladophora-frameshifted-chloroplast-mrna-conjecture-2.html">
+    <meta name="twitter:description" content="Across 6 Cladophorales cohorts, 55 verified DNA-inserted loci yield 97-100% insertion-free mRNAs, with 78.2% non-homopolymer hairpins and 0.091% junction mismatch rates.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/cladophora_chloroplast_conjecture2_card.png">
+
+    <meta property="og:title" content="Do Frameshifted Cladophora Chloroplast Genes Yield In-Frame mRNAs? Testing Conjecture #2">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-cladophora-frameshifted-chloroplast-mrna-conjecture-2.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/cladophora_chloroplast_conjecture2_card.png">
+    <meta property="og:description" content="Pure-stack SQUINT v0.2.2, BUSHWHACKER, Wave-2 HyPhy 3, and Focaloop v0.5.4 audit of Conjecture #2 across 6 Cladophorales cohorts.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .kpi-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 20px 22px;
+            margin: 1.6rem 0 2.0rem 0;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+        }
+
+        .kpi-hero-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .kpi-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #134e4a;
+            color: #5eead4;
+            border: 1px solid #14b8a6;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (max-width: 720px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .kpi-card {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 12px 13px;
+        }
+
+        .kpi-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .kpi-label {
+            font-size: 0.76rem;
+            color: #cbd5e1;
+            margin-top: 5px;
+            line-height: 1.35;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.0rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .interactive-panel {
+            border: 1px solid var(--border-gray);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 1.5rem 0;
+            background: #f8fafc;
+        }
+
+        .filter-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--clade-teal);
+            border-color: var(--clade-teal);
+            color: #ffffff;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 20, 2026 &middot; Claude Conjectures #2 (Problem #45) &middot; Chloroplast Hairpin &amp; mRNA Restoration Audit</div>
+        <h1 class="post-title">Do Frameshifted Cladophora Chloroplast Genes Yield In-Frame mRNAs? Testing Conjecture #2</h1>
+        <p class="lead">
+            Chloroplast genomes in Cladophorales green algae fragment into hairpin chromosomes packed with short insertions. <a href="https://conjectures.claude.com/genome-gazing/45" target="_blank" rel="noopener">Claude Conjecture #2 (Problem #45)</a> proposes that cells remove these inserted nucleotides in mRNA to restore photosynthesis reading frames. An independent pure-stack audit across six paired cohorts confirms widespread RNA frame restoration at 55 loci. It also separates true excision from 51 unedited second-copy pseudogenes and reveals a non-homopolymer, binary skipping signature.
+        </p>
+
+        <div class="kpi-hero">
+            <div class="kpi-hero-header">
+                <span style="font-weight:700; font-size:0.98rem;">Pure-Stack Audit Snapshot: 2,450 ENA Runs &amp; 34 Deep Read Audits</span>
+                <span class="kpi-badge">CONJECTURE #2 SUPPORTED</span>
+            </div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-num">55 Loci</div>
+                    <div class="kpi-label">Verified DNA-inserted sites restored in 92–100% of mRNA</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">78.2%</div>
+                    <div class="kpi-label">Non-homopolymer hairpins &amp; repeats among skipped insertions</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">0.091%</div>
+                    <div class="kpi-label">RNA mismatch floor vs. 18–72% in 1,697 rRNA controls</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">83.0%</div>
+                    <div class="kpi-label">Wet-lab savings via Direct-RNA &amp; mutant RNAP triage</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="2026-12-19-protist-quadruplet-proline-conjecture-30.html" class="link-pill">#30 Protist Quadruplets</a>
+            <a href="2026-12-18-fungal-mito-agu-agc-code-conjecture-66.html" class="link-pill">#66 Fungal AGU/AGC Code</a>
+            <a href="2026-12-20-giant-virus-dual-genetic-code-conjecture-182.html" class="link-pill">#182 Giant Virus Code</a>
+            <a href="2026-12-20-asgard-permuted-circular-5s-rrna-conjecture-143.html" class="link-pill">#143 Asgard Circular 5S</a>
+            <a href="2026-12-20-alga-deaminase-ung-fusion-conjecture-318.html" class="link-pill">#318 Alga Deaminase-UNG</a>
+            <span class="link-pill">#122 Pending Audit</span>
+            <a href="2026-12-20-eukaryote-smc7-smc8-kleisin-complex-conjecture-103.html" class="link-pill">#103 SMC7/SMC8 Complex</a>
+            <a href="2026-12-20-asgard-enda-rtcb-mrna-splicing-conjecture-69.html" class="link-pill">#69 Asgard mRNA Splicing</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways of the Audit</div>
+            <ul>
+                <li><strong>Confirmed across 6 cohorts:</strong> 55 DNA-verified insertion sites span nine plastid genes. They yield 92.3% to 100.0% insertion-free mRNA reads. Meanwhile, unedited second-copy pseudogenes account for the 51 sites that retain insertions in RNA.</li>
+                <li><strong>Most insertions are not homopolymers:</strong> Non-homopolymer hairpins and repeats make up 43 of 55 verified sites (78.2%). Insertion sizes span +1 nt (14), +2 nt (16), +3 nt (5), and 4–15 nt (20).</li>
+                <li><strong>Single-read proof against strain mixing:</strong> Linked dual insertions inside the same reads (<code>petD</code> +2/+6 and <code>atpB</code> +3/+1) co-excise in RNA. These reads also match 769 monomorphic flanking bases.</li>
+                <li><strong>Refined mechanistic signature:</strong> Restored mRNAs show crisp 98.2% binary 0-nt excision with just 0.091% mismatches. Skipping is equal for +3n and frameshift inserts (0.44% vs. 1.09% retained). It also lacks flanking <code>dS</code> valleys (p = 0.00092).</li>
+            </ul>
+        </div>
+
+        <h2>1. Why Hairpin Plastid Chromosomes Confound Standard Pipelines</h2>
+        <p>
+            Most green plants pack their photosynthesis genes onto one circular chloroplast genome. Cladophorales algae do the opposite. Their plastid DNA shatters into linear hairpin chromosomes. These fragments carry short, repetitive, or frameshifting inserts inside essential coding exons.
+        </p>
+        <p>
+            Raw contig comparisons easily get fooled by two artifacts. First, unpolarized RNA deletions or sequencing noise create false positives where genomic DNA is actually intact. Second, high-copy pseudogene fragments retain insertions in RNA and mimic editing failure. To separate real biology from assembly artifacts, this audit ran <code>SQUINT v0.2.2</code> across 73 Logan unitig assemblies. Every candidate was then verified directly in raw paired DNA and RNA reads.
+        </p>
+
+        <h2>2. Paired DNA vs. RNA Census Across Six Cladophorales Cohorts</h2>
+        <p>
+            Strict read polarization required at least three genomic DNA reads with at least 20% insertion carriage. Each site also needed at least four RNA reads. Across 215 candidate junctions, 18 failed DNA verification because genomic DNA carried the intact reading frame. The remaining reads split cleanly into two biological classes: 55 true skipped loci and 51 insertion-retaining second-copy sites.
+        </p>
+        <p>
+            Figure 1 summarizes this allele inversion across six independent datasets. In bioreactor biofilms (<code>PRJNA1403151</code>), 14 verified loci carry 80.5% inserted DNA reads (384 of 477). By contrast, 98.2% of 23,480 RNA reads lack the insertions. In marine <em>Sargassum</em> epibionts (<code>PRJNA1415266</code>), six loci show 96.7% inserted DNA (463 of 479) versus 96.5% insertion-free RNA (223 of 231).
+        </p>
+        <p>
+            Freshwater <em>Cladophora glomerata</em> (<code>SRR21279724</code> DNA vs. <code>ERR2041083</code> and <code>SRR35976719</code> RNA) yields 7,651 inserted DNA reads (100.0%). It shows zero intact DNA alleles at <code>atpB</code> and <code>petB</code>, while 97.8% of 1,712 mRNAs are restored. Bisulfite DNA from bay collections (<code>SRR32089622</code>) was scanned with C-to-T degenerate matching. It reveals 29 loci with 2,266 inserted DNA reads and 542 insertion-free RNA reads (100.0%). Cultured <em>C. albida</em> <code>Calb2</code> (<code>SRR5500905</code>) shows 244 inserted DNA reads at 3 sites versus 92.3% restored RNA. It also yields long 1,653-nt and 689-nt <code>psbC</code> matches against wild marine fragments (195 nt). Even the low-abundance fern epiphyte inside <em>Marsilea mutica</em> (<code>PRJNA1185439</code>) yields 4/4 inserted DNA reads and 4/4 restored <code>psbC</code> mRNA reads. In addition, <code>C. glomerata</code> retains 154 raw DNA reads matching reconstructed <code>petA</code>.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="960" height="470" rx="12" fill="#fbfcfd" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="26" y="34" font-size="17" font-weight="700" fill="#0f172a">Figure 1. Paired DNA Insertion Burden vs. Restored In-Frame mRNA Across 6 Cohorts</text>
+  <text x="26" y="54" font-size="12" fill="#475569">55 verified skipped loci vs. 51 insertion-retaining second-copy pseudogene sites (pure-stack read audit)</text>
+  <!-- Left panel -->
+  <rect x="20" y="72" width="465" height="378" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="36" y="96" font-size="13.5" font-weight="700" fill="#1e293b">A. Cohort Allele Inversion (DNA Ins % vs. RNA Free %)</text>
+  <rect x="36" y="108" width="12" height="12" rx="2" fill="#dc2626"/>
+  <text x="54" y="118" font-size="11.5" fill="#334155">DNA Insertion-Bearing %</text>
+  <rect x="215" y="108" width="12" height="12" rx="2" fill="#0d9488"/>
+  <text x="233" y="118" font-size="11.5" fill="#334155">RNA Insertion-Free %</text>
+
+  <text x="36" y="148" font-size="11.5" font-weight="600" fill="#0f172a">Bay species (29 sites)</text>
+  <text x="36" y="162" font-size="10" fill="#64748b">2,266 DNA / 542 RNA</text>
+  <rect x="210" y="137" width="190.0" height="12" rx="2.5" fill="#dc2626" opacity="0.88"/>
+  <text x="405.0" y="147" font-size="10.5" font-weight="600" fill="#b91c1c">100.0%</text>
+  <rect x="210" y="153" width="190.0" height="12" rx="2.5" fill="#0d9488"/>
+  <text x="405.0" y="163" font-size="10.5" font-weight="600" fill="#0f766e">100.0%</text>
+
+  <text x="36" y="198" font-size="11.5" font-weight="600" fill="#0f172a">Reactor biofilms (14 sites)</text>
+  <text x="36" y="212" font-size="10" fill="#64748b">477 DNA / 23,480 RNA</text>
+  <rect x="210" y="187" width="152.9" height="12" rx="2.5" fill="#dc2626" opacity="0.88"/>
+  <text x="367.9" y="197" font-size="10.5" font-weight="600" fill="#b91c1c">80.5%</text>
+  <rect x="210" y="203" width="186.6" height="12" rx="2.5" fill="#0d9488"/>
+  <text x="401.6" y="213" font-size="10.5" font-weight="600" fill="#0f766e">98.2%</text>
+
+  <text x="36" y="248" font-size="11.5" font-weight="600" fill="#0f172a">Marine Sargassum (6 sites)</text>
+  <text x="36" y="262" font-size="10" fill="#64748b">479 DNA / 231 RNA</text>
+  <rect x="210" y="237" width="183.7" height="12" rx="2.5" fill="#dc2626" opacity="0.88"/>
+  <text x="398.7" y="247" font-size="10.5" font-weight="600" fill="#b91c1c">96.7%</text>
+  <rect x="210" y="253" width="183.3" height="12" rx="2.5" fill="#0d9488"/>
+  <text x="398.4" y="263" font-size="10.5" font-weight="600" fill="#0f766e">96.5%</text>
+
+  <text x="36" y="298" font-size="11.5" font-weight="600" fill="#0f172a">C. albida Calb2 (3 sites)</text>
+  <text x="36" y="312" font-size="10" fill="#64748b">244 DNA / 26 RNA</text>
+  <rect x="210" y="287" width="190.0" height="12" rx="2.5" fill="#dc2626" opacity="0.88"/>
+  <text x="405.0" y="297" font-size="10.5" font-weight="600" fill="#b91c1c">100.0%</text>
+  <rect x="210" y="303" width="175.4" height="12" rx="2.5" fill="#0d9488"/>
+  <text x="390.4" y="313" font-size="10.5" font-weight="600" fill="#0f766e">92.3%</text>
+
+  <text x="36" y="348" font-size="11.5" font-weight="600" fill="#0f172a">C. glomerata (2 sites)</text>
+  <text x="36" y="362" font-size="10" fill="#64748b">7,651 DNA / 1,712 RNA</text>
+  <rect x="210" y="337" width="190.0" height="12" rx="2.5" fill="#dc2626" opacity="0.88"/>
+  <text x="405.0" y="347" font-size="10.5" font-weight="600" fill="#b91c1c">100.0%</text>
+  <rect x="210" y="353" width="185.8" height="12" rx="2.5" fill="#0d9488"/>
+  <text x="400.8" y="363" font-size="10.5" font-weight="600" fill="#0f766e">97.8%</text>
+
+  <text x="36" y="398" font-size="11.5" font-weight="600" fill="#0f172a">Marsilea epiphyte (1 site)</text>
+  <text x="36" y="412" font-size="10" fill="#64748b">4 DNA / 4 RNA</text>
+  <rect x="210" y="387" width="190.0" height="12" rx="2.5" fill="#dc2626" opacity="0.88"/>
+  <text x="405.0" y="397" font-size="10.5" font-weight="600" fill="#b91c1c">100.0%</text>
+  <rect x="210" y="403" width="190.0" height="12" rx="2.5" fill="#0d9488"/>
+  <text x="405.0" y="413" font-size="10.5" font-weight="600" fill="#0f766e">100.0%</text>
+
+  <!-- Right panel -->
+  <rect x="500" y="72" width="440" height="378" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="516" y="96" font-size="13.5" font-weight="700" fill="#1e293b">B. Functional Loci vs. Second-Copy Pseudogenes</text>
+  <text x="516" y="114" font-size="11" fill="#475569">RNA reads split cleanly between functional excision and retained copies</text>
+
+  <text x="516" y="144" font-size="11" font-weight="600" fill="#0f172a">Reactor psbD (+2 GG)</text>
+  <rect x="676" y="134" width="190" height="14" rx="2.5" fill="#f1f5f9"/>
+  <rect x="676" y="134" width="189.9" height="14" rx="2.5" fill="#0d9488"/>
+  <rect x="865.9" y="134" width="0.1" height="14" rx="2.5" fill="#d97706"/>
+  <text x="872" y="145" font-size="10.5" font-weight="600" fill="#0d9488">7,614 / 4</text>
+
+  <text x="516" y="181" font-size="11" font-weight="600" fill="#0f172a">Reactor petB (+1 C)</text>
+  <rect x="676" y="171" width="190" height="14" rx="2.5" fill="#f1f5f9"/>
+  <rect x="676" y="171" width="187.3" height="14" rx="2.5" fill="#0d9488"/>
+  <rect x="863.3" y="171" width="2.7" height="14" rx="2.5" fill="#d97706"/>
+  <text x="872" y="182" font-size="10.5" font-weight="600" fill="#0d9488">3,071 / 44</text>
+
+  <text x="516" y="218" font-size="11" font-weight="600" fill="#0f172a">Reactor petD (+2 TG)</text>
+  <rect x="676" y="208" width="190" height="14" rx="2.5" fill="#f1f5f9"/>
+  <rect x="676" y="208" width="188.8" height="14" rx="2.5" fill="#0d9488"/>
+  <rect x="864.8" y="208" width="1.2" height="14" rx="2.5" fill="#d97706"/>
+  <text x="872" y="219" font-size="10.5" font-weight="600" fill="#0d9488">2,346 / 15</text>
+
+  <text x="516" y="255" font-size="11" font-weight="600" fill="#0f172a">C. glom atpB (+2 TT)</text>
+  <rect x="676" y="245" width="190" height="14" rx="2.5" fill="#f1f5f9"/>
+  <rect x="676" y="245" width="183.1" height="14" rx="2.5" fill="#0d9488"/>
+  <rect x="859.1" y="245" width="6.9" height="14" rx="2.5" fill="#d97706"/>
+  <text x="872" y="256" font-size="10.5" font-weight="600" fill="#0d9488">823 / 31</text>
+
+  <text x="516" y="292" font-size="11" font-weight="600" fill="#0f172a">C. glom petB (+2 AC)</text>
+  <rect x="676" y="282" width="190" height="14" rx="2.5" fill="#f1f5f9"/>
+  <rect x="676" y="282" width="188.4" height="14" rx="2.5" fill="#0d9488"/>
+  <rect x="864.4" y="282" width="1.6" height="14" rx="2.5" fill="#d97706"/>
+  <text x="872" y="293" font-size="10.5" font-weight="600" fill="#0d9488">851 / 7</text>
+
+  <text x="516" y="329" font-size="11" font-weight="600" fill="#0f172a">Reactor psbA (+1 T)*</text>
+  <rect x="676" y="319" width="190" height="14" rx="2.5" fill="#f1f5f9"/>
+  <rect x="676" y="319" width="0.1" height="14" rx="2.5" fill="#0d9488"/>
+  <rect x="676.1" y="319" width="189.9" height="14" rx="2.5" fill="#d97706"/>
+  <text x="872" y="330" font-size="10.5" font-weight="600" fill="#d97706">51 / 67,955</text>
+
+  <text x="516" y="366" font-size="11" font-weight="600" fill="#0f172a">Marine psbA (+1 G)*</text>
+  <rect x="676" y="356" width="190" height="14" rx="2.5" fill="#f1f5f9"/>
+  <rect x="676" y="356" width="0.1" height="14" rx="2.5" fill="#0d9488"/>
+  <rect x="676.1" y="356" width="189.9" height="14" rx="2.5" fill="#d97706"/>
+  <text x="872" y="367" font-size="10.5" font-weight="600" fill="#d97706">15 / 28,182</text>
+
+  <text x="516" y="403" font-size="11" font-weight="600" fill="#0f172a">C. glom psbD (+1 T)*</text>
+  <rect x="676" y="393" width="190" height="14" rx="2.5" fill="#f1f5f9"/>
+  <rect x="676" y="393" width="0.4" height="14" rx="2.5" fill="#0d9488"/>
+  <rect x="676.4" y="393" width="189.6" height="14" rx="2.5" fill="#d97706"/>
+  <text x="872" y="404" font-size="10.5" font-weight="600" fill="#d97706">19 / 8,826</text>
+
+  <rect x="516" y="422" width="10" height="10" rx="2" fill="#0d9488"/>
+  <text x="531" y="431" font-size="10.5" fill="#334155">RNA 0-nt restored</text>
+  <rect x="650" y="422" width="10" height="10" rx="2" fill="#d97706"/>
+  <text x="665" y="431" font-size="10.5" fill="#334155">RNA +N retained (*2nd-copy)</text>
+  <text x="820" y="431" font-size="10.5" fill="#64748b">(free / ins reads)</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 1.</strong> Paired genomic DNA insertion carriage versus restored insertion-free mRNA across six Cladophorales cohorts (Panel A), and gene-by-gene separation of functional single-copy excision from second-copy pseudogene retention (Panel B).
+            </div>
+        </div>
+
+        <p>
+            Functional genes partition sharply between the two classes. True skipped loci enrich heavily in ATP synthase and cytochrome b6f subunits. They include 21 sites in <code>atpB</code>, 17 in <code>atpA</code>, 5 in <code>petB</code>, and 4 in <code>petD</code>. Retained second-copy loci concentrate in photosystem core genes that maintain abundant genomic or nuclear-transferred pseudogene copies. Specifically, 15 occur in <code>psbA</code> (67,955 retained vs. 51 restored RNA reads at <code>Reactor_psba_u129</code>), 10 in <code>rbcL</code>, 9 in <code>psaA</code>, and 7 in <code>psaB</code>.
+        </p>
+
+        <h2>3. Motif Architecture &amp; Single-Read Co-Excision Proof</h2>
+        <p>
+            If transcriptional slippage across mononucleotide runs drove all restoration, homopolymers should dominate the 55 verified sites. Instead, Figure 2A shows that 43 of 55 verified insertions (78.2%) are non-homopolymer sequences. Hairpin-flanked non-homopolymer tracts lead with 36 sites (65.5%). They are followed by 12 homopolymers (21.8%), 6 direct repeats (10.9%), and 1 unpatterned heterogeneous insert (1.8%). Insertion sizes span +1 nt (14 sites), +2 nt (16 sites), +3 nt (5 sites), and 4–15 nt (20 sites).
+        </p>
+        <p>
+            Could rare intact plastid strains hiding inside mixed biofilms supply all those insertion-free mRNAs? Single-read phasing rules out strain contamination. Across 769 monomorphic flanking positions within 25 bases of the junctions, DNA insertion reads and restored RNA reads match 100% in base identity.
+        </p>
+        <p>
+            Better still, single reads in bioreactor biofilms capture multiple nearby insertions linked on the exact same molecule (Figure 2B). At <code>Reactor_petd_u5</code>, DNA reads (n = 118) carry a +2 <code>TG</code> insert plus a +6 <code>AAGCCA</code> insert 22 bases downstream. Nearly all mRNAs (2,346 of 2,383 reads) excise both blocks simultaneously. Only 10–16 unskipped reads retain the linked downstream block (Fisher p &lt; 10<sup>-12</sup>). The same cis-linked co-excision repeats at <code>Reactor_atpb_u122</code> (+3 <code>CTC</code> upstream of +1 <code>C</code>), <code>atpb_u24</code>, <code>atpb_u121</code>, <code>petb_u21</code>, and <code>petb_u22</code>.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="960" height="440" rx="12" fill="#fbfcfd" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="26" y="34" font-size="17" font-weight="700" fill="#0f172a">Figure 2. Insertion Motif Architecture and Single-Read Multi-Insertion Co-Excision</text>
+  <text x="26" y="54" font-size="12" fill="#475569">78.2% of verified skipped insertions are non-homopolymer hairpins or repeats, co-excised on single RNA reads</text>
+
+  <!-- Panel A: Length & Motif -->
+  <rect x="20" y="72" width="430" height="348" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="36" y="96" font-size="13.5" font-weight="700" fill="#1e293b">A. 55 Verified Skipped Insertions: Length &amp; Sequence Class</text>
+  <text x="36" y="122" font-size="12" font-weight="600" fill="#334155">Insertion Size Distribution</text>
+  <!-- Bars: +1:14, +2:16, +3:5, >=4:20 (max 20 -> 190px) -->
+  <text x="36" y="148" font-size="11.5" fill="#0f172a">+1 nt</text>
+  <rect x="134" y="137" width="133" height="14" rx="3" fill="#2563eb"/>
+  <text x="273" y="148" font-size="11" font-weight="600" fill="#1e40af">14 (25.5%)</text>
+
+  <text x="36" y="174" font-size="11.5" fill="#0f172a">+2 nt</text>
+  <rect x="134" y="163" width="152" height="14" rx="3" fill="#2563eb"/>
+  <text x="292" y="174" font-size="11" font-weight="600" fill="#1e40af">16 (29.1%)</text>
+
+  <text x="36" y="200" font-size="11.5" fill="#0f172a">+3 nt (in-frame)</text>
+  <rect x="134" y="189" width="47.5" height="14" rx="3" fill="#0d9488"/>
+  <text x="188" y="200" font-size="11" font-weight="600" fill="#0f766e">5 (9.1%)</text>
+
+  <text x="36" y="226" font-size="11.5" fill="#0f172a">&gt;=4 nt (4–15 nt)</text>
+  <rect x="134" y="215" width="190" height="14" rx="3" fill="#2563eb"/>
+  <text x="330" y="226" font-size="11" font-weight="600" fill="#1e40af">20 (36.4%)</text>
+
+  <line x1="36" y1="248" x2="430" y2="248" stroke="#e2e8f0"/>
+  <text x="36" y="270" font-size="12" font-weight="600" fill="#334155">Sequence Context Classification</text>
+
+  <text x="36" y="296" font-size="11.5" fill="#0f172a">Hairpin non-homopol</text>
+  <rect x="165" y="285" width="180" height="14" rx="3" fill="#0f766e"/>
+  <text x="351" y="296" font-size="11" font-weight="600" fill="#0f766e">36 (65.5%)</text>
+
+  <text x="36" y="322" font-size="11.5" fill="#0f172a">Homopolymer tract</text>
+  <rect x="165" y="311" width="60" height="14" rx="3" fill="#d97706"/>
+  <text x="231" y="322" font-size="11" font-weight="600" fill="#b45309">12 (21.8%)</text>
+
+  <text x="36" y="348" font-size="11.5" fill="#0f172a">Direct repeat</text>
+  <rect x="165" y="337" width="30" height="14" rx="3" fill="#7c3aed"/>
+  <text x="201" y="348" font-size="11" font-weight="600" fill="#6d28d9">6 (10.9%)</text>
+
+  <text x="36" y="374" font-size="11.5" fill="#0f172a">Heterogeneous other</text>
+  <rect x="165" y="363" width="8" height="14" rx="3" fill="#64748b"/>
+  <text x="179" y="374" font-size="11" font-weight="600" fill="#475569">1 (1.8%)</text>
+  <text x="36" y="402" font-size="11" fill="#475569">Non-homopolymer loci total: 43 / 55 (78.2%) across 9 genes</text>
+
+  <!-- Panel B: Single-read Cis Co-Excision Diagram -->
+  <rect x="466" y="72" width="474" height="348" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="482" y="96" font-size="13.5" font-weight="700" fill="#1e293b">B. Single-Read Multi-Insertion Co-Excision &amp; Flanking Concordance</text>
+  <text x="482" y="116" font-size="11" fill="#475569">769 monomorphic flanking bases match 100%; linked DNA indels co-excise in cis</text>
+
+  <!-- Reactor petD haplotype schematic -->
+  <text x="482" y="144" font-size="12" font-weight="700" fill="#0f172a">Reactor petD (site u5): Dual cis-linked insertions on single reads</text>
+  <text x="482" y="164" font-size="10.5" font-weight="600" fill="#b91c1c">DNA (SRR36844446, n = 118 reads, 100% ins):</text>
+  <rect x="482" y="172" width="108" height="22" rx="3" fill="#e2e8f0"/>
+  <text x="536" y="187" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#0f172a">...GCCGTGT</text>
+  <rect x="593" y="172" width="42" height="22" rx="3" fill="#fecaca" stroke="#dc2626"/>
+  <text x="614" y="187" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#991b1b">+2 TG</text>
+  <rect x="638" y="172" width="136" height="22" rx="3" fill="#e2e8f0"/>
+  <text x="706" y="187" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0f172a">TAGCT...CGCAACGCC</text>
+  <rect x="777" y="172" width="68" height="22" rx="3" fill="#fecaca" stroke="#dc2626"/>
+  <text x="811" y="187" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b">+6 AAGCCA</text>
+  <rect x="848" y="172" width="72" height="22" rx="3" fill="#e2e8f0"/>
+  <text x="884" y="187" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0f172a">CTTGAGAT</text>
+
+  <text x="482" y="218" font-size="10.5" font-weight="600" fill="#0f766e">mRNA (SRR37502584, n = 2,346 reads, 98.5% free):</text>
+  <rect x="482" y="226" width="108" height="22" rx="3" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="536" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#0f172a">...GCCGTGT</text>
+  <rect x="593" y="226" width="181" height="22" rx="3" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="683" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0f172a">TAGCT...CGCAACGCC</text>
+  <rect x="777" y="226" width="143" height="22" rx="3" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="848" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0f172a">CTTGAGAT...</text>
+
+  <!-- Reactor atpB u122 -->
+  <line x1="482" y1="266" x2="922" y2="266" stroke="#e2e8f0"/>
+  <text x="482" y="288" font-size="12" font-weight="700" fill="#0f172a">Reactor atpB (site u122): Upstream +3 CTC &amp; +1 C co-excision</text>
+  <text x="482" y="308" font-size="10.5" font-weight="600" fill="#b91c1c">DNA (n = 66 reads):</text>
+  <rect x="590" y="295" width="76" height="20" rx="3" fill="#e2e8f0"/>
+  <text x="628" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0f172a">...GATTTT</text>
+  <rect x="669" y="295" width="52" height="20" rx="3" fill="#fecaca" stroke="#dc2626"/>
+  <text x="695" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b">+3 CTC</text>
+  <rect x="724" y="295" width="90" height="20" rx="3" fill="#e2e8f0"/>
+  <text x="769" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0f172a">AACGT...GG</text>
+  <rect x="817" y="295" width="38" height="20" rx="3" fill="#fecaca" stroke="#dc2626"/>
+  <text x="836" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b">+1 C</text>
+  <rect x="858" y="295" width="64" height="20" rx="3" fill="#e2e8f0"/>
+  <text x="890" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0f172a">CCGTCC...</text>
+
+  <text x="482" y="338" font-size="10.5" font-weight="600" fill="#0f766e">mRNA (n = 654 reads):</text>
+  <rect x="590" y="325" width="76" height="20" rx="3" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="628" y="339" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0f172a">...GATTTT</text>
+  <rect x="669" y="325" width="145" height="20" rx="3" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="741" y="339" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0f172a">AACGT...GG</text>
+  <rect x="817" y="325" width="105" height="20" rx="3" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="869" y="339" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0f172a">CCGTCC...</text>
+
+  <rect x="482" y="358" width="440" height="46" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="492" y="377" font-size="10.5" font-weight="600" fill="#0f172a">50 cis-linked positions (petD u5, atpB u24/u121/u122, petB u21/u22):</text>
+  <text x="492" y="394" font-size="10" fill="#475569">0.4–1.0% unskipped mRNAs retain linked DNA indels (p &lt; 1e-12), ruling out separate strains.</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 2.</strong> Size and motif classes of the 55 verified skipped insertions (Panel A) and single-read haplotype co-excision in <code>Reactor_petd_u5</code> and <code>Reactor_atpb_u122</code> (Panel B), disproving cryptic intact strains.
+            </div>
+        </div>
+
+        <h2>4. BUSHWHACKER Phylogeny &amp; HyPhy 3 Restored-Frame Selection</h2>
+        <p>
+            Environmental algal biofilms also harbor epiphytic diatoms whose plastid reads might cross-map onto green algal genes. This audit built <code>BUSHWHACKER</code> MDL phylogenies across 14 single-gene alignments and a 12-gene, 18-taxon amino acid supermatrix (Figure 3A). Every diatom control falls onto a distinct clade with 1.000 support and a stem length of 0.186 substitutions per site. These controls include <em>Phaeodactylum tricornutum</em>, <em>Thalassiosira pseudonana</em>, and metagenomic diatom assemblies.
+        </p>
+        <p>
+            Cladophorales plastids also use a non-standard genetic code in which <code>TGA</code> encodes tryptophan rather than a stop codon. <code>SQUINT</code> accepts the <code>UGA=Trp</code> code flag during search but not alignment. Therefore, this audit generated codon alignments first and ran Wave-2 <code>HyPhy 3</code> under the <code>Mold-Protozoan-mtDNA</code> translation table across all 14 restored reading frames (6,583 total codons).
+        </p>
+        <p>
+            Every restored locus experiences intense purifying selection (Figure 3B). Across all 14 genes, <code>FEL</code> identifies 4,065 negatively selected codons (p &lt;= 0.10) versus just 8 diversifying codons. Gene-wide <code>sum(beta)/sum(alpha)</code> ratios span 0.0294 in <code>psbD</code> to 0.1426 in <code>psbE</code>. <code>S-PRIME</code> also flags 21 property-constrained sites across the dataset. By contrast, <code>WALRUS --keep-pseudogenes</code> flags the unedited second copies as true <code>Verified_Pseudogene</code> branches. For example, <code>rbcL PseudoCopy_1</code> accumulates 4 frameshifts, 2 internal stops, and an unconstrained <code>omega+ = 25.0</code>. Meanwhile, restored <em>C. glomerata</em> and marine Cladophorales primary copies keep low ratios (0.050–0.092).
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="960" height="470" rx="12" fill="#fbfcfd" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="26" y="34" font-size="17" font-weight="700" fill="#0f172a">Figure 3. BUSHWHACKER Plastid Phylogeny &amp; HyPhy 3 Restored-Frame Selection</text>
+  <text x="26" y="54" font-size="12" fill="#475569">12-gene AA supermatrix isolates diatom epiphytes (support 1.000); 14 restored loci evolve under strong purifying constraint</text>
+
+  <!-- Left Panel: Cladogram -->
+  <rect x="20" y="72" width="430" height="378" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="36" y="96" font-size="13.5" font-weight="700" fill="#1e293b">A. BUSHWHACKER 12-Gene AA Supermatrix (18 Taxa)</text>
+  <!-- Chlorophyte / Cladophorales clade -->
+  <path d="M 55 240 L 95 240 M 95 140 L 95 340" stroke="#334155" stroke-width="2" fill="none"/>
+  <!-- Upper Ulvophyceae / Cladophorales -->
+  <path d="M 95 140 L 145 140 M 145 115 L 145 225" stroke="#0d9488" stroke-width="2" fill="none"/>
+  <path d="M 145 115 L 220 115" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="226" y="119" font-size="11" font-weight="700" fill="#0f766e">MarineClad / C. albida / Reactor</text>
+  <path d="M 145 145 L 220 145" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="226" y="149" font-size="11" font-weight="700" fill="#0f766e">Bay species / Marsilea epiphyte</text>
+  <path d="M 145 175 L 220 175" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="226" y="179" font-size="11" fill="#0f172a">Boodlea composita &amp; Pithophora</text>
+  <path d="M 145 205 L 220 205" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="226" y="209" font-size="11" fill="#0f172a">C. glomerata &amp; Ostreobium</text>
+  <path d="M 145 230 L 220 230" stroke="#64748b" stroke-width="1.8"/>
+  <text x="226" y="234" font-size="11" fill="#334155">Ulva lactuca / U. prolifera / Chlamy</text>
+
+  <!-- Diatom Negative Control Clade -->
+  <path d="M 95 340 L 214 340" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="102" y="331" font-size="10" font-weight="700" fill="#dc2626">stem 0.186 | sup 1.000</text>
+  <path d="M 214 285 L 214 385" stroke="#dc2626" stroke-width="2" fill="none"/>
+  <path d="M 214 285 L 245 285" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="251" y="289" font-size="11" font-weight="600" fill="#991b1b">Phaeodactylum tricornutum</text>
+  <path d="M 214 318 L 245 318" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="251" y="322" font-size="11" font-weight="600" fill="#991b1b">Thalassiosira pseudonana</text>
+  <path d="M 214 351 L 245 351" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="251" y="355" font-size="11" fill="#991b1b">Reactor_Diatom_Ctrl</text>
+  <path d="M 214 384 L 245 384" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="251" y="388" font-size="11" fill="#991b1b">Cglom_Diatom_Ctrl</text>
+
+  <rect x="36" y="408" width="398" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="48" y="427" font-size="10.5" fill="#334155">All 14 single-gene &amp; supermatrix trees cleanly reject diatom cross-mapping.</text>
+
+  <!-- Right Panel: HyPhy 3 FEL dN/dS across 14 restored genes -->
+  <rect x="466" y="72" width="474" height="378" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="482" y="96" font-size="13.5" font-weight="700" fill="#1e293b">B. HyPhy 3 Restored-Frame dN/dS (FEL sum(beta)/sum(alpha))</text>
+  <text x="482" y="114" font-size="11" fill="#475569">4,065 / 6,583 codons purifying (p&lt;=0.10) vs. 8 diversifying; TGA=Trp code</text>
+
+  <text x="484" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">psbd</text>
+  <rect x="536" y="128" width="36.8" height="12" rx="2" fill="#0d9488"/>
+  <text x="578.8" y="138" font-size="10" font-weight="600" fill="#0f766e">0.0294 (295/433 pur)</text>
+
+  <text x="484" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">petb</text>
+  <rect x="536" y="148" width="49.4" height="12" rx="2" fill="#0d9488"/>
+  <text x="591.4" y="158" font-size="10" font-weight="600" fill="#0f766e">0.0395 (180/254 pur)</text>
+
+  <text x="484" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">atpa</text>
+  <rect x="536" y="168" width="65.6" height="12" rx="2" fill="#0d9488"/>
+  <text x="607.6" y="178" font-size="10" font-weight="600" fill="#0f766e">0.0525 (368/651 pur)</text>
+
+  <text x="484" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">psba</text>
+  <rect x="536" y="188" width="66.5" height="12" rx="2" fill="#0d9488"/>
+  <text x="608.5" y="198" font-size="10" font-weight="600" fill="#0f766e">0.0532 (261/415 pur)</text>
+
+  <text x="484" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">psaa</text>
+  <rect x="536" y="208" width="83.4" height="12" rx="2" fill="#0d9488"/>
+  <text x="625.4" y="218" font-size="10" font-weight="600" fill="#0f766e">0.0667 (570/779 pur)</text>
+
+  <text x="484" y="238" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">psbb</text>
+  <rect x="536" y="228" width="83.8" height="12" rx="2" fill="#0d9488"/>
+  <text x="625.8" y="238" font-size="10" font-weight="600" fill="#0f766e">0.0670 (346/540 pur)</text>
+
+  <text x="484" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">atph</text>
+  <rect x="536" y="248" width="83.8" height="12" rx="2" fill="#0d9488"/>
+  <text x="625.8" y="258" font-size="10" font-weight="600" fill="#0f766e">0.0670 (59/83 pur)</text>
+
+  <text x="484" y="278" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">psbc</text>
+  <rect x="536" y="268" width="85.5" height="12" rx="2" fill="#0d9488"/>
+  <text x="627.5" y="278" font-size="10" font-weight="600" fill="#0f766e">0.0684 (298/482 pur)</text>
+
+  <text x="484" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">psab</text>
+  <rect x="536" y="288" width="87.0" height="12" rx="2" fill="#0d9488"/>
+  <text x="629.0" y="298" font-size="10" font-weight="600" fill="#0f766e">0.0696 (575/942 pur)</text>
+
+  <text x="484" y="318" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">rbcl</text>
+  <rect x="536" y="308" width="99.0" height="12" rx="2" fill="#0d9488"/>
+  <text x="641.0" y="318" font-size="10" font-weight="600" fill="#0f766e">0.0792 (401/545 pur)</text>
+
+  <text x="484" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">peta</text>
+  <rect x="536" y="328" width="100.0" height="12" rx="2" fill="#0d9488"/>
+  <text x="642.0" y="338" font-size="10" font-weight="600" fill="#0f766e">0.0800 (203/564 pur)</text>
+
+  <text x="484" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">petd</text>
+  <rect x="536" y="348" width="121.1" height="12" rx="2" fill="#0d9488"/>
+  <text x="663.1" y="358" font-size="10" font-weight="600" fill="#0f766e">0.0969 (100/169 pur)</text>
+
+  <text x="484" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">atpb</text>
+  <rect x="536" y="368" width="168.5" height="12" rx="2" fill="#0d9488"/>
+  <text x="710.5" y="378" font-size="10" font-weight="600" fill="#0f766e">0.1348 (359/627 pur)</text>
+
+  <text x="484" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">psbe</text>
+  <rect x="536" y="388" width="178.2" height="12" rx="2" fill="#0d9488"/>
+  <text x="720.2" y="398" font-size="10" font-weight="600" fill="#0f766e">0.1426 (50/99 pur)</text>
+
+  <rect x="482" y="414" width="442" height="26" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="492" y="431" font-size="9.8" font-weight="600" fill="#92400e">WALRUS: rbcL PseudoCopy_1 (4 fs, 2 stops) omega+=25.0 [Verified_Pseudogene]</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 3.</strong> <code>BUSHWHACKER</code> 12-gene amino acid cladogram separating diatom negative controls (Panel A) and <code>HyPhy 3</code> restored-frame purifying selection across 14 genes versus <code>WALRUS</code> pseudogene flagging (Panel B).
+            </div>
+        </div>
+
+        <h2>5. Co-Transcriptional Slippage, Post-Transcriptional Excision, or RT Artifact?</h2>
+        <p>
+            Removing +1 to +15 nt insertions from mRNA could arise from three distinct mechanisms. These include reverse-transcriptase template jumping during cDNA preparation, co-transcriptional RNA polymerase stuttering, or post-transcriptional catalytic RNA excision. Four quantitative tests in Module 4 separate these hypotheses (Figure 4).
+        </p>
+        <ul>
+            <li><strong>Sharp binary restoration across motifs:</strong> Stochastic polymerase slippage along simple tracts should leave broad +/-1 and +/-2 nt shoulders. It should also differ between homopolymers and hairpins. Instead, both classes yield near-identical binary products: 97.89% restored 0-nt reads (2,176 of 2,223) in homopolymers and 98.22% (23,348 of 23,772) in non-homopolymers. Less than 0.7% fall into -1 nt (0.63%) or +1 nt intermediate shoulders (0.07%).</li>
+            <li><strong>Base-error floor vs. modified rRNA controls:</strong> Bulk chemical RNA lesions or base modifications cause reverse transcriptases to misincorporate bases at high rates. Skipped chloroplast junctions average just 0.0906% mismatches across 561,528 bases, even cleaner than DNA at 0.2341%. Across 1,697 modified 16S/23S rRNA control sites in the same runs, RT mismatches range from 18.03% to 72.00%. Yet skipping at those modified rRNA sites never exceeds 0.95%.</li>
+            <li><strong>Frame-agnostic excision (+3n vs. frameshifts):</strong> Translation-coupled surveillance only destroys unedited frameshifted mRNAs. Under that model, in-frame +3n insertions (+3 to +15 nt) would stay retained in RNA. In fact, in-frame insertions (12 sites) show 0.435% retention (1 of 230 reads). That matches or undershoots frameshifting insertions at 1.091% (279 of 25,574 reads).</li>
+            <li><strong>AMV vs. M-MLV RT &amp; <code>riboloop.py</code> entropy:</strong> AMV RT libraries (<code>SRP371059</code>) yield 448,579 plastid junction reads across 54 unique start offsets (Shannon entropy 3.712 bits). M-MLV libraries cover 1.43 million reads across 102 offsets (6.237–6.459 bits; 25,802 skipped reads, max pileup 3.41%). Both enzymes show diverse fragment starts and reject single-primer RT collapse.</li>
+        </ul>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="960" height="450" rx="12" fill="#fbfcfd" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="26" y="34" font-size="17" font-weight="700" fill="#0f172a">Figure 4. Mechanistic Discriminant: Binary Restoration, Mismatch Floor, and RT Controls</text>
+  <text x="26" y="54" font-size="12" fill="#475569">98.2% crisp 0-nt product with &lt;0.8% minor shoulders; 0.09% RNA mismatches (200x below modified rRNAs)</text>
+
+  <!-- Panel A: Indel Ladder Comparison -->
+  <rect x="20" y="72" width="465" height="358" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="36" y="96" font-size="13.5" font-weight="700" fill="#1e293b">A. Full RNA Indel Spectrum: Homopolymer vs. Hairpin/Repeat</text>
+  <rect x="36" y="108" width="12" height="12" rx="2" fill="#d97706"/>
+  <text x="54" y="118" font-size="11" fill="#334155">Homopolymer (n = 2,223 reads)</text>
+  <rect x="245" y="108" width="12" height="12" rx="2" fill="#0d9488"/>
+  <text x="263" y="118" font-size="11" fill="#334155">Non-Homopolymer (n = 23,772 reads)</text>
+
+  <!-- Categories: 0_restored (97.89 vs 98.22), genomic_+N (1.89 vs 1.00), -1_nt (0.13 vs 0.63), +1_int (0 vs 0.07), -2_nt (0 vs 0.06) -->
+  <!-- Wait: log-scaled or broken/visual bar with exact % labels! Let's show clean 0-100% plus zoomed minor shoulders box -->
+  <text x="36" y="152" font-size="11.5" font-weight="600" fill="#0f172a">0 nt (Restored)</text>
+  <rect x="165" y="140" width="215" height="12" rx="2" fill="#d97706"/>
+  <text x="386" y="150" font-size="10.5" font-weight="600" fill="#b45309">97.89% (2,176)</text>
+  <rect x="165" y="156" width="216" height="12" rx="2" fill="#0d9488"/>
+  <text x="386" y="166" font-size="10.5" font-weight="600" fill="#0f766e">98.22% (23,348)</text>
+
+  <text x="36" y="198" font-size="11.5" font-weight="600" fill="#0f172a">+N (Genomic)</text>
+  <rect x="165" y="186" width="24" height="12" rx="2" fill="#d97706"/>
+  <text x="195" y="196" font-size="10.5" fill="#b45309">1.89% (42 reads)</text>
+  <rect x="165" y="202" width="14" height="12" rx="2" fill="#0d9488"/>
+  <text x="185" y="212" font-size="10.5" fill="#0f766e">1.00% (238 reads)</text>
+
+  <line x1="36" y1="230" x2="465" y2="230" stroke="#e2e8f0"/>
+  <text x="36" y="250" font-size="11.5" font-weight="700" fill="#334155">Zoom: Minor Stutter Shoulders (All &lt; 0.7% of total reads)</text>
+  <!-- Scale 1% = 150 px -->
+  <text x="36" y="276" font-size="11" fill="#0f172a">-1 nt shoulder</text>
+  <rect x="165" y="265" width="20" height="11" rx="2" fill="#d97706"/>
+  <text x="192" y="274" font-size="10" fill="#b45309">0.13% (3)</text>
+  <rect x="165" y="279" width="95" height="11" rx="2" fill="#0d9488"/>
+  <text x="266" y="288" font-size="10" fill="#0f766e">0.63% (150)</text>
+
+  <text x="36" y="314" font-size="11" fill="#0f172a">+1 nt intermediate</text>
+  <rect x="165" y="303" width="2" height="11" rx="1" fill="#d97706"/>
+  <text x="174" y="312" font-size="10" fill="#b45309">0.00% (0)</text>
+  <rect x="165" y="317" width="12" height="11" rx="2" fill="#0d9488"/>
+  <text x="183" y="326" font-size="10" fill="#0f766e">0.07% (16)</text>
+
+  <text x="36" y="352" font-size="11" fill="#0f172a">-2 nt / +N+1 other</text>
+  <rect x="165" y="341" width="14" height="11" rx="2" fill="#d97706"/>
+  <text x="185" y="350" font-size="10" fill="#b45309">0.09% (2)</text>
+  <rect x="165" y="355" width="14" height="11" rx="2" fill="#0d9488"/>
+  <text x="185" y="364" font-size="10" fill="#0f766e">0.08% (20)</text>
+
+  <rect x="36" y="380" width="430" height="36" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="46" y="395" font-size="10" font-weight="600" fill="#0f172a">Nearly identical binary resolution (98.2% vs 97.9% at 0 nt) in non-homopolymer</text>
+  <text x="46" y="409" font-size="10" fill="#475569">hairpins refutes pure homopolymer polymerase stuttering as the sole mechanism.</text>
+
+  <!-- Panel B: Mismatch Floor + Frame Equality + RT Entropy -->
+  <rect x="500" y="72" width="440" height="358" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="516" y="96" font-size="13.5" font-weight="700" fill="#1e293b">B. Mismatch Signature vs. rRNA &amp; Frame Retention Equality</text>
+
+  <!-- Mismatch comparison -->
+  <text x="516" y="124" font-size="11.5" font-weight="600" fill="#334155">Mismatch Rate at Junction vs. 1,697 rRNA Modified Sites</text>
+  <text x="516" y="148" font-size="11" fill="#0f172a">Skipped RNA (561.5k bp)</text>
+  <rect x="680" y="138" width="3" height="12" rx="1" fill="#0d9488"/>
+  <text x="690" y="148" font-size="11" font-weight="700" fill="#0f766e">0.0906% (509 mm)</text>
+
+  <text x="516" y="172" font-size="11" fill="#0f172a">Genomic DNA (209.3k bp)</text>
+  <rect x="680" y="162" width="5" height="12" rx="1" fill="#2563eb"/>
+  <text x="690" y="172" font-size="11" font-weight="600" fill="#1e40af">0.2341% (490 mm)</text>
+
+  <text x="516" y="196" font-size="11" fill="#0f172a">rRNA m5C/m1A/Psi ctrls</text>
+  <rect x="680" y="186" width="144" height="12" rx="2" fill="#dc2626"/>
+  <text x="830" y="196" font-size="11" font-weight="700" fill="#b91c1c">18.0–72.0%</text>
+  <text x="680" y="212" font-size="10" fill="#64748b">(1,697 sites: max skip rate &lt;= 0.95%)</text>
+
+  <line x1="516" y1="228" x2="922" y2="228" stroke="#e2e8f0"/>
+  <text x="516" y="250" font-size="11.5" font-weight="600" fill="#334155">In-Frame (+3n) vs. Frameshift Retention in RNA</text>
+  <text x="516" y="274" font-size="11" fill="#0f172a">In-frame (n=12 sites)</text>
+  <rect x="680" y="264" width="20" height="12" rx="2" fill="#7c3aed"/>
+  <text x="706" y="274" font-size="11" font-weight="600" fill="#6d28d9">0.435% retained (1 / 230 reads)</text>
+
+  <text x="516" y="298" font-size="11" fill="#0f172a">Frameshift (n=43 sites)</text>
+  <rect x="680" y="288" width="48" height="12" rx="2" fill="#0d9488"/>
+  <text x="734" y="298" font-size="11" font-weight="600" fill="#0f766e">1.091% retained (279 / 25,574)</text>
+
+  <line x1="516" y1="316" x2="922" y2="316" stroke="#e2e8f0"/>
+  <text x="516" y="338" font-size="11.5" font-weight="600" fill="#334155">riboloop.py RT Start-Offset Complexity &amp; Focaloop</text>
+  <text x="516" y="360" font-size="10.5" fill="#0f172a">AMV RT (448,579 plastid reads): 54 offsets, H = 3.712 bits</text>
+  <text x="516" y="378" font-size="10.5" fill="#0f172a">M-MLV RT (1.43M reads / 25.8k skipped): 101–102 offsets, H = 6.24–6.46 bits</text>
+  <text x="516" y="396" font-size="10.5" fill="#475569">Focaloop v0.5.4 (30 runs, 1.72 MB, traps=[]): 0-byte warm queries q0001..q0003</text>
+  <text x="516" y="412" font-size="10.5" fill="#0f766e">Verdict: Skipping is frame-agnostic, low-error, and not an RT-only artifact.</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 4.</strong> Indel-length spectrum across homopolymer vs. non-homopolymer tracts (Panel A), and junction mismatch floor, +3n frame-retention equality, and RT offset entropy controls (Panel B).
+            </div>
+        </div>
+
+        <p>
+            All 30 cohorts were streamed across <code>Focaloop v0.5.4</code> (1.72 MB consumed, zero traps, three zero-byte contrast queries). Clean unique baits show clear enrichment of restored junctions in RNA over DNA. Examples include <code>Marsilea_Fern_psbc_u165__RESTORED</code> (log<sub>2</sub>FC = +1.33, p = 0.046) and <code>Reactor_petb_u23__RESTORED</code> (log<sub>2</sub>FC = +1.28, p = 0.062). This run also surfaced an engineering caveat. On short 50-bp synthetic junction baits, <code>Focaloop</code> k-mer overlap placement bleeds slightly across conserved <code>psbA</code>/<code>psbB</code> paralogs compared with exact anchor-spanning alignment.
+        </p>
+
+        <h2>6. No Junctional <code>dS</code> Valley &amp; United States Wet-Lab Triage</h2>
+        <p>
+            Sequence-specific RNA splicing motifs usually depress synonymous substitution rates (<code>dS</code>) immediately flanking splice junctions. Mapping verified insertions onto the 14 <code>HyPhy 3</code> codon alignments tests whether +/-5 flanking codons show depressed <code>dS</code> (Figure 5A). Surprisingly, the 102 junction-flanking codons show <em>elevated</em> rather than suppressed <code>dS</code> compared with 6,020 background codons. In <code>FEL</code>, flanking mean <code>dS</code> is 1.610 vs. 1.333 (median 0.910 vs. 0.749; Mann-Whitney z = +3.313, p = 0.00092). <code>WALRUS</code> shows the same shift (mean 1.410 vs. 1.273; z = +3.096, p = 0.00196). Only two global <code>WALRUS</code> constraint islands emerge across all 14 genes: <code>psbC</code> codons 355–365 (ratio 0.330, p = 0.059) and <code>atpH</code> codons 5–17 (ratio 0.261, p = 0.029). That lack of widespread junctional <code>dS</code> valleys favors flexible hairpin geometry over a rigid primary-sequence recognition box.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="960" height="440" rx="12" fill="#fbfcfd" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="26" y="34" font-size="17" font-weight="700" fill="#0f172a">Figure 5. Flanking Synonymous Rate Test (WALRUS/FEL) &amp; Wet-Lab Budget Triage</text>
+  <text x="26" y="54" font-size="12" fill="#475569">No junctional dS valley detected (+5/-5 codons elevated, p=0.0009); targeted Direct-RNA design cuts wet-lab cost 83.0%</text>
+
+  <!-- Panel A: Flanking dS -->
+  <rect x="20" y="72" width="440" height="348" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="36" y="96" font-size="13.5" font-weight="700" fill="#1e293b">A. Synonymous Rate (+/-5 Codons Around Insertions)</text>
+  <text x="36" y="114" font-size="11" fill="#475569">102 mapped junction-flanking codons vs. 6,020 background codons</text>
+
+  <!-- FEL mean & median bars (scale 1.0 = 105px) -->
+  <text x="36" y="146" font-size="11.5" font-weight="600" fill="#0f172a">HyPhy 3 FEL (Mean dS)</text>
+  <text x="36" y="168" font-size="11" fill="#334155">Junction +/-5 cod</text>
+  <rect x="165" y="157" width="169" height="14" rx="2.5" fill="#dc2626" opacity="0.88"/>
+  <text x="340" y="168" font-size="10.5" font-weight="700" fill="#b91c1c">1.610 (med 0.910)</text>
+
+  <text x="36" y="192" font-size="11" fill="#334155">Background codons</text>
+  <rect x="165" y="181" width="140" height="14" rx="2.5" fill="#64748b"/>
+  <text x="311" y="192" font-size="10.5" font-weight="600" fill="#475569">1.333 (med 0.749)</text>
+  <text x="165" y="210" font-size="10.5" font-weight="600" fill="#b91c1c">Mann-Whitney z = +3.313, p = 0.00092 (no valley)</text>
+
+  <text x="36" y="242" font-size="11.5" font-weight="600" fill="#0f172a">WALRUS Alpha (Mean dS)</text>
+  <text x="36" y="264" font-size="11" fill="#334155">Junction +/-5 cod</text>
+  <rect x="165" y="253" width="148" height="14" rx="2.5" fill="#d97706"/>
+  <text x="319" y="264" font-size="10.5" font-weight="700" fill="#b45309">1.410 (med 0.849)</text>
+
+  <text x="36" y="288" font-size="11" fill="#334155">Background codons</text>
+  <rect x="165" y="277" width="134" height="14" rx="2.5" fill="#64748b"/>
+  <text x="305" y="288" font-size="10.5" font-weight="600" fill="#475569">1.273 (med 0.686)</text>
+  <text x="165" y="306" font-size="10.5" font-weight="600" fill="#b45309">Mann-Whitney z = +3.096, p = 0.00196</text>
+
+  <rect x="36" y="326" width="408" height="78" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="48" y="346" font-size="11" font-weight="700" fill="#0f172a">Only 2 Global WALRUS Synonymous Constraint Islands:</text>
+  <text x="48" y="365" font-size="10.5" fill="#334155">• psbC codons 355–365: ratio 0.330 (z = 3.60, p = 0.059)</text>
+  <text x="48" y="382" font-size="10.5" fill="#334155">• atpH codons 5–17: ratio 0.261 (z = 3.27, p = 0.029)</text>
+  <text x="48" y="397" font-size="10" fill="#64748b">Absence of junctional dS valleys favors structural hairpin tolerance over fixed cis motifs.</text>
+
+  <!-- Panel B: Wet-lab Budget -->
+  <rect x="476" y="72" width="464" height="348" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="492" y="96" font-size="13.5" font-weight="700" fill="#1e293b">B. United States Academic / CRO Wet-Lab Budget</text>
+  <text x="492" y="114" font-size="11" fill="#475569">Pure-stack triage eliminates blind culturing, shotgun MS, and 69 false loci</text>
+
+  <!-- Naive vs Triaged (max 182k -> 280px) -->
+  <text x="492" y="146" font-size="11.5" font-weight="700" fill="#991b1b">Naive Program: $98,000 – $182,000</text>
+  <rect x="492" y="154" width="151" height="20" rx="3" fill="#fca5a5"/>
+  <rect x="643" y="154" width="129" height="20" rx="3" fill="#dc2626"/>
+  <text x="780" y="168" font-size="11" font-weight="700" fill="#991b1b">Mid: $140k</text>
+
+  <text x="492" y="198" font-size="11.5" font-weight="700" fill="#0f766e">Triaged Program: $16,500 – $31,000 (83.0% Saved)</text>
+  <rect x="492" y="206" width="25" height="20" rx="3" fill="#5eead4"/>
+  <rect x="517" y="206" width="23" height="20" rx="3" fill="#0d9488"/>
+  <text x="548" y="220" font-size="11" font-weight="700" fill="#0f766e">Mid: $23.8k (-$116.3k saved)</text>
+
+  <line x1="492" y1="242" x2="924" y2="242" stroke="#e2e8f0"/>
+  <text x="492" y="264" font-size="11.5" font-weight="700" fill="#1e293b">Triaged Assay Stack (Eliminates 83% Waste):</text>
+  <text x="492" y="286" font-size="10.8" fill="#0f172a">1. Unialgal C. glomerata / C. albida strain prep ($2.0k–$4.0k)</text>
+  <text x="492" y="308" font-size="10.8" fill="#0f172a">2. RT-free Nanopore Direct-RNA (2 MinION cells) ($4.5k–$8.0k)</text>
+  <text x="492" y="330" font-size="10.8" fill="#0f172a">3. In vitro RNAP run-off: WT hairpin vs silent mutant ($4.5k–$8.5k)</text>
+  <text x="492" y="352" font-size="10.8" fill="#0f172a">4. Targeted PRM proteomics (psbD, atpB, petB, petD) ($5.5k–$10.5k)</text>
+
+  <rect x="492" y="370" width="432" height="34" rx="5" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="502" y="391" font-size="10" font-weight="600" fill="#065f46">Drops blind biofilm culturing ($18–32k), shotgun WGS ($28–50k), and 69 invalid loci.</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 5.</strong> Flanking +/-5 codon synonymous rate comparison from <code>FEL</code> and <code>WALRUS</code> (Panel A) and United States academic/CRO wet-lab triage budget cutting experimental waste by 83.0% (Panel B).
+            </div>
+        </div>
+
+        <div class="callout-teal">
+            <div class="callout-title">Triaged Experimental Validation Plan (83.0% Cost Reduction)</div>
+            <p>
+                A naive bench campaign would cost <strong>$98,000–$182,000</strong> at United States academic or contract-research rates. Culturing all six mixed environmental biofilms costs $18,000–$32,000. Unscreened shotgun DNA and RNA runs add $28,000–$50,000, and shotgun bottom-up proteomics adds $24,000–$45,000. RT-PCR cloning across all 106 raw mismatches (including 69 false or pseudogene sites) adds $18,000–$35,000, and exploratory enzyme expression costs $10,000–$20,000.
+            </p>
+            <p style="margin-bottom:0;">
+                This computational triage cuts the decisive bench test to <strong>$16,500–$31,000</strong>, saving 83.0% ($116,250 at midpoint). Step 1 acquires axenic <em>C. glomerata</em> and <em>C. albida</em> cultures ($2,000–$4,000). Step 2 runs RT-free Oxford Nanopore Direct-RNA Sequencing across two MinION flow cells ($4,500–$8,000) to confirm native insertion removal without reverse transcription. Step 3 runs cell-free chloroplast or T7 RNA polymerase transcription on wild-type hairpins vs. silent stem-disrupting mutants ($4,500–$8,500). Step 4 validates translated products using targeted PRM mass spectrometry for restored <code>psbD</code>, <code>atpB</code>, <code>petB</code>, and <code>petD</code> peptides ($5,500–$10,500).
+            </p>
+        </div>
+
+        <h2>7. Interactive Verification Ledger</h2>
+        <p>
+            Filter the verified Conjecture #2 loci, second-copy pseudogenes, <code>HyPhy 3</code> selection scans, and RT/rRNA mechanistic controls below.
+        </p>
+
+        <div class="interactive-panel">
+            <div style="margin-bottom: 10px;">
+                <button class="filter-btn active" onclick="filterLedger('all', this)">All Listed (25)</button>
+                <button class="filter-btn" onclick="filterLedger('skipped', this)">True Skipped Loci (10)</button>
+                <button class="filter-btn" onclick="filterLedger('pseudo', this)">2nd-Copy Pseudogenes (6)</button>
+                <button class="filter-btn" onclick="filterLedger('hyphy', this)">HyPhy 3 Genes (6)</button>
+                <button class="filter-btn" onclick="filterLedger('controls', this)">RT &amp; rRNA Controls (3)</button>
+            </div>
+            <table class="blog-table" id="ledgerTable">
+                <thead>
+                    <tr>
+                        <th>Locus / Control ID</th>
+                        <th>Cohort &amp; Scope</th>
+                        <th>Insert / Metric</th>
+                        <th>DNA / Depth</th>
+                        <th>RNA / Result</th>
+                        <th>Audit Finding</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-grp="skipped"><td><code>Reactor_psbd_u11</code></td><td>Reactor &middot; <code>psbd</code></td><td>+2 <code>GG</code> (hairpin_nonhomopol)</td><td>21 ins / 0 free (100.0%)</td><td>7,614 free / 4 ins (99.09%)</td><td>0.100% RNA mm</td></tr>
+                    <tr data-grp="skipped"><td><code>C_glomerata_atpb_u175</code></td><td>C_glomerata &middot; <code>atpb</code></td><td>+2 <code>TT</code> (hairpin_nonhomopol)</td><td>4,776 ins / 0 free (99.96%)</td><td>823 free / 31 ins (96.37%)</td><td>0.099% RNA mm</td></tr>
+                    <tr data-grp="skipped"><td><code>C_glomerata_petb_u49</code></td><td>C_glomerata &middot; <code>petb</code></td><td>+2 <code>AC</code> (hairpin_nonhomopol)</td><td>2,875 ins / 0 free (100.0%)</td><td>851 free / 7 ins (99.18%)</td><td>0.160% RNA mm</td></tr>
+                    <tr data-grp="skipped"><td><code>Reactor_petb_u22</code></td><td>Reactor &middot; <code>petb</code></td><td>+1 <code>C</code> (direct_repeat)</td><td>8 ins / 0 free (100.0%)</td><td>3,071 free / 44 ins (98.08%)</td><td>0.173% RNA mm</td></tr>
+                    <tr data-grp="skipped"><td><code>Reactor_petb_u23</code></td><td>Reactor &middot; <code>petb</code></td><td>+2 <code>TC</code> (hairpin_nonhomopol)</td><td>10 ins / 0 free (100.0%)</td><td>2,984 free / 39 ins (97.84%)</td><td>0.059% RNA mm</td></tr>
+                    <tr data-grp="skipped"><td><code>Reactor_petb_u21</code></td><td>Reactor &middot; <code>petb</code></td><td>+2 <code>GA</code> (heterogeneous_other)</td><td>10 ins / 0 free (100.0%)</td><td>2,590 free / 15 ins (98.14%)</td><td>0.056% RNA mm</td></tr>
+                    <tr data-grp="skipped"><td><code>Reactor_petd_u5</code></td><td>Reactor &middot; <code>petd</code></td><td>+2 <code>TG</code> (hairpin_nonhomopol)</td><td>118 ins / 0 free (100.0%)</td><td>2,346 free / 15 ins (98.45%)</td><td>0.070% RNA mm</td></tr>
+                    <tr data-grp="skipped"><td><code>Reactor_atpb_u25</code></td><td>Reactor &middot; <code>atpb</code></td><td>+1 <code>C</code> (homopolymer)</td><td>7 ins / 0 free (100.0%)</td><td>1,223 free / 22 ins (98.0%)</td><td>0.041% RNA mm</td></tr>
+                    <tr data-grp="skipped"><td><code>Bay_species_atpa_u72</code></td><td>Bay_species &middot; <code>atpa</code></td><td>+2 <code>TT</code> (homopolymer)</td><td>1,087 ins / 0 free (100.0%)</td><td>30 free / 0 ins (100.0%)</td><td>0.000% RNA mm</td></tr>
+                    <tr data-grp="skipped"><td><code>Reactor_atpb_u24</code></td><td>Reactor &middot; <code>atpb</code></td><td>+2 <code>TC</code> (hairpin_nonhomopol)</td><td>8 ins / 0 free (100.0%)</td><td>1,076 free / 19 ins (96.76%)</td><td>0.051% RNA mm</td></tr>
+                    <tr data-grp="pseudo"><td><code>Reactor_psba_u129</code></td><td>Reactor &middot; <code>psba</code></td><td>+1 <code>T</code> (hairpin_nonhomopol)</td><td>33 ins / 0 free</td><td>51 free / 67,955 ins (retained)</td><td>Unedited 2nd copy</td></tr>
+                    <tr data-grp="pseudo"><td><code>Reactor_psba_u125</code></td><td>Reactor &middot; <code>psba</code></td><td>+1 <code>T</code> (hairpin_nonhomopol)</td><td>45 ins / 0 free</td><td>93 free / 54,765 ins (retained)</td><td>Unedited 2nd copy</td></tr>
+                    <tr data-grp="pseudo"><td><code>Reactor_psba_u126</code></td><td>Reactor &middot; <code>psba</code></td><td>+1 <code>A</code> (hairpin_nonhomopol)</td><td>48 ins / 0 free</td><td>239 free / 49,055 ins (retained)</td><td>Unedited 2nd copy</td></tr>
+                    <tr data-grp="pseudo"><td><code>Marine_Sargassum_psba_u151</code></td><td>Marine_Sargassum &middot; <code>psba</code></td><td>+1 <code>G</code> (hairpin_nonhomopol)</td><td>37 ins / 0 free</td><td>15 free / 28,182 ins (retained)</td><td>Unedited 2nd copy</td></tr>
+                    <tr data-grp="pseudo"><td><code>Reactor_psba_u112</code></td><td>Reactor &middot; <code>psba</code></td><td>+1 <code>C</code> (hairpin_nonhomopol)</td><td>62 ins / 0 free</td><td>52 free / 27,343 ins (retained)</td><td>Unedited 2nd copy</td></tr>
+                    <tr data-grp="pseudo"><td><code>Reactor_psba_u111</code></td><td>Reactor &middot; <code>psba</code></td><td>+1 <code>T</code> (hairpin_nonhomopol)</td><td>62 ins / 0 free</td><td>53 free / 26,847 ins (retained)</td><td>Unedited 2nd copy</td></tr>
+                    <tr data-grp="hyphy"><td><code>psba</code> (HyPhy 3)</td><td>415 codons (TGA=Trp)</td><td>dN/dS = 0.0532</td><td>261 pur / 2 div</td><td>BUSTED p=0.01084</td><td>PRIME q&lt;=0.10: 1</td></tr>
+                    <tr data-grp="hyphy"><td><code>psbb</code> (HyPhy 3)</td><td>540 codons (TGA=Trp)</td><td>dN/dS = 0.0670</td><td>346 pur / 0 div</td><td>BUSTED p=0.13095</td><td>PRIME q&lt;=0.10: 0</td></tr>
+                    <tr data-grp="hyphy"><td><code>psbc</code> (HyPhy 3)</td><td>482 codons (TGA=Trp)</td><td>dN/dS = 0.0684</td><td>298 pur / 0 div</td><td>BUSTED p=0.44583</td><td>PRIME q&lt;=0.10: 0</td></tr>
+                    <tr data-grp="hyphy"><td><code>psbd</code> (HyPhy 3)</td><td>433 codons (TGA=Trp)</td><td>dN/dS = 0.0294</td><td>295 pur / 0 div</td><td>BUSTED p=0.07195</td><td>PRIME q&lt;=0.10: 3</td></tr>
+                    <tr data-grp="hyphy"><td><code>psaa</code> (HyPhy 3)</td><td>779 codons (TGA=Trp)</td><td>dN/dS = 0.0667</td><td>570 pur / 1 div</td><td>BUSTED p=0.27716</td><td>PRIME q&lt;=0.10: 1</td></tr>
+                    <tr data-grp="hyphy"><td><code>psab</code> (HyPhy 3)</td><td>942 codons (TGA=Trp)</td><td>dN/dS = 0.0696</td><td>575 pur / 1 div</td><td>BUSTED p=0.04896</td><td>PRIME q&lt;=0.10: 2</td></tr>
+                    <tr data-grp="controls"><td><code>AMV_RT</code> (<code>SRP371059</code>)</td><td>4 freshwater RNA runs</td><td>Plastid junctions</td><td>448,579 reads</td><td>54 offsets (H=3.712 bits)</td><td>Not M-MLV-specific</td></tr>
+                    <tr data-grp="controls"><td><code>MMLV_RT</code> (15 RNA runs)</td><td>Reactor, 1KP, Marine, Bay</td><td>25,802 skipped reads</td><td>1.43M total plastid reads</td><td>101 offsets (H=6.459 bits)</td><td>Random fragmentation</td></tr>
+                    <tr data-grp="controls"><td><code>rRNA_mods</code> (1,697 sites)</td><td>16S / 23S m5C, m1A, Psi</td><td>Positive RT controls</td><td>cov &gt;= 50x</td><td>18.03%–72.00% mismatch</td><td>Skip rate &lt;= 0.95%</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="2026-12-19-protist-quadruplet-proline-conjecture-30.html" class="link-pill">#30 Protist Quadruplets</a>
+            <a href="2026-12-18-fungal-mito-agu-agc-code-conjecture-66.html" class="link-pill">#66 Fungal AGU/AGC Code</a>
+            <a href="2026-12-20-giant-virus-dual-genetic-code-conjecture-182.html" class="link-pill">#182 Giant Virus Code</a>
+            <a href="2026-12-20-asgard-permuted-circular-5s-rrna-conjecture-143.html" class="link-pill">#143 Asgard Circular 5S</a>
+            <a href="2026-12-20-alga-deaminase-ung-fusion-conjecture-318.html" class="link-pill">#318 Alga Deaminase-UNG</a>
+            <span class="link-pill">#122 Pending Audit</span>
+            <a href="2026-12-20-eukaryote-smc7-smc8-kleisin-complex-conjecture-103.html" class="link-pill">#103 SMC7/SMC8 Complex</a>
+            <a href="2026-12-20-asgard-enda-rtcb-mrna-splicing-conjecture-69.html" class="link-pill">#69 Asgard mRNA Splicing</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics audit of Claude Conjecture #2 (Problem #45) &middot; Tools: SQUINT v0.2.2, BUSHWHACKER, WALRUS, HyPhy 3 (Wave-2 FEL, BUSTED, RELAX, S-PRIME), Focaloop v0.5.4, riboloop.py, NCBI/ENA/1KP/SRA/Logan.
+        </div>
+    </footer>
+
+    <script>
+        function filterLedger(grp, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#ledgerTable tbody tr').forEach(tr => {
+                tr.style.display = (grp === 'all' || tr.dataset.grp === grp) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+
+</html>
