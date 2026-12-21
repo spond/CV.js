@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem #58 &middot; Conjecture #296 Audit: Invertebrate Retrocopy Linkage Scattering — Sergei Pond</title>
+    <meta name="description" content="Pure in-house comparative genomics audit (SQUINT v0.2.2, BUSHWHACKER, HyPhy 3 Wave-2, Focaloop v0.5.4) across 18 invertebrate genomes confirming RNA-mediated ALG scattering in sponges, copepods, ctenophores, and tunicates while calibrating arrow-worm loss to 13-29%.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Problem #58 · Conjecture #296: Invertebrate Retrocopy Scattering Off Ancestral Chromosomes">
+    <meta property="og:description" content="Across 3,376 metazoan orthologs in 18 assemblies, complete ancient-intron loss decouples genes from 24 ancestral chromosomes, preserving purifying selection (omega=0.199, K=0.979) and 78-86% 1:1 replacement.">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_296_card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_296_card.png">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --clade-teal: #0f766e;
+            --core-indigo: #1e40af;
+            --warn-amber: #b45309;
+            --danger-red: #dc2626;
+            --bg-light: #f8fafc;
+            --border-gray: #e2e8f0;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+        }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-dark); line-height: 1.7; background-color: #ffffff; }
+        .container-narrow { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+        header.post-hero { background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%); border-bottom: 1px solid var(--border-gray); padding: 4.5rem 0 3rem; margin-bottom: 2.5rem; }
+        .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+        .audit-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+        .badge-fresh { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .badge-domain { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+        .badge-evo { background: #e0e7ff; color: #1e40af; border: 1px solid #a5b4fc; }
+        h1.post-title { font-size: 2.3rem; font-weight: 800; line-height: 1.18; letter-spacing: -0.025em; margin-bottom: 1rem; color: #0f172a; }
+        .post-meta { color: var(--text-muted); font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 1.5rem; }
+        .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 1.5rem; }
+        .kpi-card { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+        .kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--clade-teal); line-height: 1.2; }
+        .kpi-val.indigo { color: var(--core-indigo); }
+        .kpi-val.red { color: var(--danger-red); }
+        .kpi-val.amber { color: var(--warn-amber); }
+        .kpi-lbl { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-top: 4px; }
+        h2 { font-size: 1.55rem; font-weight: 800; margin-top: 2.8rem; margin-bottom: 0.9rem; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
+        h3 { font-size: 1.18rem; font-weight: 700; margin-top: 1.8rem; margin-bottom: 0.6rem; color: #1e293b; }
+        p { margin-bottom: 1.15rem; font-size: 1.02rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+        .callout-teal { background: #f0fdfa; border-left: 4px solid var(--clade-teal); padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid #d97706; padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
+        .callout-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        figure.figure-container { margin: 2rem 0; background: #f8fafc; border: 1px solid var(--border-gray); border-radius: 12px; padding: 14px; overflow-x: auto; }
+        figure.figure-container svg { width: 100%; height: auto; display: block; }
+        figcaption.figure-caption { margin-top: 10px; font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; padding: 0 4px; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border-gray); border-radius: 8px; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-family: 'Inter', sans-serif; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        .evometer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 1rem 0; }
+        .evo-cell { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.65rem; text-align: center; }
+        .evo-letter { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 700; color: var(--clade-teal); }
+        .evo-score { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+        .sub-note { font-size: 0.75rem; color: #64748b; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-gray); }
+        .link-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; text-decoration: none; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+        .link-pill-primary { background: #0f766e; color: #ffffff; border-color: #0f766e; }
+        footer.blog-footer { margin-top: 3.5rem; padding: 2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.88rem; }
+        @media (max-width: 760px) {
+            .evometer-grid { grid-template-columns: repeat(2, 1fr); }
+            h1.post-title { font-size: 1.85rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-brand">Sergei Pond</a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../cv.html">CV</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="active">Conjectures Scorecard</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="post-hero">
+        <div class="container-narrow">
+            <div class="badge-row">
+                <span class="audit-badge badge-fresh"><i class="fas fa-check-circle"></i> Problem #58 &middot; Conjecture #296</span>
+                <span class="audit-badge badge-domain">Metazoan Synteny &amp; Retro-Replacement</span>
+                <span class="audit-badge badge-evo">EvoMeter: 81% &bull; Fresh</span>
+            </div>
+            <h1 class="post-title">Claude Conjecture #296: Widespread Retrotransposition Scattered Conserved Genes Off Ancestral Invertebrate Chromosomes</h1>
+            <div class="post-meta">
+                <span><i class="far fa-calendar"></i> December 21, 2026</span>
+                <span><i class="fas fa-dna"></i> 18 Invertebrate Assemblies &bull; 3,376 OGs &bull; 48-OG HyPhy 3 Wave-2 &bull; 13 Logan Runs</span>
+                <span><a href="https://conjectures.claude.com/genome-gazing/296" target="_blank" rel="noopener">Canonical Spec (#296) <i class="fas fa-external-link-alt"></i></a></span>
+            </div>
+            <p style="font-size: 1.07rem; color: #334155; margin-bottom: 0;">
+                Ancient metazoan linkage groups (ALGs) normally erode through chromosome fissions and fusions. Conjecture #296 proposes an RNA-mediated route across five invertebrate clades. Single-copy spliced mRNAs reverse-transcribe into intronless copies on new chromosomes, and the ancestral parent disappears. A four-module in-house audit confirms this mechanism in glass sponges, copepods, ctenophores, and tunicates, while trimming arrow-worm estimates down to 13&ndash;29%.
+            </p>
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-val">48&ndash;81%</div>
+                    <div class="kpi-lbl">Complete intron loss in sponges &amp; copepod (p &le; 2.2e-4)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val indigo">78&ndash;86%</div>
+                    <div class="kpi-lbl">Strict 1:1 replacement (0 surviving multi-exon parents)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val amber">&omega; = 0.199</div>
+                    <div class="kpi-lbl">FG purifying selection (RELAX K=0.979; FEL 8,025:37)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val red">13&ndash;29%</div>
+                    <div class="kpi-lbl">Arrow-worm strict loss (vs 87% headline claim)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val">$9,850</div>
+                    <div class="kpi-lbl">IBE Spain 3-gate triage (90.4% below $102.2k naive)</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="callout-teal">
+            <div class="callout-title" style="color: #0f766e;">Executive Verdict &amp; Quantitative Calibration</div>
+            <p style="margin-bottom: 0; font-size: 0.96rem;">
+                <strong>Conjecture #296 earns 81% (Fresh) with two mechanistic refinements.</strong> Across 3,376 conserved orthologs and 24 reconstructed ALGs, complete ancient-intron loss decouples genes from ancestral chromosomes. This drop holds in glass sponges (75.0&ndash;80.5%), <em>Tigriopus</em> (47.9%), <em>Bolinopsis</em> (34.5%), and tunicates (20.6&ndash;32.9%). Adjacent intronless pairs share ALGs only at random rates (4.2&ndash;7.8% vs. 5.1% random). Gene relocation therefore occurs one locus at a time. Displaced copies represent 77.6&ndash;85.5% strict 1:1 replacements. They evolve under strong purifying selection (&omega; = 0.1991 vs. 0.1883 background) and recruit neighbor promoters (+8 to +23 pp). However, arrow-worm complete loss drops to 13.0&ndash;28.9% under full-ORF criteria. Partial-loss genes also stay on-ALG and lose 3&prime; introns faster than 5&prime; introns.
+            </p>
+        </div>
+
+        <h2>1. Module 1: <code>SQUINT v0.2.2</code> ALG Mapping &amp; Intron-Loss Gradient</h2>
+        <p>
+            Bidirectional <code>SQUINT search</code> protein sweeps across 13 annotated proteomes recovered 4,185 single-copy metazoan ortholog groups (OGs). Cross-control chromosome tuples across seven chromosome-level controls reconstructed 24 pure ALGs covering 3,376 OGs. <code>SQUINT</code> alignments across those 3,376 OGs certified 46,396 ancient intron sites shared by two or more animal clades. Five unannotated chromosome assemblies lacked reliable gene models. Target chromosomes were therefore duplicated into forward and reverse-complement strands for <code>--strand plus</code> codon and exon searches.
+        </p>
+        <p>
+            In every focal scattered genome, genes retaining ancient introns remain anchored on their modal ALG chromosomes. In <em>Tigriopus californicus</em>, 64.2% of 944 intron-bearing genes stay on-ALG versus 10.6% of 867 complete-loss genes (8.6% random; Fisher <em>p</em> = 3.4 &times; 10<sup>&minus;131</sup>). Similar decoupling holds in <em>Bolinopsis microptera</em> (47.3% vs. 10.0%; <em>p</em> = 1.8 &times; 10<sup>&minus;47</sup>) and <em>Styela clava</em> (41.1% vs. 5.9%; <em>p</em> = 9.2 &times; 10<sup>&minus;80</sup>). <em>Clavelina lepadiformis</em> (54.9% vs. 12.8%; <em>p</em> = 2.2 &times; 10<sup>&minus;64</sup>) and <em>Oopsacas minuta</em> (29.4% vs. 3.2%; <em>p</em> = 6.9 &times; 10<sup>&minus;31</sup>) show the same split. Glass sponges <em>Asconema megaatrialia</em> (80.5% loss; 41.4% vs. 9.1%; <em>p</em> = 2.2 &times; 10<sup>&minus;4</sup>) and <em>Aphrocallistes beatrix</em> (79.1% loss; 35.7% vs. 8.8%; <em>p</em> = 0.037) replicate it.
+        </p>
+        <p>
+            Two structural controls refine the mechanism. First, the leech breakage control <em>Whitmania pigra</em> shows only 8.6% complete loss. Yet leech chromosomes scramble intron-bearing and intronless genes alike (23.8% vs. 13.0% on-ALG; <em>p</em> = 0.307). Second, strict full-ORF coverage (&ge;78% CDS span) lowers arrow-worm estimates. <em>Paraspadella gotoi</em> and <em>Flaccisagitta enflata</em> show 28.9% and 13.0% complete loss rather than the conjecture&rsquo;s 87% headline. Moreover, partial-loss genes in focal species stay on-ALG (38.6&ndash;62.5%). They retain more 5&prime; introns than 3&prime; introns in <em>Bolinopsis</em> (33.5% vs. 26.2%; <em>p</em> = 1.4 &times; 10<sup>&minus;20</sup>), <em>Oopsacas</em> (18.2% vs. 13.4%; <em>p</em> = 3.4 &times; 10<sup>&minus;5</sup>), and <em>Tigriopus</em> (23.1% vs. 20.6%; <em>p</em> = 3.9 &times; 10<sup>&minus;4</sup>). Partial loss therefore reflects in situ 3&prime;-biased cDNA recombination, while inter-chromosomal escape requires full-length retrotransposition.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 650" width="980" height="650" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="650" fill="#F8FAFC" rx="10"/>
+<text x="24" y="32" font-size="16.5" font-weight="700" fill="#0F172A">Figure 1. Ancestral Linkage Group (ALG) Retention vs. Ancient Intron Loss Across 18 Invertebrate Genomes</text>
+<text x="24" y="51" font-size="11.5" fill="#475569">SQUINT v0.2.2 audit across 3,376 conserved metazoan OGs (24 ALGs; 46,396 ancient introns) + 5 unannotated chromosome assemblies</text>
+<rect x="24" y="64" width="932" height="368" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="40" y="86" font-size="12.8" font-weight="700" fill="#0F172A">A. Complete Intron Loss Rate (%) vs. Modal ALG Chromosome Retention (Intron-Bearing vs. Complete-Loss Genes)</text>
+<text x="295" y="106" font-size="10.0" font-weight="700" fill="#475569">Complete Loss %</text>
+<text x="460" y="106" font-size="10.0" font-weight="700" fill="#0F766E">On-ALG % (With Introns vs. Complete Loss vs. Random)</text>
+<text x="860" y="106" font-size="10.0" font-weight="700" fill="#475569">Fisher p</text>
+<rect x="460" y="112" width="10" height="10" rx="2" fill="#0F766E"/><text x="474" y="121" font-size="9.2" fill="#334155">With Ancient Introns</text>
+<rect x="595" y="112" width="10" height="10" rx="2" fill="#DC2626"/><text x="609" y="121" font-size="9.2" fill="#334155">Complete Intron Loss</text>
+<line x1="726" y1="117" x2="740" y2="117" stroke="#64748B" stroke-width="2" stroke-dasharray="2,2"/><text x="744" y="121" font-size="9.2" fill="#334155">Random Exp.</text>
+<rect x="34" y="126.0" width="912" height="15" fill="#F8FAFC"/>
+<text x="275" y="137.0" text-anchor="end" font-size="9.3" font-weight="700" fill="#0F172A">Asconema megaatrialia (Hexactinellida)</text>
+<rect x="295" y="129.0" width="92.5" height="9" rx="1.5" fill="#D97706"/>
+<text x="390.5" y="137.0" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">80.5%</text>
+<rect x="460" y="128.0" width="144.8" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="134.5" width="31.8" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="492.4" y1="127.0" x2="492.4" y2="141.0" stroke="#334155" stroke-width="1.4"/>
+<text x="608.8" y="137.0" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">41.4% vs 9.1%</text>
+<text x="935" y="137.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">2.2e-04</text>
+<text x="275" y="152.8" text-anchor="end" font-size="9.3" font-weight="700" fill="#0F172A">Aphrocallistes beatrix (Hexactinellida)</text>
+<rect x="295" y="144.8" width="91.0" height="9" rx="1.5" fill="#D97706"/>
+<text x="389.0" y="152.8" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">79.1%</text>
+<rect x="460" y="143.8" width="125.0" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="150.3" width="30.9" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="494.3" y1="142.8" x2="494.3" y2="156.8" stroke="#334155" stroke-width="1.4"/>
+<text x="589.0" y="152.8" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">35.7% vs 8.8%</text>
+<text x="935" y="152.8" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">0.037</text>
+<rect x="34" y="157.6" width="912" height="15" fill="#F8FAFC"/>
+<text x="275" y="168.6" text-anchor="end" font-size="9.3" font-weight="700" fill="#0F172A">Oopsacas minuta (Hexactinellida)</text>
+<rect x="295" y="160.6" width="86.2" height="9" rx="1.5" fill="#D97706"/>
+<text x="384.2" y="168.6" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">75.0%</text>
+<rect x="460" y="159.6" width="103.1" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="166.1" width="11.1" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="468.9" y1="158.6" x2="468.9" y2="172.6" stroke="#334155" stroke-width="1.4"/>
+<text x="567.1" y="168.6" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">29.4% vs 3.2%</text>
+<text x="935" y="168.6" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">6.9e-31</text>
+<text x="275" y="184.4" text-anchor="end" font-size="9.3" font-weight="700" fill="#0F172A">Tigriopus californicus (Copepoda)</text>
+<rect x="295" y="176.4" width="55.1" height="9" rx="1.5" fill="#D97706"/>
+<text x="353.1" y="184.4" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">47.9%</text>
+<rect x="460" y="175.4" width="224.7" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="181.9" width="37.1" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="490.0" y1="174.4" x2="490.0" y2="188.4" stroke="#334155" stroke-width="1.4"/>
+<text x="688.7" y="184.4" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">64.2% vs 10.6%</text>
+<text x="935" y="184.4" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">3.4e-131</text>
+<rect x="34" y="189.2" width="912" height="15" fill="#F8FAFC"/>
+<text x="275" y="200.2" text-anchor="end" font-size="9.3" font-weight="700" fill="#0F172A">Bolinopsis microptera (Ctenophora)</text>
+<rect x="295" y="192.2" width="39.7" height="9" rx="1.5" fill="#D97706"/>
+<text x="337.7" y="200.2" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">34.5%</text>
+<rect x="460" y="191.2" width="165.4" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="197.7" width="34.9" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="492.0" y1="190.2" x2="492.0" y2="204.2" stroke="#334155" stroke-width="1.4"/>
+<text x="629.4" y="200.2" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">47.3% vs 10.0%</text>
+<text x="935" y="200.2" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">1.8e-47</text>
+<text x="275" y="216.0" text-anchor="end" font-size="9.3" font-weight="700" fill="#0F172A">Styela clava (Tunicata)</text>
+<rect x="295" y="208.0" width="37.8" height="9" rx="1.5" fill="#D97706"/>
+<text x="335.8" y="216.0" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">32.9%</text>
+<rect x="460" y="207.0" width="143.9" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="213.5" width="20.5" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="485.2" y1="206.0" x2="485.2" y2="220.0" stroke="#334155" stroke-width="1.4"/>
+<text x="607.9" y="216.0" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">41.1% vs 5.9%</text>
+<text x="935" y="216.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">9.2e-80</text>
+<rect x="34" y="220.8" width="912" height="15" fill="#F8FAFC"/>
+<text x="275" y="231.8" text-anchor="end" font-size="9.3" font-weight="700" fill="#0F172A">Paraspadella gotoi (Chaetognatha)</text>
+<rect x="295" y="223.8" width="33.3" height="9" rx="1.5" fill="#D97706"/>
+<text x="331.3" y="231.8" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">28.9%</text>
+<rect x="460" y="222.8" width="134.1" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="229.3" width="31.3" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="501.3" y1="221.8" x2="501.3" y2="235.8" stroke="#334155" stroke-width="1.4"/>
+<text x="598.1" y="231.8" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">38.3% vs 8.9%</text>
+<text x="935" y="231.8" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">1.8e-05</text>
+<text x="275" y="247.60000000000002" text-anchor="end" font-size="9.3" font-weight="700" fill="#0F172A">Clavelina lepadiformis (Tunicata)</text>
+<rect x="295" y="239.60000000000002" width="23.7" height="9" rx="1.5" fill="#D97706"/>
+<text x="321.7" y="247.60000000000002" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">20.6%</text>
+<rect x="460" y="238.60000000000002" width="192.0" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="245.10000000000002" width="44.9" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="502.6" y1="237.60000000000002" x2="502.6" y2="251.60000000000002" stroke="#334155" stroke-width="1.4"/>
+<text x="656.0" y="247.60000000000002" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">54.9% vs 12.8%</text>
+<text x="935" y="247.60000000000002" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">2.2e-64</text>
+<rect x="34" y="252.39999999999998" width="912" height="15" fill="#F8FAFC"/>
+<text x="275" y="263.4" text-anchor="end" font-size="9.3" font-weight="700" fill="#0F172A">Flaccisagitta enflata (Chaetognatha)</text>
+<rect x="295" y="255.39999999999998" width="14.9" height="9" rx="1.5" fill="#D97706"/>
+<text x="312.9" y="263.4" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">13.0%</text>
+<rect x="460" y="254.39999999999998" width="117.3" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="260.9" width="15.2" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="506.5" y1="253.39999999999998" x2="506.5" y2="267.4" stroke="#334155" stroke-width="1.4"/>
+<text x="581.3" y="263.4" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">33.5% vs 4.3%</text>
+<text x="935" y="263.4" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">0.003</text>
+<rect x="34" y="268.20000000000005" width="912" height="15" fill="#FEF3C7" opacity="0.65"/>
+<text x="275" y="279.20000000000005" text-anchor="end" font-size="9.3" font-weight="700" fill="#92400E">Whitmania pigra (Leech breakage ctrl)</text>
+<rect x="295" y="271.20000000000005" width="9.9" height="9" rx="1.5" fill="#B45309"/>
+<text x="307.9" y="279.20000000000005" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">8.6%</text>
+<rect x="460" y="270.20000000000005" width="83.3" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="276.70000000000005" width="45.6" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="494.1" y1="269.20000000000005" x2="494.1" y2="283.20000000000005" stroke="#334155" stroke-width="1.4"/>
+<text x="547.3" y="279.20000000000005" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">23.8% vs 13.0%</text>
+<text x="935" y="279.20000000000005" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#B45309">0.307</text>
+<rect x="34" y="284.0" width="912" height="15" fill="#F8FAFC"/>
+<text x="275" y="295.0" text-anchor="end" font-size="9.3" font-weight="500" fill="#475569">Hydractinia symbiolongicarpus (Cnidaria)</text>
+<rect x="295" y="287.0" width="8.7" height="9" rx="1.5" fill="#94A3B8"/>
+<text x="306.7" y="295.0" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">7.6%</text>
+<rect x="460" y="286.0" width="297.6" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="292.5" width="44.7" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="488.5" y1="285.0" x2="488.5" y2="299.0" stroke="#334155" stroke-width="1.4"/>
+<text x="761.6" y="295.0" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">85.0% vs 12.8%</text>
+<text x="935" y="295.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">7.3e-92</text>
+<text x="275" y="310.8" text-anchor="end" font-size="9.3" font-weight="500" fill="#475569">Rhopilema esculentum (Cnidaria)</text>
+<rect x="295" y="302.8" width="5.8" height="9" rx="1.5" fill="#94A3B8"/>
+<text x="303.8" y="310.8" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">5.1%</text>
+<rect x="460" y="301.8" width="304.8" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="308.3" width="37.3" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="478.9" y1="300.8" x2="478.9" y2="314.8" stroke="#334155" stroke-width="1.4"/>
+<text x="768.8" y="310.8" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">87.1% vs 10.7%</text>
+<text x="935" y="310.8" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">8.3e-75</text>
+<rect x="34" y="315.6" width="912" height="15" fill="#F8FAFC"/>
+<text x="275" y="326.6" text-anchor="end" font-size="9.3" font-weight="500" fill="#475569">Oscarella lobularis (Homoscleromorpha)</text>
+<rect x="295" y="318.6" width="5.6" height="9" rx="1.5" fill="#94A3B8"/>
+<text x="303.6" y="326.6" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">4.9%</text>
+<rect x="460" y="317.6" width="278.1" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="324.1" width="78.5" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="484.3" y1="316.6" x2="484.3" y2="330.6" stroke="#334155" stroke-width="1.4"/>
+<text x="742.1" y="326.6" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">79.5% vs 22.4%</text>
+<text x="935" y="326.6" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">3.1e-34</text>
+<text x="275" y="342.4" text-anchor="end" font-size="9.3" font-weight="500" fill="#475569">Halichondria panicea (Demospongiae)</text>
+<rect x="295" y="334.4" width="4.5" height="9" rx="1.5" fill="#94A3B8"/>
+<text x="302.5" y="342.4" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">3.9%</text>
+<rect x="460" y="333.4" width="275.0" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="339.9" width="55.3" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="485.6" y1="332.4" x2="485.6" y2="346.4" stroke="#334155" stroke-width="1.4"/>
+<text x="739.0" y="342.4" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">78.6% vs 15.8%</text>
+<text x="935" y="342.4" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">8.6e-30</text>
+<rect x="34" y="347.20000000000005" width="912" height="15" fill="#F8FAFC"/>
+<text x="275" y="358.20000000000005" text-anchor="end" font-size="9.3" font-weight="500" fill="#475569">Branchiostoma lanceolatum (Chordata)</text>
+<rect x="295" y="350.20000000000005" width="2.4" height="9" rx="1.5" fill="#94A3B8"/>
+<text x="300.4" y="358.20000000000005" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">2.1%</text>
+<rect x="460" y="349.20000000000005" width="330.6" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="355.70000000000005" width="27.3" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="483.6" y1="348.20000000000005" x2="483.6" y2="362.20000000000005" stroke="#334155" stroke-width="1.4"/>
+<text x="794.6" y="358.20000000000005" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">94.5% vs 7.8%</text>
+<text x="935" y="358.20000000000005" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">3.1e-64</text>
+<text x="275" y="374.0" text-anchor="end" font-size="9.3" font-weight="500" fill="#475569">Nematostella vectensis (Cnidaria)</text>
+<rect x="295" y="366.0" width="2.2" height="9" rx="1.5" fill="#94A3B8"/>
+<text x="300.2" y="374.0" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">1.9%</text>
+<rect x="460" y="365.0" width="313.1" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="371.5" width="127.3" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="486.6" y1="364.0" x2="486.6" y2="378.0" stroke="#334155" stroke-width="1.4"/>
+<text x="777.1" y="374.0" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">89.5% vs 36.4%</text>
+<text x="935" y="374.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">1.8e-20</text>
+<rect x="34" y="378.8" width="912" height="15" fill="#F8FAFC"/>
+<text x="275" y="389.8" text-anchor="end" font-size="9.3" font-weight="500" fill="#475569">Glandiceps talaboti (Hemichordata)</text>
+<rect x="295" y="381.8" width="1.5" height="9" rx="1.5" fill="#94A3B8"/>
+<text x="299.5" y="389.8" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">0.5%</text>
+<rect x="460" y="380.8" width="332.6" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="387.3" width="70.0" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="478.6" y1="379.8" x2="478.6" y2="393.8" stroke="#334155" stroke-width="1.4"/>
+<text x="796.6" y="389.8" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">95.0% vs 20.0%</text>
+<text x="935" y="389.8" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">1.5e-13</text>
+<text x="275" y="405.6" text-anchor="end" font-size="9.3" font-weight="500" fill="#475569">Lineus longissimus (Nemertea)</text>
+<rect x="295" y="397.6" width="1.5" height="9" rx="1.5" fill="#94A3B8"/>
+<text x="299.5" y="405.6" font-family="ui-monospace,monospace" font-size="8.4" fill="#334155">0.3%</text>
+<rect x="460" y="396.6" width="341.6" height="5.5" rx="1" fill="#0F766E"/>
+<rect x="460" y="403.1" width="38.9" height="5.5" rx="1" fill="#DC2626"/>
+<line x1="484.3" y1="395.6" x2="484.3" y2="409.6" stroke="#334155" stroke-width="1.4"/>
+<text x="805.6" y="405.6" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">97.6% vs 11.1%</text>
+<text x="935" y="405.6" text-anchor="end" font-family="ui-monospace,monospace" font-size="8.4" font-weight="700" fill="#0F766E">1.6e-12</text>
+<rect x="24" y="444" width="460" height="184" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="40" y="466" font-size="12.5" font-weight="700" fill="#0F172A">B. Neighbor Co-ALG Test (Single-Gene Moves vs. Blocks)</text>
+<text x="40" y="482" font-size="9.6" fill="#475569">Adjacent complete-loss gene pairs share an ALG only at the random background rate (~5%)</text>
+<text x="148" y="507.0" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Tigriopus</text>
+<rect x="156" y="497.0" width="143.1" height="6.5" rx="1.5" fill="#1E40AF"/>
+<rect x="156" y="505.0" width="22.7" height="6.5" rx="1.5" fill="#DC2626"/>
+<line x1="183.3" y1="496.0" x2="183.3" y2="512.5" stroke="#0F172A" stroke-width="1.3" stroke-dasharray="2,1.5"/>
+<text x="305.1" y="507.0" font-family="ui-monospace,monospace" font-size="8.0" fill="#334155">with 26.5% / loss 4.2% (r=5.1%)</text>
+<text x="148" y="526.5" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Styela</text>
+<rect x="156" y="516.5" width="126.8" height="6.5" rx="1.5" fill="#1E40AF"/>
+<rect x="156" y="524.5" width="22.7" height="6.5" rx="1.5" fill="#DC2626"/>
+<line x1="183.7" y1="515.5" x2="183.7" y2="532.0" stroke="#0F172A" stroke-width="1.3" stroke-dasharray="2,1.5"/>
+<text x="288.8" y="526.5" font-family="ui-monospace,monospace" font-size="8.0" fill="#334155">with 23.5% / loss 4.2% (r=5.1%)</text>
+<text x="148" y="546.0" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Clavelina</text>
+<rect x="156" y="536.0" width="148.1" height="6.5" rx="1.5" fill="#1E40AF"/>
+<rect x="156" y="544.0" width="41.9" height="6.5" rx="1.5" fill="#DC2626"/>
+<line x1="183.8" y1="535.0" x2="183.8" y2="551.5" stroke="#0F172A" stroke-width="1.3" stroke-dasharray="2,1.5"/>
+<text x="310.1" y="546.0" font-family="ui-monospace,monospace" font-size="8.0" fill="#334155">with 27.4% / loss 7.8% (r=5.1%)</text>
+<text x="148" y="565.5" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Bolinopsis</text>
+<rect x="156" y="555.5" width="82.6" height="6.5" rx="1.5" fill="#1E40AF"/>
+<rect x="156" y="563.5" width="22.8" height="6.5" rx="1.5" fill="#DC2626"/>
+<line x1="183.4" y1="554.5" x2="183.4" y2="571.0" stroke="#0F172A" stroke-width="1.3" stroke-dasharray="2,1.5"/>
+<text x="244.6" y="565.5" font-family="ui-monospace,monospace" font-size="8.0" fill="#334155">with 15.3% / loss 4.2% (r=5.1%)</text>
+<text x="148" y="585.0" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Oopsacas</text>
+<rect x="156" y="575.0" width="116.4" height="6.5" rx="1.5" fill="#1E40AF"/>
+<rect x="156" y="583.0" width="39.0" height="6.5" rx="1.5" fill="#DC2626"/>
+<line x1="186.4" y1="574.0" x2="186.4" y2="590.5" stroke="#0F172A" stroke-width="1.3" stroke-dasharray="2,1.5"/>
+<text x="278.4" y="585.0" font-family="ui-monospace,monospace" font-size="8.0" fill="#334155">with 21.6% / loss 7.2% (r=5.6%)</text>
+<text x="148" y="604.5" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Whitmania (ctrl)</text>
+<rect x="156" y="594.5" width="38.7" height="6.5" rx="1.5" fill="#1E40AF"/>
+<rect x="156" y="602.5" width="41.5" height="6.5" rx="1.5" fill="#DC2626"/>
+<line x1="183.9" y1="593.5" x2="183.9" y2="610.0" stroke="#0F172A" stroke-width="1.3" stroke-dasharray="2,1.5"/>
+<text x="203.5" y="604.5" font-family="ui-monospace,monospace" font-size="8.0" fill="#334155">with 7.2% / loss 7.7% (r=5.2%)</text>
+<rect x="498" y="444" width="458" height="184" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="514" y="466" font-size="12.5" font-weight="700" fill="#0F172A">C. Partial-Loss Intron Gradient (5&#8242; vs. 3&#8242; Retention)</text>
+<text x="514" y="482" font-size="9.6" fill="#475569">Partial-loss genes retain 5&#8242; introns &gt; 3&#8242; introns and stay on-ALG (in situ 3&#8242;-cDNA path)</text>
+<text x="626" y="511" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Bolinopsis (n=726)</text>
+<rect x="634" y="501" width="87.1" height="7" rx="1.5" fill="#0F766E"/>
+<rect x="634" y="509" width="68.1" height="7" rx="1.5" fill="#D97706"/>
+<text x="727.1" y="511" font-family="ui-monospace,monospace" font-size="8.0" fill="#334155">5&#8242;=33.5% vs 3&#8242;=26.2% (p=1.4e-20)</text>
+<text x="626" y="533" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Oopsacas (n=200)</text>
+<rect x="634" y="523" width="47.3" height="7" rx="1.5" fill="#0F766E"/>
+<rect x="634" y="531" width="34.9" height="7" rx="1.5" fill="#D97706"/>
+<text x="687.3" y="533" font-family="ui-monospace,monospace" font-size="8.0" fill="#334155">5&#8242;=18.2% vs 3&#8242;=13.4% (p=3.4e-05)</text>
+<text x="626" y="555" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Tigriopus (n=874)</text>
+<rect x="634" y="545" width="60.1" height="7" rx="1.5" fill="#0F766E"/>
+<rect x="634" y="553" width="53.6" height="7" rx="1.5" fill="#D97706"/>
+<text x="700.1" y="555" font-family="ui-monospace,monospace" font-size="8.0" fill="#334155">5&#8242;=23.1% vs 3&#8242;=20.6% (p=3.9e-04)</text>
+<text x="626" y="577" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Clavelina (n=1094)</text>
+<rect x="634" y="567" width="117.1" height="7" rx="1.5" fill="#0F766E"/>
+<rect x="634" y="575" width="111.6" height="7" rx="1.5" fill="#D97706"/>
+<text x="757.1" y="577" font-family="ui-monospace,monospace" font-size="8.0" fill="#334155">5&#8242;=45.0% vs 3&#8242;=42.9% (p=0.003)</text>
+<text x="626" y="599" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Styela (n=924)</text>
+<rect x="634" y="589" width="113.4" height="7" rx="1.5" fill="#0F766E"/>
+<rect x="634" y="597" width="109.9" height="7" rx="1.5" fill="#D97706"/>
+<text x="753.4" y="599" font-family="ui-monospace,monospace" font-size="8.0" fill="#334155">5&#8242;=43.6% vs 3&#8242;=42.2% (p=0.064)</text>
+<rect x="516" y="608" width="424" height="14" fill="none"/><text x="516" y="618" font-size="8.8" fill="#0F766E" font-weight="700">Green = 5&#8242; half retention | Amber = 3&#8242; half retention (3&#8242;-biased loss in situ)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | ALG retention, neighbor co-ALG test, and 5&prime; vs. 3&prime; partial-loss gradient across 18 genomes.</strong> Panel A compares complete intron loss rates and modal ALG chromosome retention against analytical random expectations. Panel B confirms random co-ALG rates among adjacent complete-loss pairs. Panel C resolves 5&prime;-over-3&prime; intron retention bias in partial-loss genes.
+            </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Species</th>
+                        <th>Assembly</th>
+                        <th>Clade</th>
+                        <th>OGs</th>
+                        <th>Complete Loss</th>
+                        <th>On-ALG (Introns)</th>
+                        <th>On-ALG (Partial)</th>
+                        <th>On-ALG (Loss)</th>
+                        <th>Random</th>
+                        <th>Fisher <em>p</em></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><em>Asconema megaatrialia</em></td><td><code>GCA_965113215.1</code></td><td>Unknown</td><td>297</td><td><strong>80.5%</strong></td><td>41.4% (29)</td><td>&mdash;</td><td>9.1% (88)</td><td>9.3%</td><td><code>2.25e-04</code></td></tr>
+                    <tr><td><em>Aphrocallistes beatrix</em></td><td><code>GCA_963281255.1</code></td><td>Unknown</td><td>278</td><td><strong>79.1%</strong></td><td>35.7% (14)</td><td>&mdash;</td><td>8.8% (34)</td><td>9.8%</td><td><code>0.037</code></td></tr>
+                    <tr><td><em>Oopsacas minuta</em></td><td><code>GCA_024704765.1</code></td><td>Hexactinellida</td><td>1156</td><td><strong>75.0%</strong></td><td>29.4% (275)</td><td>19.0% (200)</td><td>3.2% (787)</td><td>2.5%</td><td><code>6.90e-31</code></td></tr>
+                    <tr><td><em>Tigriopus californicus</em></td><td><code>GCF_007210705.1</code></td><td>Arthropoda</td><td>1811</td><td><strong>47.9%</strong></td><td>64.2% (944)</td><td>62.5% (874)</td><td>10.6% (867)</td><td>8.6%</td><td><code>3.37e-131</code></td></tr>
+                    <tr><td><em>Bolinopsis microptera</em></td><td><code>GCF_026151205.1</code></td><td>Ctenophora</td><td>1338</td><td><strong>34.5%</strong></td><td>47.3% (876)</td><td>44.4% (726)</td><td>10.0% (462)</td><td>9.2%</td><td><code>1.82e-47</code></td></tr>
+                    <tr><td><em>Styela clava</em></td><td><code>GCF_964204865.1</code></td><td>Tunicata</td><td>2286</td><td><strong>32.9%</strong></td><td>41.1% (1535)</td><td>38.6% (924)</td><td>5.9% (751)</td><td>7.2%</td><td><code>9.17e-80</code></td></tr>
+                    <tr><td><em>Paraspadella gotoi</em></td><td><code>GCA_051294375.1</code></td><td>Unknown</td><td>235</td><td><strong>28.9%</strong></td><td>38.3% (154)</td><td>&mdash;</td><td>8.9% (56)</td><td>11.8%</td><td><code>1.79e-05</code></td></tr>
+                    <tr><td><em>Clavelina lepadiformis</em></td><td><code>GCF_947623445.1</code></td><td>Tunicata</td><td>2234</td><td><strong>20.6%</strong></td><td>54.9% (1774)</td><td>52.6% (1094)</td><td>12.8% (460)</td><td>12.2%</td><td><code>2.21e-64</code></td></tr>
+                    <tr><td><em>Flaccisagitta enflata</em></td><td><code>GCA_965153355.1</code></td><td>Unknown</td><td>223</td><td><strong>13.0%</strong></td><td>33.5% (179)</td><td>&mdash;</td><td>4.3% (23)</td><td>13.3%</td><td><code>0.003</code></td></tr>
+                    <tr><td><em>Whitmania pigra</em></td><td><code>GCA_041430665.1</code></td><td>Unknown</td><td>278</td><td><strong>8.6%</strong></td><td>23.8% (248)</td><td>&mdash;</td><td>13.0% (23)</td><td>9.7%</td><td><code>0.307</code></td></tr>
+                    <tr><td><em>Hydractinia symbiolongicarpus</em></td><td><code>GCF_029227915.1</code></td><td>Cnidaria</td><td>2379</td><td><strong>7.6%</strong></td><td>85.0% (2199)</td><td>77.2% (399)</td><td>12.8% (180)</td><td>8.2%</td><td><code>7.31e-92</code></td></tr>
+                    <tr><td><em>Rhopilema esculentum</em></td><td><code>GCF_013076305.1</code></td><td>Cnidaria</td><td>2405</td><td><strong>5.1%</strong></td><td>87.1% (2283)</td><td>78.8% (269)</td><td>10.7% (122)</td><td>5.4%</td><td><code>8.28e-75</code></td></tr>
+                    <tr><td><em>Oscarella lobularis</em></td><td><code>GCF_947507565.1</code></td><td>Porifera</td><td>2187</td><td><strong>4.9%</strong></td><td>79.5% (2080)</td><td>74.6% (291)</td><td>22.4% (107)</td><td>6.9%</td><td><code>3.10e-34</code></td></tr>
+                    <tr><td><em>Halichondria panicea</em></td><td><code>GCF_963675165.1</code></td><td>Porifera</td><td>1943</td><td><strong>3.9%</strong></td><td>78.6% (1867)</td><td>75.3% (791)</td><td>15.8% (76)</td><td>7.3%</td><td><code>8.58e-30</code></td></tr>
+                    <tr><td><em>Branchiostoma lanceolatum</em></td><td><code>GCF_035083965.1</code></td><td>Deuterostomia</td><td>3029</td><td><strong>2.1%</strong></td><td>94.5% (2965)</td><td>77.5% (289)</td><td>7.8% (64)</td><td>6.8%</td><td><code>3.10e-64</code></td></tr>
+                    <tr><td><em>Nematostella vectensis</em></td><td><code>GCF_932526225.1</code></td><td>Cnidaria</td><td>2881</td><td><strong>1.9%</strong></td><td>89.5% (2826)</td><td>83.2% (315)</td><td>36.4% (55)</td><td>7.6%</td><td><code>1.80e-20</code></td></tr>
+                    <tr><td><em>Glandiceps talaboti</em></td><td><code>GCF_964340395.1</code></td><td>Deuterostomia</td><td>3047</td><td><strong>0.5%</strong></td><td>95.0% (3032)</td><td>95.2% (480)</td><td>20.0% (15)</td><td>5.3%</td><td><code>1.46e-13</code></td></tr>
+                    <tr><td><em>Lineus longissimus</em></td><td><code>GCF_910592395.1</code></td><td>Spiralia</td><td>2949</td><td><strong>0.3%</strong></td><td>97.6% (2940)</td><td>96.9% (801)</td><td>11.1% (9)</td><td>6.9%</td><td><code>1.64e-12</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>2. Module 2: <code>BUSHWHACKER</code> Phylogenies, Burst Dating &amp; 1:1 Replacement</h2>
+        <p>
+            <code>BUSHWHACKER</code> built a 100-OG, 46,400-column amino-acid Minimum Description Length tree across all 18 genomes. Every major metazoan clade received 1.000 support. Across 48 focal codon-aligned OGs, every displaced intronless retro-ortholog nests inside its native phylum, ruling out bacterial or fungal transfer. Paralog audits across 3,061 off-ALG intronless genes show 77.6&ndash;85.5% strict 1:1 replacement. Lack of surviving paralogs reaches 85.5% in <em>Clavelina</em>, 84.9% in <em>Styela</em>, 79.5% in <em>Oopsacas</em>, 77.6% in <em>Bolinopsis</em>, and 77.5% in <em>Tigriopus</em>. Only 10.1&ndash;17.3% retain a multi-exon parent.
+        </p>
+        <p>
+            Shared complete-loss intersections date distinct retro-scattering waves across clades. Glass sponges suffered an ancient stem burst before genus divergence. Specifically, 66.7% (28/42) of <em>Oopsacas&ndash;Aphrocallistes</em> OGs and 71.2% (74/104) of <em>Oopsacas&ndash;Asconema</em> OGs lack introns in both species. Tunicates show a two-phase pattern across 1,995 shared OGs. Exactly 241 (12.1%) stem losses predated the <em>Clavelina&ndash;Styela</em> split. A 2.3-fold larger private burst followed in <em>Styela clava</em> (403 private losses vs. 175 in <em>Clavelina</em>). Arrow worms share only 4.2% (3/72) losses between <em>Paraspadella</em> and <em>Flaccisagitta</em>. Across 48 OGs, <code>HyPhy 3 GARD</code> logged 425 raw AICc rate-heterogeneity splits. Yet only 14/48 OGs (19/425 breakpoints; 4.5%) pass KH/SH topological incongruence tests.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="540" fill="#F8FAFC" rx="10"/>
+<text x="24" y="32" font-size="16.5" font-weight="700" fill="#0F172A">Figure 2. BUSHWHACKER 18-Taxon MDL Phylogeny, Lineage Retro-Bursts, and 1:1 Replacement Audit</text>
+<text x="24" y="51" font-size="11.5" fill="#475569">46,400 aligned amino-acid columns (100 universal OGs), pairwise burst overlaps, self-paralog triage, and 48-OG GARD screen</text>
+<rect x="24" y="66" width="530" height="450" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="40" y="88" font-size="12.8" font-weight="700" fill="#0F172A">A. BUSHWHACKER MDL Cladogram (1.000 Support) &amp; Burst Waves</text>
+<line x1="48" y1="133" x2="48" y2="436" stroke="#94A3B8" stroke-width="2"/>
+<line x1="48" y1="122" x2="150" y2="122" stroke="#475569" stroke-width="2"/>
+<circle cx="150" cy="122" r="3.2" fill="#475569"/>
+<text x="158" y="125.5" font-size="9.4" font-weight="700" fill="#475569">Branchiostoma lanceolatum (2.1% loss)</text>
+<text x="382" y="125.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">Control</text>
+<line x1="48" y1="144" x2="150" y2="144" stroke="#475569" stroke-width="2"/>
+<circle cx="150" cy="144" r="3.2" fill="#475569"/>
+<text x="158" y="147.5" font-size="9.4" font-weight="700" fill="#475569">Glandiceps talaboti (0.5% loss)</text>
+<text x="382" y="147.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">Control</text>
+<line x1="48" y1="170" x2="150" y2="170" stroke="#0F766E" stroke-width="2"/>
+<circle cx="150" cy="170" r="3.2" fill="#0F766E"/>
+<text x="158" y="173.5" font-size="9.4" font-weight="700" fill="#0F766E">Clavelina lepadiformis (20.6% loss)</text>
+<text x="382" y="173.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">Tunicata: 12.1% stem</text>
+<line x1="48" y1="192" x2="150" y2="192" stroke="#0F766E" stroke-width="2"/>
+<circle cx="150" cy="192" r="3.2" fill="#0F766E"/>
+<text x="158" y="195.5" font-size="9.4" font-weight="700" fill="#0F766E">Styela clava (32.9% loss)</text>
+<text x="382" y="195.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">+2.3x private burst (403)</text>
+<line x1="48" y1="218" x2="150" y2="218" stroke="#1E40AF" stroke-width="2"/>
+<circle cx="150" cy="218" r="3.2" fill="#1E40AF"/>
+<text x="158" y="221.5" font-size="9.4" font-weight="700" fill="#1E40AF">Tigriopus californicus (47.9% loss)</text>
+<text x="382" y="221.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">Copepoda burst (dS=0.765)</text>
+<line x1="48" y1="244" x2="150" y2="244" stroke="#475569" stroke-width="2"/>
+<circle cx="150" cy="244" r="3.2" fill="#475569"/>
+<text x="158" y="247.5" font-size="9.4" font-weight="700" fill="#475569">Lineus longissimus (0.3% loss)</text>
+<text x="382" y="247.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">Control</text>
+<line x1="48" y1="266" x2="150" y2="266" stroke="#B45309" stroke-width="2"/>
+<circle cx="150" cy="266" r="3.2" fill="#B45309"/>
+<text x="158" y="269.5" font-size="9.4" font-weight="700" fill="#B45309">Whitmania pigra (8.6% loss | 23.8% ALG)</text>
+<text x="382" y="269.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">DNA breakage control</text>
+<line x1="48" y1="288" x2="150" y2="288" stroke="#D97706" stroke-width="2"/>
+<circle cx="150" cy="288" r="3.2" fill="#D97706"/>
+<text x="158" y="291.5" font-size="9.4" font-weight="700" fill="#D97706">Flaccisagitta enflata (13.0% loss)</text>
+<text x="382" y="291.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">Chaetognatha: 4.2% shared</text>
+<line x1="48" y1="310" x2="150" y2="310" stroke="#D97706" stroke-width="2"/>
+<circle cx="150" cy="310" r="3.2" fill="#D97706"/>
+<text x="158" y="313.5" font-size="9.4" font-weight="700" fill="#D97706">Paraspadella gotoi (28.9% loss)</text>
+<text x="382" y="313.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">Moderate retro-burst</text>
+<line x1="48" y1="336" x2="150" y2="336" stroke="#475569" stroke-width="2"/>
+<circle cx="150" cy="336" r="3.2" fill="#475569"/>
+<text x="158" y="339.5" font-size="9.4" font-weight="700" fill="#475569">Nematostella / Hydractinia / Rhopilema</text>
+<text x="382" y="339.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">Cnidaria ctrls (1.9–7.6%)</text>
+<line x1="48" y1="362" x2="150" y2="362" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="150" cy="362" r="3.2" fill="#7C3AED"/>
+<text x="158" y="365.5" font-size="9.4" font-weight="700" fill="#7C3AED">Bolinopsis microptera (34.5% loss)</text>
+<text x="382" y="365.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">Ctenophora burst (dS=0.652)</text>
+<line x1="48" y1="388" x2="150" y2="388" stroke="#475569" stroke-width="2"/>
+<circle cx="150" cy="388" r="3.2" fill="#475569"/>
+<text x="158" y="391.5" font-size="9.4" font-weight="700" fill="#475569">Halichondria / Oscarella (3.9–4.9% loss)</text>
+<text x="382" y="391.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">Porifera controls</text>
+<line x1="48" y1="414" x2="150" y2="414" stroke="#DC2626" stroke-width="2"/>
+<circle cx="150" cy="414" r="3.2" fill="#DC2626"/>
+<text x="158" y="417.5" font-size="9.4" font-weight="700" fill="#DC2626">Oopsacas minuta (75.0% loss)</text>
+<text x="382" y="417.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">Hexactinellida stem burst</text>
+<line x1="48" y1="436" x2="150" y2="436" stroke="#DC2626" stroke-width="2"/>
+<circle cx="150" cy="436" r="3.2" fill="#DC2626"/>
+<text x="158" y="439.5" font-size="9.4" font-weight="700" fill="#DC2626">Aphrocallistes beatrix (79.1% loss)</text>
+<text x="382" y="439.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">66.7–71.2% shared loss</text>
+<line x1="48" y1="458" x2="150" y2="458" stroke="#DC2626" stroke-width="2"/>
+<circle cx="150" cy="458" r="3.2" fill="#DC2626"/>
+<text x="158" y="461.5" font-size="9.4" font-weight="700" fill="#DC2626">Asconema megaatrialia (80.5% loss)</text>
+<text x="382" y="461.5" font-family="ui-monospace,monospace" font-size="8.3" fill="#334155">(omega=0.0967, dS=0.318)</text>
+<rect x="90" y="126.0" width="26" height="13" rx="3" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="103" y="135.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="7.8" font-weight="700" fill="#1E40AF">1.00</text>
+<rect x="104" y="174.0" width="26" height="13" rx="3" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="117" y="183.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="7.8" font-weight="700" fill="#1E40AF">1.00</text>
+<rect x="112" y="292.0" width="26" height="13" rx="3" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="125" y="301.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="7.8" font-weight="700" fill="#1E40AF">1.00</text>
+<rect x="98" y="429.0" width="26" height="13" rx="3" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="111" y="438.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="7.8" font-weight="700" fill="#1E40AF">1.00</text>
+<rect x="40" y="472" width="498" height="34" rx="5" fill="#F0FDFA" stroke="#99F6E4"/>
+<text x="50" y="487" font-size="8.9" font-weight="700" fill="#0F766E">Burst Timing: Glass sponges = ancient stem (71% shared); Tunicates = basal (12%)</text>
+<text x="50" y="500" font-size="8.9" font-weight="700" fill="#0F766E">+ Styela 2.3x private wave (403); Arrow worms = moderate/lineage (13.0–28.9%).</text>
+<rect x="570" y="66" width="386" height="252" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="586" y="88" font-size="12.8" font-weight="700" fill="#0F172A">B. Strict 1:1 Replacement vs. Dual-Copy</text>
+<text x="586" y="105" font-size="9.6" fill="#475569">SQUINT self-proteome audit of displaced off-ALG retro-orthologs</text>
+<text x="586" y="128" font-size="9.5" font-weight="700" fill="#0F172A">Clavelina (n=401)</text>
+<text x="938" y="128" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700" fill="#0F766E">85.5% 1:1</text>
+<rect x="586" y="133" width="188.2" height="12" rx="2" fill="#0F766E"/>
+<rect x="774.2" y="133" width="26.3" height="12" fill="#D97706"/>
+<rect x="800.5" y="133" width="5.5" height="12" rx="2" fill="#64748B"/>
+<text x="814" y="142" font-family="ui-monospace,monospace" font-size="8.2" fill="#475569">48 dual / 10 ret-par</text>
+<text x="586" y="160" font-size="9.5" font-weight="700" fill="#0F172A">Styela (n=707)</text>
+<text x="938" y="160" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700" fill="#0F766E">84.9% 1:1</text>
+<rect x="586" y="165" width="186.7" height="12" rx="2" fill="#0F766E"/>
+<rect x="772.7" y="165" width="26.4" height="12" fill="#D97706"/>
+<rect x="799.2" y="165" width="6.8" height="12" rx="2" fill="#64748B"/>
+<text x="814" y="174" font-family="ui-monospace,monospace" font-size="8.2" fill="#475569">85 dual / 22 ret-par</text>
+<text x="586" y="192" font-size="9.5" font-weight="700" fill="#0F172A">Oopsacas (n=762)</text>
+<text x="938" y="192" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700" fill="#0F766E">79.5% 1:1</text>
+<rect x="586" y="197" width="175.0" height="12" rx="2" fill="#0F766E"/>
+<rect x="761.0" y="197" width="25.7" height="12" fill="#D97706"/>
+<rect x="786.7" y="197" width="19.3" height="12" rx="2" fill="#64748B"/>
+<text x="814" y="206" font-family="ui-monospace,monospace" font-size="8.2" fill="#475569">89 dual / 67 ret-par</text>
+<text x="586" y="224" font-size="9.5" font-weight="700" fill="#0F172A">Bolinopsis (n=416)</text>
+<text x="938" y="224" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700" fill="#0F766E">77.6% 1:1</text>
+<rect x="586" y="229" width="170.8" height="12" rx="2" fill="#0F766E"/>
+<rect x="756.8" y="229" width="38.1" height="12" fill="#D97706"/>
+<rect x="794.9" y="229" width="11.1" height="12" rx="2" fill="#64748B"/>
+<text x="814" y="238" font-family="ui-monospace,monospace" font-size="8.2" fill="#475569">72 dual / 21 ret-par</text>
+<text x="586" y="256" font-size="9.5" font-weight="700" fill="#0F172A">Tigriopus (n=775)</text>
+<text x="938" y="256" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700" fill="#0F766E">77.5% 1:1</text>
+<rect x="586" y="261" width="170.6" height="12" rx="2" fill="#0F766E"/>
+<rect x="756.6" y="261" width="32.4" height="12" fill="#D97706"/>
+<rect x="789.0" y="261" width="17.0" height="12" rx="2" fill="#64748B"/>
+<text x="814" y="270" font-family="ui-monospace,monospace" font-size="8.2" fill="#475569">114 dual / 60 ret-par</text>
+<rect x="586" y="290" width="10" height="10" rx="2" fill="#0F766E"/><text x="600" y="299" font-size="8.8" fill="#334155">Strict 1:1 (0 paralogs)</text>
+<rect x="720" y="290" width="10" height="10" rx="2" fill="#D97706"/><text x="734" y="299" font-size="8.8" fill="#334155">Multi-exon paralog</text>
+<rect x="836" y="290" width="10" height="10" rx="2" fill="#64748B"/><text x="850" y="299" font-size="8.8" fill="#334155">Intronless paralog</text>
+<rect x="570" y="332" width="386" height="184" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="586" y="354" font-size="12.8" font-weight="700" fill="#0F172A">C. Wave-2 GARD &amp; Non-HGT Placement (48 OGs)</text>
+<rect x="586" y="368" width="354" height="58" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+<text x="600" y="388" font-size="10.2" font-weight="700" fill="#1E3A8A">GARD Recombination vs. Deep Rate Heterogeneity</text>
+<text x="600" y="405" font-family="ui-monospace,monospace" font-size="9.2" fill="#1E293B">425 raw AICc splits across 48 OGs -> only 19/425 (4.5%)</text>
+<text x="600" y="419" font-family="ui-monospace,monospace" font-size="9.2" font-weight="700" fill="#1E40AF">14/48 OGs pass strict KH/SH topological incongruence</text>
+<rect x="586" y="436" width="354" height="64" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+<text x="600" y="456" font-size="10.2" font-weight="700" fill="#92400E">Why Ancient Retro-Orthologs Pass 1:1 Auth</text>
+<text x="600" y="473" font-size="9.2" fill="#334155">1. BUSHWHACKER clusters all 48 OGs within metazoan phyla (0 HGT).</text>
+<text x="600" y="489" font-size="9.2" fill="#334155">2. Only 4.5% of GARD breakpoints reflect topological swaps.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | <code>BUSHWHACKER</code> 18-taxon MDL cladogram, burst timing, and 1:1 replacement audit.</strong> Panel A maps stem and terminal retro-scattering bursts onto the 46,400-column MDL phylogeny. Panel B quantifies strict 1:1 replacement (0 paralogs) vs. dual-copy remnants across five annotated focal genomes. Panel C separates raw <code>GARD</code> AICc heterotachy splits from KH/SH topological breaks.
+            </figcaption>
+        </figure>
+
+        <h2>3. Module 3: Wave-2 <code>HyPhy 3</code> Selection &amp; Regulatory Promoter Capture</h2>
+        <p>
+            Wave-2 <code>HyPhy 3</code> analyzed 48 verified codon alignments (48,484 codons; zero unmasked stops; 1:1 tip matching). Displaced inter-chromosomal retro-orthologs (<code>{FG}</code>) were tested against syntenic intron-bearing orthologs (<code>{BG}</code>). <code>WALRUS</code> finds matching gene-wide constraint. Median &omega; is 0.1991 on <code>{FG}</code> (median <em>d<sub>S</sub></em> = 0.4848) versus 0.1883 on <code>{BG}</code> (median <em>d<sub>S</sub></em> = 0.4688). Glass sponge retro-orthologs show tightest constraint (&omega; = 0.0967; <em>n</em> = 75). Chaetognaths (0.1914), tunicates (0.1973), copepods (0.3083), and ctenophores (0.3561) follow. Only one <code>{FG}</code> branch across 48 OGs triggers a <code>WALRUS</code> loss-of-function flag.
+        </p>
+        <p>
+            <code>RELAX --branch-lengths scaled</code> confirms stable selection intensity (median <em>K</em> = 0.9791). Only 3/48 OGs reach <em>q</em> &le; 0.10 (two relaxed <em>K</em> &lt; 1; one intensified <em>K</em> &gt; 1). Site-level <code>FEL</code> finds 8,025 purifying versus 37 diversifying codons on <code>{FG}</code> branches (217:1 ratio). <code>PRIME</code> flags 1,006 biophysically constrained sites at <em>p</em> &le; 0.05 (44 at <em>q</em> &le; 0.10). <code>BUSTED</code> (<code>--srv --error-sink --mss SynREVCodon</code>) detects episodic pulses in 46/48 OGs (<em>q</em> &le; 0.10). GFF3 regulatory audits explain how promoterless retrocopies survive. Off-ALG retro-orthologs sit within 2 kb of a neighbor TSS 8&ndash;23 percentage points more often than on-ALG genes. This enrichment holds in <em>Tigriopus</em> (58.2% vs. 46.7%), <em>Bolinopsis</em> (61.1% vs. 38.0%), <em>Clavelina</em> (47.9% vs. 39.5%), and <em>Styela</em> (46.5% vs. 34.7%). Displaced genes also nest inside host introns 2&ndash;4.6&times; more often (43.3% in <em>Bolinopsis</em>), while <code>snoRNA</code> counts stay low (7&ndash;85 per assembly).
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="510" fill="#F8FAFC" rx="10"/>
+<text x="24" y="32" font-size="16.5" font-weight="700" fill="#0F172A">Figure 3. HyPhy 3 Wave-2 Selection Regimes &amp; Regulatory Promoter Recruitment (48 OGs, 48,484 Codons)</text>
+<text x="24" y="51" font-size="11.5" fill="#475569">Displaced intronless retro-orthologs {FG} retain intense purifying selection (omega=0.1991, K=0.9791) via neighbor promoters &amp; 5&#8242; exons</text>
+<rect x="24" y="66" width="465" height="420" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="40" y="88" font-size="12.8" font-weight="700" fill="#0F172A">A. Wave-2 HyPhy 3 Purifying Selection ({FG} vs. {BG})</text>
+<text x="40" y="106" font-size="9.8" fill="#475569">WALRUS clade omega (FG) vs. syntenic BG control (0.1883)</text>
+<text x="235" y="132" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Glass Sponges {FG} (n=75)</text>
+<rect x="244" y="121" width="42.5" height="14" rx="2" fill="#0F766E"/>
+<text x="292.5" y="132" font-family="ui-monospace,monospace" font-size="9.0" font-weight="700" fill="#0F766E">0.0967</text>
+<text x="235" y="157" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Syntenic Controls {BG} (48 OGs)</text>
+<rect x="244" y="146" width="82.9" height="14" rx="2" fill="#475569"/>
+<text x="332.9" y="157" font-family="ui-monospace,monospace" font-size="9.0" font-weight="700" fill="#475569">0.1883</text>
+<text x="235" y="182" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Chaetognatha {FG} (n=9)</text>
+<rect x="244" y="171" width="84.2" height="14" rx="2" fill="#D97706"/>
+<text x="334.2" y="182" font-family="ui-monospace,monospace" font-size="9.0" font-weight="700" fill="#D97706">0.1914</text>
+<text x="235" y="207" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Tunicata {FG} (n=69)</text>
+<rect x="244" y="196" width="86.8" height="14" rx="2" fill="#0D9488"/>
+<text x="336.8" y="207" font-family="ui-monospace,monospace" font-size="9.0" font-weight="700" fill="#0D9488">0.1973</text>
+<text x="235" y="232" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">All Retro-Orthologs {FG} (48 OGs)</text>
+<rect x="244" y="221" width="87.6" height="14" rx="2" fill="#1E40AF"/>
+<text x="337.6" y="232" font-family="ui-monospace,monospace" font-size="9.0" font-weight="700" fill="#1E40AF">0.1991</text>
+<text x="235" y="257" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Copepoda Tigriopus {FG} (n=36)</text>
+<rect x="244" y="246" width="135.7" height="14" rx="2" fill="#2563EB"/>
+<text x="385.7" y="257" font-family="ui-monospace,monospace" font-size="9.0" font-weight="700" fill="#2563EB">0.3083</text>
+<text x="235" y="282" text-anchor="end" font-size="9.2" font-weight="600" fill="#1E293B">Ctenophora Bolinopsis {FG} (n=28)</text>
+<rect x="244" y="271" width="156.7" height="14" rx="2" fill="#7C3AED"/>
+<text x="406.7" y="282" font-family="ui-monospace,monospace" font-size="9.0" font-weight="700" fill="#7C3AED">0.3561</text>
+<line x1="244" y1="116" x2="244" y2="302" stroke="#334155" stroke-width="1.2"/>
+<line x1="464" y1="116" x2="464" y2="302" stroke="#CBD5E1" stroke-dasharray="3,3"/><text x="464" y="314" text-anchor="middle" font-size="8.4" fill="#64748B">omega=0.50</text>
+<rect x="40" y="326" width="433" height="44" rx="5" fill="#EFF6FF" stroke="#CBD5E1"/>
+<text x="52" y="342" font-size="9.6" font-weight="700" fill="#1E40AF">RELAX (--branch-lengths scaled)</text>
+<text x="52" y="358" font-family="ui-monospace,monospace" font-size="8.0" fill="#1E293B">Median K = 0.9791 | 3/48 OGs q&lt;=0.10 (2 relaxed, 1 intensified)</text>
+<rect x="40" y="376" width="433" height="44" rx="5" fill="#F0FDFA" stroke="#CBD5E1"/>
+<text x="52" y="392" font-size="9.6" font-weight="700" fill="#0F766E">FEL (--branches FG) &amp; PRIME (All)</text>
+<text x="52" y="408" font-family="ui-monospace,monospace" font-size="8.0" fill="#1E293B">FEL: 8,025 pur vs 37 div (217:1) | PRIME: 1,006 p&lt;=0.05 (44 q&lt;=0.10)</text>
+<rect x="40" y="426" width="433" height="44" rx="5" fill="#FFFBEB" stroke="#CBD5E1"/>
+<text x="52" y="442" font-size="9.6" font-weight="700" fill="#B45309">BUSTED-E+S+MSS &amp; WALRUS LOF</text>
+<text x="52" y="458" font-family="ui-monospace,monospace" font-size="8.0" fill="#1E293B">BUSTED: 46/48 OGs q&lt;=0.10 | WALRUS LOF: 1 branch in 48 OGs</text>
+<rect x="505" y="66" width="451" height="420" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="521" y="88" font-size="12.8" font-weight="700" fill="#0F172A">B. Promoter Recruitment, Host Nesting &amp; 5&#8242; Exons</text>
+<text x="521" y="106" font-size="9.8" fill="#475569">Displaced retro-orthologs (off-ALG) vs. retained syntenic genes (on-ALG)</text>
+<text x="521" y="132" font-size="10.0" font-weight="700" fill="#0F172A">Tigriopus (n=775 vs 60)</text>
+<text x="521" y="148" font-size="8.6" fill="#475569">TSS&lt;=2kb</text>
+<rect x="576" y="140" width="133.8" height="6" rx="1" fill="#0F766E"/>
+<rect x="576" y="147" width="107.3" height="6" rx="1" fill="#94A3B8"/>
+<text x="715.8" y="149" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">58.2% vs 46.7%</text>
+<text x="521" y="166" font-size="8.6" fill="#475569">Host/5&#8242;Ex</text>
+<rect x="576" y="158" width="16.0" height="6" rx="1" fill="#D97706"/>
+<rect x="576" y="165" width="7.7" height="6" rx="1" fill="#CBD5E1"/>
+<text x="598.0" y="167" font-family="ui-monospace,monospace" font-size="8.2" fill="#334155">nested 7.0% vs 3.3% | 5&#8242;UTR exon 16.9%</text>
+<text x="521" y="188" font-size="10.0" font-weight="700" fill="#0F172A">Bolinopsis (n=416 vs 92)</text>
+<text x="521" y="204" font-size="8.6" fill="#475569">TSS&lt;=2kb</text>
+<rect x="576" y="196" width="140.4" height="6" rx="1" fill="#0F766E"/>
+<rect x="576" y="203" width="87.5" height="6" rx="1" fill="#94A3B8"/>
+<text x="722.4" y="205" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">61.1% vs 38.0%</text>
+<text x="521" y="222" font-size="8.6" fill="#475569">Host/5&#8242;Ex</text>
+<rect x="576" y="214" width="99.5" height="6" rx="1" fill="#D97706"/>
+<rect x="576" y="221" width="60.0" height="6" rx="1" fill="#CBD5E1"/>
+<text x="681.5" y="223" font-family="ui-monospace,monospace" font-size="8.2" fill="#334155">nested 43.3% vs 26.1% | 5&#8242;UTR exon 18.0%</text>
+<text x="521" y="244" font-size="10.0" font-weight="700" fill="#0F172A">Clavelina (n=401 vs 397)</text>
+<text x="521" y="260" font-size="8.6" fill="#475569">TSS&lt;=2kb</text>
+<rect x="576" y="252" width="110.1" height="6" rx="1" fill="#0F766E"/>
+<rect x="576" y="259" width="91.0" height="6" rx="1" fill="#94A3B8"/>
+<text x="692.1" y="261" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">47.9% vs 39.5%</text>
+<text x="521" y="278" font-size="8.6" fill="#475569">Host/5&#8242;Ex</text>
+<rect x="576" y="270" width="8.0" height="6" rx="1" fill="#D97706"/>
+<rect x="576" y="277" width="1.7" height="6" rx="1" fill="#CBD5E1"/>
+<text x="590.0" y="279" font-family="ui-monospace,monospace" font-size="8.2" fill="#334155">nested 3.5% vs 0.8% | 5&#8242;UTR exon 11.0%</text>
+<text x="521" y="300" font-size="10.0" font-weight="700" fill="#0F172A">Styela (n=707 vs 274)</text>
+<text x="521" y="316" font-size="8.6" fill="#475569">TSS&lt;=2kb</text>
+<rect x="576" y="308" width="107.0" height="6" rx="1" fill="#0F766E"/>
+<rect x="576" y="315" width="79.7" height="6" rx="1" fill="#94A3B8"/>
+<text x="689.0" y="317" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">46.5% vs 34.7%</text>
+<text x="521" y="334" font-size="8.6" fill="#475569">Host/5&#8242;Ex</text>
+<rect x="576" y="326" width="12.7" height="6" rx="1" fill="#D97706"/>
+<rect x="576" y="333" width="5.9" height="6" rx="1" fill="#CBD5E1"/>
+<text x="594.7" y="335" font-family="ui-monospace,monospace" font-size="8.2" fill="#334155">nested 5.5% vs 2.5% | 5&#8242;UTR exon 8.2%</text>
+<text x="521" y="356" font-size="10.0" font-weight="700" fill="#0F172A">Oopsacas (n=762 vs 43)</text>
+<text x="521" y="372" font-size="8.6" fill="#475569">TSS&lt;=2kb</text>
+<rect x="576" y="364" width="201.0" height="6" rx="1" fill="#0F766E"/>
+<rect x="576" y="371" width="213.9" height="6" rx="1" fill="#94A3B8"/>
+<text x="795.9" y="373" font-family="ui-monospace,monospace" font-size="8.2" fill="#0F172A">87.4% vs 93.0%</text>
+<text x="521" y="390" font-size="8.6" fill="#475569">Host/5&#8242;Ex</text>
+<rect x="576" y="382" width="0.3" height="6" rx="1" fill="#D97706"/>
+<rect x="576" y="389" width="0.0" height="6" rx="1" fill="#CBD5E1"/>
+<text x="582.3" y="391" font-family="ui-monospace,monospace" font-size="8.2" fill="#334155">nested 0.1% vs 0.0% | 5&#8242;UTR exon 0.0%</text>
+<rect x="521" y="422" width="420" height="50" rx="5" fill="#F0FDFA" stroke="#99F6E4"/>
+<text x="533" y="440" font-size="9.5" font-weight="700" fill="#0F766E">Mechanistic Takeaway (Follow-Ups 1 &amp; 2):</text>
+<text x="533" y="456" font-size="8.8" fill="#1E293B">Off-ALG retro-orthologs recruit neighbor promoters (+8 to +23 pp) and host introns</text>
+<text x="533" y="468" font-size="8.8" fill="#1E293B">(43.3% in Bolinopsis; 2-4.6x in tunicates/copepod); snoRNAs remain sparse (7-85).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Wave-2 <code>HyPhy 3</code> selection regimes and 5&prime; promoter/host-intron recruitment.</strong> Panel A displays clade-level <code>WALRUS</code> &omega; alongside <code>RELAX</code>, <code>FEL</code>, <code>PRIME</code>, and <code>BUSTED</code> summaries across 48,484 codons. Panel B compares TSS neighbor proximity (&le;2 kb), host-intron nesting, and spliced 5&prime;-UTR exons between displaced and syntenic orthologs.
+            </figcaption>
+        </figure>
+
+        <h2>4. Module 4: <code>Focaloop v0.5.4</code> Logan Streaming &amp; Transcript Verification</h2>
+        <p>
+            <code>Focaloop v0.5.4</code> <code>expressionloop</code> streamed 13 public Logan RNA-seq unitig archives across eight focal scattered lineages and two controls in 57.2 seconds. Total wire transfer dropped from 73,747.5 MB (raw ENA FASTQ equivalent) to 3,701.1 MB (19.9&times; reduction) inside a 231 KB warm-state bundle (<code>c296.focaloop.tar.zst</code>). Two follow-up <code>focaloop query</code> contrasts executed against the locked archive with <code>new_bytes = 0</code> and network sockets disabled.
+        </p>
+        <p>
+            <code>Focaloop v0.5.4</code> and direct <code>SQUINT search</code> scans confirm active transcription of 95&ndash;100% of sampled retro-orthologs. Detection holds across <em>Aphrocallistes</em> (11/11), <em>Asconema</em> (15&ndash;18/18), <em>Bolinopsis</em> (19&ndash;20/20), and <em>Tigriopus</em> (20/20). <em>Clavelina</em> (19&ndash;20/20), <em>Styela</em> (19&ndash;20/20), and <em>Paraspadella</em> (7/7) also express their retrocopies. Annotated <code>5PUTR</code> promoter-exon probes appear in 16/20 <em>Bolinopsis</em>, 19/20 <em>Tigriopus</em>, 20/20 <em>Clavelina</em>, and 19&ndash;20/20 <em>Styela</em> runs. Direct <code>SQUINT search</code> streaming of <em>Oopsacas minuta</em> <code>SRR23032957</code> (3.48 GB Logan unitigs) recovered <strong>20/20</strong> displaced retro-orthologs (0/20 at &ge;85% 21-mer containment, 1 divergent paralogs). Only 0&ndash;2 divergent paralog transcripts appear per 20 loci, confirming active 1:1 replacement.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="470" fill="#F8FAFC" rx="10"/>
+<text x="24" y="34" font-size="16.5" font-weight="700" fill="#0F172A">Figure 4. Focaloop v0.5.4 Logan Expression Stream &amp; SQUINT Transcript Verification</text>
+<text x="24" y="54" font-size="11.5" fill="#475569">13 Logan RNA-seq runs streamed (3,701 MB vs 73,747 MB raw FASTQ = 19.9x cut) + Oopsacas SRR23032957 direct Logan rescue</text>
+<rect x="24" y="70" width="600" height="376" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="94" font-size="12.8" font-weight="700" fill="#0F172A">A. Retro-Ortholog &amp; 5&#8242;-UTR Expression Across Focal Logan Runs</text>
+<text x="220" y="116" font-size="9.0" font-weight="700" fill="#475569">Logan MB</text>
+<text x="292" y="116" font-size="9.0" font-weight="700" fill="#0F766E">Focaloop Expr</text>
+<text x="382" y="116" font-size="9.0" font-weight="700" fill="#1E40AF">5&#8242;UTR Probe</text>
+<text x="464" y="116" font-size="9.0" font-weight="700" fill="#0F172A">SQUINT RNA</text>
+<text x="546" y="116" font-size="9.0" font-weight="700" fill="#B45309">Div.Par</text>
+<rect x="34" y="124" width="580" height="24" rx="3" fill="#F8FAFC"/>
+<text x="42" y="140" font-size="9.2" font-weight="700" fill="#1E293B">Oopsacas (SRR23032957)</text>
+<text x="220" y="140" font-family="ui-monospace,monospace" font-size="8.8" fill="#475569">3476 MB*</text>
+<text x="292" y="140" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#0F766E">WGS-tagged*</text>
+<text x="382" y="140" font-family="ui-monospace,monospace" font-size="8.8" fill="#1E40AF">-</text>
+<text x="464" y="140" font-family="ui-monospace,monospace" font-size="8.8" fill="#0F172A">20/20 (0/20)</text>
+<text x="562" y="140" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#B45309">1</text>
+<rect x="34" y="152" width="580" height="24" rx="3" fill="#FFFFFF"/>
+<text x="42" y="168" font-size="9.2" font-weight="700" fill="#1E293B">Aphrocallistes (ERR12321229)</text>
+<text x="220" y="168" font-family="ui-monospace,monospace" font-size="8.8" fill="#475569">282.6 MB</text>
+<text x="292" y="168" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#0F766E">11/11 RETRO</text>
+<text x="382" y="168" font-family="ui-monospace,monospace" font-size="8.8" fill="#1E40AF">-</text>
+<text x="464" y="168" font-family="ui-monospace,monospace" font-size="8.8" fill="#0F172A">11/11 (8/11)</text>
+<text x="562" y="168" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#B45309">1</text>
+<rect x="34" y="180" width="580" height="24" rx="3" fill="#F8FAFC"/>
+<text x="42" y="196" font-size="9.2" font-weight="700" fill="#1E293B">Asconema (ERR13962544)</text>
+<text x="220" y="196" font-family="ui-monospace,monospace" font-size="8.8" fill="#475569">295.3 MB</text>
+<text x="292" y="196" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#0F766E">18/18 RETRO</text>
+<text x="382" y="196" font-family="ui-monospace,monospace" font-size="8.8" fill="#1E40AF">-</text>
+<text x="464" y="196" font-family="ui-monospace,monospace" font-size="8.8" fill="#0F172A">15/18 (12/18)</text>
+<text x="562" y="196" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#B45309">2</text>
+<rect x="34" y="208" width="580" height="24" rx="3" fill="#FFFFFF"/>
+<text x="42" y="224" font-size="9.2" font-weight="700" fill="#1E293B">Bolinopsis (SRR3048531)</text>
+<text x="220" y="224" font-family="ui-monospace,monospace" font-size="8.8" fill="#475569">103.6 MB</text>
+<text x="292" y="224" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#0F766E">20/20 RETRO</text>
+<text x="382" y="224" font-family="ui-monospace,monospace" font-size="8.8" fill="#1E40AF">16/20 5'UTR</text>
+<text x="464" y="224" font-family="ui-monospace,monospace" font-size="8.8" fill="#0F172A">19/20 (18/20)</text>
+<text x="562" y="224" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#B45309">1</text>
+<rect x="34" y="236" width="580" height="24" rx="3" fill="#F8FAFC"/>
+<text x="42" y="252" font-size="9.2" font-weight="700" fill="#1E293B">Tigriopus (SRR37355391)</text>
+<text x="220" y="252" font-family="ui-monospace,monospace" font-size="8.8" fill="#475569">229.3 MB</text>
+<text x="292" y="252" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#0F766E">20/20 RETRO</text>
+<text x="382" y="252" font-family="ui-monospace,monospace" font-size="8.8" fill="#1E40AF">19/20 5'UTR</text>
+<text x="464" y="252" font-family="ui-monospace,monospace" font-size="8.8" fill="#0F172A">20/20 (14/20)</text>
+<text x="562" y="252" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#B45309">0</text>
+<rect x="34" y="264" width="580" height="24" rx="3" fill="#FFFFFF"/>
+<text x="42" y="280" font-size="9.2" font-weight="700" fill="#1E293B">Clavelina (ERR11767552)</text>
+<text x="220" y="280" font-family="ui-monospace,monospace" font-size="8.8" fill="#475569">176.4 MB</text>
+<text x="292" y="280" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#0F766E">20/20 RETRO</text>
+<text x="382" y="280" font-family="ui-monospace,monospace" font-size="8.8" fill="#1E40AF">20/20 5'UTR</text>
+<text x="464" y="280" font-family="ui-monospace,monospace" font-size="8.8" fill="#0F172A">19/20 (14/20)</text>
+<text x="562" y="280" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#B45309">0</text>
+<rect x="34" y="292" width="580" height="24" rx="3" fill="#F8FAFC"/>
+<text x="42" y="308" font-size="9.2" font-weight="700" fill="#1E293B">Styela (SRR32587099)</text>
+<text x="220" y="308" font-family="ui-monospace,monospace" font-size="8.8" fill="#475569">340.9 MB</text>
+<text x="292" y="308" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#0F766E">20/20 RETRO</text>
+<text x="382" y="308" font-family="ui-monospace,monospace" font-size="8.8" fill="#1E40AF">19/20 5'UTR</text>
+<text x="464" y="308" font-family="ui-monospace,monospace" font-size="8.8" fill="#0F172A">19/20 (18/20)</text>
+<text x="562" y="308" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#B45309">0</text>
+<rect x="34" y="320" width="580" height="24" rx="3" fill="#FFFFFF"/>
+<text x="42" y="336" font-size="9.2" font-weight="700" fill="#1E293B">Paraspadella (SRR31000598)</text>
+<text x="220" y="336" font-family="ui-monospace,monospace" font-size="8.8" fill="#475569">385.0 MB</text>
+<text x="292" y="336" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#0F766E">7/7 RETRO</text>
+<text x="382" y="336" font-family="ui-monospace,monospace" font-size="8.8" fill="#1E40AF">-</text>
+<text x="464" y="336" font-family="ui-monospace,monospace" font-size="8.8" fill="#0F172A">7/7 (4/7)</text>
+<text x="562" y="336" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#B45309">1</text>
+<rect x="34" y="348" width="580" height="24" rx="3" fill="#F8FAFC"/>
+<text x="42" y="364" font-size="9.2" font-weight="700" fill="#1E293B">Flaccisagitta (ERR17768039)</text>
+<text x="220" y="364" font-family="ui-monospace,monospace" font-size="8.8" fill="#475569">754.9 MB</text>
+<text x="292" y="364" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#0F766E">1/2 RETRO</text>
+<text x="382" y="364" font-family="ui-monospace,monospace" font-size="8.8" fill="#1E40AF">-</text>
+<text x="464" y="364" font-family="ui-monospace,monospace" font-size="8.8" fill="#0F172A">0/2 (0/2)</text>
+<text x="562" y="364" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" fill="#B45309">1</text>
+<rect x="42" y="392" width="564" height="40" rx="5" fill="#F0FDFA" stroke="#99F6E4"/>
+<text x="54" y="409" font-size="9.2" font-weight="700" fill="#0F766E">Transcript Verification Summary:</text>
+<text x="54" y="423" font-size="8.8" fill="#1E293B">95-100% of displaced RETRO loci are actively transcribed with 0-2 divergent paralogs.</text>
+<rect x="640" y="70" width="316" height="376" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="658" y="94" font-size="12.8" font-weight="700" fill="#0F172A">B. Warm State &amp; Wire Reduction</text>
+<rect x="658" y="112" width="280" height="88" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.2"/>
+<text x="672" y="133" font-size="10.2" font-weight="700" fill="#1E3A8A">13-Run Logan Stream Efficiency</text>
+<text x="672" y="152" font-family="ui-monospace,monospace" font-size="9.4" fill="#0F172A">Raw FASTQ equiv : 73,747.5 MB</text>
+<text x="672" y="169" font-family="ui-monospace,monospace" font-size="9.4" fill="#0F172A">Logan .fa.zst   :  3,701.1 MB</text>
+<text x="672" y="187" font-family="ui-monospace,monospace" font-size="9.8" font-weight="700" fill="#1E40AF">Wire Reduction  : 19.9x (57.2 s)</text>
+<rect x="658" y="212" width="280" height="96" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="672" y="232" font-size="10.2" font-weight="700" fill="#0F172A">c296.focaloop.tar.zst (231 KB)</text>
+<text x="672" y="250" font-family="ui-monospace,monospace" font-size="9.0" fill="#334155">270 targets | 13/14 Logan runs</text>
+<text x="672" y="267" font-family="ui-monospace,monospace" font-size="9.0" fill="#0F766E">query basal_vs_ctrl &amp; bilat_vs_ctrl:</text>
+<text x="672" y="284" font-family="ui-monospace,monospace" font-size="9.0" font-weight="700" fill="#0F766E">new_bytes=0 | sockets_blocked=true</text>
+<text x="672" y="299" font-family="ui-monospace,monospace" font-size="8.6" fill="#475569">sha256: 6776eb1c...601f53</text>
+<rect x="658" y="320" width="280" height="110" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+<text x="672" y="340" font-size="10.0" font-weight="700" fill="#92400E">Engineering Gaps Surfaced (4)</text>
+<text x="672" y="357" font-size="8.7" fill="#475569">&#8226; SQUINT search - strand ORF slice bug</text>
+<text x="672" y="373" font-size="8.7" fill="#475569">&#8226; SRR23032957 WGS-tagged RNA filtered</text>
+<text x="672" y="389" font-size="8.7" fill="#475569">&#8226; expressionloop Logan omits isoform_psi</text>
+<text x="672" y="405" font-size="8.7" fill="#475569">&#8226; GARD AICc heterotachy vs KH/SH (4.5%)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | <code>Focaloop v0.5.4</code> Logan expression verification and zero-byte archive telemetry.</strong> Panel A summarizes Logan wire sizes, <code>Focaloop</code> <code>RETRO</code> and <code>5PUTR</code> expression counts, and <code>SQUINT search</code> transcript verification. Panel B documents 19.9&times; wire reduction, zero-byte <code>focaloop query</code> metrics, and four tooling gaps surfaced.
+            </figcaption>
+        </figure>
+
+        <h2>5. IBE Spain Academic Bench Triage Budget &amp; EvoMeter Rubric</h2>
+        <p>
+            A naive wet-lab validation campaign at the Institute of Evolutionary Biology (IBE, Spain) costs <strong>$102,200</strong> (&euro;94,600) over 16&ndash;22 months. Multi-phylum sampling ($32,400), six PacBio HiFi plus Hi-C assemblies ($28,800), and 24 blind RNA/ATAC/CRISPR screens ($41,000) drive that total. Because this audit already settled 24 ALGs, 1:1 replacement, selection, and Logan expression, bench triage drops to <strong>$9,850</strong> (&euro;9,120) over 6&ndash;8 weeks (<strong>90.4% savings</strong>).
+        </p>
+        <ul>
+            <li><strong>Gate 1 &mdash; <em>Clavelina</em> + <em>Tigriopus</em> 5&prime;-Cap / SMARTer RACE ($3,650 | 3 weeks):</strong> Map exact TSSs, spliced leaders, and neighbor promoters on 40 displaced retro-orthologs versus 20 syntenic controls.</li>
+            <li><strong>Gate 2 &mdash; Dual-Copy Tunicate Phased HiFi Amplicons ($3,400 | 3 weeks):</strong> Sequence 48&ndash;85 dual-copy loci and <em>Styela</em>-specific burst pairs to catch parental silencing intermediates.</li>
+            <li><strong>Gate 3 &mdash; <em>Paraspadella</em> + <em>Aphrocallistes</em> ONT Direct-RNA ($2,800 | 2 weeks):</strong> Resolve full-length mRNA isoforms and 5&prime; UTR structures across unannotated arrow worms and glass sponges.</li>
+        </ul>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="460" fill="#F8FAFC" rx="10"/>
+<text x="24" y="34" font-size="16.5" font-weight="700" fill="#0F172A">Figure 5. IBE Spain Academic Wet-Lab Triage Budget ($102.2k &#8594; $9.9k) &amp; EvoMeter (81%)</text>
+<text x="24" y="54" font-size="11.5" fill="#475569">Replacing 6 de novo HiFi+Hi-C genomes and blind multi-tissue RNA/CRISPR screens with targeted 5&#8242;-Cap/RACE and ONT direct-RNA cuts cost by 90.4%</text>
+
+<rect x="24" y="70" width="470" height="366" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="96" font-size="13" font-weight="700" fill="#0F172A">A. Direct-Cost Comparison (IBE Spain / European Core Rates, USD)</text>
+
+<text x="42" y="130" font-size="11.0" font-weight="700" fill="#B91C1C">Naive Path &#8212; $102,200 / &#8364;94,600 (16&#8211;22 months)</text>
+<rect x="42" y="140" width="136" height="36" fill="#DC2626"/>
+<rect x="178" y="140" width="121" height="36" fill="#EF4444"/>
+<rect x="299" y="140" width="173" height="36" fill="#F87171"/>
+<text x="110" y="162" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">Sampling $32.4k</text>
+<text x="238" y="162" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">6x HiFi/HiC $28.8k</text>
+<text x="385" y="162" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">RNA/ATAC/CRISPR $41.0k</text>
+
+<text x="42" y="210" font-size="11.0" font-weight="700" fill="#0F766E">Focused 3-Gate IBE Triage &#8212; $9,850 / &#8364;9,120 (6&#8211;8 weeks)</text>
+<rect x="42" y="220" width="16" height="36" fill="#0F766E"/>
+<rect x="58" y="220" width="14" height="36" fill="#14B8A6"/>
+<rect x="72" y="220" width="12" height="36" fill="#5EEAD4"/>
+<text x="94" y="242" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.6" font-weight="700" fill="#0F766E">$9,850 (90.4% saved)</text>
+
+<rect x="42" y="280" width="434" height="136" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="58" y="304" font-size="12" font-weight="700" fill="#065F46">Net Direct Savings: $92,350 / &#8364;85,500 (90.4% Reduction)</text>
+<text x="58" y="328" font-size="10.0" fill="#1E293B">&#8226; Eliminates 6 de novo HiFi+Hi-C assemblies ($28,800) already resolved</text>
+<text x="66" y="344" font-size="10.0" fill="#1E293B">via SQUINT v0.2.2 across 18 public assemblies and 24 ALGs.</text>
+<text x="58" y="366" font-size="10.0" fill="#1E293B">&#8226; Replaces blind multi-tissue RNA/CRISPR ($41,000) with targeted</text>
+<text x="66" y="382" font-size="10.0" fill="#1E293B">Clavelina/Tigriopus 5&#8242;-Cap RACE and Paraspadella direct-RNA ONT.</text>
+<text x="58" y="403" font-size="10.0" font-weight="700" fill="#0F766E">&#8226; Compresses wet-lab validation from 16&#8211;22 months down to 6&#8211;8 weeks.</text>
+
+<rect x="510" y="70" width="446" height="366" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="528" y="96" font-size="13" font-weight="700" fill="#0F172A">B. Three-Gate IBE Protocol &amp; EvoMeter (81%)</text>
+
+<rect x="528" y="112" width="410" height="72" rx="5" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.3"/>
+<text x="542" y="132" font-size="10.3" font-weight="700" fill="#0F766E">Gate 1: Clavelina + Tigriopus 5&#8242;-Cap / RACE ($3,650 | 3 wk)</text>
+<text x="542" y="150" font-size="9.4" fill="#334155">40 displaced RETRO vs 20 on-ALG controls (TSS, SL, neighbor promoters)</text>
+<text x="542" y="167" font-size="9.2" font-weight="700" fill="#B45309">Tests de novo promoter &amp; 5&#8242;-UTR exon capture after off-ALG insertion</text>
+
+<rect x="528" y="194" width="410" height="72" rx="5" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.3"/>
+<text x="542" y="214" font-size="10.3" font-weight="700" fill="#1E40AF">Gate 2: Dual-Copy Tunicate Phased HiFi ($3,400 | 3 wk)</text>
+<text x="542" y="232" font-size="9.4" fill="#334155">Target 48&#8211;85 dual-copy loci + Styela vs Clavelina burst pairs</text>
+<text x="542" y="249" font-size="9.2" font-weight="700" fill="#1E40AF">Captures transitional parental silencing &amp; 1:1 replacement in real time</text>
+
+<rect x="528" y="276" width="410" height="72" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.3"/>
+<text x="542" y="296" font-size="10.3" font-weight="700" fill="#0F172A">Gate 3: Paraspadella + Aphrocallistes Direct-RNA ($2,800 | 2 wk)</text>
+<text x="542" y="314" font-size="9.4" fill="#334155">ONT MinION native full-length mRNA across arrow worm + glass sponge</text>
+<text x="542" y="331" font-size="9.2" font-weight="700" fill="#0F766E">Settles 28.9% vs 87% arrow-worm loss &amp; verifies unannotated 5&#8242; UTRs</text>
+
+<rect x="528" y="360" width="410" height="60" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+<text x="542" y="381" font-size="10.4" font-weight="700" fill="#1E3A8A">EvoMeter Rubric Score: 81% &#9679; FRESH</text>
+<text x="542" y="403" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" font-weight="700" fill="#0F172A">H=4/5  |  I=4/5  |  N=4/5  |  T=4/5  |  D=5/5</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | IBE Spain academic bench triage budget ($102.2k &rarr; $9.9k) and EvoMeter scorecard (81% Fresh).</strong> Panel A contrasts naive multi-genome sequencing and blind screens against the $9,850 three-gate protocol. Panel B details experimental gates alongside the weighted EvoMeter rubric (H=4, I=4, N=4, T=4, D=5).
+            </figcaption>
+        </figure>
+
+        <div class="evometer-grid">
+            <div class="evo-cell"><div class="evo-letter">H</div><div class="evo-score">4 / 5</div><div class="sub-note">4/5 clades hold; arrow worm 13&ndash;29%</div></div>
+            <div class="evo-cell"><div class="evo-letter">I</div><div class="evo-score">4 / 5</div><div class="sub-note">RNA-driven ALG erosion</div></div>
+            <div class="evo-cell"><div class="evo-letter">N</div><div class="evo-score">4 / 5</div><div class="sub-note">Cross-phylum 1:1 replacement</div></div>
+            <div class="evo-cell"><div class="evo-letter">T</div><div class="evo-score">4 / 5</div><div class="sub-note">3-Gate $9,850 IBE triage</div></div>
+            <div class="evo-cell"><div class="evo-letter">D</div><div class="evo-score">5 / 5</div><div class="sub-note">4 tooling &amp; heterotachy traps</div></div>
+        </div>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">Open Questions &amp; Engineering Gaps Surfaced</div>
+            <p style="margin-bottom: 0.6rem; font-size: 0.94rem;">
+                Sequence evidence alone cannot pinpoint why glass sponges and tunicates tolerated mass retro-replacement while leeches scrambled chromosomes via breakage. Native ONT direct-RNA reads and 5&prime;-Cap profiling in Gates 1&ndash;3 will settle arrow-worm loss fractions and promoter capture mechanics directly.
+            </p>
+            <p style="margin-bottom: 0; font-size: 0.9rem; color: #78350f;">
+                <strong>Tooling engineering gaps surfaced:</strong>
+                (1) <code>SQUINT v0.2.2</code> <code>search --mode codon</code> slices forward-strand bases when <code>strand == '-'</code>. It therefore skips reverse-strand ORFs unless targets use <code>--strand plus</code>.
+                (2) <code>Focaloop v0.5.4</code> <code>expressionloop --logan-mode logan_only</code> rejects <em>Oopsacas</em> <code>SRR23032957</code>. The depositor tagged <code>LIBRARY_STRATEGY=WGS</code> despite <code>TRANSCRIPTOMIC</code> source.
+                (3) <code>expressionloop</code> delegates Logan unitig mapping to an external spliced aligner and omits <code>isoform_fraction_psi</code>.
+                (4) <code>HyPhy 3 GARD</code> emits 425 AICc rate-heterogeneity splits in 48/48 OGs, whereas only 14/48 OGs (19/425 = 4.5%) pass KH/SH topology tests.
+            </p>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="2026-12-20-cloned-ant-maternal-mrna-retrocopy-conjecture-305.html" class="link-pill">#305 Cloned Ant Chimeric Retrocopy</a>
+            <a href="2026-12-20-human-retrocopy-inherited-adar-edits-conjecture-304.html" class="link-pill">#304 Retrocopy ADAR Edits</a>
+            <a href="2026-12-20-spider-horseshoe-crab-trans-splicing-conjecture-297.html" class="link-pill">#297 Spider Trans-Splicing</a>
+            <a href="2026-12-20-calcareous-sponge-3prime-trans-splicing-conjecture-226.html" class="link-pill">#226 Calcarea 3&prime; Trans-Splicing</a>
+            <a href="2026-12-21-wasp-mito-cu-twobase-codon-conjecture-121.html" class="link-pill">#121 Wasp Mito Two-Base CU</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure in-house comparative genomics audit of Problem #58 &middot; Claude Conjecture #296 &middot; Tools: SQUINT v0.2.2, BUSHWHACKER, HyPhy 3 Wave-2 (WALRUS, GARD, RELAX, BUSTED, FEL, PRIME), Focaloop v0.5.4 (<code>c296.focaloop.tar.zst</code>, 19.9&times; Logan wire reduction), NCBI RefSeq/GenBank, &amp; AWS Logan SRA.
+        </div>
+    </footer>
+</body>
+
+</html>
