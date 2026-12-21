@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sea Anemone Somatic SRCR Assembly Audit (#104) | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Sea Anemone Somatic SRCR Assembly Audit (Problem #57 · Conjecture #104)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-21-sea-anemone-somatic-srcr-assembly-conjecture-104.html">
+    <meta name="twitter:description" content="Pure in-house audit across 24 genomes, HyPhy 3 selection, Focaloop transcriptomics, and raw PacBio HiFi/Iso-Seq reads refutes somatic DNA excision at the split Actinioidea SRCR locus.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_104_card.png">
+
+    <meta property="og:title" content="Sea Anemone Somatic SRCR Assembly Audit (Problem #57 · Conjecture #104)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-21-sea-anemone-somatic-srcr-assembly-conjecture-104.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_104_card.png">
+    <meta property="og:description" content="Four-module comparative-genomics audit of Claude Conjecture #104 using SQUINT v0.2.2, BUSHWHACKER, HyPhy 3 Wave-2, and Focaloop v0.5.4.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.7; color: var(--text-dark); background-color: #ffffff; }
+        .container-narrow { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+        header.blog-header { padding: 1.4rem 0; border-bottom: 1px solid var(--border-gray); margin-bottom: 2.2rem; }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.85rem; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .badge-teal { background: #ccfbf1; color: #0f766e; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+        .badge-amber { background: #fef3c7; color: #92400e; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+        .badge-indigo { background: #e0e7ff; color: #1e40af; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+        h1.post-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 2.7rem; line-height: 1.12; margin-bottom: 1rem; color: #0f172a; }
+        p.lead { font-size: 1.13rem; color: #334155; line-height: 1.62; margin-bottom: 1.35rem; }
+        h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.95rem; margin-top: 2.5rem; margin-bottom: 0.9rem; color: #0f172a; border-bottom: 1px solid var(--border-gray); padding-bottom: 0.35rem; }
+        h3 { font-size: 1.18rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.65rem; color: #0f172a; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.1rem 0 1.6rem 0; }
+        .link-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; text-decoration: none; }
+        a.link-pill:hover { background: #e2e8f0; text-decoration: none; color: #0f172a; }
+        .link-pill-primary { background: var(--core-indigo); color: #ffffff; border-color: var(--core-indigo); }
+        a.link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff; }
+        .hero-dark-card { background: linear-gradient(135deg, #0f2326 0%, #133336 100%); color: #f8fafc; border-radius: 12px; padding: 1.4rem 1.5rem; margin: 1.5rem 0; }
+        .hero-dark-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4; margin-bottom: 0.9rem; font-weight: 700; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .kpi-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(94,234,212,0.22); border-radius: 8px; padding: 0.9rem 1rem; }
+        .kpi-num { font-family: 'JetBrains Mono', monospace; font-size: 1.45rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .kpi-label { font-size: 0.8rem; color: #cbd5e1; line-height: 1.4; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #991b1b; }
+        .hero-dark-card code { background: rgba(255,255,255,0.12); color: #99f6e4; }
+        .callout-box { background-color: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background-color: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.45rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .callout-amber .callout-title { color: #92400e; }
+        .figure-container { margin: 1.9rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        .figure-container svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.8rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.52; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0 0.8rem 0; }
+        .filter-btn { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 5px 11px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; cursor: pointer; }
+        .filter-btn.active { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff; }
+        table.blog-table { width: 100%; border-collapse: collapse; margin: 1.1rem 0 1.6rem 0; font-size: 0.81rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        .sub-note { font-size: 0.75rem; color: #64748b; }
+        .hypothesis-card { border: 1px solid var(--border-gray); border-left: 4px solid var(--core-indigo); border-radius: 0 8px 8px 0; padding: 0.95rem 1.15rem; margin-bottom: 1.2rem; background: #fafafa; }
+        .hypothesis-card h4 { font-size: 1rem; font-weight: 700; margin-top: 0; margin-bottom: 0.45rem; color: #0f172a; }
+        .evometer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 1rem 0; }
+        .evo-cell { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.65rem; text-align: center; }
+        .evo-letter { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 700; color: var(--clade-teal); }
+        .evo-score { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+        footer.blog-footer { margin-top: 3.5rem; padding: 2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.88rem; }
+        @media (max-width: 760px) {
+            .figure-container { margin: 1.4rem 0; padding: 10px; }
+            .evometer-grid { grid-template-columns: repeat(2, 1fr); }
+            h1.post-title { font-size: 2.1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="badge-tag">Problem #57 &middot; Conjecture #104</span>
+                <span class="badge-tag" style="background:#fef2f2; color:#b91c1c; border-color:#fecaca;">EvoMeter 48% &middot; Somatic DNA Excision Refuted</span>
+            </div>
+            <h1>Sea Anemones Possess Split Germline SRCR Arrays Without Somatic DNA Excision</h1>
+            <p class="subtitle">
+                A four-module audit tests somatic SRCR assembly across 24 anemone genomes, 11 codon alignments, 17 Logan unitig sets, and raw PacBio reads. Split loci and <code>AID2</code>/<code>POLQ</code> shifts are real, while somatic DNA excision is refuted.
+            </p>
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-num">24</div>
+                    <div class="kpi-lbl">Assemblies Mapped via SQUINT</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">0 / 396</div>
+                    <div class="kpi-lbl">Somatic HiFi Deletions &ge;10 kb</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">1,008 / 1,008</div>
+                    <div class="kpi-lbl">Iso-Seq mRNAs Compact (3.1 kb)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">$158.5k</div>
+                    <div class="kpi-lbl">Pre-Bench Budget Saved (85.7%)</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="callout-box">
+            <strong>Executive Verdict (EvoMeter 48%):</strong> Conjecture #104 proposes somatic DNA assembly of a split SRCR receptor from silent cassettes. Genomic mapping confirms an Actinioidea-specific split locus spanning <code>30.7–185.3 kb</code> with <code>119–443</code> cassettes per haplotype. However, <code>BUSHWHACKER</code>, <code>GARD</code>, and PacBio HiFi/Iso-Seq forensics find zero somatic excision joins. All full-length mRNAs come from canonical splicing and compact germline paralogs.
+        </div>
+
+        <div class="evometer-box">
+            <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <strong style="font-family: var(--font-mono); font-size:0.88rem; text-transform:uppercase; color:var(--core-teal);">Weighted EvoMeter Breakdown</strong>
+                <span style="font-family: var(--font-mono); font-weight:700; color:var(--core-ink);">Score = 8H + 5&middot;min(I, H+1) + 4N + 2T + D = 48%</span>
+            </div>
+            <div class="evometer-grid">
+                <div class="evo-cell">
+                    <div class="evo-score">H = 2/5</div>
+                    <div class="evo-lbl">Hypothesis (16/40)</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">I = 2/5</div>
+                    <div class="evo-lbl">Convergence (10/25)</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">N = 3/5</div>
+                    <div class="evo-lbl">Novelty (12/20)</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">T = 4/5</div>
+                    <div class="evo-lbl">Testability (8/10)</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">D = 2/5</div>
+                    <div class="evo-lbl">Data Control (2/5)</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>1. Split-SRCR Architecture and Haplotype Polymorphism</h2>
+        <p>
+            <code>SQUINT v0.2.2</code> (<code>--min-margin 0.0</code>) anchored the split SRCR locus in RefSeq <em>Actinia tenebrosa</em> (<code>GCF_029948245.1</code>). Two opposing master genes sit on chromosome <code>NW_028292579.1</code>. Locus <code>XP_088889857.1</code> spans 20 exons with a <code>34,300 bp</code> intron. That intron separates front variable exons from constant transmembrane and ITAM-like motifs (<code>EGYYQA</code>, <code>NEYVTS</code>, <code>YVEIRS</code>). Nearby <code>XP_088889990.1</code> spans 19 exons across a <code>74,018 bp</code> gap on the opposite strand.
+        </p>
+        <p>
+            Across 24 assemblies, the split <code>CYTO_TM</code> tail is restricted to Actinioidea (<code>20/21</code> haplotypes, <code>0/3</code> outgroups). Actinioidea haplotypes carry <code>119–443</code> <code>WGxxC</code> cassettes. Between <code>30.9%</code> and <code>61.4%</code> of cassettes carry internal stops or splice defects. Eleven haplotypes retain collinear <code>FRONT_3EX</code>-to-<code>CYTO_TM</code> spans from <code>24,288 bp</code> (<em>Anthopleura sola</em>) to <code>185,319 bp</code> (<em>Aulactinia verrucosa</em>).
+        </p>
+        <p>
+            Flanking audits rule out V(D)J recombination. Collinear loci harbor zero 12/23-RSS pairs and at most <code>0–1</code> isolated <code>CACAGTG</code> heptamers. Flanking microhomologies measure only <code>8–10 bp</code>. Front exons show <code>56–68/kb</code> AID hotspots (<code>WRCY</code>/<code>RGYW</code>). Phased diploid haplotypes also vary sharply in copy number. <em>Aulactinia verrucosa</em> spans <code>135</code> versus <code>401</code> cassettes across haplotypes, while <em>Anthopleura elegantissima</em> spans <code>119</code> versus <code>389</code>.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 585" width="960" height="585">
+  <rect width="960" height="585" fill="#f7f9f8" rx="10"/>
+  <rect x="14" y="14" width="932" height="557" fill="#ffffff" stroke="#d5e0de" stroke-width="1.5" rx="8"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142628">Figure 1. Actinioidea Split-SRCR Architecture, Pseudogene Burden &amp; Haplotype Polymorphism</text>
+  <text x="32" y="61" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4f6668">SQUINT v0.2.2 (--min-margin 0.0) across 24 genome assemblies: real split-locus substrate without 12/23-RSS motifs</text>
+
+  <!-- Panel A: RefSeq Actinia tenebrosa Master Locus -->
+  <rect x="30" y="76" width="900" height="178" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="97" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">A. RefSeq Master Split-SRCR Cluster on Actinia tenebrosa NW_028292579.1 (GCF_029948245.1)</text>
+  <text x="44" y="114" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Two opposing split receptor loci separated by 34.3 kb and 74.0 kb introns packed with silent/defective WGxxC donor cassettes</text>
+
+  <!-- Chromosome backbone -->
+  <line x1="56" y1="158" x2="904" y2="158" stroke="#94a3b8" stroke-width="3"/>
+  <text x="56" y="144" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#475569">21.32 Mb (+)</text>
+  <text x="838" y="144" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#475569">21.58 Mb (-)</text>
+
+  <!-- XP_088889857.1 -->
+  <rect x="64" y="146" width="66" height="24" rx="3" fill="#0d7377"/>
+  <text x="97" y="162" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#fff">FRONT+V</text>
+  <line x1="130" y1="158" x2="262" y2="158" stroke="#c05621" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="196" y="145" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#c05621">34,300 bp intron</text>
+  <rect x="262" y="146" width="96" height="24" rx="3" fill="#1f7a4c"/>
+  <text x="310" y="162" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">BACK+TM+ITAM</text>
+  <text x="210" y="185" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.3" font-weight="700" text-anchor="middle" fill="#142628">XP_088889857.1 (20 exons; EGYYQA/NEYVTS/YVEIRS)</text>
+
+  <!-- 99 WGxxC array -->
+  <rect x="368" y="144" width="204" height="28" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="470" y="161" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.9" font-weight="700" text-anchor="middle" fill="#92400e">99 WGTVC hits (21.2-21.7 Mb)</text>
+
+  <!-- XP_088889990.1 -->
+  <rect x="586" y="146" width="92" height="24" rx="3" fill="#1f7a4c"/>
+  <text x="632" y="162" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" text-anchor="middle" fill="#fff">ITAM+TM+BACK</text>
+  <line x1="678" y1="158" x2="824" y2="158" stroke="#c05621" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="751" y="145" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#c05621">74,018 bp intron</text>
+  <rect x="824" y="146" width="66" height="24" rx="3" fill="#0d7377"/>
+  <text x="857" y="162" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#fff">V+FRONT</text>
+  <text x="736" y="185" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.3" font-weight="700" text-anchor="middle" fill="#142628">XP_088889990.1 (19 exons; minus strand)</text>
+
+  <!-- Motif & Flank Audit Bar -->
+  <rect x="56" y="200" width="848" height="42" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="68" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#142628">Flanking Motif Audit (12 Actinioidea collinear loci):</text>
+  <text x="355" y="218" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">0 12/23-RSS pairs (0-1 CACAGTG)</text>
+  <text x="580" y="218" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0d7377">Microhomology best_k = 8-10 bp</text>
+  <text x="68" y="234" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.6" fill="#475569">AID hotspot WRCY/RGYW density: Variable exons 56-68/kb vs Intron 52-58/kb | PiggyBac TTAA hits: 10-19 | Cassette defect rate: 30.9-61.4%</text>
+
+  <!-- Panel B: Clade Specificity -->
+  <rect x="30" y="268" width="424" height="288" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="290" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">B. Actinioidea Specificity (24 Assemblies)</text>
+  <text x="44" y="307" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Split CYTO_TM + WGxxC array evolved inside superfamily Actinioidea</text>
+
+  <text x="44" y="335" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#142628">Actinioidea Haplotypes (21 assemblies, 11 spp.)</text>
+  <rect x="44" y="342" width="196" height="18" rx="3" fill="#0d7377"/>
+  <text x="248" y="355" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0d7377">20/21 CYTO_TM (119-443 WGxxC)</text>
+
+  <text x="44" y="381" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#142628">Collinear Split Locus Resolved (&lt;200 kb gap)</text>
+  <rect x="44" y="388" width="120" height="18" rx="3" fill="#1f7a4c"/>
+  <text x="172" y="401" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#1f7a4c">11/21 hap (24.3 - 185.3 kb)</text>
+
+  <text x="44" y="427" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#142628">Metridioidea Outgroup (Metridium senile)</text>
+  <rect x="44" y="434" width="160" height="18" rx="3" fill="#e2e8f0"/>
+  <text x="212" y="447" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">0/1 CYTO_TM (236 WGxxC only)</text>
+
+  <text x="44" y="473" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#142628">Basal Actiniaria Outgroups (E. diaphana, N. vectensis)</text>
+  <rect x="44" y="480" width="160" height="18" rx="3" fill="#e2e8f0"/>
+  <text x="212" y="493" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">0/2 CYTO_TM (13-89 WGxxC)</text>
+
+  <rect x="44" y="512" width="396" height="32" rx="4" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="54" y="532" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#9a3412">High defect rate (143/401 stop+fs in A. verrucosa H2; 130/233 S. haddoni)</text>
+
+  <!-- Panel C: Haplotype Polymorphism -->
+  <rect x="470" y="268" width="460" height="288" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="484" y="290" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">C. Diploid Phased Haplotype Structural Polymorphism</text>
+  <text x="484" y="307" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Up to 3.3x WGxxC copy-number asymmetry &amp; unrepresented Hap2 loci</text>
+  <text x="488" y="324" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#64748b">Dark = intact AG..GT ORF | Gray = stop/splice defective</text>
+  
+  <text x="488" y="350" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#142628">A. xanthogrammica</text>
+  <rect x="615" y="338" width="115" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="615" y="338" width="69" height="10" rx="2" fill="#0d7377"/>
+  <text x="735" y="347" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H1:252 (152 ok)</text>
+  <rect x="615" y="351" width="168" height="10" rx="2" fill="#cbd5e1"/>
+  <rect x="615" y="351" width="109" height="10" rx="2" fill="#c05621"/>
+  <text x="788" y="360" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H2:368 (239 ok, gap:61kb)</text>
+  <text x="488" y="386" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#142628">Au. verrucosa</text>
+  <rect x="615" y="374" width="62" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="615" y="374" width="38" height="10" rx="2" fill="#0d7377"/>
+  <text x="682" y="383" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H1:135 (84 ok)</text>
+  <rect x="615" y="387" width="183" height="10" rx="2" fill="#cbd5e1"/>
+  <rect x="615" y="387" width="109" height="10" rx="2" fill="#c05621"/>
+  <text x="803" y="396" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H2:401 (239 ok, gap:185kb)</text>
+  <text x="488" y="422" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#142628">A. artemisia</text>
+  <rect x="615" y="410" width="65" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="615" y="410" width="42" height="10" rx="2" fill="#0d7377"/>
+  <text x="685" y="419" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H1:143 (91 ok)</text>
+  <rect x="615" y="423" width="76" height="10" rx="2" fill="#cbd5e1"/>
+  <rect x="615" y="423" width="44" height="10" rx="2" fill="#c05621"/>
+  <text x="696" y="432" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H2:166 (97 ok, gap:none)</text>
+  <text x="488" y="458" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#142628">C. gigantea</text>
+  <rect x="615" y="446" width="77" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="615" y="446" width="41" height="10" rx="2" fill="#0d7377"/>
+  <text x="697" y="455" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H1:169 (90 ok)</text>
+  <rect x="615" y="459" width="78" height="10" rx="2" fill="#cbd5e1"/>
+  <rect x="615" y="459" width="45" height="10" rx="2" fill="#c05621"/>
+  <text x="698" y="468" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H2:170 (99 ok, gap:140kb)</text>
+  <text x="488" y="494" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#142628">A. elegantissima</text>
+  <rect x="615" y="482" width="178" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="615" y="482" width="108" height="10" rx="2" fill="#0d7377"/>
+  <text x="798" y="491" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H1:389 (237 ok)</text>
+  <rect x="615" y="495" width="54" height="10" rx="2" fill="#cbd5e1"/>
+  <rect x="615" y="495" width="30" height="10" rx="2" fill="#c05621"/>
+  <text x="674" y="504" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H2:119 (65 ok, gap:80kb)</text>
+  <text x="488" y="530" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#142628">A. sola</text>
+  <rect x="615" y="518" width="193" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="615" y="518" width="125" height="10" rx="2" fill="#0d7377"/>
+  <text x="813" y="527" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H1:422 (273 ok)</text>
+  <rect x="615" y="531" width="152" height="10" rx="2" fill="#cbd5e1"/>
+  <rect x="615" y="531" width="101" height="10" rx="2" fill="#c05621"/>
+  <text x="772" y="540" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#334155">H2:333 (221 ok, gap:24kb)</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 1.</strong> Split-SRCR synteny on <em>Actinia tenebrosa</em> <code>NW_028292579.1</code>, Actinioidea clade specificity across 24 assemblies, and diploid phased cassette copy-number asymmetry.
+            </div>
+        </div>
+
+        <div class="table-controls">
+            <button class="filter-btn active" onclick="filterTable('assmTable', 'all', this)">All Assemblies (24)</button>
+            <button class="filter-btn" onclick="filterTable('assmTable', 'act', this)">Actinioidea (21)</button>
+            <button class="filter-btn" onclick="filterTable('assmTable', 'split', this)">Collinear Split &lt;200 kb (11)</button>
+            <button class="filter-btn" onclick="filterTable('assmTable', 'out', this)">Outgroups (3)</button>
+        </div>
+        <div class="table-responsive">
+            <table class="audit-table" id="assmTable">
+                <thead>
+                    <tr>
+                        <th>Accession</th>
+                        <th>Species</th>
+                        <th>Clade</th>
+                        <th>FRONT / CYTO</th>
+                        <th>Min Split Gap</th>
+                        <th>WGxxC Cassettes</th>
+                        <th>Microhomology</th>
+                        <th>RSS7</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-tags="all act split"><td><code>GCA_011057435.1</code></td><td><em>Actinia equina</em></td><td>Actinioidea</td><td>2 / 4</td><td>44,811 bp</td><td>259 (167 intact, 35.5% def)</td><td>8 bp (CCTCACTT)</td><td>1</td></tr><tr data-tags="all act"><td><code>GCA_023349385.1</code></td><td><em>Anthopleura sola</em></td><td>Actinioidea</td><td>1 / 2</td><td>—</td><td>333 (221 intact, 33.6% def)</td><td>—</td><td>—</td></tr><tr data-tags="all act split"><td><code>GCA_023349425.1</code></td><td><em>Anthopleura sola</em></td><td>Actinioidea</td><td>1 / 3</td><td>24,288 bp</td><td>422 (273 intact, 35.3% def)</td><td>9 bp (TGATGGAAA)</td><td>0</td></tr><tr data-tags="all act"><td><code>GCA_049996035.1</code></td><td><em>Stichodactyla haddoni</em></td><td>Actinioidea</td><td>1 / 2</td><td>—</td><td>233 (90 intact, 61.4% def)</td><td>—</td><td>—</td></tr><tr data-tags="all act split"><td><code>GCA_050437185.1</code></td><td><em>Entacmaea quadricolor</em></td><td>Actinioidea</td><td>1 / 2</td><td>130,783 bp</td><td>319 (187 intact, 41.4% def)</td><td>10 bp (taaaacaaaa)</td><td>0</td></tr><tr data-tags="all act split"><td><code>GCA_050437215.1</code></td><td><em>Heteractis doreensis</em></td><td>Actinioidea</td><td>1 / 1</td><td>42,066 bp</td><td>205 (134 intact, 34.6% def)</td><td>9 bp (AAATAACAT)</td><td>1</td></tr><tr data-tags="all act"><td><code>GCA_051176595.1</code></td><td><em>Anthopleura elegantissima</em></td><td>Actinioidea</td><td>2 / 0</td><td>—</td><td>119 (65 intact, 45.4% def)</td><td>—</td><td>—</td></tr><tr data-tags="all act split"><td><code>GCA_051176645.1</code></td><td><em>Anthopleura elegantissima</em></td><td>Actinioidea</td><td>1 / 3</td><td>80,211 bp</td><td>389 (237 intact, 39.1% def)</td><td>8 bp (ACTTCCAA)</td><td>0</td></tr><tr data-tags="all act"><td><code>GCA_054491775.1</code></td><td><em>Paracondylactis sinensis</em></td><td>Actinioidea</td><td>1 / 4</td><td>—</td><td>356 (210 intact, 41.0% def)</td><td>—</td><td>—</td></tr><tr data-tags="all out"><td><code>GCA_949775045.1</code></td><td><em>Metridium senile</em></td><td>Outgroup</td><td>3 / 0</td><td>—</td><td>236 (171 intact, 27.5% def)</td><td>—</td><td>—</td></tr><tr data-tags="all act"><td><code>GCA_964019055.1</code></td><td><em>Anthopleura xanthogrammica</em></td><td>Actinioidea</td><td>1 / 2</td><td>—</td><td>252 (152 intact, 39.7% def)</td><td>—</td><td>—</td></tr><tr data-tags="all act split"><td><code>GCA_964019075.1</code></td><td><em>Anthopleura xanthogrammica</em></td><td>Actinioidea</td><td>2 / 3</td><td>61,835 bp</td><td>368 (239 intact, 35.1% def)</td><td>9 bp (TCAAAAATC)</td><td>0</td></tr><tr data-tags="all act"><td><code>GCA_964258905.1</code></td><td><em>Condylactis gigantea</em></td><td>Actinioidea</td><td>2 / 1</td><td>—</td><td>170 (99 intact, 41.8% def)</td><td>—</td><td>—</td></tr><tr data-tags="all act split"><td><code>GCA_964258915.1</code></td><td><em>Condylactis gigantea</em></td><td>Actinioidea</td><td>2 / 1</td><td>140,066 bp</td><td>169 (90 intact, 46.7% def)</td><td>8 bp (GCCTGAGC)</td><td>0</td></tr><tr data-tags="all act"><td><code>GCA_964304775.1</code></td><td><em>Anthopleura artemisia</em></td><td>Actinioidea</td><td>1 / 1</td><td>—</td><td>143 (91 intact, 36.4% def)</td><td>—</td><td>—</td></tr><tr data-tags="all act"><td><code>GCA_964304795.1</code></td><td><em>Anthopleura artemisia</em></td><td>Actinioidea</td><td>1 / 2</td><td>—</td><td>166 (97 intact, 41.6% def)</td><td>—</td><td>—</td></tr><tr data-tags="all act split"><td><code>GCA_965177965.1</code></td><td><em>Anemonia sulcata</em></td><td>Actinioidea</td><td>1 / 2</td><td>37,634 bp</td><td>252 (155 intact, 38.5% def)</td><td>9 bp (aaaaaacaa)</td><td>0</td></tr><tr data-tags="all act split"><td><code>GCA_965224875.2</code></td><td><em>Actinia mediterranea</em></td><td>Actinioidea</td><td>3 / 4</td><td>46,988 bp</td><td>443 (306 intact, 30.9% def)</td><td>8 bp (CCTCACTT)</td><td>1</td></tr><tr data-tags="all act split"><td><code>GCA_965243875.1</code></td><td><em>Paranemonia cinerea</em></td><td>Actinioidea</td><td>2 / 3</td><td>63,909 bp</td><td>199 (116 intact, 41.7% def)</td><td>10 bp (TATTACTGAT)</td><td>0</td></tr><tr data-tags="all act"><td><code>GCA_965282975.1</code></td><td><em>Aulactinia verrucosa</em></td><td>Actinioidea</td><td>1 / 1</td><td>—</td><td>135 (84 intact, 37.8% def)</td><td>—</td><td>—</td></tr><tr data-tags="all act split"><td><code>GCA_965282985.1</code></td><td><em>Aulactinia verrucosa</em></td><td>Actinioidea</td><td>1 / 2</td><td>185,319 bp</td><td>401 (239 intact, 40.4% def)</td><td>8 bp (TTTTGGTA)</td><td>0</td></tr><tr data-tags="all out"><td><code>GCF_001417965.1</code></td><td><em>Exaiptasia diaphana</em></td><td>Outgroup</td><td>0 / 0</td><td>—</td><td>89 (78 intact, 12.4% def)</td><td>—</td><td>—</td></tr><tr data-tags="all act split"><td><code>GCF_029948245.1</code></td><td><em>Actinia tenebrosa</em></td><td>Actinioidea</td><td>3 / 3</td><td>30,682 bp</td><td>359 (253 intact, 29.5% def)</td><td>10 bp (AATAAGTATA)</td><td>1</td></tr><tr data-tags="all out"><td><code>GCF_932526225.1</code></td><td><em>Nematostella vectensis</em></td><td>Outgroup</td><td>0 / 0</td><td>—</td><td>13 (10 intact, 23.1% def)</td><td>—</td><td>—</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>2. Absence of Somatic Gene Conversion and Mosaic Breakpoints</h2>
+        <p>
+            Somatic gene conversion from silent templates leaves mosaic recombination tracts in expressed exons. Codon alignment with <code>SQUINT --mode codon</code>, <code>BUSHWHACKER</code>, and Wave-2 <code>HyPhy 3 gard</code> refutes this prediction across three datasets.
+        </p>
+        <p>
+            In <em>Actinia tenebrosa</em> (<code>34</code> taxa, <code>89</code> codons), <code>BUSHWHACKER</code> reports a tree MDL of <code>3,860.96</code> nats and a network MDL of <code>3,860.62</code> nats. The sole weak shunt (<code>0.34</code> nats) links two silent pseudogenes rather than an active exon. Both pan-Actinioidea (<code>62</code> taxa, <code>118</code> codons) and <em>Paracondylactis sinensis</em> Iso-Seq (<code>35</code> taxa, <code>170</code> codons) yield zero shunts.
+        </p>
+        <p>
+            <code>HyPhy 3 gard</code> confirms strict tree inheritance without mosaicism. All three datasets show <code>delta_AICc = 0.00</code> and zero breakpoints. Baselines remain unchanged at <code>9,168.47</code> (<em>A. tenebrosa</em>), <code>13,591.87</code> (pan-Actinioidea), and <code>6,503.25</code> (<em>P. sinensis</em>). Active exons nest cleanly inside germline donor clades at <code>0.0001–0.05</code> substitutions per site.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#f7f9f8" rx="10"/>
+  <rect x="14" y="14" width="932" height="512" fill="#ffffff" stroke="#d5e0de" stroke-width="1.5" rx="8"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142628">Figure 2. Module 2 Rejection of Somatic Gene Conversion &amp; Chimeric Breakpoints</text>
+  <text x="32" y="61" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4f6668">BUSHWHACKER MDL network reconstruction and Wave-2 HyPhy 3 GARD across RefSeq, Pan-Actinioidea &amp; Iso-Seq datasets</text>
+
+  <!-- Panel A -->
+  <rect x="30" y="76" width="456" height="434" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">A. BUSHWHACKER &amp; GARD Recombination Summary</text>
+  <text x="44" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">0 active-to-silent shunts and 0 topological breakpoints across all 3 sets</text>
+  
+  <rect x="46" y="132" width="424" height="98" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="58" y="152" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#142628">A. tenebrosa mRNA vs Cassettes</text>
+  <text x="355" y="152" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0d7377">34 taxa | 89 cod</text>
+  <text x="58" y="172" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#334155">Tree MDL: 3,860.96 nats  |  Net MDL: 3,860.62 nats</text>
+  <rect x="58" y="181" width="208" height="16" rx="3" fill="#e6f4f1" stroke="#0d7377"/>
+  <text x="64" y="192" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#0d7377">BUSHWHACKER shunts: 1 (silent-only)</text>
+  <rect x="272" y="181" width="186" height="16" rx="3" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="278" y="192" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#b91c1c">GARD BPs: 0 (dAICc=0.00)</text>
+  <text x="58" y="214" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">1 weak silent-silent (0.34 nats); 0 active-silent</text>
+  <rect x="46" y="246" width="424" height="98" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="58" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#142628">Pan-Actinioidea Active vs Silent</text>
+  <text x="355" y="266" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0d7377">62 taxa | 118 cod</text>
+  <text x="58" y="286" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#334155">Tree MDL: 6,054.03 nats  |  Net MDL: 6,054.03 nats</text>
+  <rect x="58" y="295" width="208" height="16" rx="3" fill="#e6f4f1" stroke="#0d7377"/>
+  <text x="64" y="306" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#0d7377">BUSHWHACKER shunts: 0 (ZERO)</text>
+  <rect x="272" y="295" width="186" height="16" rx="3" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="278" y="306" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#b91c1c">GARD BPs: 0 (dAICc=0.00)</text>
+  <text x="58" y="328" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">0 shunts; active exons share tree clades with cassettes</text>
+  <rect x="46" y="360" width="424" height="98" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="58" y="380" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#142628">P. sinensis Iso-Seq vs Germline</text>
+  <text x="355" y="380" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0d7377">35 taxa | 170 cod</text>
+  <text x="58" y="400" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#334155">Tree MDL: 3,021.27 nats  |  Net MDL: 3,021.27 nats</text>
+  <rect x="58" y="409" width="208" height="16" rx="3" fill="#e6f4f1" stroke="#0d7377"/>
+  <text x="64" y="420" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#0d7377">BUSHWHACKER shunts: 0 (ZERO)</text>
+  <rect x="272" y="409" width="186" height="16" rx="3" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="278" y="420" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#b91c1c">GARD BPs: 0 (dAICc=0.00)</text>
+  <text x="58" y="442" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">0 shunts; 14 FL Iso-Seq exons nest 1:1 with CM137111.1</text>
+  <rect x="46" y="472" width="424" height="28" rx="4" fill="#f1f5f9"/>
+  <text x="58" y="490" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" fill="#334155">CYTO_TM control (15 taxa, 141 cod): Tree=740.19 = Net=740.19 | Shunts=0</text>
+
+  <!-- Panel B: Topological Contrast -->
+  <rect x="502" y="76" width="428" height="434" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="516" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">B. Observed Tree Clades (No Mosaic Rewriting)</text>
+  <text x="516" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Active mRNAs &amp; Iso-Seq exons match specific germline donor clades 1:1</text>
+
+  <!-- Clade card 1 -->
+  <rect x="516" y="132" width="400" height="105" rx="5" fill="#ffffff" stroke="#0d7377" stroke-width="1.3"/>
+  <text x="528" y="151" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0d7377">Example 1: A. tenebrosa RefSeq mRNA vs Germline Cassettes</text>
+  <text x="528" y="170" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.4" fill="#142628">ACTIVE_XP_088890329.1_EX3 &lt;--&gt; SILENT_Aten_21697883 (d=0.0001)</text>
+  <text x="528" y="187" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.4" fill="#334155">ACTIVE_XP_088890329.1_EX1  --&gt; SILENT_Aten_21672104 / 21712103</text>
+  <text x="528" y="204" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.4" fill="#334155">ACTIVE_XP_031572081.2_EX2  --&gt; SILENT_Aten_21561895 / 21564942</text>
+  <text x="528" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">Single weak 0.34-nat shunt links two SILENT cassettes (codons 1-2)</text>
+
+  <!-- Clade card 2 -->
+  <rect x="516" y="250" width="400" height="122" rx="5" fill="#ffffff" stroke="#1f7a4c" stroke-width="1.3"/>
+  <text x="528" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1f7a4c">Example 2: P. sinensis Full-Length Iso-Seq (SRR28341359)</text>
+  <text x="528" y="288" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.3" fill="#142628">ISO_8944450_15  &lt;--&gt; GERM_Psin_18_CM137111.1_10009765 (d=0.022)</text>
+  <text x="528" y="305" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.3" fill="#142628">ISO_2041569_1   &lt;--&gt; GERM_Psin_2_CM137111.1_10188422  (d=0.022)</text>
+  <text x="528" y="322" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.3" fill="#142628">ISO_9864916_19  &lt;--&gt; GERM_Psin_5/6_CM137111.1_10264967 (d=0.037)</text>
+  <text x="528" y="339" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.3" fill="#142628">ISO_11375778_23 &lt;--&gt; GERM_Psin_8/9_CM137111.1_10011383</text>
+  <text x="528" y="358" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">GARD baseline c-AIC = 6,503.25 = Best c-AIC (237 models, 0 BPs)</text>
+
+  <!-- Interpretation box -->
+  <rect x="516" y="386" width="400" height="114" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="528" y="406" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Verdict on Somatic Segmental Gene Conversion</text>
+  <text x="528" y="425" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#1e293b">1. Somatic segmental conversion requires short mosaic tracts</text>
+  <text x="540" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#1e293b">between active transcripts and distant silent donors.</text>
+  <text x="528" y="458" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#1e293b">2. Both BUSHWHACKER (0 active-silent shunts) and GARD</text>
+  <text x="540" y="473" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#1e293b">(delta_AICc = 0.00 across 3 sets) reject mosaic rewriting.</text>
+  <text x="528" y="491" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">Divergence reflects multigene paralog families &amp; allelic diversity.</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 2.</strong> Module 2 <code>BUSHWHACKER</code> MDL network shunts and <code>HyPhy 3 gard</code> topological scans confirm zero active-to-silent mosaic gene conversion across RefSeq, pan-species, and Iso-Seq datasets.
+            </div>
+        </div>
+
+        <h2>3. Positive Selection, Biophysical Constraint, and Repair Enzymes</h2>
+        <p>
+            Wave-2 <code>HyPhy 3</code> scans with full branch optimization detect strong diversifying selection on variable <code>WGxxC</code> domains. Both <em>A. tenebrosa</em> and pan-Actinioidea pass <code>WALRUS</code> (<code>p = 2.35e-12</code> and <code>4.20e-12</code>) and <code>BUSTED</code> (<code>p = 0.00239</code> and <code>3.31e-05</code>). <code>PRIME</code> identifies <code>13</code> omnibus sites in <em>A. tenebrosa</em> and <code>26</code> pan-species (<code>7</code> each at <code>q &le; 0.10</code>). Hydrophobicity and beta-sheet shifts dominate these signals.
+        </p>
+        <p>
+            <code>RELAX --branch-lengths scaled</code> finds no selection shift between active exons and intact silent cassettes. Results are null in <em>A. tenebrosa</em> (<code>K = 1.023</code>, <code>p = 0.972</code>) and pan-species (<code>K = 1.867</code>, <code>p = 0.083</code>). Meanwhile, <code>CYTO_TM</code> evolves under strict purifying selection (<code>BUSTED p = 0.496</code>, <code>FEL +0/-42</code>). Thus, germline arrays reflect a balancing multigene receptor family rather than neutral templates.
+        </p>
+        <p>
+            Cnidarian repair gene scans uncover two <code>HAE..PCxxC</code> cytidine deaminases in <em>A. tenebrosa</em> (<code>AID1_LOC116287488</code> and <code>AID2_LOC116291839</code>). Single-exon <code>AID2</code> shows strong episodic selection (<code>BUSTED p = 8.23e-07</code>, <code>FEL +5/-23</code>, <code>MEME +8</code>). Microhomology repair polymerase <code>POLQ</code> also exhibits Actinioidea relaxation (<code>K = 0.5162</code>, <code>p = 1.39e-06</code>; <code>BUSTED p = 5.69e-08</code>). By contrast, <code>RAD51</code>, <code>RAD52</code>, and <code>dCMP_DEAM</code> remain conserved.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#f7f9f8" rx="10"/>
+  <rect x="14" y="14" width="932" height="572" fill="#ffffff" stroke="#d5e0de" stroke-width="1.5" rx="8"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142628">Figure 3. Module 3 Selection Regimes Across SRCR Cassettes, CYTO_TM &amp; Repair Enzymes</text>
+  <text x="32" y="61" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4f6668">Wave-2 HyPhy 3 (WALRUS, BUSTED, RELAX --branch-lengths scaled, FEL, MEME, PRIME --branches All)</text>
+
+  <!-- Panel A Table -->
+  <rect x="30" y="76" width="900" height="344" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">A. Gene-Wide &amp; Site-Wise Selection Matrix (11 Codon Alignments, All Branch-Opt Enabled)</text>
+  <rect x="44" y="110" width="872" height="22" fill="#e2e8f0" rx="3"/>
+  <text x="52" y="125" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#142628">Alignment</text>
+  <text x="275" y="125" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#142628">N/Cod</text>
+  <text x="355" y="125" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#142628">WALRUS p</text>
+  <text x="445" y="125" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#142628">BUSTED p</text>
+  <text x="550" y="125" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#142628">RELAX K (p)</text>
+  <text x="665" y="125" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#142628">FEL (+/-)</text>
+  <text x="755" y="125" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#142628">MEME (+)</text>
+  <text x="855" y="125" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#142628">PRIME omni</text>
+  
+  <rect x="44" y="134" width="872" height="22" fill="#ffffff"/>
+  <text x="52" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0d7377">A. tenebrosa SRCR+Cassettes</text>
+  <text x="275" y="148" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">34/89</text>
+  <text x="355" y="148" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">2.3e-12</text>
+  <text x="445" y="148" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#b91c1c">2.39e-03</text>
+  <text x="550" y="148" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">1.02 (0.972)</text>
+  <text x="665" y="148" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+4/-19</text>
+  <text x="755" y="148" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+19</text>
+  <text x="855" y="148" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">13 (q=7)</text>
+  <rect x="44" y="158" width="872" height="22" fill="#f1f5f9"/>
+  <text x="52" y="172" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0d7377">Pan-Actinioidea Active/Silent</text>
+  <text x="275" y="172" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">62/118</text>
+  <text x="355" y="172" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">4.2e-12</text>
+  <text x="445" y="172" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#b91c1c">3.31e-05</text>
+  <text x="550" y="172" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">1.87 (0.083)</text>
+  <text x="665" y="172" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+7/-48</text>
+  <text x="755" y="172" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+18</text>
+  <text x="855" y="172" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">26 (q=7)</text>
+  <rect x="44" y="182" width="872" height="22" fill="#ffffff"/>
+  <text x="52" y="196" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f7a4c">SRCR CYTO_TM + ITAM Tail</text>
+  <text x="275" y="196" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">15/141</text>
+  <text x="355" y="196" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">6.8e-01</text>
+  <text x="445" y="196" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#334155">4.95e-01</text>
+  <text x="550" y="196" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">— (—)</text>
+  <text x="665" y="196" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0/-42</text>
+  <text x="755" y="196" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0</text>
+  <text x="855" y="196" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">0 (q=0)</text>
+  <rect x="44" y="206" width="872" height="22" fill="#f1f5f9"/>
+  <text x="52" y="220" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#c05621">Cnidarian AID2 (211 cod)</text>
+  <text x="275" y="220" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">5/211</text>
+  <text x="355" y="220" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">1.4e-10</text>
+  <text x="445" y="220" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#b91c1c">8.23e-07</text>
+  <text x="550" y="220" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">— (—)</text>
+  <text x="665" y="220" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+5/-23</text>
+  <text x="755" y="220" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+8</text>
+  <text x="855" y="220" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">0 (q=0)</text>
+  <rect x="44" y="230" width="872" height="22" fill="#ffffff"/>
+  <text x="52" y="244" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Cnidarian AID1 (64 cod)</text>
+  <text x="275" y="244" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">7/64</text>
+  <text x="355" y="244" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">1.0e+00</text>
+  <text x="445" y="244" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#334155">2.76e-01</text>
+  <text x="550" y="244" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">— (—)</text>
+  <text x="665" y="244" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0/-6</text>
+  <text x="755" y="244" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0</text>
+  <text x="855" y="244" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">0 (q=0)</text>
+  <rect x="44" y="254" width="872" height="22" fill="#f1f5f9"/>
+  <text x="52" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#7c3aed">DNA Polymerase Theta (POLQ)</text>
+  <text x="275" y="268" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">14/1347</text>
+  <text x="355" y="268" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">1.9e-22</text>
+  <text x="445" y="268" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#b91c1c">5.68e-08</text>
+  <text x="550" y="268" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">0.52 (0.000)</text>
+  <text x="665" y="268" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+14/-202</text>
+  <text x="755" y="268" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+21</text>
+  <text x="855" y="268" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">0 (q=0)</text>
+  <rect x="44" y="278" width="872" height="22" fill="#ffffff"/>
+  <text x="52" y="292" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0d7377">NHEJ DNA Ligase 4 (LIG4)</text>
+  <text x="275" y="292" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">9/56</text>
+  <text x="355" y="292" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">5.1e-02</text>
+  <text x="445" y="292" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#334155">3.05e-02</text>
+  <text x="550" y="292" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">— (—)</text>
+  <text x="665" y="292" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0/-5</text>
+  <text x="755" y="292" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0</text>
+  <text x="855" y="292" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">0 (q=0)</text>
+  <rect x="44" y="302" width="872" height="22" fill="#f1f5f9"/>
+  <text x="52" y="316" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">APOBEC1CF Cofactor</text>
+  <text x="275" y="316" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">17/249</text>
+  <text x="355" y="316" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">1.0e+00</text>
+  <text x="445" y="316" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#334155">4.20e-01</text>
+  <text x="550" y="316" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">49.88 (0.010)</text>
+  <text x="665" y="316" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0/-98</text>
+  <text x="755" y="316" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0</text>
+  <text x="855" y="316" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">1 (q=0)</text>
+  <rect x="44" y="326" width="872" height="22" fill="#ffffff"/>
+  <text x="52" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">dCMP Deaminase</text>
+  <text x="275" y="340" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">16/116</text>
+  <text x="355" y="340" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">1.0e+00</text>
+  <text x="445" y="340" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#334155">2.22e-01</text>
+  <text x="550" y="340" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">0.49 (0.014)</text>
+  <text x="665" y="340" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0/-47</text>
+  <text x="755" y="340" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+1</text>
+  <text x="855" y="340" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">0 (q=0)</text>
+  <rect x="44" y="350" width="872" height="22" fill="#f1f5f9"/>
+  <text x="52" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">HR Recombinase RAD51</text>
+  <text x="275" y="364" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">12/85</text>
+  <text x="355" y="364" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">1.0e+00</text>
+  <text x="445" y="364" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#334155">3.32e-01</text>
+  <text x="550" y="364" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">50.00 (0.231)</text>
+  <text x="665" y="364" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0/-17</text>
+  <text x="755" y="364" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0</text>
+  <text x="855" y="364" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">0 (q=0)</text>
+  <rect x="44" y="374" width="872" height="22" fill="#ffffff"/>
+  <text x="52" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">SSA/HR Repair RAD52</text>
+  <text x="275" y="388" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">11/95</text>
+  <text x="355" y="388" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">2.4e-01</text>
+  <text x="445" y="388" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#334155">2.86e-01</text>
+  <text x="550" y="388" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">— (—)</text>
+  <text x="665" y="388" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+0/-23</text>
+  <text x="755" y="388" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">+1</text>
+  <text x="855" y="388" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#142628">0 (q=0)</text>
+
+  <!-- Panel B: PRIME Property Counts -->
+  <rect x="30" y="432" width="446" height="140" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="454" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d7377">B. Pan-Actinioidea PRIME Property Shifts (26 omni p&lt;=0.10)</text>
+  
+  <rect x="58" y="495" width="50" height="45" rx="3" fill="#0d7377"/>
+  <text x="83" y="489" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0d7377">10</text>
+  <text x="83" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#334155">Hydrophobicity</text>
+  <rect x="140" y="495" width="50" height="45" rx="3" fill="#0d7377"/>
+  <text x="165" y="489" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0d7377">10</text>
+  <text x="165" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#334155">Beta-Sheet</text>
+  <rect x="222" y="504" width="50" height="36" rx="3" fill="#0d7377"/>
+  <text x="247" y="498" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0d7377">8</text>
+  <text x="247" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#334155">Volume A^3</text>
+  <rect x="304" y="513" width="50" height="27" rx="3" fill="#0d7377"/>
+  <text x="329" y="507" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0d7377">6</text>
+  <text x="329" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#334155">Isoelectric pI</text>
+  <rect x="386" y="513" width="50" height="27" rx="3" fill="#0d7377"/>
+  <text x="411" y="507" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0d7377">6</text>
+  <text x="411" y="556" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#334155">Alpha-Helix</text>
+
+  <!-- Panel C: Key Mechanistic Signals -->
+  <rect x="490" y="432" width="440" height="140" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="504" y="454" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#c05621">C. Evolutionary Interpretation</text>
+  <text x="504" y="478" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#142628">- Silent cassettes retain functional constraint &amp; ligand-patch diversity</text>
+  <text x="514" y="494" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#142628">(RELAX K=1.023 p=0.972 in A. tenebrosa; K=1.867 p=0.083 pan).</text>
+  <text x="504" y="516" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#142628">- CYTO_TM + ITAM tail is pure purifying selection (FEL +0/-42, BUSTED p=0.50).</text>
+  <text x="504" y="538" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#7c3aed">- AID2 (p=8.2e-7) &amp; POLQ (K=0.52, p=1.4e-6) show Actinioidea shifts.</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 3.</strong> Wave-2 <code>HyPhy 3</code> selection matrix across SRCR alignments and cnidarian DNA repair or deamination enzymes, alongside <code>PRIME</code> biophysical property shifts.
+            </div>
+        </div>
+
+        <div class="table-controls">
+            <button class="filter-btn active" onclick="filterTable('m3Table', 'all', this)">All Sets (11)</button>
+            <button class="filter-btn" onclick="filterTable('m3Table', 'srcr', this)">SRCR &amp; CYTO (3)</button>
+            <button class="filter-btn" onclick="filterTable('m3Table', 'aid', this)">AID / Deaminases (4)</button>
+            <button class="filter-btn" onclick="filterTable('m3Table', 'repair', this)">DNA Repair (4)</button>
+        </div>
+        <div class="table-responsive">
+            <table class="audit-table" id="m3Table">
+                <thead>
+                    <tr>
+                        <th>Alignment</th>
+                        <th>Taxa / Codons</th>
+                        <th>WALRUS p</th>
+                        <th>BUSTED p</th>
+                        <th>RELAX K (p)</th>
+                        <th>FEL (+/-)</th>
+                        <th>MEME (+)</th>
+                        <th>PRIME Omni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-cat="all srcr"><td>A. tenebrosa mRNA vs Cassettes</td><td>34 / 89</td><td><code>2.35e-12</code></td><td><code>2.39e-03</code></td><td><code>1.023 (p=0.972)</code></td><td>+4 / -19</td><td>+19</td><td>13 (FDR q=7)</td></tr><tr data-cat="all srcr"><td>Pan-Actinioidea Active vs Silent</td><td>62 / 118</td><td><code>4.20e-12</code></td><td><code>3.31e-05</code></td><td><code>1.867 (p=0.083)</code></td><td>+7 / -48</td><td>+18</td><td>26 (FDR q=7)</td></tr><tr data-cat="all srcr"><td>SRCR CYTO_TM + ITAM Tail</td><td>15 / 141</td><td><code>6.79e-01</code></td><td><code>4.95e-01</code></td><td><code>—</code></td><td>+0 / -42</td><td>+0</td><td>0 (FDR q=0)</td></tr><tr data-cat="all aid"><td>Cnidarian AID2 (LOC116291839)</td><td>5 / 211</td><td><code>1.40e-10</code></td><td><code>8.23e-07</code></td><td><code>—</code></td><td>+5 / -23</td><td>+8</td><td>0 (FDR q=0)</td></tr><tr data-cat="all aid"><td>Cnidarian AID1 (LOC116287488)</td><td>7 / 64</td><td><code>1.00e+00</code></td><td><code>2.76e-01</code></td><td><code>—</code></td><td>+0 / -6</td><td>+0</td><td>0 (FDR q=0)</td></tr><tr data-cat="all aid"><td>APOBEC1CF Editing Cofactor</td><td>17 / 249</td><td><code>1.00e+00</code></td><td><code>4.20e-01</code></td><td><code>49.875 (p=0.010)</code></td><td>+0 / -98</td><td>+0</td><td>1 (FDR q=0)</td></tr><tr data-cat="all aid"><td>dCMP Deaminase</td><td>16 / 116</td><td><code>1.00e+00</code></td><td><code>2.22e-01</code></td><td><code>0.495 (p=0.014)</code></td><td>+0 / -47</td><td>+1</td><td>0 (FDR q=0)</td></tr><tr data-cat="all repair"><td>DNA Polymerase Theta (POLQ)</td><td>14 / 1347</td><td><code>1.86e-22</code></td><td><code>5.68e-08</code></td><td><code>0.516 (p=0.000)</code></td><td>+14 / -202</td><td>+21</td><td>0 (FDR q=0)</td></tr><tr data-cat="all repair"><td>NHEJ DNA Ligase 4 (LIG4)</td><td>9 / 56</td><td><code>5.09e-02</code></td><td><code>3.05e-02</code></td><td><code>—</code></td><td>+0 / -5</td><td>+0</td><td>0 (FDR q=0)</td></tr><tr data-cat="all repair"><td>HR Recombinase RAD51</td><td>12 / 85</td><td><code>1.00e+00</code></td><td><code>3.32e-01</code></td><td><code>49.998 (p=0.231)</code></td><td>+0 / -17</td><td>+0</td><td>0 (FDR q=0)</td></tr><tr data-cat="all repair"><td>SSA/HR Repair RAD52</td><td>11 / 95</td><td><code>2.39e-01</code></td><td><code>2.86e-01</code></td><td><code>—</code></td><td>+0 / -23</td><td>+1</td><td>0 (FDR q=0)</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>4. Single-Molecule HiFi, Full-Length Iso-Seq, and Focaloop Forensics</h2>
+        <p>
+            Single-molecule forensics refute somatic DNA excision directly. Naive block-distance rules initially flagged <code>737</code> candidate deletions in PCR-free <em>A. xanthogrammica</em> HiFi reads (<code>ERR12736881</code>) and <code>63</code> jumps in <em>P. cinerea</em> (<code>ERR15001886</code>). Direct <code>SQUINT</code> single-read verification proved these were paralogous <code>150–600 bp</code> exon matches inside unbroken germline reads.
+        </p>
+        <p>
+            In <em>A. xanthogrammica</em>, <code>272</code> PCR-free HiFi reads carry both <code>WGxxC</code> and <code>CYTO_TM</code>. Of these, <code>271</code> (<code>99.6%</code>) map contiguously across at least <code>75%</code> of read length, with zero deletions &ge;<code>10 kb</code>. Same-animal <em>P. cinerea</em> HiFi (<code>ERR15001886</code>, <code>SAMEA117833307</code>) also yields zero deletions &ge;<code>10 kb</code> across <code>124</code> <code>WG+CYTO</code> reads. Seventy-six map contiguously to Hap1 while <code>48</code> reflect the missing diploid Hap2 assembly. Same-animal <em>A. verrucosa</em> (<code>SAMEA112859157</code>) shows zero Logan chimeras in PCR-free HiFi (<code>ERR14209126</code>) versus <code>5</code> in <code>RANDOM PCR</code> (<code>ERR15170327</code>).
+        </p>
+        <p>
+            Full-length <em>P. sinensis</em> Iso-Seq reads (<code>SRR28341359</code>, <code>15.24M</code> raw reads) resolve transcript origins. All <code>1,008</code> full-length <code>WGxxC+CYTO_TM</code> mRNAs map end-to-end via <code>SQUINT</code> (mean <code>2,674</code> nats) onto compact <code>3.1–3.2 kb</code> loci at <code>CM137111.1:10.008M</code> and <code>10.184M</code>. <code>Focaloop v0.5.4</code> <code>expressionloop</code> (logging an internal Logan-unitig alignment call) shows high Acrorhagi expression of <code>SRCR_SplitMaster2</code> (<code>baseMean = 32,434</code>) and baseline <code>AID1</code>/<code>AID2</code>/<code>POLQ</code>/<code>LIG4</code> counts. <code>APOBEC1CF</code> is depleted (<code>log2FC = -2.94</code>, <code>padj = 1.49e-04</code>), and zero-byte <code>focaloop query</code> finishes in <code>1.52 s</code>.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" width="960" height="570">
+  <rect width="960" height="570" fill="#f7f9f8" rx="10"/>
+  <rect x="14" y="14" width="932" height="542" fill="#ffffff" stroke="#d5e0de" stroke-width="1.5" rx="8"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142628">Figure 4. Module 4 Single-Molecule HiFi, Iso-Seq &amp; Focaloop Expression Forensics</text>
+  <text x="32" y="61" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4f6668">Direct SQUINT single-read adjudication eliminates heuristic deletion false positives &amp; PCR chimeras</text>
+
+  <!-- Panel A: Naive vs SQUINT Adjudication -->
+  <rect x="30" y="76" width="464" height="464" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="44" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">A. Raw Long-Read &amp; Logan Unitig Forensic Audit</text>
+  <text x="44" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Testing somatic DNA deletions (&gt;=10 kb) vs contiguous germline loci</text>
+
+  <!-- Run 1: ERR12736881 -->
+  <rect x="44" y="130" width="436" height="94" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="56" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#142628">ERR12736881 (A. xanthogrammica HiFi PCR-free, 3.39M reads)</text>
+  <text x="56" y="166" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#b91c1c">Naive block heuristic: 737 'deletions' (paralogous 150-600 bp exons)</text>
+  <rect x="56" y="176" width="240" height="15" rx="3" fill="#0d7377"/>
+  <text x="304" y="187" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0d7377">271/272 (99.6%) contiguous</text>
+  <text x="56" y="211" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1f7a4c">SQUINT true somatic DNA deletions &gt;=10 kb: 0 / 272 WG+CYTO reads</text>
+
+  <!-- Run 2: ERR15001886 -->
+  <rect x="44" y="234" width="436" height="94" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="56" y="252" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#142628">ERR15001886 (P. cinerea HiFi PCR-free, SAMEA117833307, 2.16M)</text>
+  <text x="56" y="270" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#475569">Same animal as primary-only GCA_965243875.1 (Hap2 unrepresented)</text>
+  <rect x="56" y="280" width="147" height="15" rx="3" fill="#0d7377"/>
+  <rect x="203" y="280" width="93" height="15" rx="3" fill="#cbd5e1"/>
+  <text x="304" y="291" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#334155">76 Hap1 contig / 48 alt</text>
+  <text x="56" y="315" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1f7a4c">SQUINT true somatic DNA deletions &gt;=10 kb: 0 / 124 WG+CYTO reads</text>
+
+  <!-- Run 3: ERR14209126 vs ERR15170327 -->
+  <rect x="44" y="338" width="436" height="92" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="56" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#142628">Same-Animal PCR Artifact Check (A. verrucosa SAMEA112859157)</text>
+  <text x="56" y="375" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#0d7377">ERR14209126 (PCR-free HiFi, 2.87M reads): 0 joined Logan unitigs</text>
+  <text x="56" y="393" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#b91c1c">ERR15170327 (RANDOM PCR HiFi, 7.80M):   5 artificial joined unitigs</text>
+  <text x="56" y="414" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">PCR amplification alone generates chimeric template-switch reads.</text>
+
+  <!-- Run 4: SRR28341359 Iso-Seq -->
+  <rect x="44" y="440" width="436" height="86" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="56" y="458" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#065f46">SRR28341359 (P. sinensis FL Iso-Seq, 1,008 WG+CYTO mRNAs)</text>
+  <text x="56" y="478" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#065f46">1,008 / 1,008 (100%) map end-to-end (mean MDL = 2,674 nats)</text>
+  <text x="56" y="496" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#142628">Compact loci CM137111.1:10.008M &amp; 10.184M (3.1-3.2 kb, est_t=0.064)</text>
+  <text x="56" y="514" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#065f46">Zero long-range split-locus excision needed to explain FL transcripts.</text>
+
+  <!-- Panel B: Focaloop v0.5.4 + Logan RNA -->
+  <rect x="508" y="76" width="422" height="464" fill="#f8fbfa" stroke="#dbe6e4" rx="6"/>
+  <text x="522" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d7377">B. Focaloop v0.5.4 &amp; Logan Acrorhagi Expression</text>
+  <text x="522" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">29.7x wire reduction (590.5 MB vs 17.6 GB); query: 0 B, 1.52 s</text>
+
+  <rect x="522" y="130" width="394" height="226" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="534" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#142628">A. tenebrosa Acrorhagi vs Mesentery (c104.focaloop.tar.zst)</text>
+  <!-- bars for baseMean -->
+  <text x="534" y="176" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#142628">SRCR_SplitMaster2</text>
+  <rect x="665" y="166" width="160" height="12" rx="2" fill="#0d7377"/>
+  <text x="831" y="176" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#0d7377">32,434 (+0.71)</text>
+
+  <text x="534" y="200" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#142628">SRCR_SplitMaster1</text>
+  <rect x="665" y="190" width="115" height="12" rx="2" fill="#0d7377"/>
+  <text x="786" y="200" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#0d7377">16,197 (-1.23)</text>
+
+  <text x="534" y="224" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#142628">SRCR_Split696 / 474</text>
+  <rect x="665" y="214" width="60" height="12" rx="2" fill="#1f7a4c"/>
+  <text x="731" y="224" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#1f7a4c">2,656 / 2,047</text>
+
+  <text x="534" y="248" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#b91c1c">APOBEC1CF (FDR 1.5e-4)</text>
+  <rect x="665" y="238" width="42" height="12" rx="2" fill="#b91c1c"/>
+  <text x="713" y="248" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#b91c1c">514 (log2FC=-2.94)</text>
+
+  <text x="534" y="272" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#475569">LIG4 / POLQ / dCMP</text>
+  <rect x="665" y="262" width="32" height="12" rx="2" fill="#64748b"/>
+  <text x="703" y="272" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#475569">242 / 225 / 168</text>
+
+  <text x="534" y="296" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#7c3aed">AID1 / AID2 / RAD51</text>
+  <rect x="665" y="286" width="22" height="12" rx="2" fill="#7c3aed"/>
+  <text x="693" y="296" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#7c3aed">78 / 73 / 55 (non-DE)</text>
+
+  <text x="534" y="324" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">SRCR mRNAs are among the highest-expressed genes in Acrorhagi,</text>
+  <text x="534" y="339" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">while AID1/AID2/POLQ/LIG4 show baseline non-DE expression.</text>
+
+  <!-- Logan RNA joined unitigs -->
+  <rect x="522" y="368" width="394" height="158" rx="5" fill="#ffffff" stroke="#d5e0de"/>
+  <text x="534" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#142628">17-Run Logan Unitig Scan: RNA Splicing vs DNA Null</text>
+  <text x="534" y="408" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.4" fill="#0d7377">A. tenebrosa Acrorhagi RNA (2 runs): joined=28 &amp; 26 (20k hits)</text>
+  <text x="534" y="425" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.4" fill="#0d7377">A. tenebrosa Mesentery RNA (1 run):  joined= 7 (6.1k hits)</text>
+  <text x="534" y="442" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.4" fill="#0d7377">A. mediterranea single RNA (4 runs): joined=40 to 51</text>
+  <text x="534" y="459" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.4" fill="#334155">PCR-free HiFi DNA (3 species):       joined= 0, 1, 1</text>
+  <text x="534" y="482" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#142628">Front-to-back junctions are abundant in RNA transcripts,</text>
+  <text x="534" y="497" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">consistent with canonical RNA splicing across long introns or</text>
+  <text x="534" y="512" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">compact paralogs, not somatic DNA deletion.</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 4.</strong> Single-molecule <code>SQUINT</code> adjudication across raw PacBio HiFi DNA and Iso-Seq reads alongside <code>Focaloop v0.5.4</code> Acrorhagi differential expression and Logan unitig telemetry.
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th>Run</th>
+                        <th>Species</th>
+                        <th>Library / BioSample</th>
+                        <th>Raw Reads</th>
+                        <th>Locus Reads</th>
+                        <th>Naive Heuristic</th>
+                        <th>SQUINT Adjudication</th>
+                        <th>Logan Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>ERR12736881</code></td><td><em>A. xanthogrammica</em></td><td>HiFi DNA PCR-free (SAMEA112465893)</td><td>3,389,608</td><td>8,594</td><td>737 (paralog false pos.)</td><td><strong>271 / 272 contiguous; 0 >=10 kb del</strong></td><td>1 unitig</td></tr><tr><td><code>ERR14209126</code></td><td><em>A. verrucosa</em></td><td>HiFi DNA PCR-free (SAMEA112859157)</td><td>2,873,259</td><td>7,929</td><td>131 (paralog false pos.)</td><td><strong>0 Logan chimeras; 0 F+C >10 kb</strong></td><td>0 unitigs</td></tr><tr><td><code>ERR15001886</code></td><td><em>P. cinerea</em></td><td>HiFi DNA PCR-free (SAMEA117833307)</td><td>2,164,035</td><td>11,179</td><td>63 (missing Hap2 bias)</td><td><strong>76 Hap1 contig; 0 >=10 kb del</strong></td><td>1 unitig</td></tr><tr><td><code>ERR15170327</code></td><td><em>A. verrucosa</em></td><td>HiFi DNA RANDOM PCR (SAMEA112859157)</td><td>7,804,110</td><td>12,107*</td><td>3 (amplicon artifacts)</td><td><strong>5 PCR chimeras on same animal</strong></td><td>5 unitigs</td></tr><tr><td><code>SRR28341359</code></td><td><em>P. sinensis</em></td><td>Iso-Seq FL mRNA (SAMN40449810, pool)</td><td>15,240,208*</td><td>7,081</td><td>0/1,590 exact 19-mer (SNPs)</td><td><strong>1,008 / 1,008 compact 3.1 kb loci</strong></td><td>0 BPs / 0 shunts</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>5. Pre-Bench Wet-Lab Triage and Audit Verdict</h2>
+        <p>
+            Public SRA runs in Conjecture #104 often mix separate individuals across assemblies, HiFi DNA, and RNA. For example, <em>A. xanthogrammica</em> datasets span three distinct BioSamples. Launching hybrid-capture probes, single-cell repertoires, and CRISPR perturbations across six species risks <code>$185,000</code> in U.S. academic or CRO spend on an unsupported mechanism.
+        </p>
+        <p>
+            A three-gate focused protocol limits initial spend to <code>$26,500</code> and saves <code>$158,500</code> (<code>85.7%</code>). Gate 1 (<code>$6,500</code>) sequences PCR-free HiFi DNA and Iso-Seq from one <em>A. tenebrosa</em> animal. Observing <code>&lt;0.1%</code> somatic DNA joins stops DNA rearrangement work immediately. Gate 2 (<code>$8,000</code>) tests <code>34.3 kb</code> and <code>74.0 kb</code> intron junctions using Actinomycin-D RT controls. Gate 3 (<code>$12,000</code>) remains conditional on positive somatic signals from Gates 1 or 2.
+        </p>
+
+        <div class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <rect width="960" height="440" fill="#f7f9f8" rx="10"/>
+  <rect x="14" y="14" width="932" height="412" fill="#ffffff" stroke="#d5e0de" stroke-width="1.5" rx="8"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142628">Figure 5. Pre-Bench Wet-Lab Triage Protocol: Avoiding $158,500 in Premature Spend</text>
+  <text x="32" y="61" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4f6668">U.S. academic/CRO cost comparison: naive multi-species immune-repertoire campaign vs 3-gate kill-switch triage</text>
+
+  <!-- Left Naive -->
+  <rect x="30" y="76" width="444" height="332" fill="#fef2f2" stroke="#fecaca" rx="6"/>
+  <text x="46" y="100" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">Naive Unaudited Wet-Lab Plan: $185,000</text>
+  <text x="46" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#7f1d1d">Commits capture probes &amp; CRISPR before testing single-animal DNA</text>
+  
+  <text x="46" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#142628">10x scRNA + PacBio HiFi immune repertoire (6 spp.)</text>
+  <rect x="46" y="154" width="174" height="15" rx="3" fill="#b91c1c"/>
+  <text x="228" y="166" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">$68,000</text>
+  <text x="46" y="196" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#142628">Hybrid-capture probes + duplex seq (300 WGxxC)</text>
+  <rect x="46" y="202" width="108" height="15" rx="3" fill="#b91c1c"/>
+  <text x="162" y="214" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">$42,000</text>
+  <text x="46" y="244" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#142628">Acrorhagi CRISPR/shRNA (AID1/AID2/POLQ/LIG4)</text>
+  <rect x="46" y="250" width="133" height="15" rx="3" fill="#b91c1c"/>
+  <text x="187" y="262" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">$52,000</text>
+  <text x="46" y="292" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#142628">Recombinant SRCR-Fc expression + SPR panel</text>
+  <rect x="46" y="298" width="59" height="15" rx="3" fill="#b91c1c"/>
+  <text x="113" y="310" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#b91c1c">$23,000</text>
+  <rect x="46" y="348" width="412" height="46" rx="5" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="58" y="368" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c">Risk Identified by Audit:</text>
+  <text x="58" y="384" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#1e293b">0/396 HiFi WG+CYTO reads &amp; 0/1,008 Iso-Seq mRNAs support DNA cutting.</text>
+
+  <!-- Right Focused -->
+  <rect x="488" y="76" width="442" height="332" fill="#ecfdf5" stroke="#a7f3d0" rx="6"/>
+  <text x="502" y="100" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#065f46">Post-Audit 3-Gate Triage: $26,500 (85.7% Saved)</text>
+  <text x="502" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#064e3b">Matched single-animal DNA/RNA + RT controls halt false positives early</text>
+  
+  <rect x="502" y="134" width="414" height="66" rx="5" fill="#ffffff" stroke="#0d7377" stroke-width="1.2"/>
+  <text x="514" y="152" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#0d7377">Gate 1 (Weeks 1-3): Matched single-animal Acrorhagi HiFi + Iso-Seq</text>
+  <text x="906" y="152" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" font-weight="700" text-anchor="end" fill="#1f7a4c">$6,500</text>
+  <text x="514" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.7" fill="#475569">Kill criterion: &lt;0.1% true non-germline DNA excision joins spanning FRONT_3EX</text>
+  <text x="514" y="184" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.7" fill="#475569">to CYTO_TM halts somatic DNA rearrangement claims immediately.</text>
+  <rect x="502" y="210" width="414" height="66" rx="5" fill="#ffffff" stroke="#0d7377" stroke-width="1.2"/>
+  <text x="514" y="228" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#0d7377">Gate 2 (Weeks 4-7): Long-intron RT-PCR + ActD switching controls</text>
+  <text x="906" y="228" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" font-weight="700" text-anchor="end" fill="#1f7a4c">$8,000</text>
+  <text x="514" y="246" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.7" fill="#475569">Kill criterion: Canonical GT-AG cis-splicing across 34-74 kb intron or compact</text>
+  <text x="514" y="260" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.7" fill="#475569">paralog origin confirms germline transcription without somatic DNA cutting.</text>
+  <rect x="502" y="286" width="414" height="66" rx="5" fill="#ffffff" stroke="#0d7377" stroke-width="1.2"/>
+  <text x="514" y="304" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="700" fill="#0d7377">Gate 3 (Weeks 8-13, conditional): Trio DNA + AID2 amplicon check</text>
+  <text x="906" y="304" font-family="'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" font-weight="700" text-anchor="end" fill="#1f7a4c">$12,000</text>
+  <text x="514" y="322" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.7" fill="#475569">Kill criterion: Zero somatic WRCY C&gt;T/G&gt;A enrichment beyond diploid germline</text>
+  <text x="514" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.7" fill="#475569">alleles terminates further investment.</text>
+  <rect x="502" y="366" width="414" height="30" rx="4" fill="#0d7377"/>
+  <text x="709" y="385" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">Net Savings: $158,500 USD (85.7% budget preserved)</text>
+</svg>
+            <div class="figure-caption">
+                <strong>Figure 5.</strong> U.S. academic/CRO pre-bench budget comparison showing how single-animal Gate 1 and Gate 2 kill criteria avoid <code>$158,500</code> in premature wet-lab investment.
+            </div>
+        </div>
+
+        <div class="bottom-links">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Master Scorecard</a>
+            <a href="2026-12-20-shark-somatic-cd3-piggybac-excision-conjecture-52.html" class="link-pill">#52 Shark CD3-piggyBac</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics audit of Claude Conjecture #104 (Problem #57) &middot; Tools: SQUINT v0.2.2, BUSHWHACKER, WALRUS, HyPhy 3 Wave-2 (GARD, RELAX, FEL, MEME, BUSTED, PRIME), Focaloop v0.5.4 (<code>c104.focaloop.tar.zst</code>, 24 KB, 29.7x wire reduction; <code>focaloop query</code> 0 bytes in 1.52 s), <code>riboloop.py</code>, C <code>kmer_filter</code>, NCBI RefSeq/GenBank, Logan S3, AWS S3 Open Data SRA. *<code>ERR15170327</code> filtered from 100% of 7.80M reads; <code>SRR28341359</code> scanned 15.24M of 52.41M reads.
+        </div>
+    </footer>
+
+    <script>
+        function filterTable(tableId, tag, btn) {
+            const grp = btn.parentElement;
+            grp.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const rows = document.querySelectorAll('#' + tableId + ' tbody tr');
+            rows.forEach(r => {
+                const attr = r.getAttribute('data-tags') || r.getAttribute('data-cat') || '';
+                r.style.display = (tag === 'all' || attr.split(' ').includes(tag)) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+
+</html>
