@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem #54 &middot; Conjecture #256 Audit: Mealybug T3ef Proteins &amp; Mitochondrial Frameshifts — Sergei Pond</title>
+    <meta name="description" content="Pure in-house comparative genomics audit (SQUINT v0.2.2, BUSHWHACKER, HyPhy 3 Wave-2, Focaloop v0.5.4) of Conjecture #256 on nuclear T3ef repeat proteins and mealybug mitochondrial frameshifts.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Problem #54 · Conjecture #256 Audit: Nuclear T3ef Proteins &amp; Mealybug Mitochondrial Frameshifts">
+    <meta property="og:description" content="EvoMeter 79% (Mixed/Split): unedited U/A breaks, downstream purifying selection (omega=0.075), and T3ef MTS signals hold; copy-number PIC scaling collapses after isoform fix.">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_256_card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_256_card.png">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --clade-teal: #0f766e;
+            --core-indigo: #1e40af;
+            --warn-amber: #b45309;
+            --danger-red: #dc2626;
+            --bg-light: #f8fafc;
+            --border-gray: #e2e8f0;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+        }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-dark); line-height: 1.7; background-color: #ffffff; }
+        .container-narrow { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+        header.post-hero { background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%); border-bottom: 1px solid var(--border-gray); padding: 4.5rem 0 3rem; margin-bottom: 2.5rem; }
+        .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+        .audit-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+        .badge-mixed { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .badge-domain { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+        .badge-evo { background: #e0e7ff; color: #1e40af; border: 1px solid #a5b4fc; }
+        h1.post-title { font-size: 2.3rem; font-weight: 800; line-height: 1.18; letter-spacing: -0.025em; margin-bottom: 1rem; color: #0f172a; }
+        .post-meta { color: var(--text-muted); font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 1.5rem; }
+        .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 1.5rem; }
+        .kpi-card { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+        .kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--clade-teal); line-height: 1.2; }
+        .kpi-val.indigo { color: var(--core-indigo); }
+        .kpi-val.red { color: var(--danger-red); }
+        .kpi-val.amber { color: var(--warn-amber); }
+        .kpi-lbl { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-top: 4px; }
+        h2 { font-size: 1.55rem; font-weight: 800; margin-top: 2.8rem; margin-bottom: 0.9rem; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
+        h3 { font-size: 1.18rem; font-weight: 700; margin-top: 1.8rem; margin-bottom: 0.6rem; color: #1e293b; }
+        p { margin-bottom: 1.15rem; font-size: 1.02rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+        .callout-teal { background: #f0fdfa; border-left: 4px solid var(--clade-teal); padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid #d97706; padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
+        .callout-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        figure.figure-container { margin: 2rem 0; background: #f8fafc; border: 1px solid var(--border-gray); border-radius: 12px; padding: 14px; overflow-x: auto; }
+        figure.figure-container svg { width: 100%; height: auto; display: block; }
+        figcaption.figure-caption { margin-top: 10px; font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; padding: 0 4px; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border-gray); border-radius: 8px; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; font-family: 'Inter', sans-serif; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        .evometer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 1rem 0; }
+        .evo-cell { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.65rem; text-align: center; }
+        .evo-letter { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 700; color: var(--clade-teal); }
+        .evo-score { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+        .sub-note { font-size: 0.75rem; color: #64748b; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-gray); }
+        .link-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; text-decoration: none; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+        .link-pill-primary { background: #0f766e; color: #ffffff; border-color: #0f766e; }
+        footer.blog-footer { margin-top: 3.5rem; padding: 2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.88rem; }
+        @media (max-width: 760px) {
+            .evometer-grid { grid-template-columns: repeat(2, 1fr); }
+            h1.post-title { font-size: 1.85rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-brand">Sergei Pond</a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../cv.html">CV</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="active">Conjectures Scorecard</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="post-hero">
+        <div class="container-narrow">
+            <div class="badge-row">
+                <span class="audit-badge badge-mixed"><i class="fas fa-balance-scale"></i> Problem #54 &middot; Conjecture #256 &middot; Mixed / Split</span>
+                <span class="audit-badge badge-domain">Mealybug Mitogenomes &amp; T3ef HGT</span>
+                <span class="audit-badge badge-evo">EvoMeter: 79% &starf; Mixed / Split</span>
+            </div>
+            <h1 class="post-title">Problem #54 &middot; Conjecture #256: Nuclear <code>T3ef</code> Repeat Proteins and Mealybug Mitochondrial Frameshifts</h1>
+            <div class="post-meta">
+                <span><i class="far fa-calendar"></i> December 21, 2026</span>
+                <span><i class="fas fa-dna"></i> 55 Assemblies &bull; 25 Mitogenomes &bull; 61 Logan Runs &bull; 2.34M Iso-Seq Reads &bull; Pure In-House Stack</span>
+                <span><a href="https://conjectures.claude.com/genome-gazing/256" target="_blank" rel="noopener">Canonical Spec (#256) <i class="fas fa-external-link-alt"></i></a></span>
+            </div>
+            <p style="font-size: 1.07rem; color: #334155; margin-bottom: 0;">
+                Citrus mealybug (<em>Planococcus citri</em>) mitochondrial genes harbor multiple frame breaks that persist in full-length mRNAs. Conjecture #256 proposes that nuclear-encoded <code>T3ef</code> repeat proteins enter mitochondria and guide ribosomes across those breaks. A four-module comparative audit confirms the unedited breaks, intense downstream purifying selection, and mitoribosome-like <code>T3ef</code> targeting signals. However, continuous <code>T3ef</code> copy-number scaling collapses under phylogenetic independent contrasts once isoform inflation is removed.
+            </p>
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-val">92.05%</div>
+                    <div class="kpi-lbl">Unedited Iso-Seq (&le;9 nt breaks) vs 53.82% shift at <code>ND5 A14</code>.</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val indigo">&omega; = 0.0745</div>
+                    <div class="kpi-lbl">Downstream <code>COX1</code> selection (<code>FEL</code> 197-/0+; <code>code-scan p=1.0</code>).</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val red">r = -0.0024</div>
+                    <div class="kpi-lbl"><code>T3ef+</code> mt-PIC after fixing <code>P. citri</code> 33 vs 176 (<code>MRP</code> r=0.48).</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val amber">75.8% MTS+</div>
+                    <div class="kpi-lbl">25/33 <code>T3ef</code> match <code>MRP</code> charge (+4.91 vs +5.00; 0/22 cyto).</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val">$13,950</div>
+                    <div class="kpi-lbl">U.S. bench triage (85.3% below $94.6k naive path).</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">Executive Verdict: Mixed / Split (EvoMeter 79%).</div>
+            <p style="margin-bottom: 0; font-size: 0.96rem;">
+                <strong>The genomic phenomenon is real.</strong> <em>P. citri</em> carries 7&ndash;9 verified U/A homopolymer breaks across <code>COX1</code>, <code>ND1</code>, <code>ND4</code>, and <code>ND5</code>. These breaks repeat identically in <code>PZ166947.1</code> and <code>OX465514.1</code>. Across 2.34 million PacBio Iso-Seq reads, shorter tracts (&le;9 nt) remain 92.05% unedited. Downstream exons stay under intense purifying selection (&omega; = 0.064&ndash;0.139). Meanwhile, 25 of 33 <code>T3ef</code> proteins carry amphipathic N-terminal signals (+4.91 net charge) matching mitoribosomal subunits. <strong>Yet the copy-scaling claim fails.</strong> Replacing RNA-seq isoform counts (176) with genomic loci (33) destroys mitochondrial PIC correlation (<code>r = -0.0024</code>, <code>p = 0.994</code>). Public mealybug Ribo-seq also lacks clean mitoribosome footprints.
+            </p>
+        </div>
+
+        <h2>1. Module 1: <code>SQUINT v0.2.2</code> Frameshift Catalog &amp; <code>NUMT</code> Disambiguation</h2>
+        <p>
+            <code>SQUINT v0.2.2</code> screened 49 public Coccoidea assemblies across 36 species. It also screened 6 Sternorrhyncha outgroups, 25 GenBank mitogenomes, and 61 Logan unitig archives. Held-out PacBio HiFi runs (<code>SRR41053369</code>, <code>SRR41053373</code>) tested assembly independence. In <code>GCF_950023065.1</code>, <code>SQUINT</code> recovers all 33 unique <code>T3ef</code> genes (59 isoforms). Twenty-five of those loci cluster on chromosome <code>NC_088678.1</code>. The same scan recovers 31 nuclear mitoribosomal subunits (<code>MRP</code>) and 14 <code>TIM/TOM</code> translocase genes. Across all 22 non-<em>P. citri</em> GenBank mitogenomes, 13 of 13 protein-coding genes are intact with zero frame breaks.
+        </p>
+        <p>
+            By contrast, all three independent <em>P. citri</em> mitogenomes share identical breaks in <code>COX1</code>, <code>ND1</code>, <code>ND4</code>, and <code>ND5</code>. Polished <code>PZ166947.1</code> (14,910 bp, 90.86% A+T) carries 7 internal breaks. <code>OX465514.1</code> (30,900 bp) is an uncollapsed twofold concatamer carrying 9 detected breaks. At <code>COX1</code> nucleotide 959&ndash;965, an <code>AAAAAAA</code> run shifts translation from frame <code>+0</code> to <code>+2</code> (<code>WKKILNSS...</code>). All adjudicated breaks across <em>P. citri</em>, <em>Balanococcus diminutus</em> (<code>OY390719.1</code>), <em>Nipaecoccus viridis</em>, and <em>Pseudococcus longispinus</em> sit inside 6&ndash;22 nt U/A homopolymers.
+        </p>
+        <p>
+            Naive windowed codon searches triggered 86 breaks across 15 contigs in <em>Toumeyella liriodendri</em>. They also flagged 12 breaks in <em>Aspidiotus rigidus</em> and 6 in <em>Neolecanium cornuparvum</em>. All three control species have zero <code>T3ef</code> copies. Native-ORF adjudication showed every hit was a false jump across divergent loops. All intact ORFs span 357&ndash;543 aa (11/11 in <code>Toumeyella</code>, 9/9 in <code>Aspidiotus</code>, 11/11 in <code>Neolecanium</code>). A single <code>ND5</code> break in short-read <em>Dactylopius coccus</em> (<code>GCA_000833685.1</code>) likewise disappears in its chromosome assembly (<code>GCA_977009245.1</code>, 9/9 intact). Three <code>T3ef=0</code> draft assemblies (<em>Drosicha contrahens</em>, <em>Ericerus pela</em> <code>GCA_016591455.1</code>, <em>Acanthococcus lagerstroemiae</em>) retain 1&ndash;3 candidate breaks in unpolished contigs or <code>NUMT</code>s.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="540" fill="#F8FAFC" rx="10"/>
+<text x="24" y="34" font-size="17" font-weight="700" fill="#0F172A">Figure 1. Planococcus citri Mitogenome Breaks &amp; SQUINT v0.2.2 Artifact Disambiguation</text>
+<text x="24" y="54" font-size="11.8" fill="#475569">4 broken PCGs (COX1, ND1, ND4, ND5) sit on 7-22 nt U/A homopolymers; 22/22 non-P. citri GenBank mitogenomes are 13/13 intact</text>
+
+<rect x="24" y="70" width="932" height="206" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="94" font-size="13" font-weight="700" fill="#0F172A">A. Linearized P. citri PZ166947.1 (14,910 bp, 90.86% AT) vs. OX465514.1 Concatamer (30,900 bp)</text>
+<line x1="48" y1="138" x2="932" y2="138" stroke="#94A3B8" stroke-width="2.5"/>
+<rect x="48" y="118" width="94" height="36" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="95" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">COX1 (+)</text>
+<text x="95" y="148" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#DC2626">A7 (+2) brk</text>
+
+<rect x="148" y="121" width="54" height="30" rx="4" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="175" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">COX2</text>
+
+<rect x="208" y="121" width="46" height="30" rx="4" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="231" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">ATP8/6</text>
+
+<rect x="260" y="121" width="54" height="30" rx="4" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="287" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">COX3</text>
+
+<rect x="320" y="121" width="38" height="30" rx="4" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="339" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">ND3</text>
+
+<rect x="364" y="118" width="112" height="36" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="420" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">ND5 (-)</text>
+<text x="420" y="148" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#DC2626">T9/T14/T21</text>
+
+<rect x="482" y="118" width="102" height="36" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="533" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">ND4 (-)</text>
+<text x="533" y="148" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#DC2626">T7/T12/T22</text>
+
+<rect x="590" y="121" width="50" height="30" rx="4" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="615" y="140" text-anchor="middle" font-size="9.2" font-weight="700" fill="#115E59">4L/ND6</text>
+
+<rect x="646" y="121" width="68" height="30" rx="4" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="680" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">CYTB (+)</text>
+
+<rect x="720" y="118" width="82" height="36" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="761" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">ND1 (-)</text>
+<text x="761" y="148" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" fill="#DC2626">T8/T9/T8</text>
+
+<rect x="808" y="121" width="64" height="30" rx="4" fill="#EFF6FF" stroke="#1E40AF"/>
+<text x="840" y="140" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E3A8A">rrnL/S+AT</text>
+
+<rect x="878" y="121" width="52" height="30" rx="4" fill="#CCFBF1" stroke="#0F766E"/>
+<text x="904" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">ND2</text>
+
+<rect x="48" y="176" width="882" height="82" rx="6" fill="#0F172A"/>
+<text x="64" y="198" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" font-weight="700" fill="#38BDF8">COX1 (+f0 -&gt; +f2 at A7, nt 959..965):</text>
+<text x="330" y="198" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" fill="#E2E8F0">...ACTTTAAATGG</text>
+<text x="415" y="198" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" font-weight="700" fill="#FBBF24">AAAAAAA</text>
+<text x="466" y="198" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" fill="#34D399">TTCTTAATTCATCTATTAACTTTTGATCAATTGG...</text>
+<text x="64" y="221" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" fill="#94A3B8">ORF1 (+f0): ...M N N N F K ...  |  ORF2 (+f2): W K K I L N S S I N F W S I G F I I M F T L G G L T G I...</text>
+<text x="64" y="244" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.6" fill="#CBD5E1">PZ166947.1 (Illumina+ONT): 7/7 U/A breaks  |  OX465514.1 (2x concatamer): 9/9 U/A breaks  |  QB169392.1: 8/8 U/A breaks</text>
+
+<rect x="24" y="290" width="932" height="226" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="314" font-size="13" font-weight="700" fill="#0F172A">B. SQUINT v0.2.2 Native-ORF Adjudication Strips NUMT &amp; Divergent-Loop False Breaks in T3ef- Scales</text>
+
+<text x="200" y="344" text-anchor="end" font-size="10.2" font-weight="700" fill="#1E293B">Toumeyella (T3ef=0)</text>
+<rect x="214" y="328" width="340" height="22" rx="3" fill="#FCA5A5" stroke="#DC2626"/>
+<text x="564" y="343" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#991B1B">86 raw jumps (15 contigs) -&gt; 11/11 intact (0 authentic)</text>
+
+<text x="200" y="378" text-anchor="end" font-size="10.2" font-weight="700" fill="#1E293B">Aspidiotus (T3ef=0)</text>
+<rect x="214" y="362" width="120" height="22" rx="3" fill="#FCA5A5" stroke="#DC2626"/>
+<text x="344" y="377" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#991B1B">12 raw jumps (4 contigs) -&gt; 9/9 intact (0 authentic)</text>
+
+<text x="200" y="412" text-anchor="end" font-size="10.2" font-weight="700" fill="#1E293B">Neolecanium (T3ef=0)</text>
+<rect x="214" y="396" width="60" height="22" rx="3" fill="#FCA5A5" stroke="#DC2626"/>
+<text x="284" y="411" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#991B1B">6 raw jumps (108kb concatamer) -&gt; 11/11 intact (0 authentic)</text>
+
+<text x="200" y="446" text-anchor="end" font-size="10.2" font-weight="700" fill="#1E293B">Dactylopius old/chr</text>
+<rect x="214" y="430" width="25" height="22" rx="3" fill="#FDE68A" stroke="#D97706"/>
+<text x="250" y="445" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#92400E">1 raw indel in short-read contig -&gt; 9/9 intact in chr GCA_977009245.1</text>
+
+<text x="200" y="480" text-anchor="end" font-size="10.2" font-weight="700" fill="#0F766E">P. citri (T3ef=33)</text>
+<rect x="214" y="464" width="90" height="22" rx="3" fill="#0F766E"/>
+<text x="314" y="479" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" fill="#0F766E">9/9 authentic U/A breaks in OX465514.1 (7/7 in PZ166947.1) + 149 NUMTs filtered</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | <em>P. citri</em> mitogenome architecture and <code>SQUINT v0.2.2</code> artifact filtering.</strong> Panel A maps all 13 protein-coding genes on <code>PZ166947.1</code> and the <code>COX1 A7</code> break. Panel B contrasts raw windowed jumps against native continuous-ORF adjudication across <code>T3ef-</code> controls and <em>P. citri</em>.
+            </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Species &amp; Accession</th>
+                        <th>Clade (Status)</th>
+                        <th><code>T3ef</code></th>
+                        <th><code>MRP</code></th>
+                        <th>Mt Genes</th>
+                        <th>Raw Jumps</th>
+                        <th>Broken Genes</th>
+                        <th>Auth. Breaks (U/A)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><i>Planococcus citri</i> (GCF_950023065.1)</td><td>Pseudococcidae (T3ef+)</td><td><strong>33</strong></td><td>54</td><td>12</td><td>22</td><td><strong>4</strong></td><td>9 (9 U/A)</td></tr><tr><td><i>Pseudococcus orchidicola</i> (SRR41053370)</td><td>Pseudococcidae (T3ef+)</td><td><strong>35</strong></td><td>35</td><td>10</td><td>3</td><td><strong>1</strong></td><td>1 (1 U/A)</td></tr><tr><td><i>Antonina</i> sp. (SRR35211581)</td><td>Pseudococcidae (T3ef+)</td><td><strong>33</strong></td><td>47</td><td>13</td><td>1</td><td><strong>1</strong></td><td>1 (1 U/A)</td></tr><tr><td><i>Trionymus perrisii</i> (GCA_900050545.1)</td><td>Pseudococcidae (T3ef+)</td><td><strong>30</strong></td><td>31</td><td>11</td><td>1</td><td><strong>0</strong></td><td>0 (0 U/A)</td></tr><tr><td><i>Balanococcus diminutus</i> (GCA_959613365.1)</td><td>Pseudococcidae (T3ef+)</td><td><strong>24</strong></td><td>28</td><td>12</td><td>8</td><td><strong>1</strong></td><td>2 (2 U/A)</td></tr><tr><td><i>Pseudococcus viburni</i> (GCA_033439095.1)</td><td>Pseudococcidae (T3ef+)</td><td><strong>18</strong></td><td>30</td><td>10</td><td>5</td><td><strong>1</strong></td><td>1 (1 U/A)</td></tr><tr><td><i>Pseudococcus longispinus</i> (GCA_900064475.1)</td><td>Pseudococcidae (T3ef+)</td><td><strong>17</strong></td><td>28</td><td>12</td><td>48</td><td><strong>1</strong></td><td>1 (1 U/A)</td></tr><tr><td><i>Nipaecoccus viridis</i> (GCA_052327235.1)</td><td>Pseudococcidae (T3ef+)</td><td><strong>13</strong></td><td>45</td><td>12</td><td>17</td><td><strong>1</strong></td><td>1 (1 U/A)</td></tr><tr><td><i>Planococcus lilacinus</i> (GCA_061548625.1)</td><td>Pseudococcidae (T3ef+)</td><td><strong>9</strong></td><td>32</td><td>12</td><td>8</td><td><strong>1</strong></td><td>1 (1 U/A)</td></tr><tr><td><i>Ferrisia virgata</i> (GCA_900060175.1)</td><td>Pseudococcidae (T3ef+)</td><td><strong>7</strong></td><td>30</td><td>13</td><td>20</td><td><strong>0</strong></td><td>0 (0 U/A)</td></tr><tr><td><i>Paracoccus marginatus</i> (GCA_900065295.1)</td><td>Pseudococcidae (T3ef+)</td><td><strong>4</strong></td><td>29</td><td>12</td><td>13</td><td><strong>1</strong></td><td>3 (3 U/A)</td></tr><tr><td><i>Trabutina mannipara</i> (GCA_900080175.1)</td><td>Pseudococcidae (T3ef+)</td><td><strong>4</strong></td><td>27</td><td>9</td><td>6</td><td><strong>3</strong></td><td>4 (3 U/A)</td></tr><tr><td><i>Hypogeococcus pungens</i> (GCA_018107765.1)</td><td>Pseudococcidae (T3ef+)</td><td><strong>3</strong></td><td>33</td><td>12</td><td>8</td><td><strong>3</strong></td><td>3 (3 U/A)</td></tr><tr><td><i>Maconellicoccus hirsutus</i> (GCA_003261595.1)</td><td>Pseudococcidae (T3ef-)</td><td><strong>0</strong></td><td>32</td><td>12</td><td>0</td><td><strong>0</strong></td><td>0 (0 U/A)</td></tr><tr><td><i>Phenacoccus solenopsis</i> (PV100887.1)</td><td>Pseudococcidae (T3ef-)</td><td><strong>0</strong></td><td>22</td><td>13</td><td>0</td><td><strong>0</strong></td><td>0 (0 U/A)</td></tr><tr><td><i>Phenacoccus manihoti</i> (NC_066716.1)</td><td>Pseudococcidae (T3ef-)</td><td><strong>0</strong></td><td>0</td><td>13</td><td>0</td><td><strong>0</strong></td><td>0 (0 U/A)</td></tr><tr><td><i>Toumeyella liriodendri</i> (GCA_041937245.3)</td><td>Coccidae (T3ef-)</td><td><strong>0</strong></td><td>9</td><td>11</td><td>86</td><td><strong>0</strong></td><td>0 (0 U/A)</td></tr><tr><td><i>Aspidiotus rigidus</i> (GCA_035079385.2)</td><td>Diaspididae (T3ef-)</td><td><strong>0</strong></td><td>4</td><td>9</td><td>12</td><td><strong>0</strong></td><td>0 (0 U/A)</td></tr><tr><td><i>Drosicha contrahens</i> (GCA_054252755.1)</td><td>Monophlebidae (T3ef-)</td><td><strong>0</strong></td><td>0</td><td>10</td><td>3</td><td><strong>3</strong></td><td>3 (3 U/A)</td></tr><tr><td><i>Coccus hesperidum</i> (NC_085772.1)</td><td>Coccidae (T3ef-)</td><td><strong>0</strong></td><td>8</td><td>13</td><td>0</td><td><strong>0</strong></td><td>0 (0 U/A)</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>2. Module 2: <code>BUSHWHACKER</code> Trees, PIC Control &amp; <code>T3ef</code> Targeting Signals</h2>
+        <p>
+            <code>BUSHWHACKER</code> inferred Minimum Description Length (MDL) trees from concatenated restored mitochondrial proteins (42 taxa, 21,072 sites). It resolved all 39/39 binary splits in 0.348 s. Nuclear <code>MRP</code> proteins (37 taxa, 15,348 sites) resolved 34/34 splits in 0.238 s. Mitochondrial rRNAs (<code>--no-coding</code>, 24 taxa, 14,121 sites) resolved 21/21 splits in 0.041 s. A 78-sequence <code>T3ef</code> paralog tree (8,699 aligned codons) resolved 74 of 75 splits in 0.571 s. Binary presence of at least three <code>T3ef</code> genes tracks broken mitogenomes (12/17 vs 4/30, Fisher exact <code>p = 2.16e-4</code>).
+        </p>
+        <p>
+            However, Felsenstein Phylogenetic Independent Contrasts (PIC) uncover a sharp isoform artifact. Unfiltered unitig maxima assign <em>P. citri</em> 176 RNA-seq isoforms instead of 33 genomic genes. That single outlier drives an artificial correlation (<code>r = 0.6558</code>, <code>p = 0.00397</code> inside <code>T3ef+</code>). Replacing isoform hits with true genomic counts collapses the mitochondrial-tree PIC completely. Overall 42-taxon correlation drops to <code>r = 0.0585</code> (<code>p = 0.711</code>). Within the 13-taxon <code>T3ef+</code> clade, contrast correlation hits zero (<code>r = -0.0024</code>, <code>p = 0.994</code>). On the nuclear <code>MRP</code> tree, <code>T3ef</code> copy count keeps a weak positive slope (<code>r = 0.3706</code>, <code>p = 0.0183</code> overall; <code>r = 0.4806</code>, <code>p = 0.0338</code> inside <code>T3ef+</code>). That signal remains far weaker than unadjusted 0.93&ndash;0.95 claims.
+        </p>
+        <p>
+            Biophysical profiling of the N-terminal 60 residues supports mitochondrial import potential for <code>T3ef</code>. Twenty-five of 33 <em>P. citri</em> <code>T3ef</code> proteins (75.8%) pass canonical amphipathic targeting gates. They require net charge &ge; +3, hydrophobic moment &mu;<sub>H</sub> &ge; 0.45, and acidic content &le; 10%. Passing <code>T3ef</code> peptides average +4.91 charge and 5.51% D+E. These values closely match <em>P. citri</em> mitoribosomal proteins (23/31 = 74.2%, +5.00 net charge). They contrast sharply with cytosolic ribosomal proteins (0/22 = 0.0%, -2.73 net charge, 16.14% D+E).
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="520" fill="#F8FAFC" rx="10"/>
+<text x="24" y="34" font-size="17" font-weight="700" fill="#0F172A">Figure 2. BUSHWHACKER Phylogenies, PIC Non-Independence &amp; T3ef MTS Biophysics</text>
+<text x="24" y="54" font-size="11.8" fill="#475569">T3ef copy scaling collapses on mt-tree PIC (r=-0.002) once RNA-seq isoform inflation is removed; N-terminal MTS mimics mitoribosomes</text>
+
+<rect x="24" y="70" width="468" height="426" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="94" font-size="13" font-weight="700" fill="#0F172A">A. Felsenstein PIC Audit (T3ef Copies vs. Mt Breaks)</text>
+<text x="42" y="112" font-size="10.2" fill="#475569">BUSHWHACKER mt_protein (42 taxa, 39/39 splits) &amp; mrp_protein (37 taxa)</text>
+
+<rect x="42" y="128" width="432" height="78" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+<text x="56" y="148" font-size="10.6" font-weight="700" fill="#991B1B">Artifact: Unfiltered Max Count (P. citri RNA-seq = 176)</text>
+<text x="56" y="168" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" fill="#1E293B">All 42 taxa PIC: r = 0.6435 (p = 1.06e-7)</text>
+<text x="56" y="187" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" fill="#991B1B">T3ef+ clade (13): r = 0.6558 (p = 0.00397) [single-point leverage]</text>
+
+<rect x="42" y="218" width="432" height="92" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+<text x="56" y="238" font-size="10.6" font-weight="700" fill="#92400E">Clean Genomic T3ef (P. citri = 33) on mt_protein Tree</text>
+<text x="56" y="258" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" fill="#1E293B">All 42 taxa (41 contrasts): r_PIC = 0.0585 (p = 0.7108)</text>
+<text x="56" y="277" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" fill="#1E293B">Complete mt (&#8805;10 genes, 36): r_PIC = 0.2620 (p = 0.1135)</text>
+<text x="56" y="296" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" font-weight="700" fill="#92400E">T3ef+ clade only (12 contrasts): r_PIC = -0.0024 (p = 0.9936)</text>
+
+<rect x="42" y="322" width="432" height="82" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+<text x="56" y="342" font-size="10.6" font-weight="700" fill="#1E3A8A">Nuclear MRP Species Tree PIC (37 taxa, 36 contrasts)</text>
+<text x="56" y="362" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" fill="#1E293B">All 37 taxa (breaks): r_PIC = 0.3706 (t = 2.360, p = 0.0183)</text>
+<text x="56" y="381" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" font-weight="700" fill="#1E40AF">T3ef+ clade (16 contrasts): r_PIC = 0.4806 (p = 0.0338)</text>
+
+<rect x="42" y="416" width="432" height="64" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+<text x="56" y="436" font-size="10.4" font-weight="700" fill="#0F766E">Binary Clade Segregation &amp; mt-rRNA Tree</text>
+<text x="56" y="455" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#1E293B">T3ef&#8805;3 vs T3ef=0: 12/17 vs 4/30 broken (Fisher p = 2.16e-4)</text>
+<text x="56" y="471" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.2" fill="#475569">mt-rRNA (--no-coding, 24 taxa, 14.1 kb): 21/21 splits in 0.041 s</text>
+
+<rect x="508" y="70" width="448" height="426" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="526" y="94" font-size="13" font-weight="700" fill="#0F172A">B. N-Terminal 60-aa MTS Biophysics (GCF_950023065.1)</text>
+<text x="526" y="112" font-size="10.2" fill="#475569">Pass gate: net charge &#8805; +3, muH &#8805; 0.45, acidic (D+E) &#8804; 10%</text>
+
+<text x="536" y="148" font-size="10.5" font-weight="700" fill="#0F766E">T3ef Family (n=33) &#8212; 75.8% MTS+</text>
+<rect x="536" y="156" width="242.6" height="28" rx="4" fill="#0F766E"/>
+<text x="546" y="175" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" font-weight="700" fill="#FFFFFF">25/33 pass | netQ=+4.91 | muH=1.28</text>
+
+<text x="536" y="212" font-size="10.5" font-weight="700" fill="#1E40AF">Mitoribosomal MRPs (n=31) &#8212; 74.2% MTS+</text>
+<rect x="536" y="220" width="237.4" height="28" rx="4" fill="#1E40AF"/>
+<text x="546" y="239" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" font-weight="700" fill="#FFFFFF">23/31 pass | netQ=+5.0 | muH=1.403</text>
+
+<text x="536" y="276" font-size="10.5" font-weight="700" fill="#D97706">TIM23 / TOMM Import (n=14) &#8212; 50.0% MTS+</text>
+<rect x="536" y="284" width="160" height="28" rx="4" fill="#D97706"/>
+<text x="546" y="303" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" font-weight="700" fill="#FFFFFF">7/14 pass | netQ=+2.29</text>
+
+<text x="536" y="340" font-size="10.5" font-weight="700" fill="#DC2626">Cytosolic RPs (n=22) &#8212; 0.0% MTS+</text>
+<rect x="536" y="348" width="8" height="28" rx="2" fill="#DC2626"/>
+<text x="554" y="367" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.8" font-weight="700" fill="#991B1B">0/22 pass | netQ=-2.73 | D+E=16.1%</text>
+
+<rect x="526" y="400" width="412" height="80" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="540" y="422" font-size="10.4" font-weight="700" fill="#0F172A">T3ef Evolutionary Inference:</text>
+<text x="540" y="440" font-size="9.6" fill="#334155">&#8226; N-terminal net charge (+4.91) &amp; low D+E (5.5%) match MRPs (+5.00).</text>
+<text x="540" y="457" font-size="9.6" fill="#334155">&#8226; BUSHWHACKER T3ef tree (78 seqs, 74/75 splits, 0.57s) shows</text>
+<text x="540" y="472" font-size="9.6" fill="#334155">  massive lineage-specific tandem duplication (25/33 on chr NC_088678.1).</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Phylogenetic independent contrasts and N-terminal mitochondrial targeting biophysics.</strong> Panel A isolates the <code>P. citri</code> isoform leverage artifact. It compares clean mitochondrial vs nuclear <code>MRP</code> PIC slopes. Panel B benchmarks <code>T3ef</code> 60-aa targeting signals against endogenous mitoribosomal and cytosolic controls.
+            </figcaption>
+        </figure>
+
+        <h2>3. Module 3: <code>HyPhy 3</code> Wave-2 Selection &amp; <code>code-scan</code> Audits</h2>
+        <p>
+            Wave-2 <code>HyPhy 3</code> tested 13 restored mitochondrial alignments and 7 nuclear alignments. Every run used <code>--code Invertebrate-mtDNA</code> and optimized branch lengths. Restored regions downstream of frameshifts show zero evidence of <code>NUMT</code> pseudogene decay. Downstream <code>COX1</code> (231 codons after <code>A7</code>) evolves under intense purifying constraint (<code>WALRUS</code> &omega; = 0.0745). <code>FEL</code> finds 197 purifying vs 0 diversifying sites, with no relaxation (<code>RELAX K = 0.891</code>, <code>p = 0.185</code>). Full <code>COX1</code> even shows intensified selection in <code>T3ef+</code> mealybugs (<code>K = 1.490</code>, <code>p = 6.27e-5</code>). Downstream <code>ND1</code> (&omega; = 0.0636, 43/0 <code>FEL</code>) and downstream <code>ND4</code> (&omega; = 0.1385, 60/0 <code>FEL</code>) confirm strong conservation.
+        </p>
+        <p>
+            Branch-heterogeneous <code>code-scan</code> rejects genetic-code reassignment across all 13 mitochondrial alignments (<code>p = 1.0</code>). Nuclear mitoribosomal subunits show lineage-specific rate shifts in <code>T3ef+</code> mealybugs. Both <code>mRpL37</code> (<code>RELAX K = 0.605</code>, <code>p = 0.00112</code>) and <code>mRpL45</code> (<code>K = 0.808</code>, <code>p = 0.0482</code>) relax slightly. Meanwhile, <code>mRpS35</code> shows episodic diversification (<code>BUSTED p = 0.00966</code>). Within the <code>T3ef</code> family (536 aligned codons), <em>P. citri</em> paralogs experience strong relaxation (<code>RELAX K = 0.2836</code>, <code>p = 4.65e-8</code>; <code>WALRUS &omega; = 0.4946</code>). <code>PRIME</code> couples a conserved hydrophobic/volume scaffold (31 conserved sites) with 15 diversifying and 5 <code>BetaSheet</code>-switching positions.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 480" width="980" height="480" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="480" fill="#F8FAFC" rx="10"/>
+<text x="24" y="34" font-size="17" font-weight="700" fill="#0F172A">Figure 3. HyPhy 3 Wave-2 Selection: Downstream mtDNA Conservation vs. T3ef Diversification</text>
+<text x="24" y="54" font-size="11.8" fill="#475569">Restored ORFs downstream of frame breaks maintain intense purifying selection (omega 0.06-0.14); code-scan rejects reassignment (p=1.0)</text>
+
+<rect x="24" y="70" width="600" height="386" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="94" font-size="13" font-weight="700" fill="#0F172A">A. WALRUS Mean Omega, RELAX K (T3ef+ FG vs. BG) &amp; FEL Sites</text>
+<line x1="188" y1="120" x2="188" y2="440" stroke="#94A3B8" stroke-width="1"/>
+<text x="178" y="148" text-anchor="end" font-size="10.2" font-weight="700" fill="#1E293B">COX1_ds (post-A7)</text><rect x="188" y="132" width="21.6" height="24" rx="4" fill="#0F766E" opacity="0.9"/><text x="217.6" y="148" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#0F172A">w=0.0745 | K=0.89 (p=0.185) | FEL 197-/0+</text><text x="178" y="192" text-anchor="end" font-size="10.2" font-weight="700" fill="#1E293B">ND1_ds (post-brk)</text><rect x="188" y="176" width="18.4" height="24" rx="4" fill="#0F766E" opacity="0.9"/><text x="214.4" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#0F172A">w=0.0636 | K=0.83 (p=0.385) | FEL 43-/0+</text><text x="178" y="236" text-anchor="end" font-size="10.2" font-weight="700" fill="#1E293B">ND4_ds (post-brk)</text><rect x="188" y="220" width="40.2" height="24" rx="4" fill="#0F766E" opacity="0.9"/><text x="236.2" y="236" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#0F172A">w=0.1385 | K=1.39 (p=0.149) | FEL 60-/0+</text><text x="178" y="280" text-anchor="end" font-size="10.2" font-weight="700" fill="#1E293B">COX1 (full)</text><rect x="188" y="264" width="16.8" height="24" rx="4" fill="#1E40AF" opacity="0.9"/><text x="212.8" y="280" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#0F172A">w=0.0579 | K=1.49 (p=6.27e-05) | FEL 393-/3+</text><text x="178" y="324" text-anchor="end" font-size="10.2" font-weight="700" fill="#1E293B">ND5 (full)</text><rect x="188" y="308" width="31.0" height="24" rx="4" fill="#1E40AF" opacity="0.9"/><text x="227.0" y="324" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#0F172A">w=0.1070 | K=0.94 (p=0.411) | FEL 117-/0+</text><text x="178" y="368" text-anchor="end" font-size="10.2" font-weight="700" fill="#1E293B">CYTB (intact ctrl)</text><rect x="188" y="352" width="45.2" height="24" rx="4" fill="#64748B" opacity="0.9"/><text x="241.2" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#0F172A">w=0.1559 | K=0.89 (p=0.0656) | FEL 30-/0+</text><text x="178" y="412" text-anchor="end" font-size="10.2" font-weight="700" fill="#1E293B">T3ef paralogs (68)</text><rect x="188" y="396" width="143.4" height="24" rx="4" fill="#D97706" opacity="0.9"/><text x="339.4" y="412" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#0F172A">w=0.4946 | K=0.28 (p=4.65e-08) | FEL 245-/15+</text>
+
+<rect x="640" y="70" width="316" height="386" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="658" y="94" font-size="13" font-weight="700" fill="#0F172A">B. Code-Scan, MRP &amp; PRIME</text>
+
+<rect x="658" y="114" width="280" height="76" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+<text x="672" y="135" font-size="10.5" font-weight="700" fill="#0F766E">code-scan (13/13 mtDNA PCGs)</text>
+<text x="672" y="155" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.6" fill="#0F172A">Invertebrate-mtDNA FG vs BG</text>
+<text x="672" y="174" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.6" font-weight="700" fill="#0F766E">m3_vs_m1 p = 1.0 (0 reassignments)</text>
+
+<rect x="658" y="204" width="280" height="114" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.3"/>
+<text x="672" y="224" font-size="10.5" font-weight="700" fill="#1E3A8A">Mitoribosomal Subunits (RELAX)</text>
+<text x="672" y="244" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.4" fill="#991B1B">mRpL37: K=0.605, p=0.00112 (relax)</text>
+<text x="672" y="262" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.4" fill="#991B1B">mRpL45: K=0.808, p=0.04815 (relax)</text>
+<text x="672" y="280" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.4" fill="#1E293B">mRpS35: BUSTED p=0.00966 (K=1.01)</text>
+<text x="672" y="298" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.4" fill="#1E293B">mRpS30 / mRpL39: K=1.09 / 0.90 (ns)</text>
+
+<rect x="658" y="332" width="280" height="106" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3"/>
+<text x="672" y="352" font-size="10.5" font-weight="700" fill="#92400E">T3ef PRIME Property Architecture</text>
+<text x="672" y="372" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.4" fill="#0F172A">31 conserved (Vol=12, Hydro=9)</text>
+<text x="672" y="390" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.4" fill="#0F172A">10 changing (BetaSheet=5, Vol=2)</text>
+<text x="672" y="408" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.3" font-weight="700" fill="#92400E">RELAX K=0.284 (p=4.65e-8) in P. citri</text>
+<text x="672" y="425" font-size="9.0" fill="#475569">Conserved scaffold + plastic repeat surface</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | <code>HyPhy 3</code> Wave-2 evolutionary selection across restored mtDNA, <code>MRP</code>s, and <code>T3ef</code> paralogs.</strong> Panel A contrasts low mean &omega; downstream of breaks against rapid <code>T3ef</code> paralog evolution. Panel B summarizes <code>code-scan</code> exclusions, <code>MRP</code> relaxation, and <code>PRIME</code> property constraints.
+            </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Alignment</th>
+                        <th><code>WALRUS</code> &omega;</th>
+                        <th><code>BUSTED</code> p</th>
+                        <th><code>RELAX</code> K (p)</th>
+                        <th><code>FEL</code> (- / +)</th>
+                        <th><code>PRIME</code> (ch / co)</th>
+                        <th><code>code-scan</code> p</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>COX1</code> (full restored)</td><td><code>0.0579</code></td><td><code>0.0066</code></td><td><code>1.490</code> (p=6.272e-05)</td><td>393 / 3</td><td>5 ch / 7 co</td><td><code>1.0</code></td></tr><tr><td><code>COX1</code> downstream of A7</td><td><code>0.0745</code></td><td><code>0.0122</code></td><td><code>0.891</code> (p=0.1848)</td><td>197 / 0</td><td>6 ch / 15 co</td><td><code>1.0</code></td></tr><tr><td><code>ND1</code> (full restored)</td><td><code>0.1719</code></td><td><code>0.0777</code></td><td><code>0.600</code> (p=0.1135)</td><td>80 / 2</td><td>0 ch / 2 co</td><td><code>1.0</code></td></tr><tr><td><code>ND1</code> downstream</td><td><code>0.0636</code></td><td><code>0.2827</code></td><td><code>0.832</code> (p=0.3852)</td><td>43 / 0</td><td>0 ch / 0 co</td><td><code>1.0</code></td></tr><tr><td><code>ND4</code> (full restored)</td><td><code>0.1533</code></td><td><code>0.1955</code></td><td><code>1.842</code> (p=0.0517)</td><td>67 / 2</td><td>1 ch / 1 co</td><td><code>1.0</code></td></tr><tr><td><code>ND4</code> downstream</td><td><code>0.1385</code></td><td><code>0.3726</code></td><td><code>1.393</code> (p=0.1494)</td><td>60 / 0</td><td>1 ch / 0 co</td><td><code>1.0</code></td></tr><tr><td><code>ND5</code> (full restored)</td><td><code>0.1070</code></td><td><code>0.0074</code></td><td><code>0.939</code> (p=0.4106)</td><td>117 / 0</td><td>0 ch / 0 co</td><td><code>1.0</code></td></tr><tr><td><code>CYTB</code> (intact ctrl)</td><td><code>0.1559</code></td><td><code>8.303e-06</code></td><td><code>0.891</code> (p=0.0656)</td><td>30 / 0</td><td>8 ch / 25 co</td><td><code>1.0</code></td></tr><tr><td><code>COX2</code> (intact ctrl)</td><td><code>0.5302</code></td><td><code>0.0087</code></td><td><code>1.054</code> (p=0.6450)</td><td>161 / 0</td><td>2 ch / 11 co</td><td><code>1.0</code></td></tr><tr><td><code>mRpL37</code> (nuclear MRP)</td><td><code>n/a</code></td><td><code>0.2693</code></td><td><code>0.605</code> (p=0.0011)</td><td>106 / 1</td><td>0 ch / 0 co</td><td><code>1.0</code></td></tr><tr><td><code>mRpL45</code> (nuclear MRP)</td><td><code>n/a</code></td><td><code>0.4067</code></td><td><code>0.808</code> (p=0.0482)</td><td>104 / 0</td><td>0 ch / 0 co</td><td><code>1.0</code></td></tr><tr><td><code>mRpS35</code> (nuclear MRP)</td><td><code>n/a</code></td><td><code>0.0097</code></td><td><code>1.007</code> (p=0.9529)</td><td>91 / 1</td><td>1 ch / 3 co</td><td><code>1.0</code></td></tr><tr><td><code>T3ef</code> family (68 seqs)</td><td><code>0.4946</code></td><td><code>0.0521</code></td><td><code>0.284</code> (p=4.655e-08)</td><td>245 / 15</td><td>10 ch / 31 co</td><td><code>1.0</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>4. Module 4: <code>Focaloop v0.5.4</code>, Iso-Seq Slippage &amp; <code>riboloop</code> Audit</h2>
+        <p>
+            Exact anchor scanning across 2,341,199 PacBio Iso-Seq reads (<code>SRR36195839</code>&ndash;<code>SRR36195842</code>) separates short and long homopolymers cleanly. Across 6 broken mtDNA tracts up to 9 nt (2,515 reads), 92.05% preserve the genomic frameshift. Specific loci match this pattern: <code>COX1 A7</code> is 92.99% unedited, <code>ND4 A7</code> is 95.83%, and <code>ND5 A8</code> is 96.85%. Unbroken mtDNA controls stay at 94.76% reference length (8,057 reads). Nuclear controls match at 95.23% (2,325 reads). Conversely, the 14-nt <code>ND5 A14</code> break (249 reads) shifts reading frame in 53.82% of transcripts (119 <code>A13</code> vs 115 <code>A14</code>). Across 24 <em>P. citri &times; P. ficus</em> hybrid Logan unitigs (<code>ERR4352826</code>&ndash;<code>ERR4352849</code>), <code>COX1 A7</code> stays 84.9% unedited (405/477), whereas <code>ND5 T14</code> shifts in 83.6% (56/67). Long tracts exploit polymerase slippage, leaving shorter breaks dependent on translational recoding.
+        </p>
+        <p>
+            <code>Focaloop v0.5.4 expressionloop</code> streamed 12 <em>P. citri</em> tissue RNA-seq Logan runs against 341 curated genes. It compressed 35.17 GB of raw FASTQ equivalent down to 991.33 MB (35.5&times; reduction). The resulting <code>c256.focaloop.tar.zst</code> archive (266 KB) answered follow-up bacteriome vs gut contrasts at <code>new_bytes = 0</code>. Thirty-two <code>T3ef</code> genes are expressed at more than twice control levels (median <code>baseMean = 426.4</code> vs <code>203.2</code>). Expression is ubiquitous body-wide rather than bacteriome-restricted (bacteriome vs body median <code>log2FC = -0.14</code>). Separately, <code>riboloop.py</code> scanned 2 million reads from public <em>P. longispinus</em> Ribo-seq (<code>SRR37991598</code>, <code>SRR37991599</code>). It finds 10 diverse <code>T3ef</code> reads (entropy 3.12 bits). However, modal R2 read lengths sit at 150&ndash;151 nt with two-color poly(G) tails and zero clean mitoribosome footprints.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 480" width="980" height="480" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="480" fill="#F8FAFC" rx="10"/>
+<text x="24" y="34" font-size="17" font-weight="700" fill="#0F172A">Figure 4. PacBio Iso-Seq Homopolymer Retention, Focaloop Tissue Stream &amp; riboloop Audit</text>
+<text x="24" y="54" font-size="11.8" fill="#475569">2.34M P. citri Iso-Seq reads retain 92.05% unedited frames at &#8804;9-nt breaks vs. 53.82% slippage at ND5 A14; 32 T3ef genes expressed body-wide</text>
+
+<rect x="24" y="70" width="540" height="386" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="94" font-size="13" font-weight="700" fill="#0F172A">A. Unedited vs. Frame-Shifted Share in Mature Iso-Seq mRNAs</text>
+
+<text x="44" y="130" font-size="10.4" font-weight="700" fill="#0F766E">Broken mtDNA &#8804;9 nt (6 loci, n=2,515)</text>
+<rect x="44" y="138" width="423.4" height="28" rx="4" fill="#0F766E"/>
+<rect x="467.4" y="138" width="36.6" height="28" rx="4" fill="#F59E0B"/>
+<text x="54" y="156" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.0" font-weight="700" fill="#FFFFFF">92.05% unedited | 7.95% shifted (COX1 A7: 92.99%)</text>
+
+<text x="44" y="194" font-size="10.4" font-weight="700" fill="#991B1B">Long Break ND5 A14 (1 locus, n=249)</text>
+<rect x="44" y="202" width="212.4" height="28" rx="4" fill="#0F766E"/>
+<rect x="256.4" y="202" width="247.6" height="28" rx="4" fill="#DC2626"/>
+<text x="54" y="220" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.6" font-weight="700" fill="#FFFFFF">46.18% A14</text>
+<text x="266.4" y="220" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">53.82% shifted (A13=119, A14=115)</text>
+
+<text x="44" y="258" font-size="10.4" font-weight="700" fill="#1E40AF">Unbroken mtDNA Controls (15 loci, n=8,057)</text>
+<rect x="44" y="266" width="435.9" height="28" rx="4" fill="#1E40AF"/>
+<text x="54" y="284" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.0" font-weight="700" fill="#FFFFFF">94.76% reference frame | 5.24% polymerase/seq jitter</text>
+
+<text x="44" y="322" font-size="10.4" font-weight="700" fill="#475569">Nuclear mRNA Controls (12 loci, n=2,325)</text>
+<rect x="44" y="330" width="438.1" height="28" rx="4" fill="#475569"/>
+<text x="54" y="348" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.0" font-weight="700" fill="#FFFFFF">95.23% reference frame | 4.77% baseline jitter</text>
+
+<rect x="44" y="378" width="500" height="62" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+<text x="58" y="398" font-size="10.0" font-weight="700" fill="#1E3A8A">24 P. citri x P. ficus Hybrid Unitigs (ERR4352826..49)</text>
+<text x="58" y="416" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.3" fill="#1E293B">COX1 A7: 405/477 (84.9%) unedited | ND5 T14: 56/67 (83.6%) shifted</text>
+<text x="58" y="432" font-size="9.0" fill="#475569">Confirms length-dependent slippage (&#8805;12 nt) vs ribosome recoding (&#8804;9 nt)</text>
+
+<rect x="580" y="70" width="376" height="386" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="598" y="94" font-size="13" font-weight="700" fill="#0F172A">B. Focaloop &amp; riboloop Audit</text>
+
+<rect x="598" y="114" width="340" height="114" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+<text x="612" y="135" font-size="10.4" font-weight="700" fill="#0F766E">c256.focaloop.tar.zst (266 KB)</text>
+<text x="612" y="154" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.2" fill="#0F172A">12/12 tissue RNA-seq Logan streamed</text>
+<text x="612" y="171" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.2" fill="#1E40AF">991.3 MB vs 35.17 GB (35.5x reduction)</text>
+<text x="612" y="188" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.2" fill="#0F172A">query (bact vs gut): new_bytes=0</text>
+<text x="612" y="205" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.2" fill="#334155">T3ef (n=32): med_baseMean=426.4 (2.1x CTRL)</text>
+<text x="612" y="220" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.0" fill="#475569">Bact vs Body med LFC = -0.14 (ubiquitous)</text>
+
+<rect x="598" y="242" width="340" height="112" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3"/>
+<text x="612" y="262" font-size="10.4" font-weight="700" fill="#92400E">riboloop.py on P. longispinus Ribo-seq</text>
+<text x="612" y="281" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.1" fill="#0F172A">SRR37991598/99 (1M+1M R2 sense reads):</text>
+<text x="612" y="298" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.1" fill="#991B1B">Modal length 150-151 nt (not 28-32 nt)</text>
+<text x="612" y="315" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.1" fill="#0F172A">SRR37991598: 10 T3ef hits (H=3.12 bits)</text>
+<text x="612" y="332" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.1" font-weight="700" fill="#991B1B">0 clean mitochondrial footprints in both runs</text>
+<text x="612" y="346" font-size="8.9" fill="#475569">16/300k R1 mt hits carry two-color poly(G) tails</text>
+
+<rect x="598" y="368" width="340" height="70" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+<text x="612" y="388" font-size="10.2" font-weight="700" fill="#991B1B">Warren et al. (2026) MS/MS Gap</text>
+<text x="612" y="406" font-size="9.2" fill="#1E293B">Impure mito fraction: 32/33 T3ef peptides</text>
+<text x="612" y="423" font-size="9.2" fill="#475569">2x cytosolic RP spectra; lacks CLIP/import proof</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Mature Iso-Seq homopolymer distributions, <code>Focaloop v0.5.4</code> expression, and <code>riboloop.py</code> QC.</strong> Panel A reveals a sharp transition between unedited short breaks (&le;9 nt) and slippage-prone <code>ND5 A14</code>. Panel B documents 35.5&times; Logan compression, body-wide <code>T3ef</code> expression, and absent 28&ndash;32 nt mitoribo footprints.
+            </figcaption>
+        </figure>
+
+        <h2>5. U.S. Wet-Lab Triage Budget &amp; EvoMeter Rubric</h2>
+        <p>
+            A naive multi-species campaign spans 4 quarantined scale colonies, 8 de novo genomes, 33 individual knockdowns, and untargeted proteomics. That broad effort costs <strong>$94,600</strong> over 16&ndash;24 months. Comparative genomics already settles the break coordinates, purifying selection, and tissue expression. A targeted three-gate U.S. bench protocol resolves causality for <strong>$13,950</strong> (<strong>85.3% direct savings</strong>, 6&ndash;8 weeks).
+        </p>
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Experimental Step / Gate</th>
+                        <th>Naive Path (16&ndash;24 mo)</th>
+                        <th>Focused Triage (6&ndash;8 wk)</th>
+                        <th>Mechanistic Question Resolved</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Colony rearing &amp; 8&times; de novo genomes.</td><td><code>$58,000</code></td><td><code>$0</code> (eliminated)</td><td>Resolved across 49 Coccoidea &amp; 25 mitogenomes.</td></tr>
+                    <tr><td>Gate 1: Purified mitoribosome 28&ndash;34 nt Ribo-seq.</td><td>&mdash;</td><td><strong><code>$5,400</code></strong> (3 wk)</td><td>Tests ribosome pausing &amp; +2/-1 shifting at <code>COX1 A7</code> vs <code>ND5 A14</code>.</td></tr>
+                    <tr><td>Gate 2: <code>SKWD</code>-epitope Co-IP &amp; matrix eCLIP-seq.</td><td><code>$14,800</code> (untargeted MS)</td><td><strong><code>$4,850</code></strong> (3 wk)</td><td>Proves proteinase-K matrix import &amp; break-downstream mRNA binding.</td></tr>
+                    <tr><td>Gate 3: Pooled 3-subfamily dsRNA + <code>COX1/ND4</code> PRM-MS.</td><td><code>$21,800</code> (33 individual)</td><td><strong><code>$3,700</code></strong> (2 wk)</td><td>Tests causal drop in ORF2/ORF1 peptide ratio after <code>T3ef</code> depletion.</td></tr>
+                    <tr><td><strong>Total Direct Cost</strong></td><td><strong><code>$94,600</code></strong></td><td><strong><code>$13,950</code></strong></td><td><strong><code>$80,650</code> saved (85.3% reduction).</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#F8FAFC">
+<rect width="980" height="460" fill="#F8FAFC" rx="10"/>
+<text x="24" y="34" font-size="17" font-weight="700" fill="#0F172A">Figure 5. U.S. Academic/CRO Wet-Lab Triage Budget ($94.6k -&gt; $13.95k) &amp; EvoMeter (79%)</text>
+<text x="24" y="54" font-size="11.8" fill="#475569">Targeted mitoribo-seq, SKWD-epitope Co-IP/eCLIP, and 3-subfamily pooled dsRNA cut direct costs by 85.3%</text>
+
+<rect x="24" y="70" width="470" height="366" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="42" y="96" font-size="13" font-weight="700" fill="#0F172A">A. Direct-Cost Comparison (USD, 2026 U.S. Core Rates)</text>
+
+<text x="42" y="130" font-size="11.2" font-weight="700" fill="#B91C1C">Naive Multi-Species Path &#8212; $94,600 (16&#8211;24 months)</text>
+<rect x="42" y="140" width="144" height="36" fill="#DC2626"/>
+<rect x="186" y="140" width="114" height="36" fill="#EF4444"/>
+<rect x="300" y="140" width="97" height="36" fill="#F87171"/>
+<rect x="397" y="140" width="66" height="36" fill="#FCA5A5"/>
+<text x="114" y="162" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">Rearing $32.4k</text>
+<text x="243" y="162" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">Seq $25.6k</text>
+<text x="348" y="162" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">33x RNAi $21.8k</text>
+<text x="430" y="162" text-anchor="middle" font-size="8.8" font-weight="700" fill="#7F1D1D">MS $14.8k</text>
+
+<text x="42" y="210" font-size="11.2" font-weight="700" fill="#0F766E">Focused 3-Gate Triage &#8212; $13,950 (6&#8211;8 weeks)</text>
+<rect x="42" y="220" width="24" height="36" fill="#0F766E"/>
+<rect x="66" y="220" width="22" height="36" fill="#14B8A6"/>
+<rect x="88" y="220" width="16" height="36" fill="#5EEAD4"/>
+<text x="116" y="242" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.8" font-weight="700" fill="#0F766E">$13,950 (85.3% saved)</text>
+
+<rect x="42" y="280" width="434" height="136" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+<text x="58" y="304" font-size="12" font-weight="700" fill="#065F46">Net Direct Savings: $80,650 (85.3% Reduction)</text>
+<text x="58" y="328" font-size="10.2" fill="#1E293B">&#8226; Eliminates 8 redundant species assemblies &amp; rearing ($58,000)</text>
+<text x="66" y="344" font-size="10.2" fill="#1E293B">already resolved across 49 Coccoidea &amp; 25 mitogenomes.</text>
+<text x="58" y="366" font-size="10.2" fill="#1E293B">&#8226; Replaces 33 individual T3ef knockdowns ($21,800) with 3 pooled</text>
+<text x="66" y="382" font-size="10.2" fill="#1E293B">subfamily dsRNA pools + targeted COX1/ND4 ORF2 PRM-MS.</text>
+<text x="58" y="403" font-size="10.0" font-weight="700" fill="#0F766E">&#8226; Compresses validation from 16&#8211;24 months down to 6&#8211;8 weeks.</text>
+
+<rect x="510" y="70" width="446" height="366" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="528" y="96" font-size="13" font-weight="700" fill="#0F172A">B. Three-Gate Bench Protocol &amp; EvoMeter (79%)</text>
+
+<rect x="528" y="112" width="410" height="72" rx="5" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.3"/>
+<text x="542" y="132" font-size="10.4" font-weight="700" fill="#0F766E">Gate 1: Purified Mitoribosome 28-34 nt Ribo-seq ($5,400 | 3 wk)</text>
+<text x="542" y="150" font-size="9.4" fill="#334155">RNase I footprints on sucrose-cushion P. citri mitochondria</text>
+<text x="542" y="167" font-size="9.2" font-weight="700" fill="#B45309">Measures ribosome pausing &amp; +2/-1 shift at COX1 A7 vs ND5 A14</text>
+
+<rect x="528" y="194" width="410" height="72" rx="5" fill="#F8FAFC" stroke="#1E40AF" stroke-width="1.3"/>
+<text x="542" y="214" font-size="10.4" font-weight="700" fill="#1E40AF">Gate 2: SKWD-Epitope Co-IP &amp; Matrix eCLIP-seq ($4,850 | 3 wk)</text>
+<text x="542" y="232" font-size="9.4" fill="#334155">Proteinase-K matrix import protection + UV-crosslinked mt-mRNA</text>
+<text x="542" y="249" font-size="9.2" font-weight="700" fill="#1E40AF">Tests direct T3ef mitochondrial import &amp; break-downstream binding</text>
+
+<rect x="528" y="276" width="410" height="72" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.3"/>
+<text x="542" y="296" font-size="10.4" font-weight="700" fill="#0F172A">Gate 3: Pooled 3-Subfamily T3ef dsRNA + PRM-MS ($3,700 | 2 wk)</text>
+<text x="542" y="314" font-size="9.4" fill="#334155">Targeted PRM ratio of COX1 ORF2 (WKKILNSS...) vs ORF1 peptides</text>
+<text x="542" y="331" font-size="9.2" font-weight="700" fill="#0F766E">Proves causal requirement of T3ef for downstream translation</text>
+
+<rect x="528" y="360" width="410" height="60" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+<text x="542" y="381" font-size="10.4" font-weight="700" fill="#92400E">EvoMeter Rubric Score: 79% &#9733; MIXED / SPLIT</text>
+<text x="542" y="403" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.2" font-weight="700" fill="#0F172A">H=3/5  |  I=4/5  |  N=5/5  |  T=5/5  |  D=5/5</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | U.S. bench triage budget ($94.6k &rarr; $13.95k) and weighted EvoMeter scorecard (79%).</strong> Panel A compares direct core-facility costs against the three-gate assay. Panel B summarizes the 79% Mixed/Split rubric (H=3, I=4, N=5, T=5, D=5).
+            </figcaption>
+        </figure>
+
+        <div class="evometer-grid">
+            <div class="evo-cell"><div class="evo-letter">H</div><div class="evo-score">3 / 5</div><div class="sub-note">Breaks/MTS hold; PIC/ribo open</div></div>
+            <div class="evo-cell"><div class="evo-letter">I</div><div class="evo-score">4 / 5</div><div class="sub-note">49 genomes + 2.34M Iso-Seq</div></div>
+            <div class="evo-cell"><div class="evo-letter">N</div><div class="evo-score">5 / 5</div><div class="sub-note">Trans-genome T3ef recoding</div></div>
+            <div class="evo-cell"><div class="evo-letter">T</div><div class="evo-score">5 / 5</div><div class="sub-note">3-Gate $13,950 bench assay</div></div>
+            <div class="evo-cell"><div class="evo-letter">D</div><div class="evo-score">5 / 5</div><div class="sub-note">Caught 176-isoform PIC &amp; NUMTs</div></div>
+        </div>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">Open Questions &amp; Engineering Gaps Surfaced.</div>
+            <p style="margin-bottom: 0.6rem; font-size: 0.94rem;">
+                Direct physical proof that <code>T3ef</code> enters the mitochondrial matrix and promotes ribosome shifting remains open. Gate 1 mitoribo-seq and Gate 2 <code>SKWD</code>-eCLIP settle whether <code>T3ef</code> drives frameshifting directly or acts as a general stabilizer.
+            </p>
+            <p style="margin-bottom: 0; font-size: 0.9rem; color: #78350f;">
+                <strong>Engineering gaps surfaced.</strong> First, naive unitig hits inflate <em>P. citri</em> <code>T3ef</code> from 33 genomic loci to 176 RNA-seq isoforms, creating false PIC leverage. Second, windowed codon search flags 6&ndash;86 false breaks in divergent <code>T3ef-</code> scales unless gated by intact native ORFs. Third, <code>Focaloop v0.5.4</code> <code>bait</code> enforces FASTQ headers and rejects FASTA unitigs. Fourth, public <em>P. longispinus</em> Ribo-seq (<code>PRJNA1450310</code>) carries 150&ndash;151 nt fragments with poly(G) tails and zero mitoribo footprints. Fifth, DToL <code>OX465514.1</code> is an uncollapsed 30.9-kb twofold concatamer of 14.9-kb <code>PZ166947.1</code>.
+            </p>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="2026-12-20-cloned-ant-maternal-mrna-retrocopy-conjecture-305.html" class="link-pill">#305 Cloned Ant VLDLR</a>
+            <a href="2026-12-21-primate-line1-egg-pirna-inserts-conjecture-300.html" class="link-pill">#300 Egg piRNA LINE-1</a>
+            <a href="2026-12-20-myxobacteria-uua-stop-conjecture-302.html" class="link-pill">#302 Myxobacteria UUA</a>
+            <a href="2026-12-20-giant-virus-dual-genetic-code-conjecture-182.html" class="link-pill">#182 Giant Virus Dual Code</a>
+            <a href="2026-12-20-nitroplast-rlmh-rrna-conjecture-219.html" class="link-pill">#219 Nitroplast RlmH</a>
+            <a href="2026-12-20-rotifer-shikimate-pathway-conjecture-36.html" class="link-pill">#36 Rotifer HGT</a>
+            <a href="2026-12-20-calcareous-sponge-3prime-trans-splicing-conjecture-226.html" class="link-pill">#226 Calcarea Trans-Splicing</a>
+            <a href="2026-12-20-human-retrocopy-inherited-adar-edits-conjecture-304.html" class="link-pill">#304 Retrocopy ADAR</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure in-house comparative genomics audit of Claude Conjecture #256 (Problem #54). Stack: SQUINT v0.2.2, BUSHWHACKER, HyPhy 3 Wave-2 (WALRUS, RELAX, BUSTED, FEL, PRIME, code-scan), Focaloop v0.5.4 (<code>c256.focaloop.tar.zst</code>, 35.5&times; Logan cut), and <code>riboloop.py</code> across public NCBI/ENA/PRIDE accessions.
+        </div>
+    </footer>
+</body>
+
+</html>
