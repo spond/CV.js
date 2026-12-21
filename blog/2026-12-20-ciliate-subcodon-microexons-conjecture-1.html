@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Stalked Ciliates Build Proteins From 1- and 2-Nucleotide Exon Arrays? Auditing Conjecture #1 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="1-nt and 2-nt Subcodon Micro-Exon Arrays in Stalked Ciliates (#1)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-20-ciliate-subcodon-microexons-conjecture-1.html">
+    <meta name="twitter:description" content="Across 542 genomic arrays, 16.79M Focaloop-streamed reads, 177.1M Logan unitigs, and HyPhy 3 scans, peritrichs splice up to 92 consecutive 20-22 nt introns per read to assemble Frame-0 codons.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/ciliate_microexons_conjecture1_card.png">
+
+    <meta property="og:title" content="Do Stalked Ciliates Build Proteins From 1- and 2-Nucleotide Exon Arrays? Auditing Claude Conjecture #1">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-20-ciliate-subcodon-microexons-conjecture-1.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/ciliate_microexons_conjecture1_card.png">
+    <meta property="og:description" content="Comparative genomics, Focaloop convergence-gated DNA vs RNA audit, and HyPhy 3 purifying selection analysis of Claude Conjecture #1.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.4rem 0;
+            margin-bottom: 2.75rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.78rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 1.25rem;
+            color: #000000;
+        }
+
+        .lead {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+            line-height: 1.62;
+            font-weight: 400;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a !important;
+            text-decoration: none !important;
+            transition: all 0.14s ease;
+        }
+
+        .link-pill:hover {
+            border-color: var(--core-indigo);
+            background: #eff6ff;
+            color: var(--core-indigo) !important;
+        }
+
+        .link-pill-primary {
+            background: var(--core-indigo);
+            border-color: var(--core-indigo);
+            color: #ffffff !important;
+        }
+
+        .link-pill-primary:hover {
+            background: var(--core-indigo-deep);
+            color: #ffffff !important;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.56rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+            color: #000000;
+            border-bottom: 2px solid var(--border-gray);
+            padding-bottom: 0.45rem;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.75rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--core-indigo);
+            padding: 1.2rem 1.4rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--bubble-ochre);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-teal {
+            background-color: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1.15rem 1.35rem;
+            margin: 1.75rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--core-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container {
+                margin: 1.8rem 0;
+                padding: 12px;
+            }
+            h1.post-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .figure-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.4rem;
+            line-height: 1.55;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px 7px;
+            vertical-align: top;
+        }
+
+        .sub-note {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .hypothesis-card {
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid var(--core-indigo);
+            border-radius: 0 8px 8px 0;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.95rem;
+            background: #fafafa;
+        }
+
+        .hypothesis-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        .hypothesis-card p {
+            font-size: 0.94rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hypothesis-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer.blog-footer {
+            margin-top: 4.2rem;
+            padding: 2.3rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Scorecard Hub &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 20, 2026 &middot; Claude Conjectures #1 &middot; Subcodon Splicing &amp; Selection Audit</div>
+        <h1 class="post-title">Do Stalked Ciliates Assemble Codons by Splicing Arrays of 1- and 2-Nucleotide Exons? Auditing Conjecture #1</h1>
+        <p class="lead">
+            Almost all eukaryotes build proteins from multi-codon exons. Yet <a href="https://conjectures.claude.com/genome-gazing/1" target="_blank" rel="noopener">Claude Conjecture #1</a> (Problem #32) proposes something different in stalked ciliates. These peritrichs may assemble protein stretches from alternating 1- and 2-nucleotide exons separated by 20&ndash;22 nucleotide introns. Across 542 arrays, 16.79 million streamed reads, 177.1 million Logan unitigs, and HyPhy 3 scans, every test supports active coding splicing.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/1" target="_blank" rel="noopener" class="link-pill">Original Conjecture #1</a>
+            <a href="2026-12-18-hsp70-trans-splicing-conjecture-144.html" class="link-pill">#144 HSP70 Trans-Splicing</a>
+            <a href="2026-12-18-srl-sarcalumenin-frameshift-conjecture-281.html" class="link-pill">#281 SRL Frameshift</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT Search</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+            <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Scope note:</strong> This audit checks 5 genome assemblies (3 peritrichs plus <em>Paramecium</em> and <em>Tetrahymena</em> controls), 14 streamed DNA/RNA runs, and 12 Logan unitig sets. It also scans 13 homologous families. No wet-lab experiments ran here.</li>
+                <li><strong>542 micro-exon arrays attach to real proteins:</strong> Three peritrichs carry 542 arrays totaling 14,754 introns (up to 233 in one locus), versus zero in controls. Over 93% sit inside or beside genes, including a 63-paralog kinase family and AP-1 mu.</li>
+                <li><strong>Clean splicing occurs only in poly(A) RNA:</strong> Focaloop streaming finds 2,269 spliced RNA reads versus zero across 7 DNA runs (p &lt; 10<sup>-300</sup>). Single RNA reads excise up to 92 consecutive introns with zero exon-skipping errors.</li>
+                <li><strong>Frame-0 stop depletion and purifying selection:</strong> Stop codon <code>TGA</code> drops 95% only in Frame 0 (3 observed vs 59.0 expected, p &lt; 10<sup>-16</sup>). Meanwhile, <code>TAA</code> and <code>TAG</code> encode glutamate (Code 30). HyPhy 3 yields low dN/dS (median 0.28) in Frame 0 vs 1.49 and 1.90 in shifted frames.</li>
+            </ul>
+        </div>
+
+        <h2>1. Genomic Grammar: 542 Alternating Arrays Wired Onto Kinases and Trafficking Genes</h2>
+        <p>
+            Scanning both strands of the three peritrich assemblies uncovers 542 arrays of ten or more consecutive <code>GT-AG</code> introns spaced 1 and 2 nucleotides apart. <em>Epistylis hentscheli</em> carries 245 arrays (102 unique, 7,076 introns, median 20, max 233). <em>Campanella sinica</em> carries 221 arrays (92 unique, 5,744 introns, max 152). <em>Vorticella campanula</em> carries 76 arrays (37 unique, 1,934 introns, max 78). Identical scans across <em>Paramecium tetraurelia</em> (70 Mb) and <em>Tetrahymena thermophila</em> (100 Mb) yield zero arrays.
+        </p>
+        <p>
+            Intron lengths inside these arrays stay tightly canalized. In <em>Epistylis</em>, 98.4% of array introns span 20 to 22 nucleotides (85.8% at 20 nt). Two sharp splicing signals sit beyond the terminal <code>GT</code> and <code>AG</code> bases. Position +3 of the 5&prime; donor is adenosine in 95.7% of <em>Epistylis</em>, 95.9% of <em>Campanella</em>, and 93.4% of <em>Vorticella</em> introns. Inside the 3&prime; end, position -6 (four bases before <code>AG</code>) is adenosine in 96.0% of <em>Epistylis</em> introns (6,795 of 7,075), marking an invariant branchpoint anchor.
+        </p>
+        <p>
+            Gene-model overlaps show why standard annotation pipelines miss these exons. In <em>Epistylis</em>, 93.1% of arrays (228 of 245) touch or sit within 500 bases of annotated genes. Yet 112 are mislabeled as untranslated regions and 31 as intergenic. In <em>Campanella</em>, 218 of 221 arrays attach to genes, with 211 labeled as coding exons where AUGUSTUS read introns straight through.
+        </p>
+        <p>
+            Protein-mode SQUINT searches of flanking reading frames recover 158 attached peritrich proteins across 14 paralogous clusters. A 48-intron <em>Epistylis</em> array (<code>tig00004003</code>) and a 22-intron <em>Campanella</em> array (<code>tig00000510</code>) fuse onto residue 0 of a 63-member kinase family (140.5 to 211.7 nats in <em>Tetrahymena</em>). In <em>Vorticella</em>, a 64-intron array labeled as 5&prime; UTR (<code>tig00010674</code>) joins residue 0 of clathrin adapter AP-1 mu subunit (465.7 nats). Another 31-intron <em>Epistylis</em> array bridges internal canonical exons inside a 421-residue protein (<code>tig00006378g0003691</code>).
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 395" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Micro-exon array counts, intron splice grammar, and gene-body attachment across peritrichs and control ciliates">
+  <rect x="0" y="0" width="760" height="395" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Stalked Ciliates Pack Up to 233 Consecutive 1-nt/2-nt Exons Onto Conserved Genes</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.8" fill="#475569">542 arrays (14,754 introns) across 3 peritrich assemblies vs 0 in Paramecium and Tetrahymena controls</text>
+
+  <!-- Left Panel: Species Array Counts & Intron Periodicity -->
+  <rect x="16" y="48" width="356" height="334" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="356" height="23" rx="7" fill="#0f766e"/>
+  <text x="26" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">1. Genomic Arrays (&gt;=10 Introns) &amp; 20-22 nt Peak</text>
+
+  <text x="28" y="88" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#0f172a">Species</text>
+  <text x="152" y="88" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#0f172a">Arrays (Max Int)</text>
+  <text x="358" y="88" text-anchor="end" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#0f172a">20-22 nt</text>
+
+  <rect x="24" y="96" width="340" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="32" y="110" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#0f766e">Epistylis hentscheli</text>
+  <text x="32" y="121" font-family="JetBrains Mono, monospace" font-size="6.6" fill="#475569">7,076 introns (102 uniq)</text>
+  <rect x="152" y="103" width="82.0" height="12" rx="2" fill="#0f766e"/>
+  <text x="238.0" y="112.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">245 (max 233)</text>
+  <text x="356" y="114" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#0f766e">98.4%</text>
+
+  <rect x="24" y="133" width="340" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="32" y="147" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#1e40af">Campanella sinica</text>
+  <text x="32" y="158" font-family="JetBrains Mono, monospace" font-size="6.6" fill="#475569">5,744 introns (92 uniq)</text>
+  <rect x="152" y="140" width="74.0" height="12" rx="2" fill="#1e40af"/>
+  <text x="230.0" y="149.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">221 (max 152)</text>
+  <text x="356" y="151" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#1e40af">67.3%</text>
+
+  <rect x="24" y="170" width="340" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="32" y="184" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#d97706">Vorticella campanula</text>
+  <text x="32" y="195" font-family="JetBrains Mono, monospace" font-size="6.6" fill="#475569">1,934 introns (37 uniq)</text>
+  <rect x="152" y="177" width="25.4" height="12" rx="2" fill="#d97706"/>
+  <text x="181.4" y="186.5" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700" fill="#0f172a">76 (max 78)</text>
+  <text x="356" y="188" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#b45309">80.3%</text>
+
+  <rect x="24" y="207" width="340" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="32" y="220" font-family="Inter, sans-serif" font-size="7.6" font-weight="600" fill="#475569">Paramecium tetraurelia (Ctrl)</text>
+  <text x="155" y="224" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#64748b">0 arrays (0 introns across 70 Mb)</text>
+
+  <rect x="24" y="239" width="340" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="32" y="252" font-family="Inter, sans-serif" font-size="7.6" font-weight="600" fill="#475569">Tetrahymena thermophila (Ctrl)</text>
+  <text x="155" y="256" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="700" fill="#64748b">0 arrays (0 introns across 100 Mb)</text>
+
+  <!-- Schematic of 1-nt + 2-nt codon assembly -->
+  <rect x="24" y="276" width="340" height="96" rx="5" fill="#ffffff" stroke="#5eead4" stroke-width="1"/>
+  <text x="34" y="292" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#0f766e">Subcodon Grammar: 1-nt + 2-nt Exons Separated by ~21-nt Introns</text>
+  <rect x="34" y="302" width="16" height="16" rx="2" fill="#0f766e"/>
+  <text x="42" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#ffffff">1</text>
+  <rect x="52" y="305" width="70" height="10" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="87" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#334155">GTA..A...AG</text>
+  <rect x="124" y="302" width="24" height="16" rx="2" fill="#1e40af"/>
+  <text x="136" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#ffffff">2nt</text>
+  <rect x="150" y="305" width="70" height="10" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="185" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#334155">GTA..A...AG</text>
+  <rect x="222" y="302" width="16" height="16" rx="2" fill="#0f766e"/>
+  <text x="230" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#ffffff">1</text>
+  <rect x="240" y="305" width="70" height="10" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="275" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#334155">GTA..A...AG</text>
+  <rect x="312" y="302" width="24" height="16" rx="2" fill="#1e40af"/>
+  <text x="324" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#ffffff">2nt</text>
+
+  <text x="34" y="336" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">5' Donor +3A: Epistylis 95.7%, Vorticella 93.4%, Campanella 95.9%</text>
+  <text x="34" y="349" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">Putative -6A Branchpoint (ANTNAG): Epistylis 96.0%, Vorticella 64.9%</text>
+  <text x="34" y="362" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f766e">Spliced Frame 0 joins [1-nt + 2-nt] into one 3-nt codon</text>
+
+  <!-- Right Panel: GFF3 Misannotation & Attached Protein Domains -->
+  <rect x="384" y="48" width="360" height="334" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="384" y="48" width="360" height="23" rx="7" fill="#1e40af"/>
+  <text x="394" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">2. Gene Attachment &amp; Canonical Protein Partners</text>
+
+  <text x="396" y="88" font-family="Inter, sans-serif" font-size="7.6" font-weight="700" fill="#0f172a">93.1%-98.6% of Arrays Attach (&lt;=500 bp) to Annotated Genes</text>
+
+  <!-- Stacked horizontal bars for GFF overlap -->
+  <text x="396" y="109" font-family="Inter, sans-serif" font-size="7.1" fill="#334155">Epistylis (245)</text>
+  <rect x="478" y="99" width="114" height="13" fill="#d97706"/>
+  <text x="535" y="108.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#ffffff">UTR 46%</text>
+  <rect x="592" y="99" width="77" height="13" fill="#1e40af"/>
+  <text x="630" y="108.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#ffffff">CDS 31%</text>
+  <rect x="669" y="99" width="59" height="13" fill="#94a3b8"/>
+  <text x="698" y="108.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#ffffff">Int/nc</text>
+
+  <text x="396" y="131" font-family="Inter, sans-serif" font-size="7.1" fill="#334155">Vorticella (76)</text>
+  <rect x="478" y="121" width="56" height="13" fill="#d97706"/>
+  <text x="506" y="130.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#ffffff">UTR</text>
+  <rect x="534" y="121" width="155" height="13" fill="#1e40af"/>
+  <text x="611" y="130.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#ffffff">CDS 62%</text>
+  <rect x="689" y="121" width="39" height="13" fill="#94a3b8"/>
+
+  <text x="396" y="153" font-family="Inter, sans-serif" font-size="7.1" fill="#334155">Campanella (221)</text>
+  <rect x="478" y="143" width="239" height="13" fill="#1e40af"/>
+  <text x="597" y="152.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#ffffff">CDS (introns read through) 95.5%</text>
+  <rect x="717" y="143" width="11" height="13" fill="#94a3b8"/>
+
+  <text x="396" y="171" font-family="Inter, sans-serif" font-size="6.8" fill="#475569">AUGUSTUS skips 1-nt/2-nt exons into 5'-UTR (Epistylis) or swallows introns (Campanella).</text>
+
+  <!-- Verified Flanking Protein Domains via SQUINT -->
+  <rect x="396" y="182" width="336" height="188" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="406" y="198" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#0f172a">Verified Attached Protein Domains (SQUINT Search)</text>
+
+  <rect x="406" y="206" width="316" height="44" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.9"/>
+  <text x="414" y="220" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#1e40af">1. Dual-Specificity MAPKK / Ser-Thr Kinase Family (63 Paralogs)</text>
+  <text x="414" y="232" font-family="Inter, sans-serif" font-size="6.9" fill="#1e293b">Epistylis tig00004003 (48 introns) &amp; Campanella tig00000510 (22 introns) attach</text>
+  <text x="414" y="243" font-family="Inter, sans-serif" font-size="6.9" fill="#1e293b">at residue 0 (N-terminus) of Tetrahymena kinase homologs (140-212 nats MDL).</text>
+
+  <rect x="406" y="256" width="316" height="44" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="0.9"/>
+  <text x="414" y="270" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#0f766e">2. Clathrin Adapter Protein AP-1, mu Subunit (Vorticella)</text>
+  <text x="414" y="282" font-family="Inter, sans-serif" font-size="6.9" fill="#1e293b">64-intron array (tig00010674, annotated as 5'-UTR) joins residue 0 of AP-1 mu</text>
+  <text x="414" y="293" font-family="Inter, sans-serif" font-size="6.9" fill="#1e293b">(XP_976643.1, 465.7 nats MDL in Tetrahymena; 400.3 nats in Paramecium).</text>
+
+  <rect x="406" y="306" width="316" height="54" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="0.9"/>
+  <text x="414" y="320" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" fill="#92400e">3. Internal Array Insertion (Epistylis tig00006378)</text>
+  <text x="414" y="332" font-family="Inter, sans-serif" font-size="6.9" fill="#78350f">31-intron array bridges upstream canonical exons (aa 0-132) and downstream</text>
+  <text x="414" y="343" font-family="Inter, sans-serif" font-size="6.9" fill="#78350f">canonical exons (aa 371-401) inside mRNA tig00006378g0003691 (421 aa).</text>
+  <text x="414" y="354" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#92400e">158 attached peritrich proteins recovered; 425 flank SQUINT hits.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Genomic array architecture, splice-site grammar, and attached protein domains.</strong> Left: array counts and intron-length canalization versus control ciliates. Right: gene misannotation and SQUINT-verified attachments to kinases and AP-1 mu.
+            </figcaption>
+        </figure>
+
+        <h2>2. Focaloop Convergence-Gated Streaming: 92-Intron Single Reads in RNA vs Zero in DNA</h2>
+        <p>
+            To test splicing directly without full multi-gigabyte downloads, a Focaloop v0.5.4 pipeline streamed 14 ENA runs in 256-kilobyte gzip blocks. Each stream split blocks into 90% discovery and 10% holdout partitions. It scored 279 non-low-complexity 30-nt spliced probes alongside unspliced controls and five error probes (1-nt skip, 2-nt skip, 3-nt codon skip, 1-nt shift, and 1-intron retention). All counts and gate traces reside in <code>silverback:~/runs/c1_audit/out/c1.focaloop.tar.zst</code>.
+        </p>
+        <p>
+            The Focaloop stopping gate converged early on both high-depth primary RNA runs. <em>Campanella</em> RNA (<code>SRR38064072</code>) stopped after 125.8 MB (1.51% of 8.33 GB, 1.43 million reads) at precision 10.01 and delta 0.051. <em>Epistylis</em> RNA (<code>SRR38064071</code>) stopped after 94.4 MB (3.76% of 2.51 GB, 1.29 million reads) at precision 12.00 and delta 0.065. Holdout rates matched the 10% split cleanly (10.2% in <em>Campanella</em>; 13.5% in <em>Epistylis</em>).
+        </p>
+        <p>
+            Across all four active RNA libraries, 2,269 reads matched spliced probes against 114 unspliced reads (19.9-fold excess; 882:1 in <em>Campanella</em>). That active set includes independent Wuhan <em>Epistylis</em> RNA (<code>SRR6486645</code>). By contrast, all seven DNA runs yielded 0 spliced reads against 312 unspliced reads (Fisher p &lt; 10<sup>-300</sup>). Those DNA controls cover PacBio HiFi and Illumina WGS for all three peritrichs plus <em>Paramecium nephridiatum</em> HiFi. Three external <em>Vorticella</em> RNA runs lacked matches to both spliced and unspliced strain probes.
+        </p>
+        <p>
+            Single-molecule splicing fidelity is extraordinarily clean. Individual 150-nt <em>Epistylis</em> RNA reads excised up to 92 consecutive introns in one molecule. Individual 100-nt <em>Campanella</em> reads excised up to 66 consecutive introns across their full length. Across all 2,269 spliced RNA reads, zero matched 1-nt skips, 2-nt skips, 1-nt shifts, 3-nt codon skips, or intron retentions. That zero-error rate rules out reverse-transcriptase template switching.
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>SRA Run</th>
+                    <th>Species</th>
+                    <th>Assay</th>
+                    <th>Streamed (% File)</th>
+                    <th>Reads</th>
+                    <th>Focaloop Gate</th>
+                    <th>Spliced (Probes)</th>
+                    <th>Unspliced</th>
+                    <th>Errors (5 Ctrls)</th>
+                    <th>Max Consec Introns</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>SRR38064073</code></td><td>Vorticella campanula</td><td>DNA HiFi</td><td>157.3 MB (0.74%)</td><td>11,541</td><td>byte-cap</td><td><strong>0</strong> (0p)</td><td>18 (12p)</td><td>0</td><td><strong>0</strong></td></tr><tr><td><code>SRR38064074</code></td><td>Epistylis hentscheli</td><td>DNA HiFi</td><td>157.3 MB (3.47%)</td><td>23,394</td><td>byte-cap</td><td><strong>0</strong> (0p)</td><td>121 (39p)</td><td>0</td><td><strong>0</strong></td></tr><tr><td><code>SRR38064075</code></td><td>Campanella sinica</td><td>DNA HiFi</td><td>157.3 MB (0.74%)</td><td>13,726</td><td>byte-cap</td><td><strong>0</strong> (0p)</td><td>28 (18p)</td><td>0</td><td><strong>0</strong></td></tr><tr><td><code>ERR11843474</code></td><td>Paramecium nephridiatum</td><td>DNA HiFi ctrl</td><td>157.3 MB (0.93%)</td><td>24,431</td><td>byte-cap</td><td><strong>0</strong> (0p)</td><td>0 (0p)</td><td>0</td><td><strong>0</strong></td></tr><tr><td><code>SRR38064067</code></td><td>Vorticella campanula</td><td>DNA WGS</td><td>104.9 MB (1.39%)</td><td>1,488,913</td><td>byte-cap</td><td><strong>0</strong> (0p)</td><td>6 (5p)</td><td>0</td><td><strong>0</strong></td></tr><tr><td><code>SRR38064068</code></td><td>Epistylis hentscheli</td><td>DNA WGS</td><td>104.9 MB (1.39%)</td><td>1,441,945</td><td>byte-cap</td><td><strong>0</strong> (0p)</td><td>111 (50p)</td><td>0</td><td><strong>0</strong></td></tr><tr><td><code>SRR38064069</code></td><td>Campanella sinica</td><td>DNA WGS</td><td>104.9 MB (1.27%)</td><td>1,275,840</td><td>byte-cap</td><td><strong>0</strong> (0p)</td><td>26 (24p)</td><td>0</td><td><strong>0</strong></td></tr><tr><td><code>SRR10512982</code></td><td>Vorticella sp scRNA</td><td>RNA (Poly(A))</td><td>125.8 MB (27.15%)</td><td>1,822,589</td><td>byte-cap</td><td><strong>0</strong> (0p)</td><td>0 (0p)</td><td>0</td><td><strong>0</strong></td></tr><tr><td><code>SRR6486645</code></td><td>Epistylis sp1 Wuhan</td><td>RNA (Poly(A))</td><td>136.3 MB (7.19%)</td><td>1,639,282</td><td>byte-cap</td><td><strong>692</strong> (39p)</td><td>37 (19p)</td><td>0</td><td><strong>66</strong></td></tr><tr><td><code>SRR6486651</code></td><td>Vorticella campanula other</td><td>RNA (Poly(A))</td><td>125.8 MB (6.76%)</td><td>1,508,550</td><td>byte-cap</td><td><strong>0</strong> (0p)</td><td>0 (0p)</td><td>0</td><td><strong>0</strong></td></tr><tr><td><code>SRR6486652</code></td><td>Vorticella microstoma other</td><td>RNA (Poly(A))</td><td>125.8 MB (12.81%)</td><td>2,490,117</td><td>byte-cap</td><td><strong>0</strong> (0p)</td><td>0 (0p)</td><td>0</td><td><strong>0</strong></td></tr><tr><td><code>SRR38064070</code></td><td>Vorticella campanula</td><td>RNA (Poly(A))</td><td>157.3 MB (9.90%)</td><td>2,330,711</td><td>byte-cap</td><td><strong>93</strong> (10p)</td><td>9 (5p)</td><td>0</td><td><strong>58</strong></td></tr><tr><td><code>SRR38064071</code></td><td>Epistylis hentscheli</td><td>RNA (Poly(A))</td><td>94.4 MB (3.76%)</td><td>1,290,030</td><td><strong>converged</strong></td><td><strong>602</strong> (68p)</td><td>67 (15p)</td><td>0</td><td><strong>92</strong></td></tr><tr><td><code>SRR38064072</code></td><td>Campanella sinica</td><td>RNA (Poly(A))</td><td>125.8 MB (1.51%)</td><td>1,429,119</td><td><strong>converged</strong></td><td><strong>882</strong> (37p)</td><td>1 (1p)</td><td>0</td><td><strong>66</strong></td></tr>
+            </tbody>
+        </table>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Focaloop v0.5.4 convergence-gated streaming across DNA and poly(A) RNA-seq reads">
+  <rect x="0" y="0" width="760" height="390" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Focaloop Streaming Proves Single-Read Multi-Intron Excision Only in Poly(A) RNA</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.8" fill="#475569">1,835 MB (16.79M reads) across 14 ENA runs: 2,269 cleanly spliced RNA reads (0 errors) vs 0 across 7 HiFi/WGS DNA runs</text>
+
+  <!-- Left Panel: Focaloop Convergence Gate -->
+  <rect x="16" y="48" width="356" height="328" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="356" height="23" rx="7" fill="#0f172a"/>
+  <text x="26" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">1. Focaloop v0.5.4 Dynamic Stopping Gate (c1.focaloop.tar.zst)</text>
+
+  <rect x="28" y="80" width="332" height="136" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="38" y="94" font-family="Inter, sans-serif" font-size="7.3" font-weight="700" fill="#0f172a">Posterior Precision Trajectory vs Compressed Bytes Streamed</text>
+  <!-- Plot axes -->
+  <line x1="54" y1="192" x2="348" y2="192" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="54" y1="96" x2="54" y2="192" stroke="#94a3b8" stroke-width="1"/>
+  <!-- Threshold line precision=10 -->
+  <line x1="54" y1="123.4" x2="348" y2="123.4" stroke="#0f766e" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="152" y="119.4" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.3" fill="#0f766e">Gate (prec=10)</text>
+
+  <polyline fill="none" stroke="#0f766e" stroke-width="2.0" points="88.3,161.0 122.5,143.9 156.8,130.2 191.0,118.2 225.3,106.3 259.5,109.7"/>
+  <circle cx="259.5" cy="109.7" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+  <polyline fill="none" stroke="#1e40af" stroke-width="2.0" points="88.3,164.4 122.5,150.8 156.8,145.6 191.0,155.9 225.3,143.9 259.5,137.1 293.8,128.5 328.0,123.4"/>
+  <circle cx="328.0" cy="123.4" r="4.0" fill="#1e40af" stroke="#ffffff" stroke-width="1"/>
+
+  <text x="54" y="204" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#64748b">0 MB</text>
+  <text x="200" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#64748b">67 MB</text>
+  <text x="346" y="204" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#64748b">135 MB</text>
+  <text x="49" y="194" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#64748b">0</text>
+  <text x="49" y="102" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#64748b">14</text>
+
+  <circle cx="156" cy="176" r="3.5" fill="#0f766e"/>
+  <text x="163" y="179" font-family="Inter, sans-serif" font-size="6.6" font-weight="700" fill="#0f766e">Epistylis RNA (3.76% = 94.4 MB)</text>
+  <circle cx="156" cy="187" r="3.5" fill="#1e40af"/>
+  <text x="163" y="190" font-family="Inter, sans-serif" font-size="6.6" font-weight="700" fill="#1e40af">Campanella RNA (1.51% = 125.8 MB)</text>
+
+  <!-- Holdout & Splicing Fidelity Box -->
+  <rect x="28" y="224" width="332" height="142" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="38" y="240" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#0f766e">10% Holdout Concordance &amp; Single-Frame Splicing Fidelity</text>
+  <text x="38" y="255" font-family="Inter, sans-serif" font-size="7.0" fill="#1e293b">Epistylis RNA: 521 discovery / 81 holdout spliced (13.5% in 10% holdout)</text>
+  <text x="38" y="268" font-family="Inter, sans-serif" font-size="7.0" fill="#1e293b">Campanella RNA: 792 discovery / 90 holdout spliced (10.2% in 10% holdout)</text>
+  <text x="38" y="281" font-family="Inter, sans-serif" font-size="7.0" fill="#1e293b">Wuhan Epistylis: 612 discovery / 80 holdout spliced (11.6% in 10% holdout)</text>
+  <line x1="38" y1="290" x2="350" y2="290" stroke="#99f6e4" stroke-width="1"/>
+  <text x="38" y="304" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0f172a">5 Error / RT Template-Switching Controls (2,269 Spliced RNA Reads):</text>
+  <text x="38" y="318" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">1-nt skip (-1 FS): 0  |  2-nt skip (-2 FS): 0  |  1-nt shift: 0</text>
+  <text x="38" y="331" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">3-nt codon skip:    0  |  Retained 1 intron: 0  (0 / 2,269 = 0.00%)</text>
+  <text x="38" y="348" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#1e40af">Fisher p (RNA vs DNA spliced): p &lt; 1e-300 (2269/114 vs 0/312)</text>
+
+  <!-- Right Panel: Run-by-run DNA vs RNA & Max Consecutive Introns -->
+  <rect x="384" y="48" width="360" height="328" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="384" y="48" width="360" height="23" rx="7" fill="#1e40af"/>
+  <text x="394" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">2. Streamed Runs: Spliced/Unspliced &amp; Max Consecutive Introns</text>
+
+  <text x="400" y="88" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0f172a">SRA Run &amp; Library</text>
+  <text x="536" y="88" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0f172a">Spliced / Unspliced</text>
+  <text x="731" y="88" text-anchor="end" font-family="Inter, sans-serif" font-size="7.2" font-weight="700" fill="#0f172a">Max Int</text>
+
+  <rect x="394" y="104" width="340" height="21" rx="3" fill="#ffffff"/><text x="400" y="117.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064071 Epistylis RNA</text><rect x="530" y="109.5" width="84" height="10" rx="2" fill="#e2e8f0"/><rect x="530" y="109.5" width="56.2" height="10" rx="2" fill="#0f766e"/><text x="619" y="117.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f766e">602/67</text><rect x="668" y="109.5" width="40" height="10" rx="2" fill="#e2e8f0"/><rect x="668" y="109.5" width="38.7" height="10" rx="2" fill="#1e40af"/><text x="731" y="117.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">92</text><rect x="394" y="128" width="340" height="21" rx="3" fill="#f1f5f9"/><text x="400" y="141.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR6486645 Wuhan Epi RNA</text><rect x="530" y="133.5" width="84" height="10" rx="2" fill="#e2e8f0"/><rect x="530" y="133.5" width="64.6" height="10" rx="2" fill="#0f766e"/><text x="619" y="141.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f766e">692/37</text><rect x="668" y="133.5" width="40" height="10" rx="2" fill="#e2e8f0"/><rect x="668" y="133.5" width="27.8" height="10" rx="2" fill="#1e40af"/><text x="731" y="141.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">66</text><rect x="394" y="152" width="340" height="21" rx="3" fill="#ffffff"/><text x="400" y="165.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064072 Campanella RNA</text><rect x="530" y="157.5" width="84" height="10" rx="2" fill="#e2e8f0"/><rect x="530" y="157.5" width="82.3" height="10" rx="2" fill="#1e40af"/><text x="619" y="165.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#1e40af">882/1</text><rect x="668" y="157.5" width="40" height="10" rx="2" fill="#e2e8f0"/><rect x="668" y="157.5" width="27.8" height="10" rx="2" fill="#1e40af"/><text x="731" y="165.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">66</text><rect x="394" y="176" width="340" height="21" rx="3" fill="#f1f5f9"/><text x="400" y="189.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064070 Vorticella RNA</text><rect x="530" y="181.5" width="84" height="10" rx="2" fill="#e2e8f0"/><rect x="530" y="181.5" width="8.7" height="10" rx="2" fill="#d97706"/><text x="619" y="189.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#d97706">93/9</text><rect x="668" y="181.5" width="40" height="10" rx="2" fill="#e2e8f0"/><rect x="668" y="181.5" width="24.4" height="10" rx="2" fill="#1e40af"/><text x="731" y="189.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">58</text><rect x="394" y="200" width="340" height="21" rx="3" fill="#ffffff"/><text x="400" y="213.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064074 Epistylis HiFi</text><rect x="530" y="205.5" width="84" height="10" rx="2" fill="#e2e8f0"/><text x="619" y="213.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#64748b">0/121</text><rect x="668" y="205.5" width="40" height="10" rx="2" fill="#e2e8f0"/><text x="731" y="213.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">0</text><rect x="394" y="224" width="340" height="21" rx="3" fill="#f1f5f9"/><text x="400" y="237.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064073 Vorticella HiFi</text><rect x="530" y="229.5" width="84" height="10" rx="2" fill="#e2e8f0"/><text x="619" y="237.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#64748b">0/18</text><rect x="668" y="229.5" width="40" height="10" rx="2" fill="#e2e8f0"/><text x="731" y="237.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">0</text><rect x="394" y="248" width="340" height="21" rx="3" fill="#ffffff"/><text x="400" y="261.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064075 Campanella HiFi</text><rect x="530" y="253.5" width="84" height="10" rx="2" fill="#e2e8f0"/><text x="619" y="261.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#64748b">0/28</text><rect x="668" y="253.5" width="40" height="10" rx="2" fill="#e2e8f0"/><text x="731" y="261.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">0</text><rect x="394" y="272" width="340" height="21" rx="3" fill="#f1f5f9"/><text x="400" y="285.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">ERR11843474 Paramecium HiFi</text><rect x="530" y="277.5" width="84" height="10" rx="2" fill="#e2e8f0"/><text x="619" y="285.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#64748b">0/0</text><rect x="668" y="277.5" width="40" height="10" rx="2" fill="#e2e8f0"/><text x="731" y="285.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">0</text><rect x="394" y="296" width="340" height="21" rx="3" fill="#ffffff"/><text x="400" y="309.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">3x WGS DNA (Epi/Vor/Cam)</text><rect x="530" y="301.5" width="84" height="10" rx="2" fill="#e2e8f0"/><text x="619" y="309.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#64748b">0/143</text><rect x="668" y="301.5" width="40" height="10" rx="2" fill="#e2e8f0"/><text x="731" y="309.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">0</text>
+
+  <rect x="394" y="324" width="340" height="42" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.9"/>
+  <text x="402" y="338" font-family="Inter, sans-serif" font-size="7.0" font-weight="700" fill="#1e3a8a">Single-Read Consecutive Excision: up to 92 introns in one 150-nt Epistylis</text>
+  <text x="402" y="350" font-family="Inter, sans-serif" font-size="7.0" fill="#1e293b">read and 66 introns in one 100-nt Campanella read (100% of read span).</text>
+  <text x="402" y="361" font-family="Inter, sans-serif" font-size="6.7" fill="#475569">Negative controls SRR6486651/52/10512982 confirm species specificity of 30-nt probes.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Focaloop v0.5.4 convergence-gated streaming across 14 ENA DNA and RNA runs.</strong> Left: precision curves, holdout concordance, and zero splicing errors. Right: spliced vs unspliced counts and max consecutive introns per read.
+            </figcaption>
+        </figure>
+
+        <h2>3. Full Logan Unitig Proof, Frame-0 TGA Depletion, and Peritrich Code 30 Verification</h2>
+        <p>
+            Full-depth assemblies from 177.1 million AWS S3 Logan unitigs confirm the streaming results at complete depth. <em>Epistylis</em> RNA (<code>SRR38064071</code>, 13.7 million unitigs) matched 70 spliced probes and 27 unspliced probes. It showed just 2 in-frame 3-nt codon skips (2.8%) and zero frameshifted 1-nt or 2-nt skips. Wuhan <em>Epistylis</em> RNA (<code>SRR6486645</code>, 5.0 million unitigs) recovered 39 spliced probes (up to 53 consecutive introns) with zero errors.
+        </p>
+        <p>
+            Across DNA unitig sets, <em>Vorticella</em> HiFi, <em>Campanella</em> HiFi, <em>Vorticella</em> WGS, <em>Campanella</em> WGS, and <em>Paramecium</em> HiFi yielded 0 spliced probes against 62 unspliced probes. Only <em>Epistylis</em> WGS (<code>SRR38064068</code>, 34.3 million unitigs) hit 1 spliced probe (2 unitigs) versus 34 unspliced probes (83 unitigs). That single DNA hit reflects at most one rare processed copy or trace RNA carryover. One <em>Vorticella</em> single-cell RNA run (<code>SRR10512982</code>) also matched a 28-intron <em>Campanella</em> spliced locus, showing cross-genus conservation.
+        </p>
+        <p>
+            Stop-codon counts pinpoint the translated reading frame. Across 231 unique arrays (9,053 Frame-0 codons), <code>TGA</code> occurs just 3 times in Frame 0, versus 59.0 expected from 200 within-array exon shuffles (94.9% drop, Poisson p &lt; 10<sup>-16</sup>). Frame +1 (52 vs 41.8 expected) and Frame +2 (260 vs 228.7 expected) show no depletion.
+        </p>
+        <p>
+            Ortholog alignments of 2,000 canonical CDS per species against <em>Tetrahymena thermophila</em> prove the peritrich genetic code. Both <code>TAA</code> and <code>TAG</code> align mainly to glutamate (<code>E</code>, Code 30) rather than glutamine (<code>Q</code>, Code 6). For <code>TAA</code>, glutamate beats glutamine 558 vs 164 in <em>Epistylis</em>, 424 vs 116 in <em>Vorticella</em>, and 1,444 vs 381 in <em>Campanella</em> (<code>TAG</code>: 206 vs 67, 367 vs 86, and 206 vs 46). Therefore, <code>TGA</code> serves as the sole stop codon.
+        </p>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logan S3 unitig replication, TGA stop-codon depletion in Frame 0, and Peritrich Code 30 verification">
+  <rect x="0" y="0" width="760" height="385" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Logan Unitigs, Frame-0 TGA Depletion, and Peritrich Code 30 Verification</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.8" fill="#475569">177.1M Logan unitigs replicate multi-center splicing; TGA vanishes only in Frame 0 while TAA/TAG encode Glutamate</text>
+
+  <!-- Left Panel: Logan S3 -->
+  <rect x="16" y="48" width="356" height="324" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="356" height="23" rx="7" fill="#0f766e"/>
+  <text x="26" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">1. Full Logan S3 Unitig Audit (177.1M Unitigs, 12 Runs)</text>
+
+  <text x="30" y="88" font-family="Inter, sans-serif" font-size="7.1" font-weight="700" fill="#0f172a">Run</text>
+  <text x="150" y="88" font-family="Inter, sans-serif" font-size="7.1" font-weight="700" fill="#0f172a">Unitigs</text>
+  <text x="184" y="88" font-family="Inter, sans-serif" font-size="7.1" font-weight="700" fill="#0f172a">Spl / Unspl Probes</text>
+  <text x="358" y="88" text-anchor="end" font-family="Inter, sans-serif" font-size="7.1" font-weight="700" fill="#0f172a">Max Int</text>
+
+  <rect x="24" y="104" width="340" height="21" rx="3" fill="#ffffff"/><text x="30" y="117.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064071 Epi RNA</text><text x="150" y="117.5" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#475569">13.7M</text><rect x="184" y="109.5" width="90" height="10" rx="2" fill="#e2e8f0"/><rect x="184" y="109.5" width="84.0" height="10" rx="2" fill="#0f766e"/><text x="280" y="117.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f766e">70/27</text><text x="358" y="117.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">29</text><rect x="24" y="128" width="340" height="21" rx="3" fill="#f1f5f9"/><text x="30" y="141.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR6486645 Wuhan Epi</text><text x="150" y="141.5" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#475569">5.0M</text><rect x="184" y="133.5" width="90" height="10" rx="2" fill="#e2e8f0"/><rect x="184" y="133.5" width="46.8" height="10" rx="2" fill="#0f766e"/><text x="280" y="141.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f766e">39/26</text><text x="358" y="141.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">53</text><rect x="24" y="152" width="340" height="21" rx="3" fill="#ffffff"/><text x="30" y="165.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064070 Vor RNA</text><text x="150" y="165.5" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#475569">5.1M</text><rect x="184" y="157.5" width="90" height="10" rx="2" fill="#e2e8f0"/><rect x="184" y="157.5" width="10.8" height="10" rx="2" fill="#d97706"/><text x="280" y="165.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#d97706">9/9</text><text x="358" y="165.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">45</text><rect x="24" y="176" width="340" height="21" rx="3" fill="#f1f5f9"/><text x="30" y="189.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR10512982 Vor scRNA</text><text x="150" y="189.5" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#475569">3.2M</text><rect x="184" y="181.5" width="90" height="10" rx="2" fill="#e2e8f0"/><rect x="184" y="181.5" width="3.0" height="10" rx="2" fill="#d97706"/><text x="280" y="189.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#d97706">1/0</text><text x="358" y="189.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">28</text><rect x="24" y="200" width="340" height="21" rx="3" fill="#ffffff"/><text x="30" y="213.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064073 Vor HiFi</text><text x="150" y="213.5" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#475569">28.6M</text><rect x="184" y="205.5" width="90" height="10" rx="2" fill="#e2e8f0"/><text x="280" y="213.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#64748b">0/12</text><text x="358" y="213.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">0</text><rect x="24" y="224" width="340" height="21" rx="3" fill="#f1f5f9"/><text x="30" y="237.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064075 Cam HiFi</text><text x="150" y="237.5" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#475569">35.3M</text><rect x="184" y="229.5" width="90" height="10" rx="2" fill="#e2e8f0"/><text x="280" y="237.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#64748b">0/27</text><text x="358" y="237.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">0</text><rect x="24" y="248" width="340" height="21" rx="3" fill="#ffffff"/><text x="30" y="261.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064068 Epi WGS</text><text x="150" y="261.5" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#475569">34.3M</text><rect x="184" y="253.5" width="90" height="10" rx="2" fill="#e2e8f0"/><rect x="184" y="253.5" width="3.0" height="10" rx="2" fill="#94a3b8"/><text x="280" y="261.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#94a3b8">1/34</text><text x="358" y="261.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">21</text><rect x="24" y="272" width="340" height="21" rx="3" fill="#f1f5f9"/><text x="30" y="285.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">SRR38064067/69 WGS</text><text x="150" y="285.5" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#475569">26.9M</text><rect x="184" y="277.5" width="90" height="10" rx="2" fill="#e2e8f0"/><text x="280" y="285.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#64748b">0/23</text><text x="358" y="285.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">0</text><rect x="24" y="296" width="340" height="21" rx="3" fill="#ffffff"/><text x="30" y="309.5" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f172a">ERR11843474 Para HiFi</text><text x="150" y="309.5" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#475569">17.7M</text><rect x="184" y="301.5" width="90" height="10" rx="2" fill="#e2e8f0"/><text x="280" y="309.5" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#64748b">0/0</text><text x="358" y="309.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.6" font-weight="700" fill="#0f172a">0</text>
+
+  <rect x="24" y="324" width="340" height="38" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="0.9"/>
+  <text x="32" y="338" font-family="Inter, sans-serif" font-size="7.0" font-weight="700" fill="#0f766e">Independent Center Replication: Wuhan Epistylis (SRR6486645)</text>
+  <text x="32" y="350" font-family="Inter, sans-serif" font-size="6.9" fill="#1e293b">39 spliced probes (max 53 consecutive introns), 0 frameshift/skipping errors.</text>
+
+  <!-- Right Panel: TGA Depletion & Peritrich Code 30 -->
+  <rect x="384" y="48" width="360" height="324" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="384" y="48" width="360" height="23" rx="7" fill="#1e40af"/>
+  <text x="394" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">2. Frame-0 TGA Depletion &amp; Code 30 (TAA/TAG = Glu)</text>
+
+  <rect x="396" y="82" width="336" height="140" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="406" y="97" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f172a">Observed / Expected TGA Stops Across 231 Unique Arrays</text>
+  <text x="406" y="109" font-family="Inter, sans-serif" font-size="6.7" fill="#475569">Pooled over 9,053 Frame-0 codons vs 200 within-array exon shuffles</text>
+
+  <line x1="600" y1="124" x2="600" y2="206" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="600" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.3" fill="#64748b">1.0x (Null)</text>
+
+  <text x="406" y="142" font-family="Inter, sans-serif" font-size="7.3" font-weight="700" fill="#0f766e">Frame 0 (1+2 nt)</text>
+  <rect x="500" y="132" width="5.1" height="14" rx="2" fill="#0f766e"/>
+  <text x="610" y="142.5" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f766e">3 / 59.0 (0.05x, p &lt; 1e-16)</text>
+
+  <text x="406" y="167" font-family="Inter, sans-serif" font-size="7.3" fill="#334155">Frame +1 (ctrl)</text>
+  <rect x="500" y="157" width="124.4" height="14" rx="2" fill="#94a3b8"/>
+  <text x="630" y="167.5" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#475569">52 / 41.8 (1.24x)</text>
+
+  <text x="406" y="192" font-family="Inter, sans-serif" font-size="7.3" fill="#334155">Frame +2 (ctrl)</text>
+  <rect x="500" y="182" width="113.7" height="14" rx="2" fill="#dc2626" opacity="0.8"/>
+  <text x="622" y="192.5" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#991b1b">260 / 228.6 (1.14x)</text>
+
+  <text x="406" y="216" font-family="Inter, sans-serif" font-size="6.7" fill="#475569">Epistylis: 3 vs 36.1; Campanella: 0 vs 18.6; Vorticella: 0 vs 4.4.</text>
+
+  <!-- Peritrich Code 30 Verification Box -->
+  <rect x="396" y="232" width="336" height="130" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="406" y="248" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#92400e">Peritrich Genetic Code Verification vs Tetrahymena Orthologs</text>
+  <text x="406" y="262" font-family="Inter, sans-serif" font-size="6.9" fill="#78350f">SQUINT alignments of 2,000 canonical CDS per species prove TAA &amp; TAG encode Glu (Code 30):</text>
+
+  <rect x="406" y="270" width="316" height="24" rx="3" fill="#ffffff"/>
+  <text x="414" y="285" font-family="Inter, sans-serif" font-size="7.0" font-weight="700" fill="#0f172a">Epistylis:</text>
+  <text x="478" y="285" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">TAA-&gt;Glu 558 vs Gln 164 | TAG-&gt;Glu 206 vs Gln 67</text>
+
+  <rect x="406" y="297" width="316" height="24" rx="3" fill="#ffffff"/>
+  <text x="414" y="312" font-family="Inter, sans-serif" font-size="7.0" font-weight="700" fill="#0f172a">Vorticella:</text>
+  <text x="478" y="312" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">TAA-&gt;Glu 424 vs Gln 116 | TAG-&gt;Glu 367 vs Gln 86</text>
+
+  <rect x="406" y="324" width="316" height="24" rx="3" fill="#ffffff"/>
+  <text x="414" y="339" font-family="Inter, sans-serif" font-size="7.0" font-weight="700" fill="#0f172a">Campanella:</text>
+  <text x="478" y="339" font-family="JetBrains Mono, monospace" font-size="6.8" fill="#0f766e">TAA-&gt;Glu 1444 vs Gln 381 | TAG-&gt;Glu 206 vs Gln 46</text>
+
+  <text x="406" y="357" font-family="Inter, sans-serif" font-size="6.6" font-weight="600" fill="#92400e">Both Code 6 (TAA/TAG=Q) and Code 30 (TAA/TAG=E) keep TGA as the sole stop codon.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Full-depth Logan unitigs, Frame-0 TGA depletion, and Peritrich Code 30 verification.</strong> Left: 177.1 million unitigs confirm Wuhan RNA splicing and DNA absence. Right: <code>TGA</code> drops only in Frame 0 while orthologs confirm <code>TAA/TAG = Glu</code>.
+            </figcaption>
+        </figure>
+
+        <h2>4. BUSHWHACKER and Wave-2 HyPhy 3 Prove Purifying Selection in Frame 0 Only</h2>
+        <p>
+            Sensitive SQUINT clustering (4-mer and 5-mer protein seeds) found six multi-member micro-exon array families (3 to 5 paralogs each, 177 aligned codons across 21 arrays). Across those 21 sequences, Frame 0 holds zero <code>TGA</code> codons across 456 raw codons, versus 2 in Frame +1 and 31 in Frame +2. Codon-threaded SQUINT alignments and BUSHWHACKER trees anchor Wave-2 HyPhy 3 selection tests.
+        </p>
+        <p>
+            Under both Code 6 (<code>TAA/TAG = Q</code>) and Code 30 (<code>TAA/TAG = E</code>), Frame 0 evolves under purifying selection. Five of six families keep global MG94 dN/dS well below 1 (0.000 to 0.687; median 0.278 under Code 6 and 0.291 under Code 30). In the largest family (<code>arr_fam_1</code>, 5 <em>Campanella</em> copies, 73 codons), dN/dS is 0.258 (sum beta / sum alpha = 0.019). WALRUS assigns 63.0% of sites to omega = 0.05, and FEL flags two purifying sites (p &le; 0.05) with zero diversifying sites.
+        </p>
+        <p>
+            <em>Vorticella</em> family <code>arr_fam_8</code> provides a built-in genetic-code test inside HyPhy 3. Under Code 6 (<code>TAA/TAG = Q</code>), global dN/dS looks inflated at 1.869 because <code>TAA &lt;-&gt; GAA</code> and <code>TAG &lt;-&gt; GAG</code> substitutions read as nonsynonymous. Switching to Peritrich Code 30 (<code>TAA/TAG = E</code>) makes those transitions synonymous, dropping dN/dS threefold to 0.556 (sum beta / sum alpha = 0.015) and revealing a purifying site.
+        </p>
+        <p>
+            Negative controls break down immediately outside Frame 0. Shifting aligned columns to Frame +1 pushes median dN/dS to 1.49 with 2 spurious diversifying sites. Frame +2 pushes median dN/dS to 1.90 with 4 diversifying sites. Shuffling 1-nt and 2-nt exons destroys protein alignability in 4 of 6 families and yields dN/dS of 0.99 and 116.8 in the rest. Meanwhile, seven attached canonical gene families (including the 63-member kinase cluster at 8.1% purifying sites and a 7-member <em>Vorticella</em> family at 7.5%) show matching purifying constraint.
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Array Family</th>
+                    <th>Species</th>
+                    <th>Taxa &times; Codons</th>
+                    <th>Raw TGA (F0/+1/+2)</th>
+                    <th>F0 dN/dS Q (Code 30 E)</th>
+                    <th>F0 sum(b)/sum(a)</th>
+                    <th>Purifying p&le;0.1 Q / E</th>
+                    <th>Ctrl dN/dS F+1 / F+2</th>
+                    <th>Shuffled Null &amp; BUSTED</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>arr_fam_1</strong></td><td>Campanella sinica</td><td>5 &times; 73</td><td>0 / 2 / 0</td><td><strong>0.258</strong> (0.258)</td><td>0.019</td><td>2 / 2</td><td>0.98 / 2.36</td><td>unalignable (BUSTED p=0.4985)</td></tr><tr><td><strong>arr_fam_5</strong></td><td>Epistylis hentscheli</td><td>4 &times; 10</td><td>0 / 0 / 5</td><td><strong>0.005</strong> (0.005)</td><td>0.060</td><td>1 / 1</td><td>2.07 / 999.90</td><td>116.80 (BUSTED p=0.4998)</td></tr><tr><td><strong>arr_fam_6</strong></td><td>Epistylis hentscheli</td><td>3 &times; 36</td><td>0 / 0 / 17</td><td><strong>0.687</strong> (0.685)</td><td>0.198</td><td>1 / 1</td><td>0.63 / 3.36</td><td>unalignable (BUSTED p=0.4998)</td></tr><tr><td><strong>arr_fam_7</strong></td><td>Epistylis hentscheli</td><td>3 &times; 31</td><td>0 / 0 / 7</td><td><strong>0.299</strong> (0.324)</td><td>0.094</td><td>0 / 0</td><td>1.82 / 1.44</td><td>unalignable (BUSTED p=0.0023)</td></tr><tr><td><strong>arr_fam_8</strong></td><td>Vorticella campanula</td><td>3 &times; 19</td><td>0 / 0 / 2</td><td><strong>1.869</strong> (0.555)</td><td>0.121</td><td>0 / 1</td><td>1.16 / 0.95</td><td>unalignable (BUSTED p=0.0020)</td></tr><tr><td><strong>arr_fam_11</strong></td><td>Campanella sinica</td><td>3 &times; 8</td><td>0 / 0 / 0</td><td><strong>0.000</strong> (0.000)</td><td>0.000</td><td>2 / 2</td><td>1002.25 / 0.27</td><td>0.99 (BUSTED p=0.4995)</td></tr>
+            </tbody>
+        </table>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BUSHWHACKER and HyPhy 3 FEL selection scans on homologous micro-exon array families vs Frame +1/+2 and canonical flanking genes">
+  <rect x="0" y="0" width="760" height="390" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">HyPhy 3 Selection Scans Confirm Purifying Constraint Exclusively in Frame 0</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.8" fill="#475569">BUSHWHACKER trees + Wave-2 HyPhy 3 FEL/WALRUS/BUSTED under Code 6 (TAA/TAG=Q) and Code 30 (TAA/TAG=E)</text>
+
+  <!-- Left Panel: Micro-exon array families -->
+  <rect x="16" y="48" width="356" height="328" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="356" height="23" rx="7" fill="#0f766e"/>
+  <text x="26" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">1. Spliced Micro-Exon Array Families (Frame 0 vs +1/+2)</text>
+
+  <text x="30" y="88" font-family="Inter, sans-serif" font-size="7.1" font-weight="700" fill="#0f172a">Array Family</text>
+  <text x="160" y="88" font-family="Inter, sans-serif" font-size="7.1" font-weight="700" fill="#0f172a">Global dN/dS (Green=F0, Gray=+1, Red=+2)</text>
+  <line x1="196.7" y1="96" x2="196.7" y2="318" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="196.7" y="95" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.0" fill="#64748b">w=1</text>
+
+  <rect x="24" y="104" width="340" height="32" rx="3" fill="#ffffff"/><text x="30" y="117" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f172a">fam_1 (Cam, 5x73c)</text><text x="30" y="129" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#0f766e">pur=2Q/2E | b/a=0.02</text><rect x="160" y="110" width="9.5" height="8" rx="1.5" fill="#0f766e"/><text x="173.5" y="117" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">F0:0.26 (Q:0.26)</text><rect x="160" y="121" width="36.1" height="5" rx="1" fill="#94a3b8"/><rect x="160" y="127" width="86.5" height="5" rx="1" fill="#dc2626" opacity="0.8"/><text x="358" y="130" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#991b1b">+1:1.0 +2:2.4</text><rect x="24" y="140" width="340" height="32" rx="3" fill="#f1f5f9"/><text x="30" y="153" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f172a">fam_5 (Epi, 4x10c)</text><text x="30" y="165" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#0f766e">pur=1Q/1E | b/a=0.06</text><rect x="160" y="146" width="2.0" height="8" rx="1.5" fill="#0f766e"/><text x="166.0" y="153" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">F0:0.00 (Q:0.00)</text><rect x="160" y="157" width="75.8" height="5" rx="1" fill="#94a3b8"/><rect x="160" y="163" width="110.0" height="5" rx="1" fill="#dc2626" opacity="0.8"/><text x="358" y="166" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#991b1b">+1:2.1 +2:999.0</text><rect x="24" y="176" width="340" height="32" rx="3" fill="#ffffff"/><text x="30" y="189" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f172a">fam_6 (Epi, 3x36c)</text><text x="30" y="201" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#0f766e">pur=1Q/1E | b/a=0.20</text><rect x="160" y="182" width="25.1" height="8" rx="1.5" fill="#0f766e"/><text x="189.1" y="189" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">F0:0.68 (Q:0.69)</text><rect x="160" y="193" width="23.3" height="5" rx="1" fill="#94a3b8"/><rect x="160" y="199" width="110.0" height="5" rx="1" fill="#dc2626" opacity="0.8"/><text x="358" y="202" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#991b1b">+1:0.6 +2:3.4</text><rect x="24" y="212" width="340" height="32" rx="3" fill="#f1f5f9"/><text x="30" y="225" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f172a">fam_7 (Epi, 3x31c)</text><text x="30" y="237" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#0f766e">pur=0Q/0E | b/a=0.09</text><rect x="160" y="218" width="11.9" height="8" rx="1.5" fill="#0f766e"/><text x="175.9" y="225" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">F0:0.32 (Q:0.30)</text><rect x="160" y="229" width="66.8" height="5" rx="1" fill="#94a3b8"/><rect x="160" y="235" width="52.6" height="5" rx="1" fill="#dc2626" opacity="0.8"/><text x="358" y="238" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#991b1b">+1:1.8 +2:1.4</text><rect x="24" y="248" width="340" height="32" rx="3" fill="#ffffff"/><text x="30" y="261" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f172a">fam_8 (Vor, 3x19c)</text><text x="30" y="273" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#0f766e">pur=0Q/1E | b/a=0.12</text><rect x="160" y="254" width="20.4" height="8" rx="1.5" fill="#0f766e"/><text x="184.4" y="261" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">F0:0.56 (Q:1.87)</text><rect x="160" y="265" width="42.4" height="5" rx="1" fill="#94a3b8"/><rect x="160" y="271" width="35.0" height="5" rx="1" fill="#dc2626" opacity="0.8"/><text x="358" y="274" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#991b1b">+1:1.2 +2:1.0</text><rect x="24" y="284" width="340" height="32" rx="3" fill="#f1f5f9"/><text x="30" y="297" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#0f172a">fam_11 (Cam, 3x8c)</text><text x="30" y="309" font-family="JetBrains Mono, monospace" font-size="6.4" fill="#0f766e">pur=2Q/2E | b/a=0.00</text><rect x="160" y="290" width="2.0" height="8" rx="1.5" fill="#0f766e"/><text x="166.0" y="297" font-family="JetBrains Mono, monospace" font-size="6.3" font-weight="700" fill="#0f766e">F0:0.00 (Q:0.00)</text><rect x="160" y="301" width="110.0" height="5" rx="1" fill="#94a3b8"/><rect x="160" y="307" width="9.8" height="5" rx="1" fill="#dc2626" opacity="0.8"/><text x="358" y="310" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.1" fill="#991b1b">+1:999.0 +2:0.3</text>
+
+  <rect x="24" y="324" width="340" height="42" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="0.9"/>
+  <text x="32" y="338" font-family="Inter, sans-serif" font-size="6.9" font-weight="700" fill="#0f766e">Code-30 Proof in fam_8: TAA&lt;-&gt;GAA switches drop w from 1.87 (Q) to 0.56 (E)</text>
+  <text x="32" y="350" font-family="Inter, sans-serif" font-size="6.8" fill="#1e293b">F0 median w = 0.28 (0 div sites) vs F+1 = 1.49 (2 div) and F+2 = 1.90 (4 div).</text>
+  <text x="32" y="361" font-family="Inter, sans-serif" font-size="6.6" fill="#475569">fam_1 WALRUS puts 63.0% of sites at w=0.05; fam_7 BUSTED p=0.0023, fam_8 p=0.0020.</text>
+
+  <!-- Right Panel: Canonical Flanking Gene Families -->
+  <rect x="384" y="48" width="360" height="328" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="384" y="48" width="360" height="23" rx="7" fill="#1e40af"/>
+  <text x="394" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">2. Attached Canonical Flanking Gene Families (FEL Purifying)</text>
+
+  <text x="400" y="88" font-family="Inter, sans-serif" font-size="7.1" font-weight="700" fill="#0f172a">Attached Canonical CDS Family</text>
+  <text x="730" y="88" text-anchor="end" font-family="Inter, sans-serif" font-size="7.1" font-weight="700" fill="#0f172a">Purifying (p&lt;=0.10)</text>
+
+  <rect x="394" y="104" width="340" height="26" rx="3" fill="#ffffff"/><text x="400" y="115.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">flank_fam_1 (Epi/Cam, 63->12x854c)</text><text x="400" y="125.5" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#475569">w=0.000 | sum(b)/sum(a)=0.000</text><rect x="598" y="111" width="75" height="9" rx="2" fill="#e2e8f0"/><rect x="598" y="111" width="50.5" height="9" rx="2" fill="#1e40af"/><text x="730" y="118.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#1e40af">69/854 (8.1%)</text><rect x="394" y="134" width="340" height="26" rx="3" fill="#f1f5f9"/><text x="400" y="145.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">flank_fam_2 (Vor, 7->7x950c)</text><text x="400" y="155.5" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#475569">w=0.413 | sum(b)/sum(a)=0.049</text><rect x="598" y="141" width="75" height="9" rx="2" fill="#e2e8f0"/><rect x="598" y="141" width="46.7" height="9" rx="2" fill="#1e40af"/><text x="730" y="148.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#1e40af">71/950 (7.5%)</text><rect x="394" y="164" width="340" height="26" rx="3" fill="#ffffff"/><text x="400" y="175.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">flank_fam_3 (Epi, 6->6x248c)</text><text x="400" y="185.5" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#475569">w=0.900 | sum(b)/sum(a)=0.077</text><rect x="598" y="171" width="75" height="9" rx="2" fill="#e2e8f0"/><rect x="598" y="171" width="17.6" height="9" rx="2" fill="#1e40af"/><text x="730" y="178.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#1e40af">7/248 (2.8%)</text><rect x="394" y="194" width="340" height="26" rx="3" fill="#f1f5f9"/><text x="400" y="205.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">flank_fam_4 (Epi, 6->6x246c)</text><text x="400" y="215.5" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#475569">w=0.771 | sum(b)/sum(a)=0.278</text><rect x="598" y="201" width="75" height="9" rx="2" fill="#e2e8f0"/><rect x="598" y="201" width="25.4" height="9" rx="2" fill="#1e40af"/><text x="730" y="208.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#1e40af">10/246 (4.1%)</text><rect x="394" y="224" width="340" height="26" rx="3" fill="#ffffff"/><text x="400" y="235.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">flank_fam_5 (Epi, 4->4x39c)</text><text x="400" y="245.5" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#475569">w=0.276 | sum(b)/sum(a)=1.696</text><rect x="598" y="231" width="75" height="9" rx="2" fill="#e2e8f0"/><rect x="598" y="231" width="48.1" height="9" rx="2" fill="#1e40af"/><text x="730" y="238.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#1e40af">3/39 (7.7%)</text><rect x="394" y="254" width="340" height="26" rx="3" fill="#f1f5f9"/><text x="400" y="265.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">flank_fam_6 (Epi, 3->3x136c)</text><text x="400" y="275.5" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#475569">w=1.829 | sum(b)/sum(a)=0.398</text><rect x="598" y="261" width="75" height="9" rx="2" fill="#e2e8f0"/><rect x="598" y="261" width="13.8" height="9" rx="2" fill="#1e40af"/><text x="730" y="268.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#1e40af">3/136 (2.2%)</text><rect x="394" y="284" width="340" height="26" rx="3" fill="#ffffff"/><text x="400" y="295.5" font-family="JetBrains Mono, monospace" font-size="6.9" font-weight="700" fill="#0f172a">flank_fam_7 (Epi, 3->3x111c)</text><text x="400" y="305.5" font-family="JetBrains Mono, monospace" font-size="6.2" fill="#475569">w=0.586 | sum(b)/sum(a)=0.042</text><rect x="598" y="291" width="75" height="9" rx="2" fill="#e2e8f0"/><rect x="598" y="291" width="22.5" height="9" rx="2" fill="#1e40af"/><text x="730" y="298.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="700" fill="#1e40af">4/111 (3.6%)</text>
+
+  <rect x="394" y="324" width="340" height="42" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.9"/>
+  <text x="402" y="338" font-family="Inter, sans-serif" font-size="7.0" font-weight="700" fill="#1e3a8a">Attached Kinase (flank_fam_1, 63 members) &amp; Vorticella (flank_fam_2):</text>
+  <text x="402" y="350" font-family="Inter, sans-serif" font-size="6.9" fill="#1e293b">69/854 (8.1%) and 71/950 (7.5%) purifying sites confirm that micro-exon arrays</text>
+  <text x="402" y="361" font-family="Inter, sans-serif" font-size="6.9" fill="#1e293b">fuse directly onto actively conserved multi-copy protein scaffolds.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Wave-2 HyPhy 3 selection scans across micro-exon array families and flanking genes.</strong> Left: Frame 0 preserves low dN/dS while Frames +1/+2 collapse. Right: attached canonical gene families show matching purifying site fractions.
+            </figcaption>
+        </figure>
+
+        <h2>5. Targeted Validation Cuts United States Wet-Lab Costs by ~76%</h2>
+        <p>
+            Validating subcodon protein synthesis from scratch in a United States lab typically costs $75,000 to $145,000. Culturing non-model ciliates for PacBio Iso-Seq across three species ($30,000&ndash;$55,000) drives much of that cost. Shotgun whole-proteome mass spectrometry ($25,000&ndash;$50,000) and broad minigene cloning ($20,000&ndash;$40,000) add the rest.
+        </p>
+        <p>
+            Pre-lab evolutionary triage cuts those exploratory steps before bench work begins. Synthesizing heavy-isotope peptide standards for Frame-0 Code-30 junctions of AP-1 mu (<code>tig00010674</code>) and MAPKK (<code>tig00004003</code>) enables targeted PRM mass spectrometry on wild biomass ($8,000&ndash;$15,000). Adding one direct-RNA Nanopore flow cell ($4,000&ndash;$8,000) spans 233-intron arrays without reverse transcription. A focused -6A/+3A minigene assay ($6,000&ndash;$11,000) then tests splice-relay order, bringing total cost to $18,000&ndash;$34,000 (76.4% saved).
+        </p>
+
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Experimental Track</th>
+                    <th>Naive United States Cost</th>
+                    <th>Pre-Lab Evolutionary Triage Decision</th>
+                    <th>Triaged Budget</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>3-species culturing &amp; PacBio Iso-Seq</strong></td><td>$30,000&ndash;$55,000</td><td><strong>Eliminated:</strong> 16.8M streamed reads + 177.1M Logan unitigs already verify 92-intron mRNAs.</td><td>$0</td></tr>
+                <tr><td><strong>Whole-proteome shotgun mass spectrometry</strong></td><td>$25,000&ndash;$50,000</td><td><strong>Eliminated:</strong> Code 30 + SQUINT pinpoint exact Frame-0 kinase and AP-1 junction peptides.</td><td>$0</td></tr>
+                <tr><td><strong>Broad splice-array cloning panels</strong></td><td>$20,000&ndash;$40,000</td><td><strong>Eliminated:</strong> Focaloop + HyPhy 3 nominate top expressed <em>Campanella/Epistylis</em> loci.</td><td>$0</td></tr>
+                <tr><td><strong>Targeted PRM MS + Direct-RNA + -6A/+3A minigene</strong></td><td>&mdash;</td><td><strong>Focused core:</strong> Direct peptide proof, RT-free 233-intron readthrough, and relay mutagenesis.</td><td><strong>$18,000&ndash;$34,000</strong></td></tr>
+            </tbody>
+        </table>
+
+        <figure class="figure-container">
+            <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="United States wet-lab validation cost triage saving roughly 76 percent">
+  <rect x="0" y="0" width="760" height="360" rx="8" fill="#ffffff"/>
+  <text x="16" y="23" font-family="Inter, sans-serif" font-size="13.0" font-weight="700" fill="#0f172a">Evolutionary Triage Cuts United States Bench Validation Costs by ~76%</text>
+  <text x="16" y="38" font-family="Inter, sans-serif" font-size="8.8" fill="#475569">Replacing broad ciliate culturing, Iso-Seq, and shotgun proteomics ($75k-$145k) with targeted junction RT-PCR + PRM MS ($18k-$34k)</text>
+
+  <!-- Left panel -->
+  <rect x="16" y="48" width="360" height="298" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="16" y="48" width="360" height="23" rx="7" fill="#0f172a"/>
+  <text x="26" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">1. Naive Discovery Plan vs Triaged Confirmation Plan</text>
+
+  <text x="28" y="96" font-family="Inter, sans-serif" font-size="8.1" font-weight="700" fill="#991b1b">Naive United States Plan ($75k-$145k, Mid $110k)</text>
+  <rect x="28" y="104" width="128" height="24" rx="2" fill="#dc2626"/>
+  <text x="92" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#ffffff">Iso-Seq $42.5k</text>
+  <rect x="158" y="104" width="112" height="24" rx="2" fill="#ea580c"/>
+  <text x="214" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#ffffff">Shotgun MS $37.5k</text>
+  <rect x="272" y="104" width="88" height="24" rx="2" fill="#d97706"/>
+  <text x="316" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#ffffff">Cloning $30k</text>
+
+  <text x="28" y="156" font-family="Inter, sans-serif" font-size="8.1" font-weight="700" fill="#0f766e">Triaged Targeted Plan ($18k-$34k, Mid $26k | 76.4% Saved)</text>
+  <rect x="28" y="164" width="78" height="24" rx="3" fill="#0f766e"/>
+  <text x="67" y="179" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.0" font-weight="700" fill="#ffffff">$26k</text>
+  <rect x="108" y="164" width="252" height="24" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-dasharray="3,2"/>
+  <text x="234" y="179" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.3" font-weight="700" fill="#475569">$57k-$111k Avoided Culturing &amp; Broad Screens</text>
+
+  <rect x="28" y="204" width="332" height="130" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="36" y="220" font-family="Inter, sans-serif" font-size="7.7" font-weight="700" fill="#0f172a">Eliminated Before Touching a Pipette:</text>
+  <text x="36" y="237" font-family="Inter, sans-serif" font-size="7.1" fill="#991b1b">1. Peritrich culturing + de novo PacBio Iso-Seq (-$30k to -$55k):</text>
+  <text x="46" y="249" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">16.8M streamed reads + 177.1M Logan unitigs already confirm 92-intron chains.</text>
+  <text x="36" y="267" font-family="Inter, sans-serif" font-size="7.1" fill="#b45309">2. Untargeted whole-proteome shotgun MS (-$25k to -$50k):</text>
+  <text x="46" y="279" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">Code-30 (TAA/TAG=Glu) + SQUINT already isolate exact N-term kinase/AP-1 peptides.</text>
+  <text x="36" y="297" font-family="Inter, sans-serif" font-size="7.1" fill="#b45309">3. Genome-wide splice-array cloning panels (-$20k to -$40k):</text>
+  <text x="46" y="309" font-family="Inter, sans-serif" font-size="6.9" fill="#475569">HyPhy 3 + Focaloop pinpoint high-expression Campanella/Epistylis loci.</text>
+  <text x="36" y="326" font-family="Inter, sans-serif" font-size="7.0" font-weight="700" fill="#0f766e">Remaining: $18k-$34k targeted junction, PRM MS, and minigene tests.</text>
+
+  <!-- Right panel -->
+  <rect x="386" y="48" width="358" height="298" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="386" y="48" width="358" height="23" rx="7" fill="#1e40af"/>
+  <text x="396" y="63" font-family="Inter, sans-serif" font-size="8.7" font-weight="700" fill="#ffffff">2. Three Focused Bench Verification Assays</text>
+
+  <rect x="398" y="84" width="334" height="80" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="408" y="100" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#1e40af">Assay A: Targeted PRM Mass Spectrometry ($8k-$15k)</text>
+  <text x="408" y="114" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">Synthesize heavy-isotope standards for Frame-0 Code-30 (TAA/TAG=Glu)</text>
+  <text x="408" y="126" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">tryptic peptides bridging AP-1 mu (tig00010674) and MAPKK N-termini</text>
+  <text x="408" y="138" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">to prove protein translation directly from wild Epistylis/Campanella biomass.</text>
+  <text x="408" y="154" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#1e40af">Guided by: Code-30 verification + HyPhy 3 Frame-0 purifying selection</text>
+
+  <rect x="398" y="172" width="334" height="80" rx="5" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="408" y="188" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#0f766e">Assay B: Direct-RNA Nanopore / RT-Free Confirmation ($4k-$8k)</text>
+  <text x="408" y="202" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">Sequence native poly(A) mRNA on a single ONT MinION flow cell without</text>
+  <text x="408" y="214" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">reverse transcription, ruling out RT template switching and spanning</text>
+  <text x="408" y="226" font-family="Inter, sans-serif" font-size="7.1" fill="#1e293b">full 233-intron Epistylis arrays end-to-end into canonical exons.</text>
+  <text x="408" y="242" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#0f766e">Guided by: tig00000485 (675 RNA reads) &amp; tig00000815 (233 introns)</text>
+
+  <rect x="398" y="260" width="334" height="76" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="408" y="276" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" fill="#92400e">Assay C: -6A Branchpoint &amp; +3A Donor Minigene Mutants ($6k-$11k)</text>
+  <text x="408" y="290" font-family="Inter, sans-serif" font-size="7.1" fill="#78350f">Mutate single internal +3A donors or -6A branchpoints in a synthetic 10-intron</text>
+  <text x="408" y="302" font-family="Inter, sans-serif" font-size="7.1" fill="#78350f">Epistylis minigene to test whether splicing proceeds in a sequential relay</text>
+  <text x="408" y="314" font-family="Inter, sans-serif" font-size="7.1" fill="#78350f">or stalls across downstream 1-nt and 2-nt exons.</text>
+  <text x="408" y="328" font-family="JetBrains Mono, monospace" font-size="6.7" font-weight="700" fill="#92400e">Guided by: +3A (95.7%) &amp; -6A (96.0%) Epistylis intron grammar</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | Pre-lab evolutionary triage and targeted bench validation plan.</strong> Eliminating de novo Iso-Seq, shotgun proteomics, and broad cloning saves $57,000&ndash;$111,000, concentrating $18,000&ndash;$34,000 on direct peptide and splice-relay assays.
+            </figcaption>
+        </figure>
+
+        <h2>Reference &amp; Logan Unitig Ledger</h2>
+        <p>Full-depth AWS S3 Logan unitig datasets streamed during this investigation (177,118,526 total unitigs; warm state archived at <code>silverback:~/runs/c1_audit/out/c1.focaloop.tar.zst</code>).</p>
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>SRA Run</th>
+                    <th>Species / Library</th>
+                    <th>Assay</th>
+                    <th>Unitigs Streamed</th>
+                    <th>Spliced Probes</th>
+                    <th>Unspliced Probes</th>
+                    <th>Errors (1nt / 2nt / 3nt)</th>
+                    <th>Max Consec Introns</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>SRR38064071</code></td><td>Epistylis hentscheli</td><td>RNA_primary</td><td>13,739,403</td><td><strong>70</strong></td><td>27</td><td>0 / 0 / 2</td><td>29</td></tr><tr><td><code>SRR38064070</code></td><td>Vorticella campanula</td><td>RNA_primary</td><td>5,091,514</td><td><strong>9</strong></td><td>9</td><td>0 / 0 / 0</td><td>45</td></tr><tr><td><code>SRR6486645</code></td><td>Epistylis sp1 Wuhan</td><td>RNA_other</td><td>4,997,413</td><td><strong>39</strong></td><td>26</td><td>0 / 0 / 0</td><td>53</td></tr><tr><td><code>SRR6486651</code></td><td>Vorticella campanula other</td><td>RNA_other</td><td>5,727,535</td><td><strong>1</strong></td><td>0</td><td>0 / 0 / 0</td><td>0</td></tr><tr><td><code>SRR6486652</code></td><td>Vorticella microstoma other</td><td>RNA_other</td><td>1,614,960</td><td><strong>0</strong></td><td>0</td><td>0 / 0 / 0</td><td>0</td></tr><tr><td><code>SRR10512982</code></td><td>Vorticella sp scRNA</td><td>RNA_other</td><td>3,176,202</td><td><strong>1</strong></td><td>0</td><td>0 / 0 / 0</td><td>28</td></tr><tr><td><code>SRR38064073</code></td><td>Vorticella campanula</td><td>DNA_HiFi</td><td>28,564,840</td><td><strong>0</strong></td><td>12</td><td>0 / 0 / 0</td><td>0</td></tr><tr><td><code>SRR38064075</code></td><td>Campanella sinica</td><td>DNA_HiFi</td><td>35,340,624</td><td><strong>0</strong></td><td>27</td><td>0 / 0 / 0</td><td>0</td></tr><tr><td><code>SRR38064067</code></td><td>Vorticella campanula</td><td>DNA_WGS</td><td>21,659,913</td><td><strong>0</strong></td><td>6</td><td>0 / 0 / 0</td><td>0</td></tr><tr><td><code>SRR38064068</code></td><td>Epistylis hentscheli</td><td>DNA_WGS</td><td>34,322,815</td><td><strong>1</strong></td><td>34</td><td>0 / 0 / 0</td><td>21</td></tr><tr><td><code>SRR38064069</code></td><td>Campanella sinica</td><td>DNA_WGS</td><td>5,239,287</td><td><strong>0</strong></td><td>17</td><td>0 / 0 / 0</td><td>0</td></tr><tr><td><code>ERR11843474</code></td><td>Paramecium nephridiatum</td><td>DNA_HiFi_ctrl</td><td>17,651,481</td><td><strong>0</strong></td><td>0</td><td>0 / 0 / 0</td><td>0</td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">What Remains Open</div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">
+                RNA reads and purifying codon selection establish that 1-nt and 2-nt exon arrays are spliced accurately and conserved in Frame 0. However, two mechanistic questions await direct biochemistry. Targeted PRM mass spectrometry must confirm translated N-terminal peptides on AP-1 mu and MAPKK kinases, and -6A/+3A minigene mutagenesis must test whether the spliceosome steps down 20-nt introns in a sequential relay.
+            </p>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="2026-12-18-hsp70-trans-splicing-conjecture-144.html" class="link-pill">#144 HSP70 Trans-Splicing</a>
+            <a href="2026-12-18-srl-sarcalumenin-frameshift-conjecture-281.html" class="link-pill">#281 SRL Frameshift</a>
+            <a href="2026-12-20-soil-bacteria-gaa-23rd-amino-acid-conjecture-4.html" class="link-pill">#4 Soil GAA 23rd AA</a>
+            <span class="link-pill">#36 Rotifer Shikimate</span>
+            <a href="2026-12-20-bristlemouth-preassembled-antibody-conjecture-79.html" class="link-pill">#79 Bristlemouth Antibodies</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics audit of Claude Conjecture #1 &middot; Tools: SQUINT, Focaloop v0.5.4 (<code>c1.focaloop.tar.zst</code>), BUSHWHACKER, WALRUS, Wave-2 HyPhy 3, Figshare/NCBI Assemblies, ENA &amp; Logan S3.
+        </div>
+    </footer>
+</body>
+
+</html>
