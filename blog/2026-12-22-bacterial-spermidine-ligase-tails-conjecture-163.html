@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #163 Audit: Bacterial Spermidine-Like Ligases and Neighboring Protein Tails</title>
+  <meta name="description" content="Independent primary-data audit of Problem #71 / Conjecture #163 across 2,000 bacterial genomes, codon selection models, 16 RNA-seq runs, and 366,155 raw mass spectra.">
+  <meta property="og:title" content="Conjecture #163: Do Bacterial Spermidine Ligases Modify Neighboring Proteins?">
+  <meta property="og:description" content="Genomics, selection, expression, and raw mass spectrometry converge on a +1,099.78 Da polymer attached to the C terminus of YgiB—with three open mechanistic puzzles.">
+  <meta property="og:image" content="images/conjecture_163_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="images/conjecture_163_card.png">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --blue: #0369a1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.72;
+      font-size: 17px;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 34px;
+      line-height: 1.18;
+      margin: 0 0 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 19px;
+      color: var(--muted);
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .verdict-pill {
+      display: inline-block;
+      background: var(--teal-bg);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+    }
+    h2 {
+      font-size: 25px;
+      margin: 44px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+    h3 {
+      font-size: 19px;
+      margin: 26px 0 10px;
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 18px;
+    }
+    .claim-box {
+      background: var(--surface);
+      border-left: 4px solid var(--teal);
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin: 24px 0 30px;
+    }
+    .claim-box .label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .claim-box blockquote {
+      margin: 0;
+      font-size: 18.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin: 26px 0 32px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi .k-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1.15;
+    }
+    .kpi .k-lbl {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    .callout {
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 24px 0;
+      border: 1px solid var(--border);
+    }
+    .callout.teal { background: var(--teal-bg); border-color: #99f6e4; }
+    .callout.amber { background: var(--amber-bg); border-color: #fde68a; }
+    .callout.red { background: var(--red-bg); border-color: #fecaca; }
+    .callout strong.c-head {
+      display: block;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .callout.teal strong.c-head { color: var(--teal); }
+    .callout.amber strong.c-head { color: var(--amber); }
+    .callout.red strong.c-head { color: var(--red); }
+    figure {
+      margin: 30px 0;
+      padding: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    figcaption {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 14.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .evo-card {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin: 28px 0;
+    }
+    .evo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .evo-score {
+      font-size: 32px;
+      font-weight: 800;
+      color: #2dd4bf;
+    }
+    .evo-dims {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .evo-dims { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: 27px; }
+    }
+    .evo-dim {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .evo-dim .d-name { font-size: 12px; color: #94a3b8; font-weight: 700; }
+    .evo-dim .d-val { font-size: 22px; font-weight: 800; color: #ffffff; margin-top: 2px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Independent Evolutionary Audit · Problem #71 · Conjecture #163</div>
+    <h1>Bacterial Spermidine-Like Ligases Pair With and Modify Neighboring Tail Proteins</h1>
+    <p class="subtitle">An end-to-end verification across 2,000 bacterial genomes, codon-level selection models, 16 bacterial transcriptomes, and 366,155 raw mass spectra confirms a C-terminal polymeric adduct on <em>Escherichia coli</em> YgiB while exposing three open biological puzzles.</p>
+    <div class="meta-row">
+      <span class="verdict-pill">Verdict: Corroborated (EvoMeter 87 / 100)</span>
+      <span>December 22, 2026</span>
+      <span>· Pure In-House Evolutionary &amp; Mass-Spec Stack</span>
+    </div>
+  </header>
+
+  <div class="claim-box">
+    <div class="label">Audited Conjecture</div>
+    <blockquote>“Bacterial ligases that attach spermidine to small peptides may also modify proteins encoded by neighboring genes.”</blockquote>
+  </div>
+
+  <p>In 1996, biochemists showed that a dual-domain enzyme in <em>Escherichia coli</em> couples two molecules of the tripeptide glutathione onto the polyamine spermidine. Almost every bacterial genome also carries shorter cousins of that enzyme that lack the glutathione-splitting domain. What those standalone ligases attach, and which proteins receive it, has stayed uncharacterized for three decades.</p>
+
+  <p>Our independent audit puts this hypothesis to four orthogonal empirical tests using primary public data. First, we map gene neighborhoods across two thousand representative bacteria from forty-eight phyla. Second, we measure codon-by-codon selection pressure on both the ligase pocket and its putative protein partner. Third, we track expression across seven growth stresses. Fourth, we inspect raw high-resolution mass spectra from intact and digested proteins.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="k-num">51.3% vs 2.2%</div>
+      <div class="k-lbl">Standalone ligases paired with conserved tail proteins vs random genes across 2,000 genomes (0.0% for true glutathione-spermidine synthases).</div>
+    </div>
+    <div class="kpi">
+      <div class="k-num">93.7%</div>
+      <div class="k-lbl">Terminal glycine or serine endings among ligase-paired tails vs 13.4% in unpaired tails carrying the same internal motif.</div>
+    </div>
+    <div class="kpi">
+      <div class="k-num">beta = 0</div>
+      <div class="k-lbl">Zero nonsynonymous substitutions at the anchor motif, the last two glycines, and all four ligase catalytic residues.</div>
+    </div>
+    <div class="kpi">
+      <div class="k-num">+1,099.78 Da</div>
+      <div class="k-lbl">Verified mass adduct localized onto the last four residues of YgiB (-0.82 parts per million) with four 243.16 Da repeats.</div>
+    </div>
+  </div>
+
+  <h2>1. Half of Standalone Ligases Sit Beside Conserved Tail Proteins</h2>
+
+  <p>Classic glutathionylspermidine synthase, encoded by <em>gss</em>, fuses an amidase domain onto an enzyme core related to grasp-fold ligases. Its shorter relatives, typified by <em>E. coli</em> YgiC and YjfC, keep only the ligase core. Scanning two thousand representative bacterial genomes reveals that more than half of these short ligases sit within three genes of a protein ending in a distinctive glycine-glycine-aromatic-glycine motif.</p>
+
+  <p>Matched controls establish that this pairing is not genomic clutter. Across forty thousand random genes, only 2.2 percent sit near such a tail. Across eighteen thousand other grasp-fold ligases, the rate is 2.0 percent. Among thirty-two true bifunctional glutathionylspermidine synthases, zero sit beside a tail protein.</p>
+
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 445" style="width:100%;height:auto;display:block;background:#ffffff" style="background:#ffffff">
+
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1e293b; }
+  .title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+  .subtitle { font-size: 11.5px; fill: #475569; }
+  .axis { stroke: #94a3b8; stroke-width: 1; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+  .lbl { font-size: 11px; fill: #334155; }
+  .lbl-b { font-size: 11px; font-weight: 700; fill: #0f172a; }
+  .small { font-size: 9.5px; fill: #475569; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+
+<text x="20" y="26" class="title">Fig. 1. Genomic neighborhood enrichment, phylum split, and terminal Gly/Ser specificity</text>
+<text x="20" y="44" class="subtitle">2,000 representative bacterial genomes (GTDB r232 / RefSeq); genus-weighted summary rates unless noted</text>
+<text x="20" y="72" class="lbl-b">A. Adjacent GG(F/Y/W)G tail within 3 genes (%)</text>
+<line x1="210.0" y1="82" x2="210.0" y2="401" class="grid"/>
+<text x="210.0" y="417" text-anchor="middle" class="small">0%</text>
+<line x1="266.2" y1="82" x2="266.2" y2="401" class="grid"/>
+<text x="266.2" y="417" text-anchor="middle" class="small">25%</text>
+<line x1="322.5" y1="82" x2="322.5" y2="401" class="grid"/>
+<text x="322.5" y="417" text-anchor="middle" class="small">50%</text>
+<line x1="378.8" y1="82" x2="378.8" y2="401" class="grid"/>
+<text x="378.8" y="417" text-anchor="middle" class="small">75%</text>
+<line x1="435.0" y1="82" x2="435.0" y2="401" class="grid"/>
+<text x="435.0" y="417" text-anchor="middle" class="small">100%</text>
+<text x="202" y="100" text-anchor="end" class="lbl">Verrucomicrobiota (n=7)</text>
+<rect x="210" y="89" width="192.8" height="16" rx="2.5" fill="#0f766e"/>
+<text x="408.8" y="101" class="lbl-b">85.7%</text>
+<text x="202" y="129" text-anchor="end" class="lbl">Pseudomonadota (n=271)</text>
+<rect x="210" y="118" width="181.8" height="16" rx="2.5" fill="#0f766e"/>
+<text x="397.8" y="130" class="lbl-b">80.8%</text>
+<text x="202" y="158" text-anchor="end" class="lbl">Actinomycetota (n=124)</text>
+<rect x="210" y="147" width="170.6" height="16" rx="2.5" fill="#0f766e"/>
+<text x="386.6" y="159" class="lbl-b">75.8%</text>
+<text x="202" y="187" text-anchor="end" class="lbl">All YgiC/YjfC-like (n=693)</text>
+<rect x="210" y="176" width="115.4" height="16" rx="2.5" fill="#0284c7"/>
+<text x="331.4" y="188" class="lbl-b">51.3%</text>
+<text x="202" y="216" text-anchor="end" class="lbl">Bacteroidota (n=39)</text>
+<rect x="210" y="205" width="28.8" height="16" rx="2.5" fill="#38bdf8"/>
+<text x="244.8" y="217" class="lbl-b">12.8%</text>
+<text x="202" y="245" text-anchor="end" class="lbl">Bacillota (n=158)</text>
+<rect x="210" y="234" width="5.6" height="16" rx="2.5" fill="#dc2626"/>
+<text x="221.6" y="246" class="lbl-b">2.5%</text>
+<text x="202" y="274" text-anchor="end" class="lbl">Campylobacterota (n=41)</text>
+<rect x="210" y="263" width="5.4" height="16" rx="2.5" fill="#dc2626"/>
+<text x="221.4" y="275" class="lbl-b">2.4%</text>
+<text x="202" y="303" text-anchor="end" class="lbl">Random gene controls (n=40k)</text>
+<rect x="210" y="292" width="5.0" height="16" rx="2.5" fill="#94a3b8"/>
+<text x="220.9" y="304" class="lbl-b">2.2%</text>
+<text x="202" y="332" text-anchor="end" class="lbl">Other ATP-grasp (n=18.5k)</text>
+<rect x="210" y="321" width="4.5" height="16" rx="2.5" fill="#94a3b8"/>
+<text x="220.5" y="333" class="lbl-b">2.0%</text>
+<text x="202" y="361" text-anchor="end" class="lbl">Gss P0AES0 clade (n=32)</text>
+<rect x="210" y="350" width="2.5" height="16" rx="2.5" fill="#64748b"/>
+<text x="218.5" y="362" class="lbl-b">0.0%</text>
+<text x="202" y="390" text-anchor="end" class="lbl">Catalytic mutants (n=7)</text>
+<rect x="210" y="379" width="2.5" height="16" rx="2.5" fill="#64748b"/>
+<text x="218.5" y="391" class="lbl-b">0.0%</text>
+<text x="505" y="72" class="lbl-b">B. C-terminal Gly/Ser preference &amp; export topology</text>
+<line x1="715.0" y1="88" x2="715.0" y2="304" class="grid"/>
+<text x="715.0" y="320" text-anchor="middle" class="small">0%</text>
+<line x1="756.2" y1="88" x2="756.2" y2="304" class="grid"/>
+<text x="756.2" y="320" text-anchor="middle" class="small">25%</text>
+<line x1="797.5" y1="88" x2="797.5" y2="304" class="grid"/>
+<text x="797.5" y="320" text-anchor="middle" class="small">50%</text>
+<line x1="838.8" y1="88" x2="838.8" y2="304" class="grid"/>
+<text x="838.8" y="320" text-anchor="middle" class="small">75%</text>
+<line x1="880.0" y1="88" x2="880.0" y2="304" class="grid"/>
+<text x="880.0" y="320" text-anchor="middle" class="small">100%</text>
+<text x="707" y="111" text-anchor="end" class="lbl">Ligase-paired -1 Gly/Ser (n=365)</text>
+<rect x="715" y="98" width="154.6" height="20" rx="3" fill="#0f766e"/>
+<text x="875.6" y="112" class="lbl-b">93.7%</text>
+<text x="707" y="155" text-anchor="end" class="lbl">Exported / membrane-bound</text>
+<rect x="715" y="142" width="155.9" height="20" rx="3" fill="#7c3aed"/>
+<text x="876.9" y="156" class="lbl-b">94.5%</text>
+<text x="707" y="199" text-anchor="end" class="lbl">Internal -12..-4 Gly/Ser</text>
+<rect x="715" y="186" width="95.9" height="20" rx="3" fill="#0284c7"/>
+<text x="816.9" y="200" class="lbl-b">58.1%</text>
+<text x="707" y="243" text-anchor="end" class="lbl">Ligase-free GG(FYW)G -1 (n=15.9k)</text>
+<rect x="715" y="230" width="22.1" height="20" rx="3" fill="#94a3b8"/>
+<text x="743.1" y="244" class="lbl-b">13.4%</text>
+<text x="707" y="287" text-anchor="end" class="lbl">GS-rich >=45% no-ligase -1 (n=910)</text>
+<rect x="715" y="274" width="6.6" height="20" rx="3" fill="#cbd5e1"/>
+<text x="727.6" y="288" class="lbl-b">4.0%</text>
+<rect x="505" y="338" width="395" height="86" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="520" y="359" class="lbl-b">Key comparative audit findings:</text>
+<text x="520" y="377" class="small">1. Nearly half (175/365) of paired tails lie outside the classic DUF1190 family.</text>
+<text x="520" y="394" class="small">2. 94.5% of paired tails carry lipobox/signal/TM export motifs, yet the ligase</text>
+<text x="520" y="409" class="small">   is cytosolic; Bacillota &amp; Campylobacterota drop to 2.4-2.5% noise floor.</text>
+</svg>
+    <figcaption><strong>Figure 1. Comparative neighborhood audit across 2,000 representative bacterial genomes.</strong> Panel A contrasts three-gene adjacency rates for short YgiC/YjfC-like ligases across phyla against random genes, unrelated grasp-fold ligases, true <em>gss</em> enzymes, and catalytic-tetrad mutants. Panel B measures terminal glycine or serine enrichment and predicted membrane-export signals.</figcaption>
+  </figure>
+
+  <p>Catalytic competence governs whether the pair survives. Across more than five thousand related proteins in public sequence databases, fifty-nine lack the conserved catalytic tetrad corresponding to residues Arg100, Asp102, Glu115, and Asn117. We examined seven distinct bacterial lineages carrying real substitutions at those active-site positions in reference assemblies. None of the seven retained an adjacent tail gene, whereas intact paralogs in two of those same genera kept their partners.</p>
+
+  <p>Two critical caveats temper this genomic picture. First, nine of eleven testable bacterial phyla enrich the pair at least fivefold, reaching over eighty percent in Pseudomonadota and Verrucomicrobiota. Yet Bacillota and Campylobacterota fall back to the 2.4 to 2.5 percent background rate, even though Campylobacterota keep the catalytic tetrad and sit beside conserved lipoproteins. Second, automated gene callers occasionally miss the ligase altogether: a six-frame nucleotide scan in <em>Thermobispora bispora</em> recovered an unannotated, stop-free ligase gene sandwiched right between a glycine-rich tail protein and a conserved neighbor.</p>
+
+  <div class="callout amber">
+    <strong class="c-head">Audit Caveat · The Export Topology Paradox</strong>
+    Nearly half of paired tail substrates (175 of 365) fall outside the canonical DUF1190 protein family, showing that short tail-bearing substrates exist across unrelated folds. More puzzling still, 94.5 percent of all paired tail proteins carry predicted lipoprotein boxes, secretion leaders, or transmembrane helices, whereas the ligase itself lacks any export signal. Either modification occurs inside the cytoplasm before or during secretion, or an uncharacterized membrane partner shuttles the conjugate.
+  </div>
+
+  <h2>2. Selection Locks Both Ends of the Tail and the Ligase Active Site</h2>
+
+  <p>If an enzyme modifies a protein terminus, natural selection should guard both the docking motif and the modified residue itself while letting the spacer between them drift. Codon-level selection modeling across forty-six enterobacterial YgiB homologs recovers that exact U-shaped footprint. The five-residue anchor spanning Arg196 through Gly200 shows zero nonsynonymous turnover across the entire clade.</p>
+
+  <p>Downstream of that anchor, the serine- and threonine-rich linker tolerates frequent amino-acid substitutions, including episodic diversifying shifts. Constraint then snaps back down at the extreme terminus. Both Gly222 and the final Gly223 exhibit zero nonsynonymous substitutions, matching the terminal glycine specificity seen across three hundred thirty-nine genera.</p>
+
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 405" style="width:100%;height:auto;display:block;background:#ffffff" style="background:#ffffff">
+
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1e293b; }
+  .title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+  .subtitle { font-size: 11.5px; fill: #475569; }
+  .axis { stroke: #94a3b8; stroke-width: 1; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+  .lbl { font-size: 11px; fill: #334155; }
+  .lbl-b { font-size: 11px; font-weight: 700; fill: #0f172a; }
+  .small { font-size: 9.5px; fill: #475569; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+
+<text x="20" y="26" class="title">Fig. 2. U-shaped purifying selection across the YgiB tail and ligase catalytic site (HyPhy 3 FEL)</text>
+<text x="20" y="44" class="subtitle">Nonsynonymous rate (beta) per codon across 46 Enterobacterales YgiB orthologs; stars mark FEL p &lt; 0.001, red dots MEME p &lt; 0.05</text>
+<rect x="299.1" y="76" width="106.4" height="189" fill="#ccfbf1" opacity="0.55"/>
+<rect x="533.2" y="76" width="255.4" height="189" fill="#fef3c7" opacity="0.45"/>
+<rect x="852.4" y="76" width="42.6" height="189" fill="#ccfbf1" opacity="0.55"/>
+<text x="352.3" y="91" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">RGGFG anchor</text>
+<text x="660.9" y="91" text-anchor="middle" class="small" style="fill:#b45309;font-weight:700">Permissive Ser/Thr linker</text>
+<text x="873.7" y="91" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">GG</text>
+<line x1="65" y1="265.0" x2="895" y2="265.0" class="grid"/>
+<text x="57" y="269.0" text-anchor="end" class="small">0.0</text>
+<line x1="65" y1="213.9" x2="895" y2="213.9" class="grid"/>
+<text x="57" y="217.9" text-anchor="end" class="small">0.5</text>
+<line x1="65" y1="162.8" x2="895" y2="162.8" class="grid"/>
+<text x="57" y="166.8" text-anchor="end" class="small">1.0</text>
+<line x1="65" y1="111.8" x2="895" y2="111.8" class="grid"/>
+<text x="57" y="115.8" text-anchor="end" class="small">1.5</text>
+<text x="20" y="170.5" text-anchor="middle" transform="rotate(-90 20 170.5)" class="lbl-b">Nonsynonymous rate (beta)</text>
+<line x1="65" y1="265" x2="895" y2="265" class="axis"/>
+<rect x="68.4" y="257.6" width="14.5" height="7.4" rx="1.5" fill="#0284c7"/>
+<text x="75.6" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">A</text>
+<text x="75.6" y="292" text-anchor="middle" class="small">185</text>
+<rect x="89.7" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="96.9" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="96.9" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">P</text>
+<rect x="111.0" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="118.2" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="118.2" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">K</text>
+<rect x="132.3" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="139.5" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="139.5" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">P</text>
+<rect x="153.5" y="257.2" width="14.5" height="7.8" rx="1.5" fill="#0284c7"/>
+<text x="160.8" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">A</text>
+<rect x="174.8" y="260.2" width="14.5" height="4.8" rx="1.5" fill="#0f766e"/>
+<circle cx="182.1" cy="248.2" r="3.2" fill="#dc2626"/>
+<text x="182.1" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">T</text>
+<text x="182.1" y="292" text-anchor="middle" class="small">190</text>
+<rect x="196.1" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="203.3" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="203.3" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">T</text>
+<rect x="217.4" y="226.5" width="14.5" height="38.5" rx="1.5" fill="#f59e0b"/>
+<circle cx="224.6" cy="214.5" r="3.2" fill="#dc2626"/>
+<text x="224.6" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">T</text>
+<rect x="238.7" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="245.9" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="245.9" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">T</text>
+<rect x="259.9" y="245.5" width="14.5" height="19.5" rx="1.5" fill="#0284c7"/>
+<text x="267.2" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">V</text>
+<rect x="281.2" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="288.5" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="288.5" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">T</text>
+<text x="288.5" y="292" text-anchor="middle" class="small">195</text>
+<rect x="302.5" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="309.7" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="309.7" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">R</text>
+<text x="309.7" y="292" text-anchor="middle" class="small">196</text>
+<rect x="323.8" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="331.0" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="331.0" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">G</text>
+<rect x="345.1" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="352.3" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="352.3" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">G</text>
+<rect x="366.4" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="373.6" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="373.6" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">F</text>
+<text x="373.6" y="292" text-anchor="middle" class="small">199</text>
+<rect x="387.6" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="394.9" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="394.9" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">G</text>
+<text x="394.9" y="292" text-anchor="middle" class="small">200</text>
+<rect x="408.9" y="247.1" width="14.5" height="17.9" rx="1.5" fill="#0284c7"/>
+<text x="416.2" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">E</text>
+<rect x="430.2" y="245.0" width="14.5" height="20.0" rx="1.5" fill="#0284c7"/>
+<text x="437.4" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">S</text>
+<rect x="451.5" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="458.7" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="458.7" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">V</text>
+<rect x="472.8" y="244.2" width="14.5" height="20.8" rx="1.5" fill="#0284c7"/>
+<text x="480.0" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">A</text>
+<rect x="494.0" y="261.7" width="14.5" height="3.3" rx="1.5" fill="#0f766e"/>
+<text x="501.3" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">K</text>
+<text x="501.3" y="292" text-anchor="middle" class="small">205</text>
+<rect x="515.3" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="522.6" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="522.6" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">Q</text>
+<rect x="536.6" y="231.2" width="14.5" height="33.8" rx="1.5" fill="#f59e0b"/>
+<circle cx="543.8" cy="219.2" r="3.2" fill="#dc2626"/>
+<text x="543.8" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">S</text>
+<rect x="557.9" y="232.7" width="14.5" height="32.3" rx="1.5" fill="#0284c7"/>
+<text x="565.1" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">T</text>
+<rect x="579.2" y="258.7" width="14.5" height="6.3" rx="1.5" fill="#f59e0b"/>
+<text x="586.4" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">M</text>
+<rect x="600.5" y="255.9" width="14.5" height="9.1" rx="1.5" fill="#0284c7"/>
+<circle cx="607.7" cy="243.9" r="3.2" fill="#dc2626"/>
+<text x="607.7" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">Q</text>
+<text x="607.7" y="292" text-anchor="middle" class="small">210</text>
+<rect x="621.7" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="629.0" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="629.0" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">R</text>
+<rect x="643.0" y="252.6" width="14.5" height="12.4" rx="1.5" fill="#f59e0b"/>
+<text x="650.3" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">S</text>
+<rect x="664.3" y="246.5" width="14.5" height="18.5" rx="1.5" fill="#0284c7"/>
+<text x="671.5" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">A</text>
+<rect x="685.6" y="224.8" width="14.5" height="40.2" rx="1.5" fill="#0284c7"/>
+<text x="692.8" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">T</text>
+<rect x="706.9" y="260.3" width="14.5" height="4.7" rx="1.5" fill="#0f766e"/>
+<text x="714.1" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">G</text>
+<text x="714.1" y="292" text-anchor="middle" class="small">215</text>
+<rect x="728.1" y="242.5" width="14.5" height="22.5" rx="1.5" fill="#0284c7"/>
+<text x="735.4" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">T</text>
+<rect x="749.4" y="215.7" width="14.5" height="49.3" rx="1.5" fill="#f59e0b"/>
+<text x="756.7" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">S</text>
+<rect x="770.7" y="214.3" width="14.5" height="50.7" rx="1.5" fill="#0284c7"/>
+<text x="777.9" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">S</text>
+<rect x="792.0" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="799.2" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="799.2" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">R</text>
+<rect x="813.3" y="247.9" width="14.5" height="17.1" rx="1.5" fill="#0284c7"/>
+<circle cx="820.5" cy="235.9" r="3.2" fill="#dc2626"/>
+<text x="820.5" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">S</text>
+<text x="820.5" y="292" text-anchor="middle" class="small">220</text>
+<rect x="834.6" y="257.4" width="14.5" height="7.6" rx="1.5" fill="#0284c7"/>
+<text x="841.8" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">M</text>
+<rect x="855.8" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="863.1" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="863.1" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">G</text>
+<text x="863.1" y="292" text-anchor="middle" class="small">222</text>
+<rect x="877.1" y="262.5" width="14.5" height="2.5" rx="1.5" fill="#0f766e"/>
+<text x="884.4" y="258.5" text-anchor="middle" class="small" style="fill:#0f766e;font-weight:700">*</text>
+<text x="884.4" y="279" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a">G</text>
+<text x="884.4" y="292" text-anchor="middle" class="small">223</text>
+<rect x="65" y="314" width="405" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="78" y="333" class="lbl-b">YgiC Ligase Constraint (43 full-length orthologs):</text>
+<text x="78" y="351" class="small">• Catalytic tetrad R100, D102, E115, N117: all beta = 0.0001 (p &lt;= 8.5e-10)</text>
+<text x="78" y="368" class="small">• RELAX (tail-paired vs unpaired): K = 1.164, p = 0.00256 (intensified)</text>
+<rect x="485" y="314" width="410" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="498" y="333" class="lbl-b">Multi-phylum &amp; non-DUF1190 validation:</text>
+<text x="498" y="351" class="small">• 60-species DUF1190 reproduces GGFG (beta=0) &amp; terminal GG (beta=0, p&lt;1e-7)</text>
+<text x="498" y="368" class="small">• Red dots: MEME episodic selection (S220 p=5.1e-4; Actino BUSTED p=0.04)</text>
+</svg>
+    <figcaption><strong>Figure 2. U-shaped purifying selection on the YgiB C-terminal tail and ligase catalytic core.</strong> Codon-by-codon nonsynonymous substitution rates (beta) from HyPhy 3 FEL across 46 enterobacterial YgiB orthologs drop to zero at both the RGGFG anchor (positions 196–200) and the extreme C-terminal di-glycine (222–223), separated by an unconstrained Ser/Thr spacer.</figcaption>
+  </figure>
+
+  <p>A sixty-species multi-phylum alignment of the canonical tail-protein family reproduces the same twin constraint valleys. Even among actinobacterial tail proteins outside that family, selection pins down the aromatic glycine anchor while letting the spacer diversify episodically. Meanwhile, on the ligase side, all four catalytic tetrad residues in forty-three full-length YgiC orthologs show zero nonsynonymous rate, and tail-paired ligases experience significantly stronger purifying intensity than unpaired homologs.</p>
+
+  <p>Why do the ligase and its tail track so tightly across species? One explanation is that recombination reshuffles the intervening spacers while purifying selection preserves the functional lock-and-key ends. Recombination tests indeed detect strong topological shifts across both enterobacterial and actinobacterial tail alignments, ruling out a single uniform tree.</p>
+
+  <h2>3. Constitutive Transcript Co-Regulation Independent of Polyamine Synthesis</h2>
+
+  <p>If YgiC modifies YgiB under routine physiological conditions, both genes should be transcribed together in living cells. Using Focaloop in prokaryotic mode, we streamed assembly graphs from sixteen paired-end <em>E. coli</em> transcriptome sequencing runs spanning seven media and stress conditions. Streaming the compressed graph archive consumed twenty-seven-fold less data than raw sequencing files, and all six follow-up stress contrasts ran offline with zero additional network traffic.</p>
+
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" style="width:100%;height:auto;display:block;background:#ffffff" style="background:#ffffff">
+
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1e293b; }
+  .title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+  .subtitle { font-size: 11.5px; fill: #475569; }
+  .axis { stroke: #94a3b8; stroke-width: 1; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+  .lbl { font-size: 11px; fill: #334155; }
+  .lbl-b { font-size: 11px; font-weight: 700; fill: #0f172a; }
+  .small { font-size: 9.5px; fill: #475569; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+
+<text x="20" y="26" class="title">Fig. 3. Transcriptional co-regulation of ygiB and ygiC decoupled from gss and yjfM/yjfC</text>
+<text x="20" y="44" class="subtitle">Focaloop v0.5.4 (16 E. coli MG1655 RNA-seq runs; log2 fold-change vs M9 glucose; 0-new-byte offline queries)</text>
+<circle cx="24" cy="64" r="5" fill="#0f766e"/>
+<text x="33" y="68" class="small" style="font-weight:600">ygiB (tail, mean 1,163)</text>
+<circle cx="201" cy="64" r="5" fill="#0284c7"/>
+<text x="210" y="68" class="small" style="font-weight:600">ygiC (ligase, mean 1,275)</text>
+<circle cx="378" cy="64" r="5" fill="#d97706"/>
+<text x="387" y="68" class="small" style="font-weight:600">gss (Gsp synth., mean 2,904)</text>
+<circle cx="555" cy="64" r="5" fill="#94a3b8"/>
+<text x="564" y="68" class="small" style="font-weight:600">speD (polyamine, mean 877)</text>
+<circle cx="732" cy="64" r="5" fill="#dc2626"/>
+<text x="741" y="68" class="small" style="font-weight:600">yjfM (paralog, mean 15)</text>
+<rect x="155" y="88.0" width="730" height="38.1" fill="#f8fafc"/>
+<rect x="155" y="164.3" width="730" height="38.1" fill="#f8fafc"/>
+<rect x="155" y="240.6" width="730" height="38.1" fill="#f8fafc"/>
+<rect x="155" y="316.9" width="730" height="38.1" fill="#f8fafc"/>
+<line x1="202.4" y1="88" x2="202.4" y2="355" class="grid"/>
+<text x="202.4" y="371" text-anchor="middle" class="small">-3</text>
+<line x1="297.2" y1="88" x2="297.2" y2="355" class="grid"/>
+<text x="297.2" y="371" text-anchor="middle" class="small">-2</text>
+<line x1="392.0" y1="88" x2="392.0" y2="355" class="grid"/>
+<text x="392.0" y="371" text-anchor="middle" class="small">-1</text>
+<line x1="486.8" y1="88" x2="486.8" y2="355" class="axis"/>
+<text x="486.8" y="371" text-anchor="middle" class="small">+0</text>
+<line x1="581.6" y1="88" x2="581.6" y2="355" class="grid"/>
+<text x="581.6" y="371" text-anchor="middle" class="small">+1</text>
+<line x1="676.4" y1="88" x2="676.4" y2="355" class="grid"/>
+<text x="676.4" y="371" text-anchor="middle" class="small">+2</text>
+<line x1="771.2" y1="88" x2="771.2" y2="355" class="grid"/>
+<text x="771.2" y="371" text-anchor="middle" class="small">+3</text>
+<line x1="866.0" y1="88" x2="866.0" y2="355" class="grid"/>
+<text x="866.0" y="371" text-anchor="middle" class="small">+4</text>
+<text x="520.0" y="390" text-anchor="middle" class="lbl-b">log2 Fold-Change vs M9 Glucose</text>
+<text x="145" y="111.1" text-anchor="end" class="lbl-b">Acetate</text>
+<line x1="493.5" y1="102.1" x2="481.1" y2="102.1" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="493.5" cy="102.1" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="481.1" cy="102.1" r="5.2" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="344.6" cy="112.1" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="326.6" cy="112.1" r="5.2" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="578.8" cy="117.1" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="149.2" text-anchor="end" class="lbl-b">Li-Acetate</text>
+<line x1="504.8" y1="140.2" x2="472.6" y2="140.2" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="504.8" cy="140.2" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="472.6" cy="140.2" r="5.2" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="515.3" cy="150.2" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="414.8" cy="150.2" r="5.2" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="488.7" cy="155.2" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="187.4" text-anchor="end" class="lbl-b">Sorbitol + Arg</text>
+<line x1="522.8" y1="178.4" x2="490.6" y2="178.4" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="522.8" cy="178.4" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="490.6" cy="178.4" r="5.2" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="401.5" cy="188.4" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="475.4" cy="188.4" r="5.2" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="593.0" cy="193.4" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="225.5" text-anchor="end" class="lbl-b">Terrific Broth</text>
+<line x1="527.6" y1="216.5" x2="534.2" y2="216.5" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="527.6" cy="216.5" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="534.2" cy="216.5" r="5.2" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="452.7" cy="226.5" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="472.6" cy="226.5" r="5.2" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="511.5" cy="231.5" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="263.6" text-anchor="end" class="lbl-b">Stationary</text>
+<line x1="384.4" y1="254.6" x2="383.5" y2="254.6" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="384.4" cy="254.6" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="383.5" cy="254.6" r="5.2" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="576.9" cy="264.6" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="271.6" cy="264.6" r="5.2" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="561.7" cy="269.6" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="301.8" text-anchor="end" class="lbl-b">Paraquat</text>
+<line x1="418.6" y1="292.8" x2="373.1" y2="292.8" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="418.6" cy="292.8" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="373.1" cy="292.8" r="5.2" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="466.0" cy="302.8" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="187.2" cy="302.8" r="5.2" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="687.8" cy="307.8" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="339.9" text-anchor="end" class="lbl-b">Anaerobic</text>
+<line x1="337.0" y1="330.9" x2="412.9" y2="330.9" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="337.0" cy="330.9" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="412.9" cy="330.9" r="5.2" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="741.8" cy="340.9" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="289.6" cy="340.9" r="5.2" fill="#94a3b8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="845.2" cy="345.9" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+</svg>
+    <figcaption><strong>Figure 3. Lockstep transcriptional regulation of <em>ygiB</em> and <em>ygiC</em> across seven physiological states.</strong> Log2 fold-changes relative to M9 glucose minimal medium from 16 <em>E. coli</em> MG1655 RNA-seq runs show <em>ygiB</em> and <em>ygiC</em> tracking together at high baseline abundance, decoupled from <em>gss</em>, polyamine synthesis (<em>speD</em>), and the low-abundance <em>yjfM</em>/<em>yjfC</em> paralog pair.</figcaption>
+  </figure>
+
+  <p>The primary pair is both abundant and tightly coordinated. Across minimal glucose and acetate cultures, both genes maintain roughly twelve hundred normalized transcript counts, moving almost identically into stationary phase, oxidative paraquat stress, anaerobic growth, and rich broth. By contrast, true glutathionylspermidine synthase plunges during acetate growth and surges almost sevenfold under anaerobic conditions, confirming independent regulation.</p>
+
+  <p>The second paralog pair behaves completely differently. Both <em>yjfM</em> and <em>yjfC</em> sit near background levels during aerobic growth, around fifteen to forty normalized counts, before jumping sharply under oxygen deprivation and oxidative stress. This transcriptional split explains why rich-medium proteomics rarely samples the second pair and suggests distinct physiological niches for the two operons.</p>
+
+  <h2>4. Raw Spectra Isolate a +1,099.78 Da Polymer on YgiB in Minimal Acetate</h2>
+
+  <p>Published top-down proteomics catalogs offered an immediate puzzle: across more than eleven thousand five hundred reported proteoforms in four public bacterial surveys, neither YgiB nor YjfM appeared even once. Checking the search settings solved that mystery. Standard top-down pipelines cap open mass-shift windows at plus or minus five hundred daltons, making any modification near one kilodalton mathematically invisible.</p>
+
+  <p>To test the raw physics directly, we downloaded unprocessed instrument files and scanned three hundred sixty-six thousand tandem spectra without relying on pre-filtered peptide lists. In acetate minimal medium from <em>E. coli</em> strain 25922, six high-confidence matches emerged within twelve parts per million, compared with only two weak coincidences across four hundred random decoy mass shifts.</p>
+
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 445" style="width:100%;height:auto;display:block;background:#ffffff" style="background:#ffffff">
+
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1e293b; }
+  .title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+  .subtitle { font-size: 11.5px; fill: #475569; }
+  .axis { stroke: #94a3b8; stroke-width: 1; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+  .lbl { font-size: 11px; fill: #334155; }
+  .lbl-b { font-size: 11px; font-weight: 700; fill: #0f172a; }
+  .small { font-size: 9.5px; fill: #475569; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+
+<text x="20" y="26" class="title">Fig. 4. Raw MS2 localization of the +1,099.78 Da adduct to the YgiB C terminus</text>
+<text x="20" y="44" class="subtitle">E. coli ATCC 25922 (MSV000091610 scan=720; precursor m/z 547.079, z=9, error -0.82 ppm; YgiB residues 186-223)</text>
+<rect x="20" y="58" width="880" height="74" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="34" y="76" class="lbl-b">Fragment ion coverage locking +1,099.7805 Da (C51H101N15O11) onto C-terminal SMGG:</text>
+<text x="42.0" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">P</text>
+<text x="62.2" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">K</text>
+<path d="M 52.1 112 L 52.1 92 L 58.1 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="82.4" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">P</text>
+<path d="M 72.3 112 L 72.3 92 L 78.3 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="102.6" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">A</text>
+<text x="122.8" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">T</text>
+<path d="M 132.9 92 L 132.9 112 L 126.9 112" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+<path d="M 112.7 112 L 112.7 92 L 118.7 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="143.0" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">T</text>
+<path d="M 153.1 92 L 153.1 112 L 147.1 112" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+<path d="M 132.9 112 L 132.9 92 L 138.9 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="163.2" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">T</text>
+<path d="M 173.3 92 L 173.3 112 L 167.3 112" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+<path d="M 153.1 112 L 153.1 92 L 159.1 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="183.4" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">T</text>
+<path d="M 173.3 112 L 173.3 92 L 179.3 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="203.6" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">V</text>
+<path d="M 193.5 112 L 193.5 92 L 199.5 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="223.8" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">T</text>
+<path d="M 213.7 112 L 213.7 92 L 219.7 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="244.0" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">R</text>
+<path d="M 233.9 112 L 233.9 92 L 239.9 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="264.2" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">G</text>
+<path d="M 254.1 112 L 254.1 92 L 260.1 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="284.4" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">G</text>
+<path d="M 274.3 112 L 274.3 92 L 280.3 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="304.6" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">F</text>
+<text x="324.8" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">G</text>
+<text x="345.0" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">E</text>
+<text x="365.2" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">S</text>
+<path d="M 355.1 112 L 355.1 92 L 361.1 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="385.4" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">V</text>
+<text x="405.6" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">A</text>
+<path d="M 395.5 112 L 395.5 92 L 401.5 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="425.8" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">K</text>
+<path d="M 415.7 112 L 415.7 92 L 421.7 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="446.0" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">Q</text>
+<path d="M 435.9 112 L 435.9 92 L 441.9 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="466.2" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">S</text>
+<path d="M 456.1 112 L 456.1 92 L 462.1 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="486.4" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">T</text>
+<text x="506.6" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">M</text>
+<text x="526.8" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">Q</text>
+<text x="547.0" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">R</text>
+<text x="567.2" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">S</text>
+<text x="587.4" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">A</text>
+<text x="607.6" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">T</text>
+<text x="627.8" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">G</text>
+<text x="648.0" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">T</text>
+<text x="668.2" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">S</text>
+<text x="688.4" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">S</text>
+<text x="708.6" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f172a">R</text>
+<text x="728.8" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f766e">S</text>
+<path d="M 718.7 112 L 718.7 92 L 724.7 92" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<text x="749.0" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f766e">M</text>
+<text x="769.2" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f766e">G</text>
+<text x="789.4" y="106" text-anchor="middle" class="mono" style="font-size:13px;font-weight:700;fill:#0f766e">G</text>
+<text x="822" y="105" class="mono" style="font-size:11px;font-weight:700;fill:#dc2626">+1,099.78</text>
+<text x="34" y="124" class="small"><tspan style="fill:#0284c7;font-weight:700">Blue hooks: unmodified b5-b7 (-1.5 to -2.0 ppm)</tspan>   |   <tspan style="fill:#dc2626;font-weight:700">Red hooks: +1,099.78 Da shifted y4..y37 (y4 (SMGG) at -1.12 ppm)</tspan></text>
+<line x1="70" y1="398.0" x2="895" y2="398.0" class="grid"/>
+<text x="62" y="402.0" text-anchor="end" class="small">0%</text>
+<line x1="70" y1="339.8" x2="895" y2="339.8" class="grid"/>
+<text x="62" y="343.8" text-anchor="end" class="small">25%</text>
+<line x1="70" y1="281.5" x2="895" y2="281.5" class="grid"/>
+<text x="62" y="285.5" text-anchor="end" class="small">50%</text>
+<line x1="70" y1="223.2" x2="895" y2="223.2" class="grid"/>
+<text x="62" y="227.2" text-anchor="end" class="small">75%</text>
+<line x1="70" y1="165.0" x2="895" y2="165.0" class="grid"/>
+<text x="62" y="169.0" text-anchor="end" class="small">100%</text>
+<text x="22" y="281.5" text-anchor="middle" transform="rotate(-90 22 281.5)" class="lbl-b">Relative Intensity</text>
+<line x1="70" y1="398" x2="895" y2="398" class="axis"/>
+<line x1="87.9" y1="398" x2="87.9" y2="402" class="axis"/>
+<text x="87.9" y="414" text-anchor="middle" class="small">480</text>
+<line x1="159.7" y1="398" x2="159.7" y2="402" class="axis"/>
+<text x="159.7" y="414" text-anchor="middle" class="small">500</text>
+<line x1="231.4" y1="398" x2="231.4" y2="402" class="axis"/>
+<text x="231.4" y="414" text-anchor="middle" class="small">520</text>
+<line x1="303.2" y1="398" x2="303.2" y2="402" class="axis"/>
+<text x="303.2" y="414" text-anchor="middle" class="small">540</text>
+<line x1="374.9" y1="398" x2="374.9" y2="402" class="axis"/>
+<text x="374.9" y="414" text-anchor="middle" class="small">560</text>
+<line x1="446.6" y1="398" x2="446.6" y2="402" class="axis"/>
+<text x="446.6" y="414" text-anchor="middle" class="small">580</text>
+<line x1="518.4" y1="398" x2="518.4" y2="402" class="axis"/>
+<text x="518.4" y="414" text-anchor="middle" class="small">600</text>
+<line x1="590.1" y1="398" x2="590.1" y2="402" class="axis"/>
+<text x="590.1" y="414" text-anchor="middle" class="small">620</text>
+<line x1="661.8" y1="398" x2="661.8" y2="402" class="axis"/>
+<text x="661.8" y="414" text-anchor="middle" class="small">640</text>
+<line x1="733.6" y1="398" x2="733.6" y2="402" class="axis"/>
+<text x="733.6" y="414" text-anchor="middle" class="small">660</text>
+<line x1="805.3" y1="398" x2="805.3" y2="402" class="axis"/>
+<text x="805.3" y="414" text-anchor="middle" class="small">680</text>
+<line x1="877.1" y1="398" x2="877.1" y2="402" class="axis"/>
+<text x="877.1" y="414" text-anchor="middle" class="small">700</text>
+<text x="482.5" y="432" text-anchor="middle" class="lbl-b">Fragment m/z (MS2 top 120 + matched ions)</text>
+<line x1="334.2" y1="398" x2="334.2" y2="165.0" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="315.4" y1="398" x2="315.4" y2="205.0" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="532.4" y1="398" x2="532.4" y2="210.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="315.0" y1="398" x2="315.0" y2="218.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="531.9" y1="398" x2="531.9" y2="232.1" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="329.3" y1="398" x2="329.3" y2="241.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="532.9" y1="398" x2="532.9" y2="245.8" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="584.1" y1="398" x2="584.1" y2="248.2" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="329.7" y1="398" x2="329.7" y2="254.1" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="584.7" y1="398" x2="584.7" y2="259.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="314.6" y1="398" x2="314.6" y2="260.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="315.8" y1="398" x2="315.8" y2="263.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="335.4" y1="398" x2="335.4" y2="268.5" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="583.6" y1="398" x2="583.6" y2="269.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="533.4" y1="398" x2="533.4" y2="282.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="480.6" y1="398" x2="480.6" y2="288.5" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="330.1" y1="398" x2="330.1" y2="289.0" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="328.9" y1="398" x2="328.9" y2="298.9" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="585.2" y1="398" x2="585.2" y2="301.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="316.2" y1="398" x2="316.2" y2="304.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="473.3" y1="398" x2="473.3" y2="312.8" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="472.9" y1="398" x2="472.9" y2="316.5" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="531.3" y1="398" x2="531.3" y2="317.9" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="480.1" y1="398" x2="480.1" y2="321.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="583.1" y1="398" x2="583.1" y2="323.5" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="473.8" y1="398" x2="473.8" y2="326.5" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="314.2" y1="398" x2="314.2" y2="329.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="481.1" y1="398" x2="481.1" y2="331.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="474.2" y1="398" x2="474.2" y2="333.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="481.6" y1="398" x2="481.6" y2="341.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="457.2" y1="398" x2="457.2" y2="342.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="533.9" y1="398" x2="533.9" y2="344.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="328.5" y1="398" x2="328.5" y2="344.5" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="330.5" y1="398" x2="330.5" y2="345.1" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="305.0" y1="398" x2="305.0" y2="346.5" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="429.8" y1="398" x2="429.8" y2="348.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="322.2" y1="398" x2="322.2" y2="350.8" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="479.6" y1="398" x2="479.6" y2="351.6" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="305.4" y1="398" x2="305.4" y2="353.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="330.9" y1="398" x2="330.9" y2="354.0" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="323.0" y1="398" x2="323.0" y2="355.6" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="322.6" y1="398" x2="322.6" y2="358.1" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="471.5" y1="398" x2="471.5" y2="358.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="430.3" y1="398" x2="430.3" y2="359.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="304.6" y1="398" x2="304.6" y2="361.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="316.6" y1="398" x2="316.6" y2="361.8" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="304.2" y1="398" x2="304.2" y2="361.9" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="429.3" y1="398" x2="429.3" y2="362.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="585.7" y1="398" x2="585.7" y2="362.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="456.7" y1="398" x2="456.7" y2="362.8" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="457.6" y1="398" x2="457.6" y2="363.0" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="472.2" y1="398" x2="472.2" y2="363.1" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="305.8" y1="398" x2="305.8" y2="364.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="637.0" y1="398" x2="637.0" y2="366.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="308.6" y1="398" x2="308.6" y2="367.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="308.2" y1="398" x2="308.2" y2="367.5" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="470.8" y1="398" x2="470.8" y2="368.0" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="474.7" y1="398" x2="474.7" y2="368.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="307.8" y1="398" x2="307.8" y2="368.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="458.1" y1="398" x2="458.1" y2="368.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="635.4" y1="398" x2="635.4" y2="368.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="472.4" y1="398" x2="472.4" y2="368.8" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="635.9" y1="398" x2="635.9" y2="368.9" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="636.4" y1="398" x2="636.4" y2="369.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="321.8" y1="398" x2="321.8" y2="370.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="321.4" y1="398" x2="321.4" y2="372.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="323.4" y1="398" x2="323.4" y2="372.5" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="428.8" y1="398" x2="428.8" y2="372.5" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="534.4" y1="398" x2="534.4" y2="372.9" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="317.0" y1="398" x2="317.0" y2="373.9" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="430.9" y1="398" x2="430.9" y2="373.9" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="379.6" y1="398" x2="379.6" y2="374.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="482.1" y1="398" x2="482.1" y2="374.6" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="466.2" y1="398" x2="466.2" y2="374.8" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="309.0" y1="398" x2="309.0" y2="376.5" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="380.3" y1="398" x2="380.3" y2="377.0" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="321.0" y1="398" x2="321.0" y2="377.1" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="351.5" y1="398" x2="351.5" y2="377.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="523.1" y1="398" x2="523.1" y2="379.0" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="614.3" y1="398" x2="614.3" y2="379.1" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="465.3" y1="398" x2="465.3" y2="379.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="456.3" y1="398" x2="456.3" y2="379.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="586.2" y1="398" x2="586.2" y2="380.1" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="615.0" y1="398" x2="615.0" y2="380.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="334.9" y1="398" x2="334.9" y2="380.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="465.7" y1="398" x2="465.7" y2="380.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="575.4" y1="398" x2="575.4" y2="380.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="634.9" y1="398" x2="634.9" y2="380.5" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="458.5" y1="398" x2="458.5" y2="381.0" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="297.8" y1="398" x2="297.8" y2="381.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="335.3" y1="398" x2="335.3" y2="381.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="352.1" y1="398" x2="352.1" y2="381.9" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="303.8" y1="398" x2="303.8" y2="382.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="331.3" y1="398" x2="331.3" y2="382.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="637.5" y1="398" x2="637.5" y2="382.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="482.6" y1="398" x2="482.6" y2="382.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="297.4" y1="398" x2="297.4" y2="382.6" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="350.9" y1="398" x2="350.9" y2="382.7" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="312.7" y1="398" x2="312.7" y2="383.2" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="534.9" y1="398" x2="534.9" y2="383.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="574.9" y1="398" x2="574.9" y2="383.5" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="312.2" y1="398" x2="312.2" y2="383.8" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="307.4" y1="398" x2="307.4" y2="384.0" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="325.8" y1="398" x2="325.8" y2="384.1" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="523.6" y1="398" x2="523.6" y2="384.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="378.9" y1="398" x2="378.9" y2="384.7" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="464.8" y1="398" x2="464.8" y2="384.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="564.1" y1="398" x2="564.1" y2="384.8" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="574.4" y1="398" x2="574.4" y2="385.0" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="301.0" y1="398" x2="301.0" y2="385.3" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="524.2" y1="398" x2="524.2" y2="385.6" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="563.4" y1="398" x2="563.4" y2="385.6" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="530.3" y1="398" x2="530.3" y2="385.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="431.4" y1="398" x2="431.4" y2="385.9" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="352.7" y1="398" x2="352.7" y2="386.0" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="687.7" y1="398" x2="687.7" y2="386.4" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="540.0" y1="398" x2="540.0" y2="386.7" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="562.6" y1="398" x2="562.6" y2="386.7" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="309.4" y1="398" x2="309.4" y2="386.8" stroke="#94a3b8" stroke-width="1.1"/>
+<line x1="142.8" y1="398" x2="142.8" y2="389.2" stroke="#0284c7" stroke-width="2.2"/>
+<line x1="505.2" y1="398" x2="505.2" y2="388.2" stroke="#0284c7" stroke-width="2.2"/>
+<line x1="867.7" y1="398" x2="867.7" y2="393.9" stroke="#0284c7" stroke-width="2.2"/>
+<line x1="103.4" y1="398" x2="103.4" y2="394.0" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="197.2" y1="398" x2="197.2" y2="393.9" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="613.6" y1="398" x2="613.6" y2="387.9" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="297.0" y1="398" x2="297.0" y2="390.7" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="377.0" y1="398" x2="377.0" y2="393.6" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="772.0" y1="398" x2="772.0" y2="393.8" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="686.7" y1="398" x2="686.7" y2="394.0" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="289.9" y1="398" x2="289.9" y2="392.3" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="464.4" y1="398" x2="464.4" y2="390.4" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="103.4" y1="394.0" x2="97.4" y2="354.0" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="97.4" y="340.0" text-anchor="middle" class="small" style="fill:#dc2626;font-weight:700">y4+3 (SMGG)</text>
+<text x="97.4" y="351.0" text-anchor="middle" class="small" style="fill:#dc2626;font-weight:700">-1.12 ppm</text>
+<line x1="142.8" y1="389.2" x2="164.8" y2="315.2" stroke="#0284c7" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="164.8" y="301.2" text-anchor="middle" class="small" style="fill:#0284c7;font-weight:700">b5+1</text>
+<text x="164.8" y="312.2" text-anchor="middle" class="small" style="fill:#0284c7;font-weight:700">-1.51 ppm</text>
+<line x1="328.5" y1="254.1" x2="292.5" y2="238.1" stroke="#0f172a" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="292.5" y="224.1" text-anchor="middle" class="small" style="fill:#0f172a;font-weight:700">M+9</text>
+<text x="292.5" y="235.1" text-anchor="middle" class="small" style="fill:#0f172a;font-weight:700">-0.82 ppm</text>
+<line x1="378.9" y1="384.7" x2="378.9" y2="339.7" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="378.9" y="336.7" text-anchor="middle" class="small" style="fill:#dc2626;font-weight:700">y17+5</text>
+<line x1="464.4" y1="390.4" x2="446.4" y2="294.4" stroke="#7c3aed" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="446.4" y="280.4" text-anchor="middle" class="small" style="fill:#7c3aed;font-weight:700">[M-243.16]+8</text>
+<text x="446.4" y="291.4" text-anchor="middle" class="small" style="fill:#7c3aed;font-weight:700">-3.47 ppm</text>
+<line x1="470.8" y1="368.0" x2="490.8" y2="347.0" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="490.8" y="344.0" text-anchor="middle" class="small" style="fill:#dc2626;font-weight:700">y18+5</text>
+<line x1="531.3" y1="317.9" x2="507.3" y2="299.9" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="507.3" y="285.9" text-anchor="middle" class="small" style="fill:#dc2626;font-weight:700">y31+7</text>
+<text x="507.3" y="296.9" text-anchor="middle" class="small" style="fill:#dc2626;font-weight:700">-1.00 ppm</text>
+<line x1="584.1" y1="248.2" x2="608.1" y2="244.2" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="608.1" y="230.2" text-anchor="middle" class="small" style="fill:#dc2626;font-weight:700">y26+6 / y32+7</text>
+<text x="608.1" y="241.2" text-anchor="middle" class="small" style="fill:#dc2626;font-weight:700">+0.41 ppm</text>
+<line x1="634.9" y1="380.5" x2="656.9" y2="357.5" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="656.9" y="354.5" text-anchor="middle" class="small" style="fill:#dc2626;font-weight:700">y33+7</text>
+<line x1="867.7" y1="393.9" x2="861.7" y2="371.9" stroke="#0284c7" stroke-width="0.9" stroke-dasharray="2,2"/>
+<text x="861.7" y="357.9" text-anchor="middle" class="small" style="fill:#0284c7;font-weight:700">b7+1</text>
+<text x="861.7" y="368.9" text-anchor="middle" class="small" style="fill:#0284c7;font-weight:700">-1.98 ppm</text>
+</svg>
+    <figcaption><strong>Figure 4. Raw tandem mass spectrum localizing the +1,099.78 Da polymer onto the YgiB C terminus.</strong> Precursor scan 720 (<em>m/z</em> 547.079, <em>z</em> = 9, -0.82 ppm error) from acetate-grown <em>E. coli</em> matches unmodified N-terminal <em>b5</em>–<em>b7</em> fragments alongside 17 shifted C-terminal <em>y</em>-ions down to <em>y4</em> (SMGG) at -1.12 ppm, plus direct loss of one 243.16 Da repeating subunit (-3.47 ppm).</figcaption>
+  </figure>
+
+  <p>One spectrum in particular nails down the molecular architecture. Scan 720 matches the final thirty-eight residues of YgiB carrying an extra 1,099.7805 daltons at an error below one part per million. Unmodified N-terminal fragments establish that the first thirty-four residues of that segment carry no adduct. Meanwhile, a dense ladder of seventeen C-terminal fragments—reaching all the way down to the final four residues—carries the full mass shift, accompanied by direct precursor loss of a 243.158-dalton subunit.</p>
+
+  <p>Exact mass arithmetic turns that repeating step into a chemical signature. Subtracting the mass of a spermidine amide linkage leaves exactly 116.01096 daltons. Across all chemically valid carbon, hydrogen, nitrogen, and oxygen combinations within fifteen parts per million, only one formula fits: a four-carbon diacid unit matching fumarate or dehydrated malate at minus 0.01 parts per million error.</p>
+
+  <p>Combining one spermidine anchor with four alternating repeats yields a polymer mass of 1,099.78049 daltons, matching the observed YgiB ion almost to the sixth decimal place. Surprisingly, neither a standalone single-spermidine species nor any modified YgiB hit appeared in rich broth from the same dataset. Likewise, an eight-species screen of fast tryptic digests yielded zero strong multi-ion tail identifications across three hundred thirty-one thousand spectra, demonstrating how easily immonium-ion peak spacing creates false positives unless backed by sequence-specific backbone ladders.</p>
+
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" style="width:100%;height:auto;display:block;background:#ffffff" style="background:#ffffff">
+
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1e293b; }
+  .title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+  .subtitle { font-size: 11.5px; fill: #475569; }
+  .lbl { font-size: 11px; fill: #334155; }
+  .lbl-b { font-size: 11px; font-weight: 700; fill: #0f172a; }
+  .small { font-size: 9.5px; fill: #475569; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+
+<text x="20" y="26" class="title">Fig. 5. Cross-dataset proteomics audit and chemical stoichiometry of the +1,099.78 Da adduct</text>
+<text x="20" y="44" class="subtitle">366,155 raw MS2 spectra plus 11,553 published TopPIC proteoform rows compared against 400-mass decoy controls</text>
+<text x="20" y="72" class="lbl-b">A. Discovery &amp; blind spots across public proteomics cohorts</text>
+<rect x="20" y="84" width="450" height="58" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1"/>
+<rect x="20" y="84" width="6" height="58" rx="2" fill="#0f766e"/>
+<text x="34" y="101" class="lbl-b" style="fill:#0f766e">E. coli ATCC 25922 Acetate FAIMS (11,265 MS2)</text>
+<text x="34" y="118" class="lbl">6 strict (&lt;=12 ppm) hits | scan=720: 20 b/y ions, -0.82 ppm</text>
+<text x="34" y="133" class="small">Second acetate replicate: 24 hits &lt;=15 ppm; 0.0025 decoy/shift</text>
+<rect x="20" y="150" width="450" height="58" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<rect x="20" y="150" width="6" height="58" rx="2" fill="#475569"/>
+<text x="34" y="167" class="lbl-b" style="fill:#475569">E. coli ATCC 25922 Rich LB FAIMS (11,818 MS2)</text>
+<text x="34" y="184" class="lbl">0 strict (&lt;=12 ppm) hits (24 precursor-only decoys -&gt; 2)</text>
+<text x="34" y="199" class="small">Signal undetected in rich LB despite constitutive mRNA</text>
+<rect x="20" y="216" width="450" height="58" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+<rect x="20" y="216" width="6" height="58" rx="2" fill="#b45309"/>
+<text x="34" y="233" class="lbl-b" style="fill:#b45309">E. coli MG1655 Intact Top-Down (7 runs, 9,398 MS2)</text>
+<text x="34" y="250" class="lbl">616 precursor matches -&gt; 3 weak (&lt;=6 ions, 0 steps)</text>
+<text x="34" y="265" class="small">No multi-ion C-terminal ladders isolated</text>
+<rect x="20" y="282" width="450" height="58" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+<rect x="20" y="282" width="6" height="58" rx="2" fill="#b91c1c"/>
+<text x="34" y="299" class="lbl-b" style="fill:#b91c1c">Published TopPIC Catalogs (4 studies, 11,553 rows)</text>
+<text x="34" y="316" class="lbl">0 YgiB / YjfM / YgiC / YjfC / Gss proteoforms reported</text>
+<text x="34" y="331" class="small">Default +/-500 Da window misses +856.62 &amp; +1,099.78 Da</text>
+<rect x="20" y="348" width="450" height="58" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<rect x="20" y="348" width="6" height="58" rx="2" fill="#475569"/>
+<text x="34" y="365" class="lbl-b" style="fill:#475569">8 Enterobacterales Tryptic Runs (331,269 MS2)</text>
+<text x="34" y="382" class="lbl">0 strong (&gt;=4-ion, &lt;=8 ppm) tail hits across 8 species</text>
+<text x="34" y="397" class="small">Loose 243.16/3 spacing triggers 1,140 decoy false positives</text>
+<text x="495" y="72" class="lbl-b">B. Exact polymer stoichiometry (unique CHNO fit at -0.01 ppm)</text>
+<rect x="495" y="84" width="405" height="322" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="512" y="100" width="371" height="48" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+<text x="524" y="117" class="lbl-b" style="fill:#0284c7">Base anchor: Spermidine amide (-H2O)</text>
+<text x="871" y="117" text-anchor="end" class="mono" style="font-size:11px;font-weight:700;fill:#0f172a">+127.14733 Da</text>
+<text x="524" y="132" class="mono" style="font-size:10px;fill:#334155">C7 H17 N3 O(-1)</text>
+<text x="524" y="143" class="small">Absent as standalone top-down species</text>
+<line x1="697" y1="148" x2="697" y2="158" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="693,154 701,154 697,159" fill="#94a3b8"/>
+<rect x="512" y="160" width="371" height="48" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="524" y="177" class="lbl-b" style="fill:#7c3aed">Unique C4H4O4 linker addition</text>
+<text x="871" y="177" text-anchor="end" class="mono" style="font-size:11px;font-weight:700;fill:#0f172a">+116.01096 Da</text>
+<text x="524" y="192" class="mono" style="font-size:10px;fill:#334155">C4 H4 O4 (-0.01 ppm)</text>
+<text x="524" y="203" class="small">Only even-electron CHNO formula within 15 ppm</text>
+<line x1="697" y1="208" x2="697" y2="218" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="693,214 701,214 697,219" fill="#94a3b8"/>
+<rect x="512" y="220" width="371" height="48" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<text x="524" y="237" class="lbl-b" style="fill:#0f766e">Observed MS2 repeat step</text>
+<text x="871" y="237" text-anchor="end" class="mono" style="font-size:11px;font-weight:700;fill:#0f172a">+243.15829 Da</text>
+<text x="524" y="252" class="mono" style="font-size:10px;fill:#334155">C11 H21 N3 O3</text>
+<text x="524" y="263" class="small">Direct [M - 243.16]+8 loss in scan=720 (-3.47 ppm)</text>
+<line x1="697" y1="268" x2="697" y2="278" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="693,274 701,274 697,279" fill="#94a3b8"/>
+<rect x="512" y="280" width="371" height="48" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<text x="524" y="297" class="lbl-b" style="fill:#0f766e">n = 3 polymer (minus-one step)</text>
+<text x="871" y="297" text-anchor="end" class="mono" style="font-size:11px;font-weight:700;fill:#0f172a">+856.62220 Da</text>
+<text x="524" y="312" class="mono" style="font-size:10px;fill:#334155">C40 H80 N12 O8</text>
+<text x="524" y="323" class="small">Base + 3 x C11H21N3O3 repeat units</text>
+<line x1="697" y1="328" x2="697" y2="338" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="693,334 701,334 697,339" fill="#94a3b8"/>
+<rect x="512" y="340" width="371" height="48" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="524" y="357" class="lbl-b" style="fill:#dc2626">n = 4 intact adduct (scan=720)</text>
+<text x="871" y="357" text-anchor="end" class="mono" style="font-size:11px;font-weight:700;fill:#0f172a">+1,099.78049 Da</text>
+<text x="524" y="372" class="mono" style="font-size:10px;fill:#334155">C51 H101 N15 O11</text>
+<text x="524" y="383" class="small">Base + 4 x C11H21N3O3 (-0.82 ppm on YgiB SMGG)</text>
+</svg>
+    <figcaption><strong>Figure 5. Cross-study proteomics screen and chemical polymer stoichiometry.</strong> Panel A contrasts strict sequence-verified detections in acetate FAIMS runs against rich LB, unfractionated MG1655 intact top-down runs, published TopPIC catalogs, and 331,269 tryptic spectra across eight Enterobacterales species. Panel B shows the unique CHNO fit linking spermidine, the 116.011 Da C4H4O4 unit, the 243.158 Da step, and the +1,099.78 Da adduct.</figcaption>
+  </figure>
+
+  <h2>5. Verdict, Scorecard, and Bench Triage Budget</h2>
+
+  <p>The core biological claim of Conjecture #163 stands corroborated across four independent primary-data modules. Standalone YgiC-class ligases co-localize with conserved glycine- or serine-terminated tail proteins at twenty-four times background and lose those partners whenever the active site mutates, while selection locks both ends of the substrate, co-expression tracks across seven growth conditions, and raw spectra place a +1,099.78 Da polymer directly on the YgiB terminus in acetate-grown cells.</p>
+
+  <div class="evo-card">
+    <div class="evo-head">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#2dd4bf;letter-spacing:0.06em;text-transform:uppercase">EvoMeter Scorecard · Conjecture #163</div>
+        <div style="font-size:15px;color:#cbd5e1;margin-top:4px">Formula: 8H + 5·min(I, H+1) + 4N + 2T + D · Corroborated with Mechanistic Gaps</div>
+      </div>
+      <div class="evo-score">87 / 100</div>
+    </div>
+    <div class="evo-dims">
+      <div class="evo-dim"><div class="d-name">Hypothesis (H)</div><div class="d-val">4 / 5</div></div>
+      <div class="evo-dim"><div class="d-name">Independence (I)</div><div class="d-val">5 / 5</div></div>
+      <div class="evo-dim"><div class="d-name">Novelty (N)</div><div class="d-val">4 / 5</div></div>
+      <div class="evo-dim"><div class="d-name">Tractability (T)</div><div class="d-val">5 / 5</div></div>
+      <div class="evo-dim"><div class="d-name">Durability (D)</div><div class="d-val">4 / 5</div></div>
+    </div>
+  </div>
+
+  <p>Three specific gaps prevent a full five-of-five mechanistic verdict until direct bench experiments close them. First, genetic necessity has not yet been tested: only an active-site knockout can prove that YgiC itself, rather than another enzyme, builds the +1,099.78 Da chain onto YgiB. Second, isotopic tracing must verify whether the 116.011-dalton linker derives from fumarate, malate, or another four-carbon metabolite. Third, protease-protection assays must resolve whether modification occurs before export across the inner membrane.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Triage Gate</th>
+        <th>Decisive Experiment</th>
+        <th>Kill Criterion</th>
+        <th>Est. Cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Gate 1</strong><br>(Weeks 1–2)</td>
+        <td>Targeted +1,099.78 Da parallel-reaction monitoring on acetate-grown wild-type, ligase-deleted, and catalytic-mutant <em>E. coli</em>.</td>
+        <td>Persistence of modified YgiB C-terminal fragments in the ligase knockout or catalytic mutant falsifies direct YgiC catalysis.</td>
+        <td>$900</td>
+      </tr>
+      <tr>
+        <td><strong>Gate 2</strong><br>(Weeks 3–4)</td>
+        <td>Heavy-isotope tracing with labeled fumarate, malate, and spermidine plus high-energy MS3 fragmentation of the 243.16 Da loss.</td>
+        <td>Absence of +4 Da carbon or +3 Da nitrogen shifts refutes the alternating spermidine-diacid polymer stoichiometry.</td>
+        <td>$800</td>
+      </tr>
+      <tr>
+        <td><strong>Gate 3</strong><br>(Weeks 5–6)</td>
+        <td>Spheroplast protease-protection assay tracking modified vs unmodified YgiB across inner-membrane and periplasmic fractions.</td>
+        <td>No exported modified YgiB rules out periplasmic localization of the mature polymer conjugate.</td>
+        <td>$700</td>
+      </tr>
+      <tr>
+        <td colspan="3"><strong>Focused 3-Gate Bench Cost vs Naive Multi-Phylum Reconstitution ($42,000)</strong></td>
+        <td><strong>$2,400 (94.3% saved)</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <details>
+    <summary>Primary Datasets, Software Stack, and Exact Audit Provenance</summary>
+    <ul>
+      <li><strong>Genomes &amp; Sequences:</strong> 2,000 GTDB r232 / NCBI RefSeq representatives (48 phyla, 1,998 genera), <em>E. coli</em> K-12 MG1655 (<code>GCF_000005845.2</code>), <em>E. coli</em> ATCC 25922 (<code>GCF_000743255.1</code>), <em>Thermobispora bispora</em> (<code>NC_014165.1</code> / <code>GCF_000092645.1</code>), <em>Raineyaceae</em> (<code>GCA_043771315.1</code>), and 5,162 UniProt bacterial <code>PF03738</code> sequences scanned with <code>SQUINT v0.2.3</code>.</li>
+      <li><strong>Evolutionary Selection:</strong> Codon alignments and phylogenetic analyses run with <code>SQUINT v0.2.3</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, and <code>HyPhy 3</code> Wave-2 (<code>GARD</code>, <code>FEL</code>, <code>MEME</code>, <code>BUSTED</code>, <code>RELAX</code>).</li>
+      <li><strong>Transcriptomics:</strong> 16 paired-end RNA-seq runs from <code>PRJNA1257776</code> processed with <code>Focaloop v0.5.4</code> (<code>c163.focaloop.tar.zst</code>, 686.68 MB streamed vs 18,648.72 MB raw, plus 6 offline zero-byte queries).</li>
+      <li><strong>Mass Spectrometry:</strong> Raw spectra converted with <code>ThermoRawFileParser v2.0.0.0</code> and searched from <code>MSV000091610</code> (<em>E. coli</em> ATCC 25922 FAIMS acetate &amp; LB), <code>MSV000085258</code> (7 intact MG1655 runs), and <code>MSV000096603</code> (8 Enterobacterales <code>38_SPD</code> runs), cross-checked against TopPIC catalogs from <code>PXD017265</code>, <code>PXD018248</code>, <code>PXD071282</code>, and <code>MSV000085258</code>.</li>
+    </ul>
+  </details>
+
+  <footer>
+    Independent primary-data audit prepared using pure in-house evolutionary and transcriptomic tooling. All quantitative claims trace directly to executed local and cluster outputs archived in the project audit ledger.
+  </footer>
+</div>
+</body>
+</html>
