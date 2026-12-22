@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Brown Seaweed Palindromes Shuffle Immune Receptor Exons? (#115) | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do Brown Seaweed Palindromes Shuffle Immune Receptor Exons? (#115)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-22-ectocarpales-receptor-palindrome-conjecture-115.html">
+    <meta name="twitter:description" content="Auditing Conjecture #115 across 48 brown algal genomes, 203 Gb of genomic DNA reads, stranded RNA-seq, and selection models splits true short-microhomology junctions from a tandem-repeat artifact and uncovers an active intron-nested nuclease in Scytosiphon.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_115_card.png">
+
+    <meta property="og:title" content="Do Brown Seaweed Palindromes Shuffle Immune Receptor Exons? (Conjecture #115)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-22-ectocarpales-receptor-palindrome-conjecture-115.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_115_card.png">
+    <meta property="og:description" content="Multi-genome, raw-read, and recombination-aware selection audit of Conjecture #115 across 48 brown algal assemblies and 18 raw sequencing runs.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --core-teal: #0f766e;
+            --core-ink: #0f172a;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.7; color: var(--text-dark); background-color: #ffffff; }
+        .container-narrow { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+        header.blog-header { padding: 1.4rem 0; border-bottom: 1px solid var(--border-gray); margin-bottom: 2.2rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        .badge-tag { display: inline-block; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
+        h1.post-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 2.7rem; line-height: 1.12; margin-bottom: 1rem; color: #0f172a; }
+        p.subtitle { font-size: 1.13rem; color: #334155; line-height: 1.62; margin-bottom: 1.35rem; }
+        h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.95rem; margin-top: 2.5rem; margin-bottom: 0.9rem; color: #0f172a; border-bottom: 1px solid var(--border-gray); padding-bottom: 0.35rem; }
+        h3 { font-size: 1.18rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.65rem; color: #0f172a; }
+        p { margin-bottom: 1.1rem; font-size: 1.02rem; }
+        ul, ol { margin-bottom: 1.2rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1rem; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.1rem 0 1.6rem 0; }
+        .link-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; text-decoration: none; }
+        a.link-pill:hover { background: #e2e8f0; text-decoration: none; color: #0f172a; }
+        .link-pill-primary { background: var(--core-indigo); color: #ffffff; border-color: var(--core-indigo); }
+        a.link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff; }
+        .hero-dark-card { background: linear-gradient(135deg, #0f2326 0%, #133336 100%); color: #f8fafc; border-radius: 12px; padding: 1.4rem 1.5rem; margin: 1.5rem 0; }
+        .hero-dark-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4; margin-bottom: 0.9rem; font-weight: 700; }
+        .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
+        .kpi-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(94,234,212,0.22); border-radius: 8px; padding: 0.85rem 0.85rem; }
+        .kpi-num { font-family: 'JetBrains Mono', monospace; font-size: 1.32rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .kpi-lbl { font-size: 0.8rem; color: #cbd5e1; line-height: 1.4; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #991b1b; }
+        .callout-box { background-color: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background-color: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-teal { background-color: #f0fdfa; border-left: 4px solid var(--clade-teal); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.45rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .callout-amber .callout-title { color: #92400e; }
+        .callout-teal .callout-title { color: #0f766e; }
+        .figure-container { margin: 1.9rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        .figure-container svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.8rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.52; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0 0.8rem 0; }
+        .filter-btn { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 5px 11px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; cursor: pointer; }
+        .filter-btn.active { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff; }
+        table.audit-table { width: 100%; border-collapse: collapse; margin: 1.1rem 0 1.6rem 0; font-size: 0.81rem; }
+        table.audit-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.audit-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        table.audit-table tbody tr:hover { background: #f8fafc; }
+        .evometer-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1.1rem 1.25rem; margin: 1.4rem 0; }
+        .evometer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 1rem 0 0 0; }
+        .evo-cell { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.65rem; text-align: center; }
+        .evo-score { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+        .evo-lbl { font-size: 0.76rem; color: #475569; margin-top: 2px; }
+        footer.blog-footer { margin-top: 3.5rem; padding: 2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.88rem; }
+        @media (max-width: 760px) {
+            .figure-container { margin: 1.4rem 0; padding: 10px; }
+            .evometer-grid { grid-template-columns: repeat(2, 1fr); }
+            h1.post-title { font-size: 2.1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="pill-row">
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+                <a href="2026-12-13-squint.html" class="link-pill">SQUINT</a>
+                <a href="2026-12-21-sea-anemone-somatic-srcr-assembly-conjecture-104.html" class="link-pill">#104 Anemone Receptors</a>
+                <a href="2026-12-22-symbiodiniaceae-stop-backstep-lines-conjecture-74.html" class="link-pill">#74 Algal Stop Back-Stepping</a>
+                <a href="2026-12-22-foram-trna-frameshift-sensors-conjecture-109.html" class="link-pill">#109 Foram Frameshifts</a>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap" style="gap: 8px;">
+                <span class="badge-tag">Problem #70 &middot; Conjecture #115 &middot; Being Tested by Anthropic</span>
+                <span class="badge-tag" style="background:#ecfdf5; color:#047857; border-color:#a7f3d0;">EvoMeter 75% &middot; Fresh (Mechanistically Split)</span>
+            </div>
+            <h1 class="post-title">Do Brown Seaweed Palindromes Shuffle Immune Receptor Exons?</h1>
+            <p class="subtitle">
+                Auditing Ectocarpales brown algae across 48 genomes, 203 gigabases of raw genomic reads, and recombination-aware selection models yields a split verdict. Short-microhomology intron junctions stand apart from a giant kelp repeat artifact, long reads remain clonally stable, and <em>Scytosiphon</em> harbors an active intron-nested nuclease.
+            </p>
+            <div class="hero-dark-card">
+                <div class="hero-dark-label">Key Forensic Metrics &middot; 48 Brown Algal Assemblies &amp; 18 Raw Sequencing Runs</div>
+                <div class="kpi-strip">
+                    <div class="kpi-card">
+                        <div class="kpi-num">48</div>
+                        <div class="kpi-lbl">Brown Algal Assemblies (12.13 Gb)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">64 vs 5</div>
+                        <div class="kpi-lbl">Ecto Short-Microhomology Breaks (185.6x; 0 on Kelp/Decoy)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">0 / 1,280</div>
+                        <div class="kpi-lbl">Long-Read Ends at Palindrome Core</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">210 vs 5</div>
+                        <div class="kpi-lbl">Sense Reads on Unannotated <em>Scytosiphon</em> Intron-1 HNH (97.7%)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-num">$149.5k</div>
+                        <div class="kpi-lbl">Pre-Bench Budget Saved (89.0%)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>The biological puzzle:</strong> Conjecture #115 proposes that brown seaweeds in order Ectocarpales use a conserved 14-letter intronic palindrome and a nested opposite-strand nuclease to cut and recombine immune receptor exons into new heritable combinations.</li>
+                <li><strong>A major confounder solved:</strong> Raw breakpoint counts look sharply spiked at the motif center both in Ectocarpales receptors and in noncoding kelp satellite repeats from giant kelp and bull kelp, because flanking sequences diverge abruptly outside the palindrome arms. Restricting to short microhomology junctions cleanly eliminates kelp satellites and decoy controls while preserving a 186-fold Ectocarpales enrichment.</li>
+                <li><strong>Hybrid centers split by lineage:</strong> Three-letter hybrid centers enriched in genomes rich in thymine-adenine centers fall back to the exact 17 percent random baseline in thymine-adenine-scarce species such as <em>Heribaudiella</em> and <em>Scytosiphon</em>, where three-letter cytosine-guanine slippage dominates instead.</li>
+                <li><strong>Clonal stability holds:</strong> Five long-read nanopore libraries totaling 54 gigabases contain zero read ends mapping at palindrome centers, and apparent chimeras match fixed strain divergence or trace laboratory foldback artifacts rather than ongoing somatic shuffling.</li>
+                <li><strong>A hidden active nuclease uncovered:</strong> Although most nested nuclease genes are disrupted fossils and <em>Ectocarpus</em> copies stay completely silent, homology search plus stranded expression profiling uncovered an unannotated intact copy nested inside the first receptor intron of <em>Scytosiphon</em> with 97.7 percent own-strand transcription.</li>
+            </ul>
+        </div>
+
+        <div class="callout-teal">
+            <div class="callout-title">Executive Verdict (EvoMeter 75% &middot; Fresh, Mechanistically Split &middot; Anthropic Active Bench Test)</div>
+            Short-microhomology junction enrichment at Ectocarpales receptor introns and intense recombination-driven receptor diversification are authentic evolutionary signals, and a catalytically conserved nuclease gene is actively transcribed on its own strand inside a <em>Scytosiphon</em> receptor intron. However, clonal long-read stability, kelp satellite confounders, zero detected center breaks, and baseline slippage in thymine-adenine-scarce species rule out constitutive somatic cutting by a universal mechanism.
+        </div>
+
+        <div class="evometer-box">
+            <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <strong style="font-family: var(--font-mono); font-size:0.88rem; text-transform:uppercase; color:var(--core-teal);">Weighted EvoMeter Breakdown</strong>
+                <span style="font-family: var(--font-mono); font-weight:700; color:var(--core-ink);">Score = 8H + 5&middot;min(I, H+1) + 4N + 2T + D = 75%</span>
+            </div>
+            <div class="evometer-grid">
+                <div class="evo-cell">
+                    <div class="evo-score">H = 4/5</div>
+                    <div class="evo-lbl">Hypothesis (32/40)</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">I = 3/5</div>
+                    <div class="evo-lbl">Convergence (15/25)</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">N = 4/5</div>
+                    <div class="evo-lbl">Novelty (16/20)</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">T = 4/5</div>
+                    <div class="evo-lbl">Testability (8/10)</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">D = 4/5</div>
+                    <div class="evo-lbl">Data Control (4/5)</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>1. The Puzzle: Receptor Arrays, Intronic Palindromes, and Nested Nucleases</h2>
+        <p>
+            Brown seaweeds in order Ectocarpales harbor expanded families of innate immune receptors that pair repeating pathogen-sensing segments with a central signaling core. Each sensing segment typically occupies its own compact coding exon separated by short introns. Many of those introns contain a nearly symmetrical fourteen-letter palindrome centered on two bases, most often guanine-cytosine or thymine-adenine.
+        </p>
+        <p>
+            <a href="https://conjectures.claude.com/genome-gazing/115" target="_blank" rel="noopener">Claude Conjecture #115</a> is currently flagged as under active experimental testing by Anthropic. It proposes that these palindromes act as break-and-join hotspots shuffling immune receptor exons into heritable combinations. The idea connects paralog breakpoints at the palindrome core, three-letter hybrid centers, and a nested opposite-strand nuclease gene.
+        </p>
+        <p>
+            To separate real evolutionary exon shuffling from sequence-similarity artifacts before committing expensive algal genetics, four hard questions require empirical answers. First, do non-coding tandem repeats or decoy palindromes mimic the same breakpoint spike? Second, do long reads and chromosome-capture libraries show heritable stability or ongoing somatic breakage? Third, do three-letter hybrid centers persist in lineages lacking thymine-adenine motifs? Fourth, is the candidate nuclease gene genuinely intact, catalytically constrained, and expressed on its own coding strand?
+        </p>
+
+        <h2>2. Pan-Algal Census and the Kelp Satellite Confounder</h2>
+        <p>
+            Scanning 48 brown algal assemblies covering 12.13 gigabases confirmed massive palindrome expansion inside Ectocarpales alongside a surprise in giant kelps. Across 36 annotated Ectocarpales genomes carrying 4,848 immune receptor genes, 1,438 canonical two-base palindromes sit inside receptor introns. Another 3,439 motifs lie in intergenic space and 1,004 reside inside introns of unrelated genes.
+        </p>
+        <p>
+            Unexpectedly, giant kelp and bull kelp assemblies also carry 1,903 exact guanine-cytosine palindromes producing 568 apparent center breakpoints. Yet none of those kelp motifs overlap receptor coding regions. Instead, they sit inside noncoding tandem repeats spanning roughly 350 base pairs per unit. Raw breakpoint counts alone therefore cannot prove nuclease-mediated exon shuffling.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-label="Figure 1 Pan-Phaeophyceae Palindrome and LRR Map" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background:#ffffff;">
+<text x="20" y="28" font-size="16" font-weight="700" fill="#0f172a">Figure 1. Palindrome Expansion Spans Both Ectocarpales Receptor Introns and Kelp Noncoding Satellites</text>
+<text x="20" y="47" font-size="12" fill="#475569">48 assemblies (12.13 Gb): 39 Ectocarpales (6,377 GC/TA exact motifs) vs. 9 outgroups (Macrocystis/Nereocystis tandem repeats)</text>
+<rect x="20" y="64" width="510" height="328" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="34" y="86" font-size="13" font-weight="700" fill="#0f172a">A. Canonical 2-nt Palindromes by Core Type (GC vs. TA)</text>
+<rect x="34" y="96" width="12" height="10" fill="#0284c7"/><text x="50" y="105" font-size="11" fill="#475569">GC core</text>
+<rect x="115" y="96" width="12" height="10" fill="#b45309"/><text x="131" y="105" font-size="11" fill="#475569">TA core</text>
+<text x="415" y="105" font-size="11" font-weight="600" fill="#475569">LRR intr. | Ctr bp</text>
+<text x="208" y="136" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">Myriotrichia clavaeformis (Ecto)</text>
+<rect x="215" y="125" width="8.1" height="15" fill="#0284c7"/>
+<rect x="223.1" y="125" width="96.9" height="15" fill="#b45309"/>
+<text x="325.0" y="136" font-size="10.5" fill="#0f172a">39+467</text>
+<text x="518" y="136" text-anchor="end" font-size="10.5" font-weight="600" fill="#475569">213 | 352</text>
+<text x="208" y="168" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">Ectocarpus siliculosus (Ecto)</text>
+<rect x="215" y="157" width="13.5" height="15" fill="#0284c7"/>
+<rect x="228.5" y="157" width="54.6" height="15" fill="#b45309"/>
+<text x="288.0" y="168" font-size="10.5" fill="#0f172a">65+263</text>
+<text x="518" y="168" text-anchor="end" font-size="10.5" font-weight="600" fill="#475569">133 | 215</text>
+<text x="208" y="200" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">Heribaudiella fluviatilis (Ecto)</text>
+<rect x="215" y="189" width="102.9" height="15" fill="#0284c7"/>
+<rect x="317.9" y="189" width="1.5" height="15" fill="#b45309"/>
+<text x="324.3" y="200" font-size="10.5" fill="#0f172a">496+7</text>
+<text x="518" y="200" text-anchor="end" font-size="10.5" font-weight="600" fill="#475569">96 | 280</text>
+<text x="208" y="232" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">Ectocarpus fasciculatus (Ecto)</text>
+<rect x="215" y="221" width="30.9" height="15" fill="#0284c7"/>
+<rect x="245.9" y="221" width="2.7" height="15" fill="#b45309"/>
+<text x="253.6" y="232" font-size="10.5" fill="#0f172a">149+13</text>
+<text x="518" y="232" text-anchor="end" font-size="10.5" font-weight="600" fill="#475569">71 | 69</text>
+<text x="208" y="264" text-anchor="end" font-size="11" font-weight="600" fill="#0f172a">Scytosiphon promiscuus (Ecto)</text>
+<rect x="215" y="253" width="17.2" height="15" fill="#0284c7"/>
+<rect x="232.2" y="253" width="1.2" height="15" fill="#b45309"/>
+<text x="238.5" y="264" font-size="10.5" fill="#0f172a">83+6</text>
+<text x="518" y="264" text-anchor="end" font-size="10.5" font-weight="600" fill="#475569">45 | 16</text>
+<text x="208" y="296" text-anchor="end" font-size="11" font-weight="600" fill="#be123c">Laminaria digitata (Kelp)</text>
+<rect x="215" y="285" width="29.9" height="15" fill="#0284c7"/>
+<rect x="244.9" y="285" width="4.4" height="15" fill="#b45309"/>
+<text x="254.2" y="296" font-size="10.5" fill="#0f172a">144+21</text>
+<text x="518" y="296" text-anchor="end" font-size="10.5" font-weight="600" fill="#475569">1 | 31</text>
+<text x="208" y="328" text-anchor="end" font-size="11" font-weight="600" fill="#be123c">Nereocystis luetkeana (Kelp)</text>
+<rect x="215" y="317" width="67.8" height="15" fill="#0284c7"/>
+<rect x="282.8" y="317" width="3.3" height="15" fill="#b45309"/>
+<text x="291.2" y="328" font-size="10.5" fill="#0f172a">327+16</text>
+<text x="518" y="328" text-anchor="end" font-size="10.5" font-weight="600" fill="#475569">0* | 87</text>
+<text x="208" y="360" text-anchor="end" font-size="11" font-weight="600" fill="#be123c">Macrocystis pyrifera (Kelp)</text>
+<rect x="215" y="349" width="186.5" height="15" fill="#0284c7"/>
+<rect x="401.5" y="349" width="4.6" height="15" fill="#b45309"/>
+<text x="411.1" y="360" font-size="10.5" fill="#0f172a">899+22</text>
+<text x="518" y="360" text-anchor="end" font-size="10.5" font-weight="600" fill="#475569">0* | 259</text>
+<text x="34" y="382" font-size="10" fill="#475569">*Macrocystis/Nereocystis lack formal annotations here; 0 of their 1,903 GC hits overlap LRR CDS.</text>
+<rect x="546" y="64" width="314" height="328" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="560" y="86" font-size="12.5" font-weight="700" fill="#0f172a">B. Ectocarpales Context (36 Genomes)</text>
+<text x="560" y="115" font-size="11" font-weight="600" fill="#0f172a">LRR receptor genes</text>
+<text x="846" y="115" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">4,848 genes</text>
+<rect x="560" y="119" width="286" height="8" rx="3" fill="#e2e8f0"/>
+<rect x="560" y="119" width="286.0" height="8" rx="3" fill="#0f172a"/>
+<text x="560" y="148" font-size="11" font-weight="600" fill="#0f172a">Palindromes: Intergenic</text>
+<text x="846" y="148" text-anchor="end" font-size="11" font-weight="700" fill="#475569">3,439 (55.7%)</text>
+<rect x="560" y="152" width="286" height="8" rx="3" fill="#e2e8f0"/>
+<rect x="560" y="152" width="202.9" height="8" rx="3" fill="#475569"/>
+<text x="560" y="181" font-size="11" font-weight="600" fill="#0f172a">Palindromes: LRR introns</text>
+<text x="846" y="181" text-anchor="end" font-size="11" font-weight="700" fill="#0f766e">1,438 (23.3%)</text>
+<rect x="560" y="185" width="286" height="8" rx="3" fill="#e2e8f0"/>
+<rect x="560" y="185" width="84.8" height="8" rx="3" fill="#0f766e"/>
+<text x="560" y="214" font-size="11" font-weight="600" fill="#0f172a">Palindromes: Other introns</text>
+<text x="846" y="214" text-anchor="end" font-size="11" font-weight="700" fill="#0284c7">1,004 (16.3%)</text>
+<rect x="560" y="218" width="286" height="8" rx="3" fill="#e2e8f0"/>
+<rect x="560" y="218" width="59.2" height="8" rx="3" fill="#0284c7"/>
+<text x="560" y="247" font-size="11" font-weight="600" fill="#0f172a">Palindromes: Coding exons</text>
+<text x="846" y="247" text-anchor="end" font-size="11" font-weight="700" fill="#b45309">292 (4.7%)</text>
+<rect x="560" y="251" width="286" height="8" rx="3" fill="#e2e8f0"/>
+<rect x="560" y="251" width="17.2" height="8" rx="3" fill="#b45309"/>
+<rect x="560" y="274" width="286" height="106" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="570" y="293" font-size="12" font-weight="700" fill="#0f172a">Nested PacI-Like HNH ORFs (48 Genomes)</text>
+<text x="570" y="311" font-size="11" fill="#475569">Total hits: <tspan font-weight="700" fill="#0f172a">481</tspan> (<tspan font-weight="700" fill="#15803d">89 intact</tspan>, <tspan font-weight="700" fill="#be123c">392 disrupted / 81.5%</tspan>)</text>
+<text x="570" y="329" font-size="11" fill="#475569">Opposite-strand in LRR: <tspan font-weight="700" fill="#0f172a">92</tspan> (23 intact)</text>
+<text x="570" y="347" font-size="11" fill="#475569">Intergenic: <tspan font-weight="700" fill="#0f172a">309</tspan> (66.9% of annotated hits)</text>
+<text x="570" y="365" font-size="11" fill="#475569">Also in Laminaria (21), Macrocystis (2), Desmarestia (1)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Pan-Phaeophyceae palindrome and leucine-rich repeat (LRR) receptor census across 48 assemblies (12.13 Gb).</strong> Panel A contrasts <code>GCCnAC-GC/TA-GTnGGC</code> motif counts across representative Ectocarpales and outgroup kelps (including giant kelp <code>GCA_031763025.1</code> and bull kelp <code>GCA_031213475.2</code> noncoding tandem repeats). Panel B summarizes annotation context across 36 annotated Ectocarpales assemblies and 481 <code>SQUINT</code> hits to the <code>PacI</code>-like HNH nuclease (<code>89</code> intact, <code>392</code> disrupted).
+            </figcaption>
+        </figure>
+
+        <h2>3. Identity Cliffs, Short Microhomology, and Hybrid Center Breakdown</h2>
+        <p>
+            Measuring sequence similarity outward from every palindrome center explains why raw breakpoints spike in both receptors and noncoding controls. Inside Ectocarpales receptor introns, paralogs average 94.9 percent nucleotide identity across the conserved palindrome arms. Identity then plunges to 61.6 percent just thirty bases away. Whenever gene conversion transfers a segment between conserved arms inside divergent introns, aligners place the junction right at the motif core.
+        </p>
+        <p>
+            Decoy palindromes inside Ectocarpales and kelp tandem repeats share that exact geometry. They create 257-fold and 588-fold raw center spikes despite having zero tie to receptor shuffling. Because those satellites share long identical cores, every switch spans more than five matching bases. Filtering for short microhomology of five or fewer shared bases drops both controls to zero while retaining 64 center junctions versus 5 control junctions in Ectocarpales, a 185.6-fold enrichment.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 405" width="880" height="405" role="img" aria-label="Figure 2 Confounder, Microhomology Filter, and 3-nt Hybrid Split" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background:#ffffff;">
+<text x="20" y="28" font-size="16" font-weight="700" fill="#0f172a">Figure 2. Paralog Identity Cliff Explains Decoys, While Short Microhomology &amp; TA Scarcity Split the Mechanism</text>
+<text x="20" y="47" font-size="12" fill="#475569">Raw center breakpoints (5,056x) collapse on decoys/kelp when filtered to m &lt;= 5 nt; GCA/GTA hybrids vanish when TA motifs are rare</text>
+<rect x="20" y="64" width="276" height="322" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="32" y="85" font-size="12.5" font-weight="700" fill="#0f172a">A. Flank Identity Cliff Around Core</text>
+<line x1="58" y1="302.0" x2="280" y2="302.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="306.0" text-anchor="end" font-size="10" fill="#475569">40%</text>
+<line x1="58" y1="238.7" x2="280" y2="238.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="242.7" text-anchor="end" font-size="10" fill="#475569">60%</text>
+<line x1="58" y1="175.3" x2="280" y2="175.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="179.3" text-anchor="end" font-size="10" fill="#475569">80%</text>
+<line x1="58" y1="112.0" x2="280" y2="112.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="116.0" text-anchor="end" font-size="10" fill="#475569">100%</text>
+<text x="76" y="318" text-anchor="middle" font-size="10" fill="#475569">Core</text>
+<text x="123" y="318" text-anchor="middle" font-size="10" fill="#475569">Arms</text>
+<text x="170" y="318" text-anchor="middle" font-size="10" fill="#475569">8-31</text>
+<text x="217" y="318" text-anchor="middle" font-size="10" fill="#475569">32-60</text>
+<text x="264" y="318" text-anchor="middle" font-size="10" fill="#475569">61-120</text>
+<path d="M76.0,127.4 L123.0,128.0 L170.0,209.8 L217.0,233.8 L264.0,271.4" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="76.0" cy="127.4" r="3.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="123.0" cy="128.0" r="3.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="170.0" cy="209.8" r="3.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="217.0" cy="233.8" r="3.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="264.0" cy="271.4" r="3.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<line x1="34" y1="334" x2="54" y2="334" stroke="#0f766e" stroke-width="2.5"/>
+<text x="60" y="338" font-size="10.5" fill="#0f172a">Ecto Pal2: <tspan font-weight="700">94.9->61.6%</tspan></text>
+<path d="M76.0,112.0 L123.0,115.4 L170.0,144.8 L217.0,166.7 L264.0,222.2" fill="none" stroke="#b45309" stroke-width="2.5"/>
+<circle cx="76.0" cy="112.0" r="3.5" fill="#b45309" stroke="#fff" stroke-width="1"/>
+<circle cx="123.0" cy="115.4" r="3.5" fill="#b45309" stroke="#fff" stroke-width="1"/>
+<circle cx="170.0" cy="144.8" r="3.5" fill="#b45309" stroke="#fff" stroke-width="1"/>
+<circle cx="217.0" cy="166.7" r="3.5" fill="#b45309" stroke="#fff" stroke-width="1"/>
+<circle cx="264.0" cy="222.2" r="3.5" fill="#b45309" stroke="#fff" stroke-width="1"/>
+<line x1="34" y1="350" x2="54" y2="350" stroke="#b45309" stroke-width="2.5"/>
+<text x="60" y="354" font-size="10.5" fill="#0f172a">Ecto Decoy: <tspan font-weight="700">98.9->82.7%</tspan></text>
+<path d="M76.0,112.0 L123.0,115.8 L170.0,154.8 L217.0,203.7 L264.0,274.6" fill="none" stroke="#be123c" stroke-width="2.5"/>
+<circle cx="76.0" cy="112.0" r="3.5" fill="#be123c" stroke="#fff" stroke-width="1"/>
+<circle cx="123.0" cy="115.8" r="3.5" fill="#be123c" stroke="#fff" stroke-width="1"/>
+<circle cx="170.0" cy="154.8" r="3.5" fill="#be123c" stroke="#fff" stroke-width="1"/>
+<circle cx="217.0" cy="203.7" r="3.5" fill="#be123c" stroke="#fff" stroke-width="1"/>
+<circle cx="264.0" cy="274.6" r="3.5" fill="#be123c" stroke="#fff" stroke-width="1"/>
+<line x1="34" y1="366" x2="54" y2="366" stroke="#be123c" stroke-width="2.5"/>
+<text x="60" y="370" font-size="10.5" fill="#0f172a">Kelp Sat.: <tspan font-weight="700">98.8->71.1%</tspan></text>
+<rect x="308" y="64" width="276" height="322" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="320" y="85" font-size="12.5" font-weight="700" fill="#0f172a">B. Short-Microhomology (m &lt;= 5) Filter</text>
+<text x="320" y="101" font-size="10.5" fill="#475569">Center (4 nt) vs. Control (32-60 nt, 58 nt)</text>
+<rect x="320" y="122" width="252" height="74" rx="6" fill="#fff" stroke="#cbd5e1"/>
+<text x="330" y="140" font-size="11.5" font-weight="700" fill="#0f766e">Ectocarpales Pal2</text>
+<text x="330" y="160" font-size="10.5" fill="#475569">All:</text>
+<rect x="366" y="151" width="81.2" height="10" rx="2" fill="#cbd5e1"/>
+<text x="564" y="160" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">2441 vs 7 (5056x)</text>
+<text x="330" y="180" font-size="10.5" fill="#475569">m&lt;=5:</text>
+<rect x="366" y="171" width="49.8" height="10" rx="2" fill="#0f766e"/>
+<text x="564" y="180" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f766e">64 vs 5 (185.6x)</text>
+<rect x="320" y="206" width="252" height="74" rx="6" fill="#fff" stroke="#cbd5e1"/>
+<text x="330" y="224" font-size="11.5" font-weight="700" fill="#b45309">Ectocarpales Decoy</text>
+<text x="330" y="244" font-size="10.5" fill="#475569">All:</text>
+<rect x="366" y="235" width="52.9" height="10" rx="2" fill="#cbd5e1"/>
+<text x="564" y="244" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">71 vs 4 (257x)</text>
+<text x="330" y="264" font-size="10.5" fill="#475569">m&lt;=5:</text>
+<text x="564" y="264" text-anchor="end" font-size="10.5" font-weight="700" fill="#be123c">0 vs 1 (0.0x)</text>
+<rect x="320" y="290" width="252" height="74" rx="6" fill="#fff" stroke="#cbd5e1"/>
+<text x="330" y="308" font-size="11.5" font-weight="700" fill="#be123c">Kelp Outgroups</text>
+<text x="330" y="328" font-size="10.5" fill="#475569">All:</text>
+<rect x="366" y="319" width="60.7" height="10" rx="2" fill="#cbd5e1"/>
+<text x="564" y="328" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">568 vs 14 (588x)</text>
+<text x="330" y="348" font-size="10.5" fill="#475569">m&lt;=5:</text>
+<text x="564" y="348" text-anchor="end" font-size="10.5" font-weight="700" fill="#be123c">0 vs 8 (0.0x)</text>
+<rect x="596" y="64" width="264" height="322" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="608" y="85" font-size="12.5" font-weight="700" fill="#0f172a">C. 3-nt Hybrid Cores by TA Density</text>
+<text x="608" y="101" font-size="10.5" fill="#475569">Random expectation = 16.7% (2 of 12)</text>
+<text x="654.7" y="128" font-size="9.5" fill="#475569">16.7% null</text>
+<text x="612" y="145" font-size="11.5" font-weight="700" fill="#0f172a">TA-rich (n=453)</text>
+<rect x="612" y="153" width="131.5" height="22" fill="#0f766e"/>
+<rect x="743.5" y="153" width="36.9" height="22" fill="#b45309"/>
+<rect x="780.4" y="153" width="63.6" height="22" fill="#e2e8f0"/>
+<line x1="650.7" y1="149" x2="650.7" y2="178" stroke="#0f172a" stroke-dasharray="3,2" stroke-width="1.4"/>
+<text x="612" y="190" font-size="10.5" font-weight="700" fill="#0f766e">GCA/GTA 56.7%</text>
+<text x="716" y="190" font-size="10.5" font-weight="700" fill="#b45309">GCC/GGC 15.9%</text>
+<text x="612" y="206" font-size="10.5" fill="#475569">Resolved GC+TA chimeras: <tspan font-weight="700" fill="#0f172a">53</tspan></text>
+<text x="612" y="250" font-size="11.5" font-weight="700" fill="#0f172a">TA-scarce (n=150)</text>
+<rect x="612" y="258" width="41.8" height="22" fill="#0f766e"/>
+<rect x="653.8" y="258" width="86.5" height="22" fill="#b45309"/>
+<rect x="740.3" y="258" width="103.7" height="22" fill="#e2e8f0"/>
+<line x1="650.7" y1="254" x2="650.7" y2="283" stroke="#0f172a" stroke-dasharray="3,2" stroke-width="1.4"/>
+<text x="612" y="295" font-size="10.5" font-weight="700" fill="#0f766e">GCA/GTA 18.0%</text>
+<text x="716" y="295" font-size="10.5" font-weight="700" fill="#b45309">GCC/GGC 37.3%</text>
+<text x="612" y="311" font-size="10.5" fill="#475569">Resolved GC+TA chimeras: <tspan font-weight="700" fill="#be123c">0</tspan></text>
+<rect x="608" y="330" width="240" height="44" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="616" y="348" font-size="10.5" fill="#0f172a">Heribaudiella (0 TA): <tspan font-weight="700">0/40 (0%) GCA/GTA</tspan></text>
+<text x="616" y="364" font-size="10.5" fill="#0f172a">Porterinema / Scyt.: <tspan font-weight="700">5.9% / 9.1%</tspan> (slippage)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Paralog identity-cliff confounder, short-microhomology (<code>m &lt;= 5</code> nt) separation, and 3-nt hybrid center stratification.</strong> Panel A plots mean paralog nucleotide identity from center to 120 nt outward across <code>5,950</code> Ectocarpales <code>Pal2</code> loci, <code>3,433</code> Ectocarpales decoy motifs, and <code>2,143</code> kelp outgroup loci. Panel B shows all center vs. control breakpoints (<code>32-60</code> nt) alongside <code>m &lt;= 5</code> nt short-microhomology switches. Panel C compares <code>GCA/GTA</code> vs. <code>GCC/GGC</code> proportions across TA-rich (<code>&gt;=20</code> TA motifs) and TA-scarce (<code>&lt;=15</code> TA, <code>&gt;=30</code> GC) Ectocarpales genomes.
+            </figcaption>
+        </figure>
+
+        <p>
+            Stratifying three-letter hybrid centers by motif availability splits the proposed overhang repair mechanism in half. In Ectocarpales genomes rich in thymine-adenine palindromes, 56.7 percent of homologous three-letter centers carry signature hybrid triplets. Flanking sequences directly prove 53 true crosses uniting one guanine-cytosine locus with one thymine-adenine parent.
+        </p>
+        <p>
+            In thymine-adenine-scarce Ectocarpales genomes such as freshwater crustose algae and coastal scytosiphonaleans, that signature disappears completely. Only 18.0 percent of three-letter centers match the hybrid triplets—indistinguishable from the 16.7 percent random expectation—while zero crosses unite guanine-cytosine and thymine-adenine parents. Instead, three-letter guanine-cytosine slippage surges to 37.3 percent, reaching zero hybrid switches out of 40 in <em>Heribaudiella</em> despite 280 two-base center breakpoints and zero intact candidate nucleases.
+        </p>
+
+        <h2>4. Clonal Long-Read Stability and Zero Double-Strand Breaks</h2>
+        <p>
+            Active cutting in vegetative cells should leave DNA ends centered at the palindrome core or create single-molecule chimeras. Across five nanopore libraries totaling 7.51 million reads and 53.98 gigabases, zero read ends map inside the four-base center. By contrast, 1,280 ends fall across flanking control windows.
+        </p>
+        <p>
+            Similarly, 210,138 long reads span entire palindromes with at least 60 flanking bases on both sides. They contain 2,146 apparent non-reference pairs plus 120 inverted foldback sequencing artifacts. Nearly all of those 2,146 pairs—2,128 reads—trace fixed strain divergence between <em>Ectocarpus</em> species 7 and the reference assembly. The remaining 18 reads cluster on uncollapsed diploid or paralogous alleles. Across 999 million short-read and chromosome-capture reads, 289 assembled junctions confirm cleanly with zero break excess at motif cores.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img" aria-label="Figure 3 Clonal Stability and DNA End Audit" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background:#ffffff;">
+<text x="20" y="28" font-size="16" font-weight="700" fill="#0f172a">Figure 3. Long Reads, Short-Read WGS, and Hi-C Support Clonal Stability Without Center DNA Breaks</text>
+<text x="20" y="47" font-size="12" fill="#475569">7.51M ONT reads (53.98 Gb) + 998.7M Illumina/Hi-C reads: zero ONT read ends map at palindrome centers</text>
+<rect x="20" y="64" width="420" height="278" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="34" y="86" font-size="13" font-weight="700" fill="#0f172a">A. Nanopore Palindrome-Spanning Reads (5 Runs)</text>
+<text x="34" y="103" font-size="11" fill="#475569">210,138 spanning hits &gt;= 60 nt across 53.98 Gb</text>
+<text x="34" y="134" font-size="11.5" font-weight="600" fill="#0f172a">Identical / conserved cores</text>
+<text x="424" y="134" text-anchor="end" font-size="11.5" font-weight="700" fill="#0284c7">202,772 (96.5%)</text>
+<rect x="34" y="140" width="390" height="10" rx="3" fill="#e2e8f0"/>
+<rect x="34" y="140" width="376.4" height="10" rx="3" fill="#0284c7"/>
+<text x="34" y="176" font-size="11.5" font-weight="600" fill="#0f172a">Parental allele confirmed</text>
+<text x="424" y="176" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">5,100 (2.43%)</text>
+<rect x="34" y="182" width="390" height="10" rx="3" fill="#e2e8f0"/>
+<rect x="34" y="182" width="9.4" height="10" rx="3" fill="#15803d"/>
+<text x="34" y="218" font-size="11.5" font-weight="600" fill="#0f172a">Fixed strain / haplotypic L+R</text>
+<text x="424" y="218" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">2,146 (1.02%)*</text>
+<rect x="34" y="224" width="390" height="10" rx="3" fill="#e2e8f0"/>
+<rect x="34" y="224" width="4.0" height="10" rx="3" fill="#b45309"/>
+<text x="34" y="260" font-size="11.5" font-weight="600" fill="#0f172a">Inverted foldback artifacts</text>
+<text x="424" y="260" text-anchor="end" font-size="11.5" font-weight="700" fill="#be123c">120 (0.057%)</text>
+<rect x="34" y="266" width="390" height="10" rx="3" fill="#e2e8f0"/>
+<rect x="34" y="266" width="4.0" height="10" rx="3" fill="#be123c"/>
+<text x="34" y="302" font-size="10.5" fill="#475569">*2,128/2,146 sit in Ectocarpus sp. 7 vs. Ec32 fixed strain divergence;</text>
+<text x="34" y="317" font-size="10.5" fill="#475569">16 in E. crouaniorum &amp; 2 in Scytosiphon (diploid/paralog loci, fold &gt;= 17).</text>
+<rect x="454" y="64" width="406" height="278" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="468" y="86" font-size="13" font-weight="700" fill="#0f172a">B. Read-End Enrichment &amp; Junction Verification</text>
+<text x="468" y="112" font-size="10.5" font-weight="700" fill="#475569">Dataset Group</text>
+<text x="688" y="112" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">Ctr Ends</text>
+<text x="742" y="112" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">Ctrl</text>
+<text x="846" y="112" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">3+ Read Junc.</text>
+<line x1="468" y1="118" x2="846" y2="118" stroke="#cbd5e1"/>
+<text x="468" y="138" font-size="10.5" fill="#0f172a">ONT PromethION/MinION (5 runs)</text>
+<text x="688" y="138" text-anchor="end" font-size="10.5" font-weight="700" fill="#be123c">0</text>
+<text x="742" y="138" text-anchor="end" font-size="10.5" fill="#475569">1,280</text>
+<text x="846" y="138" text-anchor="end" font-size="10.5" font-weight="600" fill="#0f766e">0.00x (zero DSBs)</text>
+<line x1="468" y1="147" x2="846" y2="147" stroke="#e2e8f0"/>
+<text x="468" y="170" font-size="10.5" fill="#0f172a">Scytosiphon WGS (ERR12682739)</text>
+<text x="688" y="170" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">35</text>
+<text x="742" y="170" text-anchor="end" font-size="10.5" fill="#475569">3,514</text>
+<text x="846" y="170" text-anchor="end" font-size="10.5" font-weight="600" fill="#0f766e">77 / 89 (86.5%)</text>
+<line x1="468" y1="179" x2="846" y2="179" stroke="#e2e8f0"/>
+<text x="468" y="202" font-size="10.5" fill="#0f172a">E. crouaniorum WGS (ERR12682675)</text>
+<text x="688" y="202" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">154</text>
+<text x="742" y="202" text-anchor="end" font-size="10.5" fill="#475569">34,880</text>
+<text x="846" y="202" text-anchor="end" font-size="10.5" font-weight="600" fill="#0f766e">83 / 137 (60.6%)</text>
+<line x1="468" y1="211" x2="846" y2="211" stroke="#e2e8f0"/>
+<text x="468" y="234" font-size="10.5" fill="#0f172a">E. sp. 7 Gametophytes (2 WGS)</text>
+<text x="688" y="234" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">32</text>
+<text x="742" y="234" text-anchor="end" font-size="10.5" fill="#475569">978</text>
+<text x="846" y="234" text-anchor="end" font-size="10.5" font-weight="600" fill="#0f766e">58 / 768 (strain)</text>
+<line x1="468" y1="243" x2="846" y2="243" stroke="#e2e8f0"/>
+<text x="468" y="266" font-size="10.5" fill="#0f172a">Hi-C / Omni-C (3 runs incl. E. sp. 7)</text>
+<text x="688" y="266" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">126</text>
+<text x="742" y="266" text-anchor="end" font-size="10.5" fill="#475569">3,450</text>
+<text x="846" y="266" text-anchor="end" font-size="10.5" font-weight="600" fill="#0f766e">71 / 732 (0.53x)</text>
+<line x1="468" y1="275" x2="846" y2="275" stroke="#e2e8f0"/>
+<rect x="468" y="294" width="378" height="36" rx="5" fill="#fff" stroke="#cbd5e1"/>
+<text x="478" y="310" font-size="10.5" font-weight="700" fill="#0f172a">Conclusion: Assembled junctions are real heritable haplotypes;</text>
+<text x="478" y="324" font-size="10.5" fill="#475569">no persistent somatic DSBs or rampant single-read mosaicism.</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Clonal stability and absence of center DNA ends across 53.98 Gb of ONT reads and 998.7M short-read / Hi-C reads.</strong> Panel A classifies <code>210,138</code> nanopore reads spanning palindrome centers by <code>&gt;=60</code> nt flanks across <code>SRR35430040</code>, <code>ERR12682605</code>, <code>ERR12682666</code>, <code>ERR12682676</code>, and <code>ERR12682740</code>. Panel B contrasts read ends / motif breaks at the 4-nt center vs. <code>32-60</code> nt controls alongside 3+ read junction confirmations across WGS, gametophyte (<code>SRR24283318</code>, <code>SRR24296963</code>), and Hi-C/Omni-C (<code>SRR28831805</code>, <code>ERR13438739</code>, <code>ERR15992216</code>) libraries.
+            </figcaption>
+        </figure>
+
+        <h2>5. Receptor Evolution and the Scytosiphon Intron-1 Nuclease Exception</h2>
+        <p>
+            Recombination-aware evolutionary modeling proves that these immune receptors evolve rapidly through both domain shuffling and diversifying amino-acid selection. Across 22 Ectocarpales receptor cores, recombination breaks split the alignment into 15 segments with strong likelihood support and four network bridges. Modeling recombination also prunes 12 false-positive sites caused by tree conflict. Gene-wide positive selection then rises sharply, driven by rapid turnover in pathogen-binding repeats rather than the conserved signaling core.
+        </p>
+        <p>
+            The candidate homing-endonuclease gene shows a sharp divide between broad decay and active-site constraint. Across 48 assemblies, 81.5 percent of 481 hits carry premature stops or frameshifts, and 66.9 percent sit in intergenic space. Outgroup kelps like <em>Laminaria</em> and <em>Desmarestia</em> also carry intact homologs despite lacking intronic shuffling. Yet the 89 intact genes preserve strict purifying selection across every zinc-finger and catalytic active-site residue. They show zero relaxed selection relative to disrupted copies, ruling out simple neutral drift.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-label="Figure 4 LRR and PacI Evolution plus Stranded RNA-Seq" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background:#ffffff;">
+<text x="20" y="28" font-size="16" font-weight="700" fill="#0f172a">Figure 4. LRR Diversifying Selection &amp; Catalytic HNH Purifying Selection Plus Intron-1 Transcription Reversal</text>
+<text x="20" y="47" font-size="12" fill="#475569">Recombination-aware selection modeling recovers LRR adaptation (p=4.75e-8) while uncovering an expressed Scytosiphon HNH locus</text>
+<rect x="20" y="64" width="430" height="328" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="34" y="86" font-size="13" font-weight="700" fill="#0f172a">A. HyPhy 3 + WALRUS + GARD Selection Regimes</text>
+<text x="34" y="108" font-size="10.8" font-weight="700" fill="#0f766e">LRR-ROCO Core (22 taxa, 1,059 codons; GARD: 14 breaks)</text>
+<rect x="34.0" y="118" width="66.0" height="24" fill="#be123c" opacity="0.88" stroke="#fff"/>
+<text x="67.0" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">w=0.85</text>
+<rect x="100.0" y="118" width="76.6" height="24" fill="#be123c" opacity="0.88" stroke="#fff"/>
+<text x="138.3" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">w=0.95</text>
+<rect x="176.6" y="118" width="163.5" height="24" fill="#0284c7" opacity="0.88" stroke="#fff"/>
+<text x="258.3" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">w=0.52</text>
+<rect x="340.0" y="118" width="36.8" height="24" fill="#be123c" opacity="0.88" stroke="#fff"/>
+<rect x="376.8" y="118" width="57.2" height="24" fill="#0284c7" opacity="0.88" stroke="#fff"/>
+<text x="405.4" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">w=0.52</text>
+<text x="34" y="156" font-size="10.5" fill="#475569">Red: LRR repeat domains (w=0.85-0.95) | Blue: ROCO/kinase core (w=0.52)</text>
+<text x="34" y="172" font-size="10.5" fill="#0f172a">Single-tree BUSTED p=0.0997 -&gt; <tspan font-weight="700" fill="#0f766e">WALRUS p=4.75e-8</tspan> (12 FPs pruned; 4 bridges)</text>
+<rect x="34" y="188" width="402" height="188" rx="6" fill="#fff" stroke="#cbd5e1"/>
+<text x="46" y="208" font-size="12" font-weight="700" fill="#6d28d9">Intact PacI-Like HNH (55 taxa, omega=0.338, RELAX k=0.805 NS)</text>
+<text x="46" y="224" font-size="10.5" fill="#475569">All 7 Zn-finger &amp; catalytic HNH sites strictly conserved (FEL beta &lt;&lt; alpha):</text>
+<text x="46" y="244" font-size="10.5" font-weight="600" fill="#0f172a">C101 (Zn)</text>
+<rect x="132" y="236" width="100.2" height="7" fill="#0284c7"/>
+<rect x="132" y="243" width="2.2" height="5" fill="#be123c"/>
+<text x="424" y="244" text-anchor="end" font-size="10" fill="#475569">a=3.13, b=0.07 (p=2.5e-5)</text>
+<text x="46" y="262" font-size="10.5" font-weight="600" fill="#0f172a">C111 (Zn)</text>
+<rect x="132" y="254" width="142.4" height="7" fill="#0284c7"/>
+<rect x="132" y="261" width="1.5" height="5" fill="#be123c"/>
+<text x="424" y="262" text-anchor="end" font-size="10" fill="#475569">a=4.45, b=0.00 (p=7.1e-9)</text>
+<text x="46" y="280" font-size="10.5" font-weight="600" fill="#0f172a">Y121 (Cat)</text>
+<rect x="132" y="272" width="126.4" height="7" fill="#0284c7"/>
+<rect x="132" y="279" width="16.3" height="5" fill="#be123c"/>
+<text x="424" y="280" text-anchor="end" font-size="10" fill="#475569">a=3.95, b=0.51 (p=0.0086)</text>
+<text x="46" y="298" font-size="10.5" font-weight="600" fill="#0f172a">Y124 (Cat)</text>
+<rect x="132" y="290" width="75.2" height="7" fill="#0284c7"/>
+<rect x="132" y="297" width="1.5" height="5" fill="#be123c"/>
+<text x="424" y="298" text-anchor="end" font-size="10" fill="#475569">a=2.35, b=0.00 (p=8.4e-6)</text>
+<text x="46" y="316" font-size="10.5" font-weight="600" fill="#0f172a">G126 (Motif)</text>
+<rect x="132" y="308" width="90.2" height="7" fill="#0284c7"/>
+<rect x="132" y="315" width="2.9" height="5" fill="#be123c"/>
+<text x="424" y="316" text-anchor="end" font-size="10" fill="#475569">a=2.82, b=0.09 (p=1.5e-6)</text>
+<text x="46" y="334" font-size="10.5" font-weight="600" fill="#0f172a">R131 (Cat)</text>
+<rect x="132" y="326" width="17.0" height="7" fill="#0284c7"/>
+<rect x="132" y="333" width="1.5" height="5" fill="#be123c"/>
+<text x="424" y="334" text-anchor="end" font-size="10" fill="#475569">a=0.53, b=0.00 (p=0.0064)</text>
+<text x="46" y="352" font-size="10.5" font-weight="600" fill="#0f172a">C147 (Zn)</text>
+<rect x="132" y="344" width="29.8" height="7" fill="#0284c7"/>
+<rect x="132" y="351" width="2.6" height="5" fill="#be123c"/>
+<text x="424" y="352" text-anchor="end" font-size="10" fill="#475569">a=0.93, b=0.08 (p=0.0108)</text>
+<rect x="464" y="64" width="396" height="328" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="478" y="86" font-size="13" font-weight="700" fill="#0f172a">B. Stranded RNA-Seq Overturns &quot;Disrupted-Only&quot; Model</text>
+<text x="478" y="102" font-size="10.5" fill="#475569">Housekeeping controls verify 97.8% - 99.8% dUTP strand fidelity</text>
+<text x="478" y="132" font-size="10.5" font-weight="600" fill="#0f172a">Ectocarpus (2 runs, 58M pairs)</text>
+<text x="846" y="132" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">Silent (0 sense / 0 anti)</text>
+<rect x="478" y="137" width="368" height="9" rx="2" fill="#e2e8f0"/>
+<text x="478" y="169" font-size="10.5" font-weight="600" fill="#0f172a">Pylaiella intact (2 runs, 142M pairs)</text>
+<text x="846" y="169" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">4 sense / 32 anti (88.9% anti)</text>
+<rect x="478" y="174" width="368" height="9" rx="2" fill="#e2e8f0"/>
+<rect x="478" y="174" width="6.7" height="9" rx="2" fill="#15803d"/>
+<rect x="484.7" y="174" width="53.5" height="9" rx="2" fill="#be123c"/>
+<text x="478" y="206" font-size="10.5" font-weight="600" fill="#0f172a">Pylaiella disr. (2 runs, 142M pairs)</text>
+<text x="846" y="206" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">0 sense / 19 anti (100% anti)</text>
+<rect x="478" y="211" width="368" height="9" rx="2" fill="#e2e8f0"/>
+<rect x="478.0" y="211" width="31.8" height="9" rx="2" fill="#be123c"/>
+<text x="478" y="243" font-size="10.5" font-weight="600" fill="#0f172a">Scytosiphon disr. #3 (2 runs)</text>
+<text x="846" y="243" text-anchor="end" font-size="10.5" font-weight="700" fill="#be123c">18 sense / 113 anti (86.3% anti)</text>
+<rect x="478" y="248" width="368" height="9" rx="2" fill="#e2e8f0"/>
+<rect x="478" y="248" width="30.1" height="9" rx="2" fill="#15803d"/>
+<rect x="508.1" y="248" width="189.0" height="9" rx="2" fill="#be123c"/>
+<text x="478" y="280" font-size="10.5" font-weight="600" fill="#0f172a">Scytosiphon Intron-1 Intact #2</text>
+<text x="846" y="280" text-anchor="end" font-size="10.5" font-weight="700" fill="#15803d">210 sense / 5 anti (97.7% SENSE)</text>
+<rect x="478" y="285" width="368" height="9" rx="2" fill="#e2e8f0"/>
+<rect x="478" y="285" width="351.3" height="9" rx="2" fill="#15803d"/>
+<rect x="829.3" y="285" width="8.4" height="9" rx="2" fill="#be123c"/>
+<rect x="478" y="308" width="368" height="72" rx="6" fill="#fff" stroke="#cbd5e1"/>
+<text x="488" y="325" font-size="11" font-weight="700" fill="#0f172a">Unannotated Scytosiphon Locus (CAXNBM020000006.1)</text>
+<line x1="490" y1="344" x2="834" y2="344" stroke="#0284c7" stroke-width="2"/>
+<rect x="490" y="336" width="26" height="14" fill="#0284c7"/>
+<rect x="636" y="336" width="18" height="14" fill="#0284c7"/>
+<rect x="668" y="336" width="18" height="14" fill="#0284c7"/>
+<rect x="700" y="336" width="18" height="14" fill="#0284c7"/>
+<rect x="732" y="336" width="18" height="14" fill="#0284c7"/>
+<rect x="770" y="336" width="18" height="14" fill="#0284c7"/>
+<rect x="810" y="336" width="18" height="14" fill="#0284c7"/>
+<rect x="536" y="352" width="66" height="13" fill="#15803d"/>
+<text x="569" y="362" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">&lt;- HNH 97.7%</text>
+<text x="836" y="364" text-anchor="end" font-size="9" fill="#475569">PHAE_SPROM_6.15975.1 (+) LRR-ROCO</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Evolutionary selection on LRR-ROCO receptors and <code>PacI</code>-like HNH ORFs alongside stranded RNA-seq expression.</strong> Panel A displays <code>WALRUS</code> spatial domains across <code>22</code> Ectocarpales LRR-ROCO cores (<code>1,059</code> codons; <code>GARD</code>: 14 breakpoints, <code>delta_AICc=2266.29</code>) and <code>HyPhy 3 FEL</code> purifying estimates across all 7 catalytic/zinc-finger residues of <code>55</code> intact <code>PacI</code>-like ORFs (<code>C101, C111, Y121, Y124, G126, R131, C147</code>). Panel B summarizes strand-specific 25-mer counts across 6 dUTP RNA-seq libraries and diagrams unannotated <code>PacI_intact_964200365v2_2</code> (<code>CAXNBM020000006.1:343435..343798</code> minus) nested inside intron 1 of LRR-ROCO gene <code>PHAE_SPROM_6.15975.1</code> (<code>CAM9390143.1</code>, plus).
+            </figcaption>
+        </figure>
+
+        <p>
+            Stranded transcript profiling overturned one negative finding in earlier commentary on this conjecture. Housekeeping controls confirm 97.8 to 99.8 percent strand fidelity across all six transcriptomes. Annotated nuclease copies are silent in <em>Ectocarpus</em> and mostly antisense readthrough in <em>Pylaiella</em>. Yet homology search found an unannotated intact copy inside intron one of a repeating receptor gene in <em>Scytosiphon</em>. Across both biological replicates, 210 reads match the nuclease coding strand versus only 5 antisense reads—97.7 percent own-strand expression. By contrast, a disrupted copy in the same species shows 86.3 percent host-strand antisense readthrough.
+        </p>
+
+        <h2>6. Three-Gate 2026 Pre-Bench Triage Budget</h2>
+        <p>
+            Transforming brown seaweeds and running oomycete infection assays costs roughly $168,000 in 2026 United States facilities. Launching that full effort before confirming active expression and cleavage of the <em>Scytosiphon</em> intron nuclease risks wasting resources on silent or nick-only genes.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 290" width="880" height="290" role="img" aria-label="Figure 5 Three-Gate 2026 Triage Budget" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background:#ffffff;">
+<text x="20" y="28" font-size="16" font-weight="700" fill="#0f172a">Figure 5. Three-Gate 2026 Pre-Bench Triage Budget Cuts Waste by 89.0% ($18,500 vs. $168,000)</text>
+<text x="20" y="47" font-size="12" fill="#475569">De-risking the Scytosiphon intron-1 HNH lead before brown-algal transgenics or oomycete challenge bioassays</text>
+<rect x="20" y="66" width="204" height="202" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M 20,74 Q 20,66 28,66 L 216,66 Q 224,66 224,74 L 224,96 L 20,96 Z" fill="#0f766e"/>
+<text x="32" y="86" font-size="12.5" font-weight="700" fill="#fff">Gate 1  |  $2,400</text>
+<text x="32" y="115" font-size="11" font-weight="700" fill="#0f172a">Stress RT-PCR &amp; PacBio</text>
+<text x="32" y="130" font-size="11" font-weight="700" fill="#0f172a">Isoforms (Scytosiphon</text>
+<text x="32" y="145" font-size="11" font-weight="700" fill="#0f172a">Intron-1)</text>
+<text x="32" y="164" font-size="10" fill="#475569">Pass rule: Verify full-length</text>
+<text x="32" y="178" font-size="10" fill="#475569">capped minus-strand HNH mRNA</text>
+<text x="32" y="192" font-size="10" fill="#475569">at PHAE_SPROM_6.15975.1</text>
+<text x="32" y="206" font-size="10" fill="#475569">intron 1 vs silent Ectocarpus</text>
+<text x="32" y="220" font-size="10" fill="#475569">&amp; disrupted-only</text>
+<text x="32" y="234" font-size="10" fill="#475569">Heribaudiella</text>
+<text x="231" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">-&gt;</text>
+<rect x="238" y="66" width="204" height="202" rx="8" fill="#f8fafc" stroke="#0284c7" stroke-width="1.6"/>
+<path d="M 238,74 Q 238,66 246,66 L 434,66 Q 442,66 442,74 L 442,96 L 238,96 Z" fill="#0284c7"/>
+<text x="250" y="86" font-size="12.5" font-weight="700" fill="#fff">Gate 2  |  $6,800</text>
+<text x="250" y="115" font-size="11" font-weight="700" fill="#0f172a">In Vitro HNH Cleavage &amp;</text>
+<text x="250" y="130" font-size="11" font-weight="700" fill="#0f172a">Overhang Geometry</text>
+<text x="250" y="164" font-size="10" fill="#475569">Pass rule: Detect &gt;=10%</text>
+<text x="250" y="178" font-size="10" fill="#475569">sequence-specific nicking or</text>
+<text x="250" y="192" font-size="10" fill="#475569">DSB with 2-nt 3'-overhang on</text>
+<text x="250" y="206" font-size="10" fill="#475569">GCCnAC-GC/TA-GTnGGC vs decoy</text>
+<text x="449" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">-&gt;</text>
+<rect x="456" y="66" width="204" height="202" rx="8" fill="#f8fafc" stroke="#6d28d9" stroke-width="1.6"/>
+<path d="M 456,74 Q 456,66 464,66 L 652,66 Q 660,66 660,74 L 660,96 L 456,96 Z" fill="#6d28d9"/>
+<text x="468" y="86" font-size="12.5" font-weight="700" fill="#fff">Gate 3  |  $9,300</text>
+<text x="468" y="115" font-size="11" font-weight="700" fill="#0f172a">Clonal Zoospore Subculture &amp;</text>
+<text x="468" y="130" font-size="11" font-weight="700" fill="#0f172a">Duplex Long Reads</text>
+<text x="468" y="164" font-size="10" fill="#475569">Pass rule: Measure de novo</text>
+<text x="468" y="178" font-size="10" fill="#475569">m&lt;=5 intron-junction chimeras</text>
+<text x="468" y="192" font-size="10" fill="#475569">above duplex PCR background</text>
+<text x="468" y="206" font-size="10" fill="#475569">(&gt;=5e-4/locus) in stressed</text>
+<text x="468" y="220" font-size="10" fill="#475569">Scytosiphon vs Heribaudiella</text>
+<rect x="676" y="66" width="184" height="198" rx="8" fill="#0f172a"/>
+<text x="690" y="92" font-size="12" font-weight="700" fill="#94a3b8">PROGRAM COMPARISON</text>
+<text x="690" y="124" font-size="11" fill="#cbd5e1">3-Gate Triage Total</text>
+<text x="690" y="148" font-size="22" font-weight="800" fill="#2dd4bf">$18,500</text>
+<text x="690" y="178" font-size="11" fill="#cbd5e1">Naive Full Program</text>
+<text x="690" y="200" font-size="18" font-weight="700" fill="#fda4af">$168,000</text>
+<text x="690" y="232" font-size="11" fill="#cbd5e1">Avoided Waste</text>
+<text x="690" y="252" font-size="15" font-weight="800" fill="#fde047">$149,500 (89.0%)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | Three-gate 2026 United States pre-bench triage pipeline ($18,500 vs. $168,000 naive full program).</strong> Sequencing full-length mRNA from the unannotated <em>Scytosiphon</em> intron-1 HNH locus, testing purified recombinant enzyme on synthetic palindrome substrates, and measuring de novo <code>m &lt;= 5</code> junction formation in clonal stressed zoospores eliminates $149,500 (89.0%) of premature transformation waste if early gates fail.
+            </figcaption>
+        </figure>
+
+        <p>
+            A three-gate experimental funnel cuts upfront exposure to $18,500, saving $149,500 if early checks fail. Gate 1 sequences full-length transcripts from stressed <em>Scytosiphon</em> cultures to verify intact messenger structure. Purified recombinant enzyme then enters Gate 2 to test cutting and two-base overhang geometry on synthetic intron palindromes. Finally, Gate 3 uses duplex long-read sequencing on clonal stressed spores to catch rare de novo microhomology junctions directly.
+        </p>
+
+        <div class="callout-amber">
+            <div class="callout-title">What Remains Open for Active Bench Testing</div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">
+                Two experimental bridges remain open. First, recombinant protein from the active <em>Scytosiphon</em> intron locus must be tested in vitro for double-strand cleavage versus nicking. Second, clonal stress or infection time-courses must measure whether de novo junctions arise at rates invisible in resting vegetative DNA.
+            </p>
+        </div>
+
+        <h2>7. Reference &amp; Sample Ledger</h2>
+        <p>
+            Representative genome assemblies, nanopore and short-read libraries, chromosome-capture runs, and stranded transcriptomes audited in this report can be filtered below.
+        </p>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterLedger('all', this)">All Entries (32)</button>
+            <button class="filter-btn" onclick="filterLedger('genome', this)">Genomes</button>
+            <button class="filter-btn" onclick="filterLedger('dna', this)">DNA &amp; Hi-C Reads</button>
+            <button class="filter-btn" onclick="filterLedger('rna', this)">Stranded RNA-Seq</button>
+        </div>
+
+        <table class="audit-table" id="ledgerTable">
+            <thead>
+                <tr>
+                    <th>Accession</th>
+                    <th>Organism</th>
+                    <th>Strategy</th>
+                    <th>Audit Measurements</th>
+                    <th>Interpretation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-cat="genome"><td><code>GCA_964200065.2</code></td><td><em>Ectocarpus siliculosus</em></td><td>Assembly</td><td>GC=65, TA=263, LRR_i=133, ctr=215/0 (m<=5: 3)</td><td>Highest Ectocarpus TA-rich breakpoint count; PacI silent in RNA-seq</td></tr>
+<tr data-cat="genome"><td><code>GCA_004764655.1</code></td><td><em>Ectocarpus sp. Ec32</em></td><td>Assembly</td><td>GC=47, TA=12, LRR_i=0, ctr=16/0 (m<=5: 3)</td><td>Reference Ec32 strain; 16 center breakpoints vs 0 control</td></tr>
+<tr data-cat="genome"><td><code>GCA_902705575.1</code></td><td><em>Ectocarpus sp. CCAP 1310/34</em></td><td>Assembly</td><td>GC=35, TA=47, LRR_i=0, ctr=5/0 (m<=5: 0)</td><td>CCAP 1310/34 assembly; 4 intact & 5 disrupted PacI copies</td></tr>
+<tr data-cat="genome"><td><code>GCA_964200515.2</code></td><td><em>Myriotrichia clavaeformis</em></td><td>Assembly</td><td>GC=39, TA=467, LRR_i=213, ctr=352/0 (m<=5: 1)</td><td>Richest Ectocarpales array (213 LRR-intron motifs, 352 center breaks)</td></tr>
+<tr data-cat="genome"><td><code>GCA_964200625.2</code></td><td><em>Heribaudiella fluviatilis</em></td><td>Assembly</td><td>GC=496, TA=7, LRR_i=96, ctr=280/2 (m<=5: 0)</td><td>TA-scarce freshwater lineage (0 intact PacI; 280 breaks, 0% GCA/GTA)</td></tr>
+<tr data-cat="genome"><td><code>GCA_964200465.2</code></td><td><em>Porterinema fluviatile</em></td><td>Assembly</td><td>GC=116, TA=2, LRR_i=42, ctr=56/0 (m<=5: 0)</td><td>TA-scarce lineage (56 center breaks; 5.9% GCA/GTA slippage)</td></tr>
+<tr data-cat="genome"><td><code>GCA_964200365.2</code></td><td><em>Scytosiphon promiscuus</em></td><td>Assembly</td><td>GC=83, TA=6, LRR_i=45, ctr=16/0 (m<=5: 0)</td><td>Host of unannotated PHAE_SPROM_6.15975.1 intron-1 active HNH locus</td></tr>
+<tr data-cat="genome"><td><code>GCA_964200295.2</code></td><td><em>Pylaiella littoralis</em></td><td>Assembly</td><td>GC=21, TA=19, LRR_i=14, ctr=1/0 (m<=5: 0)</td><td>Antisense readthrough on PacI copies in stranded RNA-seq</td></tr>
+<tr data-cat="genome"><td><code>GCA_964200115.2</code></td><td><em>Ectocarpus crouaniorum</em></td><td>Assembly</td><td>GC=53, TA=84, LRR_i=86, ctr=37/0 (m<=5: 3)</td><td>86 LRR-intron motifs; 83/137 breakpoints confirmed in WGS</td></tr>
+<tr data-cat="genome"><td><code>GCA_964200635.2</code></td><td><em>Laminaria digitata</em></td><td>Assembly</td><td>GC=144, TA=21, LRR_i=1, ctr=31/0 (m<=5: 0)</td><td>Kelp outgroup with 21 PacI hits (5 intact) and 1 LRR-intron motif</td></tr>
+<tr data-cat="genome"><td><code>GCA_031763025.1</code></td><td><em>Macrocystis pyrifera</em></td><td>Assembly</td><td>GC=899, TA=22, LRR_i=0, ctr=259/5 (m<=5: 0)</td><td>Kelp noncoding ~350-bp tandem satellite repeat (259 center, 0 m<=5)</td></tr>
+<tr data-cat="genome"><td><code>GCA_031213475.2</code></td><td><em>Nereocystis luetkeana</em></td><td>Assembly</td><td>GC=327, TA=16, LRR_i=0, ctr=87/2 (m<=5: 0)</td><td>Kelp noncoding tandem satellite repeat (87 center, 0 m<=5)</td></tr>
+<tr data-cat="genome"><td><code>GCA_964200535.2</code></td><td><em>Feldmannia mitchelliae</em></td><td>Assembly</td><td>GC=9, TA=5, LRR_i=0, ctr=0/0 (m<=5: 0)</td><td>Non-Ectocarpales sister outgroup; 101 LRR genes, 0 intronic motifs</td></tr>
+<tr data-cat="genome"><td><code>GCA_964200505.2</code></td><td><em>Desmarestia dudresnayi</em></td><td>Assembly</td><td>GC=11, TA=7, LRR_i=1, ctr=0/0 (m<=5: 0)</td><td>Kelp-order outgroup; 135 LRR genes, 1 intact PacI, 0 center breaks</td></tr>
+<tr data-cat="dna"><td><code>ERR12682605</code></td><td><em>Pylaiella littoralis</em></td><td>ONT WGS</td><td>703,309 reads (2.6 Gb); spans=4,358, par=33, strain/hap=0, fold=0, ends=0/68</td><td>0 center DNA ends; strain divergence / foldback audit</td></tr>
+<tr data-cat="dna"><td><code>ERR12682666</code></td><td><em>Ectocarpus siliculosus</em></td><td>ONT WGS</td><td>158,331 reads (0.7 Gb); spans=1,442, par=4, strain/hap=0, fold=0, ends=0/20</td><td>0 center DNA ends; strain divergence / foldback audit</td></tr>
+<tr data-cat="dna"><td><code>ERR12682675</code></td><td><em>Ectocarpus crouaniorum</em></td><td>WGS</td><td>178,963,836 reads (26.8 Gb); starts=154/34,880, junc3+=83/137</td><td>WGS clonal junction & end verification</td></tr>
+<tr data-cat="dna"><td><code>ERR12682676</code></td><td><em>Ectocarpus crouaniorum</em></td><td>ONT WGS</td><td>414,979 reads (2.4 Gb); spans=6,212, par=131, strain/hap=16, fold=0, ends=0/42</td><td>0 center DNA ends; strain divergence / foldback audit</td></tr>
+<tr data-cat="dna"><td><code>ERR12682739</code></td><td><em>Scytosiphon promiscuus</em></td><td>WGS</td><td>181,734,172 reads (27.2 Gb); starts=35/3,514, junc3+=77/89</td><td>WGS clonal junction & end verification</td></tr>
+<tr data-cat="dna"><td><code>ERR12682740</code></td><td><em>Scytosiphon promiscuus</em></td><td>ONT WGS</td><td>352,397 reads (2.1 Gb); spans=3,158, par=52, strain/hap=2, fold=0, ends=0/28</td><td>0 center DNA ends; strain divergence / foldback audit</td></tr>
+<tr data-cat="dna"><td><code>ERR13438739</code></td><td><em>Phaeosaccion multiseriatum</em></td><td>Hi-C</td><td>67,029,110 reads (9.9 Gb); starts=0/10, junc3+=0/325</td><td>Hi-C clonal junction & end verification</td></tr>
+<tr data-cat="dna"><td><code>ERR15992216</code></td><td><em>Veerella sp. RCC6043</em></td><td>Hi-C</td><td>93,785,460 reads (13.5 Gb); starts=25/742, junc3+=17/23</td><td>Hi-C clonal junction & end verification</td></tr>
+<tr data-cat="dna"><td><code>SRR24283318</code></td><td><em>Ectocarpus sp. 7</em></td><td>WGS</td><td>132,515,798 reads (19.9 Gb); starts=28/879, junc3+=51/384</td><td>WGS clonal junction & end verification</td></tr>
+<tr data-cat="dna"><td><code>SRR24296963</code></td><td><em>Ectocarpus sp. 7</em></td><td>WGS</td><td>9,973,284 reads (1.5 Gb); starts=4/99, junc3+=7/384</td><td>WGS clonal junction & end verification</td></tr>
+<tr data-cat="dna"><td><code>SRR28831805</code></td><td><em>Ectocarpus sp. 7</em></td><td>Hi-C</td><td>334,691,470 reads (50.1 Gb); starts=101/2,698, junc3+=54/384</td><td>Hi-C clonal junction & end verification</td></tr>
+<tr data-cat="dna"><td><code>SRR35430040</code></td><td><em>Ectocarpus sp. 7</em></td><td>ONT WGS</td><td>5,877,690 reads (46.3 Gb); spans=194,968, par=4,880, strain/hap=2,128, fold=120, ends=0/1122</td><td>0 center DNA ends; strain divergence / foldback audit</td></tr>
+<tr data-cat="rna"><td><code>SRR26291804</code></td><td><em>Ectocarpus sp. Ec32</em></td><td>Stranded RNA-Seq</td><td>33,831,580 pairs; CTRL=100.0% sense; intact=0s/0a; disr=0s/0a</td><td>PacI copies transcriptionally silent</td></tr>
+<tr data-cat="rna"><td><code>SRR21517806</code></td><td><em>Ectocarpus siliculosus</em></td><td>Stranded RNA-Seq</td><td>23,670,757 pairs; CTRL=99.0% sense; intact=0s/0a; disr=0s/0a</td><td>PacI copies transcriptionally silent</td></tr>
+<tr data-cat="rna"><td><code>ERR13103836</code></td><td><em>Pylaiella littoralis</em></td><td>Stranded RNA-Seq</td><td>82,653,741 pairs; CTRL=97.9% sense; intact=3s/22a; disr=0s/17a</td><td>Host-strand antisense readthrough dominates</td></tr>
+<tr data-cat="rna"><td><code>ERR13103837</code></td><td><em>Pylaiella littoralis</em></td><td>Stranded RNA-Seq</td><td>59,326,475 pairs; CTRL=97.8% sense; intact=1s/10a; disr=0s/2a</td><td>Host-strand antisense readthrough dominates</td></tr>
+<tr data-cat="rna"><td><code>SRR26596370</code></td><td><em>Scytosiphon promiscuus</em></td><td>Stranded RNA-Seq</td><td>35,106,042 pairs; CTRL=99.9% sense; intact=121s/5a; disr=2s/83a</td><td>Intron-1 intact #2: 120s/3a</td></tr>
+<tr data-cat="rna"><td><code>SRR26596377</code></td><td><em>Scytosiphon promiscuus</em></td><td>Stranded RNA-Seq</td><td>39,719,747 pairs; CTRL=99.7% sense; intact=90s/2a; disr=19s/50a</td><td>Intron-1 intact #2: 90s/2a</td></tr>
+            </tbody>
+        </table>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/115" target="_blank" rel="noopener" class="link-pill">Original Conjecture #115</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack comparative genomics audit of Claude Conjecture #115 (Problem #70; Anthropic status: Being tested by Anthropic) &middot; Tools: SQUINT v0.2.3, BUSHWHACKER, HyPhy 3 (GARD, FEL, MEME, BUSTED, RELAX), WALRUS, and Focaloop v0.5.4 (archive <code>c115.focaloop.tar.zst</code>, zero-new-byte query).
+        </div>
+    </footer>
+
+    <script>
+        function filterLedger(cat, btn) {
+            var buttons = document.querySelectorAll('.filter-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            btn.classList.add('active');
+            var rows = document.querySelectorAll('#ledgerTable tbody tr');
+            for (var j = 0; j < rows.length; j++) {
+                var rcat = rows[j].getAttribute('data-cat');
+                rows[j].style.display = (cat === 'all' || rcat === cat) ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>
