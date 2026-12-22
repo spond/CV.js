@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Foraminifera Sense tRNA Shortages Through Ribosomal Frameshifts? Auditing Conjecture #109 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Foraminifera tRNA-Sensing Frameshift Sensors: Auditing Conjecture #109">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-22-foram-trna-frameshift-sensors-conjecture-109.html">
+    <meta name="twitter:description" content="EvoMeter 64/100 (Mixed / Split): +1 frameshift motif enrichment holds, while synonymous cognate-codon avoidance, dual-strand tRNA recognition, and dinoflagellate Ribo-seq stalling fail.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_109_card.png">
+
+    <meta property="og:title" content="Do Foraminifera Sense tRNA Shortages Through Ribosomal Frameshifts? Auditing Conjecture #109">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-22-foram-trna-frameshift-sensors-conjecture-109.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_109_card.png">
+    <meta property="og:description" content="Pure in-house comparative genomics, pure-C tRNA cloverleaf calling, Wave-2 selection modeling, and raw Ribo-seq audit of Conjecture #109.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background-color: #ffffff; margin: 0; padding: 0; }
+        .container-narrow { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.4rem 0; margin-bottom: 2.2rem; background: var(--bg-light); }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.25rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; text-decoration: none; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo); }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.6rem; }
+        h1.post-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 2.65rem; line-height: 1.12; font-weight: 400; margin: 0 0 1rem; color: #0f172a; }
+        p.lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 0; line-height: 1.62; }
+        .hero-dark-card { background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%); color: #f8fafc; border-radius: 14px; padding: 1.4rem 1.5rem; margin: 1.6rem 0; }
+        .hero-dark-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4; margin-bottom: 0.9rem; font-weight: 700; }
+        .kpi-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+        .kpi-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(94,234,212,0.24); border-radius: 8px; padding: 0.78rem 0.75rem; }
+        .kpi-label { font-size: 0.7rem; color: #5eead4; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; }
+        .kpi-num { font-family: 'JetBrains Mono', monospace; font-size: 1.08rem; font-weight: 700; color: #ffffff; margin: 0.22rem 0; white-space: nowrap; }
+        .kpi-sub { font-size: 0.73rem; color: #cbd5e1; line-height: 1.35; }
+        .callout-box { background-color: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background-color: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.45rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .callout-amber .callout-title { color: #92400e; }
+        h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.95rem; margin-top: 2.5rem; margin-bottom: 0.9rem; color: #0f172a; border-bottom: 1px solid var(--border-gray); padding-bottom: 0.35rem; }
+        h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.6rem; margin-bottom: 0.6rem; color: #0f172a; }
+        p { margin-bottom: 1.1rem; font-size: 1.02rem; }
+        ul { margin-bottom: 1.2rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.45rem; font-size: 1rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #991b1b; }
+        .figure-container { margin: 1.8rem 0; text-align: center; background: #ffffff; padding: 14px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        .figure-container svg { width: 100%; height: auto; display: block; }
+        .figure-caption { margin-top: 0.75rem; font-size: 0.88rem; color: var(--text-muted); text-align: left; line-height: 1.5; }
+        .table-wrap { overflow-x: auto; margin: 1.1rem 0 1.6rem; }
+        table.audit-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+        table.audit-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.audit-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+        .status-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+        .badge-teal { background: #ccfbf1; color: #0f766e; }
+        .badge-amber { background: #fef3c7; color: #92400e; }
+        .badge-rose { background: #ffe4e6; color: #be123c; }
+        .badge-sky { background: #e0f2fe; color: #0369a1; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0 0.8rem; align-items: center; }
+        .filter-bar input, .filter-bar select { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; }
+        .evometer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 1rem 0; }
+        .evo-cell { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.65rem; text-align: center; }
+        .evo-letter { font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 700; color: var(--clade-teal); }
+        .evo-score { font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; font-weight: 700; color: #0f172a; }
+        footer.blog-footer { margin-top: 3.5rem; padding: 2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.88rem; }
+        @media (max-width: 760px) {
+            h1.post-title { font-size: 2.05rem; }
+            .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+            .evometer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="pill-row">
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Scorecard Hub</a>
+                <a href="https://conjectures.claude.com/genome-gazing/109" target="_blank" rel="noopener" class="link-pill">Original Conjecture #109</a>
+                <a href="2026-12-21-mealybug-t3ef-mito-frameshift-conjecture-256.html" class="link-pill">Audit #256 (Mealybug Frameshifts)</a>
+                <a href="2026-12-21-eremothecium-domesticated-fanzor2-guide-rna-conjecture-274.html" class="link-pill">Audit #274 (Fanzor2 Guide)</a>
+            </div>
+            <div class="post-meta">December 22, 2026 &middot; Problem #64 / Claude Conjecture #109 &middot; Comparative Genomics &amp; Ribo-Seq Audit</div>
+            <h1 class="post-title">Do Foraminifera Sense Individual Charged tRNAs Through Ribosomal Frameshifts?</h1>
+            <p class="lead">
+                Foraminiferal zinc-finger genes carry an unusual upstream frameshift motif that tracks the same trigger codon across genera. Yet deep sequence forensics, cloverleaf transfer-RNA scanning, and raw ribosome profiling show why the full feedback loop splits down the middle.
+            </p>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="hero-dark-card">
+            <div class="hero-dark-label">Key Forensic Metrics &middot; 108 Foraminiferal Runs, 236,299 Nuclear tRNAs &amp; 80M Ribo-Seq Reads</div>
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-label">EvoMeter Verdict</div>
+                    <div class="kpi-num" style="color:#fbbf24;">64 / 100</div>
+                    <div class="kpi-sub">Mixed / Split (H=2, I=5, N=5, T=4, D=5)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">+1 Shift Frame Bias</div>
+                    <div class="kpi-num">346 vs 36</div>
+                    <div class="kpi-sub">41.9% homolog match (10x random null)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Codon Avoidance</div>
+                    <div class="kpi-num" style="color:#fca5a5;">0.981x</div>
+                    <div class="kpi-sub">Collapses from 0.745x after AA control</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">tRNA T-Arm Match</div>
+                    <div class="kpi-num" style="color:#fca5a5;">p=0.18–0.68</div>
+                    <div class="kpi-sub">Fails on free sliding or both DNA strands</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Dinoflagellate Ribo-Seq</div>
+                    <div class="kpi-num" style="color:#fca5a5;">0.01–0.04x</div>
+                    <div class="kpi-sub">No codon-run stalling; 0/769 RNA DEGs</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <p>
+                <strong>What holds up:</strong> Foraminifera truly carry a large, lineage-specific family of zinc-finger genes. An overlapping upstream reading frame and a +1 frameshift motif precede those fingers. That motif sits almost exclusively in the frame needed to enter the fingers. It also ends in a trigger codon conserved across distant genera. Downstream fingers evolve under strong purifying constraint, while sharp evolutionary breakpoints sit near the shift junction.
+            </p>
+            <p style="margin-bottom:0;">
+                <strong>What breaks down:</strong> The proposed mechanism of individual charged transfer-RNA sensing fails four independent tests. Apparent avoidance of trigger codons inside the fingers vanishes once amino-acid composition is matched. Worse, seven multi-genus genes place a stop codon directly at the trigger site. Predicted zinc-finger binding to transfer-RNA genes also collapses when both target strands are searched. In dinoflagellates, unrelated control genes carry codon-rich upstream leaders at almost the same rate. Finally, raw ribosome profiling shows zero stalling on codon runs and only global shutdown during nitrogen starvation.
+            </p>
+        </div>
+
+        <div class="evometer-grid">
+            <div class="evo-cell"><div class="evo-letter">H = 2/5</div><div class="evo-score">Mechanism Split</div></div>
+            <div class="evo-cell"><div class="evo-letter">I = 5/5</div><div class="evo-score">Multi-Omic Depth</div></div>
+            <div class="evo-cell"><div class="evo-letter">N = 5/5</div><div class="evo-score">High Novelty</div></div>
+            <div class="evo-cell"><div class="evo-letter">T = 4/5</div><div class="evo-score">Direct Assays</div></div>
+            <div class="evo-cell"><div class="evo-letter">D = 5/5</div><div class="evo-score">5 Traps Caught</div></div>
+        </div>
+
+        <h2>1. Reading-Frame Bias and Alternative Translation Routes in Foraminifera</h2>
+        <p>
+            Benthic sequencing assemblies and reference genomes reveal a striking reading-frame bias ahead of foraminiferal zinc-finger arrays. Across 72 benthic transcriptomes, two genomes, and 28 planktonic runs, the six-base shift motif prefers one frame. In 49 benthic species, it sits in the +1 entry frame in 204 genes. The other two frames contain only 15 and 6 occurrences. Expanding sensitivity across 50 species widens this gap to 346 versus 25 and 11. Held-out benthic genera preserve the exact same +1 bias. By contrast, eight radiolarian outgroup transcriptomes yield zero strict homologs.
+        </p>
+        <p>
+            Closer inspection of the upstream leaders challenges a universal start-less frameshift model. Among 302 genes carrying the +1 motif in the strict set, 110 already harbor an open start codon upstream. Those leaders contain zero intervening stops before the shift motif. Another 74 genes carry a start codon downstream before the first finger. Even true start-less leaders hold a median of six near-cognate start triplets. Most tellingly, seven conserved homologs across three benthic genera place an ochre stop triplet after the six-base motif. No charged elongator transfer molecule decodes that termination signal. Those conserved members would respond to general termination pausing rather than a single amino-acid shortage.
+        </p>
+
+        <div class="figure-container">
+            <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foraminiferal +1 frameshift motif bias and upstream leader anatomy">
+<rect width="920" height="340" fill="#ffffff" rx="10"/>
+<text x="20" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Figure 1. Reading-Frame Bias of Shift Sites vs. Upstream Leader Anatomy</text>
+<text x="20" y="46" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Strong +1 shift-frame enrichment holds across benthic genera, while upstream ATG exons and TAA stop-codon shift sites complicate tRNA sensing</text>
+<rect x="18" y="60" width="412" height="262" fill="#f8fafc" stroke="#e2e8f0" rx="8"/>
+<text x="32" y="82" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f766e">A. Shift Motif Frame Counts (Needed +1 vs. Controls)</text>
+<rect x="32" y="92" width="11" height="9" fill="#0f766e"/><text x="47" y="100" font-size="10.5" fill="#334155">+1 shift frame</text>
+<rect x="135" y="92" width="11" height="9" fill="#94a3b8"/><text x="150" y="100" font-size="10.5" fill="#334155">Frame 0</text>
+<rect x="210" y="92" width="11" height="9" fill="#cbd5e1"/><text x="225" y="100" font-size="10.5" fill="#334155">Frame -1</text>
+<text x="132" y="132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end">Discovery (prot)</text>
+<rect x="140" y="118" width="203.6" height="20" fill="#0f766e" rx="2"/>
+<rect x="343.6" y="118" width="8.1" height="20" fill="#94a3b8"/>
+<rect x="351.7" y="118" width="3.3" height="20" fill="#cbd5e1" rx="2"/>
+<text x="361" y="132" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">125/5/2</text>
+<text x="132" y="170" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end">Held-out (prot)</text>
+<rect x="140" y="156" width="182.6" height="20" fill="#0f766e" rx="2"/>
+<rect x="322.6" y="156" width="23.1" height="20" fill="#94a3b8"/>
+<rect x="345.8" y="156" width="9.2" height="20" fill="#cbd5e1" rx="2"/>
+<text x="361" y="170" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">79/10/4</text>
+<text x="132" y="208" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end">All Benthic (m10)</text>
+<rect x="140" y="194" width="194.7" height="20" fill="#0f766e" rx="2"/>
+<rect x="334.7" y="194" width="14.1" height="20" fill="#94a3b8"/>
+<rect x="348.8" y="194" width="6.2" height="20" fill="#cbd5e1" rx="2"/>
+<text x="361" y="208" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">346/25/11</text>
+<text x="132" y="246" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end">AUG-less (prot)</text>
+<rect x="140" y="232" width="201.1" height="20" fill="#0f766e" rx="2"/>
+<rect x="341.1" y="232" width="10.4" height="20" fill="#94a3b8"/>
+<rect x="351.5" y="232" width="3.5" height="20" fill="#cbd5e1" rx="2"/>
+<text x="361" y="246" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">58/3/1</text>
+<text x="132" y="284" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end">Planktonic (m10)</text>
+<rect x="140" y="270" width="157.7" height="20" fill="#0f766e" rx="2"/>
+<rect x="297.7" y="270" width="57.3" height="20" fill="#94a3b8"/>
+<rect x="355.0" y="270" width="0.0" height="20" fill="#cbd5e1" rx="2"/>
+<text x="361" y="284" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">11/4/0</text>
+<rect x="444" y="60" width="458" height="262" fill="#f8fafc" stroke="#e2e8f0" rx="8"/>
+<text x="458" y="82" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#b45309">B. Upstream Leader &amp; Shift-Site Confounders</text>
+<text x="632" y="120" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">Open upstream ATG (before shift)</text>
+<rect x="640" y="108" width="132.9" height="16" fill="#d97706" rx="2"/>
+<text x="778.9" y="120" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">110 (of 302 hits)</text>
+<text x="632" y="160" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">Downstream ATG (before fingers)</text>
+<rect x="640" y="148" width="89.4" height="16" fill="#f59e0b" rx="2"/>
+<text x="735.4" y="160" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">74 (of 302 hits)</text>
+<text x="632" y="200" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">Immediate uORF stop (TGA/TAA)</text>
+<rect x="640" y="188" width="110.0" height="16" fill="#0f766e" rx="2"/>
+<text x="756.0" y="200" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">91 (78 TGA, 13 TAA)</text>
+<text x="632" y="240" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">Stop-bounded AUG-less (prot)</text>
+<rect x="640" y="228" width="62.8" height="16" fill="#0284c7" rx="2"/>
+<text x="708.8" y="240" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">52 (med 6 near-AUG)</text>
+<text x="632" y="280" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">TAA stop at variable codon</text>
+<rect x="640" y="268" width="8.5" height="16" fill="#dc2626" rx="2"/>
+<text x="654.5" y="280" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">7 (no cognate tRNA)</text>
+</svg>
+            <div class="figure-caption"><strong>Figure 1.</strong> Reading-frame counts of the <code>YRU CCC</code> motif across benthic discovery genera, held-out benthic genera, broader reduced-alphabet homologs, and planktonic assemblies (<code>SRP742685</code>), paired with upstream start-codon and stop-codon confounders.</div>
+        </div>
+
+        <h2>2. Cross-Genus Trigger Conservation vs. the Amino-Acid Composition Trap</h2>
+        <p>
+            If each zinc-finger gene monitors one transfer molecule, two sequence patterns should hold. Its trigger codon should stay conserved across genera, while downstream fingers should avoid that codon. Homology pairing across held-out and discovery genera clearly supports trigger conservation. Closest pairs share the exact trigger codon in 41.9 percent of matches versus 4.3 percent by chance. They also share the same amino acid in 45.2 percent versus 6.8 percent by chance.
+        </p>
+        <p>
+            Apparent avoidance of those trigger codons inside the zinc fingers proves to be an artifact. Comparing observed trigger codons against a raw proteome pool yields a depressed ratio of 0.745. That naive ratio echoes the original conjecture claim. However, zinc fingers are packed with cysteines, histidines, and basic residues. Meanwhile, the top trigger codons encode asparagine, lysine, aspartate, and tyrosine. Matching each gene against its own amino-acid counts yields 640 observed codons versus 652.7 expected. The resulting ratio of 0.981 shows zero synonymous codon avoidance.
+        </p>
+
+        <div class="figure-container">
+            <svg viewBox="0 0 920 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cross-genus variable codon concordance and cognate-codon avoidance artifact">
+<rect width="920" height="290" fill="#ffffff" rx="10"/>
+<text x="20" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Figure 2. Variable-Codon Concordance Holds, While Cognate-Codon Avoidance Vanishes</text>
+<rect x="18" y="46" width="435" height="226" fill="#f8fafc" stroke="#e2e8f0" rx="8"/>
+<text x="32" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f766e">A. Nearest-Homolog Match (Held-out vs. Discovery, n=31)</text>
+<text x="175" y="106" font-size="11" font-weight="600" fill="#0f172a" text-anchor="end">Exact codon match</text>
+<rect x="185" y="92" width="160.0" height="20" fill="#0f766e" rx="2"/>
+<text x="351.0" y="106" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a">41.9%</text>
+<text x="175" y="146" font-size="11" font-weight="600" fill="#0f172a" text-anchor="end">Exact codon null</text>
+<rect x="185" y="132" width="16.4" height="20" fill="#94a3b8" rx="2"/>
+<text x="207.4" y="146" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a">4.3%</text>
+<text x="175" y="186" font-size="11" font-weight="600" fill="#0f172a" text-anchor="end">Same amino acid</text>
+<rect x="185" y="172" width="172.6" height="20" fill="#0284c7" rx="2"/>
+<text x="363.6" y="186" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a">45.2%</text>
+<text x="175" y="226" font-size="11" font-weight="600" fill="#0f172a" text-anchor="end">Same amino acid null</text>
+<rect x="185" y="212" width="26.0" height="20" fill="#cbd5e1" rx="2"/>
+<text x="217.0" y="226" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a">6.8%</text>
+<rect x="468" y="46" width="434" height="226" fill="#f8fafc" stroke="#e2e8f0" rx="8"/>
+<text x="482" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#be123c">B. Cognate-Codon Use Inside Zinc Fingers (n=210, Obs=640)</text>
+<line x1="820.0" y1="84" x2="820.0" y2="254" stroke="#475569" stroke-dasharray="4 3"/>
+<text x="820.0" y="266" font-size="10" fill="#475569" text-anchor="middle">1.00 (no avoidance)</text>
+<text x="665" y="115" font-size="11" font-weight="600" fill="#0f172a" text-anchor="end">Raw codon pool (Exp=859)</text>
+<rect x="675" y="100" width="108.0" height="22" fill="#0284c7" rx="2"/>
+<text x="789.0" y="115" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0284c7">0.745x</text>
+<text x="665" y="165" font-size="11" font-weight="600" fill="#0f172a" text-anchor="end">Shuffled cognate null</text>
+<rect x="675" y="150" width="145.0" height="22" fill="#94a3b8" rx="2"/>
+<text x="826.0" y="165" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#94a3b8">1.000x</text>
+<text x="665" y="215" font-size="11" font-weight="600" fill="#0f172a" text-anchor="end">AA-matched control (Exp=653)</text>
+<rect x="675" y="200" width="142.2" height="22" fill="#dc2626" rx="2"/>
+<text x="823.2" y="215" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#dc2626">0.981x</text>
+</svg>
+            <div class="figure-caption"><strong>Figure 2.</strong> (A) Exact-codon and amino-acid concordance across 31 held-out versus discovery nearest-homolog pairs. (B) Downstream zinc-finger cognate-codon observed-to-expected ratios (n=210 genes, 640 observed codons) before and after controlling for zinc-finger amino-acid composition.</div>
+        </div>
+
+        <h2>3. Divergent Selection and Recombination Between Upstream Leaders and Fingers</h2>
+        <p>
+            Codon-level evolutionary scans across eight trigger-codon classes expose sharp asymmetry between the reading frames. Downstream zinc fingers evolve under tight purifying constraint across every tested class. Between 17.4 and 37.4 percent of finger codons remain strongly constrained. Mean nonsynonymous-to-synonymous ratios sit between 0.005 and 0.133. These domains also carry steep third-position base shifts and one to seven positively selected sites per class.
+        </p>
+        <p>
+            Upstream open reading frames show almost no pervasive purifying selection across their body. Constrained codons there range from 0 to just 5.5 percent. Yet the terminal trigger codons stay invariant or strictly constrained in five of eight classes. Selection therefore preserves the shift junction itself rather than the full leader sequence. Multi-breakpoint phylogenetic scans also detect topological incongruence in all eight class alignments and a cross-class set. Recombination breakpoints consistently cluster near the leader-to-finger boundary.
+        </p>
+
+        <div class="figure-container">
+            <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WALRUS purifying selection split and GARD chimeric breakpoints">
+<rect width="920" height="340" fill="#ffffff" rx="10"/>
+<text x="20" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Figure 3. Purifying Selection Concentrates in Zinc Fingers While GARD Splits Chimeric Histories</text>
+<rect x="18" y="46" width="460" height="276" fill="#f8fafc" stroke="#e2e8f0" rx="8"/>
+<text x="32" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f766e">A. WALRUS Purifying Codon Sites (%): Fingers vs. Upstream ORF</text>
+<rect x="32" y="78" width="11" height="9" fill="#0f766e"/><text x="47" y="86" font-size="10.5" fill="#334155">Zinc fingers</text>
+<rect x="135" y="78" width="11" height="9" fill="#d97706"/><text x="150" y="86" font-size="10.5" fill="#334155">Upstream ORF body</text>
+<text x="107" y="114" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">AAA (n=15)</text>
+<rect x="115" y="100" width="258.2" height="10" fill="#0f766e" rx="1.5"/>
+<rect x="115" y="111" width="18.6" height="8" fill="#d97706" rx="1.5"/>
+<text x="379.2" y="113" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">37.4% vs 2.7%</text>
+<text x="107" y="140" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">AAT (n=18)</text>
+<rect x="115" y="126" width="170.5" height="10" fill="#0f766e" rx="1.5"/>
+<rect x="115" y="137" width="6.9" height="8" fill="#d97706" rx="1.5"/>
+<text x="291.5" y="139" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">24.7% vs 1.0%</text>
+<text x="107" y="166" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">CAT (n=6)</text>
+<rect x="115" y="152" width="252.7" height="10" fill="#0f766e" rx="1.5"/>
+<rect x="115" y="163" width="35.2" height="8" fill="#d97706" rx="1.5"/>
+<text x="373.7" y="165" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">36.6% vs 5.1%</text>
+<text x="107" y="192" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">GAT (n=9)</text>
+<rect x="115" y="178" width="134.6" height="10" fill="#0f766e" rx="1.5"/>
+<rect x="115" y="189" width="2.0" height="8" fill="#d97706" rx="1.5"/>
+<text x="255.6" y="191" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">19.5% vs 0.0%</text>
+<text x="107" y="218" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">TAT (n=8)</text>
+<rect x="115" y="204" width="142.2" height="10" fill="#0f766e" rx="1.5"/>
+<rect x="115" y="215" width="38.0" height="8" fill="#d97706" rx="1.5"/>
+<text x="263.2" y="217" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">20.6% vs 5.5%</text>
+<text x="107" y="244" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">TGG (n=7)</text>
+<rect x="115" y="230" width="219.6" height="10" fill="#0f766e" rx="1.5"/>
+<rect x="115" y="241" width="12.4" height="8" fill="#d97706" rx="1.5"/>
+<text x="340.6" y="243" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">31.8% vs 1.8%</text>
+<text x="107" y="270" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">TGT (n=5)</text>
+<rect x="115" y="256" width="120.1" height="10" fill="#0f766e" rx="1.5"/>
+<rect x="115" y="267" width="4.8" height="8" fill="#d97706" rx="1.5"/>
+<text x="241.1" y="269" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">17.4% vs 0.7%</text>
+<text x="107" y="296" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="end">TTA (n=9)</text>
+<rect x="115" y="282" width="193.3" height="10" fill="#0f766e" rx="1.5"/>
+<rect x="115" y="293" width="5.5" height="8" fill="#d97706" rx="1.5"/>
+<text x="314.3" y="295" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">28.0% vs 0.8%</text>
+<rect x="492" y="46" width="410" height="276" fill="#f8fafc" stroke="#e2e8f0" rx="8"/>
+<text x="506" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e40af">B. GARD Topological Incongruence (Delta AICc)</text>
+<text x="572" y="105" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">AAA</text>
+<rect x="580" y="92" width="130.7" height="15" fill="#0284c7" rx="2"/>
+<text x="715.7" y="104" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">+138.7</text>
+<text x="572" y="129" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">AAT</text>
+<rect x="580" y="116" width="126.1" height="15" fill="#0284c7" rx="2"/>
+<text x="711.1" y="128" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">+133.8</text>
+<text x="572" y="153" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">CAT</text>
+<rect x="580" y="140" width="31.4" height="15" fill="#0284c7" rx="2"/>
+<text x="616.4" y="152" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">+33.4</text>
+<text x="572" y="177" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">GAT</text>
+<rect x="580" y="164" width="12.5" height="15" fill="#0284c7" rx="2"/>
+<text x="597.5" y="176" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">+13.2</text>
+<text x="572" y="201" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">TAT</text>
+<rect x="580" y="188" width="5.8" height="15" fill="#0284c7" rx="2"/>
+<text x="590.8" y="200" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">+6.2</text>
+<text x="572" y="225" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">TGG</text>
+<rect x="580" y="212" width="30.0" height="15" fill="#0284c7" rx="2"/>
+<text x="615.0" y="224" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">+31.8</text>
+<text x="572" y="249" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">TGT</text>
+<rect x="580" y="236" width="12.1" height="15" fill="#0284c7" rx="2"/>
+<text x="597.1" y="248" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">+12.9</text>
+<text x="572" y="273" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">TTA</text>
+<rect x="580" y="260" width="49.3" height="15" fill="#0284c7" rx="2"/>
+<text x="634.3" y="272" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">+52.4</text>
+<text x="572" y="297" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a" text-anchor="end">PAN (n=36)</text>
+<rect x="580" y="284" width="236.0" height="15" fill="#1e40af" rx="2"/>
+<text x="821.0" y="296" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">+250.4</text>
+</svg>
+            <div class="figure-caption"><strong>Figure 3.</strong> (A) Percentage of pervasive purifying codons inferred by <code>WALRUS</code> inside zinc fingers versus upstream reading frames across eight trigger-codon classes (<code>AAA, AAT, CAT, GAT, TAT, TGG, TGT, TTA</code>). (B) <code>GARD</code> topological incongruence delta-AICc support across chimeric alignments.</div>
+        </div>
+
+        <div class="table-wrap">
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th>Trigger Class</th><th>Taxa</th><th>Finger Codons</th><th>Finger Purifying</th>
+                        <th>Finger Mean dN/dS</th><th>uORF Codons</th><th>uORF Purifying</th><th>GARD Delta AICc</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="mono"><strong>AAA</strong></td><td class="mono">15</td><td class="mono">137/366 (37.4%)</td><td class="mono">0.0224</td><td class="mono">11/406 (2.7%)</td><td class="mono">0.0534</td><td class="mono">+138.65</td></tr><tr><td class="mono"><strong>AAT</strong></td><td class="mono">18</td><td class="mono">95/385 (24.7%)</td><td class="mono">0.0555</td><td class="mono">3/302 (1.0%)</td><td class="mono">0.0448</td><td class="mono">+133.77</td></tr><tr><td class="mono"><strong>CAT</strong></td><td class="mono">6</td><td class="mono">56/153 (36.6%)</td><td class="mono">0.079</td><td class="mono">9/178 (5.1%)</td><td class="mono">0.0767</td><td class="mono">+33.37</td></tr><tr><td class="mono"><strong>GAT</strong></td><td class="mono">9</td><td class="mono">60/308 (19.5%)</td><td class="mono">0.1329</td><td class="mono">0/237 (0.0%)</td><td class="mono">0.4988</td><td class="mono">+13.25</td></tr><tr><td class="mono"><strong>TAT</strong></td><td class="mono">8</td><td class="mono">61/296 (20.6%)</td><td class="mono">0.2933</td><td class="mono">4/73 (5.5%)</td><td class="mono">0.2117</td><td class="mono">+6.15</td></tr><tr><td class="mono"><strong>TGG</strong></td><td class="mono">7</td><td class="mono">68/214 (31.8%)</td><td class="mono">0.005</td><td class="mono">3/166 (1.8%)</td><td class="mono">0.1097</td><td class="mono">+31.84</td></tr><tr><td class="mono"><strong>TGT</strong></td><td class="mono">5</td><td class="mono">48/276 (17.4%)</td><td class="mono">0.0204</td><td class="mono">1/142 (0.7%)</td><td class="mono">0.0367</td><td class="mono">+12.88</td></tr><tr><td class="mono"><strong>TTA</strong></td><td class="mono">9</td><td class="mono">77/275 (28.0%)</td><td class="mono">0.01</td><td class="mono">2/258 (0.8%)</td><td class="mono">0.0434</td><td class="mono">+52.35</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>4. Stress-Testing Zinc-Finger Recognition Against Nuclear tRNA Genes</h2>
+        <p>
+            A first-principles cloverleaf scanner extracted 236,299 nuclear transfer genes without third-party gene callers. Those predictions span all 64 anticodons across 36 foraminiferal genomic runs and two reference assemblies. Each zinc-finger array was scored against genus-matched or consensus promoter targets using two recognition codes. Every regime was calibrated against 20,000 double-centered matrix shuffles.
+        </p>
+        <p>
+            Weak positive preference appears only under the conjecture's narrowest alignment constraint. Matching four fingers to two fixed bases on the template strand gives a small boost. Even there, absolute score gaps stay tiny at +0.14 to +0.35 bits. The signal collapses once fingers slide freely along the template strand. Searching both genomic strands also destroys the enrichment completely. In the canonical contact code across both strands, specificity disappears altogether. Structural cryo-electron microscopy of the general promoter factor bound to a transfer gene further challenges direct binding. That basal complex directly grips the exact promoter element, leaving little open space for a zinc-finger activator.
+        </p>
+
+        <div class="figure-container">
+            <svg viewBox="0 0 920 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zinc finger to tRNA T-arm recognition sensitivity matrix">
+<rect width="920" height="330" fill="#ffffff" rx="10"/>
+<text x="20" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Figure 4. Predicted tRNA T-Arm Targeting Sensitivity Across 236,299 Pure-C Nuclear tRNAs</text>
+<text x="20" y="46" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Double-centered permutation z-scores (20,000 shuffles): weak fixed-template signal vanishes under free sliding or dual-strand search</text>
+<rect x="20" y="60" width="880" height="252" fill="#f8fafc" stroke="#e2e8f0" rx="8"/>
+<line x1="430" y1="76" x2="430" y2="288" stroke="#334155" stroke-width="1.2"/>
+<text x="430" y="302" font-size="10" fill="#334155" text-anchor="middle">z = 0 (null)</text>
+<line x1="564.9" y1="76" x2="564.9" y2="288" stroke="#dc2626" stroke-dasharray="4 3"/>
+<text x="564.9" y="302" font-size="10" fill="#dc2626" text-anchor="middle">p = 0.05 (z=1.65)</text>
+<text x="310" y="97" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">All 4to1 | Fixed-2 Tmpl | Code A</text>
+<rect x="430" y="84" width="154.5" height="15" fill="#0f766e" rx="2"/>
+<text x="590.5" y="96" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">z=+1.88, p=0.0299 (n=178)</text>
+<text x="310" y="122" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">All 4to1 | Any-Pos Tmpl | Code A</text>
+<rect x="430" y="109" width="74.5" height="15" fill="#94a3b8" rx="2"/>
+<text x="510.5" y="121" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">z=+0.91, p=0.1792 (n=178)</text>
+<text x="310" y="147" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">All 4to1 | Both Strands | Code A</text>
+<rect x="430" y="134" width="73.4" height="15" fill="#94a3b8" rx="2"/>
+<text x="509.4" y="146" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">z=+0.90, p=0.1830 (n=178)</text>
+<text x="310" y="172" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">All 4to1 | Both Strands | Code B</text>
+<rect x="427.0" y="159" width="3.0" height="15" fill="#94a3b8" rx="2"/>
+<text x="436.0" y="171" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">z=-0.04, p=0.5088 (n=178)</text>
+<text x="310" y="197" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">Held-out 1to4 | Fixed-2 Tmpl | Code A</text>
+<rect x="430" y="184" width="186.3" height="15" fill="#0f766e" rx="2"/>
+<text x="622.3" y="196" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">z=+2.27, p=0.0134 (n=68)</text>
+<text x="310" y="222" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">Held-out 4to1 | Any-Pos Tmpl | Code A</text>
+<rect x="407.3" y="209" width="22.7" height="15" fill="#94a3b8" rx="2"/>
+<text x="436.0" y="221" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">z=-0.28, p=0.6061 (n=68)</text>
+<text x="310" y="247" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">Held-out 4to1 | Both Strands | Code A</text>
+<rect x="391.7" y="234" width="38.3" height="15" fill="#94a3b8" rx="2"/>
+<text x="436.0" y="246" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">z=-0.47, p=0.6771 (n=68)</text>
+<text x="310" y="272" font-size="10" font-weight="600" fill="#0f172a" text-anchor="end">Held-out 3to6 (n=13) | Any Tmpl | Code A</text>
+<rect x="430" y="259" width="226.3" height="15" fill="#0f766e" rx="2"/>
+<text x="662.3" y="271" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">z=+2.76, p=0.0040 (n=13)</text>
+</svg>
+            <div class="figure-caption"><strong>Figure 4.</strong> Double-centered permutation <em>z</em>-scores (20,000 shuffles) testing predicted zinc-finger binding against 236,299 pure-C cloverleaf tRNA T-arms (64 anticodon classes) across alignment freedom, DNA strand, and recognition codes A (Fujii 21 modules) and B (canonical -1/+3/+6).</div>
+        </div>
+
+        <div class="table-wrap">
+            <table class="audit-table">
+                <thead>
+                    <tr><th>Stratum</th><th>Alignment &amp; Strand</th><th>Code</th><th>Genes</th><th>Raw Diff (bits)</th><th>Double-Centered</th><th>Z-score</th><th>P-value</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>All genera (4..1)</td><td>Fixed-2 template</td><td>Code A</td><td class="mono">178</td><td class="mono">+0.143</td><td class="mono">+0.174</td><td class="mono">+1.88</td><td class="mono">0.02990</td></tr><tr><td>All genera (4..1)</td><td>Any-position template</td><td>Code A</td><td class="mono">178</td><td class="mono">+0.033</td><td class="mono">+0.080</td><td class="mono">+0.91</td><td class="mono">0.17919</td></tr><tr><td>All genera (4..1)</td><td>Both DNA strands</td><td>Code A</td><td class="mono">178</td><td class="mono">+0.013</td><td class="mono">+0.073</td><td class="mono">+0.90</td><td class="mono">0.18304</td></tr><tr><td>All genera (4..1)</td><td>Both DNA strands</td><td>Code B</td><td class="mono">178</td><td class="mono">-0.096</td><td class="mono">-0.003</td><td class="mono">-0.04</td><td class="mono">0.50882</td></tr><tr><td>Held-out (1..4)</td><td>Fixed-2 template</td><td>Code A</td><td class="mono">68</td><td class="mono">+0.353</td><td class="mono">+0.316</td><td class="mono">+2.27</td><td class="mono">0.01340</td></tr><tr><td>Held-out (4..1)</td><td>Any-position template</td><td>Code A</td><td class="mono">68</td><td class="mono">-0.062</td><td class="mono">-0.036</td><td class="mono">-0.28</td><td class="mono">0.60607</td></tr><tr><td>Held-out (4..1)</td><td>Both DNA strands</td><td>Code A</td><td class="mono">68</td><td class="mono">-0.091</td><td class="mono">-0.057</td><td class="mono">-0.47</td><td class="mono">0.67707</td></tr><tr><td>Held-out (3..6, n=13)</td><td>Any-position template</td><td>Code A</td><td class="mono">13</td><td class="mono">+1.028</td><td class="mono">+0.930</td><td class="mono">+2.76</td><td class="mono">0.00400</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>5. Dinoflagellate Codon Runs and Raw Ribosome Profiling Under Starvation</h2>
+        <p>
+            Scanning 86 dinoflagellate transcriptomes across 24 genera and 10 orders tests the algal parallel. Upstream leaders ending in repeated amino-acid boxes occur in 63.4 percent of these candidate genes. Closest homologs across orders also match their run identity in 72.7 percent of pairs versus 22.0 percent by chance. However, unrelated control genes from the same transcriptomes carry repeated codon tails at 65.6 percent. Under strict single-codon run rules, housekeeping controls reach 16.5 percent versus 26.8 percent for the candidate family.
+        </p>
+        <p>
+            Auditing 80 million raw ribosome footprints from two dinoflagellates tests whether ribosomes stall on codon runs. Both datasets pass triplet-periodicity calibration at 72 to 95 percent frame purity. Reads mapping to the candidate family are also 99 to 100 percent sense-oriented. In the first species, footprints on codon runs are heavily depleted relative to early leaders. Housekeeping controls simultaneously show a 1.2- to 2.4-fold start-site pileup consistent with cycloheximide pretreatment. During nitrogen starvation, eight of ten quantified candidate genes drop in main-to-leader ratio. That drop hits genes lacking any codon run just as strongly as run-bearing genes. In the second species, main coding regions carry six to sixteen times denser footprints than upstream leaders. Transcriptome quantification across 12 starvation samples yields zero differentially expressed genes after multiple-testing correction.
+        </p>
+
+        <div class="figure-container">
+            <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dinoflagellate AP2 uORF codon runs and A. carterae raw Ribo-seq nitrogen starvation shifts">
+<rect width="920" height="340" fill="#ffffff" rx="10"/>
+<text x="20" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Figure 5. Dinoflagellate uORF Codon Runs &amp; Raw Ribo-Seq Nitrogen-Starvation Response</text>
+<rect x="18" y="46" width="410" height="276" fill="#f8fafc" stroke="#e2e8f0" rx="8"/>
+<text x="32" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e40af">A. AP2 vs. Control uORF Codon Runs (86 Logan Runs)</text>
+<text x="198" y="104" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end">AP2 box/window (n=672)</text>
+<rect x="206" y="90" width="123.1" height="18" fill="#0284c7" rx="2"/>
+<text x="335.1" y="103" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a">63.4%</text>
+<text x="198" y="140" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end">Control ORFs (n=3,576)</text>
+<rect x="206" y="126" width="127.3" height="18" fill="#94a3b8" rx="2"/>
+<text x="339.3" y="139" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a">65.6%</text>
+<text x="198" y="176" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end">AP2 strict single-codon</text>
+<rect x="206" y="162" width="52.0" height="18" fill="#0f766e" rx="2"/>
+<text x="264.0" y="175" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a">26.8%</text>
+<text x="198" y="212" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end">HK strict single-codon</text>
+<rect x="206" y="198" width="32.0" height="18" fill="#cbd5e1" rx="2"/>
+<text x="244.0" y="211" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a">16.5%</text>
+<text x="198" y="248" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end">Cross-order match (n=22)</text>
+<rect x="206" y="234" width="141.1" height="18" fill="#1e40af" rx="2"/>
+<text x="353.1" y="247" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a">72.7%</text>
+<text x="198" y="284" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end">Cross-order random null</text>
+<rect x="206" y="270" width="42.7" height="18" fill="#cbd5e1" rx="2"/>
+<text x="254.7" y="283" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0f172a">22.0%</text>
+<rect x="442" y="46" width="460" height="276" fill="#f8fafc" stroke="#e2e8f0" rx="8"/>
+<text x="456" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#be123c">B. A. carterae Ribo-Seq: N-Starved Main/uORF Shift</text>
+<rect x="456" y="78" width="11" height="9" fill="#0f766e"/><text x="471" y="86" font-size="10" fill="#334155">Has codon run</text>
+<rect x="565" y="78" width="11" height="9" fill="#d97706"/><text x="580" y="86" font-size="10" fill="#334155">No codon run (NONE)</text>
+<line x1="755" y1="94" x2="755" y2="300" stroke="#334155" stroke-width="1"/>
+<text x="755" y="313" font-size="9.5" fill="#475569" text-anchor="middle">0 (log2FC main/uORF)</text>
+<text x="568" y="110" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a" text-anchor="end">AP2_21 (R/AGA)</text>
+<rect x="652.0" y="98" width="103.0" height="13" fill="#0f766e" rx="1.5"/>
+<text x="647.0" y="108" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" fill="#0f172a" text-anchor="end">-1.43</text>
+<text x="568" y="130" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a" text-anchor="end">AP2_17 (A/GCC)</text>
+<rect x="681.6" y="118" width="73.4" height="13" fill="#0f766e" rx="1.5"/>
+<text x="676.6" y="128" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" fill="#0f172a" text-anchor="end">-1.02</text>
+<text x="568" y="150" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a" text-anchor="end">AP2_14 (NONE)</text>
+<rect x="687.3" y="138" width="67.7" height="13" fill="#d97706" rx="1.5"/>
+<text x="682.3" y="148" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" fill="#0f172a" text-anchor="end">-0.94</text>
+<text x="568" y="170" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a" text-anchor="end">AP2_34 (NONE)</text>
+<rect x="693.8" y="158" width="61.2" height="13" fill="#d97706" rx="1.5"/>
+<text x="688.8" y="168" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" fill="#0f172a" text-anchor="end">-0.85</text>
+<text x="568" y="190" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a" text-anchor="end">AP2_41 (NONE)</text>
+<rect x="702.4" y="178" width="52.6" height="13" fill="#d97706" rx="1.5"/>
+<text x="697.4" y="188" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" fill="#0f172a" text-anchor="end">-0.73</text>
+<text x="568" y="210" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a" text-anchor="end">AP2_54 (E/GAA)</text>
+<rect x="717.6" y="198" width="37.4" height="13" fill="#0f766e" rx="1.5"/>
+<text x="712.6" y="208" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" fill="#0f172a" text-anchor="end">-0.52</text>
+<text x="568" y="230" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a" text-anchor="end">AP2_5 (NONE)</text>
+<rect x="730.5" y="218" width="24.5" height="13" fill="#d97706" rx="1.5"/>
+<text x="725.5" y="228" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" fill="#0f172a" text-anchor="end">-0.34</text>
+<text x="568" y="250" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a" text-anchor="end">AP2_43 (NONE)</text>
+<rect x="752.1" y="238" width="2.9" height="13" fill="#d97706" rx="1.5"/>
+<text x="747.1" y="248" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" fill="#0f172a" text-anchor="end">-0.04</text>
+<text x="568" y="270" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a" text-anchor="end">AP2_28 (NONE)</text>
+<rect x="755" y="258" width="4.0" height="13" fill="#d97706" rx="1.5"/>
+<text x="763.0" y="268" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" fill="#0f172a">+0.10</text>
+<text x="568" y="290" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a" text-anchor="end">AP2_59 (NONE)</text>
+<rect x="755" y="278" width="67.7" height="13" fill="#d97706" rx="1.5"/>
+<text x="826.7" y="288" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" fill="#0f172a">+1.71</text>
+</svg>
+            <div class="figure-caption"><strong>Figure 5.</strong> (A) Dinoflagellate <code>AP2</code>-like vs. control uORF codon-run prevalence across 86 Logan runs and cross-order concordance. (B) Raw Ribo-seq (<code>riboloop.py</code>) nitrogen-starvation log2 fold-change in main-ORF/uORF footprint ratio across 10 detected <em>A. carterae</em> <code>AP2</code> genes (<code>SRR26590535..38</code>).</div>
+        </div>
+
+        <div class="table-wrap">
+            <table class="audit-table">
+                <thead>
+                    <tr><th>Run Accession</th><th>Species &amp; Condition</th><th>Max F0 Purity</th><th>AP2 Sense %</th><th>AP2 Detected</th><th>Med uORF/Main</th><th>Med Run/Early</th><th>HK 5'90/Body</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>SRR26590535</code></td><td><em>Amphidinium carterae</em> (N_depleted)</td><td class="mono">0.795</td><td class="mono">100.0%</td><td class="mono">13</td><td class="mono">4.909</td><td class="mono">0.012</td><td class="mono">2.164</td></tr><tr><td><code>SRR26590536</code></td><td><em>Amphidinium carterae</em> (N_depleted)</td><td class="mono">0.771</td><td class="mono">100.0%</td><td class="mono">14</td><td class="mono">2.531</td><td class="mono">0.037</td><td class="mono">2.438</td></tr><tr><td><code>SRR26590537</code></td><td><em>Amphidinium carterae</em> (Replete)</td><td class="mono">0.819</td><td class="mono">100.0%</td><td class="mono">10</td><td class="mono">0.195</td><td class="mono">0.025</td><td class="mono">1.174</td></tr><tr><td><code>SRR26590538</code></td><td><em>Amphidinium carterae</em> (Replete)</td><td class="mono">0.792</td><td class="mono">100.0%</td><td class="mono">8</td><td class="mono">3.715</td><td class="mono">0.015</td><td class="mono">1.637</td></tr><tr><td><code>SRR13386970</code></td><td><em>Lingulodinium polyedra</em> (circadian)</td><td class="mono">0.859</td><td class="mono">99.1%</td><td class="mono">9</td><td class="mono">0.094</td><td class="mono">45.440</td><td class="mono">1.915</td></tr><tr><td><code>SRR13386971</code></td><td><em>Lingulodinium polyedra</em> (circadian)</td><td class="mono">0.720</td><td class="mono">100.0%</td><td class="mono">11</td><td class="mono">0.082</td><td class="mono">45.440</td><td class="mono">0.891</td></tr><tr><td><code>SRR13386974</code></td><td><em>Lingulodinium polyedra</em> (circadian)</td><td class="mono">0.810</td><td class="mono">100.0%</td><td class="mono">14</td><td class="mono">0.060</td><td class="mono">134.340</td><td class="mono">0.400</td></tr><tr><td><code>SRR13386977</code></td><td><em>Lingulodinium polyedra</em> (circadian)</td><td class="mono">0.954</td><td class="mono">100.0%</td><td class="mono">13</td><td class="mono">0.081</td><td class="mono">NA</td><td class="mono">0.243</td></tr><tr><td><code>SRR13386980</code></td><td><em>Lingulodinium polyedra</em> (circadian)</td><td class="mono">0.733</td><td class="mono">99.1%</td><td class="mono">11</td><td class="mono">0.090</td><td class="mono">45.440</td><td class="mono">0.201</td></tr><tr><td><code>SRR13386983</code></td><td><em>Lingulodinium polyedra</em> (circadian)</td><td class="mono">0.938</td><td class="mono">100.0%</td><td class="mono">16</td><td class="mono">0.157</td><td class="mono">89.880</td><td class="mono">0.179</td></tr><tr><td><code>SRR13386984</code></td><td><em>Lingulodinium polyedra</em> (circadian)</td><td class="mono">0.854</td><td class="mono">99.2%</td><td class="mono">14</td><td class="mono">0.104</td><td class="mono">45.440</td><td class="mono">0.167</td></tr><tr><td><code>SRR13386988</code></td><td><em>Lingulodinium polyedra</em> (circadian)</td><td class="mono">0.816</td><td class="mono">100.0%</td><td class="mono">17</td><td class="mono">0.121</td><td class="mono">45.440</td><td class="mono">0.201</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>6. Verification Boundaries and 2026 Three-Gate Bench Budget</h2>
+        <div class="callout-amber">
+            <div class="callout-title">Remaining Empirical Gaps &amp; Artifacts</div>
+            <ul style="margin-bottom:0;">
+                <li><strong>No Direct Frameshift Measurement:</strong> Sequence bias and junction conservation cannot separate +1 ribosomal slippage from alternative splicing, non-AUG initiation at abundant near-cognate codons, or ribosomal reinitiation.</li>
+                <li><strong>Cycloheximide &amp; Starvation Confounding:</strong> Pretreated ribosome footprints retain 5-prime initiation bias in housekeeping controls and global translational repression during nitrogen depletion, masking any amino-acid-specific stalling.</li>
+                <li><strong>Planktonic DNA Fragmentation:</strong> Unassembled short genomic contigs yielded only 11 versus 4 versus 0 shift sites in planktonic species, leaving the higher raw-read count reported by the conjecture unconfirmed without long-read assemblies.</li>
+            </ul>
+        </div>
+        <p>
+            Running this computational triage first shrinks a 16-species wet-lab campaign from $192,400 to $17,600. That targeted plan saves 90.9 percent of bench funds. Gate 1 eliminates broad multi-genus profiling computationally at zero wet-lab cost. Gate 2 budgets $6,200 for full-length transcript phasing and transfer-charging assays in two benthic species. Gate 3 allocates $11,400 to an eight-construct luciferase panel plus competitive gel-shift binding tests. Those constructs directly pit trigger codons against ochre termination controls.
+        </p>
+
+        <h2>7. Interactive Forensic Evidence Ledger</h2>
+        <div class="filter-bar">
+            <input id="ledgerSearch" type="search" placeholder="Filter findings, accessions, metrics...">
+            <select id="statusFilter">
+                <option value="ALL">All Statuses</option>
+                <option value="Corroborated">Corroborated</option>
+                <option value="Split / Mixed">Split / Mixed</option>
+                <option value="Refuted / Split">Refuted / Split</option>
+                <option value="Actionable">Actionable</option>
+            </select>
+        </div>
+        <div class="table-wrap">
+            <table class="audit-table" id="auditLedger">
+                <thead>
+                    <tr><th>Domain</th><th>Audit Claim</th><th>Primary Metric</th><th>Forensic Detail</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr data-status="Corroborated"><td><strong>Frameshift Motif</strong></td><td>Foraminiferal +1 shift-frame bias</td><td class="mono">204 vs 15 vs 6 (protein); 346 vs 25 vs 11 (broad); 79 vs 10 vs 4 held-out</td><td>Strong +1 reading-frame bias persists across 31 benthic genera; 0 homologs in 8 acantharian outgroups (SRR15902082..130)</td><td><span class="status-pill badge-teal">Corroborated</span></td></tr><tr data-status="Corroborated"><td><strong>Homolog Concordance</strong></td><td>Variable codon shared across genera</td><td class="mono">41.9% exact codon (null 4.3%); 45.2% same AA</td><td>Closest held-out vs discovery pairs retain the same shift-site codon 10x above random expectation</td><td><span class="status-pill badge-teal">Corroborated</span></td></tr><tr data-status="Refuted / Split"><td><strong>Stop-Codon Trap</strong></td><td>TAA stops at variable shift position</td><td class="mono">7 multi-genus genes carry CAT/TAT CCC TAA</td><td>Globobulimina (GCA_003354225.1), Nonionella (SRR13960937), and Bolivina (SRR7971185) carry TAA stop at the trigger site, which lacks a charged tRNA</td><td><span class="status-pill badge-rose">Refuted / Split</span></td></tr><tr data-status="Refuted / Split"><td><strong>Codon Avoidance</strong></td><td>Cognate-codon avoidance in fingers</td><td class="mono">Raw pool 0.745x -> AA-controlled 0.981x</td><td>640 observed vs 652.7 expected after matching each zinc finger protein's own amino-acid counts (no synonymous avoidance)</td><td><span class="status-pill badge-rose">Refuted / Split</span></td></tr><tr data-status="Corroborated"><td><strong>Selection & GARD</strong></td><td>Purifying fingers vs neutral uORF + GARD</td><td class="mono">17.4-37.4% purifying fingers vs 0-5.5% uORF</td><td>All 8 tRNA classes show intense finger constraint (omega 0.005-0.133) and 9/9 GARD breakpoints (dAICc_topo +6.15 to +250.42)</td><td><span class="status-pill badge-teal">Corroborated</span></td></tr><tr data-status="Refuted / Split"><td><strong>tRNA T-Arm Targeting</strong></td><td>Zinc-finger match to tRNA T-arms</td><td class="mono">236,299 pure-C tRNAs; both strands p=0.18-0.68</td><td>Weak fixed-template score (p=0.013-0.030) vanishes when both DNA strands or free sliding are allowed; PDB 9GC3 TFIIIC occupies the B-box</td><td><span class="status-pill badge-rose">Refuted / Split</span></td></tr><tr data-status="Split / Mixed"><td><strong>Dinoflagellate uORFs</strong></td><td>AP2 uORF codon runs vs controls</td><td class="mono">AP2 63.4% vs Control 65.6% (strict 26.8% vs 16.5%)</td><td>Cross-order class match holds (72.7% vs 22.0% null), but non-AP2 control ORFs also carry codon-rich uORFs at 65.6%</td><td><span class="status-pill badge-amber">Split / Mixed</span></td></tr><tr data-status="Refuted / Split"><td><strong>Ribo-Seq & Focaloop</strong></td><td>A. carterae & L. polyedra Ribo-seq</td><td class="mono">Ac run/early 0.012-0.037; Focaloop 0/769 DEGs</td><td>SRR26590535..38 show zero codon-run stalling and 8/10 AP2 drops under N-starvation hit run-free genes equally; SRR13386970..88 show 6-16x denser main ORFs</td><td><span class="status-pill badge-rose">Refuted / Split</span></td></tr><tr data-status="Actionable"><td><strong>Wet-Lab Budget</strong></td><td>2026 3-gate academic triage</td><td class="mono">$192,400 -> $17,600 (90.9% saved)</td><td>Replaces blind 16-species Ribo-seq/ChIP-seq with 5' RACE, AA-vs-tRNA charging check, 8 dual-luciferase reporters, and ZF-vs-TFIIIC EMSA</td><td><span class="status-pill badge-sky">Actionable</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            <div>Problem #64 &middot; Claude Conjecture #109 Audit &middot; Pure In-House Stack (<code>SQUINT v0.2.3</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code> Wave-2, <code>riboloop.py</code>, <code>Focaloop v0.5.4</code>)</div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        var q = document.getElementById('ledgerSearch');
+        var s = document.getElementById('statusFilter');
+        var rows = document.querySelectorAll('#auditLedger tbody tr');
+        function upd() {
+            var qv = (q.value || '').toLowerCase();
+            var sv = s.value;
+            rows.forEach(function (tr) {
+                var okS = (sv === 'ALL') || (tr.getAttribute('data-status') === sv);
+                var okQ = !qv || tr.textContent.toLowerCase().indexOf(qv) !== -1;
+                tr.style.display = (okS && okQ) ? '' : 'none';
+            });
+        }
+        if (q && s) {
+            q.addEventListener('input', upd);
+            s.addEventListener('change', upd);
+        }
+    })();
+    </script>
+</body>
+</html>
