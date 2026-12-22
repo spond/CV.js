@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One-Codon Exon Arrays in Fungal Cell-Death Proteins — Conjecture #92 | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Comparative-genomics, phylogenetic, selection, RNA/Ribo-seq, and clonal repeat audit of Problem #62 / Conjecture #92 across 75 fungal genomes, 871.8M RNA/DNA reads, and 2.92B ribosome footprints.">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://veg.github.io/blog/2026-12-22-fungal-one-codon-exon-het-arrays-conjecture-92.html">
+  <meta property="og:title" content="One-Codon Exon Arrays Encode Variable Segments in Fungal HET Cell-Death Proteins (Conjecture #92)">
+  <meta property="og:description" content="81/100 Fresh: 63-fold HET enrichment, 100% Frame-0 continuity, 21-23% single-molecule spliced RNA vs 77-79% intron retention, and neutral repeat slippage.">
+  <meta property="og:image" content="images/conjecture_92_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One-Codon Exon Arrays in Fungal HET Proteins (Conjecture #92)">
+  <meta name="twitter:description" content="75 genomes, 871.8M RNA/DNA reads, 2.92B ribosome footprints, and 163 clonal fungal isolates.">
+  <meta name="twitter:image" content="images/conjecture_92_card.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #fdfcfb;
+      --bg-surface: #ffffff;
+      --bg-slate: #f8fafc;
+      --bg-dark: #0b1324;
+      --text-ink: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --border-soft: #e2e8f0;
+      --core-teal: #0f766e;
+      --core-teal-bright: #14b8a6;
+      --core-cyan: #0369a1;
+      --core-amber: #b45309;
+      --core-amber-bg: #fffbeb;
+      --core-emerald: #047857;
+      --core-emerald-bg: #ecfdf5;
+      --core-rose: #be123c;
+      --core-rose-bg: #fff1f2;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.9rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      font-size: 1.02rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--core-teal);
+    }
+
+    .page-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-teal { background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; }
+    .pill-sky { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .pill-emerald { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+    .pill-slate { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.3vw, 3.15rem);
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.85rem;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 0 1.65rem;
+      max-width: 840px;
+    }
+
+    .hero-dark-card {
+      background: linear-gradient(135deg, #0b1324 0%, #112233 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 1.65rem 1.8rem;
+      margin: 1.5rem 0 2rem;
+      border: 1px solid #1e3a5f;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .hero-claim {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin: 0 0 1.35rem;
+      line-height: 1.55;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .kpi-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid #26456b;
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 0.25rem;
+    }
+
+    .callout-box {
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.4rem 0;
+      border-left: 4px solid;
+    }
+
+    .callout-emerald { background: var(--core-emerald-bg); border-color: var(--core-emerald); color: #064e3b; }
+    .callout-amber { background: var(--core-amber-bg); border-color: var(--core-amber); color: #78350f; }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: #0f172a;
+      margin: 2.6rem 0 0.85rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 1.6rem 0 0.55rem;
+    }
+
+    p { margin: 0 0 1rem; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: #f1f5f9;
+      padding: 0.12rem 0.36rem;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    .figure-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin: 1.5rem 0 1.85rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .figure-container svg { width: 100%; height: auto; display: block; }
+
+    .figure-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin: 1.2rem 0;
+    }
+
+    .evo-axis {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .evo-axis-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--core-teal);
+    }
+
+    .evo-score {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0.2rem 0;
+    }
+
+    .evo-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin: 1.1rem 0 0.85rem;
+    }
+
+    .filter-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active { background: var(--core-teal); color: #ffffff; border-color: var(--core-teal); }
+
+    .filter-input {
+      margin-left: auto;
+      padding: 0.38rem 0.72rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      min-width: 210px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: #ffffff;
+      margin: 0.85rem 0 1.65rem;
+    }
+
+    .blog-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .blog-table th {
+      background: #f8fafc;
+      text-align: left;
+      padding: 0.68rem 0.8rem;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+    .blog-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    .blog-table tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--font-mono); font-size: 0.82rem; }
+
+    .badge-pass { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; background: #d1fae5; color: #065f46; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; }
+    .badge-warn { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; background: #fef3c7; color: #92400e; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; }
+    .badge-ctrl { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; background: #e2e8f0; color: #334155; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; }
+
+    .gaps-card {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+    }
+    .gaps-card ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+    .gaps-card li { margin-bottom: 0.45rem; }
+
+    .sibling-strip { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 1.2rem 0 2rem; }
+    .link-pill {
+      display: inline-flex; align-items: center; padding: 0.34rem 0.78rem; border-radius: 999px;
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #1e293b; text-decoration: none;
+      font-size: 0.82rem; font-weight: 500;
+    }
+    a.link-pill:hover { background: #e0f2fe; border-color: #38bdf8; color: #0369a1; }
+
+    .audit-footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 680px) {
+      .filter-input { margin-left: 0; width: 100%; }
+      .hero-dark-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      <nav class="nav-links">
+        <a href="2026-12-18-claude-conjectures-scorecard.html">Scorecard</a>
+        <a href="2026-12-20-ciliate-subcodon-microexons-conjecture-1.html">#1 Ciliate</a>
+        <a href="2026-12-20-eukaryote-third-spliceosome-conjecture-122.html">#122 Spliceosome</a>
+        <a href="2026-12-20-moss-caspase-gasdermin-conjecture-166.html">#166 Moss</a>
+        <a href="2026-12-21-eremothecium-domesticated-fanzor2-guide-rna-conjecture-274.html">#274 Fanzor2</a>
+        <a href="2026-12-21-fungal-mito-valine-trna-stop-skip-conjecture-67.html">#67 Fungal Skip</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="meta-pills">
+      <span class="pill pill-teal">Problem #62 &middot; Conjecture #92</span>
+      <span class="pill pill-emerald">Score 81/100 &middot; Fresh</span>
+      <span class="pill pill-sky">Fungal Ascomycota &middot; HET Allorecognition</span>
+      <span class="pill pill-slate">Comparative Genomics &amp; Raw-Read Audit</span>
+    </div>
+
+    <h1>One-Codon Exon Arrays Build Variable Segments Before Fungal Cell-Death Domains</h1>
+    <p class="subtitle">
+      Most eukaryotic genes separate protein exons with long noncoding introns.
+      Across filamentous fungi, tandem ladders of three-letter exons sit upstream of cell-death domains.
+      Public genomes, single RNA molecules, ribosome footprints, and clonal populations verify active splicing.
+      Two caveats temper functional claims: heavy intron retention and neutral repeat slippage.
+    </p>
+
+    <section class="hero-dark-card">
+      <div class="hero-eyebrow">Conjecture #92 &middot; Audited Claim &amp; Verdict</div>
+      <p class="hero-claim">
+        <strong>Original Claim:</strong> Tandem arrays of one-codon exons may encode a variable segment in fungal proteins with the HET cell-death domain (<a href="https://conjectures.claude.com/genome-gazing/92" style="color:#7dd3fc;">source conjecture</a>).
+        <strong>Verdict:</strong> <strong>Fresh (81/100)</strong>. Exon geometry, reading-frame continuity, subfamily clustering, clonal turnover, and single-molecule splicing hold. However, nearly four in five transcripts retain introns with premature stops. Meanwhile, repeat evolution tracks neutral slippage rather than diversifying selection on amino acids.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Upstream Enrichment</div>
+          <div class="kpi-val">62.8x (32.4%)</div>
+          <div class="kpi-sub">11/34 high-diversity arrays precede HET domains vs 0.52% null (p = 2.65e-17).</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Coding Frame Lock</div>
+          <div class="kpi-val">100% Frame 0</div>
+          <div class="kpi-sub">35/35 mapped arrays enter HET in frame; only 0.19% internal stop codons.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Long-Read Splicing</div>
+          <div class="kpi-val">20.7%&#8211;21.4%</div>
+          <div class="kpi-sub">Full in-frame array splicing in Aspergillus &amp; Bipolaris vs ~78% intron retention.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Bench Cost Triage</div>
+          <div class="kpi-val">$21.4K (-85.6%)</div>
+          <div class="kpi-sub">Three-gate experimental plan drops naive $148,500 budget by $127,100.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout-box callout-emerald">
+      <span class="callout-title">Key Takeaways (Plain Language)</span>
+      <ul style="margin-bottom: 0;">
+        <li><strong>The Claim:</strong> Filamentous fungi stitch together chains of three-base exons before self-recognition cell-death domains. These chains supposedly form a hypervariable protein linker.</li>
+        <li><strong>What Held Up:</strong> Diverse arrays enrich 62.8-fold before cell-death domains across 44 representative genomes (32.35% vs 0.52% null, Fisher test p = 2.65e-17). Arrays stay 99.8% free of stops and enter the downstream domain in frame 0 at 100% of junctions. All 22 strict arrays cluster in one homologous subfamily. Single long transcripts splice cleanly in frame (21.4% in black mold, 20.7% in corn blight). Calibrated ribosome footprints cross spliced junctions in model fungi with zero shuffled hits.</li>
+        <li><strong>What Traps Were Caught:</strong> Apparent basidiomycete matches belong to an unrelated incompatibility family lacking true cell-death domains. Roughly 78% of long transcripts retain array introns carrying premature stops. Zero array codons show positive selection. Intron-free ankyrin repeats churn just as fast inside identical fungal clones.</li>
+        <li><strong>First Wet-Lab Test:</strong> Screen targeted transcripts after blocking RNA decay ($2,900). Then run heavy-isotope peptide mass spectrometry ($6,800) and fungal barrage swaps ($11,700). This three-gate plan cuts bench spend by 85.6%.</li>
+      </ul>
+    </div>
+
+    <div class="callout-box callout-amber">
+      <span class="callout-title">Five Analytical Traps Caught During Verification</span>
+      First, basidiomycete outgroup arrays lack true fungal cell-death domains. They carry an unrelated family that fails domain calibration.
+      Second, greedy chain assembly breaks on cryptic intronic three-base splice motifs. Shortest-path dynamic programming recovers full stop-free arrays.
+      Third, low short-read splicing (~10%) reflects 77%&#8211;79% retained introns plus phase-preserving skips rather than strain mismatches.
+      Fourth, 18-nucleotide probes cross-react with repetitive codons. Longer 30-nucleotide probes and shuffled decoys eliminate false positives.
+      Fifth, intron-free ankyrin repeats suffer large deletions inside the same clonal isolate where the microexon array stays intact.
+    </div>
+
+    <h2>1. Evidence Score &amp; Reality-Capped Verdict</h2>
+    <p>
+      Five axes grade this hypothesis: biological hold (weight 8), capped impact (weight 5), and novelty (weight 4).
+      The rubric also weighs tractability (weight 2) and trap difficulty (weight 1).
+      Conjecture #92 earns <strong>81/100 (Fresh)</strong>.
+      Genomic architecture, reading-frame lock, single-molecule splicing, and ribosome junction footprints are directly verified.
+      Targeted peptide mass spectrometry and barrage incompatibility swaps remain open for wet-lab testing.
+    </p>
+
+    <div class="evometer-grid">
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>HOLD (weight 8)</span><span>32 / 40</span></div>
+        <div class="evo-score">4 / 5</div>
+        <div class="evo-note">Array architecture, Frame-0 continuity, subfamily clustering, RNA splicing, and junction ribosome footprints hold; ~78% intron retention tempers abundance.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>IMPACT (weight 5)</span><span>20 / 25</span></div>
+        <div class="evo-score">4 / 5</div>
+        <div class="evo-note">First multi-unit one-codon exon splicing system documented across filamentous fungi, linking pre-mRNA retention noise to somatic repeat turnover.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>NOVELTY (weight 4)</span><span>16 / 20</span></div>
+        <div class="evo-score">4 / 5</div>
+        <div class="evo-note">Tandem spliced three-base microexons contrast sharply with standard protein tandem repeats across multiple plant pathogens and saprobes.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>TRACTABILITY (weight 2)</span><span>8 / 10</span></div>
+        <div class="evo-score">4 / 5</div>
+        <div class="evo-note">Three-gate $21,400 plan moves directly from NMD-blocked transcript amplicons to heavy-isotope PRM-MS and Neurospora barrage swaps.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>TRAP DIFF (weight 1)</span><span>5 / 5</span></div>
+        <div class="evo-score">5 / 5</div>
+        <div class="evo-note">Caught outgroup domain mismatch, cryptic intronic chains, 78% intron retention, short-probe cross-matches, and clonal ankyrin hyper-instability.</div>
+      </div>
+    </div>
+
+    <h2>2. Genome-Wide Architecture Shows Strong Reading-Frame Selection Ahead of Cell-Death Domains</h2>
+    <p>
+      First-principles profile matrices scanned 75 fungal genomes spanning 44 representative species without legacy search tools.
+      In 34 non-truffle ascomycetes, random four-kilobase windows precede a cell-death domain only 0.515% of the time (147 of 28,548 windows).
+      Requiring conserved intron borders and rising exon diversity boosts enrichment monotonically.
+      Co-localization climbs from 2.80% to 8.76%, 17.74%, and 32.35% (11 of 34 arrays, Fisher test p = 2.65e-17).
+      Matched control domains show zero comparable signal, with 0 of 34 arrays near nucleotide-binding domains and 1 of 34 near beta-propeller repeats.
+    </p>
+    <p>
+      Taxonomic outgroups cleanly bracket this pattern.
+      Six truffle-clade genomes hold 72 strict arrays overall, including 31 in black truffle and 20 in white truffle.
+      None of those truffle arrays sit near cell-death domains.
+      Four basidiomycete assemblies hold 13 strict arrays and zero genuine fungal cell-death domains.
+      Their apparent matches come from an unrelated incompatibility fold.
+    </p>
+    <p>
+      Exon sequence patterns rule out neutral intronic junk.
+      Across 67 strict arrays totaling 1,547 three-base exons, only 3 encode an internal stop codon (0.194% vs 4.69% uniform expectation, binomial p = 4.24e-28).
+      Sixty-four of 67 arrays remain completely stop-free.
+      All 35 mapped splice acceptors enter the downstream effector domain strictly in frame zero.
+      Meanwhile, exon codons maintain 2.88 bits of diversity across representative species.
+      Flanking intron borders stay sharply conserved at 0.80 bits with 89.9% canonical branchpoints.
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Genome-wide enrichment of tandem one-codon exon arrays upstream of HET domains">
+  <rect width="920" height="340" fill="#ffffff" rx="8"/>
+  <text x="20" y="27" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Tandem One-Codon Exon Arrays Enrich 63-Fold Upstream of Fungal HET Domains</text>
+  <text x="20" y="45" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">Pure first-principles domain scanning across 44 representative genomes (75 assemblies total) vs matched control folds</text>
+
+  <!-- Panel A -->
+  <rect x="20" y="60" width="356" height="262" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="34" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">A. Monotonic HET Enrichment (34 Ascomycetes)</text>
+  <g font-family="Inter, sans-serif" font-size="10.5" fill="#1e293b">
+    <text x="34" y="112">Random 4-kb null</text>
+    <rect x="160" y="101" width="3.0" height="14" rx="3" fill="#94a3b8"/>
+    <text x="172" y="112" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">0.52% (147/28,548)</text>
+
+    <text x="34" y="148">&#8805;6 exons, cons &#8805;0.70</text>
+    <rect x="160" y="137" width="11.6" height="14" rx="3" fill="#0284c7"/>
+    <text x="178" y="148" font-family="JetBrains Mono, monospace" font-size="10" fill="#0369a1">2.80% (14/500)</text>
+
+    <text x="34" y="184">&#8805;4 distinct codons</text>
+    <rect x="160" y="173" width="36.3" height="14" rx="3" fill="#0284c7"/>
+    <text x="204" y="184" font-family="JetBrains Mono, monospace" font-size="10" fill="#0369a1">8.76% (12/137)</text>
+
+    <text x="34" y="220">&#8805;8 units, &#8805;5 distinct</text>
+    <rect x="160" y="209" width="73.5" height="14" rx="3" fill="#0d9488"/>
+    <text x="240" y="220" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f766e">17.74% (11/62)</text>
+
+    <text x="34" y="256">&#8805;6 distinct codons</text>
+    <rect x="160" y="245" width="134.0" height="14" rx="3" fill="#0f766e"/>
+    <text x="300" y="256" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f766e">32.4%</text>
+    <text x="160" y="274" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#0f766e">11/34 arrays · Fisher p = 2.65e-17</text>
+
+    <text x="34" y="304" font-size="9.8" fill="#64748b">Matched controls (&#8805;6 distinct): NACHT 0/34 · WD40 1/34</text>
+  </g>
+
+  <!-- Panel B -->
+  <rect x="388" y="60" width="264" height="262" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="400" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">B. Coding Frame &amp; Stop Depletion</text>
+
+  <text x="400" y="108" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#334155">Stop Codons Inside Exon Arrays</text>
+  <rect x="400" y="118" width="175" height="16" rx="3" fill="#cbd5e1"/>
+  <text x="406" y="130" font-family="JetBrains Mono, monospace" font-size="10" fill="#1e293b">Uniform Null: 4.69% (3/64)</text>
+
+  <rect x="400" y="142" width="28" height="16" rx="3" fill="#0284c7"/>
+  <text x="434" y="154" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0369a1">Reps: 0.73% (2/275)</text>
+
+  <rect x="400" y="166" width="10" height="16" rx="3" fill="#0d9488"/>
+  <text x="416" y="178" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="700" fill="#0f766e">All 75: 0.19% (3/1,547 · p=4.2e-28)</text>
+
+  <rect x="400" y="198" width="240" height="52" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="520" y="218" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#065f46">100% Frame-0 Continuity into HET</text>
+  <text x="520" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#047857">9/9 species reps · 35/35 mapped arrays</text>
+
+  <text x="400" y="274" font-family="Inter, sans-serif" font-size="10.2" fill="#334155">Exon codon entropy: <tspan font-weight="700" fill="#0f766e">2.88 bits</tspan></text>
+  <text x="400" y="292" font-family="Inter, sans-serif" font-size="10.2" fill="#334155">Intron flank entropy: <tspan font-weight="700" fill="#2563eb">0.80 bits</tspan> (CTRAY 89.9%)</text>
+  <text x="400" y="309" font-family="Inter, sans-serif" font-size="9.5" fill="#64748b">64/67 strict arrays completely stop-free</text>
+
+  <!-- Panel C -->
+  <rect x="666" y="60" width="234" height="262" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="680" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">C. Outgroup Controls (0% HET)</text>
+
+  <rect x="680" y="98" width="206" height="62" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="690" y="116" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1e293b">Truffles (Pezizomycetes, n=6)</text>
+  <text x="690" y="133" font-family="JetBrains Mono, monospace" font-size="9.8" fill="#475569">72 strict arrays · 0 near HET</text>
+  <text x="690" y="149" font-family="Inter, sans-serif" font-size="9.5" fill="#64748b">T. melanosporum 31 / T. magnatum 20</text>
+
+  <rect x="680" y="172" width="206" height="62" rx="6" fill="#ffffff" stroke="#fecdd3"/>
+  <text x="690" y="190" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#be123c">Basidiomycetes (Serendipita)</text>
+  <text x="690" y="207" font-family="JetBrains Mono, monospace" font-size="9.8" fill="#475569">13 strict arrays · 0 true HET</text>
+  <text x="690" y="223" font-family="Inter, sans-serif" font-size="9.5" fill="#881337">Trap: "Het-C" is PF07217 (not PF06985)</text>
+
+  <rect x="680" y="246" width="206" height="62" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="690" y="264" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">Chain Assembly Artifact Solved</text>
+  <text x="690" y="281" font-family="Inter, sans-serif" font-size="9.5" fill="#1e3a8a">Greedy step broke on cryptic intronic</text>
+  <text x="690" y="297" font-family="Inter, sans-serif" font-size="9.5" fill="#1e3a8a">3-nt motifs; shortest-path DP recovers all</text>
+</svg>
+      <div class="figure-caption">
+        <strong>Figure 1 &middot; Genomic Architecture &amp; Controls.</strong>
+        Panel A traces monotonic enrichment of upstream 3-nt exon arrays across 34 non-Pezizomycetes Ascomycota species representatives (0.52% &rarr; 32.35%) against matched <code>NACHT</code> (0/34) and <code>WD40</code> (1/34) controls.
+        Panel B confirms <code>0.19%</code> internal stop codons (3/1,547) and <code>100%</code> Frame-0 entry (35/35) into <code>PF06985</code>.
+        Panel C shows 0% HET linkage in Pezizomycetes (<em>Tuber</em>) and Basidiomycota (<em>Serendipita</em>, carrying only <code>PF07217</code>).
+      </div>
+    </figure>
+
+    <h2>3. Shared Subfamily Ancestry, Rapid Strain Shifts, and Boundary Recombination</h2>
+    <p>
+      A phylogeny across 312 aligned cell-death domains tests single versus multiple origins of these arrays.
+      All 22 strict arrays and 71 of all 83 array-bearing loci cluster inside one 268-leaf homologous clade alongside 197 array-free relatives.
+      Only 12 short arrays and zero strict arrays sit outside that clade.
+    </p>
+    <p>
+      Strain comparisons prove that array length turns over rapidly across identical flanking regions.
+      In eight long-read lettuce-wilt genomes, duplicated paralogs sharing 100% identical downstream flanks differ within single isolates by two exons (34 vs 32 units).
+      Across strains, 91 of 134 pairs with identical 2.1-kilobase flanks differ in unit count.
+      Every identical-flank pair in pine tip-blight strains (9 of 9) and over half in white mold (10 of 19, spanning 6 to 29 units) alter exon counts.
+    </p>
+    <p>
+      Recombination scans across stitched kinase, microexon, and effector alignments find sharp discordance at domain borders.
+      Separate partition trees cut model error by 696 information-criterion points at breakpoints 90 and 174 nucleotides (topology gain 22.68 points).
+      Flanking domains and microexon ladders therefore shuffle across paralogs during fungal evolution.
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 920 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HET subfamily clustering, recent array length shifts, and recombination breakpoints">
+  <rect width="920" height="330" fill="#ffffff" rx="8"/>
+  <text x="20" y="27" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Arrays Cluster in One HET Subfamily, Shift Length Across Strains &amp; Recombine at Boundaries</text>
+  <text x="20" y="45" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">Phylogenetic grouping across 312 HET domains, identical-flank strain comparisons, and topological recombination scan</text>
+
+  <!-- Panel A -->
+  <rect x="20" y="60" width="282" height="252" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="34" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">A. HET Subfamily Tree (312 Domains)</text>
+  <path d="M 34 180 H 50 M 50 106 V 258 M 50 106 H 72 M 72 94 V 140 M 72 94 H 100 M 72 140 H 100 M 50 258 H 100" fill="none" stroke="#475569" stroke-width="2.2"/>
+  <rect x="104" y="84" width="186" height="74" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="197" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#065f46">Primary Subfamily Clade</text>
+  <text x="197" y="121" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.3" fill="#047857">22 / 22 (100%) strict arrays</text>
+  <text x="197" y="137" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.3" fill="#047857">71 / 83 (85.5%) all arrays</text>
+  <text x="197" y="151" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.0" fill="#065f46">268 leaves total (197 array-free)</text>
+
+  <rect x="104" y="236" width="186" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="197" y="254" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#334155">Distal HET Outgroups</text>
+  <text x="197" y="271" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.0" fill="#64748b">0 strict · 12 short · 32 no-array</text>
+  <text x="34" y="300" font-family="Inter, sans-serif" font-size="9.5" fill="#64748b">Includes F. graminearum &amp; N. crassa loci</text>
+
+  <!-- Panel B -->
+  <rect x="316" y="60" width="292" height="252" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="330" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">B. Length Changes in Identical 2.1-kb Flanks</text>
+  <g font-family="Inter, sans-serif" font-size="10.2" fill="#1e293b">
+    <text x="330" y="110" font-weight="700">Fusarium oxysporum (8 long-read)</text>
+    <rect x="330" y="118" width="170" height="14" rx="3" fill="#2563eb"/>
+    <text x="506" y="129" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#1d4ed8">91/134 (67.9%)</text>
+    <text x="330" y="146" font-size="9.5" fill="#475569">10 intra-genome duplicates differ by +2 codons (34 vs 32)</text>
+
+    <text x="330" y="172" font-weight="700">Diplodia sapinea (7 assemblies)</text>
+    <rect x="330" y="180" width="248" height="14" rx="3" fill="#0d9488"/>
+    <text x="340" y="191" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#ffffff">9/9 (100%) exact · 16/16 &#8805;99.5%</text>
+    <text x="330" y="208" font-size="9.5" fill="#475569">All 100%-flank pairs vary in exon count</text>
+
+    <text x="330" y="234" font-weight="700">Sclerotinia sclerotiorum (11 strains)</text>
+    <rect x="330" y="242" width="131" height="14" rx="3" fill="#7c3aed"/>
+    <text x="467" y="253" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700" fill="#6d28d9">10/19 (52.6%)</text>
+    <text x="330" y="270" font-size="9.5" fill="#475569">Spans 6, 7, 15, 17, 20, 21, 26, 29 units (26/35 &#8805;99.5%)</text>
+
+    <text x="330" y="298" font-size="9.8" fill="#64748b">Bipolaris maydis: 0/1 exact pair (30 vs 30 units)</text>
+  </g>
+
+  <!-- Panel C -->
+  <rect x="622" y="60" width="278" height="252" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="636" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">C. Recombination Breakpoints (GARD)</text>
+
+  <text x="636" y="106" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#475569">3-Partition Mosaic Alignment (915 nt)</text>
+  <rect x="636" y="116" width="54" height="24" rx="3" fill="#0284c7"/>
+  <text x="663" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">Up</text>
+  <rect x="692" y="116" width="52" height="24" rx="3" fill="#d97706"/>
+  <text x="718" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">Array</text>
+  <rect x="746" y="116" width="138" height="24" rx="3" fill="#0d9488"/>
+  <text x="815" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">HET Domain</text>
+
+  <line x1="691" y1="110" x2="691" y2="152" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+  <line x1="745" y1="110" x2="745" y2="152" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+  <text x="691" y="166" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#dc2626">bp 90</text>
+  <text x="745" y="166" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#dc2626">bp 174</text>
+
+  <rect x="636" y="182" width="248" height="114" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <g font-family="JetBrains Mono, monospace" font-size="9.8" fill="#1e293b">
+    <text x="646" y="202">True boundaries: 90 &amp; 174 nt</text>
+    <text x="646" y="220">Step 1 &#916;AICc:   +653.35 (bp 175)</text>
+    <text x="646" y="238">Step 2 &#916;AICc:   +37.12  (bp 90)</text>
+    <text x="646" y="256" fill="#0f766e" font-weight="700">Topology &#916;AICc: +22.68 (supported)</text>
+    <text x="646" y="274">Up+HET only:    bp 89 (&#916;AICc +146.4)</text>
+    <text x="646" y="289" font-family="Inter, sans-serif" font-size="9.2" fill="#475569">Flanks &amp; array shuffle across paralogs</text>
+  </g>
+</svg>
+      <div class="figure-caption">
+        <strong>Figure 2 &middot; Subfamily Phylogeny, Intraspecific Turnover &amp; Recombination.</strong>
+        Panel A summarizes the 312-leaf <code>BUSHWHACKER</code> protein tree (22/22 strict and 71/83 all array loci in one 268-leaf split).
+        Panel B plots exon-count divergence across pairs sharing <code>100%</code> identical 2.1-kb downstream flanks in <em>F. oxysporum</em>, <em>D. sapinea</em>, <em>S. sclerotiorum</em>, and <em>B. maydis</em>.
+        Panel C shows <code>HyPhy 3 GARD</code> breakpoints precisely recovering the <code>[Up | Array | HET]</code> junctions (90 &amp; 174 nt, topology &Delta;AICc = +22.68).
+      </div>
+    </figure>
+
+    <h2>4. Flanking Domains Remain Strongly Constrained While Microexons Drift Neutrally</h2>
+    <p>
+      Codon substitution models test whether positive amino-acid selection drives microexon sequence turnover.
+      Across three within-species alignments totaling 276 aligned codons, pervasive and episodic selection tests find zero positively selected sites.
+      All 36 lettuce-wilt codons, 91 of 92 white mold codons, and 147 of 148 pine tip-blight codons evolve neutrally.
+      Alignment structure shows 79% to 80% gaps caused by insertion and deletion slippage.
+    </p>
+    <p>
+      Both neighboring protein domains instead maintain classic functional constraint.
+      The upstream kinase domain keeps 97.3% of codons under purifying selection (core rate ratio 0.027, zero branch bursts).
+      Similarly, the downstream cell-death domain carries 128 purifying sites out of 220 alongside shared minor bursts across the family.
+      Trait-association tests find no selection shift between array-bearing clades and array-free relatives (intensity 1.055, association p = 0.461).
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 920 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Selection regimes across upstream kinase, spliced microexon array, and downstream HET domain">
+  <rect width="920" height="315" fill="#ffffff" rx="8"/>
+  <text x="20" y="27" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Flanking Domains Stay Constrained While Spliced Microexons Drift Neutrally</text>
+  <text x="20" y="45" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">Codon-level purifying, diversifying, and relaxation tests across protein domains and alignment-verified arrays</text>
+
+  <!-- Panel A: Upstream Kinase -->
+  <rect x="20" y="60" width="282" height="236" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="34" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">A. Upstream Kinase (419 Codons)</text>
+  <rect x="34" y="96" width="254" height="58" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="46" y="116" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">97.3% Strong Constraint (&#969; = 0.02)</text>
+  <text x="46" y="134" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1e3a8a">Core domain mean &#969; = 0.027 · p = 1.00</text>
+  <text x="46" y="148" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1e3a8a">0 episodic branch bursts</text>
+
+  <g font-family="JetBrains Mono, monospace" font-size="9.8" fill="#1e293b">
+    <text x="34" y="178">Site purifying:    58 / 419</text>
+    <text x="34" y="196">Site diversifying:  1 / 419</text>
+    <text x="34" y="214">Episodic bursts:    1 / 419</text>
+    <text x="34" y="236" font-weight="700" fill="#475569">Last 30 pre-array codons:</text>
+    <text x="34" y="254">FEL: 0 purifying, 1 div, 29 neut</text>
+    <text x="34" y="272">MEME: 0 / 30 episodic sites</text>
+  </g>
+
+  <!-- Panel B: Microexon Array -->
+  <rect x="318" y="60" width="284" height="236" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="332" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">B. Spliced Microexon Segment</text>
+  <rect x="330" y="96" width="260" height="58" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="460" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#b45309">Zero Diversifying Selection Detected</text>
+  <text x="460" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.9" fill="#92400e">0/148 Diplodia · 0/92 Scl · 0/36 Fox</text>
+  <text x="460" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.3" fill="#92400e">FEL &amp; MEME p &#8804; 0.10 = 0 sites</text>
+
+  <g font-family="JetBrains Mono, monospace" font-size="9.6" fill="#1e293b">
+    <text x="332" y="178">Diplodia (148 cod): 147 neut, 1 pur</text>
+    <text x="332" y="196">  Gene-wide p = 0.831 · gap = 79–80%</text>
+    <text x="332" y="216">Sclerotinia (92 cod): 91 neut, 1 pur</text>
+    <text x="332" y="236">F. oxysporum (36 cod): 36/36 neutral</text>
+    <text x="332" y="254">  Codon tree len = 3.33e-5</text>
+    <text x="332" y="276" font-family="Inter, sans-serif" font-size="9.8" font-weight="600" fill="#b45309">Turnover fits intron slippage, not dN&gt;dS</text>
+  </g>
+
+  <!-- Panel C: Downstream HET -->
+  <rect x="618" y="60" width="282" height="236" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="632" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">C. Downstream HET (Array vs No-Array)</text>
+  <rect x="632" y="96" width="254" height="58" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="759" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#065f46">No Array-Specific Trait Shift in HET</text>
+  <text x="759" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.4" fill="#047857">RELAX K = 1.055 (p = 1.000)</text>
+  <text x="759" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#047857">Trait test: p(FG)=0.46 · p(diff)=0.36</text>
+
+  <g font-family="JetBrains Mono, monospace" font-size="9.8" fill="#1e293b">
+    <text x="632" y="178">Purifying core (FEL): 128 / 220 sites</text>
+    <text x="632" y="196">Pervasive div (FEL):    1 / 220 sites</text>
+    <text x="632" y="216">Shared HET episodic bursts (WALRUS):</text>
+    <text x="632" y="234">  4.6% &#969;=25.0 · p = 2.94e-15</text>
+    <text x="632" y="252">  5 episodic / 86 purifying sites</text>
+    <text x="632" y="276" font-family="Inter, sans-serif" font-size="9.8" font-weight="600" fill="#0f766e">Conserved fold with shared minor bursts</text>
+  </g>
+</svg>
+      <div class="figure-caption">
+        <strong>Figure 3 &middot; Codon-Level Selection Regimes (HyPhy 3 Wave-2).</strong>
+        Panel A (<code>WALRUS</code>/<code>FEL</code>/<code>MEME</code>) shows tight purifying constraint across 419 upstream kinase codons (mean &omega; = 0.027 in core).
+        Panel B confirms 0 diversifying sites across <em>Diplodia</em> (148), <em>Sclerotinia</em> (92), and <em>F. oxysporum</em> (36) arrays.
+        Panel C shows shared <code>HET</code> constraint (128/220 purifying) with no trait-linked shift (<code>RELAX K = 1.055</code>, <code>BUSTED-PH p_FG = 0.461</code>).
+      </div>
+    </figure>
+
+    <h2>5. Single-Molecule Transcripts Reveal Active Splicing Alongside Heavy Intron Retention</h2>
+    <p>
+      Streaming 22 public transcript and genomic runs totaling 871.8 million reads checks real splicing rates.
+      Seven genomic controls totaling 68.3 million reads yield zero spliced junctions, zero skips, and zero shuffled matches.
+      Fifteen transcript runs totaling 803.4 million reads also show zero matches to 20-fold shuffled decoys.
+    </p>
+    <p>
+      Single-molecule long reads explain why short-read surveys recover only ~10% spliced ratios.
+      In black mold, 6 of 28 full-spanning molecules (21.4%) splice all 14 exons cleanly in frame.
+      The remaining 22 molecules (78.6%) retain introns introducing premature stop signals.
+      In corn blight, 95 of 459 reads (20.7%) splice cleanly in frame from the start codon into the effector domain.
+      One read skips five codons in frame, while 363 retain stepwise 65-base introns.
+      Pea stem rot and pine tip-blight transcript runs instead show 100% intron retention across spanning reads.
+    </p>
+    <p>
+      Calibrated ribosome profiling across 24 public runs (2.92 billion footprints) verifies translation of model loci.
+      In bread mold, calibrated footprints lock into frame zero across 81.6% of upstream reads and 86.0% of downstream effector reads.
+      Multi-junction footprints cross spliced microexons cleanly in both bread mold and wheat head blight, with zero hits to shuffled decoys.
+      However, ~10%&#8211;21% splicing abundance and 29-to-32-base read overhangs leave zero calibrated P-sites directly inside the 12-base four-codon window itself.
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Long-read splicing stoichiometry and calibrated ribosome footprint periodicity">
+  <rect width="920" height="340" fill="#ffffff" rx="8"/>
+  <text x="20" y="27" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">In-Frame Splicing (~21%) Coexists With ~78% Intron Retention &amp; Sparse Ribosome Junctions</text>
+  <text x="20" y="45" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">22 RNA/DNA datasets (871.8M reads) and 24 ribosome-profiling runs (2.92B reads) against shuffled-exon decoys</text>
+
+  <!-- Panel A -->
+  <rect x="20" y="60" width="430" height="262" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="34" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">A. Single-Molecule RNA Isoforms &amp; Zero-DNA Controls</text>
+
+  <text x="34" y="108" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Aspergillus niger PacBio (28 full spans)</text>
+  <rect x="34" y="116" width="40.3" height="18" fill="#0d9488"/>
+  <rect x="74.3" y="116" width="147.7" height="18" fill="#d97706"/>
+  <text x="230" y="129" font-family="JetBrains Mono, monospace" font-size="9.4" fill="#0f172a">6/28 (21.4%) spl · 22/28 IR</text>
+
+  <text x="34" y="156" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Bipolaris maydis ONT (459 ATG&#8594;HET spans)</text>
+  <rect x="34" y="164" width="38.9" height="18" fill="#0d9488"/>
+  <rect x="72.9" y="164" width="3.0" height="18" fill="#2563eb"/>
+  <rect x="75.9" y="164" width="146.1" height="18" fill="#d97706"/>
+  <text x="230" y="177" font-family="JetBrains Mono, monospace" font-size="9.4" fill="#0f172a">95 (20.7%) spl · 1 skip · 363 IR</text>
+
+  <text x="34" y="204" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Fusarium vanettenii PacBio + Diplodia B2 RNA</text>
+  <rect x="34" y="212" width="188" height="18" fill="#dc2626"/>
+  <text x="230" y="225" font-family="JetBrains Mono, monospace" font-size="9.4" fill="#be123c">0/3 &amp; 0/34 (100% IR)</text>
+
+  <rect x="34" y="246" width="402" height="62" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <g font-family="JetBrains Mono, monospace" font-size="9.6" fill="#334155">
+    <text x="46" y="264">7 DNA controls (68.3M reads):  0 spliced · 0 skip · 0 shuf</text>
+    <text x="46" y="281">15 RNA runs (803.4M reads):    0 hits to shuffled-exon decoys</text>
+    <text x="46" y="298">Focaloop offline query:        new_bytes = 0 · sockets blocked</text>
+  </g>
+
+  <!-- Panel B -->
+  <rect x="466" y="60" width="434" height="262" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="480" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">B. Calibrated Ribo-seq Periodicity (2.92B Reads)</text>
+
+  <text x="480" y="108" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Neurospora NCU06583 Frame-0 Reading Frame Lock</text>
+  <text x="480" y="130" font-family="Inter, sans-serif" font-size="10" fill="#334155">Upstream Exon</text>
+  <rect x="590" y="119" width="155.0" height="14" rx="3" fill="#2563eb"/>
+  <text x="756" y="130" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1d4ed8">81.6% (195/239)</text>
+
+  <text x="480" y="156" font-family="Inter, sans-serif" font-size="10" fill="#334155">Downstream HET</text>
+  <rect x="590" y="145" width="163.4" height="14" rx="3" fill="#0d9488"/>
+  <text x="772" y="156" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f766e">86.0% (49/57)</text>
+
+  <rect x="480" y="176" width="404" height="58" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="492" y="195" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#065f46">Authentic Multi-Junction Translating Footprints (&#8805;2 splice junctions)</text>
+  <text x="492" y="212" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#047857">Neurospora: 3 crossers (29-nt calibrated Frame 0 = True)</text>
+  <text x="492" y="226" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#047857">Fusarium:   5 crossers (up to 4 splice junctions) · 0 shuf decoys</text>
+
+  <rect x="480" y="246" width="404" height="62" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="492" y="264" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#b45309">Why Only 0 Calibrated P-Sites Land in the 12-nt 1-Codon Window</text>
+  <text x="492" y="281" font-family="Inter, sans-serif" font-size="9.5" fill="#92400e">~10-21% spliced share + 3,110 unspliced intronic footprints compress</text>
+  <text x="492" y="297" font-family="Inter, sans-serif" font-size="9.5" fill="#92400e">1-codon-core coverage down to detection floor despite real translation</text>
+</svg>
+      <div class="figure-caption">
+        <strong>Figure 4 &middot; Splicing Stoichiometry, Focaloop Archive &amp; Calibrated Ribo-seq.</strong>
+        Panel A contrasts single-molecule spliced rates in <em>A. niger</em> (<code>SRR35145868</code>, 6/28) and <em>B. maydis</em> (<code>SRR40651610</code>, 95/459) against <code>100%</code> retention in <em>F. vanettenii</em> / <em>Diplodia</em> B2 and 0 false hits in 7 DNA controls + shuffled decoys (<code>Focaloop</code> archive <code>c92.focaloop.tar.zst</code>, <code>new_bytes=0</code>).
+        Panel B shows <code>riboloop.py</code> Frame-0 lock on <code>NCU06583</code> and spliced crossers across 2.92B reads (0 shuffled decoy hits).
+      </div>
+    </figure>
+
+    <h2>6. Clonal Repeat Churn Matches Intron-Free Ankyrins and Guides Bench Budget Triage</h2>
+    <p>
+      Benchmarking microexon arrays against intron-free protein repeats tests whether arrays require specialized mutagenesis.
+      Across 107 charcoal-rot fungal isolates grouped by 214 markers, clones fix distinct array lengths from 15 to 29 units.
+      Five global clones remain tightly stable at their core array size.
+      Inside those exact same clones, however, intron-free 33-codon ankyrin repeats fluctuate across zero-to-three-fold copy ratios.
+      Single long reads in one isolate confirm 179 of 179 intact 29-unit arrays alongside a 169-base deletion and a 2,202-base collapse in ankyrin loci.
+    </p>
+    <p>
+      Fifty-six global white-mold isolates similarly vary from three to fifteen covered exon units across seven clonal backgrounds.
+      Ordinary mitotic slippage therefore suffices to drive array length turnover without exon-specific machinery.
+      Accounting for ~78% intron-retention noise cuts 2026 United States laboratory costs from $148,500 to $21,400 (-85.6%) across three staged gates.
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 920 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clonal population turnover, intron-free ankyrin benchmark, and 2026 US wet-lab budget triage">
+  <rect width="920" height="330" fill="#ffffff" rx="8"/>
+  <text x="20" y="27" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Clonal Repeat Drift Parallels Intron-Free Ankyrin Repeats; 3-Gate Bench Plan Cuts Cost 85.6%</text>
+  <text x="20" y="45" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">163 global fungal WGS isolates + 159x PacBio benchmark in Macrophomina clone F005 and 2026 U.S. core pricing</text>
+
+  <!-- Panel A -->
+  <rect x="20" y="60" width="432" height="252" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="34" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">A. Clonal Repeat Stability vs Intron-Free Ankyrins</text>
+
+  <text x="34" y="106" font-family="Inter, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Macrophomina Clones (107 WGS, 37 Clones, 55.98% MDL)</text>
+  <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#334155">
+    <text x="34" y="124">Clone 1 (n=29): HET 26–29 units · ANK071 1.03–3.35x · ANK063 1.00–2.77x</text>
+    <text x="34" y="140">Clone 2 (n=16): HET locked 29   · Clone 3 (n=8): HET 20, ANK071 0–3.30x</text>
+    <text x="34" y="156">Sclerotinia (56 WGS): HET spans 3–15 covered units across 7 lineages</text>
+  </g>
+
+  <text x="34" y="182" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#0f172a">Single-Molecule PacBio Benchmark (Same Isolate F005)</text>
+  <text x="34" y="204" font-family="Inter, sans-serif" font-size="9.8" fill="#065f46" font-weight="700">HET 1-Codon Array</text>
+  <rect x="148" y="193" width="110" height="14" rx="3" fill="#0d9488"/>
+  <text x="266" y="204" font-family="JetBrains Mono, monospace" font-size="9.1" font-weight="700" fill="#0f766e">179/179 intact (2,105 bp)</text>
+
+  <text x="34" y="232" font-family="Inter, sans-serif" font-size="9.8" fill="#b45309" font-weight="700">ANK071 (33-cod)</text>
+  <rect x="148" y="221" width="96" height="14" rx="3" fill="#d97706"/>
+  <text x="252" y="232" font-family="JetBrains Mono, monospace" font-size="9.1" fill="#b45309">153/153 del -169 bp (1,211 bp)</text>
+
+  <text x="34" y="260" font-family="Inter, sans-serif" font-size="9.8" fill="#be123c" font-weight="700">ANK063 (33-cod)</text>
+  <rect x="148" y="249" width="16" height="14" rx="3" fill="#dc2626"/>
+  <text x="172" y="260" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#be123c">179/179 del: -2,202 bp (278) &amp; -1,598 bp</text>
+
+  <text x="34" y="294" font-family="Inter, sans-serif" font-size="9.5" fill="#475569">Intron-free protein tandem repeats churn as fast or faster inside identical clones</text>
+
+  <!-- Panel B -->
+  <rect x="468" y="60" width="432" height="252" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="482" y="82" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">B. 2026 U.S. Bench Triage ($148.5K &#8594; $21.4K, -85.6%)</text>
+
+  <text x="482" y="106" font-family="Inter, sans-serif" font-size="9.6" font-weight="700" fill="#be123c">Naive Plan ($148,500): Unscreened multi-species RNA, TMT-MS, swaps, Ribo</text>
+  <rect x="482" y="114" width="402" height="13" rx="4" fill="#dc2626"/>
+
+  <rect x="482" y="140" width="402" height="48" rx="6" fill="#ffffff" stroke="#2563eb"/>
+  <text x="494" y="158" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">Gate 1 ($2,900 · Wks 1–2): Targeted RT-PCR + Cycloheximide NMD Block</text>
+  <text x="494" y="175" font-family="Inter, sans-serif" font-size="9.5" fill="#475569">Kill: abort downstream if spliced share stays &lt;5% upon NMD arrest</text>
+
+  <rect x="482" y="196" width="402" height="48" rx="6" fill="#ffffff" stroke="#0d9488"/>
+  <text x="494" y="214" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#0f766e">Gate 2 ($6,800 · Wks 3–5): Heavy AQUA Targeted PRM-MS Junction Peptides</text>
+  <text x="494" y="231" font-family="Inter, sans-serif" font-size="9.5" fill="#475569">Kill: reclassify as regulatory splicing sink if &lt;100 protein copies/cell</text>
+
+  <rect x="482" y="252" width="402" height="48" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="494" y="270" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9">Gate 3 ($11,700 · Wks 6–9): NCU06583 Barrage Swap + Enriched Ribo-seq</text>
+  <text x="494" y="287" font-family="Inter, sans-serif" font-size="9.5" fill="#475569">Kill: reject allorecognition shift if pre-spliced vs skipped swaps match WT</text>
+</svg>
+      <div class="figure-caption">
+        <strong>Figure 5 &middot; Clonal WGS Turnover, Ankyrin Benchmark &amp; 3-Gate Bench Triage.</strong>
+        Panel A compares <em>Macrophomina</em> (107 isolates) &amp; <em>Sclerotinia</em> (56 isolates) clones alongside <code>SRR24284048</code> (F005) single-molecule PacBio spans across <code>HET</code> (179/179 intact) vs <code>ANK071</code> (-169 bp) and <code>ANK063</code> (-2,202 bp collapse).
+        Panel B details the 3-gate 2026 U.S. wet-lab plan cutting naive spend by 85.6% ($148,500 &rarr; $21,400).
+      </div>
+    </figure>
+
+    <h2>7. Interactive Audit Ledger (All Genomes, Selection Runs, RNA/Ribo-seq &amp; Clonal Cohorts)</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All (24)</button>
+      <button class="filter-btn" data-filter="genomics">Genomics &amp; Phylo (6)</button>
+      <button class="filter-btn" data-filter="hyphy">HyPhy 3 Selection (6)</button>
+      <button class="filter-btn" data-filter="rna">RNA &amp; Ribo-seq (7)</button>
+      <button class="filter-btn" data-filter="clonal">Clonal WGS &amp; Triage (5)</button>
+      <input type="text" class="filter-input" id="ledgerSearch" placeholder="Filter accession, metric, verdict...">
+    </div>
+
+    <div class="table-scroll">
+      <table class="blog-table" id="auditLedger">
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Accession / Test</th>
+            <th>Scale / Targets</th>
+            <th>Primary Measurement</th>
+            <th>Key Finding</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-cat="genomics">
+            <td>De Novo Scan</td>
+            <td class="mono">44 Species Reps (75 Genomes)</td>
+            <td class="mono">34 Non-Pezizo · 6 Pezizo · 4 Basidio</td>
+            <td class="mono">32.35% HET (&ge;6 distinct, p=2.65e-17)</td>
+            <td class="mono">62.8x vs 0.52% null · NACHT 0/34 · WD40 1/34</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="genomics">
+            <td>Frame &amp; Stops</td>
+            <td class="mono">67 Strict HET Arrays</td>
+            <td class="mono">1,547 1-codon exons</td>
+            <td class="mono">0.194% stops (3/1,547, p=4.24e-28)</td>
+            <td class="mono">64/67 stop-free · 35/35 Frame-0 HET entry</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="genomics">
+            <td>Outgroup Controls</td>
+            <td class="mono">Tuber / Serendipita</td>
+            <td class="mono">GCF_000151645 / GCA_000827415</td>
+            <td class="mono">0 HET-linked arrays</td>
+            <td class="mono">72 Pezizo &amp; 13 Basidio arrays; PF07217 trap</td>
+            <td><span class="badge-ctrl">Trap Caught</span></td>
+          </tr>
+          <tr data-cat="genomics">
+            <td>BUSHWHACKER</td>
+            <td class="mono">312 PF06985 HET Domains</td>
+            <td class="mono">22 Strict · 61 Short · 229 No-array</td>
+            <td class="mono">22/22 strict in 268-leaf clade</td>
+            <td class="mono">71/83 total arrays cluster in 1 subfamily</td>
+            <td><span class="badge-pass">Homologous</span></td>
+          </tr>
+          <tr data-cat="genomics">
+            <td>Intraspecific</td>
+            <td class="mono">F. oxysporum / Diplodia / Sclerotinia</td>
+            <td class="mono">8 Fox · 7 Dip · 11 Scl</td>
+            <td class="mono">100% 2.1-kb flank pairs differ</td>
+            <td class="mono">Fox 91/134 · Dip 9/9 · Scl 10/19 shift units</td>
+            <td><span class="badge-pass">Dynamic</span></td>
+          </tr>
+          <tr data-cat="genomics">
+            <td>HyPhy 3 GARD</td>
+            <td class="mono">3-Part &amp; Up+HET Alignments</td>
+            <td class="mono">915 nt / 735 nt stitched</td>
+            <td class="mono">Breakpoints 90 &amp; 174 nt</td>
+            <td class="mono">&Delta;AICc +696.3 · Topology &Delta;AICc +22.68</td>
+            <td><span class="badge-pass">Mosaic</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td>WALRUS Kinase</td>
+            <td class="mono">419 Upstream Kinase Codons</td>
+            <td class="mono">10 tested branches</td>
+            <td class="mono">97.3% &omega;=0.02 (core 0.027)</td>
+            <td class="mono">58 purifying · 1 div · 0 episodic bursts</td>
+            <td><span class="badge-pass">Constrained</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td>FEL / MEME Up30</td>
+            <td class="mono">Last 30 Pre-Array Codons</td>
+            <td class="mono">7 branches · 30 sites</td>
+            <td class="mono">FEL 0 pur / 1 div · MEME 0/30</td>
+            <td class="mono">No hypervariable pre-array hotspot</td>
+            <td><span class="badge-ctrl">Neutral Link</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td>Diplodia Array</td>
+            <td class="mono">m3_arr_diplodia (148 cod)</td>
+            <td class="mono">WALRUS · FEL · MEME</td>
+            <td class="mono">0 div · 1 pur · 147 neut</td>
+            <td class="mono">WALRUS p=0.831 · 79-80% indel gaps</td>
+            <td><span class="badge-warn">Neutral Drift</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td>Sclerotinia Array</td>
+            <td class="mono">m3_arr_sclerotinia (92 cod)</td>
+            <td class="mono">FEL · MEME</td>
+            <td class="mono">0 div · 1 pur · 91 neut</td>
+            <td class="mono">MEME 0/92 episodic sites (tree len 0.127)</td>
+            <td><span class="badge-warn">Neutral Drift</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td>F. oxysporum Array</td>
+            <td class="mono">m3_arr_foxysporum (36 cod)</td>
+            <td class="mono">FEL · MEME</td>
+            <td class="mono">36/36 neutral (0 div / 0 pur)</td>
+            <td class="mono">Tree length 3.33e-5 (near-identical exons)</td>
+            <td><span class="badge-warn">Slippage</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td>HET FG vs BG</td>
+            <td class="mono">RELAX · BUSTED-PH · WALRUS</td>
+            <td class="mono">220 codons · 11 FG / 31 BG</td>
+            <td class="mono">RELAX K=1.055 (p=1.00)</td>
+            <td class="mono">BUSTED-PH p_FG=0.461 · 128/220 FEL pur</td>
+            <td><span class="badge-ctrl">No Trait Shift</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>Short RNA-seq</td>
+            <td class="mono">11 Runs (Alt / Dip / Fox / Fvan / Anig)</td>
+            <td class="mono">791.5M raw reads</td>
+            <td class="mono">SRR11922315 (258), SRR28763262 (792)</td>
+            <td class="mono">SRR35145867 (369) · 0 shuffled decoy hits</td>
+            <td><span class="badge-pass">Spliced</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>A. niger PacBio</td>
+            <td class="mono">SRR35145868</td>
+            <td class="mono">2.67M CCS reads (28 spans)</td>
+            <td class="mono">6/28 (21.4%) spliced 42 nt</td>
+            <td class="mono">KENMRWDTTIRIIW · 22/28 intron retained (PTC)</td>
+            <td><span class="badge-pass">In-Frame</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>B. maydis ONT</td>
+            <td class="mono">SRR40651610</td>
+            <td class="mono">6.52M reads (459 ATG&rarr;HET)</td>
+            <td class="mono">95/459 (20.7%) spliced 111–123 nt</td>
+            <td class="mono">1 5-cod skip (102 nt) · 363 +65nt IR ladder</td>
+            <td><span class="badge-pass">In-Frame</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>Retained Cases</td>
+            <td class="mono">SRR32802598/99 &amp; PRJNA1098348</td>
+            <td class="mono">F. vanettenii &amp; Diplodia B2</td>
+            <td class="mono">0/3 &amp; 0/34 spliced</td>
+            <td class="mono">32/34 B2 reads retain exact last intron</td>
+            <td><span class="badge-warn">100% IR</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>DNA Controls</td>
+            <td class="mono">7 Paired DNA Runs</td>
+            <td class="mono">68.3M genomic reads</td>
+            <td class="mono">0 spliced · 0 skip · 0 shuf</td>
+            <td class="mono">Clean separation of spliced RNA vs gDNA</td>
+            <td><span class="badge-pass">0% FP</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>Focaloop v0.5.4</td>
+            <td class="mono">c92.focaloop.tar.zst (44 KB)</td>
+            <td class="mono">42 targets · 8 paired runs</td>
+            <td class="mono">q0001 new_bytes=0 · offline</td>
+            <td class="mono">RNA vs DNA archived; sockets blocked cleanly</td>
+            <td><span class="badge-pass">Archived</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>riboloop.py</td>
+            <td class="mono">N. crassa &amp; F. graminearum (24 runs)</td>
+            <td class="mono">2.92B footprints scanned</td>
+            <td class="mono">Up 81.6% F0 · HET 86.0% F0</td>
+            <td class="mono">3 NCU + 5 FGSG &ge;2-junc crossers · 0 shuf</td>
+            <td><span class="badge-pass">Translated</span></td>
+          </tr>
+          <tr data-cat="clonal">
+            <td>Macrophomina WGS</td>
+            <td class="mono">PRJNA953043 (107 Isolates)</td>
+            <td class="mono">214 SNPs · 37 Clones (55.98% MDL)</td>
+            <td class="mono">Clone 1 (n=29): 26–29 units</td>
+            <td class="mono">Clone 2 (n=16) locked 29 · ANK071 1.03–3.35x</td>
+            <td><span class="badge-pass">Benchmarked</span></td>
+          </tr>
+          <tr data-cat="clonal">
+            <td>F005 PacBio</td>
+            <td class="mono">SRR24284048 (159x Depth)</td>
+            <td class="mono">666 captured locus reads</td>
+            <td class="mono">HET: 179/179 intact (2,105 bp)</td>
+            <td class="mono">ANK071 -169 bp · ANK063 -2,202 bp collapse</td>
+            <td><span class="badge-warn">ANK Churns</span></td>
+          </tr>
+          <tr data-cat="clonal">
+            <td>Sclerotinia WGS</td>
+            <td class="mono">PRJNA1120954 (56 Isolates)</td>
+            <td class="mono">7 clonal backgrounds (AU/UK/CA/NO)</td>
+            <td class="mono">3–15 covered HET units</td>
+            <td class="mono">10–70 dropped unit slots across global clones</td>
+            <td><span class="badge-pass">Dynamic</span></td>
+          </tr>
+          <tr data-cat="clonal">
+            <td>Gate 1–2 Triage</td>
+            <td class="mono">RT-PCR NMD + AQUA PRM-MS</td>
+            <td class="mono">4 loci + 12 heavy peptides</td>
+            <td class="mono">$2,900 + $6,800 ($9,700)</td>
+            <td class="mono">Confirms NMD sink vs &ge;100 protein copies/cell</td>
+            <td><span class="badge-pass">Gate 1–2</span></td>
+          </tr>
+          <tr data-cat="clonal">
+            <td>Gate 3 Swap</td>
+            <td class="mono">NCU06583 / Alternaria Barrage</td>
+            <td class="mono">WT vs pre-spliced vs skip + Ribo</td>
+            <td class="mono">$11,700 (Total $21.4K vs $148.5K)</td>
+            <td class="mono">Tests heterokaryon cell-death specificity (-85.6%)</td>
+            <td><span class="badge-warn">Mech Open</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="gaps-card">
+      <strong>Documented Tooling &amp; Empirical Gaps</strong>
+      <ul>
+        <li><strong>Direct peptide abundance:</strong> Long-read RNA proves 20.7%&#8211;21.4% in-frame splicing in <em>Aspergillus</em> and <em>Bipolaris</em> alongside ~78% intron retention, while public proteomics datasets lack targeted heavy-isotope PRM-MS over these hypervariable junctions.</li>
+        <li><strong>One-codon P-site floor:</strong> Multi-junction ribosome footprints confirm translation through spliced arrays with zero shuffled hits, yet 29&#8211;32 nt overhang across the short 12-nt 1-codon core yields zero calibrated P-sites directly inside single-codon exons.</li>
+        <li><strong>Allorecognition causality:</strong> Whether replacing a wild-type array with its exact pre-spliced cDNA or five-codon skip changes vegetative incompatibility barrage reactions remains untested experimentally.</li>
+      </ul>
+    </section>
+
+    <h3>Related Audits in This Series</h3>
+    <div class="sibling-strip">
+      <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Master Scorecard</a>
+      <a class="link-pill" href="2026-12-20-ciliate-subcodon-microexons-conjecture-1.html">Conjecture #1 &middot; Ciliate Microexons</a>
+      <a class="link-pill" href="2026-12-20-eukaryote-third-spliceosome-conjecture-122.html">Conjecture #122 &middot; Third Spliceosome</a>
+      <a class="link-pill" href="2026-12-20-moss-caspase-gasdermin-conjecture-166.html">Conjecture #166 &middot; Moss Cell Death</a>
+      <a class="link-pill" href="2026-12-21-eremothecium-domesticated-fanzor2-guide-rna-conjecture-274.html">Conjecture #274 &middot; Fanzor2</a>
+      <a class="link-pill" href="2026-12-21-fungal-mito-valine-trna-stop-skip-conjecture-67.html">Conjecture #67 &middot; Fungal Mito Skip</a>
+    </div>
+
+    <footer class="audit-footer">
+      <strong>Methods &amp; Reproducibility:</strong> All scans ran on public INSDC/NCBI assemblies and raw SRA/ENA cohorts using pure first-principles <code>PF06985</code>/<code>NACHT</code>/<code>WD40</code> profile matrices, <code>SQUINT v0.2.2/v0.2.3</code>, <code>BUSHWHACKER</code>, Wave-2 <code>HyPhy 3</code> (<code>GARD</code>, <code>WALRUS</code>, <code>FEL</code>, <code>MEME</code>, <code>RELAX</code>, <code>BUSTED-PH</code>), <code>Focaloop v0.5.4</code> (<code>c92.focaloop.tar.zst</code>, offline <code>new_bytes=0</code> query), and <code>riboloop.py</code>. Zero synthetic numbers were generated.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var activeFilter = 'all';
+      var buttons = document.querySelectorAll('.filter-btn');
+      var searchInput = document.getElementById('ledgerSearch');
+      var rows = document.querySelectorAll('#auditLedger tbody tr');
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        rows.forEach(function (tr) {
+          var cat = tr.getAttribute('data-cat');
+          var txt = tr.textContent.toLowerCase();
+          var catOk = activeFilter === 'all' || cat === activeFilter;
+          var qOk = !q || txt.indexOf(q) !== -1;
+          tr.style.display = catOk && qOk ? '' : 'none';
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+</body>
+</html>
