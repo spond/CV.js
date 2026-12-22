@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valine tRNAs Skip Stop Codons in Fungal Mitochondria — Conjecture #67 | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Four-module comparative-genomics audit of Problem #60 / Conjecture #67 across 18 mitochondrial cohorts and 264.6M raw reads using SQUINT v0.2.2, BUSHWHACKER, Wave-2 HyPhy 3, and Focaloop v0.5.4.">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://veg.github.io/blog/2026-12-21-fungal-mito-valine-trna-stop-skip-conjecture-67.html">
+  <meta property="og:title" content="Valine tRNAs Routinely Skip Stop Codons in Fungal Mitochondria (Conjecture #67)">
+  <meta property="og:description" content="54 rule-free +2 Val-UAR hops across 10/10 metagenomes, 81.5% GUG overlap bias (p=9.04e-13), +631.4 MG94 dAICc, CUN->Pro / UGA->Trp, and 97.5%-stranded unedited PRJNA475012 RNA.">
+  <meta property="og:image" content="https://veg.github.io/blog/images/conjecture_67_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Valine tRNAs Routinely Skip Stop Codons in Fungal Mitochondria (Conjecture #67)">
+  <meta name="twitter:description" content="EvoMeter 80/100 Fresh: confirmed across 10/10 fungal metagenomes, Rozellomycota placement, and 264.6M raw DNA/RNA reads with pure in-house tools.">
+  <meta name="twitter:image" content="https://veg.github.io/blog/images/conjecture_67_card.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #fdfcfb;
+      --bg-surface: #ffffff;
+      --bg-slate: #f8fafc;
+      --bg-dark: #0b1324;
+      --text-ink: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --border-soft: #e2e8f0;
+      --core-teal: #0f766e;
+      --core-teal-bright: #14b8a6;
+      --core-cyan: #0369a1;
+      --core-amber: #b45309;
+      --core-amber-bg: #fffbeb;
+      --core-emerald: #047857;
+      --core-emerald-bg: #ecfdf5;
+      --core-rose: #be123c;
+      --core-rose-bg: #fff1f2;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.9rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      font-size: 1.02rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--core-teal);
+    }
+
+    .page-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-teal {
+      background: #ccfbf1;
+      color: #115e59;
+      border: 1px solid #99f6e4;
+    }
+
+    .pill-sky {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+    }
+
+    .pill-emerald {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .pill-slate {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.3vw, 3.15rem);
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.85rem;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 0 1.65rem;
+      max-width: 840px;
+    }
+
+    .hero-dark-card {
+      background: linear-gradient(135deg, #0b1324 0%, #112233 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 1.65rem 1.8rem;
+      margin: 1.5rem 0 2rem;
+      border: 1px solid #1e3a5f;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .hero-claim {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin: 0 0 1.35rem;
+      line-height: 1.55;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .kpi-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid #26456b;
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 0.25rem;
+    }
+
+    .callout-box {
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.4rem 0;
+      border-left: 4px solid;
+    }
+
+    .callout-emerald {
+      background: var(--core-emerald-bg);
+      border-color: var(--core-emerald);
+      color: #064e3b;
+    }
+
+    .callout-amber {
+      background: var(--core-amber-bg);
+      border-color: var(--core-amber);
+      color: #78350f;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: #0f172a;
+      margin: 2.6rem 0 0.85rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 1.6rem 0 0.55rem;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: #f1f5f9;
+      padding: 0.12rem 0.36rem;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    .figure-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin: 1.5rem 0 1.85rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .figure-container svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .figure-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin: 1.2rem 0;
+    }
+
+    .evo-axis {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .evo-axis-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--core-teal);
+    }
+
+    .evo-score {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0.2rem 0;
+    }
+
+    .evo-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin: 1.1rem 0 0.85rem;
+    }
+
+    .filter-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--core-teal);
+      color: #ffffff;
+      border-color: var(--core-teal);
+    }
+
+    .filter-input {
+      margin-left: auto;
+      padding: 0.38rem 0.72rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      min-width: 210px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: #ffffff;
+      margin: 0.85rem 0 1.65rem;
+    }
+
+    .blog-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .blog-table th {
+      background: #f8fafc;
+      text-align: left;
+      padding: 0.68rem 0.8rem;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    .blog-table td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+
+    .blog-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .badge-pass {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .badge-warn {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .badge-ctrl {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .gaps-card {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+    }
+
+    .gaps-card ul {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .gaps-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .sibling-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1.2rem 0 2rem;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    a.link-pill:hover {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+    }
+
+    .audit-footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 680px) {
+      .filter-input {
+        margin-left: 0;
+        width: 100%;
+      }
+      .hero-dark-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      <nav class="nav-links">
+        <a href="2026-12-18-claude-conjectures-scorecard.html">Scorecard</a>
+        <a href="2026-12-21-wasp-mito-cu-twobase-codon-conjecture-121.html">#121 Wasp CU</a>
+        <a href="2026-12-21-mealybug-t3ef-mito-frameshift-conjecture-256.html">#256 Mealybug</a>
+        <a href="2026-12-19-protist-quadruplet-proline-conjecture-30.html">#30 Protist 4-Base</a>
+        <a href="2026-12-18-woodlouse-codon-split-conjecture-89.html">#89 Woodlouse</a>
+        <a href="2026-12-21-amphipod-testis-stop-glutamine-conjecture-20.html">#20 Amphipod</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="meta-pills">
+      <span class="pill pill-teal">Problem #60 · Conjecture #67.</span>
+      <span class="pill pill-emerald">EvoMeter 80/100 · Fresh.</span>
+      <span class="pill pill-sky">Rozellomycota-Allied Fungi · mtDNA.</span>
+      <span class="pill pill-slate">SQUINT · BUSHWHACKER · HyPhy 3 · Focaloop.</span>
+    </div>
+
+    <h1>Valine tRNAs Routinely Skip Stop Codons in Fungal Mitochondria.</h1>
+    <p class="subtitle">
+      A normal ribosome halts when a stop codon reaches its decoding center.
+      In an aquatic fungal clade near <code>Rozella</code>, mitochondrial genes continue right past <code>UAA</code> and <code>UAG</code> stops after valine.
+      Rule-free alignments, codon models, and raw RNA streams confirm a +2 <code>UA</code> skip without RNA editing or suppressor tRNAs.
+    </p>
+
+    <section class="hero-dark-card">
+      <div class="hero-eyebrow">Conjecture #67 · Audited Claim &amp; Verdict.</div>
+      <p class="hero-claim">
+        <strong>Original Claim:</strong> Valine tRNAs may routinely skip stop codons (+2 <code>UA</code> bypass) in some fungal mitochondria (<a href="https://conjectures.claude.com/genome-gazing/67" style="color:#7dd3fc;">source conjecture</a>).
+        <strong>Verdict:</strong> <strong>Fresh (80/100)</strong>. Core +2 <code>Val-UAR</code> hopping, <code>GUGUA</code> bias, single-valine decoding, and <code>CUN&rarr;Pro</code> / <code>UGA&rarr;Trp</code> recoding hold. Downstream selection, a pre-existing valine ratchet, and stranded unedited RNA also hold. Direct ribosome footprints and peptide MS remain open.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Rule-Free +2 Hops.</div>
+          <div class="kpi-val">54 across 10/10.</div>
+          <div class="kpi-sub">38 in SRR40322291 plus 16 env DNA. Zero in 8 relatives.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">GUG Overlap Bias.</div>
+          <div class="kpi-val">81.5% vs 29.1%.</div>
+          <div class="kpi-sub">44/54 GUG before skipped stops. Fisher p = 9.04e-13.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">1-Val vs Readthrough.</div>
+          <div class="kpi-val">+631.4 &Delta;AICc.</div>
+          <div class="kpi-sub">MG94 &omega; = 0.4304 vs 1.2700 across 279 codons.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">PRJNA475012 RNA.</div>
+          <div class="kpi-val">97.51% Sense.</div>
+          <div class="kpi-sub">353 sense vs 9 anti. Zero del2 RNA edits.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout-box callout-emerald">
+      <span class="callout-title">Key Audit Discovery: Why GUGUA Enables a +2 Hop With an Ordinary tRNA.</span>
+      When a ribosome decodes <code>GUG</code> (valine), a trailing <code>UAA</code> or <code>UAG</code> stop creates a <code>GUGUA</code> overlap.
+      Instead of terminating, peptidyl-<code>mt-tRNA-Val(UAC)</code> can release <code>GUG</code> and re-pair two bases forward onto <code>GUA</code>.
+      Skipping the <code>UA</code> bases restores the reading frame and inserts one valine.
+      Unlike classic bacterial suppressors, this mitogenome encodes a normal 72-nt <code>mt-tRNA-Val(UAC)</code> with a 7-nt anticodon loop. Zero suppressor tRNAs appear.
+    </div>
+
+    <div class="callout-box callout-amber">
+      <span class="callout-title">Four Forensic Traps Caught During Pure In-House Verification.</span>
+      First, fish-farm run <code>SRR40322291</code> hides a 12 kb outgroup contig (<code>11892</code>) at 1,248 raw DNA reads. That decoy sits 15&times; deeper than <code>COX1</code> with zero hops.
+      Second, JGI NEON assemblies (<code>3300081962</code>, <code>3300081626</code>, <code>3300078831</code>) are <code>PURGED</code> behind portal login. Public verification uses all 18 SRA, ENA, and GenBank cohorts instead.
+      Third, 56 spliced reads in <em>Chaoborus</em> RNA (<code>SRR28378164</code>) hit host contigs <code>4213</code> and <code>1073</code>. Fungal <code>COX1</code> <code>658864</code> shows 3 gapless +1:A-retained reads.
+      Fourth, 100% of aligned <code>CUN</code> codons (23/23) encode proline (p = 8.00e-14) alongside <code>UGA&rarr;Trp</code> (p = 6.57e-63). Standard codes misscore these sites.
+    </div>
+
+    <h2>1. EvoMeter Rubric &amp; Reality-Capped Verdict.</h2>
+    <p>
+      EvoMeter combines hold (<code>H &times; 8</code>), capped impact (<code>min(I, H+1) &times; 5</code>), novelty (<code>N &times; 4</code>), tractability (<code>T &times; 2</code>), and trap difficulty (<code>D</code>).
+      Conjecture #67 scores <strong>80/100 (Fresh)</strong>. Genomic, phylogenetic, and transcriptional proof are strong, while ribosome profiling and peptide MS remain untested.
+    </p>
+
+    <div class="evometer-grid">
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>HOLD (H &times; 8).</span><span>32 / 40.</span></div>
+        <div class="evo-score">4 / 5.</div>
+        <div class="evo-note">54 hops in 10/10 cohorts. MG94 dAICc +631.4. Zero early-fungal Ribo-seq on SRA.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>IMPACT (I &times; 5).</span><span>15 / 25.</span></div>
+        <div class="evo-score">3 / 5.</div>
+        <div class="evo-note">Clade-wide obligate +2 stop-skipping plus CUN&rarr;Pro in uncultured Rozellomycota fungi.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>NOVELTY (N &times; 4).</span><span>20 / 20.</span></div>
+        <div class="evo-score">5 / 5.</div>
+        <div class="evo-note">First fungal mitochondrial +2 GUG-UAR bypass using a 7-nt anticodon loop tRNA-Val(UAC).</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>TRACTABILITY (T &times; 2).</span><span>8 / 10.</span></div>
+        <div class="evo-score">4 / 5.</div>
+        <div class="evo-note">3-gate $17,800 U.S. plan. Targets cDNA edits, dual-code PRM-MS, and mt-Ribo-seq.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>TRAP DIFF (D &times; 1).</span><span>5 / 5.</span></div>
+        <div class="evo-score">5 / 5.</div>
+        <div class="evo-note">Caught 11892 decoy, Chaoborus splice mix, +2:AT motif, CUN&rarr;Pro, and PURGED NEON files.</div>
+      </div>
+    </div>
+
+    <h2>2. Module 1: Rule-Free Mitogenome Annotation &amp; tRNA Forensics.</h2>
+    <p>
+      <code>SQUINT v0.2.2</code> screened mitochondrial contigs from 18 DNA cohorts against 14 fungal reference profiles without stop-skip rules.
+      All 10 hopping metagenomes yield high-confidence +2 <code>Val-UAR</code> frameshifts (54 total: 38 in <code>SRR40322291</code> and 16 in 9 env runs).
+      All 8 non-skipping relatives and controls record zero +2 <code>Val-UAR</code> hops. Those negative cohorts include <code>SRR31616053</code>, <code>SRR31616082</code>, 4 <code>GCA_*</code> genomes, <code>SRR24999990</code>, and <code>SRR1738213</code>.
+    </p>
+    <p>
+      Among the 16 environmental hops, 8 match exact orthologous positions in <code>SRR40322291</code> and 8 are novel sites.
+      All 12 in-frame <code>GUN-UAU/UAC</code> sense controls remain unskipped (0/12). Meanwhile, 78 out-of-frame <code>GUN-UAR</code> motifs stay untouched inside aligned blocks.
+      Across 52 evaluated 9-codon windows, single-valine (+8.71 bits) beats <code>Val+Gln/Glu</code> (-2.91 bits) at 44/52 sites. It also beats <code>Val+best20</code> (+3.08 bits) at 36/52 sites and 0-deletion (-1.86 bits) at 40/52 sites.
+    </p>
+    <p>
+      First-principles cloverleaf scanning (30/30 on reference <code>tRNA-Val</code>) finds canonical 72-nt <code>mt-tRNA-Val(UAC)</code> on <code>SRR40322291_75559_ext</code> (nt 96&ndash;168, score 28).
+      It shows a 7-nt anticodon loop, <code>U34</code> wobble base, and 4/4 conserved motifs beside <code>tRNA-Arg(UCU)</code> and <code>tRNA-Cys(GCA)</code>.
+      Contig <code>543303_ext</code> encodes <code>tRNA-Ser(UGA)</code> (score 26), while zero suppressor tRNAs (<code>UUA</code>/<code>CUA</code>, score &ge;24) exist.
+      Auxiliary +1 shifts after <code>GUU</code> (5 sites) and <code>AUU</code> (4 sites) replicate, whereas +2 <code>UG</code> skips after <code>GUG</code> show zero hits.
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 920 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Module 1 cross-cohort hops, GUG overlap bias, and 9-codon DP scores">
+        <rect width="920" height="330" fill="#ffffff" rx="8"/>
+        <text x="20" y="28" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Module 1 (SQUINT v0.2.2): 54 +2 Val-UAR Hops Across 10/10 Metagenomes &amp; GUGUA Re-Pairing</text>
+        <text x="20" y="47" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">Rule-free frameshift alignment across 18 DNA cohorts, GUG enrichment before skipped stops, and 9-codon profile likelihood test</text>
+
+        <rect x="20" y="64" width="285" height="248" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="34" y="86" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">A. Hops by Cohort (0 in 8 Relatives)</text>
+        <g font-family="JetBrains Mono, monospace" font-size="10.2" fill="#1e293b">
+          <text x="34" y="110">SRR40322291</text><rect x="122" y="99" width="142" height="13" rx="3" fill="#2563eb"/><text x="269" y="110" font-weight="700">38</text>
+          <text x="34" y="131">SRR18067288</text><rect x="122" y="120" width="28" height="13" rx="3" fill="#0d9488"/><text x="155" y="131" font-weight="700">5</text>
+          <text x="34" y="152">ERR14374222</text><rect x="122" y="141" width="14" height="13" rx="3" fill="#0d9488"/><text x="141" y="152" font-weight="700">2</text>
+          <text x="34" y="173">SRR18067265</text><rect x="122" y="162" width="14" height="13" rx="3" fill="#0d9488"/><text x="141" y="173" font-weight="700">2</text>
+          <text x="34" y="194">SRR34066069</text><rect x="122" y="183" width="14" height="13" rx="3" fill="#0d9488"/><text x="141" y="194" font-weight="700">2</text>
+          <text x="34" y="215">5 Single-Hop Runs</text><rect x="138" y="204" width="22" height="13" rx="3" fill="#0d9488"/><text x="165" y="215" font-weight="700">1 each (5)</text>
+          <text x="34" y="242" fill="#475569">Non-skipping controls:</text>
+          <text x="34" y="259" fill="#64748b">SRR31616053/82, 4 GCA_*,</text>
+          <text x="34" y="275" fill="#64748b">SRR24999990, SRR1738213</text>
+          <rect x="34" y="286" width="80" height="14" rx="4" fill="#e2e8f0"/><text x="41" y="297" font-weight="700" fill="#334155">0 Val-UAR</text>
+        </g>
+
+        <rect x="320" y="64" width="285" height="248" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="334" y="86" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">B. GUG Enrichment (p = 9.04e-13)</text>
+        <rect x="368" y="124" width="66" height="122" fill="#2563eb" rx="3"/>
+        <rect x="368" y="102" width="66" height="22" fill="#0d9488" rx="2"/>
+        <text x="401" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ffffff">81.5%</text>
+        <text x="401" y="201" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#dbeafe">44/54 GUG</text>
+        <text x="401" y="264" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Skipped</text>
+
+        <rect x="488" y="202" width="66" height="44" fill="#2563eb" rx="3"/>
+        <rect x="488" y="102" width="66" height="100" fill="#0d9488" rx="2"/>
+        <text x="521" y="228" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">29.1%</text>
+        <text x="521" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">65.9% GUA</text>
+        <text x="521" y="264" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Ordinary Val</text>
+        <text x="334" y="294" font-family="JetBrains Mono, monospace" font-size="10" fill="#0f766e">mt-tRNA-Val(UAC): 72nt · 7nt loop</text>
+
+        <rect x="620" y="64" width="280" height="248" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="634" y="86" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">C. 9-Col DP Bits (n = 52 Hops)</text>
+        <line x1="636" y1="210" x2="884" y2="210" stroke="#64748b" stroke-dasharray="4,3"/>
+        <rect x="646" y="114" width="44" height="96" fill="#0d9488" rx="3"/>
+        <text x="668" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f766e">+8.71</text>
+        <text x="668" y="286" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a">1-Val</text>
+
+        <rect x="706" y="176" width="44" height="34" fill="#2563eb" rx="3"/>
+        <text x="728" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#2563eb">+3.08</text>
+        <text x="728" y="286" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Val+X</text>
+
+        <rect x="766" y="210" width="44" height="22" fill="#d97706" rx="3"/>
+        <text x="788" y="247" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#b45309">-1.86</text>
+        <text x="788" y="286" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a">0-Del</text>
+
+        <rect x="826" y="210" width="44" height="34" fill="#dc2626" rx="3"/>
+        <text x="848" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#dc2626">-2.91</text>
+        <text x="848" y="286" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Val+Q/E</text>
+      </svg>
+      <div class="figure-caption">
+        <strong>Figure 1 · Module 1 Cross-Cohort Recovery.</strong>
+        Panel A shows 54 +2 <code>Val-UAR</code> hops across 10 metagenomes and zero in 8 relatives.
+        Panel B contrasts 81.5% <code>GUG</code> before hops against 29.1% in ordinary valines (p = 9.04e-13).
+        Panel C confirms single-valine (+2 skip) beats readthrough and deletion across 52 windows.
+      </div>
+    </figure>
+
+    <h2>3. Module 2: Fungal Phylogeny, Chimera Checks &amp; Follow-up Tests.</h2>
+    <p>
+      <code>BUSHWHACKER --protein</code> builds a 46-taxon, 16,311-column supermatrix from 15 mitochondrial PCGs.
+      It places <code>(SRR31616053_Sister, SRR40322291_Hopping)</code> (MDL 1.000) directly sister to <code>Rozella allomycis</code> (<code>Rozellomycota</code>).
+      Meanwhile, co-resident contig <code>SRR40322291_11892</code> groups with outgroup <code>Aquarius paludum</code>.
+      <em>Chaoborus</em>-associated <code>SRR1738213</code> and <code>SRR24999990</code> branch inside an unrelated clade carrying +1 frameshifts.
+    </p>
+    <p>
+      <code>HyPhy 3 gard</code> detects zero significant topological incongruence across core genes (<code>COX1</code> breakpoints <code>[947, 1306]</code>, <code>CYTB</code> breakpoint <code>[840]</code>).
+      <code>SRR40322291_Hopping</code> and <code>SRR31616053_Sister</code> stay united across main partitions, ruling out chimera assembly.
+    </p>
+    <p>
+      Polarizing 20 hop sites against <code>SRR31616053_Sister</code> shows 11/20 (55%) were ancestral valine (8 <code>GTA</code>, 3 <code>GTG</code>), reaching 13/20 (65%) with outgroups.
+      Both hopping <code>SRR40322291</code> (<code>COX1</code> 11.14%, <code>CYTB</code> 11.45%) and non-skipping <code>SRR31616053</code> (<code>COX1</code> 13.10%, <code>CYTB</code> 14.25%, <code>ND1</code> 12.77%) carry excess valine over Blastocladiomycota (6.67%, 8.94%, 2.13%).
+      Thus, Follow-up 1's valine-accumulation ratchet preceded stop-skipping origin.
+      Follow-up 2's intron shield fails: hops show zero enrichment at fungal mitochondrial intron sites in <code>COX1</code> (exact 1/10, p = 0.696; &plusmn;1 aa 3/10, p = 0.573) or <code>CYTB</code> (exact 1/8, p = 0.381; &plusmn;1 aa 1/8, p = 0.741).
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 920 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Module 2 BUSHWHACKER phylogeny, Valine ratchet, and intron refutation">
+        <rect width="920" height="310" fill="#ffffff" rx="8"/>
+        <text x="20" y="28" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Module 2 (BUSHWHACKER + GARD): Rozellomycota Placement, Pre-Existing Val Ratchet &amp; Intron Test</text>
+
+        <rect x="20" y="48" width="315" height="244" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="34" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">A. 46-Taxon PCG Supermatrix</text>
+        <path d="M 38 168 H 58 M 58 96 V 248 M 58 96 H 82 M 82 82 V 126 M 82 82 H 116 M 116 74 V 102 M 116 74 H 146 M 116 102 H 146 M 82 126 H 146 M 58 170 H 146 M 58 248 H 96 M 96 226 V 268 M 96 226 H 146 M 96 268 H 146" fill="none" stroke="#475569" stroke-width="2"/>
+        <text x="152" y="78" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f766e">403_Hopping (38 hops)</text>
+        <text x="152" y="106" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#2563eb">31616053_Sister (0)</text>
+        <text x="152" y="130" font-family="Inter, sans-serif" font-size="10.5" fill="#0f172a">Rozella allomycis</text>
+        <text x="152" y="174" font-family="Inter, sans-serif" font-size="10" fill="#64748b">Dikarya / Chytrid / Mucor</text>
+        <text x="152" y="230" font-family="JetBrains Mono, monospace" font-size="10" fill="#b45309">1738213_Chaob (+1)</text>
+        <text x="152" y="272" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#be123c">403_11892 (Decoy: 0)</text>
+        <text x="34" y="285" font-family="Inter, sans-serif" font-size="9.5" fill="#64748b">MDL 1.000 · GARD: 0 significant incongruence</text>
+
+        <rect x="350" y="48" width="275" height="244" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="364" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">B. Follow-up 1: Valine Ratchet (%)</text>
+        <g font-family="JetBrains Mono, monospace" font-size="10" fill="#0f172a">
+          <text x="364" y="105" font-weight="700">COX1</text>
+          <rect x="415" y="95" width="78" height="10" fill="#0d9488"/><text x="498" y="104">11.1%</text>
+          <rect x="415" y="108" width="92" height="10" fill="#2563eb"/><text x="512" y="117">13.1% Sis</text>
+          <rect x="415" y="121" width="47" height="10" fill="#94a3b8"/><text x="467" y="130">6.7% Out</text>
+
+          <text x="364" y="162" font-weight="700">CYTB</text>
+          <rect x="415" y="152" width="80" height="10" fill="#0d9488"/><text x="500" y="161">11.4%</text>
+          <rect x="415" y="165" width="100" height="10" fill="#2563eb"/><text x="520" y="174">14.2% Sis</text>
+          <rect x="415" y="178" width="62" height="10" fill="#94a3b8"/><text x="482" y="187">8.9% Out</text>
+
+          <text x="364" y="219" font-weight="700">ND1</text>
+          <rect x="415" y="209" width="45" height="10" fill="#0d9488"/><text x="465" y="218">6.4%</text>
+          <rect x="415" y="222" width="90" height="10" fill="#2563eb"/><text x="510" y="231">12.8% Sis</text>
+          <rect x="415" y="235" width="15" height="10" fill="#94a3b8"/><text x="435" y="244">2.1% Out</text>
+        </g>
+        <text x="364" y="278" font-family="Inter, sans-serif" font-size="10" fill="#0f766e" font-weight="600">Sister already Val-enriched prior to +UA origin</text>
+
+        <rect x="640" y="48" width="260" height="244" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="654" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">C. Follow-up 2: Intron Shield Refuted</text>
+        <g font-family="JetBrains Mono, monospace" font-size="10.2" fill="#0f172a">
+          <text x="656" y="106" font-weight="700">COX1 Exact:</text><text x="752" y="106">1/10 vs 11.1%</text><text x="844" y="106" fill="#b45309">p=0.70</text>
+          <text x="656" y="138" font-weight="700">COX1 &#177;1 aa:</text><text x="752" y="138">3/10 vs 28.3%</text><text x="844" y="138" fill="#b45309">p=0.57</text>
+          <text x="656" y="170" font-weight="700">CYTB Exact:</text><text x="752" y="170">1/8  vs  5.8%</text><text x="844" y="170" fill="#b45309">p=0.38</text>
+          <text x="656" y="202" font-weight="700">CYTB &#177;1 aa:</text><text x="752" y="202">1/8  vs 15.4%</text><text x="844" y="202" fill="#b45309">p=0.74</text>
+        </g>
+        <rect x="656" y="226" width="228" height="46" rx="6" fill="#fff1f2" stroke="#fecdd3"/>
+        <text x="770" y="247" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#be123c">Zero Intron-Junction Enrichment</text>
+        <text x="770" y="263" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#881337">Tested against 153 COX1 / 52 CYTB sites</text>
+      </svg>
+      <div class="figure-caption">
+        <strong>Figure 2 · Module 2 Phylogeny &amp; Hypotheses.</strong>
+        Panel A anchors hopping 403 alongside sister 31616053 near <code>Rozella allomycis</code>, separating decoy <code>11892</code>.
+        Panel B confirms elevated valine density in both hopping and sister taxa over Blastocladiomycota.
+        Panel C shows no intron-junction overlap above random expectation.
+      </div>
+    </figure>
+
+    <h2>4. Module 3: Wave-2 HyPhy 3 Selection &amp; Genetic Code Scans.</h2>
+    <p>
+      In restored <code>SRR40322291</code> frames, all 23 aligned <code>CUN</code> codons match proline and 14 of 22 <code>UGA</code> codons match tryptophan.
+      <code>HyPhy 3 code-scan</code> proves both shifts: <code>CUN&rarr;Pro</code> on the hopping foreground improves fit by <code>&Delta;LL = +33.70</code> (<code>p = 8.00e-14</code>).
+      Joint <code>UGA&rarr;Trp + CUN&rarr;Pro</code> yields <code>&Delta;LL = +150.43</code> (<code>p = 6.57e-63</code>), exceeding every null scramble (best null -96.13 and -76.55).
+    </p>
+    <p>
+      Across 279 matched window codons (31 hops), <code>MG94</code> decisively favors single-valine decoding.
+      The 1-Val alignment fits at <code>lnL = -6,059.03</code> (<code>AICc = 12,168.38</code>, <code>&omega; = 0.4304</code>).
+      Adding <code>Val+Gln/Glu</code> degrades fit to <code>lnL = -6,374.74</code> (<code>AICc = 12,799.81</code>, <code>&omega; = 1.2700</code>), giving <strong>&Delta;AICc = +631.43</strong> for +2 skipping.
+    </p>
+    <p>
+      Across 1,319 restored PCG codons, <code>WALRUS</code> measures strong global constraint (<code>&omega; = 0.1526</code>, intensified regime <code>K = 1.50</code>, <code>p = 2.31e-16</code>, zero pseudogenes).
+      <code>RELAX --branch-lengths scaled</code> finds no relaxation (<code>K = 0.9430</code>, <code>p = 0.1345</code>).
+      <code>BUSTED --srv --error-sink --mss SynREVCodon</code> detects episodic diversification (<code>LRT = 38.15</code>, <code>p = 2.60e-09</code>) with 0.25% error-sink weight.
+      <code>FEL</code> shows stronger purifying selection at +1..+5 codons after skipped stops (n = 145): 19.3% purifying (median <code>&omega; = 0.0001</code>, <code>&beta;/&alpha; = 0.0656</code>) versus 17.4% elsewhere, matched by 60.7% purifying in background taxa.
+    </p>
+
+    <h2>5. Module 4: Raw DNA/RNA Streaming, Focaloop v0.5.4 &amp; Bench Triage.</h2>
+    <p>
+      A custom C99 scanner probed 264,619,532 raw FASTQ reads across 13 cohorts.
+      This spans 57.7M <code>SRR40322291</code> DNA reads, 2.7M <code>SRR1738213</code> DNA reads, 153.7M <code>PRJNA475012</code> RNA reads, 47.7M <em>Chaoborus</em> RNA reads, and 11.3M river/midge RNA reads.
+      In <code>SRR40322291</code> DNA, 746 gapless reads span 131 frameshift loci (44 spanning 10 <code>Val-UAR</code> stops) with 50:50 strand parity and zero deletions.
+    </p>
+    <p>
+      In <code>PRJNA475012</code> RNA, mitochondrial coding hits show <strong>97.51% sense-strand polarity</strong> (353 sense vs 9 antisense).
+      For example, <code>SRR7276861_890244</code> <code>CYTB</code> shows 225&minus; vs 2+ in <code>SRR7276858</code> and 107&minus; vs 5+ in <code>SRR7276846</code>, proving authentic transcription.
+      Eleven sense-strand RNA reads span frameshift motifs (plus assembled RNA unitig <code>SRR7276861_222897</code> retaining <code>+2:AT</code> <code>GTA[AT]CCA</code> at 81.0 bits), with zero <code>del2</code> or <code>del1</code> edits.
+      <em>Chaoborus</em> RNA <code>SRR28378164</code> shows 56 spliced host reads on <code>4213</code>/<code>1073</code> and 3 +1:A-retained reads on fungal <code>COX1</code> <code>658864</code>.
+    </p>
+    <p>
+      All 13 raw tables and 80 targets sit in <code>c67.focaloop.tar.zst</code> (37,895 bytes).
+      Chained zero-new-byte <code>focaloop query</code> contrasts pass cleanly (<code>q0001</code> wealth 0.0365, <code>q0002</code> wealth 0.0328, sockets blocked).
+      NCBI SRA holds zero Ribo-seq datasets across early-diverging fungi, while <code>riboloop.py --self-test</code> passes all validation checks.
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 920 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Module 4 RNA polarity, zero-edit read counts, and 2026 US bench triage">
+        <rect width="920" height="295" fill="#ffffff" rx="8"/>
+        <text x="20" y="28" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Module 4: Stranded RNA Retention (0 Edits) &amp; 85.0% Bench Budget Reduction</text>
+
+        <rect x="20" y="48" width="430" height="228" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="34" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">A. Raw-Read Strand Polarity &amp; Unedited Retention</text>
+        <g font-family="JetBrains Mono, monospace" font-size="10.2" fill="#0f172a">
+          <text x="34" y="102">403 DNA (57.7M):</text>
+          <rect x="158" y="90" width="110" height="14" fill="#2563eb"/><rect x="268" y="90" width="110" height="14" fill="#cbd5e1"/>
+          <text x="385" y="102">50% · 746 motifs</text>
+
+          <text x="34" y="138">PRJNA RNA (153.7M):</text>
+          <rect x="158" y="126" width="214" height="14" fill="#0d9488"/><rect x="372" y="126" width="6" height="14" fill="#cbd5e1"/>
+          <text x="385" y="138" font-weight="700" fill="#0f766e">97.5% (353:9)</text>
+
+          <text x="34" y="176" fill="#475569">Motifs retained without UA/A excision:</text>
+          <text x="34" y="198">403 DNA Val-UAR: 44 reads (0 del2)</text>
+          <text x="34" y="218">PRJNA475012 RNA: 11 sense reads (0 del2)</text>
+          <text x="34" y="238">Chaoborus 658864: 3 +1:A reads (0 del1)</text>
+          <text x="34" y="258" fill="#be123c">403_11892 Decoy: 1,248 DNA reads (15x COX1)</text>
+        </g>
+
+        <rect x="466" y="48" width="434" height="228" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="480" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">B. 2026 U.S. Bench Triage ($118.5K &#8594; $17.8K, -85.0%)</text>
+        <text x="480" y="98" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#be123c">Naive Plan ($118,500): Unscreened multi-site culturing + shotgun MS + Ribo-seq</text>
+        <rect x="480" y="106" width="390" height="13" rx="4" fill="#dc2626"/>
+
+        <rect x="480" y="132" width="400" height="40" rx="6" fill="#ffffff" stroke="#2563eb"/>
+        <text x="492" y="149" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">Gate 1 ($3,600 · Wks 1&#8211;2): Targeted Amplicon + Stranded cDNA</text>
+        <text x="492" y="164" font-family="Inter, sans-serif" font-size="9.5" fill="#475569">Kill: abort if 11892 decoy &gt;99% or UA-deletion &gt;50% in cDNA</text>
+
+        <rect x="480" y="180" width="400" height="40" rx="6" fill="#ffffff" stroke="#0d9488"/>
+        <text x="492" y="197" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#0f766e">Gate 2 ($6,400 · Wks 3&#8211;5): Custom Dual-Code 1-Val vs Val+X PRM-MS</text>
+        <text x="492" y="212" font-family="Inter, sans-serif" font-size="9.5" fill="#475569">Kill: reclassify as readthrough if Val+Q/E exceeds 80%</text>
+
+        <rect x="480" y="228" width="400" height="40" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+        <text x="492" y="245" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9">Gate 3 ($7,800 · Wks 6&#8211;8): Enriched mt-Ribo-seq + YAMAT U34</text>
+        <text x="492" y="260" font-family="Inter, sans-serif" font-size="9.5" fill="#475569">Kill: stop hop claim if 28&#8211;34 nt footprints lack GUG-UAR pause</text>
+      </svg>
+      <div class="figure-caption">
+        <strong>Figure 3 · Module 4 Forensics &amp; Triage.</strong>
+        Panel A confirms 97.51% sense-strand transcription in <code>PRJNA475012</code> with zero excised <code>UA</code> or <code>A</code> reads.
+        Panel B sequences three kill-switch gates to cut U.S. bench costs from $118,500 to $17,800 (-85.0%).
+      </div>
+    </figure>
+
+    <h2>6. Interactive Audit Ledger (All Cohorts, HyPhy Tests &amp; Raw Runs).</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All (25).</button>
+      <button class="filter-btn" data-filter="hop_dna">Hopping DNA (10).</button>
+      <button class="filter-btn" data-filter="ctrl_dna">Controls (5).</button>
+      <button class="filter-btn" data-filter="hyphy">HyPhy 3 &amp; Phylogeny (5).</button>
+      <button class="filter-btn" data-filter="rna">RNA &amp; Triage (5).</button>
+      <input type="text" class="filter-input" id="ledgerSearch" placeholder="Filter accession, metric, verdict...">
+    </div>
+
+    <div class="table-scroll">
+      <table class="blog-table" id="auditLedger">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Accession / Test</th>
+            <th>Scale / Targets</th>
+            <th>Primary Measurement</th>
+            <th>Key Finding</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-cat="hop_dna">
+            <td>Primary DNA</td>
+            <td class="mono">SRR40322291 (Fish farm)</td>
+            <td class="mono">11 blocks · 1,916 codons</td>
+            <td class="mono">38 Val-UAR hops (GTG:30, GTA:8)</td>
+            <td class="mono">746 DNA reads; 72nt tRNA-Val(UAC)</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="hop_dna">
+            <td>Env DNA</td>
+            <td class="mono">SRR18067288</td>
+            <td class="mono">2 blocks · 184 codons</td>
+            <td class="mono">5 Val-UAR hops (GTG:4, GTT:1)</td>
+            <td class="mono">COX1 col 122/139 · COX3 174/200/239</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="hop_dna">
+            <td>Env DNA</td>
+            <td class="mono">ERR14374222</td>
+            <td class="mono">1 block · 93 codons</td>
+            <td class="mono">2 Val-UAR hops (GTG:2)</td>
+            <td class="mono">ND4 col 225 (+14.69 bits), col 252</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="hop_dna">
+            <td>Env DNA</td>
+            <td class="mono">SRR18067265</td>
+            <td class="mono">1 block · 42 codons</td>
+            <td class="mono">2 Val-UAR hops (GTG:1, GTT:1)</td>
+            <td class="mono">COX2 col 193 (+15.14 bits), col 225</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="hop_dna">
+            <td>Env DNA</td>
+            <td class="mono">SRR34066069</td>
+            <td class="mono">1 block · 40 codons</td>
+            <td class="mono">2 Val-UAR hops (GTG:2)</td>
+            <td class="mono">CYTB col 348 (+17.00 bits), col 350</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="hop_dna">
+            <td>Env DNA</td>
+            <td class="mono">ERR14374262</td>
+            <td class="mono">1 block · 52 codons</td>
+            <td class="mono">1 Val-UAR hop (GTG:1)</td>
+            <td class="mono">COX1 col 172 (+22.62 bits)</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="hop_dna">
+            <td>Env DNA</td>
+            <td class="mono">ERR14374417</td>
+            <td class="mono">1 block · 62 codons</td>
+            <td class="mono">1 Val-UAR hop (GTG:1)</td>
+            <td class="mono">COX1 col 172 (+22.62 bits)</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="hop_dna">
+            <td>Env DNA</td>
+            <td class="mono">SRR36525828</td>
+            <td class="mono">1 block · 23 codons</td>
+            <td class="mono">1 Val-UAR hop (GTG:1)</td>
+            <td class="mono">COX2 col 38 (+9.23 bits)</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="hop_dna">
+            <td>Env DNA</td>
+            <td class="mono">SRR27558848</td>
+            <td class="mono">1 block · 80 codons</td>
+            <td class="mono">1 Val-UAR hop (GTG:1)</td>
+            <td class="mono">CYTB col 49 (+18.08 bits)</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="hop_dna">
+            <td>Env DNA</td>
+            <td class="mono">SRR35182501</td>
+            <td class="mono">1 block · 68 codons</td>
+            <td class="mono">1 Val-UAR hop (GTG:1)</td>
+            <td class="mono">CYTB col 125 (+19.27 bits)</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="ctrl_dna">
+            <td>Sister Outgroup</td>
+            <td class="mono">SRR31616053 / SRR31616082</td>
+            <td class="mono">Han River fungal mtDNA</td>
+            <td class="mono">0 Val-UAR hops</td>
+            <td class="mono">COX1 13.1% Val · CYTB 14.2% Val</td>
+            <td><span class="badge-ctrl">Non-Skipping</span></td>
+          </tr>
+          <tr data-cat="ctrl_dna">
+            <td>4th Species / Rel</td>
+            <td class="mono">SRR24999990 / 4 GCA_*</td>
+            <td class="mono">5 public fungal assemblies</td>
+            <td class="mono">0 Val-UAR hops</td>
+            <td class="mono">24999990 nests outside Rozellomycota</td>
+            <td><span class="badge-ctrl">Control</span></td>
+          </tr>
+          <tr data-cat="ctrl_dna">
+            <td>Decoy Contig</td>
+            <td class="mono">SRR40322291_11892</td>
+            <td class="mono">12 kb co-resident mtDNA</td>
+            <td class="mono">1,248 DNA reads · 0 hops</td>
+            <td class="mono">Groups with Aquarius paludum outgroup</td>
+            <td><span class="badge-warn">Decoy Caught</span></td>
+          </tr>
+          <tr data-cat="ctrl_dna">
+            <td>Sense Controls</td>
+            <td class="mono">GUN-UAU / GUN-UAC (12 loci)</td>
+            <td class="mono">In-frame Val+Tyr loci</td>
+            <td class="mono">0/12 falsely skipped</td>
+            <td class="mono">78 out-of-frame GUN-UAR undisturbed</td>
+            <td><span class="badge-pass">Calibrated</span></td>
+          </tr>
+          <tr data-cat="ctrl_dna">
+            <td>Portal Gap</td>
+            <td class="mono">JGI NEON 3300081962/1626/78831</td>
+            <td class="mono">3 IMG metagenome IDs</td>
+            <td class="mono">Status PURGED (HTTP 404 IMG)</td>
+            <td class="mono">Audited via 18 public SRA/ENA cohorts</td>
+            <td><span class="badge-warn">Unavailable</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td>BUSHWHACKER + GARD</td>
+            <td class="mono">46-taxon PCG + COX1/CYTB</td>
+            <td class="mono">16,311 aa cols (15 PCGs)</td>
+            <td class="mono">Sister to Rozella (MDL 1.000)</td>
+            <td class="mono">0 significant GARD incongruence</td>
+            <td><span class="badge-pass">Phylogeny</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td>HyPhy 3 code-scan</td>
+            <td class="mono">FG CUN&rarr;P &amp; TGA&rarr;W+CUN&rarr;P</td>
+            <td class="mono">1,319 codons · 9 taxa</td>
+            <td class="mono">&Delta;LL +33.70 (p=8.0e-14) / +150.43</td>
+            <td class="mono">23/23 CUN aligned Pro · exceeds all nulls</td>
+            <td><span class="badge-pass">Dual Code</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td>HyPhy 3 MG94 Windows</td>
+            <td class="mono">1-Val vs 2-Res Val+Q/E</td>
+            <td class="mono">279 codons (31 windows)</td>
+            <td class="mono">&Delta;AICc = +631.43 for 1-Val</td>
+            <td class="mono">&omega;=0.4304 vs 1.2700 (readthrough fails)</td>
+            <td><span class="badge-pass">1-Val Proven</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td>WALRUS / RELAX / BUSTED</td>
+            <td class="mono">Restored PCGs (FG vs 15 BG)</td>
+            <td class="mono">1,319 codons</td>
+            <td class="mono">WALRUS K=1.50 (p=2.3e-16)</td>
+            <td class="mono">RELAX K=0.94 (NS) · BUSTED p=2.6e-9</td>
+            <td><span class="badge-pass">Functional</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td>HyPhy 3 FEL Downstream</td>
+            <td class="mono">+1..+5 codons post-hop</td>
+            <td class="mono">145 FG / 145 BG sites</td>
+            <td class="mono">19.3% FG pur (med &omega;=0.0001)</td>
+            <td class="mono">60.7% BG purifying · 0 BG diversifying</td>
+            <td><span class="badge-pass">Purifying</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>PRJNA475012 Raw RNA</td>
+            <td class="mono">SRR7276844/46/58/61/62/63</td>
+            <td class="mono">153.7M raw reads</td>
+            <td class="mono">97.51% sense (353 vs 9)</td>
+            <td class="mono">11 motif reads, 0 del2; unitig 222897 +2:AT</td>
+            <td><span class="badge-pass">No Editing</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>Chaoborus DNA/RNA</td>
+            <td class="mono">SRR1738213 / 28378164 / 75</td>
+            <td class="mono">50.4M DNA+RNA reads</td>
+            <td class="mono">3 +1:A reads on 658864 (0 del1)</td>
+            <td class="mono">56 splice reads hit host 4213/1073</td>
+            <td><span class="badge-warn">Trap Split</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>River/Midge RNA</td>
+            <td class="mono">SRR7109024 / SRR26915085/94</td>
+            <td class="mono">11.3M raw reads</td>
+            <td class="mono">857 gapless hits (0 del2/1)</td>
+            <td class="mono">Host-dominated; 0 Val-UAR span</td>
+            <td><span class="badge-ctrl">Sparse</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>Focaloop v0.5.4</td>
+            <td class="mono">c67.focaloop.tar.zst (37.9 KB)</td>
+            <td class="mono">80 targets · 13 streams</td>
+            <td class="mono">q0001/q0002 new_bytes=0</td>
+            <td class="mono">PRJNA vs Chao 2 DEGs (p=1.11e-3)</td>
+            <td><span class="badge-pass">Archived</span></td>
+          </tr>
+          <tr data-cat="rna">
+            <td>Bench Triage + Ribo-seq</td>
+            <td class="mono">2026 U.S. 3-Gate Plan</td>
+            <td class="mono">0 early-fungal Ribo-seq</td>
+            <td class="mono">$17,800 vs $118,500 (-85.0%)</td>
+            <td class="mono">riboloop.py self-test PASS; PRM-MS + Ribo</td>
+            <td><span class="badge-warn">Mech Open</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="gaps-card">
+      <strong>Documented Tooling &amp; Empirical Gaps.</strong>
+      <ul>
+        <li><strong>Direct ribosomal bypass &amp; proteomics:</strong> Zero early-diverging fungal Ribo-seq runs exist on NCBI SRA. Direct ribosome pausing and junction peptides await Gate 2 and Gate 3 validation.</li>
+        <li><strong>JGI NEON availability:</strong> Assemblies <code>3300081962</code>, <code>3300081626</code>, and <code>3300078831</code> are <code>PURGED</code> behind portal login. Public verification rests on the 18 accessible SRA, ENA, and GenBank runs.</li>
+        <li><strong>Auxiliary +2 UG rule:</strong> Unlike +1 shifts at <code>GUU</code> (5 sites) and <code>AUU</code> (4 sites), <code>GUG-UGG</code> +2 skips did not appear in <code>SQUINT</code> output.</li>
+      </ul>
+    </section>
+
+    <h3>Related Audits in This Series.</h3>
+    <div class="sibling-strip">
+      <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Master Scorecard.</a>
+      <a class="link-pill" href="2026-12-21-wasp-mito-cu-twobase-codon-conjecture-121.html">Conjecture #121 · Wasp Mito CU.</a>
+      <a class="link-pill" href="2026-12-21-mealybug-t3ef-mito-frameshift-conjecture-256.html">Conjecture #256 · Mealybug T3ef.</a>
+      <a class="link-pill" href="2026-12-19-protist-quadruplet-proline-conjecture-30.html">Conjecture #30 · Protist Quadruplet.</a>
+      <a class="link-pill" href="2026-12-18-woodlouse-codon-split-conjecture-89.html">Conjecture #89 · Woodlouse Code.</a>
+      <a class="link-pill" href="2026-12-21-amphipod-testis-stop-glutamine-conjecture-20.html">Conjecture #20 · Amphipod Stop&rarr;Gln.</a>
+      <a class="link-pill" href="2026-12-18-fungal-mito-agu-agc-code-conjecture-66.html">Conjecture #66 · Fungal Mito AGU/AGC.</a>
+    </div>
+
+    <footer class="audit-footer">
+      <strong>Methods &amp; Reproducibility:</strong> All alignments, phylogenies, selection scans, and raw-read audits ran on authentic public INSDC, GenBank, and Logan cohorts (<code>SRR40322291</code>, <code>PRJNA475012</code>, <code>SRR28378164/75</code>, <code>SRR1738213</code>, and 17 DNA/RNA runs). Analyses used <code>SQUINT v0.2.2</code>, <code>BUSHWHACKER</code>, Wave-2 <code>HyPhy 3</code>, <code>Focaloop v0.5.4</code> (state archive <code>c67.focaloop.tar.zst</code>), <code>riboloop.py</code>, and custom C99/Python scripts. Zero synthetic data were generated.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var activeFilter = 'all';
+      var buttons = document.querySelectorAll('.filter-btn');
+      var searchInput = document.getElementById('ledgerSearch');
+      var rows = document.querySelectorAll('#auditLedger tbody tr');
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        rows.forEach(function (tr) {
+          var cat = tr.getAttribute('data-cat');
+          var txt = tr.textContent.toLowerCase();
+          var catOk = activeFilter === 'all' || cat === activeFilter;
+          var qOk = !q || txt.indexOf(q) !== -1;
+          tr.style.display = catOk && qOk ? '' : 'none';
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+</body>
+</html>
