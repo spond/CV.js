@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do Marine SAR11 Bacteria Read Past Hairpin Inserts in Essential Genes? — Conjecture #222 | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Comparative-genomics and raw-read forensic audit of Problem #63 / Conjecture #222 across 1,160 SAR11 genomes, 180 ocean assemblies, and 560.3M raw read mates.">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-22-sar11-hairpin-insert-bypass-conjecture-222.html">
+  <meta property="og:title" content="Do Marine SAR11 Bacteria Read Past Hairpin Inserts in Essential Genes? (Conjecture #222)">
+  <meta property="og:description" content="83/100 Fresh: 16/16 single-copy translation initiation genes keep purifying constraint, 59 vs 0 close ocean transcripts retain inserts on the sense strand, and an 87% triage budget targets bypass proof.">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_222_card.png">
+  <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sergeilkp">
+  <meta name="twitter:creator" content="@sergeilkp">
+  <meta name="twitter:title" content="Do Marine SAR11 Bacteria Read Past Hairpin Inserts in Essential Genes? (#222)">
+  <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-22-sar11-hairpin-insert-bypass-conjecture-222.html">
+  <meta name="twitter:description" content="Audit across 1,160 SAR11 genomes and 560.3M raw ocean read mates separates genuine retained mRNA from co-resident relatives and tests boundary codon artifacts.">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_222_card.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #fdfcfb;
+      --bg-surface: #ffffff;
+      --bg-slate: #f8fafc;
+      --bg-dark: #0b1324;
+      --text-ink: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --core-teal: #0f766e;
+      --core-cyan: #0369a1;
+      --core-amber: #b45309;
+      --core-amber-bg: #fffbeb;
+      --core-emerald: #047857;
+      --core-emerald-bg: #ecfdf5;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.9rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      font-size: 1.02rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--core-teal);
+    }
+
+    .page-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-teal { background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; }
+    .pill-sky { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .pill-emerald { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+    .pill-slate { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.3vw, 3.15rem);
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.85rem;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 0 1.65rem;
+      max-width: 860px;
+    }
+
+    .hero-dark-card {
+      background: linear-gradient(135deg, #0b1324 0%, #112233 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 1.65rem 1.8rem;
+      margin: 1.5rem 0 2rem;
+      border: 1px solid #1e3a5f;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .hero-claim {
+      font-size: 1.04rem;
+      color: #e2e8f0;
+      margin: 0 0 1.35rem;
+      line-height: 1.55;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .kpi-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid #26456b;
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 0.25rem;
+    }
+
+    .callout-box {
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.4rem 0;
+      border-left: 4px solid;
+    }
+
+    .callout-emerald {
+      background: var(--core-emerald-bg);
+      border-color: var(--core-emerald);
+      color: #064e3b;
+    }
+
+    .callout-amber {
+      background: var(--core-amber-bg);
+      border-color: var(--core-amber);
+      color: #78350f;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: #0f172a;
+      margin: 2.5rem 0 0.85rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 1.6rem 0 0.55rem;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: #f1f5f9;
+      padding: 0.12rem 0.36rem;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    .figure-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin: 1.5rem 0 1.85rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .figure-container svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .figure-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin: 1.2rem 0;
+    }
+
+    .evo-axis {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .evo-axis-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--core-teal);
+    }
+
+    .evo-score {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0.2rem 0;
+    }
+
+    .evo-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin: 1.1rem 0 0.85rem;
+    }
+
+    .filter-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--core-teal);
+      color: #ffffff;
+      border-color: var(--core-teal);
+    }
+
+    .filter-input {
+      margin-left: auto;
+      padding: 0.38rem 0.72rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      min-width: 210px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: #ffffff;
+      margin: 0.85rem 0 1.65rem;
+    }
+
+    .blog-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .blog-table th {
+      background: #f8fafc;
+      text-align: left;
+      padding: 0.68rem 0.8rem;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .blog-table th:hover {
+      background: #f1f5f9;
+    }
+
+    .blog-table td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+
+    .blog-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+    }
+
+    .badge-pass {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .badge-warn {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .badge-ctrl {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .gaps-card {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+    }
+
+    .gaps-card ul {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .gaps-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .sibling-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1.2rem 0 2rem;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    a.link-pill:hover {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+    }
+
+    .audit-footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 680px) {
+      .filter-input { margin-left: 0; width: 100%; }
+      .hero-dark-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      <nav class="nav-links">
+        <a href="2026-12-18-claude-conjectures-scorecard.html">Scorecard</a>
+        <a href="2026-12-21-fungal-mito-valine-trna-stop-skip-conjecture-67.html">#67 Fungal Skip</a>
+        <a href="2026-12-21-wasp-mito-cu-twobase-codon-conjecture-121.html">#121 Wasp CU</a>
+        <a href="2026-12-21-mealybug-t3ef-mito-frameshift-conjecture-256.html">#256 Mealybug</a>
+        <a href="2026-12-20-mc38-four-tumors-conjecture-290.html">#290 MC38</a>
+        <a href="2026-12-18-linc03112-microprotein-conjecture-25.html">#25 Microprotein</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="meta-pills">
+      <span class="pill pill-teal">Problem #63 · Conjecture #222</span>
+      <span class="pill pill-emerald">Score 83/100 · Fresh</span>
+      <span class="pill pill-sky">Pelagibacterales (SAR11) · Marine Bacterioplankton</span>
+      <span class="pill pill-slate">Comparative Genomics &amp; Raw-Read Forensic Audit</span>
+    </div>
+
+    <h1>Do Marine SAR11 Bacteria Read Past Hairpin Inserts in Essential Genes?</h1>
+    <p class="subtitle">
+      Small hairpin loops interrupt vital protein-coding genes in uncultured ocean bacteria from the Pelagibacterales group.
+      Across 1,160 genomes, 180 assembled ocean runs, and 560.3 million raw sequencing reads, essential translation genes remain strongly constrained and retain those inserts on coding-strand messenger transcripts.
+    </p>
+
+    <section class="hero-dark-card">
+      <div class="hero-eyebrow">Conjecture #222 · Audited Claim &amp; Verdict</div>
+      <p class="hero-claim">
+        <strong>Original Claim:</strong> Ribosomes may bypass hairpin inserts that interrupt conserved genes in a few marine SAR11 bacteria (<a href="https://conjectures.claude.com/genome-gazing/222" style="color:#7dd3fc;">source conjecture</a>).
+        <strong>Verdict:</strong> <strong>Fresh (83/100)</strong>. Single-copy essential genes stay intact under purifying selection and keep their inserts in stranded ocean transcripts. However, matching boundary codons are inflated by base composition, and zero public ribosome profiling runs exist for marine Pelagibacterales.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Single-Copy Essential Gene</div>
+          <div class="kpi-val">16 / 16</div>
+          <div class="kpi-sub">Interrupted translation initiation alleles have zero intact backup copies.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Purifying Codon Sites</div>
+          <div class="kpi-val">69 / 71</div>
+          <div class="kpi-sub">Translation initiation codons stay conserved with zero pseudogene branches.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Close Ocean Transcripts</div>
+          <div class="kpi-val">59 vs 0</div>
+          <div class="kpi-sub">Retained versus insert-free ocean reads matching host flanks (98.9%&#x2013;100% sense).</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Bench Triage Plan</div>
+          <div class="kpi-val">-87.0%</div>
+          <div class="kpi-sub">Three-gate bench plan ($18,500) replaces a $142,000 open-ocean campaign.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout-box callout-emerald">
+      <span class="callout-title">Key Takeaways (Plain Language)</span>
+      <ul style="margin-bottom: 0;">
+        <li><strong>The Claim:</strong> Certain uncultured marine bacteria carry tiny hairpin DNA loops inside essential protein genes, raising the possibility that their ribosomes skip straight over the hairpins during protein synthesis.</li>
+        <li><strong>What Sequences Confirmed:</strong> Scanning 1,160 SAR11 genomes finds these inserts in zero of 177 cultured reference isolates but in 17 of 932 newer marine assemblies, including a complete genome carrying a 48-base thioredoxin hairpin with an internal stop signal. Every interrupted translation initiation allele is single-copy with zero backup copies, keeps 69 of 71 codons under purifying selection across both split exons, and retains the insert in 59 of 59 closely matched ocean messenger reads.</li>
+        <li><strong>Artifacts and Limits:</strong> Similar triplets near insert edges match 69.4% of the time by random chance because SAR11 genomes are extremely rich in adenine and thymine bases. Meanwhile, zero ribosome-profiling datasets or protein mass spectra exist for these uncultured bacteria.</li>
+        <li><strong>First Bench Test:</strong> Test hairpin reporters inside ordinary laboratory bacteria ($2,200) before measuring full-length transcripts ($5,800) and targeted protein fragments ($10,500), cutting validation spending by 87.0%.</li>
+      </ul>
+    </div>
+
+    <h2>1. Evidence Score &amp; Reality-Capped Verdict</h2>
+    <p>
+      The evidence rubric weights five axes: hypothesis support (weight 8), capped scientific impact (weight 5), and novelty (weight 4).
+      It also scores experimental tractability (weight 2) and artifact difficulty (weight 1).
+      Conjecture #222 earns <strong>83/100 (Fresh)</strong> because genomic, evolutionary, and transcriptomic evidence agree strongly, while direct translation proof remains untested.
+    </p>
+
+    <div class="evometer-grid">
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>HOLD (weight 8)</span><span>32 / 40</span></div>
+        <div class="evo-score">4 / 5</div>
+        <div class="evo-note">16/16 single-copy alleles, purifying selection on split exons, and 59 vs 0 close retained RNA reads; zero SAR11 ribosome profiling exists.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>IMPACT (weight 5)</span><span>20 / 25</span></div>
+        <div class="evo-score">4 / 5</div>
+        <div class="evo-note">Potential non-canonical translational bypassing or excision inside vital genes of abundant ocean plankton.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>NOVELTY (weight 4)</span><span>20 / 20</span></div>
+        <div class="evo-score">5 / 5</div>
+        <div class="evo-note">Novel chromosomal cluster of 30&#x2013;68 base hairpin inserts spanning multiple distinct bacterial clades.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>TRACTABILITY (weight 2)</span><span>6 / 10</span></div>
+        <div class="evo-score">3 / 5</div>
+        <div class="evo-note">Uncultured marine hosts limit direct sampling, yet heterologous dual-reporter testing is fast and cheap.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>TRAP DIFFICULTY (weight 1)</span><span>5 / 5</span></div>
+        <div class="evo-score">5 / 5</div>
+        <div class="evo-note">Separates host reads from co-resident relatives, tests random codon inflation, and checks nuclear intron controls.</div>
+      </div>
+    </div>
+
+    <h2>2. How Common Are Hairpin Inserts Across Marine SAR11 Genomes?</h2>
+    <p>
+      Cultured marine strains tell a clean negative story.
+      Zero of 177 standard reference genomes carry hairpin inserts inside conserved genes.
+      By contrast, scanning 932 newer ocean assemblies deposited in 2025 and 2026 turns up 17 fresh carrier genomes across seven distinct marine projects.
+      Four of those newer genomes interrupt the vital translation initiation factor gene, and another carries two inserts inside a ribosomal protein gene.
+    </p>
+    <p>
+      Rather than landing randomly around the chromosome, the hairpins cluster tightly along a single operon neighborhood.
+      That neighborhood spans a histone deacetylase, translation initiation factor, thioredoxin-like protein, ribosomal protein, and cell-cycle regulator, flanked directly by repair and exonuclease genes.
+      Crucially, a closed circular genome from an isolate called Fontibacterium confirms this is not a fragmented assembly artifact.
+      Its chromosome carries a 48-base thioredoxin hairpin with a 13-base stem and an internal stop codon right inside the active site.
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SAR11 Hairpin-Insert Prevalence and Operon Hotspot">
+<rect width="760" height="430" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="28" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Figure 1. SAR11 Hairpin-Insert Prevalence (1,160 Genomes) &amp; Operon Hotspot</text>
+<text x="24" y="46" font-family="system-ui, sans-serif" font-size="10.8" fill="#475569">Inserts appear exclusively in uncultured marine clades (0% in 177 RefSeq isolates) and cluster inside a core translation operon.</text>
+<rect x="20" y="60" width="350" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="36" y="82" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">A. Genome-Wide Insert Prevalence</text>
+<text x="36" y="97" font-family="system-ui, sans-serif" font-size="9.3" fill="#64748b">17 newer carriers span 7 marine BioProjects (4 new infA alleles).</text>
+<text x="36" y="121" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#1e293b">Cultured RefSeq (n=177)</text>
+<rect x="36" y="128" width="190" height="22" rx="4" fill="#e2e8f0"/>
+<rect x="36" y="128" width="4.0" height="22" rx="4" fill="#64748b"/>
+<text x="48.0" y="143" font-family="monospace" font-size="9.8" font-weight="700" fill="#0f172a">0/177 (0.0%)</text><text x="36" y="175" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#1e293b">2025–2026 Pelagibacterales (n=932)</text>
+<rect x="36" y="182" width="190" height="22" rx="4" fill="#e2e8f0"/>
+<rect x="36" y="182" width="4.0" height="22" rx="4" fill="#0369a1"/>
+<text x="48.0" y="197" font-family="monospace" font-size="9.8" font-weight="700" fill="#0f172a">17/932 (1.8%)</text><text x="36" y="229" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#1e293b">Candidate Carrier Panel (n=50)</text>
+<rect x="36" y="236" width="190" height="22" rx="4" fill="#e2e8f0"/>
+<rect x="36" y="236" width="174.8" height="22" rx="4" fill="#0f766e"/>
+<text x="46.0" y="251" font-family="monospace" font-size="9.8" font-weight="700" fill="#ffffff">46/50 (92.0%)</text><rect x="36" y="302" width="318" height="94" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+<text x="48" y="320" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#0f766e">Single-Copy &amp; Complete-Genome Reality</text>
+<text x="48" y="337" font-family="system-ui, sans-serif" font-size="9.3" fill="#1e293b">&#x2022; 16 / 16 infA carriers lack an intact backup copy (0/16).</text>
+<text x="48" y="353" font-family="system-ui, sans-serif" font-size="9.3" fill="#1e293b">&#x2022; GE-M12 complete genome carries 48-nt trx hairpin + TAG stop.</text>
+<text x="48" y="369" font-family="system-ui, sans-serif" font-size="9.3" fill="#1e293b">&#x2022; All 6 54-nt (3k) infA inserts still encode 1&#x2013;2 in-frame stops.</text>
+<text x="48" y="385" font-family="system-ui, sans-serif" font-size="9.3" fill="#1e293b">&#x2022; GCA_902556825 infA carries two inserts (47 nt &amp; 53 nt).</text>
+<rect x="386" y="60" width="354" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="404" y="82" font-family="system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e293b">B. HTCC1062 Operon Map (#454&#x2013;#495)</text>
+<text x="404" y="96" font-family="system-ui, sans-serif" font-size="9" fill="#64748b">Clustered inserts near RmuC (#476) &amp; exonuclease (#478); 5&#x2032;-3&#x2032; order</text>
+<text x="404" y="117.0" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#454 HDAC</text>
+<rect x="498" y="106.0" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="106.0" width="107.7" height="14" rx="3" fill="#0f766e"/>
+<text x="646" y="117.0" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#0f172a">10 inserts</text><text x="404" y="141.5" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#469 hisD</text>
+<rect x="498" y="130.5" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="130.5" width="2.0" height="14" rx="3" fill="#94a3b8"/>
+<text x="646" y="141.5" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#94a3b8">0 inserts</text><text x="404" y="166.0" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#470 infA</text>
+<rect x="498" y="155.0" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="155.0" width="140.0" height="14" rx="3" fill="#0369a1"/>
+<text x="646" y="166.0" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#0f172a">13 inserts</text><text x="404" y="190.5" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#472 hisS</text>
+<rect x="498" y="179.5" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="179.5" width="2.0" height="14" rx="3" fill="#94a3b8"/>
+<text x="646" y="190.5" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#94a3b8">0 inserts</text><text x="404" y="215.0" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#476 RmuC</text>
+<rect x="498" y="204.0" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="204.0" width="2.0" height="14" rx="3" fill="#d97706"/>
+<text x="646" y="215.0" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#d97706">Flanking nuclease</text><text x="404" y="239.5" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#477 RS02440</text>
+<rect x="498" y="228.5" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="228.5" width="21.5" height="14" rx="3" fill="#0f766e"/>
+<text x="646" y="239.5" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#0f172a">2 inserts</text><text x="404" y="264.0" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#478 Exonuc.</text>
+<rect x="498" y="253.0" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="253.0" width="43.1" height="14" rx="3" fill="#d97706"/>
+<text x="646" y="264.0" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#0f172a">Flanking nuclease</text><text x="404" y="288.5" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#479 trx-like</text>
+<rect x="498" y="277.5" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="277.5" width="96.9" height="14" rx="3" fill="#0369a1"/>
+<text x="646" y="288.5" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#0f172a">9 inserts</text><text x="404" y="313.0" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#480 folC</text>
+<rect x="498" y="302.0" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="302.0" width="2.0" height="14" rx="3" fill="#94a3b8"/>
+<text x="646" y="313.0" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#94a3b8">0 inserts</text><text x="404" y="337.5" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#487 rpsA</text>
+<rect x="498" y="326.5" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="326.5" width="64.6" height="14" rx="3" fill="#b45309"/>
+<text x="646" y="337.5" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#0f172a">6 inserts</text><text x="404" y="362.0" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#490 RS02505</text>
+<rect x="498" y="351.0" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="351.0" width="10.8" height="14" rx="3" fill="#0f766e"/>
+<text x="646" y="362.0" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#0f172a">1 insert</text><text x="404" y="386.5" font-family="monospace" font-size="9.2" font-weight="600" fill="#1e293b">#495 GcrA</text>
+<rect x="498" y="375.5" width="140" height="14" rx="3" fill="#f1f5f9"/>
+<rect x="498" y="375.5" width="140.0" height="14" rx="3" fill="#0f766e"/>
+<text x="646" y="386.5" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#0f172a">13 inserts</text>
+</svg>
+      <figcaption class="figure-caption">
+        <strong>Figure 1 | Prevalence across 1,160 Pelagibacterales genomes and operon clustering.</strong> Cultured RefSeq isolates show 0/177 carriers, whereas 17/932 (1.82%) newer 2025&#x2013;2026 uncultured marine assemblies and 46/50 strict-panel assemblies (50/50 including cluster genes) carry hairpin inserts concentrated between HTCC1062 loci <code>SAR11_RS02315</code> and <code>SAR11_RS02530</code> near <code>RmuC</code> and <code>SAR11_RS02445</code>. In <code>GCA_978020475.1</code> (GE-M12), a 48-nt hairpin with a 13-bp stem and in-frame <code>TAG</code> stop interrupts codon 28 of <code>SAR11_RS02450</code>.
+      </figcaption>
+    </figure>
+
+    <h2>3. Single-Copy Essential Genes and Scattered Evolutionary Inheritance</h2>
+    <p>
+      One simple escape route would be gene duplication.
+      If an interrupted bacterium kept an intact backup copy elsewhere on its chromosome, the split copy could simply decay.
+      Testing every carrier of an interrupted translation initiation factor refutes that explanation.
+      All 16 carrier genomes encode zero intact backup copies anywhere in their assemblies, while three housekeeping control genes are recovered at 75% overall efficiency.
+      Even in an assembly carrying two separate hairpins inside that same initiation gene, both inserts carry in-frame stop signals.
+      All six exact-multiple 54-base inserts in that gene also contain one or two internal stop codons.
+    </p>
+    <p>
+      Core-genome phylogenetic reconstruction across 100 taxa shows that hairpin carriers do not form one isolated branch.
+      Instead, carrier lineages scatter polyphyletically across seven distinct clades, linked by 35 reticulate gene-transfer events.
+      Recombination scans detect strong topological breakpoints across the adjacent histidine-biosynthesis junction and inside the larger ribosomal protein gene, while single-exon regions behave as single partitions.
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polyphyletic Inheritance, Recombination and Split-Exon Constraint">
+<rect width="760" height="440" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="28" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Figure 2. Polyphyletic Inheritance, Recombination &amp; Split-Exon Constraint</text>
+<text x="24" y="46" font-family="system-ui, sans-serif" font-size="10.8" fill="#475569">BUSHWHACKER and GARD reveal polyphyletic reticulate transfer across clades while split 5&#x2032;/3&#x2032; exons retain purifying selection.</text>
+<rect x="20" y="60" width="350" height="360" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="36" y="82" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">A. Core-Gene Tree Compression &amp; Polyphyly</text>
+<text x="36" y="97" font-family="system-ui, sans-serif" font-size="9.2" fill="#64748b">100 taxa, 4,564 codons (BUSHWHACKER MDL + 35 reticulate shunts)</text>
+<text x="36" y="122" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Star-tree baseline: 154,813 nats (100%)</text>
+<rect x="36" y="128" width="316" height="18" rx="4" fill="#cbd5e1"/>
+<text x="36" y="168" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#0f766e">Resolved network: 64,692 nats (41.8% of star)</text>
+<rect x="36" y="174" width="316" height="18" rx="4" fill="#e2e8f0"/>
+<rect x="36" y="174" width="132.1" height="18" rx="4" fill="#0f766e"/>
+<text x="36" y="216" font-family="system-ui, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Polyphyletic Clade Scatter Across 100 Taxa</text><rect x="36.0" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="39.2" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="42.3" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="45.5" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="48.6" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="51.8" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="55.0" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="58.1" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="61.3" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="64.4" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="67.6" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="70.8" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="73.9" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="77.1" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="80.2" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="83.4" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="86.6" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="89.7" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="92.9" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="96.0" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="99.2" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="102.4" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="105.5" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="108.7" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="111.8" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="115.0" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="118.2" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="121.3" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="124.5" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="127.6" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="130.8" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="134.0" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="137.1" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="140.3" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="143.4" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="146.6" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="149.8" y="228" width="2.8" height="28" fill="#b91c1c"/><rect x="152.9" y="228" width="2.8" height="28" fill="#b91c1c"/><rect x="156.1" y="228" width="2.8" height="28" fill="#b91c1c"/><rect x="159.2" y="228" width="2.8" height="28" fill="#b91c1c"/><rect x="162.4" y="228" width="2.8" height="28" fill="#b91c1c"/><rect x="165.6" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="168.7" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="171.9" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="175.0" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="178.2" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="181.4" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="184.5" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="187.7" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="190.8" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="194.0" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="197.2" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="200.3" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="203.5" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="206.6" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="209.8" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="213.0" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="216.1" y="228" width="2.8" height="28" fill="#b91c1c"/><rect x="219.3" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="222.4" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="225.6" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="228.8" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="231.9" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="235.1" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="238.2" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="241.4" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="244.6" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="247.7" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="250.9" y="228" width="2.8" height="28" fill="#b91c1c"/><rect x="254.0" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="257.2" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="260.4" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="263.5" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="266.7" y="228" width="2.8" height="28" fill="#b91c1c"/><rect x="269.8" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="273.0" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="276.2" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="279.3" y="228" width="2.8" height="28" fill="#b91c1c"/><rect x="282.5" y="228" width="2.8" height="28" fill="#b91c1c"/><rect x="285.6" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="288.8" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="292.0" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="295.1" y="228" width="2.8" height="28" fill="#b91c1c"/><rect x="298.3" y="232" width="2.8" height="24" fill="#0369a1"/><rect x="301.4" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="304.6" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="307.8" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="310.9" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="314.1" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="317.2" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="320.4" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="323.6" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="326.7" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="329.9" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="333.0" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="336.2" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="339.4" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="342.5" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="345.7" y="242" width="2.4" height="14" fill="#cbd5e1"/><rect x="348.8" y="242" width="2.4" height="14" fill="#cbd5e1"/>
+<rect x="36" y="268" width="10" height="10" fill="#b91c1c"/><text x="50" y="277" font-family="system-ui, sans-serif" font-size="9" fill="#334155">infA insert carrier (7 clumps)</text>
+<rect x="195" y="268" width="10" height="10" fill="#0369a1"/><text x="209" y="277" font-family="system-ui, sans-serif" font-size="9" fill="#334155">Other insert carrier</text>
+<rect x="36" y="294" width="316" height="108" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="48" y="313" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#1e40af">Recombination &amp; Horizontal Transfer Signal</text>
+<text x="48" y="330" font-family="system-ui, sans-serif" font-size="9.2" fill="#1e293b">&#x2022; 35 certified network shunts across 100 core-gene taxa.</text>
+<text x="48" y="346" font-family="system-ui, sans-serif" font-size="9.2" fill="#1e293b">&#x2022; Carriers scatter into 7 clades rather than 1 clade.</text>
+<text x="48" y="362" font-family="system-ui, sans-serif" font-size="9.2" fill="#1e293b">&#x2022; GARD hisD+infA split at 1,307 nt (&#x0394;AICc = 1,113.2).</text>
+<text x="48" y="378" font-family="system-ui, sans-serif" font-size="9.2" fill="#1e293b">&#x2022; GARD rpsA splits at 294 &amp; 1,551 nt (&#x0394;AICc = 2,218.0).</text>
+<text x="48" y="394" font-family="system-ui, sans-serif" font-size="9.2" fill="#1e293b">&#x2022; Single-exon infA and trx alignments stay 1-partition.</text>
+<rect x="386" y="60" width="354" height="360" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="404" y="82" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">B. Upstream vs Downstream Exon Selection (RELAX k)</text>
+<text x="404" y="97" font-family="system-ui, sans-serif" font-size="9.1" fill="#64748b">Dashed line: neutral k = 1.00; split exons retain constraint</text><line x1="599.8" y1="115" x2="599.8" y2="338" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/><text x="599.8" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#dc2626">k = 1.0</text><text x="404" y="136" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">infA full (71 cod.)</text>
+<line x1="512.0" y1="132" x2="670.0" y2="132" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="599.8" y1="132" x2="613.5" y2="132" stroke="#0369a1" stroke-width="5"/>
+<circle cx="613.5" cy="132" r="5" fill="#0369a1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="621.5" y="135" text-anchor="start" font-family="monospace" font-size="9" font-weight="700" fill="#0f172a">1.16 (p=0.40)</text><text x="404" y="171" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">infA 5' exon (up)</text>
+<line x1="512.0" y1="167" x2="670.0" y2="167" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="599.8" y1="167" x2="637.4" y2="167" stroke="#0284c7" stroke-width="5"/>
+<circle cx="637.4" cy="167" r="5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+<text x="645.4" y="170" text-anchor="start" font-family="monospace" font-size="9" font-weight="700" fill="#0f172a">1.43 (p=0.21)</text><text x="404" y="206" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">infA 3' exon (dn)</text>
+<line x1="512.0" y1="202" x2="670.0" y2="202" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="599.8" y1="202" x2="603.6" y2="202" stroke="#0ea5e9" stroke-width="5"/>
+<circle cx="603.6" cy="202" r="5" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.5"/>
+<text x="611.6" y="205" text-anchor="start" font-family="monospace" font-size="9" font-weight="700" fill="#0f172a">1.04 (p=0.79)</text><text x="404" y="241" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">trx full (105 cod.)</text>
+<line x1="512.0" y1="237" x2="670.0" y2="237" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="599.8" y1="237" x2="576.6" y2="237" stroke="#0f766e" stroke-width="5"/>
+<circle cx="576.6" cy="237" r="5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="568.6" y="240" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#0f172a">0.74 (p=0.03)</text><text x="404" y="276" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">trx 5' exon (up)</text>
+<line x1="512.0" y1="272" x2="670.0" y2="272" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="599.8" y1="272" x2="584.9" y2="272" stroke="#14b8a6" stroke-width="5"/>
+<circle cx="584.9" cy="272" r="5" fill="#14b8a6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="576.9" y="275" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#0f172a">0.83 (p=0.64)</text><text x="404" y="311" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">trx 3' exon (dn)</text>
+<line x1="512.0" y1="307" x2="670.0" y2="307" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="599.8" y1="307" x2="576.9" y2="307" stroke="#2dd4bf" stroke-width="5"/>
+<circle cx="576.9" cy="307" r="5" fill="#2dd4bf" stroke="#ffffff" stroke-width="1.5"/>
+<text x="568.9" y="310" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#0f172a">0.74 (p=0.27)</text><rect x="404" y="366" width="318" height="40" rx="5" fill="#f0fdf4" stroke="#bbf7d0"/>
+<text x="416" y="382" font-family="system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#166534">Key Finding: Downstream Exon Remains Translated</text>
+<text x="415" y="397" font-family="system-ui, sans-serif" font-size="8.7" fill="#1e293b">infA 3&#x2032; exon: k=1.04 (p=0.79), 25 purifying sites, 0 pseudogenes.</text>
+</svg>
+      <figcaption class="figure-caption">
+        <strong>Figure 2 | BUSHWHACKER core-gene compression, GARD recombination, and split-exon RELAX profiles.</strong> Left: Across 100 taxa (4,564 core codons), BUSHWHACKER compresses MDL from 154,813.4 to 64,692.4 nats (41.79% of star) with 35 reticulate shunts; carriers scatter across 7 clades. GARD detects breakpoints at nucleotide 1,307 of <code>hisD+infA</code> (&Delta;AICc = 1,113.21) and nucleotides 294 and 1,551 of <code>SAR11_RS02490</code> (&Delta;AICc = 2,217.99), whereas <code>infA_24</code> and <code>SAR11_RS02450_24</code> remain 1-partition. Right: Splitting <code>infA</code> into 5&#x2032; (k = 1.43, p = 0.21) and 3&#x2032; (k = 1.04, p = 0.79) exons confirms ongoing constraint on both halves.
+      </figcaption>
+    </figure>
+
+    <h2>4. Essential Translation Factors Stay Under Constraint Despite Internal Stops</h2>
+    <p>
+      If ribosomes abandoned these interrupted genes after insertion, harmful amino acid changes and premature stops would accumulate downstream.
+      Codon-level evolutionary models reject pseudogene decay across all five tested genes.
+      Across 114 initiation factor alleles, 69 of 71 codons evolve under pervasive purifying selection with zero diversifying sites.
+      Branch-level tests find zero pseudogene branches anywhere in the five-gene set.
+      Even when split at the insert boundary, the downstream half of the initiation factor retains 25 strongly conserved codons and zero relaxation.
+    </p>
+    <p>
+      Not every gene responds identically, however.
+      The ribosomal S1 protein relaxes markedly toward weaker purifying pressure and gains 20 diversifying sites, and the thioredoxin-like gene relaxes mildly while keeping 76 of 105 sites conserved.
+      By contrast, both the translation initiation factor and the histone deacetylase show no relaxation signal at all.
+      Essential translation machinery clearly remains under functional constraint despite internal stop codons.
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Codon-Level Selection Across Five Interrupted SAR11 Genes">
+<rect width="760" height="430" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="28" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Figure 3. Codon-Level Selection Across Five Interrupted SAR11 Genes</text>
+<text x="24" y="46" font-family="system-ui, sans-serif" font-size="10.8" fill="#475569">HyPhy 3 FEL, RELAX, and WALRUS show pervasive purifying selection and zero verified pseudogene branches.</text>
+<rect x="20" y="60" width="350" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="36" y="82" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">A. Site-Level Selection Composition (FEL)</text>
+<text x="36" y="97" font-family="system-ui, sans-serif" font-size="9.2" fill="#64748b">Share of codons under purifying, neutral, or diversifying selection</text><text x="36" y="117" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">infA (71 cod.): 69/71 purifying (97.2%)</text>
+<rect x="36" y="122" width="281.8" height="20" fill="#0f766e"/>
+<rect x="317.8" y="122" width="8.2" height="20" fill="#cbd5e1"/>
+<rect x="326.0" y="122" width="0.0" height="20" fill="#dc2626"/><text x="36" y="169" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">HDAC RS02315 (309): 248/309 purifying (80.3%)</text>
+<rect x="36" y="174" width="232.8" height="20" fill="#0f766e"/>
+<rect x="268.8" y="174" width="57.2" height="20" fill="#cbd5e1"/>
+<rect x="326.0" y="174" width="0.0" height="20" fill="#dc2626"/><text x="36" y="221" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">GcrA RS02530 (166): 141/166 purifying (84.9%)</text>
+<rect x="36" y="226" width="246.3" height="20" fill="#0f766e"/>
+<rect x="282.3" y="226" width="41.9" height="20" fill="#cbd5e1"/>
+<rect x="324.3" y="226" width="1.7" height="20" fill="#dc2626"/><text x="36" y="273" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">trx-like RS02450 (105): 76/105 purifying (72.4%)</text>
+<rect x="36" y="278" width="209.9" height="20" fill="#0f766e"/>
+<rect x="245.9" y="278" width="80.1" height="20" fill="#cbd5e1"/>
+<rect x="326.0" y="278" width="0.0" height="20" fill="#dc2626"/><text x="36" y="325" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e293b">rpsA RS02490 (576): 393/576 purifying (68.2%)</text>
+<rect x="36" y="330" width="197.9" height="20" fill="#0f766e"/>
+<rect x="233.9" y="330" width="82.1" height="20" fill="#cbd5e1"/>
+<rect x="315.9" y="330" width="10.1" height="20" fill="#dc2626"/><rect x="36" y="382" width="10" height="10" fill="#0f766e"/><text x="50" y="391" font-family="system-ui, sans-serif" font-size="9" fill="#334155">Purifying</text>
+<rect x="120" y="382" width="10" height="10" fill="#cbd5e1"/><text x="134" y="391" font-family="system-ui, sans-serif" font-size="9" fill="#334155">Neutral</text>
+<rect x="195" y="382" width="10" height="10" fill="#dc2626"/><text x="209" y="391" font-family="system-ui, sans-serif" font-size="9" fill="#334155">Diversifying (20 in rpsA)</text>
+<rect x="386" y="60" width="354" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="404" y="82" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">B. RELAX Intensity &amp; WALRUS Pseudogene Audit</text>
+<text x="404" y="97" font-family="system-ui, sans-serif" font-size="9.2" fill="#64748b">Only rpsA shows strong relaxation (k=0.58); 0/5 genes show pseudogenes</text><line x1="615.7" y1="112" x2="615.7" y2="335" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/><text x="615.7" y="349" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#dc2626">k = 1.00</text><text x="404" y="134" font-family="system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">infA</text>
+<text x="404" y="146" font-family="monospace" font-size="8.4" fill="#64748b">WALRUS pseudo: 0 br</text>
+<line x1="510.0" y1="136" x2="658.0" y2="136" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="615.7" y1="136" x2="632.3" y2="136" stroke="#0369a1" stroke-width="5"/>
+<circle cx="632.3" cy="136" r="5" fill="#0369a1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="639.3" y="139" text-anchor="start" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">1.157 (p=0.402)</text><text x="404" y="176" font-family="system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">HDAC RS02315</text>
+<text x="404" y="188" font-family="monospace" font-size="8.4" fill="#64748b">WALRUS pseudo: 0 br</text>
+<line x1="510.0" y1="178" x2="658.0" y2="178" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="615.7" y1="178" x2="615.7" y2="178" stroke="#0369a1" stroke-width="5"/>
+<circle cx="615.7" cy="178" r="5" fill="#0369a1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="622.7" y="181" text-anchor="start" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">1.000 (p=1.000)</text><text x="404" y="218" font-family="system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">GcrA RS02530</text>
+<text x="404" y="230" font-family="monospace" font-size="8.4" fill="#64748b">WALRUS pseudo: 0 br</text>
+<line x1="510.0" y1="220" x2="658.0" y2="220" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="615.7" y1="220" x2="604.0" y2="220" stroke="#0369a1" stroke-width="5"/>
+<circle cx="604.0" cy="220" r="5" fill="#0369a1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="597.0" y="223" text-anchor="end" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">0.889 (p=0.061)</text><text x="404" y="260" font-family="system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">trx-like RS02450</text>
+<text x="404" y="272" font-family="monospace" font-size="8.4" fill="#64748b">WALRUS pseudo: 0 br</text>
+<line x1="510.0" y1="262" x2="658.0" y2="262" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="615.7" y1="262" x2="587.8" y2="262" stroke="#d97706" stroke-width="5"/>
+<circle cx="587.8" cy="262" r="5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="580.8" y="265" text-anchor="end" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">0.735 (p=0.026)</text><text x="404" y="302" font-family="system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">rpsA RS02490</text>
+<text x="404" y="314" font-family="monospace" font-size="8.4" fill="#64748b">WALRUS pseudo: 0 br</text>
+<line x1="510.0" y1="304" x2="658.0" y2="304" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="615.7" y1="304" x2="571.6" y2="304" stroke="#b91c1c" stroke-width="5"/>
+<circle cx="571.6" cy="304" r="5" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="622.7" y="307" text-anchor="start" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">0.583 (p=7.87e-96)</text><rect x="404" y="362" width="318" height="38" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="415" y="378" font-family="system-ui, sans-serif" font-size="9.1" font-weight="700" fill="#92400e">Contrasting Gene Regimes</text>
+<text x="415" y="392" font-family="system-ui, sans-serif" font-size="8.8" fill="#1e293b">infA &amp; HDAC remain tightly constrained; rpsA relaxes (p=7.87e-96).</text>
+</svg>
+      <figcaption class="figure-caption">
+        <strong>Figure 3 | Five-gene HyPhy 3 FEL, RELAX, and WALRUS selection audit.</strong> FEL finds pervasive purifying selection in <code>infA</code> (69/71, 97.2%), <code>SAR11_RS02315</code> (248/309, 80.3%), <code>SAR11_RS02530</code> (141/166, 84.9%), <code>SAR11_RS02450</code> (76/105, 72.4%), and <code>SAR11_RS02490</code> (393/576, 68.2%). WALRUS reports 0 verified pseudogene branches in all five genes; RELAX finds strong relaxation only in <code>SAR11_RS02490</code> (k = 0.5826, p = 7.87e-96) and mild relaxation in <code>SAR11_RS02450</code> (k = 0.7355, p = 0.026).
+      </figcaption>
+    </figure>
+
+    <h2>5. Raw Ocean Transcripts Retain Hairpin Inserts on the Coding Strand</h2>
+    <p>
+      Transcript splicing offers a classic alternative to translational bypassing: perhaps cells simply snip out the hairpin before translation.
+      Screening 180 ocean metagenomic and metatranscriptomic assemblies initially turns up both insert-bearing and insert-free sequences.
+      Streamed raw sequencing reads expose why both forms appear.
+      Across 560.3 million raw ocean read mates, insert-free sequences overwhelmingly belong to co-resident ocean relatives rather than the carrier species.
+      Nearly 91% of insert-free transcript reads carry six or more mismatches across the 60 flanking bases, whereas over half of insert-bearing reads match within zero to two mismatches.
+    </p>
+    <p>
+      Applying a strict matching rule requiring at least 30 bases on both flanks with at most one mismatch per side resolves the ambiguity completely.
+      Ocean transcriptomes yield 59 retained reads and zero insert-free reads.
+      Stranded orientation confirms those reads come from genuine sense-strand transcripts at 98.9% to 100% purity, compared with balanced strand ratios in genomic controls.
+      Nuclear intron controls in marine algae also behave properly: algal transcripts are 80% spliced in ocean transcript runs and 97.2% unspliced in genomic runs.
+      Zero public ribosome-profiling runs exist for any member of this ocean clade, leaving ribosome occupancy directly at the hairpin unmeasured.
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 760 445" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raw Ocean Transcript Evidence, Controls and Focaloop Archive">
+<rect width="760" height="445" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="28" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Figure 4. Raw Ocean Transcript Evidence, Controls &amp; Focaloop Archive</text>
+<text x="24" y="46" font-family="system-ui, sans-serif" font-size="10.8" fill="#475569">Authentic SAR11 carriers express sense-strand retained mRNA while insert-free hits trace to co-resident relatives.</text>
+<rect x="20" y="60" width="350" height="366" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="36" y="82" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">A. Raw Ocean RNA 60-nt Flank Divergence</text>
+<text x="36" y="97" font-family="system-ui, sans-serif" font-size="9.1" fill="#64748b">560.3M read mates: RET (n=92) matches host; FREE (n=427) hits relatives</text>
+<line x1="50" y1="125" x2="50" y2="255" stroke="#64748b"/>
+<line x1="50" y1="255" x2="354" y2="255" stroke="#64748b"/>
+<text x="45" y="130" text-anchor="end" font-family="monospace" font-size="8.5" fill="#64748b">25%</text>
+<text x="45" y="192" text-anchor="end" font-family="monospace" font-size="8.5" fill="#64748b">12%</text>
+<text x="45" y="255" text-anchor="end" font-family="monospace" font-size="8.5" fill="#64748b">0%</text>
+<rect x="52" y="114" width="72" height="141" fill="#f0fdfa" opacity="0.8"/>
+<text x="88" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#0f766e">&#x2264;2 mm close</text>
+<rect x="194" y="114" width="160" height="141" fill="#fef2f2" opacity="0.55"/>
+<text x="274" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#b91c1c">&#x2265;6 mm diverged relatives</text>
+<rect x="56.0" y="168.0" width="9.5" height="87.0" fill="#0f766e"/>
+<rect x="66.0" y="255.0" width="9.5" height="0.0" fill="#dc2626" opacity="0.82"/>
+<text x="65.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">0</text><rect x="79.0" y="151.7" width="9.5" height="103.3" fill="#0f766e"/>
+<rect x="89.0" y="255.0" width="9.5" height="0.0" fill="#dc2626" opacity="0.82"/>
+<text x="88.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">1</text><rect x="102.0" y="162.6" width="9.5" height="92.4" fill="#0f766e"/>
+<rect x="112.0" y="250.3" width="9.5" height="4.7" fill="#dc2626" opacity="0.82"/>
+<text x="111.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">2</text><rect x="125.0" y="168.0" width="9.5" height="87.0" fill="#0f766e"/>
+<rect x="135.0" y="252.7" width="9.5" height="2.3" fill="#dc2626" opacity="0.82"/>
+<text x="134.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">3</text><rect x="148.0" y="217.0" width="9.5" height="38.0" fill="#0f766e"/>
+<rect x="158.0" y="244.5" width="9.5" height="10.5" fill="#dc2626" opacity="0.82"/>
+<text x="157.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">4</text><rect x="171.0" y="211.5" width="9.5" height="43.5" fill="#0f766e"/>
+<rect x="181.0" y="226.9" width="9.5" height="28.1" fill="#dc2626" opacity="0.82"/>
+<text x="180.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">5</text><rect x="194.0" y="255.0" width="9.5" height="0.0" fill="#0f766e"/>
+<rect x="204.0" y="225.7" width="9.5" height="29.3" fill="#dc2626" opacity="0.82"/>
+<text x="203.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">6</text><rect x="217.0" y="233.3" width="9.5" height="21.7" fill="#0f766e"/>
+<rect x="227.0" y="211.7" width="9.5" height="43.3" fill="#dc2626" opacity="0.82"/>
+<text x="226.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">7</text><rect x="240.0" y="255.0" width="9.5" height="0.0" fill="#0f766e"/>
+<rect x="250.0" y="163.7" width="9.5" height="91.3" fill="#dc2626" opacity="0.82"/>
+<text x="249.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">8</text><rect x="263.0" y="238.7" width="9.5" height="16.3" fill="#0f766e"/>
+<rect x="273.0" y="162.5" width="9.5" height="92.5" fill="#dc2626" opacity="0.82"/>
+<text x="272.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">9</text><rect x="286.0" y="244.1" width="9.5" height="10.9" fill="#0f766e"/>
+<rect x="296.0" y="146.1" width="9.5" height="108.9" fill="#dc2626" opacity="0.82"/>
+<text x="295.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">10</text><rect x="309.0" y="255.0" width="9.5" height="0.0" fill="#0f766e"/>
+<rect x="319.0" y="200.0" width="9.5" height="55.0" fill="#dc2626" opacity="0.82"/>
+<text x="318.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">11</text><rect x="332.0" y="255.0" width="9.5" height="0.0" fill="#0f766e"/>
+<rect x="342.0" y="221.0" width="9.5" height="34.0" fill="#dc2626" opacity="0.82"/>
+<text x="341.5" y="268" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">12</text>
+<text x="202" y="283" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="600" fill="#334155">Mismatches across 60-nt flanking alignment</text>
+<rect x="52" y="294" width="10" height="10" fill="#0f766e"/><text x="66" y="303" font-family="system-ui, sans-serif" font-size="8.9" fill="#1e293b">Retained RNA (56.5% &#x2264;2 mm)</text>
+<rect x="202" y="294" width="10" height="10" fill="#dc2626"/><text x="216" y="303" font-family="system-ui, sans-serif" font-size="8.9" fill="#1e293b">Insert-free RNA (90.9% &#x2265;6 mm)</text>
+<rect x="36" y="318" width="318" height="94" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="48" y="336" font-family="system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#1e40af">Strict Junction Rule (&#x2265;30 nt flanks, &#x2264;1 mm/flank)</text>
+<text x="48" y="353" font-family="system-ui, sans-serif" font-size="9.2" fill="#1e293b">&#x2022; Ocean RNA: 59 retained vs 0 insert-free reads (100% retained).</text>
+<text x="48" y="369" font-family="system-ui, sans-serif" font-size="9.2" fill="#1e293b">&#x2022; Ocean DNA: 2 retained vs 0 insert-free reads.</text>
+<text x="48" y="385" font-family="system-ui, sans-serif" font-size="9.2" fill="#1e293b">&#x2022; Logan RNA_Meta 31-mers: 639 retained vs 31 free (95.4%).</text>
+<text x="48" y="401" font-family="system-ui, sans-serif" font-size="9.2" fill="#1e293b">&#x2022; Sourced without legacy mappers via SQUINT &amp; Focaloop.</text>
+<rect x="386" y="60" width="354" height="366" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="404" y="82" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">B. Strand Polarity, Splicing Controls &amp; Focaloop</text>
+<text x="404" y="97" font-family="system-ui, sans-serif" font-size="9.1" fill="#64748b">Sense dUTP polarity &amp; Micromonas intron splicing controls</text><text x="404" y="129" font-family="system-ui, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">SRP562826 RNA (4 runs)</text>
+<rect x="404" y="134" width="200" height="12" rx="3" fill="#e2e8f0"/>
+<rect x="404" y="134" width="197.9" height="12" rx="3" fill="#0f766e"/>
+<text x="612" y="144" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">185/187 sense (98.9%)</text><text x="404" y="167" font-family="system-ui, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">SRP607848 RNA (SRR34936221)</text>
+<rect x="404" y="172" width="200" height="12" rx="3" fill="#e2e8f0"/>
+<rect x="404" y="172" width="200.0" height="12" rx="3" fill="#0369a1"/>
+<text x="612" y="182" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">15/15 sense (100%)</text><text x="404" y="205" font-family="system-ui, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">SRP541958 DNA control</text>
+<rect x="404" y="210" width="200" height="12" rx="3" fill="#e2e8f0"/>
+<rect x="404" y="210" width="114.3" height="12" rx="3" fill="#64748b"/>
+<text x="612" y="220" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">12/21 mixed (57.1%)</text><text x="404" y="243" font-family="system-ui, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">Micromonas RNA (SRP607848)</text>
+<rect x="404" y="248" width="200" height="12" rx="3" fill="#e2e8f0"/>
+<rect x="404" y="248" width="160.0" height="12" rx="3" fill="#0d9488"/>
+<text x="612" y="258" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">36/45 spliced (80.0%)</text><text x="404" y="281" font-family="system-ui, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">Micromonas DNA (SRP553284)</text>
+<rect x="404" y="286" width="200" height="12" rx="3" fill="#e2e8f0"/>
+<rect x="404" y="286" width="5.6" height="12" rx="3" fill="#b91c1c"/>
+<text x="612" y="296" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">1/36 spliced (97.2% DNA)</text><rect x="404" y="316" width="318" height="96" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+<text x="416" y="335" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#0f766e">Focaloop v0.5.4 Archived Verification (0 New Bytes)</text>
+<text x="416" y="352" font-family="system-ui, sans-serif" font-size="9.1" fill="#1e293b">&#x2022; Archive: c222.focaloop.tar.zst (28.8 KB; 2.90 MB streamed).</text>
+<text x="416" y="368" font-family="system-ui, sans-serif" font-size="9.1" fill="#1e293b">&#x2022; SAR11_RET mean: 6.25 RNA vs 3.17 DNA (log2FC +0.46).</text>
+<text x="416" y="384" font-family="system-ui, sans-serif" font-size="9.1" fill="#1e293b">&#x2022; MICRO_UNS mean: 0.00 RNA vs 4.94 DNA (log2FC -1.65).</text>
+<text x="416" y="400" font-family="system-ui, sans-serif" font-size="9.1" fill="#1e293b">&#x2022; Chained queries q0001&#x2013;q0003 verified at new_bytes = 0.</text>
+</svg>
+      <figcaption class="figure-caption">
+        <strong>Figure 4 | Raw ocean 60-nt flank divergence, strand polarity, algal splicing controls, and Focaloop archive.</strong> Across 13 streamed S3 runs (560,338,516 read mates), <code>RNA_FREE</code> hits (n = 427) sit 90.9% at &ge;6 mismatches (0.9% &le;2 mm), whereas <code>RNA_RET</code> hits (n = 92) sit 56.5% at &le;2 mm; strict &ge;30-nt flanks (&le;1 mm/flank) yield 59 <code>RET</code> vs 0 <code>FREE</code> RNA reads. Strandedness confirms 185/187 (98.9%) sense on <code>SRP562826</code> and 15/15 (100%) on <code>SRR34936221</code> vs 12/21 (57.1%) on DNA control <code>SRR31156208</code>. <code>Micromonas</code> introns splice 36/45 in <code>SRP607848</code> RNA vs 1/36 in <code>SRP553284</code> DNA. <code>Focaloop v0.5.4</code> archive <code>c222.focaloop.tar.zst</code> (28.8 KB) confirms <code>SAR11_RET</code> log2FC +0.46 and <code>MICRO_UNS</code> log2FC -1.65 at <code>new_bytes = 0</code>.
+      </figcaption>
+    </figure>
+
+    <h2>6. Why Boundary Triplets Match by Chance, and How to Test Bypass on the Bench</h2>
+    <p>
+      Wait before declaring a textbook take-off and landing motif.
+      A classic bypass requires matching codons on either side of the hairpin where the ribosome lifts off and lands.
+      In this dataset, 81.7% of exact junctions and 86.7% of narrow one-codon boundary windows share synonymous codons differing by at most one base.
+      Yet shuffling unrelated marine insert boundaries 2,000 times produces a 69.4% match rate by chance alone.
+      Extreme adenine-thymine richness strongly inflates synonymous codon matches whenever short search windows are allowed, and thioredoxin inserts match only four of nine times.
+      Alternative internal restart signals also fail: only one of 60 inserts pairs a ribosome-binding motif with a nearby downstream start codon.
+    </p>
+    <p>
+      Because culturing wild marine SAR11 strains and launching open-ocean proteomics cruises can easily cost $142,000, a staged bench plan is far smarter.
+      A three-gate triage reduces upfront spending by 87.0% to $18,500 by testing a synthetic dual reporter in standard laboratory bacteria first, verifying full-length ocean messenger transcripts second, and measuring junction peptides by targeted mass spectrometry last.
+    </p>
+
+    <figure class="figure-container">
+      <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triplet-Match Baseline Trap and Three-Gate Pre-Bench Budget">
+<rect width="760" height="430" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="28" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Figure 5. Triplet-Match Baseline Trap &amp; Three-Gate Pre-Bench Budget</text>
+<text x="24" y="46" font-family="system-ui, sans-serif" font-size="10.8" fill="#475569">Accounting for AT-rich codon inflation and zero public ribosome profiling targets three inexpensive validation gates.</text>
+<rect x="20" y="60" width="350" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="36" y="82" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">A. Triplet Permutation Trap &amp; Re-initiation</text>
+<text x="36" y="97" font-family="system-ui, sans-serif" font-size="9.1" fill="#64748b">Synonymous 2-of-3 nt matches are inflated by AT-rich SAR11 codon bias</text><text x="36" y="116" font-family="system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">Exact junction (0-offset)</text>
+<rect x="36" y="120" width="200" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="36" y="120" width="163.4" height="18" rx="4" fill="#0369a1"/>
+<text x="244" y="133" font-family="monospace" font-size="9.0" font-weight="700" fill="#0f172a">81.7% (49/60)</text><text x="36" y="160" font-family="system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">+/-1 codon window (observed)</text>
+<rect x="36" y="164" width="200" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="36" y="164" width="173.4" height="18" rx="4" fill="#0f766e"/>
+<text x="244" y="177" font-family="monospace" font-size="9.0" font-weight="700" fill="#0f172a">86.7% (52/60)</text><text x="36" y="204" font-family="system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">+/-1 codon random AT-rich null</text>
+<rect x="36" y="208" width="200" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="36" y="208" width="138.8" height="18" rx="4" fill="#b91c1c"/>
+<text x="244" y="221" font-family="monospace" font-size="9.0" font-weight="700" fill="#0f172a">69.4% (null)</text><text x="36" y="248" font-family="system-ui, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">+/-3 codon window (observed)</text>
+<rect x="36" y="252" width="200" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="36" y="252" width="200.0" height="18" rx="4" fill="#64748b"/>
+<text x="244" y="265" font-family="monospace" font-size="9.0" font-weight="700" fill="#0f172a">100.0% (60/60)</text><rect x="36" y="302" width="318" height="96" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="48" y="321" font-family="system-ui, sans-serif" font-size="9.6" font-weight="700" fill="#92400e">Two Mechanistic Falsifications at Junctions</text>
+<text x="48" y="338" font-family="system-ui, sans-serif" font-size="9.1" fill="#1e293b">&#x2022; Random boundary pairs match 69.4% under +/-1 codon window.</text>
+<text x="48" y="354" font-family="system-ui, sans-serif" font-size="9.1" fill="#1e293b">&#x2022; Thioredoxin-like inserts match only 4/9 (vs 48/51 other).</text>
+<text x="48" y="370" font-family="system-ui, sans-serif" font-size="9.1" fill="#1e293b">&#x2022; Internal re-initiation fails: 2/60 starts, 1/60 SD+start.</text>
+<text x="48" y="386" font-family="system-ui, sans-serif" font-size="9.1" fill="#1e293b">&#x2022; Zero SAR11 Ribo-seq runs exist in public archives (0 runs).</text>
+<rect x="386" y="60" width="354" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="404" y="82" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">B. 2026 U.S. 3-Gate Pre-Bench Triage Budget</text>
+<text x="404" y="97" font-family="system-ui, sans-serif" font-size="9.1" fill="#64748b">Benchmarked to academic core &amp; CRO marine rates (-87.0% spend)</text>
+<text x="404" y="122" font-family="system-ui, sans-serif" font-size="10.2" font-weight="700" fill="#b91c1c">Naive Full Marine Campaign: $142,000</text>
+<rect x="404" y="128" width="85" height="22" fill="#991b1b"/>
+<rect x="489" y="128" width="121" height="22" fill="#dc2626"/>
+<rect x="610" y="128" width="112" height="22" fill="#ef4444"/>
+<text x="446" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#ffffff">Culture $38k</text>
+<text x="549" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#ffffff">12-Cruise Ribo $54k</text>
+<text x="666" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#ffffff">MS/Cryo $50k</text>
+<text x="404" y="176" font-family="system-ui, sans-serif" font-size="10.2" font-weight="700" fill="#166534">Post-Audit 3-Gate Triage: $18,500 (-87.0%)</text>
+<rect x="404" y="182" width="5" height="22" fill="#0d9488"/>
+<rect x="409" y="182" width="13" height="22" fill="#16a34a"/>
+<rect x="422" y="182" width="23" height="22" fill="#22c55e"/>
+<text x="454" y="197" font-family="monospace" font-size="9" font-weight="700" fill="#166534">$2.2k + $5.8k + $10.5k ($123.5k avoided)</text>
+
+<rect x="404" y="218" width="318" height="54" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="415" y="235" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#1e40af">Gate 1 ($2,200): E. coli Dual-Reporter Bypass</text>
+<text x="415" y="250" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">Wild-type hairpin vs scrambled stem; require &#x2265;5% full-length product.</text>
+<text x="415" y="263" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">Stops spend early if hairpin blocks translation outright.</text>
+
+<rect x="404" y="280" width="318" height="54" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+<text x="415" y="297" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#166534">Gate 2 ($5,800): Targeted cDNA on Banked Water</text>
+<text x="415" y="312" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">Sense RT-ddPCR + cDNA amplicons on SRP562826 water stocks.</text>
+<text x="415" y="325" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">Rules out rare excision prior to targeted proteomics.</text>
+
+<rect x="404" y="342" width="318" height="56" rx="5" fill="#fff7ed" stroke="#fdba74"/>
+<text x="415" y="359" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#9a3412">Gate 3 ($10,500): Heavy-Isotope PRM/MRM Mass Spec</text>
+<text x="415" y="374" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">Quantify N-term, junction, and C-term IF-1 &amp; Trx peptides directly.</text>
+<text x="415" y="387" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">Delivers direct protein proof without $142k open-ocean expedition.</text>
+</svg>
+      <figcaption class="figure-caption">
+        <strong>Figure 5 | Triplet-match permutation baseline trap and 2026 U.S. three-gate pre-bench triage budget.</strong> Left: <code>49/60</code> (81.7%) exact-junction and <code>52/60</code> (86.7%) &plusmn;1-codon boundary matches face a <code>69.4%</code> random unpaired SAR11 permutation baseline (<code>4/9</code> in <code>SAR11_RS02450</code> vs <code>48/51</code> elsewhere); only <code>2/60</code> have downstream starts within 5 codons and <code>1/60</code> has an upstream Shine-Dalgarno motif. Right: Naive full campaign ($142,000) vs 3-gate triage ($18,500; -87.0%).
+      </figcaption>
+    </figure>
+
+    <div class="callout-box callout-amber">
+      <span class="callout-title">Documented Tooling &amp; Empirical Gaps</span>
+      <ul style="margin-bottom: 0;">
+        <li><strong>Zero SAR11 ribosome profiling:</strong> Public sequence archives contain zero ribosome-footprint datasets for any Pelagibacterales bacterium, leaving direct ribosome pausing and bypass kinetics open until Gate 1 and Gate 3.</li>
+        <li><strong>Short-gene recombination floor:</strong> On the full 114-taxon initiation factor alignment, GARD requires at least 457 variable sites and was therefore evaluated on a 24-taxon representative panel plus the concatenated neighboring operon alignment.</li>
+        <li><strong>Batch mismatch in ocean expression contrast:</strong> Three of the nine ocean RNA runs lacked algal reads altogether, creating cohort sparsity that prevents differential expression alone from confirming splicing without direct read-level stratification.</li>
+      </ul>
+    </div>
+
+    <h2>7. Audit Ledger &amp; Representative Genome and Ocean Accessions</h2>
+    <p>
+      Every claim above traces directly to verified genome assemblies, evolutionary alignments, streamed ocean sequencing runs, and the archived query state.
+      Filter by module or search accessions below, and click any column header to sort.
+    </p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Records (16)</button>
+      <button class="filter-btn" data-filter="genome">Genomes</button>
+      <button class="filter-btn" data-filter="hyphy">Evolution &amp; Selection</button>
+      <button class="filter-btn" data-filter="ocean">Ocean Reads &amp; Focaloop</button>
+      <button class="filter-btn" data-filter="triage">Bench Triage</button>
+      <input id="ledgerSearch" class="filter-input" type="search" placeholder="Search accession, gene, or metric...">
+    </div>
+
+    <div class="table-scroll">
+      <table class="blog-table" id="auditLedger">
+        <thead>
+          <tr>
+            <th>Component / Accession</th>
+            <th>Scope</th>
+            <th>Primary Measurement</th>
+            <th>Control / Secondary Check</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-cat="genome">
+            <td><strong>1,160-Genome SAR11 Scan</strong><br><span class="mono">RefSeq + 2025&#x2013;26 + Panel</span></td>
+            <td class="mono">SQUINT v0.2.3 (1,160 genomes)</td>
+            <td class="mono">0/177 RefSeq; 17/932 (1.82%) recent; 46/50 strict</td>
+            <td class="mono">7 BioProjects; 4 new infA; 1 double rpsA</td>
+            <td><span class="badge-pass">Verified</span></td>
+          </tr>
+          <tr data-cat="genome">
+            <td><strong>Complete Isolate GE-M12</strong><br><span class="mono">GCA_978020475.1</span></td>
+            <td class="mono">1,118,731 bp circular</td>
+            <td class="mono">48-nt trx-like hairpin (13-bp stem, TAG stop)</td>
+            <td class="mono">Codon 28 WCGPCK site; single-copy infA intact</td>
+            <td><span class="badge-pass">Authentic</span></td>
+          </tr>
+          <tr data-cat="genome">
+            <td><strong>Single-Copy infA Audit</strong><br><span class="mono">16 interrupted infA genomes</span></td>
+            <td class="mono">12 listed + 4 recent</td>
+            <td class="mono">0/16 intact second copy; 6/6 54-nt have 1&#x2013;2 stops</td>
+            <td class="mono">36/48 (75.0%) recA/fusA/rpoB control recovery</td>
+            <td><span class="badge-pass">Single-Copy</span></td>
+          </tr>
+          <tr data-cat="genome">
+            <td><strong>Boundary Triplet &amp; Re-init</strong><br><span class="mono">60 verified hairpin inserts</span></td>
+            <td class="mono">2,000-rep permutation</td>
+            <td class="mono">49/60 (81.7%) exact; 52/60 (86.7%) &plusmn;1 codon</td>
+            <td class="mono">69.4% AT-rich random null; 1/60 SD+start</td>
+            <td><span class="badge-warn">Inflated Null</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td><strong>BUSHWHACKER Core-5 Tree</strong><br><span class="mono">100 taxa · 4,564 codons</span></td>
+            <td class="mono">5 core single-copy genes</td>
+            <td class="mono">154,813 &rarr; 64,692 nats (41.79%); 35 shunts</td>
+            <td class="mono">Carriers scatter across 7 clades (polyphyletic)</td>
+            <td><span class="badge-pass">Polyphyletic</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td><strong>HyPhy 3 infA (IF-1)</strong><br><span class="mono">114 taxa · 71 codons</span></td>
+            <td class="mono">FEL / RELAX / WALRUS</td>
+            <td class="mono">69/71 purifying, 0 div; RELAX k=1.157 (p=0.402)</td>
+            <td class="mono">0 pseudogene br; 5' k=1.43, 3' k=1.04 (25 pur)</td>
+            <td><span class="badge-pass">Constrained</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td><strong>HyPhy 3 trx-like (RS02450)</strong><br><span class="mono">74 taxa · 105 codons</span></td>
+            <td class="mono">FEL / MEME / RELAX / GARD</td>
+            <td class="mono">76/105 purifying, 4 MEME; k=0.736 (p=0.026)</td>
+            <td class="mono">0 pseudogene br; WALRUS gw p=9.63e-25; GARD 1 part</td>
+            <td><span class="badge-pass">Functional</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td><strong>HyPhy 3 rpsA (RS02490)</strong><br><span class="mono">74 taxa · 576 codons</span></td>
+            <td class="mono">FEL / RELAX / GARD</td>
+            <td class="mono">393/576 pur, 20 div; RELAX k=0.583 (p=7.87e-96)</td>
+            <td class="mono">0 pseudogene br; GARD 3 parts (bp 294, 1551)</td>
+            <td><span class="badge-warn">Relaxed</span></td>
+          </tr>
+          <tr data-cat="hyphy">
+            <td><strong>HyPhy 3 HDAC &amp; GcrA</strong><br><span class="mono">RS02315 (96t) &amp; RS02530 (104t)</span></td>
+            <td class="mono">FEL / RELAX / WALRUS</td>
+            <td class="mono">HDAC 248/309 pur (k=1.00); GcrA 141/166 (k=0.889)</td>
+            <td class="mono">0 pseudogene br; 1 &amp; 3 sig WALRUS bridges</td>
+            <td><span class="badge-pass">Constrained</span></td>
+          </tr>
+          <tr data-cat="ocean">
+            <td><strong>Logan 180-Run Harvest</strong><br><span class="mono">16 BioProjects · 31-mers</span></td>
+            <td class="mono">RNA_Meta &amp; DNA contigs</td>
+            <td class="mono">RNA_Meta 639 RET vs 31 FREE (95.4%); SRP562826 359 vs 5</td>
+            <td class="mono">Micro SPL 69 vs 27 RNA_Meta; 1 vs 32 SRP553284 DNA</td>
+            <td><span class="badge-pass">Retained</span></td>
+          </tr>
+          <tr data-cat="ocean">
+            <td><strong>Raw S3 Ocean Stream (13 Runs)</strong><br><span class="mono">560,338,516 raw read mates</span></td>
+            <td class="mono">SQUINT + 60-nt flanks</td>
+            <td class="mono">Strict &ge;30nt (&le;1mm): 59 RET vs 0 FREE RNA (2 vs 0 DNA)</td>
+            <td class="mono">FREE RNA 90.9% &ge;6mm vs RET 56.5% &le;2mm</td>
+            <td><span class="badge-pass">100% Retained</span></td>
+          </tr>
+          <tr data-cat="ocean">
+            <td><strong>Stranded dUTP Polarity</strong><br><span class="mono">SRP562826 &amp; SRR34936221</span></td>
+            <td class="mono">R1 vs R2 strand check</td>
+            <td class="mono">SRP562826 185/187 (98.9%); SRR34936221 15/15 (100%)</td>
+            <td class="mono">DNA SRR31156208 12/21 (57.1%); Micro 36/45 SPL vs 1/36</td>
+            <td><span class="badge-pass">Sense mRNA</span></td>
+          </tr>
+          <tr data-cat="ocean">
+            <td><strong>Focaloop v0.5.4 Archive</strong><br><span class="mono">c222.focaloop.tar.zst (28.8 KB)</span></td>
+            <td class="mono">12 samples · 284 targets</td>
+            <td class="mono">kmer_eq converged (2.90 MB); SAR11_RET +0.46 log2FC</td>
+            <td class="mono">MICRO_UNS 0.00 RNA vs 4.94 DNA; q0001&#x2013;3 new_bytes=0</td>
+            <td><span class="badge-pass">Archived</span></td>
+          </tr>
+          <tr data-cat="triage">
+            <td><strong>Gate 1: E. coli Dual-Reporter</strong><br><span class="mono">$2,200 (vs $38k culturing)</span></td>
+            <td class="mono">infA/trx WT vs scrambled</span></td>
+            <td class="mono">Test translational read-through &ge;5% full-length signal</td>
+            <td class="mono">Frame-restored positive + scrambled hairpin negative</td>
+            <td><span class="badge-ctrl">Gate 1</span></td>
+          </tr>
+          <tr data-cat="triage">
+            <td><strong>Gate 2: Targeted cDNA Assay</strong><br><span class="mono">$5,800 (vs $54k cruise Ribo)</span></td>
+            <td class="mono">SRP562826-matched water</td>
+            <td class="mono">Sense RT-ddPCR + full-length cDNA amplicon sequencing</td>
+            <td class="mono">Confirm retained mRNA without rare cryptic splicing</td>
+            <td><span class="badge-ctrl">Gate 2</span></td>
+          </tr>
+          <tr data-cat="triage">
+            <td><strong>Gate 3: Heavy-Isotope PRM/MRM</strong><br><span class="mono">$10,500 (vs $50k MS/Cryo)</span></td>
+            <td class="mono">IF-1 &amp; Trx peptides</td>
+            <td class="mono">Detect N-term, junction, &amp; C-term peptides (&ge;3 trans.)</td>
+            <td class="mono">Total 3-gate $18,500 saves $123,500 (87.0%)</td>
+            <td><span class="badge-ctrl">Gate 3</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Related Audits in This Series</h3>
+    <div class="sibling-strip">
+      <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Master Scorecard</a>
+      <a class="link-pill" href="2026-12-21-fungal-mito-valine-trna-stop-skip-conjecture-67.html">Conjecture #67 · Fungal Mito Skip</a>
+      <a class="link-pill" href="2026-12-21-wasp-mito-cu-twobase-codon-conjecture-121.html">Conjecture #121 · Wasp Mito CU</a>
+      <a class="link-pill" href="2026-12-21-mealybug-t3ef-mito-frameshift-conjecture-256.html">Conjecture #256 · Mealybug T3ef</a>
+      <a class="link-pill" href="2026-12-20-mc38-four-tumors-conjecture-290.html">Conjecture #290 · MC38 Four Tumors</a>
+      <a class="link-pill" href="2026-12-18-linc03112-microprotein-conjecture-25.html">Conjecture #25 · LINC03112</a>
+    </div>
+
+    <footer class="audit-footer">
+      <strong>Methods &amp; Reproducibility:</strong> All genome scans, phylogenetic networks, selection tests, and raw-read audits ran exclusively on authentic public INSDC, NCBI RefSeq/GenBank, AWS S3, and Logan v1.2 data using pure in-house tooling (<code>SQUINT v0.2.3</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, Wave-2 <code>HyPhy 3</code>, <code>Focaloop v0.5.4</code> archive <code>c222.focaloop.tar.zst</code>, and <code>riboloop.py</code> availability check). Zero synthetic placeholders were used.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var activeFilter = 'all';
+      var buttons = document.querySelectorAll('.filter-btn');
+      var searchInput = document.getElementById('ledgerSearch');
+      var table = document.getElementById('auditLedger');
+      var tbody = table.querySelector('tbody');
+      var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        rows.forEach(function (tr) {
+          var cat = tr.getAttribute('data-cat');
+          var txt = tr.textContent.toLowerCase();
+          var catOk = activeFilter === 'all' || cat === activeFilter;
+          var qOk = !q || txt.indexOf(q) !== -1;
+          tr.style.display = catOk && qOk ? '' : 'none';
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      var sortDir = 1;
+      var lastCol = -1;
+      var headers = table.querySelectorAll('th');
+      headers.forEach(function (th, idx) {
+        th.addEventListener('click', function () {
+          sortDir = (lastCol === idx) ? -sortDir : 1;
+          lastCol = idx;
+          rows.sort(function (a, b) {
+            var ta = a.children[idx].textContent.trim().toLowerCase();
+            var tb = b.children[idx].textContent.trim().toLowerCase();
+            return ta.localeCompare(tb, undefined, { numeric: true }) * sortDir;
+          });
+          rows.forEach(function (r) { tbody.appendChild(r); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
