@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can Protist Mitochondrial Ribosomes Bypass 50 Unspliced Inserts in One Gene? — Conjecture #224 | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Comparative-genomics and raw-read forensic audit of Problem #69 / Conjecture #224 across 507.3M Logan contigs, 645.3M raw RNA read spots, and Code-4 codon selection models.">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-22-foram-protist-mito-bypass-conjecture-224.html">
+  <meta property="og:title" content="Can Protist Mitochondrial Ribosomes Bypass 50 Unspliced Inserts in One Gene? (Conjecture #224)">
+  <meta property="og:description" content="77/100 Fresh: 183,543 vs 0 retained raw sense junctions while host coral introns splice at 97.6%, downstream exons keep 91.6% purifying selection, and a 3-gate triage cuts spend by 86.1%.">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_224_card.png">
+  <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sergeilkp">
+  <meta name="twitter:creator" content="@sergeilkp">
+  <meta name="twitter:title" content="Can Protist Mitochondrial Ribosomes Bypass 50 Unspliced Inserts in One Gene? (#224)">
+  <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-22-foram-protist-mito-bypass-conjecture-224.html">
+  <meta name="twitter:description" content="Forensic audit across 507.3M Logan contigs and 645.3M raw read spots tests polycistronic traps, aligner bias, boundary drift, and downstream purifying constraint.">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_224_card.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #fdfcfb;
+      --bg-surface: #ffffff;
+      --bg-slate: #f8fafc;
+      --bg-dark: #0b1324;
+      --text-ink: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --core-teal: #0f766e;
+      --core-cyan: #0369a1;
+      --core-amber: #b45309;
+      --core-amber-bg: #fffbeb;
+      --core-emerald: #047857;
+      --core-emerald-bg: #ecfdf5;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.9rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      font-size: 1.02rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--core-teal);
+    }
+
+    .page-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-teal { background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; }
+    .pill-sky { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .pill-emerald { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+    .pill-slate { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.3vw, 3.15rem);
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.85rem;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 0 1.65rem;
+      max-width: 860px;
+    }
+
+    .hero-dark-card {
+      background: linear-gradient(135deg, #0b1324 0%, #112233 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 1.65rem 1.8rem;
+      margin: 1.5rem 0 2rem;
+      border: 1px solid #1e3a5f;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .hero-claim {
+      font-size: 1.04rem;
+      color: #e2e8f0;
+      margin: 0 0 1.35rem;
+      line-height: 1.55;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .kpi-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid #26456b;
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 0.25rem;
+    }
+
+    .callout-box {
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.4rem 0;
+      border-left: 4px solid;
+    }
+
+    .callout-emerald {
+      background: var(--core-emerald-bg);
+      border-color: var(--core-emerald);
+      color: #064e3b;
+    }
+
+    .callout-amber {
+      background: var(--core-amber-bg);
+      border-color: var(--core-amber);
+      color: #78350f;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: #0f172a;
+      margin: 2.5rem 0 0.85rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 1.6rem 0 0.55rem;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: #f1f5f9;
+      padding: 0.12rem 0.36rem;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    .figure-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin: 1.5rem 0 1.85rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .figure-container svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .figure-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin: 1.2rem 0;
+    }
+
+    .evo-axis {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .evo-axis-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--core-teal);
+    }
+
+    .evo-score {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0.2rem 0;
+    }
+
+    .evo-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin: 1.1rem 0 0.85rem;
+    }
+
+    .filter-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--core-teal);
+      color: #ffffff;
+      border-color: var(--core-teal);
+    }
+
+    .filter-input {
+      margin-left: auto;
+      padding: 0.38rem 0.72rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      min-width: 210px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: #ffffff;
+      margin: 0.85rem 0 1.65rem;
+    }
+
+    .blog-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .blog-table th {
+      background: #f8fafc;
+      text-align: left;
+      padding: 0.68rem 0.8rem;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .blog-table th:hover {
+      background: #f1f5f9;
+    }
+
+    .blog-table td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+
+    .blog-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+    }
+
+    .badge-pass {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .badge-warn {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .badge-ctrl {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .gaps-card {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+    }
+
+    .gaps-card ul {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .gaps-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .sibling-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1.2rem 0 2rem;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    a.link-pill:hover {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+    }
+
+    .audit-footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 680px) {
+      .filter-input { width: 100%; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Blog</a>
+        <a href="2026-12-18-claude-conjectures-scorecard.html">Conjecture Scorecard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="meta-pills">
+      <span class="pill pill-teal">Problem #69 &middot; Conjecture #224</span>
+      <span class="pill pill-emerald">EvoMeter 77 / 100 &middot; Fresh</span>
+      <span class="pill pill-sky">507.3M Contigs &middot; 645.3M Raw Spots</span>
+      <span class="pill pill-slate">December 22, 2026</span>
+    </div>
+
+    <h1>Can Protist Mitochondrial Ribosomes Bypass 50 Unspliced Inserts in One Gene?</h1>
+    <p class="subtitle">
+      A forensic re-examination of 86 sequencing libraries and over 645 million raw sequencing pairs tests whether foraminifer-like mitochondrial messenger molecules genuinely remain unspliced across fifty internal breaks—and separates true evolutionary signals from aligner artifacts, precursor transcripts, and boundary drift.
+    </p>
+
+    <div class="hero-dark-card">
+      <div class="hero-eyebrow">Conjecture Under Audit &middot; EvoMeter Verdict 77 / 100 (FRESH)</div>
+      <p class="hero-claim">
+        &ldquo;Mitochondrial ribosomes of foraminifer-like protists may bypass up to about 50 unspliced inserts in one gene.&rdquo;
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Breaks In One Gene</div>
+          <div class="kpi-val">49 / 50</div>
+          <div class="kpi-sub">Pure-protein vs match score; zero close spliced backup copies</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Raw Sense Retention</div>
+          <div class="kpi-val">183.5k vs 0</div>
+          <div class="kpi-sub">99.45%–100% sense polarity while host coral splices 97.6%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Downstream Exons</div>
+          <div class="kpi-val">91.6% pur</div>
+          <div class="kpi-sub">Purifying constraint holds after 50 inserts (K=1.165, p=0.060)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Pre-Bench Triage</div>
+          <div class="kpi-val">-86.1%</div>
+          <div class="kpi-sub">$21,500 3-gate plan vs $155,000 naive spend</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-box callout-emerald">
+      <span class="callout-title">Bottom Line</span>
+      Raw sequencing evidence strongly supports transcript retention and active coding maintenance: across 17 deep runs totaling 645.3 million read spots, protist genes show 183,543 retained insert crossings on the sense strand and zero real exon-to-exon splices, while a coral mitochondrial intron in the very same sample splices cleanly at 97.6%. Moreover, exons sitting downstream of all fifty inserts stay tightly constrained under purifying selection rather than decaying like pseudogenes. Yet three critical gaps keep this at 77/100 rather than settled dogma: aligner match bonuses inflate duplicate boundary calls by 44.9%, take-off and landing boundary conservation is completely symmetric rather than biased, and fifty consecutive jumps with independent 50% efficiency would let less than one molecule in a quadrillion finish—while continuous intergenic coverage hints at an abundant unprocessed precursor pool.
+    </div>
+
+    <h2>1. Half a Billion Contigs and a Polycistronic Trap</h2>
+    <p>
+      Standard mitochondria already juggle tight genomes, but certain marine foraminifer-like protists hiding inside coral, sponge, and sediment metatranscriptomes harbor respiratory genes shattered by dozens of short, non-coding inserts. Because those organisms are rarely cultured cleanly, any claim that ribosomes skip fifty interruptions inside a single gene first has to survive two simple sanity checks: do those broken transcripts truly come from many independent samples rather than one assembly quirk, and is each broken gene genuinely the main expressed copy rather than a fragmented nuclear pseudogene?
+    </p>
+    <p>
+      Screening 85 assembled public cohorts covering 507,290,367 contigs (plus one unindexed sample scanned directly from raw spots) turned up 4,069 contigs across 72 runs enriched for the characteristic seven-base signature at the downstream insert edge. Deep protein-guided reconstruction across 79 audited libraries isolated 62 high-confidence motif-bearing genes and confirmed 49 to 50 internal breaks inside a single cytochrome oxidase subunit 1 locus on a 7,255-base coral metatranscriptome contig alongside 20 to 21 breaks in an adjacent respiratory subunit gene on the exact same molecule. Across the wider cohort, related respiratory loci carry between 5 and 73 internal breaks, while exhaustive searches of the clearest sponge and coral samples find zero closely related uninterrupted copies capable of supplying a conventional protein.
+    </p>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cohort Screening and Polycistronic Contig Depth">
+<rect width="760" height="430" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="28" font-family="system-ui, sans-serif" font-size="14.2" font-weight="700" fill="#0f172a">Figure 1. Multi-Cohort Protist Screening (86 Runs) &amp; Polycistronic RNA Architecture</text>
+<text x="24" y="46" font-family="system-ui, sans-serif" font-size="10.4" fill="#475569">Half-billion Logan contigs isolate 62 strict TAAGNCC insert genes, while deep coral metatranscriptomics reveals continuous intergenic coverage.</text>
+<rect x="20" y="60" width="350" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="36" y="82" font-family="system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e293b">A. Public Archive &amp; Motif-Rich Contig Funnel</text>
+<text x="36" y="97" font-family="system-ui, sans-serif" font-size="9.0" fill="#64748b">507,290,367 contigs screened via SQUINT v0.2.3 (Code 4)</text>
+<text x="36" y="117" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Cataloged Runs (56 RNA, 30 DNA)</text>
+<rect x="36" y="122" width="200" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="122" width="200.0" height="17" rx="3" fill="#334155"/>
+<text x="242" y="134" font-family="monospace" font-size="8.8" font-weight="700" fill="#0f172a">86 / 86 (100%)</text><text x="36" y="155" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Present in Logan (507.3M contigs)</text>
+<rect x="36" y="160" width="200" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="160" width="197.7" height="17" rx="3" fill="#0369a1"/>
+<text x="242" y="172" font-family="monospace" font-size="8.8" font-weight="700" fill="#0f172a">85 / 86 (98.8%)</text><text x="36" y="193" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Runs &gt;=5 TAAGNCC Contigs</text>
+<rect x="36" y="198" width="200" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="198" width="167.4" height="17" rx="3" fill="#0d9488"/>
+<text x="242" y="210" font-family="monospace" font-size="8.8" font-weight="700" fill="#0f172a">72 / 86 (83.7%)</text><text x="36" y="231" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Insert-DP Audited Cohort</text>
+<rect x="36" y="236" width="200" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="236" width="183.7" height="17" rx="3" fill="#0f766e"/>
+<text x="242" y="248" font-family="monospace" font-size="8.8" font-weight="700" fill="#0f172a">79 / 86 (91.9%)</text><text x="36" y="269" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Strict TAAGNCC Insert Runs</text>
+<rect x="36" y="274" width="200" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="274" width="118.6" height="17" rx="3" fill="#b45309"/>
+<text x="242" y="286" font-family="monospace" font-size="8.8" font-weight="700" fill="#0f172a">51 / 79 (64.6%)</text><rect x="36" y="316" width="318" height="84" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+<text x="48" y="333" font-family="system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#0f766e">Coral Metatranscriptome Insert-Rich Genes</text>
+<text x="48" y="349" font-family="monospace" font-size="8.7" fill="#1e293b">cox1 (69410): 49 pure / 50 MR jumps (47 TAAGNCC)</text>
+<text x="48" y="364" font-family="monospace" font-size="8.7" fill="#1e293b">atp1 (277740): 45 / 49 jumps   nad5 (29732): 62 / 60</text>
+<text x="48" y="379" font-family="monospace" font-size="8.7" fill="#1e293b">nad4 (30811): 38 / 36 jumps   nad7 (64454): 35 / 35</text>
+<text x="48" y="393" font-family="system-ui, sans-serif" font-size="8.6" fill="#0f766e">Top cohort cox1 hits: up to 73 jumps (4,345 segments total).</text>
+<rect x="386" y="60" width="354" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="404" y="82" font-family="system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e293b">B. Polycistronic Spacer Trap (7,255 nt Contig)</text>
+<text x="404" y="97" font-family="system-ui, sans-serif" font-size="9.0" fill="#64748b">Unprocessed spacer matches exon depth (99.85% sense: 66,882 vs 98)</text>
+
+<!-- Gene architecture shaded regions -->
+<rect x="418.0" y="128" width="170.7" height="178" fill="#ecfeff"/>
+<rect x="588.8" y="128" width="42.5" height="178" fill="#fef3c7"/>
+<rect x="631.3" y="128" width="87.0" height="178" fill="#f0fdf4"/>
+
+<text x="503.4" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#0e7490">cox1 (49/50 ins)</text>
+<text x="610.0" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#b45309">Spacer</text>
+<text x="674.8" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#15803d">nad2 (20/21)</text>
+
+<!-- Grid lines -->
+<line x1="418" y1="226.5" x2="724" y2="226.5" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+<line x1="418" y1="147.1" x2="724" y2="147.1" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+<line x1="418" y1="128" x2="418" y2="306" stroke="#94a3b8"/>
+<line x1="418" y1="306" x2="724" y2="306" stroke="#94a3b8"/>
+<text x="413" y="309" text-anchor="end" font-family="monospace" font-size="8.2" fill="#64748b">0</text>
+<text x="413" y="229.5" text-anchor="end" font-family="monospace" font-size="8.2" fill="#64748b">250</text>
+<text x="413" y="150.1" text-anchor="end" font-family="monospace" font-size="8.2" fill="#64748b">500</text>
+
+<polygon points="418.5,306.0 418.5,230.0 419.6,177.0 420.6,176.3 421.6,213.2 422.7,203.0 423.7,215.1 424.8,230.4 425.8,238.3 426.9,242.7 427.9,258.3 429.0,254.8 430.0,249.7 431.1,242.4 432.1,248.5 433.2,231.0 434.2,223.4 435.3,217.6 436.3,223.0 437.4,226.2 438.4,219.5 439.5,232.9 440.5,232.3 441.6,229.7 442.6,212.9 443.7,207.8 444.7,208.7 445.7,205.2 446.8,203.0 447.8,204.3 448.9,206.8 449.9,197.3 451.0,194.8 452.0,201.4 453.1,208.4 454.1,215.1 455.2,207.5 456.2,217.0 457.3,208.4 458.3,184.3 459.4,204.9 460.4,181.4 461.5,167.1 462.5,141.3 463.6,141.0 464.6,140.7 465.7,156.9 466.7,158.8 467.8,200.8 468.8,205.2 469.9,210.6 470.9,211.0 471.9,226.2 473.0,216.7 474.0,197.9 475.1,193.5 476.1,189.3 477.2,177.0 478.2,178.5 479.3,190.6 480.3,213.8 481.4,203.3 482.4,225.3 483.5,221.4 484.5,222.1 485.6,216.0 486.6,214.8 487.7,215.1 488.7,220.5 489.8,227.5 490.8,237.0 491.9,239.2 492.9,236.4 494.0,231.6 495.0,226.2 496.1,230.7 497.1,220.5 498.1,217.0 499.2,220.2 500.2,239.9 501.3,236.4 502.3,246.6 503.4,255.8 504.4,245.0 505.5,240.2 506.5,236.4 507.6,230.0 508.6,227.8 509.7,234.2 510.7,242.4 511.8,243.7 512.8,245.0 513.9,233.2 514.9,226.9 516.0,219.2 517.0,210.3 518.1,211.0 519.1,201.7 520.2,212.2 521.2,220.8 522.2,231.9 523.3,233.8 524.3,237.7 525.4,223.0 526.4,178.2 527.5,165.5 528.5,157.2 529.6,167.7 530.6,169.6 531.7,198.9 532.7,215.7 533.8,206.5 534.8,203.7 535.9,195.4 536.9,183.0 538.0,182.4 539.0,198.2 540.1,214.1 541.1,235.1 542.2,252.9 543.2,265.0 544.3,270.1 545.3,272.0 546.4,271.0 547.4,256.1 548.4,246.6 549.5,249.7 550.5,253.2 551.6,251.0 552.6,242.1 553.7,242.4 554.7,231.0 555.8,216.0 556.8,196.7 557.9,210.3 558.9,223.0 560.0,221.4 561.0,217.6 562.1,236.7 563.1,243.4 564.2,238.9 565.2,234.2 566.3,244.0 567.3,229.4 568.4,237.0 569.4,228.4 570.5,230.4 571.5,222.1 572.6,223.0 573.6,230.7 574.6,219.9 575.7,217.0 576.7,230.4 577.8,236.1 578.8,237.3 579.9,234.2 580.9,250.7 582.0,250.1 583.0,252.9 584.1,242.4 585.1,247.5 586.2,249.1 587.2,253.6 588.3,250.7 589.3,253.2 590.4,245.6 591.4,236.7 592.5,223.0 593.5,219.2 594.6,224.0 595.6,223.0 596.7,234.8 597.7,231.3 598.7,236.7 599.8,238.3 600.8,231.6 601.9,234.5 602.9,239.2 604.0,246.6 605.0,237.0 606.1,239.9 607.1,237.7 608.2,228.1 609.2,232.6 610.3,237.7 611.3,233.5 612.4,233.5 613.4,233.5 614.5,224.6 615.5,237.7 616.6,227.8 617.6,229.1 618.7,234.2 619.7,244.3 620.8,245.0 621.8,249.1 622.9,246.9 623.9,241.8 624.9,238.3 626.0,248.8 627.0,245.3 628.1,238.9 629.1,249.1 630.2,247.5 631.2,236.7 632.3,246.9 633.3,234.5 634.4,227.8 635.4,218.9 636.5,219.5 637.5,220.8 638.6,223.4 639.6,240.8 640.7,236.1 641.7,243.7 642.8,256.1 643.8,258.3 644.9,266.6 645.9,264.0 647.0,249.4 648.0,242.1 649.1,239.9 650.1,240.2 651.1,237.0 652.2,248.2 653.2,254.2 654.3,257.4 655.3,244.3 656.4,239.9 657.4,225.9 658.5,230.7 659.5,231.6 660.6,235.1 661.6,244.0 662.7,255.8 663.7,251.3 664.8,245.9 665.8,260.9 666.9,258.0 667.9,255.8 669.0,253.9 670.0,257.1 671.1,258.0 672.1,265.0 673.2,259.0 674.2,248.2 675.2,241.2 676.3,238.0 677.3,231.3 678.4,217.3 679.4,213.8 680.5,215.4 681.5,220.8 682.6,232.6 683.6,242.7 684.7,265.0 685.7,272.3 686.8,271.4 687.8,275.2 688.9,274.9 689.9,280.3 691.0,278.0 692.0,266.9 693.1,272.0 694.1,278.3 695.2,280.6 696.2,278.0 697.3,283.4 698.3,285.3 699.4,284.1 700.4,282.8 701.4,275.8 702.5,272.6 703.5,262.1 704.6,268.5 705.6,265.3 706.7,265.6 707.7,267.2 708.8,266.6 709.8,264.7 710.9,264.0 711.9,266.6 713.0,267.9 714.0,265.3 715.1,272.6 716.1,270.1 717.2,268.8 718.2,269.8 719.3,279.0 720.3,279.3 721.4,283.8 722.4,306.0 722.4,306.0" fill="#0f766e" opacity="0.18"/>
+<polyline points="418.5,230.0 419.6,177.0 420.6,176.3 421.6,213.2 422.7,203.0 423.7,215.1 424.8,230.4 425.8,238.3 426.9,242.7 427.9,258.3 429.0,254.8 430.0,249.7 431.1,242.4 432.1,248.5 433.2,231.0 434.2,223.4 435.3,217.6 436.3,223.0 437.4,226.2 438.4,219.5 439.5,232.9 440.5,232.3 441.6,229.7 442.6,212.9 443.7,207.8 444.7,208.7 445.7,205.2 446.8,203.0 447.8,204.3 448.9,206.8 449.9,197.3 451.0,194.8 452.0,201.4 453.1,208.4 454.1,215.1 455.2,207.5 456.2,217.0 457.3,208.4 458.3,184.3 459.4,204.9 460.4,181.4 461.5,167.1 462.5,141.3 463.6,141.0 464.6,140.7 465.7,156.9 466.7,158.8 467.8,200.8 468.8,205.2 469.9,210.6 470.9,211.0 471.9,226.2 473.0,216.7 474.0,197.9 475.1,193.5 476.1,189.3 477.2,177.0 478.2,178.5 479.3,190.6 480.3,213.8 481.4,203.3 482.4,225.3 483.5,221.4 484.5,222.1 485.6,216.0 486.6,214.8 487.7,215.1 488.7,220.5 489.8,227.5 490.8,237.0 491.9,239.2 492.9,236.4 494.0,231.6 495.0,226.2 496.1,230.7 497.1,220.5 498.1,217.0 499.2,220.2 500.2,239.9 501.3,236.4 502.3,246.6 503.4,255.8 504.4,245.0 505.5,240.2 506.5,236.4 507.6,230.0 508.6,227.8 509.7,234.2 510.7,242.4 511.8,243.7 512.8,245.0 513.9,233.2 514.9,226.9 516.0,219.2 517.0,210.3 518.1,211.0 519.1,201.7 520.2,212.2 521.2,220.8 522.2,231.9 523.3,233.8 524.3,237.7 525.4,223.0 526.4,178.2 527.5,165.5 528.5,157.2 529.6,167.7 530.6,169.6 531.7,198.9 532.7,215.7 533.8,206.5 534.8,203.7 535.9,195.4 536.9,183.0 538.0,182.4 539.0,198.2 540.1,214.1 541.1,235.1 542.2,252.9 543.2,265.0 544.3,270.1 545.3,272.0 546.4,271.0 547.4,256.1 548.4,246.6 549.5,249.7 550.5,253.2 551.6,251.0 552.6,242.1 553.7,242.4 554.7,231.0 555.8,216.0 556.8,196.7 557.9,210.3 558.9,223.0 560.0,221.4 561.0,217.6 562.1,236.7 563.1,243.4 564.2,238.9 565.2,234.2 566.3,244.0 567.3,229.4 568.4,237.0 569.4,228.4 570.5,230.4 571.5,222.1 572.6,223.0 573.6,230.7 574.6,219.9 575.7,217.0 576.7,230.4 577.8,236.1 578.8,237.3 579.9,234.2 580.9,250.7 582.0,250.1 583.0,252.9 584.1,242.4 585.1,247.5 586.2,249.1 587.2,253.6 588.3,250.7 589.3,253.2 590.4,245.6 591.4,236.7 592.5,223.0 593.5,219.2 594.6,224.0 595.6,223.0 596.7,234.8 597.7,231.3 598.7,236.7 599.8,238.3 600.8,231.6 601.9,234.5 602.9,239.2 604.0,246.6 605.0,237.0 606.1,239.9 607.1,237.7 608.2,228.1 609.2,232.6 610.3,237.7 611.3,233.5 612.4,233.5 613.4,233.5 614.5,224.6 615.5,237.7 616.6,227.8 617.6,229.1 618.7,234.2 619.7,244.3 620.8,245.0 621.8,249.1 622.9,246.9 623.9,241.8 624.9,238.3 626.0,248.8 627.0,245.3 628.1,238.9 629.1,249.1 630.2,247.5 631.2,236.7 632.3,246.9 633.3,234.5 634.4,227.8 635.4,218.9 636.5,219.5 637.5,220.8 638.6,223.4 639.6,240.8 640.7,236.1 641.7,243.7 642.8,256.1 643.8,258.3 644.9,266.6 645.9,264.0 647.0,249.4 648.0,242.1 649.1,239.9 650.1,240.2 651.1,237.0 652.2,248.2 653.2,254.2 654.3,257.4 655.3,244.3 656.4,239.9 657.4,225.9 658.5,230.7 659.5,231.6 660.6,235.1 661.6,244.0 662.7,255.8 663.7,251.3 664.8,245.9 665.8,260.9 666.9,258.0 667.9,255.8 669.0,253.9 670.0,257.1 671.1,258.0 672.1,265.0 673.2,259.0 674.2,248.2 675.2,241.2 676.3,238.0 677.3,231.3 678.4,217.3 679.4,213.8 680.5,215.4 681.5,220.8 682.6,232.6 683.6,242.7 684.7,265.0 685.7,272.3 686.8,271.4 687.8,275.2 688.9,274.9 689.9,280.3 691.0,278.0 692.0,266.9 693.1,272.0 694.1,278.3 695.2,280.6 696.2,278.0 697.3,283.4 698.3,285.3 699.4,284.1 700.4,282.8 701.4,275.8 702.5,272.6 703.5,262.1 704.6,268.5 705.6,265.3 706.7,265.6 707.7,267.2 708.8,266.6 709.8,264.7 710.9,264.0 711.9,266.6 713.0,267.9 714.0,265.3 715.1,272.6 716.1,270.1 717.2,268.8 718.2,269.8 719.3,279.0 720.3,279.3 721.4,283.8 722.4,306.0" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+<polyline points="418.5,306.0 419.6,306.0 420.6,306.0 421.6,306.0 422.7,306.0 423.7,306.0 424.8,306.0 425.8,306.0 426.9,306.0 427.9,306.0 429.0,306.0 430.0,306.0 431.1,306.0 432.1,306.0 433.2,306.0 434.2,306.0 435.3,306.0 436.3,306.0 437.4,306.0 438.4,306.0 439.5,306.0 440.5,306.0 441.6,306.0 442.6,306.0 443.7,306.0 444.7,306.0 445.7,306.0 446.8,306.0 447.8,306.0 448.9,306.0 449.9,306.0 451.0,306.0 452.0,306.0 453.1,306.0 454.1,306.0 455.2,306.0 456.2,306.0 457.3,306.0 458.3,306.0 459.4,306.0 460.4,306.0 461.5,305.4 462.5,305.0 463.6,304.1 464.6,304.1 465.7,306.0 466.7,306.0 467.8,306.0 468.8,306.0 469.9,306.0 470.9,306.0 471.9,306.0 473.0,306.0 474.0,306.0 475.1,306.0 476.1,305.7 477.2,305.0 478.2,304.7 479.3,305.4 480.3,306.0 481.4,306.0 482.4,306.0 483.5,306.0 484.5,306.0 485.6,306.0 486.6,306.0 487.7,306.0 488.7,306.0 489.8,306.0 490.8,306.0 491.9,306.0 492.9,306.0 494.0,306.0 495.0,306.0 496.1,306.0 497.1,306.0 498.1,306.0 499.2,306.0 500.2,306.0 501.3,306.0 502.3,306.0 503.4,306.0 504.4,306.0 505.5,306.0 506.5,306.0 507.6,306.0 508.6,306.0 509.7,306.0 510.7,306.0 511.8,306.0 512.8,306.0 513.9,306.0 514.9,306.0 516.0,306.0 517.0,306.0 518.1,306.0 519.1,306.0 520.2,306.0 521.2,306.0 522.2,306.0 523.3,306.0 524.3,306.0 525.4,305.7 526.4,304.7 527.5,304.7 528.5,305.0 529.6,306.0 530.6,306.0 531.7,306.0 532.7,306.0 533.8,306.0 534.8,306.0 535.9,306.0 536.9,306.0 538.0,306.0 539.0,306.0 540.1,306.0 541.1,306.0 542.2,306.0 543.2,306.0 544.3,306.0 545.3,306.0 546.4,306.0 547.4,306.0 548.4,306.0 549.5,306.0 550.5,306.0 551.6,306.0 552.6,306.0 553.7,306.0 554.7,306.0 555.8,306.0 556.8,306.0 557.9,306.0 558.9,306.0 560.0,306.0 561.0,306.0 562.1,306.0 563.1,306.0 564.2,306.0 565.2,306.0 566.3,306.0 567.3,306.0 568.4,306.0 569.4,306.0 570.5,306.0 571.5,306.0 572.6,306.0 573.6,306.0 574.6,306.0 575.7,306.0 576.7,306.0 577.8,306.0 578.8,306.0 579.9,306.0 580.9,306.0 582.0,306.0 583.0,306.0 584.1,306.0 585.1,306.0 586.2,306.0 587.2,306.0 588.3,306.0 589.3,306.0 590.4,306.0 591.4,306.0 592.5,306.0 593.5,306.0 594.6,306.0 595.6,306.0 596.7,306.0 597.7,306.0 598.7,306.0 599.8,306.0 600.8,306.0 601.9,306.0 602.9,306.0 604.0,306.0 605.0,306.0 606.1,306.0 607.1,306.0 608.2,306.0 609.2,306.0 610.3,306.0 611.3,306.0 612.4,306.0 613.4,306.0 614.5,306.0 615.5,306.0 616.6,306.0 617.6,306.0 618.7,306.0 619.7,306.0 620.8,306.0 621.8,306.0 622.9,306.0 623.9,306.0 624.9,306.0 626.0,306.0 627.0,306.0 628.1,306.0 629.1,305.7 630.2,304.7 631.2,305.0 632.3,304.7 633.3,305.0 634.4,304.7 635.4,305.7 636.5,306.0 637.5,306.0 638.6,306.0 639.6,306.0 640.7,306.0 641.7,306.0 642.8,305.7 643.8,305.4 644.9,305.7 645.9,305.4 647.0,305.4 648.0,305.4 649.1,306.0 650.1,306.0 651.1,306.0 652.2,306.0 653.2,305.7 654.3,305.4 655.3,305.4 656.4,305.4 657.4,305.4 658.5,305.7 659.5,306.0 660.6,306.0 661.6,306.0 662.7,306.0 663.7,306.0 664.8,306.0 665.8,306.0 666.9,306.0 667.9,306.0 669.0,306.0 670.0,306.0 671.1,306.0 672.1,306.0 673.2,306.0 674.2,306.0 675.2,306.0 676.3,306.0 677.3,306.0 678.4,306.0 679.4,306.0 680.5,305.7 681.5,305.4 682.6,305.4 683.6,304.7 684.7,305.0 685.7,304.7 686.8,305.4 687.8,305.7 688.9,306.0 689.9,306.0 691.0,306.0 692.0,306.0 693.1,306.0 694.1,306.0 695.2,306.0 696.2,306.0 697.3,306.0 698.3,306.0 699.4,306.0 700.4,306.0 701.4,306.0 702.5,306.0 703.5,306.0 704.6,306.0 705.6,306.0 706.7,306.0 707.7,306.0 708.8,306.0 709.8,306.0 710.9,306.0 711.9,306.0 713.0,306.0 714.0,306.0 715.1,306.0 716.1,306.0 717.2,306.0 718.2,306.0 719.3,306.0 720.3,306.0 721.4,306.0 722.4,306.0" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+
+<text x="418" y="320" font-family="monospace" font-size="8.2" fill="#475569">0 kb</text>
+<text x="588.8" y="320" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#b45309">4.1 kb</text>
+<text x="631.3" y="320" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#15803d">5.1 kb</text>
+<text x="724" y="320" text-anchor="end" font-family="monospace" font-size="8.2" fill="#475569">7.3 kb</text>
+
+<rect x="404" y="332" width="320" height="68" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="415" y="349" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#92400e">Mean Sense Coverage (25-bp Sliding Windows)</text>
+<text x="415" y="366" font-family="monospace" font-size="8.8" fill="#1e293b">cox1 exon+ins: 272.8/bin  |  1,015-nt spacer: 224.9/bin</text>
+<text x="415" y="381" font-family="monospace" font-size="8.8" fill="#1e293b">nad2 exon+ins: 164.8/bin  |  Antisense: &lt;0.15% (red)</text>
+<text x="415" y="394" font-family="system-ui, sans-serif" font-size="8.4" fill="#92400e">Continuous depth warns of a polycistronic RNA pool pre-processing.</text>
+</svg>
+      <div class="figure-caption">
+        <strong>Figure 1. Cohort Screening and Polycistronic Architecture.</strong> Panel A tracks 507,290,367 public assemblies down to 62 strict motif-tagged protist genes and summarizes multi-insert respiratory loci inside the flagship coral holobiont sample. Panel B plots strand-resolved read depth across the 7,255-base coral protist contig, revealing flat sense coverage across the 1,015-base spacer separating cytochrome oxidase subunit 1 from the downstream respiratory gene.
+      </div>
+    </div>
+
+    <p>
+      Inspecting coverage across that 7,255-base contig exposes an important interpretive caution. Strand-resolved counts remain 99.85% sense across the entire molecule (66,882 sense hits against just 98 antisense), yet coverage barely dips across the 1,015-base non-coding gap separating the two adjacent genes: sliding windows average 272.8 hits over the first coding locus, 224.9 across the bare intergenic spacer, and 164.8 across the neighboring gene. Flat intergenic depth means a sizable share of these captured molecules are uncut polycistronic precursors rather than processed mature transcripts.
+    </p>
+
+    <h2>2. Sense-Strand Retention Passes a Same-Library Splicing Control</h2>
+    <p>
+      Still, an unprocessed precursor pool alone cannot explain why every single splice check comes back empty while a true spliced intron right beside it resolves cleanly. Testing 17 raw read libraries totaling 645,328,369 sequencing pairs directly at the spot level—without assembly filtering—recovered 183,543 reads crossing five-prime insert junctions and 184,669 crossing three-prime junctions. Exact sequence checks for spliced exon-to-exon junctions yielded zero genuine protist splices (the lone automated candidate turned out to be a low-complexity adenine homopolymer stretch).
+    </p>
+    <p>
+      A skeptic could still ask whether that coral metatranscriptome library simply failed to capture spliced mitochondrial molecules. Checking the animal coral host gene inside the very same sequencing run provides an ideal internal positive control: the host mitochondrial subunit carries a classic 988-base self-splicing intron, and raw reads from the same tube splice cleanly across it 97.6% of the time (689 spliced junction reads versus just 17 unspliced reads), accompanied by a twenty-fold coverage cliff across the excised intron body. Meanwhile, every strand-specific protist library in the panel stays 99.45% to 100.00% on the coding sense strand, ruling out random contaminating genomic fragments.
+    </p>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raw Read Retention vs Host Splicing Control">
+<rect width="760" height="430" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="28" font-family="system-ui, sans-serif" font-size="14.2" font-weight="700" fill="#0f172a">Figure 2. Deep Raw-Read Sense Retention vs. In-Sample Host Coral Splicing</text>
+<text x="24" y="46" font-family="system-ui, sans-serif" font-size="10.4" fill="#475569">Across 645.3M raw spots, protist inserts remain 99.45%-100% sense-retained (183,543 vs 0) while host coral introns splice cleanly.</text>
+<rect x="20" y="60" width="350" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="36" y="82" font-family="system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e293b">A. Stranded Sense Polarity &amp; 0-Splice Tally</text>
+<text x="36" y="97" font-family="system-ui, sans-serif" font-size="9.0" fill="#64748b">Unfiltered spot scan + Focaloop v0.5.4 zero-new-byte verification</text>
+<text x="36" y="118" font-family="system-ui, sans-serif" font-size="9.1" font-weight="600" fill="#1e293b">Foram cox1+nad2 contig</text>
+<rect x="36" y="122" width="165" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="122" width="164.8" height="14" rx="3" fill="#0f766e"/>
+<text x="208" y="133" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">99.85% (66,882 : 98 sense)</text><text x="36" y="149" font-family="system-ui, sans-serif" font-size="9.1" font-weight="600" fill="#1e293b">Foram atp1+cox3 contig</text>
+<rect x="36" y="153" width="165" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="153" width="164.7" height="14" rx="3" fill="#0f766e"/>
+<text x="208" y="164" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">99.83% (83,441 : 138 sense)</text><text x="36" y="180" font-family="system-ui, sans-serif" font-size="9.1" font-weight="600" fill="#1e293b">Foram nad4 (- strand)</text>
+<rect x="36" y="184" width="165" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="184" width="164.7" height="14" rx="3" fill="#0f766e"/>
+<text x="208" y="195" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">99.79% (28,477 : 61 sense)</text><text x="36" y="211" font-family="system-ui, sans-serif" font-size="9.1" font-weight="600" fill="#1e293b">Sponge RNA-seq run A</text>
+<rect x="36" y="215" width="165" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="215" width="164.8" height="14" rx="3" fill="#0369a1"/>
+<text x="208" y="226" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">99.85% (20,442 : 31 sense)</text><text x="36" y="242" font-family="system-ui, sans-serif" font-size="9.1" font-weight="600" fill="#1e293b">Sponge RNA-seq run B</text>
+<rect x="36" y="246" width="165" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="246" width="164.1" height="14" rx="3" fill="#0369a1"/>
+<text x="208" y="257" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">99.45% (543 : 3 sense)</text><text x="36" y="273" font-family="system-ui, sans-serif" font-size="9.1" font-weight="600" fill="#1e293b">Deep protist RNA run C</text>
+<rect x="36" y="277" width="165" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="277" width="165.0" height="14" rx="3" fill="#0369a1"/>
+<text x="208" y="288" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">100.00% (89 : 0 sense)</text><rect x="36" y="314" width="318" height="86" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="48" y="331" font-family="system-ui, sans-serif" font-size="9.7" font-weight="700" fill="#065f46">Raw Junction Audit (17 Runs, 645,328,369 Spots)</text>
+<text x="48" y="347" font-family="monospace" font-size="8.7" fill="#1e293b">Retained 5-prime crossings (strict): 183,543</text>
+<text x="48" y="362" font-family="monospace" font-size="8.7" fill="#1e293b">Retained 3-prime crossings (strict): 184,669</text>
+<text x="48" y="377" font-family="monospace" font-size="8.7" fill="#b91c1c">Genuine spliced exon-exon junctions: 0 (1 poly-A FP)</text>
+<text x="48" y="391" font-family="system-ui, sans-serif" font-size="8.5" fill="#065f46">Focaloop archive (199 KB, 472 targets): 0-byte offline audit ok.</text>
+<rect x="386" y="60" width="354" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="404" y="82" font-family="system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e293b">B. Positive Control: Host Coral Intron Excision</text>
+<text x="404" y="97" font-family="system-ui, sans-serif" font-size="9.0" fill="#64748b">Same metatranscriptome library splices coral host cox1 at 97.6%</text>
+
+<rect x="424.0" y="128" width="104.2" height="178" fill="#eff6ff"/>
+<rect x="528.2" y="128" width="115.1" height="178" fill="#fee2e2"/>
+<rect x="643.3" y="128" width="80.4" height="178" fill="#eff6ff"/>
+
+<text x="476.1" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#1d4ed8">Exon 1 (894 nt)</text>
+<text x="585.7" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#b91c1c">Group I Intron</text>
+<text x="683.5" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#1d4ed8">Exon 2</text>
+
+<line x1="424" y1="228.6" x2="724" y2="228.6" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+<line x1="424" y1="151.2" x2="724" y2="151.2" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+<line x1="424" y1="128" x2="424" y2="306" stroke="#94a3b8"/>
+<line x1="424" y1="306" x2="724" y2="306" stroke="#94a3b8"/>
+<text x="419" y="309" text-anchor="end" font-family="monospace" font-size="8.2" fill="#64748b">0</text>
+<text x="419" y="231.6" text-anchor="end" font-family="monospace" font-size="8.2" fill="#64748b">50k</text>
+<text x="419" y="154.2" text-anchor="end" font-family="monospace" font-size="8.2" fill="#64748b">100k</text>
+
+<polygon points="425.4,306.0 425.4,271.2 428.3,226.5 431.2,221.4 434.1,228.6 437.0,219.8 440.0,217.1 442.9,218.8 445.8,236.5 448.7,239.4 451.6,244.3 454.5,231.3 457.4,224.9 460.3,220.5 463.3,213.4 466.2,208.9 469.1,220.9 472.0,223.2 474.9,232.1 477.8,240.3 480.7,243.2 483.7,251.2 486.6,247.9 489.5,232.2 492.4,224.3 495.3,223.3 498.2,216.9 501.1,223.4 504.0,230.8 507.0,231.4 509.9,217.8 512.8,221.2 515.7,203.4 518.6,188.8 521.5,201.1 524.4,197.8 527.3,272.7 530.3,303.3 533.2,296.6 536.1,294.6 539.0,293.0 541.9,292.2 544.8,294.1 547.7,299.0 550.6,301.4 553.6,300.9 556.5,301.2 559.4,300.8 562.3,300.9 565.2,300.7 568.1,300.5 571.0,300.6 573.9,301.3 576.9,301.0 579.8,301.7 582.7,302.2 585.6,301.5 588.5,300.7 591.4,300.9 594.3,301.1 597.2,300.9 600.2,301.0 603.1,302.2 606.0,302.9 608.9,304.6 611.8,305.4 614.7,305.6 617.6,305.0 620.5,303.8 623.5,303.1 626.4,302.5 629.3,301.4 632.2,301.2 635.1,302.5 638.0,302.9 640.9,302.8 643.8,303.3 646.8,210.5 649.7,193.4 652.6,185.3 655.5,181.2 658.4,175.0 661.3,163.7 664.2,159.1 667.1,154.8 670.1,167.2 673.0,173.3 675.9,174.9 678.8,175.2 681.7,186.8 684.6,191.2 687.5,182.7 690.4,194.6 693.4,206.5 696.3,177.9 699.2,173.6 702.1,182.2 705.0,157.4 707.9,148.7 710.8,128.0 713.7,128.0 716.7,131.3 719.6,128.0 722.5,242.7 722.5,306.0" fill="#1d4ed8" opacity="0.16"/>
+<polyline points="425.4,271.2 428.3,226.5 431.2,221.4 434.1,228.6 437.0,219.8 440.0,217.1 442.9,218.8 445.8,236.5 448.7,239.4 451.6,244.3 454.5,231.3 457.4,224.9 460.3,220.5 463.3,213.4 466.2,208.9 469.1,220.9 472.0,223.2 474.9,232.1 477.8,240.3 480.7,243.2 483.7,251.2 486.6,247.9 489.5,232.2 492.4,224.3 495.3,223.3 498.2,216.9 501.1,223.4 504.0,230.8 507.0,231.4 509.9,217.8 512.8,221.2 515.7,203.4 518.6,188.8 521.5,201.1 524.4,197.8 527.3,272.7 530.3,303.3 533.2,296.6 536.1,294.6 539.0,293.0 541.9,292.2 544.8,294.1 547.7,299.0 550.6,301.4 553.6,300.9 556.5,301.2 559.4,300.8 562.3,300.9 565.2,300.7 568.1,300.5 571.0,300.6 573.9,301.3 576.9,301.0 579.8,301.7 582.7,302.2 585.6,301.5 588.5,300.7 591.4,300.9 594.3,301.1 597.2,300.9 600.2,301.0 603.1,302.2 606.0,302.9 608.9,304.6 611.8,305.4 614.7,305.6 617.6,305.0 620.5,303.8 623.5,303.1 626.4,302.5 629.3,301.4 632.2,301.2 635.1,302.5 638.0,302.9 640.9,302.8 643.8,303.3 646.8,210.5 649.7,193.4 652.6,185.3 655.5,181.2 658.4,175.0 661.3,163.7 664.2,159.1 667.1,154.8 670.1,167.2 673.0,173.3 675.9,174.9 678.8,175.2 681.7,186.8 684.6,191.2 687.5,182.7 690.4,194.6 693.4,206.5 696.3,177.9 699.2,173.6 702.1,182.2 705.0,157.4 707.9,148.7 710.8,128.0 713.7,128.0 716.7,131.3 719.6,128.0 722.5,242.7" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+
+<text x="424" y="320" font-family="monospace" font-size="8.2" fill="#475569">0 bp</text>
+<text x="528.2" y="320" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#b91c1c">894 bp</text>
+<text x="643.3" y="320" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#b91c1c">1,882 bp</text>
+<text x="724" y="320" text-anchor="end" font-family="monospace" font-size="8.2" fill="#475569">2.6 kb</text>
+
+<rect x="404" y="332" width="320" height="68" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="415" y="349" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#1e40af">Same-Library Host Splicing Proof</text>
+<text x="415" y="366" font-family="monospace" font-size="8.8" fill="#1e293b">Direct boundary reads: 689 spliced vs 17 unspliced (97.6%)</text>
+<text x="415" y="381" font-family="monospace" font-size="8.3" fill="#1e293b">Exons: 22.5k-112.9k/bin | Intron: 0.4k-3.4k (~20x drop)</text>
+<text x="415" y="394" font-family="system-ui, sans-serif" font-size="8.4" fill="#1e40af">Rules out generic library failure to capture spliced mitochondrial RNA.</text>
+</svg>
+      <div class="figure-caption">
+        <strong>Figure 2. Raw-Read Retention vs. Host Splicing Control.</strong> Panel A contrasts 99.45%–100.00% coding-strand polarity and 183,543 retained insert crossings against zero genuine exon-to-exon splices across 645.3 million read pairs. Panel B overlays raw read coverage across the host coral cytochrome oxidase gene in the exact same library, demonstrating clean intron excision (97.6% spliced).
+      </div>
+    </div>
+
+    <h2>3. Removing Aligner Match Bias Refutes Directional Boundary Selection</h2>
+    <p>
+      Because ribosomes jumping past an insert must re-pair with an identical downstream landing codon—or risk shifting frames—an earlier conjecture report noted that pairs of matching bases frequently bookend each insert. Yet dynamic programming aligners given a nucleotide match bonus actively slide splice junctions one or two bases sideways just to pocket extra nucleotide matches, creating illusory duplicate boundary codons out of pure algorithmic greed.
+    </p>
+    <p>
+      Re-aligning the entire 79-run cohort twice—once with a nucleotide match reward and once with pure amino-acid translation scoring carrying zero nucleotide bonus—exposes a massive artifact. Across 4,345 insert-rich segments, turning on match rewards inflates duplicate boundary calls by 39.7% (jumping from 17,373 to 24,264), and on strict motif-tagged segments by 44.9% (5,449 to 7,897). Stripping that bias back to zero-bonus protein scores still leaves a real structural signal across 746 unique strict inserts: 377 of 746 (50.5%) share identical two-base codons at take-off and landing in reading frame zero, outperforming shifted reading frames (4.56% and 6.57%), downstream triplet controls (8.45%), and shuffled compositional permutations (9.38%, odds ratio 9.87). Nearly nine in ten inserts (89.0%) inject frameshifts or stop codons, confirming true coding disruption rather than benign in-frame insertions.
+    </p>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pure Protein Aligner Audit and Controls">
+<rect width="760" height="430" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="28" font-family="system-ui, sans-serif" font-size="14.2" font-weight="700" fill="#0f172a">Figure 3. Pure-Protein Boundary Audit, Permutation Controls &amp; Symmetry Refutation</text>
+<text x="24" y="46" font-family="system-ui, sans-serif" font-size="9.8" fill="#475569">Removing aligner match reward prunes 44.9% duplicate-codon inflation, preserves 50.5% 2-bp matches, and refutes 24-vs-4 directional selection.</text>
+<rect x="20" y="60" width="350" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="36" y="82" font-family="system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e293b">A. Zero-Reward 2-bp Match vs. Controls</text>
+<text x="36" y="97" font-family="system-ui, sans-serif" font-size="9.0" fill="#64748b">Unique pure-protein strict TAAGNCC inserts (n = 746)</text>
+<text x="36" y="118" font-family="system-ui, sans-serif" font-size="9.1" font-weight="600" fill="#1e293b">Pure DP frame 0 (take-off == landing 2bp)</text>
+<rect x="36" y="122" width="195" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="122" width="164.3" height="16" rx="3" fill="#0f766e"/>
+<text x="238" y="134" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">377/746 (50.5%)</text><text x="36" y="156" font-family="system-ui, sans-serif" font-size="9.1" font-weight="600" fill="#1e293b">Compositional permutation baseline</text>
+<rect x="36" y="160" width="195" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="160" width="30.5" height="16" rx="3" fill="#64748b"/>
+<text x="238" y="172" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">70/746 (9.4%)</text><text x="36" y="194" font-family="system-ui, sans-serif" font-size="9.1" font-weight="600" fill="#1e293b">Downstream +4..+6 nt control</text>
+<rect x="36" y="198" width="195" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="198" width="27.5" height="16" rx="3" fill="#64748b"/>
+<text x="238" y="210" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">63/746 (8.4%)</text><text x="36" y="232" font-family="system-ui, sans-serif" font-size="9.1" font-weight="600" fill="#1e293b">Reading frame +1 offset</text>
+<rect x="36" y="236" width="195" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="236" width="21.4" height="16" rx="3" fill="#94a3b8"/>
+<text x="238" y="248" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">49/746 (6.6%)</text><text x="36" y="270" font-family="system-ui, sans-serif" font-size="9.1" font-weight="600" fill="#1e293b">Reading frame -1 offset</text>
+<rect x="36" y="274" width="195" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="274" width="14.8" height="16" rx="3" fill="#94a3b8"/>
+<text x="238" y="286" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">34/746 (4.6%)</text><rect x="36" y="314" width="318" height="86" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+<text x="48" y="331" font-family="system-ui, sans-serif" font-size="9.7" font-weight="700" fill="#b91c1c">Aligner Match-Reward Artifact (+44.9%)</text>
+<text x="48" y="347" font-family="monospace" font-size="8.6" fill="#1e293b">All hi-ins (4,345 seg): 17,373 -> 24,264 (+39.7%)</text>
+<text x="48" y="362" font-family="monospace" font-size="8.6" fill="#1e293b">TAAGNCC (234 seg): 5,449 -> 7,897 (+44.9%)</text>
+<text x="48" y="378" font-family="system-ui, sans-serif" font-size="8.5" fill="#7f1d1d">Zero-reward protein DP still shows 5.4x enrichment over</text>
+<text x="48" y="391" font-family="system-ui, sans-serif" font-size="8.5" fill="#7f1d1d">permutation (OR = 9.87, Fisher p = 9.4e-72).</text>
+<rect x="386" y="60" width="354" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="404" y="82" font-family="system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e293b">B. Boundary Mechanics &amp; Refuted Claims</text>
+<text x="404" y="97" font-family="system-ui, sans-serif" font-size="9.0" fill="#64748b">Symmetric boundary drift and low positional cue conservation</text>
+<text x="404" y="116" font-family="system-ui, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">Sense first codon (Code 4)</text>
+<rect x="404" y="122" width="180" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="404" y="122" width="167.0" height="16" rx="3" fill="#0369a1"/>
+<text x="590" y="134" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">692/746 (92.8%)</text>
+<text x="404" y="151" font-family="system-ui, sans-serif" font-size="8.4" fill="#475569">No stall/stop barrier at entry</text><text x="404" y="170" font-family="system-ui, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">Frameshift or Code-4 stop</text>
+<rect x="404" y="176" width="180" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="404" y="176" width="160.2" height="16" rx="3" fill="#0f766e"/>
+<text x="590" y="188" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">664/746 (89.0%)</text>
+<text x="404" y="205" font-family="system-ui, sans-serif" font-size="8.4" fill="#475569">True coding disruption inside insert</text><text x="404" y="224" font-family="system-ui, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">Flanking GGY + TAAGNCC-var</text>
+<rect x="404" y="230" width="180" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="404" y="230" width="75.0" height="16" rx="3" fill="#0d9488"/>
+<text x="590" y="242" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">311/746 (41.7%)</text>
+<text x="404" y="259" font-family="system-ui, sans-serif" font-size="8.4" fill="#475569">vs 2.41% shuffled control</text><text x="404" y="278" font-family="system-ui, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">Take-off vs Landing ref match</text>
+<rect x="404" y="284" width="180" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="404" y="284" width="96.7" height="16" rx="3" fill="#d97706"/>
+<text x="590" y="296" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">65/121 (53.7%)</text>
+<text x="404" y="313" font-family="system-ui, sans-serif" font-size="8.4" fill="#475569">65 vs 56 symmetric (p = 0.467)</text><text x="404" y="332" font-family="system-ui, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">Shared-locus motif conserved</text>
+<rect x="404" y="338" width="180" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="404" y="338" width="28.7" height="16" rx="3" fill="#dc2626"/>
+<text x="590" y="350" font-family="monospace" font-size="8.6" font-weight="700" fill="#0f172a">15/94 (16.0%)</text>
+<text x="404" y="367" font-family="system-ui, sans-serif" font-size="8.4" fill="#475569">vs 64.9% frameshift indels across spp.</text>
+</svg>
+      <div class="figure-caption">
+        <strong>Figure 3. Zero-Reward Aligner Audit and Boundary Refutations.</strong> Panel A benchmarks zero-bonus protein reconstruction (377/746, 50.5%) against reading-frame shifts and compositional permutations, alongside the +44.9% duplicate-codon inflation created by match bonuses. Panel B shows three skeptical realities: ordinary sense codons dominate insert entry (92.8%), divergent boundaries match upstream versus downstream references symmetrically (65 vs 56), and strict motifs hold at only 16.0% of shared loci.
+      </div>
+    </div>
+
+    <p>
+      Where the data sharpens skepticism is on the supposed evolutionary signature of how those boundaries arise. First, prior claims argued that whenever the two flanking codons encode different amino acids, the upstream take-off codon matches conserved relatives much more often than the downstream landing codon (24 versus 4), implying selective rescue of the take-off triplet. Measured without match bias across all 149 divergent boundary pairs, that asymmetry vanishes completely: take-off matches the reference 65 times versus 56 times for landing (two-sided binomial probability 0.4672). Second, strict conservation of the downstream seven-base motif across homologous positions sits at only 16.0% (15 of 94 pairs), while 64.9% differ by frameshifting indels and 92.8% begin with an ordinary Code-4 sense codon rather than a canonical stop stall signal. Those hallmarks match mobile elements leaving short target-site duplications that drift rapidly once landed—forcing any ribosome bypass mechanism to tolerate flexible cues rather than a rigid hairpin motif.
+    </p>
+
+    <h2>4. Downstream Exons Stay Tightly Constrained Under Purifying Selection</h2>
+    <p>
+      The strongest evolutionary counter-test against the pseudogene hypothesis asks what happens to protein sequence downstream of all fifty putative ribosomal jumps. If ribosomes routinely dropped off before reaching the end of cytochrome oxidase subunit 1, its second half would accumulate non-synonymous damage at neutral rates and trigger relaxed selection signals relative to uninterrupted protist relatives.
+    </p>
+    <p>
+      Testing all alignments under the mold-and-protozoan mitochondrial genetic code across both phylogenetic network compression and site-level codon models shows the exact opposite pattern. Across the full cytochrome oxidase gene, 420 of 445 codons (94.4%) evolve under significant purifying constraint with zero pervasively diversifying sites, and selection intensity actually slightly increases on insert-bearing branches (ratio 1.1018, p = 0.01425). Splitting the alignment cleanly into upstream and downstream halves reveals zero erosion after fifty consecutive bypasses: 163 of 178 downstream codons (91.6%) preserve purifying constraint with intensified selection parameter 1.1653 (p = 0.05962) and an estimated multi-hit error-sink weight of exactly 0.000. Mapped take-off codons themselves stay 93.0% conserved (40 of 43), while other respiratory subunits show moderate relaxation rather than functional collapse—though strong topological discordance across breakpoints underscores rapid lineage turnover and frequent insert replacement.
+    </p>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Molecular Evolution Selection Audit">
+<rect width="760" height="430" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="28" font-family="system-ui, sans-serif" font-size="14.2" font-weight="700" fill="#0f172a">Figure 4. Selection Audit (HyPhy 3 Wave-2, WALRUS, BUSHWHACKER, Code 4)</text>
+<text x="24" y="46" font-family="system-ui, sans-serif" font-size="10.4" fill="#475569">Downstream cox1 exons past 50 inserts keep 91.6% purifying constraint and intensified selection (K = 1.165), falsifying pseudogenization.</text>
+<rect x="20" y="60" width="350" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="36" y="82" font-family="system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e293b">A. Site-Level Purifying Conservation (FEL)</text>
+<text x="36" y="97" font-family="system-ui, sans-serif" font-size="9.0" fill="#64748b">Insert-bearing foreground branches vs Rhizaria background</text>
+<text x="36" y="110" font-family="system-ui, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">cox1 full (445 cod, 18 FG)</text>
+<rect x="36" y="114" width="185" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="114" width="174.6" height="14" rx="3" fill="#0f766e"/>
+<rect x="210.6" y="114" width="0.0" height="14" fill="#dc2626"/>
+<text x="228" y="125" font-family="monospace" font-size="8.5" font-weight="700" fill="#0f172a">420/445 (94.4% pur)</text><text x="36" y="145" font-family="system-ui, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">cox1 upstream (178 cod)</text>
+<rect x="36" y="149" width="185" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="149" width="173.6" height="14" rx="3" fill="#0f766e"/>
+<rect x="209.6" y="149" width="0.0" height="14" fill="#dc2626"/>
+<text x="228" y="160" font-family="monospace" font-size="8.5" font-weight="700" fill="#0f172a">167/178 (93.8% pur)</text><text x="36" y="180" font-family="system-ui, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">cox1 downstream (178 cod)</text>
+<rect x="36" y="184" width="185" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="184" width="169.4" height="14" rx="3" fill="#0f766e"/>
+<rect x="205.4" y="184" width="0.0" height="14" fill="#dc2626"/>
+<text x="228" y="195" font-family="monospace" font-size="8.5" font-weight="700" fill="#0f172a">163/178 (91.6% pur)</text><text x="36" y="215" font-family="system-ui, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">cox1 take-off codons (43)</text>
+<rect x="36" y="219" width="185" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="219" width="172.1" height="14" rx="3" fill="#0f766e"/>
+<rect x="208.1" y="219" width="0.0" height="14" fill="#dc2626"/>
+<text x="228" y="230" font-family="monospace" font-size="8.5" font-weight="700" fill="#0f172a">40/43 (93.0% pur)</text><text x="36" y="250" font-family="system-ui, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">atp1 (289 cod, 18 FG)</text>
+<rect x="36" y="254" width="185" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="254" width="162.0" height="14" rx="3" fill="#0f766e"/>
+<rect x="198.0" y="254" width="1.3" height="14" fill="#dc2626"/>
+<text x="228" y="265" font-family="monospace" font-size="8.5" font-weight="700" fill="#0f172a">253/289 (87.5% pur)</text><text x="36" y="285" font-family="system-ui, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">nad7 (285 cod, 16 FG)</text>
+<rect x="36" y="289" width="185" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="289" width="163.6" height="14" rx="3" fill="#0f766e"/>
+<rect x="199.6" y="289" width="0.0" height="14" fill="#dc2626"/>
+<text x="228" y="300" font-family="monospace" font-size="8.5" font-weight="700" fill="#0f172a">252/285 (88.4% pur)</text><text x="36" y="320" font-family="system-ui, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">nad4 (308 cod, 14 FG)</text>
+<rect x="36" y="324" width="185" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="324" width="127.9" height="14" rx="3" fill="#0f766e"/>
+<rect x="163.9" y="324" width="1.2" height="14" fill="#dc2626"/>
+<text x="228" y="335" font-family="monospace" font-size="8.5" font-weight="700" fill="#0f172a">213/308 (69.2% pur)</text><text x="36" y="355" font-family="system-ui, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">cox3 (205 cod, 3 FG)</text>
+<rect x="36" y="359" width="185" height="14" rx="3" fill="#e2e8f0"/>
+<rect x="36" y="359" width="82.1" height="14" rx="3" fill="#0f766e"/>
+<rect x="118.1" y="359" width="0.0" height="14" fill="#dc2626"/>
+<text x="228" y="370" font-family="monospace" font-size="8.5" font-weight="700" fill="#0f172a">91/205 (44.4% pur)</text><text x="36" y="400" font-family="system-ui, sans-serif" font-size="8.4" fill="#64748b">HyPhy 3 FEL (Code 4 Mold-Protozoan-mtDNA); 0 diversifying sites in cox1.</text>
+<rect x="386" y="60" width="354" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="404" y="82" font-family="system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e293b">B. RELAX Selection Intensity (K) &amp; Discordance</text>
+<text x="404" y="97" font-family="system-ui, sans-serif" font-size="9.0" fill="#64748b">K &gt; 1 intensified, K &lt; 1 relaxed vs uninterrupted clades</text>
+<line x1="538" y1="112" x2="538" y2="305" stroke="#94a3b8" stroke-dasharray="3,3"/>
+<text x="538" y="109" text-anchor="middle" font-family="monospace" font-size="8.0" fill="#64748b">K = 1.00</text><text x="404" y="133" font-family="system-ui, sans-serif" font-size="8.9" font-weight="600" fill="#1e293b">cox1 full</text>
+<line x1="538" y1="129" x2="545.1" y2="129" stroke="#0f766e" stroke-width="3.2"/>
+<circle cx="545.1" cy="129" r="4.2" fill="#0f766e"/>
+<text x="582" y="133" font-family="monospace" font-size="8.3" fill="#0f172a">K=1.102 Intensified (p=0.014)</text><text x="404" y="159" font-family="system-ui, sans-serif" font-size="8.9" font-weight="600" fill="#1e293b">cox1 upstream</text>
+<line x1="538" y1="155" x2="545.2" y2="155" stroke="#0f766e" stroke-width="3.2"/>
+<circle cx="545.2" cy="155" r="4.2" fill="#0f766e"/>
+<text x="582" y="159" font-family="monospace" font-size="8.3" fill="#0f172a">K=1.103 Intensified (p=0.0025)</text><text x="404" y="185" font-family="system-ui, sans-serif" font-size="8.9" font-weight="600" fill="#1e293b">cox1 downstream</text>
+<line x1="538" y1="181" x2="549.6" y2="181" stroke="#0d9488" stroke-width="3.2"/>
+<circle cx="549.6" cy="181" r="4.2" fill="#0d9488"/>
+<text x="582" y="185" font-family="monospace" font-size="8.3" fill="#0f172a">K=1.165 NO relaxation (p=0.060)</text><text x="404" y="211" font-family="system-ui, sans-serif" font-size="8.9" font-weight="600" fill="#1e293b">nad4</text>
+<line x1="538" y1="207" x2="536.1" y2="207" stroke="#64748b" stroke-width="3.2"/>
+<circle cx="536.1" cy="207" r="4.2" fill="#64748b"/>
+<text x="582" y="211" font-family="monospace" font-size="8.3" fill="#0f172a">K=0.972 Neutral K~1 (p=1.00)</text><text x="404" y="237" font-family="system-ui, sans-serif" font-size="8.9" font-weight="600" fill="#1e293b">nad7</text>
+<line x1="538" y1="233" x2="532.4" y2="233" stroke="#d97706" stroke-width="3.2"/>
+<circle cx="532.4" cy="233" r="4.2" fill="#d97706"/>
+<text x="582" y="237" font-family="monospace" font-size="8.3" fill="#0f172a">K=0.920 Mild relax (p=0.035)</text><text x="404" y="263" font-family="system-ui, sans-serif" font-size="8.9" font-weight="600" fill="#1e293b">atp1</text>
+<line x1="538" y1="259" x2="531.6" y2="259" stroke="#d97706" stroke-width="3.2"/>
+<circle cx="531.6" cy="259" r="4.2" fill="#d97706"/>
+<text x="582" y="263" font-family="monospace" font-size="8.3" fill="#0f172a">K=0.909 Mild relax (p=7.3e-5)</text><text x="404" y="289" font-family="system-ui, sans-serif" font-size="8.9" font-weight="600" fill="#1e293b">cox3 (3 FG)</text>
+<line x1="538" y1="285" x2="513.5" y2="285" stroke="#b45309" stroke-width="3.2"/>
+<circle cx="513.5" cy="285" r="4.2" fill="#b45309"/>
+<text x="582" y="289" font-family="monospace" font-size="8.3" fill="#0f172a">K=0.650 Sparse-taxon (p=0.0018)</text><rect x="404" y="314" width="318" height="86" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="415" y="331" font-family="system-ui, sans-serif" font-size="9.6" font-weight="700" fill="#1e40af">WALRUS Error-Sink, BUSHWHACKER &amp; GARD</text>
+<text x="415" y="347" font-family="monospace" font-size="8.6" fill="#1e293b">WALRUS error-sink weight = 0.000 across all 7 sets</text>
+<text x="415" y="362" font-family="monospace" font-size="8.6" fill="#1e293b">BUSTED-PH cox1 downstream: p_gene = 0.429 (no false dN/dS)</text>
+<text x="415" y="377" font-family="monospace" font-size="8.6" fill="#1e293b">GARD discordance: cox1 344.6, nad7 267.0, atp1 243.7 AICc</text>
+<text x="415" y="391" font-family="monospace" font-size="8.6" fill="#1e293b">BUSHWHACKER MDL ratio: cox1 0.952, nad7 0.934 vs star</text>
+</svg>
+      <div class="figure-caption">
+        <strong>Figure 4. Code-4 Selection Constraint Across Exons and Genes.</strong> Panel A charts purifying codon fractions under fixed-effects likelihood models, showing 91.6% conservation in downstream cytochrome oxidase exons and 93.0% at take-off codons. Panel B compares selection intensity parameter K relative to uninterrupted mitochondrial relatives, alongside zero error-sink contamination and strong topological discordance across gene partitions.
+      </div>
+    </div>
+
+    <h2>5. The Fifty-Step Processivity Cliff and Pre-Bench Triage</h2>
+    <p>
+      Putting all lines together leaves one decisive quantitative hurdle before biological proof. If each jump succeeds independently only half the time—matching canonical single-site translational bypassing efficiency in phage or yeast—then clearing fifty inserts sequentially leaves a full-length completion probability of roughly nine in ten quadrillion. Even at 90% success per site, fewer than 0.6% of ribosomes survive fifty consecutive gaps; reaching roughly 22% full-length protein requires ~97% per-insert fidelity or a cooperative processive complex akin to mammalian selenoprotein translation factors. Yet not a single foraminiferal ribosome profiling experiment exists in public sequence archives today.
+    </p>
+    <p>
+      Instead of launching an immediate $155,000 single-cell culturing, deep ribosome profiling, and shotgun structural biology campaign, three sequential bench gates priced at $21,500 resolve the core ambiguities first and avoid $133,500 (86.1%) in wasted spend.
+    </p>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Processivity Threshold and Three-Gate Bench Triage">
+<rect width="760" height="430" rx="8" fill="#fafbfc" stroke="#d9e2ec"/>
+<text x="24" y="28" font-family="system-ui, sans-serif" font-size="14.2" font-weight="700" fill="#0f172a">Figure 5. Sequential Processivity Threshold &amp; Three-Gate Bench Triage</text>
+<text x="24" y="46" font-family="system-ui, sans-serif" font-size="10.4" fill="#475569">Fifty consecutive jumps impose a 97% per-insert efficiency floor, motivating three gated assays that avoid $133,500 in exploratory spend.</text>
+<rect x="20" y="60" width="350" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="36" y="82" font-family="system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e293b">A. The 50-Bypass Processivity Cliff</text>
+<text x="36" y="97" font-family="system-ui, sans-serif" font-size="9.0" fill="#64748b">Independent-step survival p^50 (full-length cox1 protein yield)</text>
+
+<line x1="62" y1="244.2" x2="348" y2="244.2" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+<line x1="62" y1="168.1" x2="348" y2="168.1" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+<line x1="62" y1="130" x2="62" y2="295" stroke="#94a3b8"/>
+<line x1="62" y1="295" x2="348" y2="295" stroke="#94a3b8"/>
+<text x="57" y="298" text-anchor="end" font-family="monospace" font-size="8.2" fill="#64748b">0%</text>
+<text x="57" y="247.2" text-anchor="end" font-family="monospace" font-size="8.2" fill="#64748b">20%</text>
+<text x="57" y="171.1" text-anchor="end" font-family="monospace" font-size="8.2" fill="#64748b">50%</text>
+
+<polygon points="62.0,295.0 62.0,295.0 176.4,295.0 233.6,295.0 290.8,293.7 319.4,275.5 330.8,239.6 336.6,202.6 342.3,141.4 342.3,295.0" fill="#0f766e" opacity="0.16"/>
+<polyline points="62.0,295.0 176.4,295.0 233.6,295.0 290.8,293.7 319.4,275.5 330.8,239.6 336.6,202.6 342.3,141.4" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="62.0" cy="295.0" r="3.8" fill="#0f766e"/>
+<text x="74.0" y="287.0" text-anchor="middle" font-family="monospace" font-size="8.0" font-weight="700" fill="#0f172a">0.0%</text><circle cx="290.8" cy="293.7" r="3.8" fill="#0f766e"/>
+<text x="290.8" y="285.7" text-anchor="middle" font-family="monospace" font-size="8.0" font-weight="700" fill="#0f172a">0.5%</text><circle cx="319.4" cy="275.5" r="3.8" fill="#0f766e"/>
+<text x="303.4" y="269.5" text-anchor="middle" font-family="monospace" font-size="8.0" font-weight="700" fill="#0f172a">7.7%</text><circle cx="330.8" cy="239.6" r="3.8" fill="#0f766e"/>
+<text x="306.8" y="235.6" text-anchor="middle" font-family="monospace" font-size="8.0" font-weight="700" fill="#0f172a">21.8%</text><circle cx="342.3" cy="141.4" r="3.8" fill="#0f766e"/>
+<text x="320.3" y="146.4" text-anchor="middle" font-family="monospace" font-size="8.0" font-weight="700" fill="#0f172a">60.5%</text>
+
+<text x="62.0" y="309" text-anchor="middle" font-family="monospace" font-size="8.1" fill="#475569">0.50</text>
+<text x="205.0" y="309" text-anchor="middle" font-family="monospace" font-size="8.1" fill="#475569">0.75</text>
+<text x="290.8" y="309" text-anchor="middle" font-family="monospace" font-size="8.1" fill="#475569">0.90</text>
+<text x="342.3" y="309" text-anchor="middle" font-family="monospace" font-size="8.1" fill="#475569">0.99/step</text>
+
+<rect x="36" y="324" width="318" height="76" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="48" y="340" font-family="system-ui, sans-serif" font-size="9.6" font-weight="700" fill="#92400e">Why Independent Bypassing Collapses</text>
+<text x="48" y="356" font-family="monospace" font-size="8.5" fill="#1e293b">0.50^50 = 8.9e-16   |   0.90^50 = 0.52%   |   0.97^50 = 21.8%</text>
+<text x="48" y="371" font-family="system-ui, sans-serif" font-size="8.6" fill="#1e293b">Needs ~97% per-insert efficiency or SelP-like processive ramp.</text>
+<text x="48" y="386" font-family="system-ui, sans-serif" font-size="8.6" fill="#92400e">Zero foraminiferal Ribo-seq runs exist in public SRA/ENA.</text>
+<rect x="386" y="60" width="354" height="352" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="404" y="82" font-family="system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e293b">B. 2026 U.S. 3-Gate Pre-Bench Triage Budget</text>
+<text x="404" y="97" font-family="system-ui, sans-serif" font-size="9.0" fill="#64748b">Benchmarked to core facility rates (-86.1% spend)</text>
+
+<text x="404" y="122" font-family="system-ui, sans-serif" font-size="10.0" font-weight="700" fill="#b91c1c">Naive Full Campaign: $155,000</text>
+<rect x="404" y="128" width="99" height="22" fill="#991b1b"/>
+<rect x="503" y="128" width="107" height="22" fill="#dc2626"/>
+<rect x="610" y="128" width="113" height="22" fill="#ef4444"/>
+<text x="453" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff">Culture $48k</text>
+<text x="556" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff">Ribo/RNA $52k</text>
+<text x="666" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" font-weight="700" fill="#ffffff">MS/Cryo $55k</text>
+
+<text x="404" y="176" font-family="system-ui, sans-serif" font-size="10.0" font-weight="700" fill="#166534">Post-Audit 3-Gate Triage: $21,500 (-86.1%)</text>
+<rect x="404" y="182" width="8" height="22" fill="#0d9488"/>
+<rect x="412" y="182" width="13" height="22" fill="#16a34a"/>
+<rect x="425" y="182" width="24" height="22" fill="#22c55e"/>
+<text x="458" y="197" font-family="monospace" font-size="8.9" font-weight="700" fill="#166534">$3.8k + $6.2k + $11.5k ($133,500 avoided)</text>
+
+<rect x="404" y="218" width="318" height="54" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="415" y="235" font-family="system-ui, sans-serif" font-size="9.6" font-weight="700" fill="#1e40af">Gate 1 ($3,800): Polysome Fraction + Polycistronic ddPCR</text>
+<text x="415" y="250" font-family="system-ui, sans-serif" font-size="8.6" fill="#334155">Separate heavy polysome cox1-nad2 RNA from precursor pool</text>
+<text x="415" y="263" font-family="system-ui, sans-serif" font-size="8.6" fill="#334155">on banked coral holobionts; halt if purely non-polysomal.</text>
+
+<rect x="404" y="280" width="318" height="54" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+<text x="415" y="297" font-family="system-ui, sans-serif" font-size="9.6" font-weight="700" fill="#166534">Gate 2 ($6,200): Code-4 Multi-Insert Reporter Dilution</text>
+<text x="415" y="312" font-family="system-ui, sans-serif" font-size="8.6" fill="#334155">Measure full-length yield across 1, 3, and 10 native inserts vs</text>
+<text x="415" y="325" font-family="system-ui, sans-serif" font-size="8.6" fill="#334155">scrambled frameshifts; distinguishes p^50 collapse vs ramp.</text>
+
+<rect x="404" y="342" width="318" height="56" rx="5" fill="#fff7ed" stroke="#fdba74"/>
+<text x="415" y="359" font-family="system-ui, sans-serif" font-size="9.6" font-weight="700" fill="#9a3412">Gate 3 ($11,500): Downstream Heavy-Isotope PRM/MRM</text>
+<text x="415" y="374" font-family="system-ui, sans-serif" font-size="8.6" fill="#334155">Quantify conserved C-terminal cox1 peptides past insert #25</text>
+<text x="415" y="387" font-family="system-ui, sans-serif" font-size="8.6" fill="#334155">and #50 at >=3 transitions without full cryo-EM campaign.</text>
+</svg>
+      <div class="figure-caption">
+        <strong>Figure 5. Processivity Threshold and Three-Gate Triage Plan.</strong> Panel A maps expected full-length yield after 50 sequential jumps under independent per-step efficiency, showing why sub-95% single-step bypassing collapses exponentially. Panel B breaks down a $21,500 three-gate assay path against a $155,000 full campaign (-86.1% cost reduction).
+      </div>
+    </div>
+
+    <h2>6. EvoMeter Rubric Breakdown &amp; Remaining Uncertainty</h2>
+    <div class="evometer-grid">
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>H &middot; HYPOTHESIS</span><span>8x weight</span></div>
+        <div class="evo-score">3 / 5</div>
+        <div class="evo-note">183.5k retained vs 0 spliced reads, 97.6% host splicing control, and 91.6% downstream purifying constraint; tempered by spacer trap &amp; processivity gap.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>I &middot; INFRASTRUCTURE</span><span>5x weight</span></div>
+        <div class="evo-score">4 / 5</div>
+        <div class="evo-note">86-run Logan scan, zero-reward C alignment audit, 645.3M raw spot check, zero-byte archive queries, and Code-4 codon modeling.</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>N &middot; NOVELTY</span><span>4x weight</span></div>
+        <div class="evo-score">5 / 5</div>
+        <div class="evo-note">Quantifies +44.9% match-reward inflation and overturns 24-vs-4 boundary asymmetry (re-tested 65 vs 56, p = 0.467).</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>T &middot; TRACTABILITY</span><span>2x weight</span></div>
+        <div class="evo-score">4 / 5</div>
+        <div class="evo-note">Concrete three-gate $21,500 validation roadmap isolates polysomes, reporters, and downstream peptides (-86.1% cost).</div>
+      </div>
+      <div class="evo-axis">
+        <div class="evo-axis-head"><span>D &middot; DATA DEPTH</span><span>1x weight</span></div>
+        <div class="evo-score">5 / 5</div>
+        <div class="evo-note">Open multi-study INSDC cohort spanning 507.3 million contigs and 645,328,369 deep sequencing pairs.</div>
+      </div>
+    </div>
+
+    <div class="gaps-card">
+      <strong>Key Unresolved Caveats &amp; Failure Modes Audited:</strong>
+      <ul>
+        <li><strong>Unprocessed polycistronic pool:</strong> Continuous 224.9-hit coverage across the 1,015-nt intergenic spacer between adjacent genes shows many molecules are uncut precursors prior to maturation or ribosome loading.</li>
+        <li><strong>Polysome &amp; peptide gap:</strong> Zero foraminiferal ribosome footprint libraries and zero targeted downstream peptide spectra exist in public repositories, making polysome enrichment and downstream mass spectrometry decisive.</li>
+        <li><strong>Symmetric boundary drift:</strong> Equal reference-match rates on take-off versus landing codons (65 vs 56) and low shared-position motif conservation (16.0%) indicate target-site duplication origins requiring flexible decoding cues rather than one rigid motif.</li>
+      </ul>
+    </div>
+
+    <h2>7. Interactive Verification Ledger</h2>
+    <p>
+      Filter or sort every quantitative module, statistical control, raw-read check, evolutionary test, and bench gate in the table below. Click column headers to sort numerically or alphabetically.
+    </p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Modules</button>
+      <button class="filter-btn" data-filter="screening">Cohort &amp; Aligner</button>
+      <button class="filter-btn" data-filter="raw">Raw RNA &amp; Archive</button>
+      <button class="filter-btn" data-filter="evo">Selection &amp; Network</button>
+      <button class="filter-btn" data-filter="triage">Bench Triage</button>
+      <input id="ledgerSearch" class="filter-input" type="search" placeholder="Search locus, test, metric...">
+    </div>
+
+    <div class="table-scroll">
+      <table class="blog-table" id="auditLedger">
+        <thead>
+          <tr>
+            <th>Module / Test</th>
+            <th>Scope</th>
+            <th>Observed Value</th>
+            <th>Null / Control / Benchmark</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-cat="screening">
+            <td><strong>Logan Multi-Cohort Screen</strong><br><span class="mono">SQUINT v0.2.3 (Code 4)</span></td>
+            <td class="mono">86 runs (507,290,367 contigs)</td>
+            <td class="mono">85 in Logan; 72 runs &ge;5 TAAGNCC (4,069 contigs)</td>
+            <td class="mono">62 strict protist genes across 29 runs</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="screening">
+            <td><strong>Coral Holobiont Contig 69410</strong><br><span class="mono">SRR6256312_69410 (7,255 nt)</span></td>
+            <td class="mono">cox1 + spacer + nad2</td>
+            <td class="mono">49 pure / 50 MR breaks (cox1); 20 / 21 (nad2)</td>
+            <td class="mono">0 close uninterrupted cox1 copy (Jaccard &le;0.266)</td>
+            <td><span class="badge-pass">Confirmed</span></td>
+          </tr>
+          <tr data-cat="screening">
+            <td><strong>Polycistronic Spacer Coverage</strong><br><span class="mono">SRR6256312 25-bp sliding depth</span></td>
+            <td class="mono">cox1 vs 1,015-nt spacer vs nad2</td>
+            <td class="mono">272.8 vs 224.9 vs 164.8 sense hits/bin</td>
+            <td class="mono">99.85% sense (66,882 vs 98 antisense)</td>
+            <td><span class="badge-warn">Precursor Trap</span></td>
+          </tr>
+          <tr data-cat="screening">
+            <td><strong>Aligner Match-Reward Bias</strong><br><span class="mono">Pure DP (0 bonus) vs +4 MR</span></td>
+            <td class="mono">4,345 hi-ins &amp; 234 TAAGNCC segs</td>
+            <td class="mono">+39.7% (17,373&rarr;24,264) &amp; +44.9% (5,449&rarr;7,897)</td>
+            <td class="mono">Zero-bonus DP isolates genuine codon repeats</td>
+            <td><span class="badge-warn">Artifact Pruned</span></td>
+          </tr>
+          <tr data-cat="screening">
+            <td><strong>2-bp Codon Match Enrichment</strong><br><span class="mono">Pure DP unique inserts</span></td>
+            <td class="mono">n = 746 strict inserts</td>
+            <td class="mono">377 / 746 (50.54%); 89.01% FS/stop</td>
+            <td class="mono">9.38% perm (OR 9.87, p=9.4e-72); 4.56–8.45% frame ctrls</td>
+            <td><span class="badge-pass">5.4x Signal</span></td>
+          </tr>
+          <tr data-cat="screening">
+            <td><strong>Take-Off vs Landing Ref Match</strong><br><span class="mono">Divergent codon pairs (n=149)</span></td>
+            <td class="mono">Zero-bonus pure DP boundaries</td>
+            <td class="mono">65 take-off vs 56 landing matches</td>
+            <td class="mono">Two-sided binomial p = 0.467 (vs prior 24 vs 4)</td>
+            <td><span class="badge-warn">Claim Refuted</span></td>
+          </tr>
+          <tr data-cat="screening">
+            <td><strong>Homologous Motif &amp; Entry Check</strong><br><span class="mono">94 shared pairs / 746 entries</span></td>
+            <td class="mono">GGC + TAAGNCC at shared loci</td>
+            <td class="mono">15/94 (15.96%) strict; 92.8% sense entry</td>
+            <td class="mono">64.9% frameshifting indels across pairs</td>
+            <td><span class="badge-warn">Flexible Cue</span></td>
+          </tr>
+          <tr data-cat="raw">
+            <td><strong>Deep Spot-Level Retention</strong><br><span class="mono">17 FASTQ runs (C spot scanner)</span></td>
+            <td class="mono">645,328,369 raw read pairs</td>
+            <td class="mono">183,543 5&prime; &amp; 184,669 3&prime; strict retained</td>
+            <td class="mono">0 genuine spliced junctions (1 poly-A FP)</td>
+            <td><span class="badge-pass">0 Splices</span></td>
+          </tr>
+          <tr data-cat="raw">
+            <td><strong>Stranded Sense Polarity</strong><br><span class="mono">ERR9489133 / SRR8820976 / SRR31736927</span></td>
+            <td class="mono">Stranded RNA libraries + 5 contigs</td>
+            <td class="mono">99.45%–100.00% &amp; 99.79%–99.92% sense</td>
+            <td class="mono">Minus-strand nad4 flips cleanly (99.79% sense)</td>
+            <td><span class="badge-pass">Sense Only</span></td>
+          </tr>
+          <tr data-cat="raw">
+            <td><strong>Host Coral Intron Control</strong><br><span class="mono">NC_008167 Siderastrea cox1</span></td>
+            <td class="mono">Same SRR6256312 library</td>
+            <td class="mono">689 spliced vs 17 unspliced (97.6%)</td>
+            <td class="mono">Exon 22.5k–112.9k vs intron 0.4k–3.4k (~20x drop)</td>
+            <td><span class="badge-pass">Positive Ctrl</span></td>
+          </tr>
+          <tr data-cat="raw">
+            <td><strong>Focaloop v0.5.4 Archive Audit</strong><br><span class="mono">c224.focaloop.tar.zst (199 KB)</span></td>
+            <td class="mono">17 samples, 472 targets, 3 queries</td>
+            <td class="mono">Host spliced cox1 log2FC=+4.11 (coral vs sponge)</td>
+            <td class="mono">0 new network bytes; alpha wealth 0.03645</td>
+            <td><span class="badge-pass">Offline Verified</span></td>
+          </tr>
+          <tr data-cat="evo">
+            <td><strong>cox1 Full &amp; Downstream Exons</strong><br><span class="mono">HyPhy 3 Wave-2 + WALRUS (Code 4)</span></td>
+            <td class="mono">18 FG vs 18 BG (445 / 178 cod)</td>
+            <td class="mono">94.4% full / 91.6% downstream purifying</td>
+            <td class="mono">RELAX K=1.102 (p=0.014) / K=1.165 (p=0.060); ESW=0.0</td>
+            <td><span class="badge-pass">Constraint Holds</span></td>
+          </tr>
+          <tr data-cat="evo">
+            <td><strong>cox1 Take-Off Boundary Codons</strong><br><span class="mono">FEL FG site-wise audit</span></td>
+            <td class="mono">43 mapped take-off codons</td>
+            <td class="mono">40 / 43 (93.0%) purifying (med beta 0.017)</td>
+            <td class="mono">Body codons 380 / 402 (94.5%) purifying</td>
+            <td><span class="badge-pass">Conserved</span></td>
+          </tr>
+          <tr data-cat="evo">
+            <td><strong>Other Insert-Rich Genes</strong><br><span class="mono">atp1 / nad7 / nad4 / cox3</span></td>
+            <td class="mono">3–18 FG vs 11–18 BG taxa</td>
+            <td class="mono">44.4%–88.4% FEL purifying; RELAX K=0.65–0.97</td>
+            <td class="mono">GARD &Delta;AICc 173.8–344.6; BUSHWHACKER MDL 0.93–1.25</td>
+            <td><span class="badge-warn">Gene-Specific</span></td>
+          </tr>
+          <tr data-cat="evo">
+            <td><strong>50-Step Processivity Floor</strong><br><span class="mono">Independent survival p^50</span></td>
+            <td class="mono">50 sequential bypasses in cox1</td>
+            <td class="mono">p=0.50 &rarr; 8.9e-16; p=0.90 &rarr; 0.52%</td>
+            <td class="mono">Requires ~97%/step (21.8%) or ramp; 0 foram Ribo-seq</td>
+            <td><span class="badge-warn">Open Hurdle</span></td>
+          </tr>
+          <tr data-cat="triage">
+            <td><strong>Gate 1: Polysome &amp; ddPCR</strong><br><span class="mono">$3,800 (vs $48k culturing)</span></td>
+            <td class="mono">Banked coral/sponge RNA gradients</td>
+            <td class="mono">Require &ge;20% cox1-nad2 RNA in polysomes</td>
+            <td class="mono">Halt spend immediately if non-polysomal precursor</td>
+            <td><span class="badge-ctrl">Gate 1</span></td>
+          </tr>
+          <tr data-cat="triage">
+            <td><strong>Gate 2: Code-4 Processivity Assay</strong><br><span class="mono">$6,200 (vs $52k Ribo-seq)</span></td>
+            <td class="mono">1 vs 3 vs 10 native cox1 inserts</td>
+            <td class="mono">Measure decay curve vs scrambled controls</td>
+            <td class="mono">Tests p^n exponential drop vs processive complex</td>
+            <td><span class="badge-ctrl">Gate 2</span></td>
+          </tr>
+          <tr data-cat="triage">
+            <td><strong>Gate 3: Downstream PRM MS</strong><br><span class="mono">$11,500 (vs $55k MS/Cryo)</span></td>
+            <td class="mono">C-term cox1 peptides past #25/#50</td>
+            <td class="mono">&ge;3 heavy-labeled transitions downstream</td>
+            <td class="mono">Total $21,500 saves $133,500 (86.1%)</td>
+            <td><span class="badge-ctrl">Gate 3</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Related Audits in This Series</h3>
+    <div class="sibling-strip">
+      <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Master Scorecard</a>
+      <a class="link-pill" href="2026-12-22-sar11-hairpin-insert-bypass-conjecture-222.html">Conjecture #222 &middot; SAR11 Hairpins</a>
+      <a class="link-pill" href="2026-12-21-fungal-mito-valine-trna-stop-skip-conjecture-67.html">Conjecture #67 &middot; Fungal Mito Skip</a>
+      <a class="link-pill" href="2026-12-21-wasp-mito-cu-twobase-codon-conjecture-121.html">Conjecture #121 &middot; Wasp Mito CU</a>
+      <a class="link-pill" href="2026-12-21-mealybug-t3ef-mito-frameshift-conjecture-256.html">Conjecture #256 &middot; Mealybug T3ef</a>
+      <a class="link-pill" href="2026-12-20-mc38-four-tumors-conjecture-290.html">Conjecture #290 &middot; MC38 Four Tumors</a>
+      <a class="link-pill" href="2026-12-18-linc03112-microprotein-conjecture-25.html">Conjecture #25 &middot; LINC03112</a>
+    </div>
+
+    <footer class="audit-footer">
+      <strong>Methods &amp; Reproducibility:</strong> All contig screens, three-frame Code-4 insert reconstructions, raw-read junction audits, host splicing controls, and molecular evolution tests ran exclusively on authentic public INSDC/ENA/SRA and Logan v1.2 datasets using pure in-house tooling (<code>SQUINT v0.2.3</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, Wave-2 <code>HyPhy 3</code>, and <code>Focaloop v0.5.4</code> offline archive <code>c224.focaloop.tar.zst</code>). Zero synthetic curves or placeholder outputs were used.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var activeFilter = 'all';
+      var buttons = document.querySelectorAll('.filter-btn');
+      var searchInput = document.getElementById('ledgerSearch');
+      var table = document.getElementById('auditLedger');
+      var tbody = table.querySelector('tbody');
+      var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        rows.forEach(function (tr) {
+          var cat = tr.getAttribute('data-cat');
+          var txt = tr.textContent.toLowerCase();
+          var catOk = activeFilter === 'all' || cat === activeFilter;
+          var qOk = !q || txt.indexOf(q) !== -1;
+          tr.style.display = catOk && qOk ? '' : 'none';
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      var sortDir = 1;
+      var lastCol = -1;
+      var headers = table.querySelectorAll('th');
+      headers.forEach(function (th, idx) {
+        th.addEventListener('click', function () {
+          sortDir = (lastCol === idx) ? -sortDir : 1;
+          lastCol = idx;
+          rows.sort(function (a, b) {
+            var ta = a.children[idx].textContent.trim().toLowerCase();
+            var tb = b.children[idx].textContent.trim().toLowerCase();
+            return ta.localeCompare(tb, undefined, { numeric: true }) * sortDir;
+          });
+          rows.forEach(function (r) { tbody.appendChild(r); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
