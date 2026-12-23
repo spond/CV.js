@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Does a Prophage Ribozyme Circularize Its Downstream Transcript? (#83) | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Does a Prophage Ribozyme Circularize Its Downstream Transcript? (#83)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-22-lactobacillus-prophage-ribozyme-circrna-conjecture-83.html">
+    <meta name="twitter:description" content="Audit across 1,353 bacterial genomes, pure cultures, 1.97 billion gut reads, ribosome profiling, and mass spectra proves natural circularization in Ligilactobacillus murinus while bounding translation claims.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_83_card.png">
+
+    <meta property="og:title" content="Does a Prophage Ribozyme Circularize Its Downstream Transcript? (Conjecture #83)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-22-lactobacillus-prophage-ribozyme-circrna-conjecture-83.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_83_card.png">
+    <meta property="og:description" content="Independent multi-omic forensic audit of Conjecture #83 using SQUINT, BUSHWHACKER, HyPhy 3, WALRUS, Focaloop, and riboloop.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --core-teal: #0f766e;
+            --core-ink: #0f172a;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.7; color: var(--text-dark); background-color: #ffffff; }
+        .container-narrow { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+        header.blog-header { padding: 1.4rem 0; border-bottom: 1px solid var(--border-gray); margin-bottom: 2.2rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        .badge-tag { display: inline-block; background: #d1fae5; color: #065f46; border: 1px solid #34d399; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
+        h1.post-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 2.68rem; line-height: 1.12; margin-bottom: 1rem; color: #0f172a; }
+        p.subtitle { font-size: 1.13rem; color: #334155; line-height: 1.62; margin-bottom: 1.35rem; }
+        h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.95rem; margin-top: 2.5rem; margin-bottom: 0.9rem; color: #0f172a; border-bottom: 1px solid var(--border-gray); padding-bottom: 0.35rem; }
+        h3 { font-size: 1.18rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.65rem; color: #0f172a; }
+        p { margin-bottom: 1.1rem; font-size: 1.02rem; }
+        ul, ol { margin-bottom: 1.2rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1rem; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.1rem 0 1.6rem 0; }
+        .link-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; text-decoration: none; }
+        a.link-pill:hover { background: #e2e8f0; text-decoration: none; color: #0f172a; }
+        .link-pill-primary { background: var(--core-indigo); color: #ffffff; border-color: var(--core-indigo); }
+        a.link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff; }
+        .hero-dark-card { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f8fafc; border-radius: 12px; padding: 1.4rem 1.5rem; margin: 1.5rem 0; }
+        .hero-dark-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #34d399; margin-bottom: 0.9rem; font-weight: 700; }
+        .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+        .kpi-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(52,211,153,0.30); border-radius: 8px; padding: 0.85rem 0.85rem; }
+        .kpi-num { font-family: 'JetBrains Mono', monospace; font-size: 1.28rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem; }
+        .kpi-lbl { font-size: 0.8rem; color: #cbd5e1; line-height: 1.4; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #991b1b; }
+        .callout-box { background-color: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background-color: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-teal { background-color: #f0fdfa; border-left: 4px solid var(--clade-teal); padding: 1.15rem 1.35rem; margin: 1.6rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.45rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .callout-amber .callout-title { color: #92400e; }
+        .callout-teal .callout-title { color: #0f766e; }
+        .figure-container { margin: 1.9rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        .figure-container svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.8rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.52; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0 0.8rem 0; }
+        .filter-btn { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 5px 11px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; cursor: pointer; }
+        .filter-btn.active { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff; }
+        table.audit-table { width: 100%; border-collapse: collapse; margin: 1.1rem 0 1.6rem 0; font-size: 0.82rem; }
+        table.audit-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.audit-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        table.audit-table tbody tr:hover { background: #f8fafc; }
+        .evometer-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1.1rem 1.25rem; margin: 1.4rem 0; }
+        .evometer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 1rem 0 0 0; }
+        .evo-cell { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.65rem; text-align: center; }
+        .evo-score { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+        .evo-lbl { font-size: 0.76rem; color: #475569; margin-top: 2px; }
+        footer.blog-footer { margin-top: 3.5rem; padding: 2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.88rem; }
+        .d-flex { display: flex; } .justify-content-between { justify-content: space-between; } .align-items-center { align-items: center; } .flex-wrap { flex-wrap: wrap; } .mb-0 { margin-bottom: 0; } .mb-2 { margin-bottom: 0.5rem; } .mt-2 { margin-top: 0.5rem; }
+        @media (max-width: 760px) {
+            .figure-container { margin: 1.4rem 0; padding: 10px; }
+            .evometer-grid { grid-template-columns: repeat(2, 1fr); }
+            h1.post-title { font-size: 2.1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow d-flex justify-content-between align-items-center flex-wrap">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Scorecard</a>
+            <span class="badge-tag">Conjecture #83 &middot; EvoMeter 84/100</span>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Scorecard Overview</a>
+            <a href="https://conjectures.claude.com/genome-gazing/83" target="_blank" rel="noopener" class="link-pill">Original Conjecture #83</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+        </div>
+
+        <h1 class="post-title">Does a Prophage Ribozyme Circularize Its Downstream Transcript?</h1>
+        <p class="subtitle">
+            An empirical audit spans 1,353 bacterial genomes, pure lactic acid bacterial cultures, 1.97 billion gut reads, ribosome footprinting, and mass spectra. Natural circularization occurs in live <em>Ligilactobacillus murinus</em> and mouse gut microbiomes. Peptide translation remains unconfirmed.
+        </p>
+
+        <div class="hero-dark-card">
+            <div class="hero-dark-label">Audit Snapshot Across Primary Bacterial, Gut &amp; Proteomic Cohorts</div>
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-num">23 / 30</div>
+                    <div class="kpi-lbl">Independent lineages with stop-free circle reading frames (7.59 expected)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">3,721</div>
+                    <div class="kpi-lbl">Exact 192-base back-splice junctions in <em>L. murinus</em> cultures (0 in neg control)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">936 vs 0</div>
+                    <div class="kpi-lbl">Mouse gut transcript back-splices vs matched stool genetic libraries</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">20 / 30</div>
+                    <div class="kpi-lbl">Host transcript joins landing specifically on target codons (42.7x enrichment)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-num">0 PSMs</div>
+                    <div class="kpi-lbl">Circle peptides across 64,917 mass spectra &amp; no frame-0 Ribo-seq phasing (p=0.055)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="evometer-box">
+            <strong>EvoMeter Triage Score: 84/100</strong> &mdash; <em>Strong Mechanistic Evidence: Natural Circularization Proven; Active Translation Still Open.</em>
+            <p class="mb-2 mt-2" style="font-size:0.94rem; color:#334155;">
+                Pure cultures and four mouse gut cohorts prove this phage ribozyme naturally circularizes its downstream transcript. It also trans-splices onto host messages. Circularization stays silent in tested plant-fermenting and chicken gut strains. Ribosome footprinting shows flat fragment protection rather than active peptide synthesis.
+            </p>
+            <div class="evometer-grid">
+                <div class="evo-cell">
+                    <div class="evo-score">H = 4/5</div>
+                    <div class="evo-lbl">Empirical Hold</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">I = 4/5</div>
+                    <div class="evo-lbl">Biological Impact</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">N = 5/5</div>
+                    <div class="evo-lbl">Novelty</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">T = 4/5</div>
+                    <div class="evo-lbl">Bench Tractability</div>
+                </div>
+                <div class="evo-cell">
+                    <div class="evo-score">D = 4/5</div>
+                    <div class="evo-lbl">Trap Difficulty</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>1. The Claim: A Self-Splicing Phage Ribozyme Missing Its Upstream Exon</h2>
+        <p>
+            Bacterial self-splicing introns normally split one host or phage gene into two halves. After transcription, the catalytic core folds and captures a guanosine cofactor. It then ligates the upstream exon straight to the downstream exon. Without an upstream exon, that chemistry can attack a downstream site and close a circle.
+        </p>
+        <p>
+            <a href="https://conjectures.claude.com/genome-gazing/83" target="_blank" rel="noopener">Claude Conjecture #83</a> argues that dormant prophages in lactic acid bacteria evolved this loop naturally. It claims that a phage promoter drives transcription straight into a ribozyme lacking any upstream exon. That cleavage closes a short downstream reading frame for repeat-pass translation.
+        </p>
+        <p>
+            Four empirical gates test this proposal cleanly. First, do distant bacterial lineages keep an uninterrupted reading frame beyond splice choice? Second, does that reading frame evolve like a real protein or under looser constraint? Third, do pure cultures and gut microbiomes make circular junctions absent from genomic reads? Fourth, do ribosome footprints or mass spectra detect translated peptides?
+        </p>
+
+        <h2>2. Comparative Genomics: Strong Frame Bias Without General Start Hairpins</h2>
+        <p>
+            Screening 1,353 bacterial genomes recovers 58 confirmed prophage ribozyme loci. Clustering at 90% nucleotide identity yields 34 non-redundant lineages, and 85% clustering retains 29 families. Almost every locus sits inside an intact prophage next to phage repressor genes. Fully 33 of 34 preserve phage synteny, and 23 of 34 keep an upstream promoter motif.
+        </p>
+        <p>
+            Live transcript junctions pinpointed the true catalytic guanosine and guide pairing near stem four. Updating the scan with those validated anchors raises target site matching to 28 of 34 lineages. Among 30 lineages with both stop-free and stop-bearing candidates, 23 choose a continuous frame divisible by three. Only 7.59 lineages would do so by chance.
+        </p>
+        <p>
+            That threefold enrichment holds at stricter 85% clustering, where 18 of 25 families remain stop-free versus 6.13 expected. By contrast, 155 canonical phage introns from the Rfam catalog show zero excess. Only 6 carry stop-free downstream segments against 8.26 expected. Yet folding windows around start codons average minus 1.068 kilocalories per mole, matching shuffled controls at minus 0.938.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430">
+  <rect width="920" height="430" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="14" y="14" width="892" height="402" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Figure 1. Comparative Genomics Across 1,353 Lactobacillaceae Genomes &amp; Phage Controls</text>
+  <text x="32" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Prophage ribozyme lineages show 3.0x stop-free 0-mod-3 excess over splice choice, whereas putative start hairpins match dinucleotide null</text>
+
+  <!-- Panel A -->
+  <rect x="26" y="76" width="446" height="324" rx="6" fill="#fcfdfd" stroke="#e2e8f0"/>
+  <text x="40" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">A. Stop-Free 0-mod-3 Frame Excess Over GU Choice</text>
+  <text x="40" y="113" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Observed vs chance expectation across independent lineages &amp; phage introns</text>
+
+  <!-- Gridlines 0..100% y=340..140 (2px per pct) -->
+  <line x1="78" y1="340" x2="454" y2="340" stroke="#cbd5e1"/>
+  <line x1="78" y1="290" x2="454" y2="290" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="78" y1="240" x2="454" y2="240" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="78" y1="190" x2="454" y2="190" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="78" y1="140" x2="454" y2="140" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="72" y="344" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#64748b">0%</text>
+  <text x="72" y="294" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#64748b">25%</text>
+  <text x="72" y="244" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#64748b">50%</text>
+  <text x="72" y="194" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#64748b">75%</text>
+  <text x="72" y="144" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#64748b">100%</text>
+
+  <!-- Bar group 1: nr90 (76.7% vs 25.3%) -->
+  <rect x="104" y="186.6" width="32" height="153.4" rx="3" fill="#1e40af"/>
+  <text x="120" y="180" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#1e40af">76.7%</text>
+  <rect x="142" y="289.4" width="32" height="50.6" rx="3" fill="#94a3b8"/>
+  <text x="158" y="283" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#64748b">25.3%</text>
+  <text x="139" y="356" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">&lt;90% Lineages</text>
+  <text x="139" y="370" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" fill="#1e40af">23/30 (p=5.5e-9)</text>
+
+  <!-- Bar group 2: nr85 (72.0% vs 24.5%) -->
+  <rect x="232" y="196.0" width="32" height="144.0" rx="3" fill="#0284c7"/>
+  <text x="248" y="190" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#0284c7">72.0%</text>
+  <rect x="270" y="291.0" width="32" height="49.0" rx="3" fill="#94a3b8"/>
+  <text x="286" y="285" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#64748b">24.5%</text>
+  <text x="267" y="356" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">&lt;85% Clusters</text>
+  <text x="267" y="370" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" fill="#0284c7">18/25 (p=7.8e-7)</text>
+
+  <!-- Bar group 3: RF00028 phages (3.9% vs 5.3%) -->
+  <rect x="360" y="332.2" width="32" height="7.8" rx="2" fill="#dc2626"/>
+  <text x="376" y="325" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#dc2626">3.9%</text>
+  <rect x="398" y="329.4" width="32" height="10.6" rx="2" fill="#94a3b8"/>
+  <text x="414" y="322" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#64748b">5.3%</text>
+  <text x="395" y="356" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Phage Ctrl</text>
+  <text x="395" y="370" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" fill="#dc2626">6/155 (exp 8.26)</text>
+
+  <rect x="92" y="381" width="10" height="10" rx="2" fill="#1e40af"/><text x="107" y="390" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#334155">Observed stop-free</text>
+  <rect x="242" y="381" width="10" height="10" rx="2" fill="#94a3b8"/><text x="257" y="390" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#334155">GU-choice chance null</text>
+
+  <!-- Panel B -->
+  <rect x="486" y="76" width="408" height="324" rx="6" fill="#fcfdfd" stroke="#e2e8f0"/>
+  <text x="500" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">B. Genomic Features &amp; Start Hairpin Control</text>
+  <text x="500" y="113" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Synteny &amp; GGT pairing hold broadly; start hairpins do not beat null</text>
+
+  <!-- Feature horizontal bars x=675..845 (170px = 100%) -->
+  <text x="502" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Prophage Neighborhood</text>
+  <rect x="665" y="135" width="160" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="665" y="135" width="155.3" height="14" rx="3" fill="#0f766e"/>
+  <text x="832" y="146" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">33/34</text>
+
+  <text x="502" y="178" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">XRE Repressor Synteny</text>
+  <rect x="665" y="167" width="160" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="665" y="167" width="155.3" height="14" rx="3" fill="#0f766e"/>
+  <text x="832" y="178" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">33/34</text>
+
+  <text x="502" y="210" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Matched GGT 3' Target</text>
+  <rect x="665" y="199" width="160" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="665" y="199" width="131.8" height="14" rx="3" fill="#1e40af"/>
+  <text x="832" y="210" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1e40af">28/34</text>
+
+  <text x="502" y="242" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Upstream Promoter Motif</text>
+  <rect x="665" y="231" width="160" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="665" y="231" width="108.2" height="14" rx="3" fill="#0284c7"/>
+  <text x="832" y="242" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0284c7">23/34</text>
+
+  <text x="502" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Start Hairpin (&lt;= -2.0)</text>
+  <rect x="665" y="263" width="160" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="665" y="263" width="25.3" height="14" rx="3" fill="#dc2626"/>
+  <text x="832" y="274" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#dc2626">3/19</text>
+
+  <!-- Callout box for MFE paired test -->
+  <rect x="500" y="296" width="380" height="90" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="514" y="317" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#92400e">Dinucleotide-Shuffled Start Hairpin Audit (n = 19)</text>
+  <text x="514" y="338" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#0f172a">Observed mean MFE  : -1.068 kcal/mol</text>
+  <text x="514" y="356" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#475569">Dinuc-null mean MFE: -0.938 kcal/mol (t = -0.391)</text>
+  <text x="514" y="375" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#92400e">Isolated to L. faecis (-5.3) &amp; L. saerimneri (-2.6); V10 = -1.0</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Comparative screen across 1,353 <em>Lactobacillaceae</em> genomes and 155 <code>RF00028</code> phage controls.</strong> Panel A shows exact binomial stop-free <code>0 mod 3</code> frame enrichment at 90% (<code>p = 5.47e-9</code>) and 85% (<code>p = 7.80e-7</code>) ribozyme clusters versus <code>RF00028</code> phage controls. Panel B contrasts conserved prophage/repressor synteny and <code>GGT</code> pairing against the dinucleotide-shuffled start-codon hairpin null (<code>paired t = -0.391</code>).
+            </figcaption>
+        </figure>
+
+        <h2>3. Selection Profiling: Looser Circle Constraint Against Flank Repressors</h2>
+        <p>
+            Aligning the 34 ribozyme cores yields one homologous component across 198 well-covered nucleotide columns. Within that catalytic core, 109 columns keep at least 90% identity for an overall mean of 84.55%. Downstream circle regions diverge much faster across genera and split into smaller clade panels.
+        </p>
+        <p>
+            Evolutionary modeling separates the circular frame from flanking phage genes. Within the ten-taxon <em>Ligilactobacillus</em> panel, the circle frame evolves at a nonsynonymous-to-synonymous ratio of 0.3319 across 62 codons. It carries eight purifying codons and zero positive codons after error-sink filtering. Adjacent phage repressor controls evolve 10 to 85 times more tightly, at 0.0039 to 0.0349.
+        </p>
+        <p>
+            Those flanking repressors retain 6 to 20 family-wise significant sites. Relaxation testing between active circle strains and related lineages gives a parameter of 0.986 with no divergence. Together, these ratios show moderate constraint above neutral drift, yet looser than standard phage proteins. Dual folding constraint plus weak peptide conservation explains that pattern cleanly.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430">
+  <rect width="920" height="430" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="14" y="14" width="892" height="402" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Figure 2. HyPhy 3 Wave-2, WALRUS &amp; SQUINT Selection: Circle ORFs vs Phage XRE Controls</text>
+  <text x="32" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Downstream circle ORFs show 10–85x higher dN/dS than adjacent phage XRE repressors and zero Simes-FDR purifying/episodic sites in WALRUS</text>
+
+  <!-- Panel A: Global dN/dS & FEL Purifying % -->
+  <rect x="26" y="76" width="470" height="324" rx="6" fill="#fcfdfd" stroke="#e2e8f0"/>
+  <text x="40" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">A. Global MG94 dN/dS (omega) Across Lineage Panels</text>
+  <text x="40" y="113" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Lower values indicate tighter protein-coding amino-acid constraint</text>
+
+  <!-- Bars x=190..390 (scale: 0..0.40 -> 200px, 500px per unit) -->
+  <text x="40" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1e40af">Ligilactobacillus circ (62 cd)</text>
+  <rect x="215" y="137" width="180" height="15" rx="3" fill="#f1f5f9"/>
+  <rect x="215" y="137" width="149.4" height="15" rx="3" fill="#dc2626"/>
+  <text x="403" y="149" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#dc2626">0.3319</text>
+
+  <text x="40" y="185" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0284c7">Pre-AUG Circle (95 cd)</text>
+  <rect x="215" y="174" width="180" height="15" rx="3" fill="#f1f5f9"/>
+  <rect x="215" y="174" width="97.8" height="15" rx="3" fill="#f59e0b"/>
+  <text x="403" y="186" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b45309">0.2174</text>
+
+  <text x="40" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0284c7">Lacto/Oeno Circle (30 cd)</text>
+  <rect x="215" y="211" width="180" height="15" rx="3" fill="#f1f5f9"/>
+  <rect x="215" y="211" width="67.2" height="15" rx="3" fill="#f59e0b"/>
+  <text x="403" y="223" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b45309">0.1494</text>
+
+  <line x1="40" y1="246" x2="480" y2="246" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+
+  <text x="40" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f766e">Phage XRE Ctrl 612 (147 cd)</text>
+  <rect x="215" y="263" width="180" height="15" rx="3" fill="#f1f5f9"/>
+  <rect x="215" y="263" width="15.7" height="15" rx="3" fill="#0f766e"/>
+  <text x="403" y="275" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">0.0349</text>
+
+  <text x="40" y="311" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f766e">Phage XRE Ctrl 1971 (72 cd)</text>
+  <rect x="215" y="300" width="180" height="15" rx="3" fill="#f1f5f9"/>
+  <rect x="215" y="300" width="4.0" height="15" rx="2" fill="#0f766e"/>
+  <text x="403" y="312" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">0.0081</text>
+
+  <text x="40" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f766e">Phage XRE Ctrl 534 (141 cd)</text>
+  <rect x="215" y="337" width="180" height="15" rx="3" fill="#f1f5f9"/>
+  <rect x="215" y="337" width="3.0" height="15" rx="2" fill="#0f766e"/>
+  <text x="403" y="349" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">0.0039</text>
+
+  <text x="40" y="384" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">BUSHWHACKER certifies 2 sparse shunts in Phage XRE 534 (+1.18, +1.11 nats)</text>
+
+  <!-- Panel B: FEL Purifying %, WALRUS Simes-FDR, & RNA Core -->
+  <rect x="510" y="76" width="384" height="324" rx="6" fill="#fcfdfd" stroke="#e2e8f0"/>
+  <text x="524" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">B. Site Constraint, WALRUS &amp; Ribozyme Core</text>
+  <text x="524" y="113" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">HyPhy 3 + WALRUS BUSTED-E vs SQUINT 34-lineage RNA alignment</text>
+
+  <!-- Mini summary table inside SVG -->
+  <rect x="524" y="128" width="356" height="152" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="536" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#475569">Panel</text>
+  <text x="642" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#475569">FEL Pur.</text>
+  <text x="720" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#475569">Simes-FDR</text>
+  <text x="802" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#475569">BUSTED-E</text>
+  <line x1="532" y1="155" x2="872" y2="155" stroke="#e2e8f0"/>
+
+  <text x="536" y="175" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1e40af">Ligi. Circle</text>
+  <text x="642" y="175" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">8/62 (13%)</text>
+  <text x="728" y="175" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#dc2626">0 sites</text>
+  <text x="802" y="175" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#475569">p = 0.343</text>
+
+  <text x="536" y="199" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#0284c7">Pre-AUG</text>
+  <text x="642" y="199" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#0f172a">13/95 (14%)</text>
+  <text x="728" y="199" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#dc2626">0 sites</text>
+  <text x="802" y="199" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#475569">p = 1.000</text>
+
+  <text x="536" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#0f766e">XRE 612 Ctrl</text>
+  <text x="642" y="223" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#0f766e">61/147 (42%)</text>
+  <text x="728" y="223" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">14 sites</text>
+  <text x="802" y="223" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#475569">p = 0.680</text>
+
+  <text x="536" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#0f766e">XRE 534 Ctrl</text>
+  <text x="642" y="247" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#0f766e">46/141 (33%)</text>
+  <text x="728" y="247" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">20 sites</text>
+  <text x="802" y="247" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#475569">p = 1.000</text>
+
+  <text x="536" y="271" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#0f766e">XRE 1971 Ctrl</text>
+  <text x="642" y="271" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#0f766e">23/72 (32%)</text>
+  <text x="728" y="271" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f766e">6 sites</text>
+  <text x="802" y="271" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#475569">p = 1.000</text>
+
+  <!-- Ribozyme RNA conservation box -->
+  <rect x="524" y="294" width="356" height="92" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="538" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">SQUINT 34-Lineage Ribozyme Core Conservation</text>
+  <text x="538" y="336" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#0f172a">1 component (34/34 taxa) · +6,528.9 nats MDL gain</text>
+  <text x="538" y="355" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#1e40af">Mean nt identity: 84.55% (109/198 cols &gt;= 90%)</text>
+  <text x="538" y="374" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#334155">RELAX K = 0.986 (p = 1.0) · Amphipathic 3.6-aa pwr = 0.48</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Codon selection across prophage circle ORFs versus flanking phage XRE repressors (<code>HyPhy 3</code> Wave-2, <code>WALRUS</code>, and <code>SQUINT v0.2.3</code>).</strong> Circle panels (<code>ligi_circ</code>, <code>pre_aug</code>, <code>lago_circ</code>) exhibit 10–85x higher global <code>dN/dS</code> and zero Simes-FDR purifying/episodic sites in <code>WALRUS</code> compared with adjacent <code>XRE</code> repressor controls (<code>phage_xre_612</code>, <code>phage_xre_534</code>, <code>phage_xre_1971</code>).
+            </figcaption>
+        </figure>
+
+        <h2>4. Live Cultures Prove 192-Base Circularization and Target Trans-Splicing</h2>
+        <p>
+            Direct transcriptomics of pure <em>Ligilactobacillus murinus</em> proves natural circularization at single-base precision. Anaerobic growth yields 1,300 exact reads crossing the 192-base back-splice junction beside 11,384 uncut reads. Another 69 reads close the full 232-base intron into a separate circle. Aerobic growth doubles splicing efficiency, reaching 2,421 back-splice junctions against 9,739 uncut reads plus 105 intron circles.
+        </p>
+        <p>
+            Three negative controls rule out sequencing and reverse-transcription artifacts. First, a ribozyme-negative type strain yields zero uncut reads and zero junctions across 61.8 million reads. Second, strand checks find zero sense junctions against 3,822 antisense junctions, and shifted windows yield at most two reads. Third, chimeric tails leaving the ribozyme hit host glycine codons in 20 of 30 mapped events, rising 42.7-fold above background.
+        </p>
+        <p>
+            By contrast, pure cultures of <em>Lactiplantibacillus plantarum</em> behave differently despite carrying the intact locus. Three replicates produce 42,165 uncut ribozyme reads yet zero canonical downstream junctions. A second fermentative isolate shows 5,139 uncut reads and zero canonical circles. Having an intact ribozyme and open frame therefore does not ensure circularization in standard broth.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430">
+  <rect width="920" height="430" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="14" y="14" width="892" height="402" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Figure 3. Pure-Culture RNA-seq Forensics: L. murinus V10 vs Ribozyme-Negative &amp; EML-1 Controls</text>
+  <text x="32" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">L. murinus V10 forms 3,721 exact 192-nt circles and 20/30 GGT host trans-splices, whereas EML-1 shows 42,165 uncut reads and 0 canonical junctions</text>
+
+  <!-- Panel A: Culture Junction Counts -->
+  <rect x="26" y="76" width="464" height="324" rx="6" fill="#fcfdfd" stroke="#e2e8f0"/>
+  <text x="40" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">A. Exact Back-Splice Junctions vs Uncut Precursor</text>
+  <text x="40" y="113" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Aerobic growth doubles V10 spliced-to-uncut ratio (0.114 -> 0.249)</text>
+
+  <!-- 5 condition rows -->
+  <text x="40" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f766e">V10 Aerobic (32.0M)</text>
+  <rect x="195" y="137" width="180" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="195" y="137" width="180.0" height="14" rx="3" fill="#059669"/>
+  <text x="383" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#059669">2,421 (9.7k unc)</text>
+
+  <text x="40" y="188" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0284c7">V10 Anaerobic (31.9M)</text>
+  <rect x="195" y="177" width="180" height="14" rx="3" fill="#f1f5f9"/>
+  <rect x="195" y="177" width="96.7" height="14" rx="3" fill="#0284c7"/>
+  <text x="383" y="188" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0284c7">1,300 (11.4k unc)</text>
+
+  <text x="40" y="228" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#475569">ATCC 35020 Neg (2x31M)</text>
+  <rect x="195" y="217" width="180" height="14" rx="3" fill="#f1f5f9"/>
+  <text x="383" y="228" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#64748b">0 (0 uncut)</text>
+
+  <text x="40" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#b45309">L. pl. EML-1 (3x8.2M)</text>
+  <rect x="195" y="257" width="180" height="14" rx="3" fill="#f1f5f9"/>
+  <text x="383" y="268" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b45309">0 GGT (42.2k unc)</text>
+
+  <text x="40" y="308" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#b45309">CIRM-BIA777 (2x5.5M)</text>
+  <rect x="195" y="297" width="180" height="14" rx="3" fill="#f1f5f9"/>
+  <text x="383" y="308" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b45309">0 GGT (5.1k unc)</text>
+
+  <rect x="40" y="330" width="434" height="58" rx="5" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="54" y="350" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#166534">Artifact &amp; Intron-Circle Controls (V10):</text>
+  <text x="54" y="368" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#15803d">Intron circles (232 nt): 69 + 105 | Sense 24-mer: 0 vs 3,822 anti</text>
+  <text x="54" y="383" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#15803d">Shifted (+3..+8 nt) artifacts: 1 (anaer) / 2 (aer) across 3,721 joins</text>
+
+  <!-- Panel B: 3' wG Host Chimera GGT Specificity -->
+  <rect x="504" y="76" width="390" height="324" rx="6" fill="#fcfdfd" stroke="#e2e8f0"/>
+  <text x="518" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#7c3aed">B. Ribozyme 3' wG Host Trans-Splicing Specificity</text>
+  <text x="518" y="113" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Mapped 3' CAACATTG joins to host V10 RNAs hit GGT 42.7x above chance</text>
+
+  <!-- GGT enrichment bars y=280..145 -->
+  <line x1="560" y1="290" x2="870" y2="290" stroke="#cbd5e1"/>
+  <line x1="560" y1="240" x2="870" y2="240" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="560" y1="190" x2="870" y2="190" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="560" y1="140" x2="870" y2="140" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="554" y="294" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#64748b">0%</text>
+  <text x="554" y="244" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#64748b">25%</text>
+  <text x="554" y="194" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#64748b">50%</text>
+  <text x="554" y="144" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#64748b">75%</text>
+
+  <!-- 55.6% (5/9) -->
+  <rect x="582" y="178.8" width="44" height="111.2" rx="3" fill="#0284c7"/>
+  <text x="604" y="172" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0284c7">55.6%</text>
+  <text x="604" y="306" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#0f172a">V10 Anaer</text>
+  <text x="604" y="319" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" fill="#475569">5/9 GGT</text>
+
+  <!-- 71.4% (15/21) -->
+  <rect x="668" y="147.2" width="44" height="142.8" rx="3" fill="#7c3aed"/>
+  <text x="690" y="141" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#7c3aed">71.4%</text>
+  <text x="690" y="306" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#0f172a">V10 Aer</text>
+  <text x="690" y="319" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" fill="#475569">15/21 GGT</text>
+
+  <!-- 0% ATCC -->
+  <rect x="754" y="288" width="44" height="2" fill="#94a3b8"/>
+  <text x="776" y="282" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#64748b">0/0</text>
+  <text x="776" y="306" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#0f172a">ATCC Neg</text>
+  <text x="776" y="319" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" fill="#475569">0 chimeras</text>
+
+  <!-- 1.14% Genome GGT -->
+  <rect x="826" y="287.7" width="32" height="2.3" fill="#dc2626"/>
+  <text x="842" y="281" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#dc2626">1.1%</text>
+  <text x="842" y="306" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#dc2626">Bg</text>
+
+  <rect x="520" y="334" width="358" height="54" rx="5" fill="#faf5ff" stroke="#e9d5ff"/>
+  <text x="532" y="354" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#6b21a8">Pooled V10 Host Trans-Splices: 20 / 30 (66.7%) at GGT</text>
+  <text x="532" y="372" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#475569">Confirms P4-guided GGT attack mechanism; absent in ATCC 35020</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Pure-culture back-splice and 3&prime; <code>&omega;G</code> chimera forensics.</strong> Panel A compares exact 192-nt back-splice junctions in <em>L. murinus</em> <code>V10</code> (<code>PRJNA979212</code>: <code>1,300</code> anaerobic, <code>2,421</code> aerobic) against ribozyme-negative <code>ATCC 35020</code> (<code>0/0</code>), <em>L. plantarum</em> <code>EML-1</code> (<code>42,165</code> uncut, <code>0</code> canonical), and <code>CIRM-BIA777</code> (<code>5,139</code> uncut, <code>0</code> canonical). Panel B shows <code>20/30</code> (<code>66.7%</code>) mapped 3&prime; <code>CAACATTG</code> host chimeras landing specifically at <code>GGT</code> codons (<code>42.7x</code> over <code>1.14%</code> genomic background).
+            </figcaption>
+        </figure>
+
+        <h2>5. Mouse Gut Cohorts Confirm Natural Circles While Chicken Gut Stays Uncut</h2>
+        <p>
+            Screening 1.97 billion reads across 43 gut runs confirms natural prophage circularization inside living hosts. Across nine paired mouse stools, all nine transcriptomes yield 936 exact junctions with zero shifted artifacts. Matched genomic libraries from those same stools contain 6,499 uncut reads and zero canonical circles. Three additional mouse gut cohorts add 547 exact junctions, including 51 multi-lap reads spanning past one circumference.
+        </p>
+        <p>
+            Chicken fecal microbiomes reveal an active yet unspliced variant across seven transcriptomes and twelve metagenomes. Custom assembly recovers twelve chicken gut ribozyme contigs directly from raw reads. Those seven transcriptomes carry 13,415 uncut precursor reads without a single canonical circle. Sequence inspection shows those chicken alleles miss the conserved downstream glycine splice acceptor near base 200.
+        </p>
+        <p>
+            Offline hypothesis testing inside one compressed Focaloop archive verifies these contrasts using zero new bytes. Contrasting active versus ribozyme-negative cultures isolates the 192-base junction at a log2 fold increase of 4.43. Chromosomal elongation factor levels stay flat at minus 0.16. Chicken fecal tests confirm precursor transcription without circle buildup.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430">
+  <rect width="920" height="430" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="14" y="14" width="892" height="402" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Figure 4. In Vivo Gut Cohorts (1.97B Reads) &amp; Focaloop v0.5.4 Offline Query Audit</text>
+  <text x="32" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Mouse gut metatranscriptomes show 936 exact circles across 4 projects vs 0 in matched stool DNA and 0 in chicken fecal RNA</text>
+
+  <!-- Panel A: 6 Cohort Bars (Junctions vs Uncut) -->
+  <rect x="26" y="76" width="510" height="324" rx="6" fill="#fcfdfd" stroke="#e2e8f0"/>
+  <text x="40" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">A. Gut RNA vs DNA Back-Splice Junctions (43 Runs)</text>
+  <text x="40" y="113" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">De novo gut assembly + 36-locus screen; 0 shifted (+3..+8) artifacts across all cohorts</text>
+
+  <!-- Rows -->
+  <text x="40" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Mouse Stool RNA (9 runs)</text>
+  <rect x="215" y="135" width="175" height="13" rx="3" fill="#f1f5f9"/>
+  <rect x="215" y="135" width="175.0" height="13" rx="3" fill="#1e40af"/>
+  <text x="398" y="146" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#1e40af">389 junc (2.3k unc)</text>
+
+  <text x="40" y="182" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Mouse Cecal RNA (2 runs)</text>
+  <rect x="215" y="171" width="175" height="13" rx="3" fill="#f1f5f9"/>
+  <rect x="215" y="171" width="148.9" height="13" rx="3" fill="#0284c7"/>
+  <text x="398" y="182" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#0284c7">331 junc (1.4k unc)</text>
+
+  <text x="40" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Long-Frag Gut RNA (2 runs)</text>
+  <rect x="215" y="207" width="175" height="13" rx="3" fill="#f1f5f9"/>
+  <rect x="215" y="207" width="61.2" height="13" rx="3" fill="#059669"/>
+  <text x="398" y="218" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#059669">136 junc (3.1k unc)</text>
+
+  <text x="40" y="254" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Mouse Colon RNA (2 runs)</text>
+  <rect x="215" y="243" width="175" height="13" rx="3" fill="#f1f5f9"/>
+  <rect x="215" y="243" width="36.0" height="13" rx="3" fill="#0f766e"/>
+  <text x="398" y="254" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#0f766e">80 junc (5.5k unc)</text>
+
+  <text x="40" y="290" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#dc2626">Matched Mouse DNA (9)</text>
+  <rect x="215" y="279" width="175" height="13" rx="3" fill="#f1f5f9"/>
+  <text x="398" y="290" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#dc2626">0 circ (6.5k unc)</text>
+
+  <text x="40" y="326" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#b45309">Chicken Fecal RNA (7)</text>
+  <rect x="215" y="315" width="175" height="13" rx="3" fill="#f1f5f9"/>
+  <text x="398" y="326" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#b45309">0 circ (13.4k unc)</text>
+
+  <rect x="40" y="346" width="480" height="42" rx="5" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="52" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e3a8a">Active In Vivo Mouse Alleles: L. murinus 207-nt (CAGTTGGT|AAAACTGT),</text>
+  <text x="52" y="379" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" fill="#1e40af">192-nt (CGTTCGGT|AAGACTAA) &amp; 442-nt intron+exon; 51 multi-lap long reads</text>
+
+  <!-- Panel B: Focaloop v0.5.4 Panexpr & Offline 0-byte Queries -->
+  <rect x="550" y="76" width="344" height="324" rx="6" fill="#fcfdfd" stroke="#e2e8f0"/>
+  <text x="564" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">B. Focaloop v0.5.4 Zero-Byte Offline Queries</text>
+  <text x="564" y="113" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">41-sample panexpr bundle (1.26 MB) · Sequential alpha-wealth ledger</text>
+
+  <rect x="564" y="128" width="316" height="80" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="576" y="147" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1e40af">Q3: V10 RNA vs ATCC 35020 Neg (0 new bytes)</text>
+  <text x="576" y="165" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#059669">V10_CIRC_192_JUNC: 13.23 vs 0.00 (log2FC +4.43)</text>
+  <text x="576" y="181" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#334155">p_disc=0.0175 (padj=0.0438) · V10_TUF log2FC -0.16</text>
+  <text x="576" y="197" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" fill="#64748b">wealth=0.0365 · fork_detected=False · 0.214s</text>
+
+  <rect x="564" y="218" width="316" height="80" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="576" y="237" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#b45309">Q1: Chicken Fecal RNA vs DNA (0 new bytes)</text>
+  <text x="576" y="255" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#b45309">DENOVO_chicken_2: 0.94 vs 13.08 (log2FC -1.28)</text>
+  <text x="576" y="271" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#334155">V10_CIRC_192_JUNC = 0 · DENOVO_chicken_1: 891 vs 1032</text>
+  <text x="576" y="287" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" fill="#64748b">wealth=0.0450 · fork_detected=False · 0.065s</text>
+
+  <rect x="564" y="308" width="316" height="80" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="576" y="327" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f766e">Q2: Mouse Stool RNA vs DNA (0 new bytes)</text>
+  <text x="576" y="345" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#0f766e">V10_TUF: 750.2 vs 78.4 (log2FC +2.31, p=0.057)</text>
+  <text x="576" y="361" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" fill="#334155">V10_GAP: +1.99 (p=0.00067) · DNA-silent -9.40</text>
+  <text x="576" y="377" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" fill="#64748b">wealth=0.0405 · fork_detected=False</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Gut microbiome audit across 43 runs (1.97B spots) and offline <code>Focaloop v0.5.4</code> contrasts.</strong> Panel A shows <code>936</code> exact back-splice junctions (<code>0</code> shifted artifacts) across four mouse metatranscriptome BioProjects (<code>PRJNA1305566</code>, <code>PRJNA1240593</code>, <code>PRJDB41612</code>, <code>PRJNA1194609</code>) vs <code>0</code> canonical circles in matched mouse stool DNA (<code>6,499</code> uncut) and chicken fecal RNA (<code>13,415</code> uncut on de novo contigs). Panel B summarizes three sequential <code>0</code>-new-byte <code>focaloop query</code> verdicts on <code>c83.focaloop.tar.zst</code>.
+            </figcaption>
+        </figure>
+
+        <h2>6. Ribosome Footprinting and Proteomics Show Protection Without Phasing</h2>
+        <p>
+            Auditing 27 mouse cecal ribosome footprinting runs spanning 2.73 billion reads uncovers an important trap. Chromosomal housekeeping genes yield 4,746 footprints peaking sharply at 22 to 24 bases with 62% first-frame periodicity. Searching all 36 loci reveals 961 sense reads versus 22 antisense reads on the active 207-base mouse circle. That set includes 123 sense-only reads crossing its back-splice junction.
+        </p>
+        <p>
+            Frame and length calibration overturns a naive translation call. Unlike true 23-base bacterial ribosome footprints, those circular reads span a broad 18 to 83 base smear. Structured or protein-shielded circles naturally survive nuclease digestion at variable lengths. Across 1030 downstream reads, frame counts lack frame-zero enrichment at 315, 387, and 328 (p=0.014); calibrated 22-to-24-base reads also show no frame-zero peak at 42, 41, and 62 (p=0.055).
+        </p>
+        <p>
+            Whole-proteome searches reinforce that negative translation result. Scanning 43,815 tandem mass spectra from <em>Paucilactobacillus suebicus</em> yields 17,668 host peptide matches at a 1% false discovery threshold. Zero spectra match linear or circular prophage peptides. Scanning 21,102 spectra from <em>Lactiplantibacillus plantarum</em> yields 272 host peptide matches and zero circular hits, matching its silent culture state.
+        </p>
+
+        <figure class="figure-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430">
+  <rect width="920" height="430" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="14" y="14" width="892" height="402" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="32" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Figure 5. Mouse Cecal Ribo-seq Periodicity, Proteomics Null &amp; 3-Gate Bench Budget</text>
+  <text x="32" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Prophage circles persist in Ribo-seq pellets (123 exact junctions) without 3-nt periodicity (p=0.014) or MS2 peptides across 64.9k spectra</text>
+
+  <rect x="26" y="76" width="446" height="324" rx="6" fill="#fcfdfd" stroke="#e2e8f0"/>
+  <text x="40" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">A. Ribo-seq Reading-Frame Periodicity (27 Runs)</text>
+  <text x="40" y="113" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">GCF_045161885.1 circle (961+/22- reads, 123 junc) lacks 3-nt triplet phasing</text>
+
+  <line x1="70" y1="286" x2="452" y2="286" stroke="#cbd5e1"/>
+  <line x1="70" y1="236" x2="452" y2="236" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="70" y1="186" x2="452" y2="186" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="70" y1="136" x2="452" y2="136" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <line x1="70" y1="219.3" x2="452" y2="219.3" stroke="#94a3b8" stroke-opacity="0.45" stroke-dasharray="5,4"/>
+  <text x="64" y="290" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#64748b">0%</text>
+  <text x="64" y="240" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#64748b">25%</text>
+  <text x="64" y="223" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.5" fill="#64748b">33%</text>
+  <text x="64" y="190" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#64748b">50%</text>
+  <text x="64" y="140" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9" fill="#64748b">75%</text>
+
+  <rect x="92" y="161.6" width="24" height="124.4" rx="2" fill="#059669"/>
+  <text x="104" y="155" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#059669">62%</text>
+  <rect x="120" y="248.0" width="24" height="38.0" rx="2" fill="#cbd5e1"/>
+  <rect x="148" y="248.0" width="24" height="38.0" rx="2" fill="#cbd5e1"/>
+  <text x="132" y="302" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#059669">Host HK (23nt)</text>
+  <text x="132" y="315" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.5" fill="#475569">Periodic P-site</text>
+
+  <rect x="220" y="224.0" width="24" height="62.0" rx="2" fill="#0284c7"/>
+  <text x="232" y="240.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.3" font-weight="700" fill="#ffffff">31%</text>
+  <rect x="248" y="210.0" width="24" height="76.0" rx="2" fill="#38bdf8"/>
+  <text x="260" y="204.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#0284c7">38%</text>
+  <rect x="276" y="222.0" width="24" height="64.0" rx="2" fill="#7dd3fc"/>
+  <text x="288" y="238.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.3" font-weight="700" fill="#0369a1">32%</text>
+  <text x="260" y="302" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#0f172a">Circ All (n=1030)</text>
+  <text x="260" y="315" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.5" fill="#dc2626">chi2=8.6 p=0.01</text>
+
+  <rect x="348" y="228.0" width="24" height="58.0" rx="2" fill="#7c3aed"/>
+  <text x="360" y="244.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.3" font-weight="700" fill="#ffffff">29%</text>
+  <rect x="376" y="230.0" width="24" height="56.0" rx="2" fill="#a78bfa"/>
+  <text x="388" y="246.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.3" font-weight="700" fill="#ffffff">28%</text>
+  <rect x="404" y="200.0" width="24" height="86.0" rx="2" fill="#c4b5fd"/>
+  <text x="416" y="194.0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#7c3aed">43%</text>
+  <text x="388" y="302" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#0f172a">Circ 22-24 (n=145)</text>
+  <text x="388" y="315" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="8.5" fill="#dc2626">chi2=5.8 p=0.05</text>
+
+  <rect x="40" y="330" width="418" height="56" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="52" y="350" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#991b1b">Structured circRNA Protection (Not Active Translation):</text>
+  <text x="52" y="368" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#b91c1c">Broad 18-83 nt length smear · 123 junc reads (123+ / 0-)</text>
+  <text x="52" y="381" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#7f1d1d">L. murinus V10 locus: 7+/5- reads, 0 junctions across 2.73B spots</text>
+
+  <rect x="486" y="76" width="408" height="324" rx="6" fill="#fcfdfd" stroke="#e2e8f0"/>
+  <text x="500" y="98" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">B. Proteomics MS2 Audit &amp; 3-Gate Bench Budget</text>
+  <text x="500" y="113" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">1% FDR hyperscore search across public LC-MS/MS &amp; targeted gates</text>
+
+  <rect x="500" y="128" width="380" height="100" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="514" y="149" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Public Proteomics Search (1% FDR, 64,917 MS2 spectra)</text>
+  <text x="514" y="170" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">P. suebicus LCV1 (43.8k MS2): 17,668 host PSMs | 0 circ/lin</text>
+  <text x="514" y="189" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" fill="#334155">L. plantarum EML-1 (21.1k MS2): 272 host PSMs | 0 circ/lin</text>
+  <text x="514" y="210" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.2" fill="#0f766e">Target PRM peptide (V10): SADSFGKTNAFTSLGETPSVK (1072.53 +2)</text>
+
+  <text x="500" y="252" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0f172a">Bench Validation Cost (11.26x Reduction)</text>
+  <text x="500" y="276" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">Naive 10-Strain Screen</text>
+  <rect x="640" y="264" width="180" height="15" rx="3" fill="#dc2626"/>
+  <text x="828" y="276" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#dc2626">$36,600</text>
+
+  <text x="500" y="304" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#059669">3-Gate V10 Focus</text>
+  <rect x="640" y="292" width="180" height="15" rx="3" fill="#f1f5f9"/>
+  <rect x="640" y="292" width="16.0" height="15" rx="3" fill="#059669"/>
+  <text x="828" y="304" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#059669">$3,250</text>
+
+  <rect x="500" y="324" width="380" height="62" rx="5" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="512" y="343" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#166534">Sequential Go/No-Go Gates (V10 Aer vs ATCC 35020):</text>
+  <text x="512" y="359" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.1" fill="#15803d">G1: RNase R + outward RT-qPCR ($680) -&gt; G2: In vitro P1/wG</text>
+  <text x="512" y="374" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.1" fill="#15803d">splicing muts ($1,150) -&gt; G3: Heavy AQUA PRM-MS ($1,420)</text>
+</svg>
+            <figcaption class="figure-caption">
+                <strong>Figure 5 | Mouse cecal Ribo-seq periodicity (<code>27</code> runs, <code>2.73B</code> reads), LC-MS/MS search, and 3-gate bench budget.</strong> Panel A contrasts calibrated 23-nt host CDS phasing (<code>62%</code> P-site frame purity) against flat phasing on <code>GCF_045161885.1</code> circle reads (<code>315:387:328</code> overall, <code>p=0.014</code>; <code>42:41:62</code> for 22–24 nt, <code>p=0.055</code>) despite <code>123</code> sense-only junction reads. Panel B summarizes <code>0</code> MS2 detections across <code>64,917</code> spectra and an <code>11.26x</code> bench cost reduction (<code>$3,250</code> vs <code>$36,600</code>).
+            </figcaption>
+        </figure>
+
+        <h2>7. Three-Gate Bench Validation Plan ($3,250 vs $36,600 Naive Screen)</h2>
+        <p>
+            Because strain V10 actively circularizes its 192-base transcript and doubles output under oxygen, blind screening is unnecessary. Three sequential gates test transcript circularity, catalytic mechanism, and targeted translation for $3,250. That focused plan cuts bench costs 11.3-fold below a $36,600 brute-force screen.
+        </p>
+
+        <table class="audit-table">
+            <thead>
+                <tr>
+                    <th>Validation Gate</th>
+                    <th>2026 Cost</th>
+                    <th>Target &amp; Assay</th>
+                    <th>Go / Pivot Criterion</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Gate 1:</strong> RNase R Resistance &amp; Outward Junction RT-qPCR</td>
+                    <td><code>$680</code></td>
+                    <td><em>L. murinus</em> <code>V10</code> (aerobic vs anaerobic) vs <code>ATCC 35020</code>; outward primers across <code>CGTTCGGT|AAGACTAA</code> (192 nt) and <code>CAACATTG|AAATTTGC</code> (232 nt)</td>
+                    <td>Proceed only if RNase R enriches circular amplicons &ge;5x in aerobic <code>V10</code> with 0 signal in <code>ATCC 35020</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Gate 2:</strong> Cell-Free Ribozyme Self-Splicing Mutagenesis</td>
+                    <td><code>$1,150</code></td>
+                    <td>T7-transcribed <code>V10</code> ribozyme + downstream RNA (&plusmn; GTP, <code>&omega;G G252A</code>, <code>GGT</code> acceptor mutants) resolved on denaturing Urea-PAGE + Sanger</td>
+                    <td>Proceed only if GTP-dependent 192-nt circle formation vanishes under catalytic <code>&omega;G</code> and <code>P1</code> mutations.</td>
+                </tr>
+                <tr>
+                    <td><strong>Gate 3:</strong> Heavy-Isotope AQUA PRM Mass Spectrometry</td>
+                    <td><code>$1,420</code></td>
+                    <td>Targeted PRM for <code>SADSFGKTNAFTSLGETPSVK</code> (<code>m/z 1072.53 +2</code>, <code>715.36 +3</code>) and <code>FATEIAKSADSFGK</code> (<code>m/z 736.38 +2</code>) in aerobic <code>V10</code> polysomes</td>
+                    <td>Confirms circular translation only if &ge;4/5 co-eluting heavy/light transitions match at &lt;5 ppm; otherwise classify as noncoding regulatory circRNA.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout-teal">
+            <div class="callout-title">Exact Circular-Unique Tryptic Junction Targets (Missed &le; 1)</div>
+            <div class="mb-0" style="font-size:0.93rem;">
+                <em>L. murinus</em> <code>V10</code> (192 nt): <code>SADSFG|KTNAFTSLGETPSVK</code> (<code>1072.53 +2</code> / <code>715.36 +3</code>) &bull; <em>L. hordei</em> <code>TMW 1.1822</code>: <code>ASTIG|ITQMNK</code> (<code>582.31 +2</code> / <code>388.54 +3</code>) &bull; <em>P. suebicus</em> <code>DSM 5007</code>: <code>NLSNFNTWQSG|ADNVAK</code> (<code>933.44 +2</code> / <code>622.63 +3</code>) &bull; <em>L. plantarum</em> <code>EML-1</code> (183 nt): <code>ATG|INSIAYGFSK</code> (<code>664.85 +2</code> / <code>443.57 +3</code>).
+            </div>
+        </div>
+
+        <div class="callout-amber">
+            <div class="callout-title">Bottom Line</div>
+            <p class="mb-0">
+                This prophage ribozyme genuinely breaks the upstream-exon rule. It circularizes downstream transcripts in pure <em>Ligilactobacillus murinus</em> and four mouse gut cohorts while trans-splicing onto host glycine codons. Its taxonomic and translational reach is narrower than proposed, earning 84 out of 100 pending Gate 3 peptide verification.
+            </p>
+        </div>
+
+        <h2>8. Interactive Multi-Omic Evidence Ledger</h2>
+        <p>
+            Representative genome screens, pure cultures, gut cohorts, ribosome footprinting panels, and mass spectrometry archives can be filtered by assay below.
+        </p>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterLedger('all', this)">All Entries (20)</button>
+            <button class="filter-btn" onclick="filterLedger('gen', this)">Genomics &amp; Selection</button>
+            <button class="filter-btn" onclick="filterLedger('cult', this)">Pure Cultures</button>
+            <button class="filter-btn" onclick="filterLedger('gut', this)">Gut RNA vs DNA</button>
+            <button class="filter-btn" onclick="filterLedger('trans', this)">Ribo-seq &amp; MS2</button>
+        </div>
+
+        <table class="audit-table" id="ledgerTable">
+            <thead>
+                <tr>
+                    <th>Dataset / Panel</th>
+                    <th>Organism &amp; Context</th>
+                    <th>Primary Measurements</th>
+                    <th>Audit Verdict</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-cat="gen"><td><code>SQUINT_1353</code></td><td><em>Lactobacillaceae</em> (1,353 genomes)</td><td>58 hits, 34 nr90, 29 nr85; 23/30 stop-free vs 7.59 null</td><td>3.0x stop-free excess (<code>p=5.47e-9</code>); 33/34 phage XRE synteny</td></tr>
+                <tr data-cat="gen"><td><code>RF00028_PHAGES</code></td><td>155 Phage Group I Introns (43 marine)</td><td>6/155 stop-free (8.26 exp); 3/43 marine (2.84 exp)</td><td>Zero stop-free frame bias in canonical phage introns</td></tr>
+                <tr data-cat="gen"><td><code>MFE_DINUC_19</code></td><td>Internal SD + Start Hairpins (19 nr90)</td><td>Obs -1.068 vs shuffled -0.938 kcal/mol (<code>t=-0.391</code>)</td><td>Hairpin sequestration holds in <em>L. faecis</em>, fails globally</td></tr>
+                <tr data-cat="gen"><td><code>HYPHY3_LIGI</code></td><td><em>Ligilactobacillus</em> Circle (10 taxa, 62 cd)</td><td><code>dN/dS=0.332</code>, 8/62 FEL pur, WALRUS <code>p=0.343</code> (0 FDR)</td><td>10–85x looser than flanking phage XRE (<code>dN/dS=0.004–0.035</code>)</td></tr>
+                <tr data-cat="cult"><td><code>SRR24806589</code></td><td><em>L. murinus V10</em> Anaerobic (31.93M SE)</td><td>1,300 192-nt circ, 69 intron circ, 11,384 uncut, 5/9 GGT chim</td><td>Active circularization (0 sense vs 1,335 anti; 1 shifted)</td></tr>
+                <tr data-cat="cult"><td><code>SRR24806590</code></td><td><em>L. murinus V10</em> Aerobic (32.00M SE)</td><td>2,421 192-nt circ, 105 intron circ, 9,739 uncut, 15/21 GGT</td><td>2.18x spliced/uncut induction under aerobic growth</td></tr>
+                <tr data-cat="cult"><td><code>SRR24806591–92</code></td><td><em>L. murinus ATCC 35020</em> (61.84M SE)</td><td>0 uncut, 0 back-splice junctions, 0 chimeric joins</td><td>Clean ribozyme-negative isogenic strain control</td></tr>
+                <tr data-cat="cult"><td><code>SRR32008185–87</code></td><td><em>L. plantarum EML-1</em> (24.57M PE)</td><td>42,165 uncut <code>&omega;G</code> reads, 0 canonical <code>AGCAACTGGT</code> joins</td><td>Transcriptionally active ribozyme yet circularization-silent</td></tr>
+                <tr data-cat="cult"><td><code>ERR13475990/94</code></td><td><em>L. plantarum CIRM-BIA777</em> (11.06M PE)</td><td>5,139 uncut, 0 canonical joins, PE insert med 260–262 nt</td><td>Confirms inactive <em>L. plantarum</em> circularization in culture</td></tr>
+                <tr data-cat="cult"><td><code>ERR1779293</code></td><td>Colon RNA-seq (12.73M SE)</td><td>218 uncut <em>L. murinus</em> reads, 0 junctions</td><td>Condition-dependent suppression of splicing</td></tr>
+                <tr data-cat="gut"><td><code>PRJNA1305566_RNA</code></td><td>Mouse Stool Metatranscriptomes (9 runs)</td><td>936 back-splices (<code>207-nt CAGTTGGT|AAAACTGT</code> + 442-nt)</td><td>Strong in vivo circularization (0 shifted artifacts)</td></tr>
+                <tr data-cat="gut"><td><code>PRJNA1305566_DNA</code></td><td>Matched Mouse Stool DNA (9 runs)</td><td>6,499 uncut DNA reads, 0 canonical prophage circles</td><td>Rules out genomic tandem-repeat DNA origin</td></tr>
+                <tr data-cat="gut"><td><code>PRJNA1240593</code></td><td>Mouse Cecal RNA (<code>SRR32815187–88</code>)</td><td>331 back-splices (1,404 uncut), 38 multi-lap reads</td><td>Confirms &gt;1-lap circular RNA cDNA in cecal RNA</td></tr>
+                <tr data-cat="gut"><td><code>PRJDB41612</code></td><td>Long-Frag Mouse Gut (<code>DRR1001896–97</code>)</td><td>136 back-splices (<code>192-nt CGTTCGGT|AAGACTAA</code>, 3,100 uncut)</td><td>Active <code>V10</code>-type circularization in vivo</td></tr>
+                <tr data-cat="gut"><td><code>PRJNA1194609</code></td><td>Mouse Colon RNA (<code>SRR31624333/37</code>)</td><td>80 back-splices (5,534 uncut), 12 multi-lap reads</td><td>Fourth independent mouse gut replication</td></tr>
+                <tr data-cat="gut"><td><code>PRJDB39016</code></td><td>Chicken Fecal (7 RNA vs 12 DNA)</td><td>13,415 uncut RNA on 12 de novo contigs, 0 circ junc</td><td>Chicken gut ribozymes lack active downstream acceptor</td></tr>
+                <tr data-cat="gut"><td><code>FOCALOOP_v054</code></td><td><code>c83.focaloop.tar.zst</code> (41 samples)</td><td>Q3 <code>V10_CIRC_192_JUNC</code> log2FC +4.43 (<code>p=0.0175</code>, 0 new B)</td><td>Zero-byte sequential alpha-wealth contrasts (<code>fork=False</code>)</td></tr>
+                <tr data-cat="trans"><td><code>PRJNA942264</code></td><td>Mouse Cecal Ribo-seq (27 runs, 2.73B)</td><td>4,746 HK (23nt f0=0.62); <code>045161885</code> 961+/22-, 123 junc</td><td>Flat frames (<code>315:387:328</code>, <code>p=0.014</code>) = protection, not phasing</td></tr>
+                <tr data-cat="trans"><td><code>PXD015964</code></td><td><em>P. suebicus</em> LCV1 MS2 (43,815 spectra)</td><td>17,668 host PSMs (6,874 peps) @ 1% FDR; 0 target PSMs</td><td>38 circular junction &amp; linear peptides undetected</td></tr>
+                <tr data-cat="trans"><td><code>PXD063717</code></td><td><em>L. plantarum EML-1</em> vs <code>WCFS-1</code> (21.1k MS2)</td><td>272 host PSMs @ 1% FDR; 0 circular or linear PSMs</td><td>Proteomics null matches <code>0</code> junctions in <code>EML-1</code> RNA-seq</td></tr>
+            </tbody>
+        </table>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/83" target="_blank" rel="noopener" class="link-pill">Original Conjecture #83</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure-stack multi-omic audit of Claude Conjecture #83 &middot; Tools: SQUINT v0.2.3, BUSHWHACKER, HyPhy 3 (GARD, FEL, MEME, BUSTED, RELAX), WALRUS, Focaloop v0.5.4, and riboloop.
+        </div>
+    </footer>
+
+    <script>
+        function filterLedger(cat, btn) {
+            var buttons = document.querySelectorAll('.filter-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            btn.classList.add('active');
+            var rows = document.querySelectorAll('#ledgerTable tbody tr');
+            for (var j = 0; j < rows.length; j++) {
+                var rcat = rows[j].getAttribute('data-cat');
+                rows[j].style.display = (cat === 'all' || rcat === cat) ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>
