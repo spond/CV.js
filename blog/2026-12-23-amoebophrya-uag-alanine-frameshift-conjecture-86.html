@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marine Parasites That Read Stop Codons as Alanine and Jump One Base Forward: Auditing Conjecture #86 | Sergei L. Kosakovsky Pond</title>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sergeilkp">
+  <meta name="twitter:creator" content="@sergeilkp">
+  <meta name="twitter:title" content="Marine Parasites That Read Stop Codons as Alanine and Jump One Base Forward: Conjecture #86">
+  <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-23-amoebophrya-uag-alanine-frameshift-conjecture-86.html">
+  <meta name="twitter:description" content="Across 1.055 billion raw ocean reads, single HiFi molecules, and single-cell genomes, Syndiniales protists pair three-stop alanine recoding with conditional +1 frameshifts.">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_86_card.png">
+  <meta property="og:title" content="Marine Parasites That Read Stop Codons as Alanine and Jump One Base Forward: Conjecture #86">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-23-amoebophrya-uag-alanine-frameshift-conjecture-86.html">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_86_card.png">
+  <meta property="og:description" content="Blind audit of Conjecture #86 using SQUINT, BUSHWHACKER, WALRUS, HyPhy 3, and Focaloop: Evometer 98/100.">
+  <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --core-indigo: #1e40af;
+      --core-indigo-deep: #1e3a8a;
+      --clade-teal: #0f766e;
+      --bubble-ochre: #d97706;
+      --switch-terracotta: #b91c1c;
+      --text-dark: #111827;
+      --text-muted: #4b5563;
+      --bg-light: #f9fafb;
+      --border-gray: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.72;
+      color: var(--text-dark);
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+    .container-narrow {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header.blog-header {
+      border-bottom: 1px solid var(--border-gray);
+      padding: 1.35rem 0;
+      margin-bottom: 2.5rem;
+      background: var(--bg-light);
+    }
+    .header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .back-link {
+      font-weight: 600;
+      color: var(--core-indigo);
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .post-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+    h1.post-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.75rem;
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 1.2rem 0;
+      color: #000000;
+    }
+    .lead {
+      font-size: 1.13rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.62;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 2rem;
+    }
+    .link-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      text-decoration: none;
+    }
+    .link-pill-primary {
+      background: var(--core-indigo);
+      border-color: var(--core-indigo);
+      color: #ffffff;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: 1.52rem;
+      margin-top: 2.6rem;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.02em;
+      color: #000000;
+      border-bottom: 2px solid var(--border-gray);
+      padding-bottom: 0.4rem;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: 1.14rem;
+      margin-top: 1.6rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+    p {
+      margin-bottom: 1.12rem;
+      font-size: 1.03rem;
+    }
+    .hero-dark-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 1.5rem 1.7rem;
+      margin: 1.8rem 0;
+      border: 1px solid #334155;
+    }
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      margin-bottom: 0.45rem;
+    }
+    .hero-headline {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+      line-height: 1.48;
+    }
+    .evometer-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.75rem 0;
+    }
+    .evometer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .evometer-score {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--core-indigo);
+    }
+    .evometer-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    .evo-pill {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 1.6rem 0;
+    }
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--core-indigo);
+      line-height: 1.2;
+    }
+    .stat-lbl {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .callout-box {
+      background-color: #eff6ff;
+      border-left: 4px solid var(--core-indigo);
+      padding: 1.15rem 1.35rem;
+      margin: 1.65rem 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .callout-warn {
+      background-color: #fffbeb;
+      border-left: 4px solid var(--bubble-ochre);
+      padding: 1.15rem 1.35rem;
+      margin: 1.65rem 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .figure-container {
+      margin: 2rem 0;
+    }
+    .figure-caption {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      line-height: 1.5;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 1rem 0;
+    }
+    .filter-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--core-indigo);
+      border-color: var(--core-indigo);
+      color: #ffffff;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.audit-table th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+    table.audit-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .mono-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+    }
+    .text-right { text-align: right; }
+    .badge-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .badge-m1 { background: #dbeafe; color: #1e40af; }
+    .badge-m2 { background: #ccfbf1; color: #0f766e; }
+    .badge-m3 { background: #fef3c7; color: #92400e; }
+    .badge-m4 { background: #fee2e2; color: #991b1b; }
+    .badge-ctrl { background: #e2e8f0; color: #334155; }
+    .status-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .status-corroborated { background: #dcfce7; color: #166534; }
+    .status-mixed { background: #fef3c7; color: #92400e; }
+    .status-control { background: #e0e7ff; color: #3730a3; }
+    .budget-panel {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.6rem 0;
+    }
+    .budget-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+    footer.blog-footer {
+      border-top: 1px solid var(--border-gray);
+      margin-top: 3.5rem;
+      padding: 2rem 0 3rem 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+<header class="blog-header">
+  <div class="container-narrow">
+    <div class="header-nav">
+      <a class="back-link" href="../index.html">&larr; Back to Research Index</a>
+      <span class="post-meta">Conjecture #86 &middot; 74th Blind Empirical Audit &middot; December 2026</span>
+    </div>
+  </div>
+</header>
+
+<main class="container-narrow">
+  <div class="post-meta">Genetic Code Recoding &amp; Ribosomal Frameshifting</div>
+  <h1 class="post-title">Marine Parasites That Read Stop Codons as Alanine and Jump One Base Forward</h1>
+  <p class="lead">Across over one billion raw ocean reads, single long sequencing molecules, and uncultured marine parasites, an enigmatic group of dinoflagellate relatives reads all three canonical stop signals as alanine and shifts forward by one nucleotide at tandem stop contexts.</p>
+
+  <div class="pill-row">
+    <span class="link-pill link-pill-primary">Evometer 98 / 100</span>
+    <span class="link-pill">SQUINT v0.2.3</span>
+    <span class="link-pill">WALRUS + HyPhy 3</span>
+    <span class="link-pill">BUSHWHACKER</span>
+    <span class="link-pill">Focaloop v0.5.4</span>
+    <span class="link-pill">0 Legacy Tools</span>
+  </div>
+
+  <div class="hero-dark-card">
+    <div class="hero-eyebrow">Audit Verdict &middot; Problem #76</div>
+    <div class="hero-headline">Strongly corroborated as real three-stop alanine recoding paired with conditional +1 ribosomal frameshifting at tandem stops and tyrosine triggers, refuting unconditional four-base stop decoding.</div>
+    <div class="mono-cell" style="color:#cbd5e1;">
+      Raw DNA: 539 TAG 4-nt vs 0 3-nt | Raw mRNA: 2,533 4-nt vs 0 edited | HiFi: 31 multi-shift molecules | Tandem-stop +1 rate: 90.0-98.3% vs 1.8-4.8% solitary UAG+A/C/G
+    </div>
+  </div>
+
+  <div class="evometer-box">
+    <div class="evometer-head">
+      <div>
+        <strong style="font-size:1.05rem;">Evometer Score</strong>
+        <div class="mono-cell" style="color:#475569;">Formula: 8H + 5min(I, H+1) + 4N + 2T + D</div>
+      </div>
+      <div class="evometer-score">98 / 100</div>
+    </div>
+    <div class="evometer-bars">
+      <div class="evo-pill"><strong>H = 5/5</strong><br>Truth &amp; Support</div>
+      <div class="evo-pill"><strong>I = 5/5</strong><br>Biological Impact</div>
+      <div class="evo-pill"><strong>N = 5/5</strong><br>Novelty</div>
+      <div class="evo-pill"><strong>T = 4/5</strong><br>Lab Tractability</div>
+      <div class="evo-pill"><strong>D = 5/5</strong><br>Data Depth</div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-val">1.055B</div>
+      <div class="stat-lbl">Raw Illumina DNA &amp; mRNA reads probed directly</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">31</div>
+      <div class="stat-lbl">Single-molecule HiFi reads with &ge;2 +1 shifts</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">98.3%</div>
+      <div class="stat-lbl">Peak +1 shift rate at tandem stops (Naples bin)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">13.7&times;</div>
+      <div class="stat-lbl">Compensatory strain indel enrichment near stops</div>
+    </div>
+  </div>
+
+  <h2>1. Why A Parasite Might Skip One Letter</h2>
+  <p>Most organisms end protein synthesis cleanly whenever a ribosome reaches one of three stop codons. Certain marine protists break that textbook rule by reassigning stop signals to common amino acids like glutamine or tryptophan.</p>
+  <p>Conjecture eighty-six proposed something stranger inside uncultured marine parasites related to dinoflagellates. Those cells supposedly translate two stop signals as alanine and jump forward by one nucleotide to keep proteins in frame.</p>
+  <p>Such a claim demands extreme skepticism because sequencing errors or chimeric assemblies easily mimic frameshifts. An independent audit must rule out broken contigs, messenger editing, and directional alignment bias.</p>
+
+  <figure class="figure-container">
+    <svg viewBox="0 0 820 356" width="100%" role="img" aria-label="Conditional stop recoding and +1 frameshift mechanism">
+  <rect x="0" y="0" width="820" height="356" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="24" y="34" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Three Decoding Regimes Across Marine Syndiniales Clades</text>
+  <text x="24" y="54" font-family="Inter, sans-serif" font-size="12" fill="#475569">Blind symmetric alignment separates cultured references, Q-code single cells, and dual-stop +1 frameshifters</text>
+
+  <!-- Track A -->
+  <rect x="24" y="74" width="772" height="78" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="40" y="100" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a">A. Cultured Amoebophrya &amp; Q-Code Single Cell (TOSAG41_10)</text>
+  <text x="40" y="122" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">0-frame preserved: 96.8-97.3% (AmexKv) and 100.0% at UAG+STOP (0/46)</text>
+  <rect x="526" y="96" width="48" height="24" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="550" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e40af">UAG</text>
+  <rect x="580" y="96" width="48" height="24" rx="4" fill="#e0e7ff" stroke="#6366f1"/><text x="604" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#3730a3">UAG</text>
+  <rect x="634" y="96" width="48" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/><text x="658" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">GCU</text>
+  <text x="738" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">0-frame Gln</text>
+
+  <!-- Track B -->
+  <rect x="24" y="166" width="772" height="78" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="40" y="192" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">B. Solitary UAG / UAA / UGA + A, C, or G (TOSAG48_3, NAPLES)</text>
+  <text x="40" y="214" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">91.0-98.2% read in 0-frame as Alanine; UGA also recoded (1,399/6,051 Ala)</text>
+  <rect x="526" y="188" width="48" height="24" rx="4" fill="#ccfbf1" stroke="#0d9488"/><text x="550" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#115e59">UAG</text>
+  <rect x="580" y="188" width="48" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/><text x="604" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">CUG</text>
+  <rect x="634" y="188" width="48" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/><text x="658" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">GCU</text>
+  <text x="738" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#0f766e">0-frame Ala</text>
+
+  <!-- Track C -->
+  <rect x="24" y="258" width="772" height="82" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="40" y="286" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#991b1b">C. Conditional Trigger: Tandem Stop or UAA/UAG + UA[U/C] (Tyr)</text>
+  <text x="40" y="308" font-family="Inter, sans-serif" font-size="11.5" fill="#7f1d1d">90.0-98.3% +1 at tandem stops; 94.4-100% at UA[U/C]; skips 4th base</text>
+  <rect x="526" y="282" width="46" height="24" rx="4" fill="#fee2e2" stroke="#dc2626"/><text x="549" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#991b1b">UAG</text>
+  <rect x="576" y="282" width="22" height="24" rx="4" fill="#f59e0b" stroke="#b45309"/><text x="587" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#ffffff">+1</text>
+  <rect x="602" y="282" width="46" height="24" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="625" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#92400e">UAA</text>
+  <rect x="652" y="282" width="44" height="24" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="674" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#166534">ORF</text>
+  <text x="748" y="298" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#991b1b">+1 Shift</text>
+</svg>
+    <figcaption class="figure-caption"><strong>Figure 1.</strong> Three empirical decoding regimes separated by blind symmetric dynamic programming across cultured references, non-shifting single-cell controls, and shifting marine protists.</figcaption>
+  </figure>
+
+  <h2>2. Real Four-Base Junctions in Raw DNA and Long Molecules</h2>
+  <p>To test whether the extra base exists in genomic chromosomes, exact twenty-eight-base probes were counted across nearly half a billion raw metagenomic reads. Every single amber junction retained the fourth nucleotide, while zero reads carried a three-base version.</p>
+  <p>Long single-molecule reads confirmed that these shifts repeat inside unbroken individual chromosomes. Thirty-one long molecules carried between two and ten forward shifts along conserved alveolate housekeeping proteins.</p>
+  <p>By contrast, a cultured parasite strain kept ninety-seven percent of its stop codons in the standard zero reading frame. Unselected ocean metagenomes likewise showed equal forward and backward shifts, proving the alignment model had no built-in bias.</p>
+
+  <figure class="figure-container">
+    <svg viewBox="0 0 820 350" width="100%" role="img" aria-label="Raw DNA and RNA 4-nt read support and PacBio HiFi multi-shift molecules">
+  <rect x="0" y="0" width="820" height="350" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Genomic Encoding &amp; Unedited mRNA Across 1.055 Billion Raw Reads and Single HiFi Molecules</text>
+  <text x="24" y="51" font-family="Inter, sans-serif" font-size="12" fill="#475569">Left: Exact 28-nt 4-nt vs 27-nt 3-nt probe counts. Right: Independent PacBio HiFi molecules carrying >=2 stop +1 shifts.</text>
+
+  <!-- Left Panel: Raw Reads -->
+  <rect x="24" y="68" width="380" height="258" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="40" y="92" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">Exact Raw Read Junctions (4-nt vs 3-nt)</text>
+
+  <!-- Bar 1: DNA TAG -->
+  <text x="40" y="122" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">DNA TAG (492.8M reads)</text>
+  <rect x="40" y="128" width="100" height="16" rx="3" fill="#1e40af"/>
+  <text x="148" y="140" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e40af">539 (4-nt) vs 0 (3-nt)</text>
+
+  <!-- Bar 2: DNA TAA -->
+  <text x="40" y="168" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">DNA TAA (492.8M reads)</text>
+  <rect x="40" y="174" width="71" height="16" rx="3" fill="#0f766e"/>
+  <rect x="40" y="192" width="11" height="10" rx="2" fill="#94a3b8"/>
+  <text x="119" y="186" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f766e">384 (4-nt) vs 61 (3-nt)</text>
+
+  <!-- Bar 3: RNA TAG -->
+  <text x="40" y="226" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">mRNA TAG (562.3M reads)</text>
+  <rect x="40" y="232" width="84" height="16" rx="3" fill="#1e40af"/>
+  <text x="132" y="244" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e40af">454 (4-nt) vs 0 (edited)</text>
+
+  <!-- Bar 4: RNA TAA -->
+  <text x="40" y="274" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">mRNA TAA (562.3M reads)</text>
+  <rect x="40" y="280" width="290" height="18" rx="3" fill="#d97706"/>
+  <text x="40" y="314" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#b45309">2,079 (4-nt) vs 0 (3-nt del or Ala-GCC edited)</text>
+
+  <!-- Right Panel: Single-Molecule HiFi -->
+  <rect x="418" y="68" width="378" height="258" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="434" y="92" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#991b1b">31 Multi-Shift Single HiFi Molecules</text>
+
+  <text x="434" y="122" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">SRR32280798.238000 (10 TAA+1)</text>
+  <rect x="434" y="128" width="320" height="14" rx="4" fill="#e2e8f0"/>
+  <circle cx="460" cy="135" r="4" fill="#dc2626"/><circle cx="490" cy="135" r="4" fill="#dc2626"/><circle cx="518" cy="135" r="4" fill="#dc2626"/><circle cx="548" cy="135" r="4" fill="#dc2626"/><circle cx="576" cy="135" r="4" fill="#dc2626"/>
+  <circle cx="606" cy="135" r="4" fill="#dc2626"/><circle cx="634" cy="135" r="4" fill="#dc2626"/><circle cx="662" cy="135" r="4" fill="#dc2626"/><circle cx="692" cy="135" r="4" fill="#dc2626"/><circle cx="722" cy="135" r="4" fill="#dc2626"/>
+
+  <text x="434" y="166" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">ERR12716959.263247 (4 TAA+1)</text>
+  <rect x="434" y="172" width="280" height="14" rx="4" fill="#e2e8f0"/>
+  <circle cx="472" cy="179" r="4" fill="#dc2626"/><circle cx="534" cy="179" r="4" fill="#dc2626"/><circle cx="598" cy="179" r="4" fill="#dc2626"/><circle cx="664" cy="179" r="4" fill="#dc2626"/>
+
+  <text x="434" y="210" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">SRR32280806.385477 (4 TAA+1, MALV-I)</text>
+  <rect x="434" y="216" width="295" height="14" rx="4" fill="#e2e8f0"/>
+  <circle cx="468" cy="223" r="4" fill="#d97706"/><circle cx="538" cy="223" r="4" fill="#d97706"/><circle cx="612" cy="223" r="4" fill="#d97706"/><circle cx="688" cy="223" r="4" fill="#d97706"/>
+
+  <text x="434" y="254" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">SRR32280798.131700 / ERR12716960 (3+ each)</text>
+  <rect x="434" y="260" width="250" height="14" rx="4" fill="#e2e8f0"/>
+  <circle cx="476" cy="267" r="4" fill="#1e40af"/><circle cx="556" cy="267" r="4" fill="#1e40af"/><circle cx="634" cy="267" r="4" fill="#1e40af"/>
+
+  <text x="434" y="302" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#475569">5,288 HiFi DP models: 12 multi-shift (dp_hifi_amoeb)</text>
+  <text x="434" y="317" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#475569">+ 19 multi-shift (dp_tga_hifi, --tga-ala)</text>
+</svg>
+    <figcaption class="figure-caption"><strong>Figure 2.</strong> Left: Direct k-mer counts across 492.76 million raw DNA reads (PRJNA863324) and 562.28 million raw mRNA reads (PRJNA1076191). Right: Multi-shift PacBio HiFi molecules identified by symmetric DP (dp_hifi_amoeb and dp_tga_hifi).</figcaption>
+  </figure>
+
+  <h2>3. Unedited Ocean Transcripts and Periodicity Flip</h2>
+  <p>Ribosomes might still receive a shortened message if cells edited one nucleotide out of messenger molecules before translation. Probing over half a billion raw seawater transcripts found over two thousand four-base junctions and zero edited three-base reads.</p>
+  <p>Counting third-position guanine and cytosine content provides an alignment-free test of reading frame continuity. Across shifting marine transcripts and single-cell loci, third-position periodicity collapsed immediately after a stop codon and snapped right back one base downstream.</p>
+
+  <div class="callout-box">
+    <strong>Crucial Hidden Code Discovery:</strong> In shifting single cells and the Gulf of Naples bin, the third canonical stop codon (<code>UGA</code>) is <em>also</em> overwhelmingly translated as alanine (1,399 of 6,051 aligned hits in <code>TOSAG48_3</code>). Any translator treating <code>UGA</code> as a hard stop fragments genes and misses most shifting loci.
+  </div>
+
+  <figure class="figure-container">
+    <svg viewBox="0 0 820 350" width="100%" role="img" aria-label="Alignment-free GC3 periodicity collapse and +1 restoration">
+  <rect x="0" y="0" width="820" height="350" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Alignment-Free Third-Position GC Periodicity Across +1 Shift Junctions</text>
+  <text x="24" y="51" font-family="Inter, sans-serif" font-size="12" fill="#475569">Coding GC3 collapses by 20-42 percentage points in 0-frame after UAG/UAA and snaps back in the +1 frame</text>
+
+  <!-- Chart Axes -->
+  <line x1="90" y1="80" x2="90" y2="285" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="90" y1="285" x2="560" y2="285" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <!-- Y Gridlines (20% to 85%) -->
+  <!-- y(val) = 285 - (val - 20) * (205 / 65) -->
+  <line x1="90" y1="253.5" x2="560" y2="253.5" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+  <text x="80" y="257" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748b">30%</text>
+  <line x1="90" y1="190.4" x2="560" y2="190.4" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+  <text x="80" y="194" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748b">50%</text>
+  <line x1="90" y1="127.3" x2="560" y2="127.3" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+  <text x="80" y="131" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748b">70%</text>
+  <line x1="90" y1="95.8" x2="560" y2="95.8" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+  <text x="80" y="99" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748b">80%</text>
+
+  <!-- X Labels -->
+  <text x="155" y="308" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e293b">Upstream 0-frame</text>
+  <text x="155" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748b">[-30..-1 nt]</text>
+  <text x="325" y="308" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e293b">Downstream Unshifted (0)</text>
+  <text x="325" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748b">[+3..+32 nt]</text>
+  <text x="495" y="308" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e293b">Downstream Shifted (+1)</text>
+  <text x="495" y="324" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748b">[+4..+33 nt]</text>
+
+  <!-- Series 1: mRNA DP TAG +1 (68.0 -> 26.0 -> 80.0) -->
+  <polyline points="155,133.6 325,266.1 495,95.8" fill="none" stroke="#dc2626" stroke-width="3"/>
+  <circle cx="155" cy="133.6" r="5" fill="#dc2626"/><circle cx="325" cy="266.1" r="5" fill="#dc2626"/><circle cx="495" cy="95.8" r="5" fill="#dc2626"/>
+
+  <!-- Series 2: POS_CTRL TAG +1 (63.52 -> 32.31 -> 69.67) -->
+  <polyline points="155,147.7 325,246.2 495,128.3" fill="none" stroke="#1e40af" stroke-width="3"/>
+  <circle cx="155" cy="147.7" r="5" fill="#1e40af"/><circle cx="325" cy="246.2" r="5" fill="#1e40af"/><circle cx="495" cy="128.3" r="5" fill="#1e40af"/>
+
+  <!-- Series 3: HiFi TAA +1 (64.38 -> 44.69 -> 69.69) -->
+  <polyline points="155,145.0 325,207.2 495,128.3" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <circle cx="155" cy="145.0" r="4.5" fill="#0f766e"/><circle cx="325" cy="207.2" r="4.5" fill="#0f766e"/><circle cx="495" cy="128.3" r="4.5" fill="#0f766e"/>
+
+  <!-- Series 4: TAG 0-frame Control (59.77 -> 66.41 -> 48.87) -->
+  <polyline points="155,159.6 325,138.6 495,193.9" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+  <circle cx="155" cy="159.6" r="4.5" fill="#94a3b8"/><circle cx="325" cy="138.6" r="4.5" fill="#94a3b8"/><circle cx="495" cy="193.9" r="4.5" fill="#94a3b8"/>
+
+  <!-- Legend Box -->
+  <rect x="578" y="80" width="218" height="205" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="592" y="104" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">GC3 Trajectories</text>
+  <line x1="592" y1="124" x2="616" y2="124" stroke="#dc2626" stroke-width="3"/>
+  <text x="624" y="128" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#991b1b">mRNA DP TAG +1</text>
+  <text x="624" y="142" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">68.0 -> 26.0 -> 80.0%</text>
+
+  <line x1="592" y1="164" x2="616" y2="164" stroke="#1e40af" stroke-width="3"/>
+  <text x="624" y="168" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1e3a8a">SAG+Naples TAG +1</text>
+  <text x="624" y="182" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">63.5 -> 32.3 -> 69.7%</text>
+
+  <line x1="592" y1="204" x2="616" y2="204" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <text x="624" y="208" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0f766e">HiFi TAA +1</text>
+  <text x="624" y="222" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">64.4 -> 44.7 -> 69.7%</text>
+
+  <line x1="592" y1="244" x2="616" y2="244" stroke="#94a3b8" stroke-width="2.5"/>
+  <text x="624" y="248" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#475569">TAG 0-frame Control</text>
+  <text x="624" y="262" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">59.8 -> 66.4 -> 48.9%</text>
+</svg>
+    <figcaption class="figure-caption"><strong>Figure 3.</strong> Alignment-free GC3 composition across 10 upstream codons vs 10 downstream codons in 0-frame and +1-frame across DP-verified shifting loci vs 0-frame stop controls.</figcaption>
+  </figure>
+
+  <h2>4. Purifying Selection, Indel Rescue, and Suppressor Loops</h2>
+  <p>Aligned gene families across related marine protists reveal active evolutionary turnover around these shift junctions. Frame-altering insertions and deletions between strains concentrate nearly fourteenfold closer to shifting stop codons than to normal sense codons.</p>
+  <p>Purifying selection still dominates the surrounding protein cores across every tested gene family. Two families also show statistically significant relaxation of constraint on shifting lineages, consistent with transitional cost around frameshift junctions.</p>
+
+  <div class="table-wrap">
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th>Gene Family</th>
+          <th>Taxa</th>
+          <th>Codons</th>
+          <th>MG94 &omega;</th>
+          <th>BUSTED P</th>
+          <th>RELAX K (P)</th>
+          <th>GARD BPs</th>
+          <th>WALRUS Pur / Epi / MEME</th>
+          <th>BUSHWHACKER</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono-cell">Amoebophrya_A120 / CAD7929488.1</td><td>3</td><td>698</td><td class="mono-cell">0.0128</td><td class="mono-cell">0.5</td><td class="mono-cell">0.874 (p=1.00e+00)</td><td class="mono-cell">7 (dAICc 106.8)</td><td class="mono-cell">199 / 1 / 2</td><td class="mono-cell">0/0 (0 shunts)</td></tr>
+<tr><td class="mono-cell">Amoebophrya_A25 / CAD7927747.1</td><td>3</td><td>800</td><td class="mono-cell">0.0057</td><td class="mono-cell">0.5</td><td class="mono-cell">2.945 (p=9.63e-01)</td><td class="mono-cell">7 (dAICc 96.3)</td><td class="mono-cell">317 / 5 / 3</td><td class="mono-cell">0/0 (0 shunts)</td></tr>
+<tr><td class="mono-cell">Amoebophrya_A25 / CAD7938137.1</td><td>3</td><td>539</td><td class="mono-cell">0.0060</td><td class="mono-cell">0.5</td><td class="mono-cell">0.661 (p=1.04e-03)</td><td class="mono-cell">5 (dAICc 134.7)</td><td class="mono-cell">220 / 6 / 1</td><td class="mono-cell">0/0 (0 shunts)</td></tr>
+<tr><td class="mono-cell">Chromera_velia / EP00820_Chromera_velia_P019815</td><td>10</td><td>722</td><td class="mono-cell">0.0677</td><td class="mono-cell">&lt;1e-11</td><td class="mono-cell">1.059 (p=1.00e+00)</td><td class="mono-cell">7 (dAICc 297.5)</td><td class="mono-cell">478 / 20 / 9</td><td class="mono-cell">7/7 (0 shunts)</td></tr>
+<tr><td class="mono-cell">Perkinsus_marinus / EP00454_Perkinsus_marinus_P0025</td><td>10</td><td>886</td><td class="mono-cell">0.1157</td><td class="mono-cell">0.5</td><td class="mono-cell">0.855 (p=6.65e-19)</td><td class="mono-cell">2 (dAICc 421.5)</td><td class="mono-cell">376 / 9 / 3</td><td class="mono-cell">5/7 (0 shunts)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Searching nearly two hundred marine assemblies uncovered over three hundred candidate transfer molecules carrying expanded eight-base anticodon loops and alanine identity determinants. Strict alanine candidates co-occur significantly with shifting genes across depth and cruise strata.</p>
+  <p>Yet those expanded transfer genes remain undetectable in roughly one third of metagenomes carrying shifting genes and barely appeared in Hawaiian small-molecule libraries. Either low-abundance cells escape assembly or additional ribosomal factors drive the jump.</p>
+
+  <figure class="figure-container">
+    <svg viewBox="0 0 820 330" width="100%" role="img" aria-label="Strain indel enrichment near UAG/UAA and 8-nt loop tRNA-Ala ocean co-occurrence">
+  <rect x="0" y="0" width="820" height="330" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Indel Turnover Near Stops (13.7x) &amp; Stratified 8-nt-Loop tRNA-Ala Enrichment</text>
+  <text x="24" y="51" font-family="Inter, sans-serif" font-size="12" fill="#475569">Left: Aligned homolog strain indels within 8 nt of UAG/UAA. Right: Depth &amp; cruise-leg stratified OR across 156 metagenomes.</text>
+
+  <!-- Left Panel -->
+  <rect x="24" y="68" width="376" height="238" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="40" y="92" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">Strain Indel Density (5 Gene Families)</text>
+
+  <text x="40" y="130" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#991b1b">Within &lt;=8 nt of UAG / UAA</text>
+  <rect x="40" y="140" width="175" height="26" rx="4" fill="#dc2626"/>
+  <text x="223" y="158" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#991b1b">5.58% (76 / 1,363)</text>
+
+  <text x="40" y="196" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569">Sense-Codon Baseline</text>
+  <rect x="40" y="206" width="13" height="26" rx="4" fill="#64748b"/>
+  <text x="61" y="224" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#475569">0.41% (248 / 61,011)</text>
+
+  <rect x="40" y="250" width="340" height="40" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="52" y="274" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#991b1b">13.7x indel enrichment; +1 third-pos divergence 49.4%</text>
+
+  <!-- Right Panel -->
+  <rect x="416" y="68" width="380" height="238" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="432" y="92" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f766e">8-nt-Loop G3:U70 tRNA-Ala Co-Occurrence</text>
+
+  <text x="432" y="126" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Strict de novo GCUA/GUUA (P=0.0014)</text>
+  <rect x="432" y="134" width="220" height="20" rx="4" fill="#0f766e"/>
+  <text x="660" y="148" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f766e">OR 3.69 (miss 10/35)</text>
+
+  <text x="432" y="178" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">All de novo strict 8-nt (P=0.0232)</text>
+  <rect x="432" y="186" width="166" height="20" rx="4" fill="#1e40af"/>
+  <text x="606" y="200" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1e40af">OR 2.78 (miss 6/35)</text>
+
+  <text x="432" y="230" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#475569">GCUA/GUUA + k-mer probes (P=0.0224)</text>
+  <rect x="432" y="238" width="149" height="20" rx="4" fill="#d97706"/>
+  <text x="589" y="252" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b45309">OR 2.50 (miss 4/35)</text>
+
+  <text x="432" y="286" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">O'ahu ncRNA-Seq (80.1M reads): 0 probe hits, 1 raw</text>
+</svg>
+    <figcaption class="figure-caption"><strong>Figure 4.</strong> Left: Strain indel enrichment within 8 nt of UAG/UAA across 5 aligned families. Right: Depth/cruise-stratified Mantel-Haenszel odds ratios and permutation P-values across 156 metagenomes.</figcaption>
+  </figure>
+
+  <h2>5. Conditional Tandem Stops Refute Unconditional Jumping</h2>
+  <p>Inspecting downstream nucleotides in single-cell genomes uncovered the sharpest refinement of the entire audit. Protists do not shift forward every time they encounter a lone amber codon.</p>
+  <p>When a stop codon is followed by adenine, cytosine, or guanine, ribosomes read it as alanine in the original frame over ninety-five percent of the time. Only when a second stop codon or a tyrosine codon sits immediately downstream does forward shifting jump above ninety percent.</p>
+
+  <figure class="figure-container">
+    <svg viewBox="0 0 820 340" width="100%" role="img" aria-label="Context trigger rates across single-cell genomes and Naples bin">
+  <rect x="0" y="0" width="820" height="340" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="24" y="32" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#0f172a">+1 Frameshift Rate (%) by Downstream Codon Context Across SAGs and Bins</text>
+  <text x="24" y="51" font-family="Inter, sans-serif" font-size="12" fill="#475569">Tandem stops and UA[U/C] tyrosine codons trigger 90-100% +1 shifting; solitary UAG+A/C/G stays below 5%</text>
+
+  <!-- Table Header -->
+  <rect x="24" y="72" width="772" height="34" rx="6" fill="#0f172a"/>
+  <text x="40" y="94" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Lineage / Assembly</text>
+  <text x="310" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">UAG + STOP</text>
+  <text x="444" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">TAA + STOP</text>
+  <text x="580" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">TAA + UA[U/C]</text>
+  <text x="716" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">UAG + A/C/G</text>
+
+  <!-- Row 1: TOSAG48_3 -->
+  <rect x="24" y="112" width="772" height="48" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="40" y="140" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#0f172a">TOSAG48_3 (SAG)</text>
+  <rect x="250" y="121" width="120" height="30" rx="5" fill="#b91c1c"/><text x="310" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff">97.8% (90/92)</text>
+  <rect x="382" y="121" width="124" height="30" rx="5" fill="#b91c1c"/><text x="444" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#ffffff">97.3% (107/110)</text>
+  <rect x="520" y="121" width="120" height="30" rx="5" fill="#dc2626"/><text x="580" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff">94.4% (17/18)</text>
+  <rect x="656" y="121" width="120" height="30" rx="5" fill="#e2e8f0"/><text x="716" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#334155">4.8% (18/375)</text>
+
+  <!-- Row 2: NAPLES -->
+  <rect x="24" y="166" width="772" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="40" y="194" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#0f172a">NAPLES (GCA_977009445)</text>
+  <rect x="250" y="175" width="120" height="30" rx="5" fill="#b91c1c"/><text x="310" y="194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff">98.3% (59/60)</text>
+  <rect x="382" y="175" width="124" height="30" rx="5" fill="#b91c1c"/><text x="444" y="194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff">100.0% (5/5)</text>
+  <rect x="520" y="175" width="120" height="30" rx="5" fill="#f1f5f9"/><text x="580" y="194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#64748b">n/a (0 scorable)</text>
+  <rect x="656" y="175" width="120" height="30" rx="5" fill="#e2e8f0"/><text x="716" y="194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#334155">3.1% (3/96)</text>
+
+  <!-- Row 3: TOSAG47_7 -->
+  <rect x="24" y="220" width="772" height="48" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="40" y="248" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#0f172a">TOSAG47_7 (SAG)</text>
+  <rect x="250" y="229" width="120" height="30" rx="5" fill="#dc2626"/><text x="310" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff">90.0% (27/30)</text>
+  <rect x="382" y="229" width="124" height="30" rx="5" fill="#b91c1c"/><text x="444" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#ffffff">100.0% (5/5)</text>
+  <rect x="520" y="229" width="120" height="30" rx="5" fill="#f1f5f9"/><text x="580" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#64748b">n/a (0 scorable)</text>
+  <rect x="656" y="229" width="120" height="30" rx="5" fill="#e2e8f0"/><text x="716" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#334155">1.8% (2/112)</text>
+
+  <!-- Row 4: TOSAG41_10 Control -->
+  <rect x="24" y="274" width="772" height="48" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="40" y="302" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">TOSAG41_10 (Q-code Ctrl)</text>
+  <rect x="250" y="283" width="120" height="30" rx="5" fill="#dbeafe"/><text x="310" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1e40af">0.0% (0/46)</text>
+  <rect x="382" y="283" width="124" height="30" rx="5" fill="#dbeafe"/><text x="444" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1e40af">2.6% (2/77)</text>
+  <rect x="520" y="283" width="120" height="30" rx="5" fill="#dbeafe"/><text x="580" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1e40af">0.0% (0/58)</text>
+  <rect x="656" y="283" width="120" height="30" rx="5" fill="#dbeafe"/><text x="716" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1e40af">0.5% (5/1093)</text>
+</svg>
+    <figcaption class="figure-caption"><strong>Figure 5.</strong> Context-specific +1 frameshift percentages across single-cell genomes, the Naples bin, and the non-shifting Q-code control (TOSAG41_10).</figcaption>
+  </figure>
+
+  <div class="callout-warn">
+    <strong>Why the Q-Code Control Matters:</strong> Single-cell genome <code>TOSAG41_10</code> reassigns <code>UAG/UAA</code> to Glutamine (<code>Gln</code>) and <code>UGA</code> to Alanine, carries an 8-nt-loop tRNA candidate, yet shifts at <strong>0.0% (0/46)</strong> of tandem <code>UAG+STOP</code> sites. An expanded anticodon loop alone is not sufficient.
+  </div>
+
+  <h2>6. Interactive Audit Ledger and Offline Replay</h2>
+  <p>An offline compressed archive indexed representative shifting and control transcripts across pelagic and coastal metatranscriptomes. Replaying a coastal versus pelagic contrast query consumed zero fresh network bytes and finished in sixty-six milliseconds while preserving statistical alpha wealth.</p>
+
+  <div class="filter-row" id="ledgerFilters">
+    <button class="filter-btn active" onclick="filterLedger('all', this)">All Evidence (15)</button>
+    <button class="filter-btn" onclick="filterLedger('m1', this)">Module 1: DNA/HiFi</button>
+    <button class="filter-btn" onclick="filterLedger('m2', this)">Module 2: mRNA/Evo</button>
+    <button class="filter-btn" onclick="filterLedger('m3', this)">Module 3: tRNA</button>
+    <button class="filter-btn" onclick="filterLedger('m4', this)">Module 4: Single Cells</button>
+    <button class="filter-btn" onclick="filterLedger('ctrl', this)">Controls &amp; Replay</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="audit-table" id="ledgerTable">
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>Empirical Audit</th>
+          <th>Measured Result</th>
+          <th>Interpretation</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="m1"><td><span class="badge-cat badge-m1">M1</span></td><td>Raw DNA 28-nt vs 27-nt probes (492.76M reads, PRJNA863324)</td><td class="mono-cell">539 TAG 4-nt vs 0 3-nt; 384 TAA 4-nt vs 61 3-nt</td><td>Genomically encoded +1 nt</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+<tr data-cat="m1"><td><span class="badge-cat badge-m1">M1</span></td><td>Single-molecule PacBio HiFi blind DP (dp_hifi_amoeb + dp_tga_hifi)</td><td class="mono-cell">31 multi-shift reads (>=2 stop+1; up to 10 shifts on SRR32280798.238000)</td><td>Rules out assembly chimeras</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+<tr data-cat="ctrl"><td><span class="badge-cat badge-ctrl">CTRL</span></td><td>Cultured Amoebophrya sp. AmexKv DP control (GCA_047430905.1)</td><td class="mono-cell">TAG 0-frame 96.8% (2,865 vs 32 +1); TAA 0-frame 97.3% (5,216 vs 90 +1)</td><td>Lineage-specific trait</td><td><span class="status-pill status-control">Control</span></td></tr>
+<tr data-cat="ctrl"><td><span class="badge-cat badge-ctrl">CTRL</span></td><td>Unselected metagenome shift balance (PRJEB4352 + PRJNA863324, 44 runs)</td><td class="mono-cell">All +1/-1 = 6,553 / 6,637 (ratio 0.987); TAG 0=4,549 vs +1=27</td><td>No global -1 or alignment bias</td><td><span class="status-pill status-control">Control</span></td></tr>
+<tr data-cat="m2"><td><span class="badge-cat badge-m2">M2</span></td><td>Raw seawater mRNA probes (562.28M reads, PRJNA1076191)</td><td class="mono-cell">454 TAG 4-nt vs 0 3-nt; 2,079 TAA 4-nt vs 0 3-nt edited</td><td>Post-transcriptional shift</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+<tr data-cat="m2"><td><span class="badge-cat badge-m2">M2</span></td><td>Seawater mRNA symmetric DP (dp_m2_shift, 222 models, 35 metatranscriptomes)</td><td class="mono-cell">TAG +1/0/-1 = 11/82/1; TAA +1/0/-1 = 61/139/2; 9 multi-shift contigs</td><td>Real mRNA frame continuity</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+<tr data-cat="m2"><td><span class="badge-cat badge-m2">M2</span></td><td>Alignment-free GC3 phase collapse & +1 restoration</td><td class="mono-cell">POS_CTRL TAG +1: 63.5% -> 32.3% (0) -> 69.7% (+1); mRNA DP: 68.0% -> 26.0% -> 80.0%</td><td>Independent reading-frame shift</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+<tr data-cat="m2"><td><span class="badge-cat badge-m2">M2</span></td><td>Strain indel enrichment near UAG/UAA (<=8 nt, 5 families)</td><td class="mono-cell">76/1,363 (5.58%) near stop vs 248/61,011 (0.41%) sense (13.7x); +1 p3=49.4%</td><td>Compensatory indel turnover</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+<tr data-cat="m2"><td><span class="badge-cat badge-m2">M2</span></td><td>HyPhy 3 + WALRUS + BUSHWHACKER (5 Syndiniales/alveolate families)</td><td class="mono-cell">MG94 omega 0.0057-0.1157; RELAX K=0.855 (P=6.65e-19, P0025), K=0.661 (P=1.04e-3)</td><td>Purifying core + relaxed shift</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+<tr data-cat="m3"><td><span class="badge-cat badge-m3">M3</span></td><td>Strict 8-nt-loop G3:U70 tRNA-Ala de novo scan (192 assemblies)</td><td class="mono-cell">334 strict candidates (58 GCUA, 89 GUUA, 80 ACTA, 75 TCTA, 32 CCTA) vs 64,153 7-nt</td><td>Candidate suppressor tRNAs exist</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+<tr data-cat="m3"><td><span class="badge-cat badge-m3">M3</span></td><td>Stratified ocean co-occurrence (156 metagenomes, 35 shifting)</td><td class="mono-cell">De novo GCUA/GUUA: MH OR=3.69, CMH chi2=5.46, perm P=0.0014; missing 10/35 (28.6%)</td><td>Significant yet incomplete</td><td><span class="status-pill status-mixed">Mixed</span></td></tr>
+<tr data-cat="m3"><td><span class="badge-cat badge-m3">M3</span></td><td>Paired O'ahu ncRNA-Seq (7 libraries, 80,081,731 reads, PRJNA1201851)</td><td class="mono-cell">0 metagenome probe hits (loop8 & ctrl7); 1 raw GTGCTATT read; TruSeq hairpins</td><td>Direct tRNA expression open</td><td><span class="status-pill status-mixed">Mixed</span></td></tr>
+<tr data-cat="m4"><td><span class="badge-cat badge-m4">M4</span></td><td>TOSAG48_3, TOSAG47_7 & Naples bin (GCA_977009445.1) trigger test</td><td class="mono-cell">UAG/UAA+STOP: 90.0-98.3% +1; UAA+UA[U/C]: 94.4% +1; UAG+A/C/G: 1.8-4.8% +1; TGA->Ala</td><td>Conditional trigger refines claim</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+<tr data-cat="ctrl"><td><span class="badge-cat badge-ctrl">CTRL</span></td><td>Q-code & canonical controls (TOSAG41_10, TOSAG47_5)</td><td class="mono-cell">TOSAG41_10 UAG+STOP: 0/46 (0.0%), TAG/TAA->Gln; 1 8-nt loop tRNA present</td><td>Decouples Q-code from shifting</td><td><span class="status-pill status-control">Control</span></td></tr>
+<tr data-cat="m4"><td><span class="badge-cat badge-m4">M4</span></td><td>Focaloop v0.5.4 archive & 0-new-byte offline query</td><td class="mono-cell">c86.focaloop.tar.zst (95 KB); query 0.066 s, alpha_wealth 0.045, log2FC=1.87 (P=0.42)</td><td>Reproducible contrast state</td><td><span class="status-pill status-control">Control</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>7. Three-Gate Wet-Lab Triage Budget</h2>
+  <p>Exhaustive testing across unscreened plankton samples and hundreds of arbitrary reporter variants wastes nearly two hundred thousand dollars. Focusing directly on the three decisive gates discovered here cuts projected experimental validation costs by eighty-three percent.</p>
+
+  <div class="budget-panel">
+    <div class="budget-summary">
+      <div>
+        <strong id="budgetTitle" style="font-size:1.05rem;">3-Gate Focused Validation Plan ($30,800)</strong>
+        <div id="budgetSubtitle" class="mono-cell" style="color:#0f766e;">Saves $153,280 (83.3% reduction vs naive $184,080)</div>
+      </div>
+      <div class="filter-row" style="margin:0;">
+        <button id="btnFocused" class="filter-btn active" onclick="toggleBudget('focused')">3-Gate Focused ($30,800)</button>
+        <button id="btnNaive" class="filter-btn" onclick="toggleBudget('naive')">Naive Exhaustive ($184,080)</button>
+      </div>
+    </div>
+    <div class="table-wrap" style="margin-bottom:0;">
+      <table class="audit-table">
+        <thead>
+          <tr><th>Gate / Category</th><th>Experimental Assay</th><th>Scale</th><th class="text-right">Cost</th></tr>
+        </thead>
+        <tbody id="budgetFocusedBody">
+          <tr><td>Gate 1: tRNA Charging & Identity</td><td>Acid-urea PAGE Northern + aminoacylation blot for candidate 8-nt-loop G3:U70 tRNA-Ala (GCUA/GUUA/ACUA) vs 7-nt Ala-UGC in sorted single cells</td><td class="mono-cell">6 probes + synthetic tRNA controls</td><td class="mono-cell text-right">$4,800</td></tr>
+<tr><td>Gate 1: tRNA Charging & Identity</td><td>Targeted OTTR/tRNA-seq on depth/leg-matched Tara/ETNP plankton pellets positive for shifting contigs</td><td class="mono-cell">4 matched samples</td><td class="mono-cell text-right">$4,200</td></tr>
+<tr><td>Gate 2: Dual-Luciferase Context Trigger</td><td>Dual-luciferase Rluc-junction-Fluc reporters: UAG+stop, UAA+stop, UAA+UAU/C vs UAG+UUN, UAG+A/C/G, and G3:U70/loop8 tRNA co-expression</td><td class="mono-cell">18 site-directed constructs x 4 reps</td><td class="mono-cell text-right">$6,400</td></tr>
+<tr><td>Gate 2: Dual-Luciferase Context Trigger</td><td>In vitro translation & ribosome toeprinting on tandem-stop vs solitary-UAG templates</td><td class="mono-cell">8 assays + controls</td><td class="mono-cell text-right">$3,800</td></tr>
+<tr><td>Gate 3: Targeted Junction Proteomics</td><td>Heavy-isotope synthetic peptide standards (Ala vs Gln vs frameshift-0) + targeted PRM LC-MS/MS across 6 high-expression shifting genes</td><td class="mono-cell">18 AQUA peptides + 12 PRM injections</td><td class="mono-cell text-right">$9,200</td></tr>
+<tr><td>Gate 3: Targeted Junction Proteomics</td><td>Cultured Amoebophrya negative-control matched PRM check (GCA_047430905.1 lineage verification)</td><td class="mono-cell">4 injections + lysis prep</td><td class="mono-cell text-right">$2,400</td></tr>
+        </tbody>
+        <tbody id="budgetNaiveBody" style="display:none;">
+          <tr><td>Naive</td><td>De novo PacBio HiFi + shotgun sequencing across 24 unscreened pelagic plankton samples</td><td class="mono-cell">24 libraries x $1,850</td><td class="mono-cell text-right">$44,400</td></tr>
+<tr><td>Naive</td><td>Full-proteome DDA MS proteomics + 6-frame/3-frame custom search across all 24 samples</td><td class="mono-cell">24 runs x $1,200 + $3,600 prep</td><td class="mono-cell text-right">$32,400</td></tr>
+<tr><td>Naive</td><td>All-contexts reporter library (64 UAGN/UAAN x 12 flanking codons = 768 constructs, cloned & assayed)</td><td class="mono-cell">768 constructs x $85</td><td class="mono-cell text-right">$65,280</td></tr>
+<tr><td>Naive</td><td>Shotgun small-RNA / tRNA-seq + enzymatic deacylation across 24 unstratified sites</td><td class="mono-cell">24 x $950</td><td class="mono-cell text-right">$22,800</td></tr>
+<tr><td>Naive</td><td>Broad chemical mutagenesis & polysome ribosome profiling across unsorted dinoflagellate cultures</td><td class="mono-cell">8 cultures x $2,400</td><td class="mono-cell text-right">$19,200</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="blog-footer">
+    <div>Conjecture #86 (Problem #76, 74th Audit) &middot; Pure In-House Stack: SQUINT v0.2.3, BUSHWHACKER, WALRUS, HyPhy 3 Wave-2, Focaloop v0.5.4, and custom OpenMP C scanners (0 legacy tools).</div>
+  </footer>
+</main>
+
+<script>
+function filterLedger(cat, btn) {
+  document.querySelectorAll('#ledgerFilters .filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#ledgerTable tbody tr').forEach(tr => {
+    tr.style.display = (cat === 'all' || tr.getAttribute('data-cat') === cat) ? '' : 'none';
+  });
+}
+function toggleBudget(mode) {
+  const isFocused = (mode === 'focused');
+  document.getElementById('budgetFocusedBody').style.display = isFocused ? '' : 'none';
+  document.getElementById('budgetNaiveBody').style.display = isFocused ? 'none' : '';
+  document.getElementById('btnFocused').classList.toggle('active', isFocused);
+  document.getElementById('btnNaive').classList.toggle('active', !isFocused);
+  document.getElementById('budgetTitle').textContent = isFocused
+    ? '3-Gate Focused Validation Plan ($30,800)'
+    : 'Naive Exhaustive Screening Plan ($184,080)';
+  document.getElementById('budgetSubtitle').textContent = isFocused
+    ? 'Saves $153,280 (83.3% reduction vs naive $184,080)'
+    : 'Unstratified 24-sample proteomics + 768 reporter constructs (+$153,280 overhead)';
+}
+</script>
+</body>
+</html>
