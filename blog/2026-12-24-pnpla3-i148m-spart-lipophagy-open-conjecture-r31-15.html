@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Conjecture R31_15 Audit: PNPLA3 I148M Monolayer Crowding and SPART Eviction</title>
+  <meta property="og:title" content="Open Conjecture R31_15 Audit: PNPLA3 I148M Monolayer Crowding and SPART Eviction">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-24-pnpla3-i148m-spart-lipophagy-open-conjecture-r31-15.html">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/oc_r31_15_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/oc_r31_15_card.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f8fafc;
+    color: #0f172a;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .page-wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 56px; }
+  .hero {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 14px;
+    padding: 32px 34px;
+    border-top: 8px solid #dc2626;
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 8px;
+  }
+  .hero-title { font-size: 30px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+  .hero-sub { font-size: 16px; color: #cbd5e1; max-width: 820px; }
+  .verdict-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: stretch;
+    margin-top: 22px;
+  }
+  .score-box {
+    background: #7f1d1d;
+    border: 2px solid #ef4444;
+    border-radius: 12px;
+    padding: 16px 22px;
+    min-width: 210px;
+    text-align: center;
+  }
+  .score-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #fecaca; text-transform: uppercase; }
+  .score-value { font-size: 34px; font-weight: 800; color: #ffffff; line-height: 1.15; margin: 4px 0; }
+  .score-axes { font-size: 13px; font-weight: 700; color: #fca5a5; }
+  .verdict-box {
+    flex: 1;
+    min-width: 280px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px 22px;
+  }
+  .verdict-tag { font-size: 13px; font-weight: 700; color: #fca5a5; text-transform: uppercase; margin-bottom: 6px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .kpi-num { font-size: 26px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+  .kpi-bad { color: #b91c1c; }
+  .kpi-good { color: #15803d; }
+  .kpi-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #64748b; margin-bottom: 6px; }
+  .kpi-note { font-size: 13px; color: #475569; margin-top: 6px; }
+  .section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  p { margin-bottom: 12px; color: #1e293b; }
+  .callout {
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    margin: 16px 0;
+  }
+  .callout-info {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    margin: 16px 0;
+  }
+  .callout-title { font-size: 14px; font-weight: 700; color: #991b1b; margin-bottom: 6px; text-transform: uppercase; }
+  .callout-info .callout-title { color: #1d4ed8; }
+  .fig-box {
+    margin: 20px 0 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .fig-img { width: 100%; height: auto; display: block; border-radius: 8px; }
+  .fig-cap { font-size: 13.5px; color: #475569; margin-top: 10px; line-height: 1.5; }
+  .table-wrap { overflow-x: auto; margin: 16px 0; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .data-table th {
+    background: #f1f5f9;
+    color: #0f172a;
+    text-align: left;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-bottom: 2px solid #cbd5e1;
+  }
+  .data-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+  }
+  .pill-fail {
+    display: inline-block;
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pill-warn {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pill-ok {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .bullet-list { margin: 10px 0 14px 20px; color: #1e293b; }
+  .bullet-list li { margin-bottom: 7px; }
+  .footer {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <header class="hero">
+    <div class="eyebrow"><a href="2026-12-24-open-conjectures-scorecard.html" style="color:#5eead4;text-decoration:none;">&larr; Open Conjectures Scorecard</a> &nbsp;&bull;&nbsp; <a href="https://openconjectures.ai/c/R31_15" style="color:#cbd5e1;text-decoration:none;">Open Conjecture R31_15 (Rank #14 / 736)</a></div>
+    <h1 class="hero-title">Lipid-Droplet Crowding and Spartin Eviction by Mutant Patatin Phospholipase</h1>
+    <div class="hero-sub">Blind verification using vertebrate comparative genomics, predicted three-dimensional protein structures, human liver biopsy transcriptomes, isogenic hepatocyte multi-omics, and primary peer-reviewed literature.</div>
+    <div class="verdict-row">
+      <div class="score-box">
+        <div class="score-label">EvoMeter Score</div>
+        <div class="score-value">27 / 100</div>
+        <div class="score-axes">H=1 &bull; I=1 &bull; N=1 &bull; T=4 &bull; D=2</div>
+      </div>
+      <div class="verdict-box">
+        <div class="verdict-tag">Gate-0 Falsification Verdict</div>
+        <p style="color:#e2e8f0; margin-bottom:0;">The central structural anchor in this fatty-liver claim is misassigned. Residues 42 to 62 form the buried catalytic core rather than a membrane hairpin. The true cytosolic droplet anchor already maps to the protein tail, and severe experimental confounds undermine the proposed test.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">Structural Discrepancy</div>
+      <div class="kpi-num kpi-bad">3.83 &Aring;</div>
+      <div class="kpi-note">AlphaFold Q9NST1 distance from S47 inside residues 42–62 to catalytic D166</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">Evolutionary Coupling</div>
+      <div class="kpi-num">63 edges</div>
+      <div class="kpi-note">HyphAeon-Gen links tying residues 42–62 into the 63–180 patatin core</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">Human Biopsy Confound</div>
+      <div class="kpi-num kpi-bad">-0.64 log2FC</div>
+      <div class="kpi-note">SPART mRNA drop in GG vs CC livers (GSE239422, FDR = 0.0043)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">Bench Budget Saved</div>
+      <div class="kpi-num kpi-good">$338,000</div>
+      <div class="kpi-note">Full 3-gate wet plan halted at Gate 0 ($0 spent; $86k max if pivoted)</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Executive Summary and Core Claim</h2>
+    <p>The conjecture argues that the common fatty-liver risk variant slows triglyceride clearance through steric crowding. Under this model, undegraded mutant protein inserts residues 42 to 62 as a hairpin into droplets. That crowded anchor supposedly evicts the autophagy receptor spartin and blocks droplet engulfment. The hypothesis further claims this block acts independently of classical lipolysis or phospholipid remodeling.</p>
+    <p>An independent audit across protein structures, vertebrate genomes, human biopsies, and hepatocyte datasets rejects this model early. Four concrete empirical failures halt the experimental plan before stem-cell engineering should begin.</p>
+    <div class="callout">
+      <div class="callout-title">Four Primary Falsification Points</div>
+      <ul class="bullet-list">
+        <li><strong>Misassigned membrane hairpin (42–62):</strong> Automated sequence annotation misclassified residues 42–62 as a transmembrane anchor. In three-dimensional structure, that stretch houses catalytic S47 inside the folded patatin core, while true droplet binding resides in C-terminal amphipathic helices (345–402, invariant R371).</li>
+        <li><strong>Gate 0 already answered in print:</strong> Cytosolic orientation and absence of endoplasmic-reticulum membrane insertion were directly demonstrated in 2024 using protease-insensitive complementation and cell-free microsomes, preceded by cytosolic proximity labeling in 2018.</li>
+        <li><strong>Incorrect autophagy readout and controls:</strong> Spartin binds LC3A and LC3C rather than LC3B or GABARAP, and MAP1LC3A is barely expressed in Hep3B cells (0.006 CPM). Using GPAT4 as a Class I hairpin control mismatches PNPLA3's Class II amphipathic anchor.</li>
+        <li><strong>Pre-steatosis transcriptional repression:</strong> SPART mRNA is already suppressed 5.6-fold in isogenic mutant cells before lipid loading (p = 7e-50) and drops in human GG homozygous livers (FDR = 0.0043) without tracking steatosis grade.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">1. Structural Topology Refutes the Claimed Hairpin Anchor</h2>
+    <p>The proposal relies on a database entry placing residues 42 to 62 inside a transmembrane helix. That automated call predicts that the remainder of the enzyme sits inside the lumen. However, automated predictors make the exact same false call on adipose triglyceride lipase at positions 43 to 63. Neither enzyme spans a lipid bilayer through that motif.</p>
+    <p>Atomic structure predictions show why that region looks hydrophobic yet sits buried inside the soluble fold. Residues 42 to 62 form a short strand, the catalytic turn at serine 47, and an internal helix. The active serine sits under four angstroms from catalytic aspartate 166. It also lies nine angstroms from residue 148 and spans only twenty angstroms end to end.</p>
+    <p>True membrane hairpins carry paired hydrophobic helices with negligible amphipathic moments. By contrast, actual lipid-droplet helices sit near the phospholipase tail at positions 369 to 402. Both those tail segments and spartin positions 431 to 503 display strong amphipathic moments. Those moments align hydrophobic faces directly toward the droplet core.</p>
+    <div class="fig-box">
+      <img class="fig-img" src="images/oc_r31_15_fig1.png" alt="Structural topology and biophysical comparison of PNPLA3 42-62 against true droplet anchors">
+      <div class="fig-cap"><strong>Figure 1.</strong> Structural and biophysical comparison of <code>PNPLA3</code> residues 42–62 against true Class I ERTOLD hairpins (<code>DGAT2</code>, <code>GPAT4</code>) and Class II amphipathic helices (<code>PNPLA3</code> 369–402, <code>SPART</code> 431–503) using AlphaFold DB coordinates (<code>Q9NST1</code>, <code>Q8N0X7</code>, <code>Q96PD7</code>, <code>Q86UL3</code>).</div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Segment</th><th>Role in Literature vs Proposal</th><th>Mean KD</th><th>Moment (&mu;H)</th><th>AlphaFold / Experimental Geometry</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>PNPLA3 42–62</td><td>Claimed Class I hairpin (Proposal)</td><td>+1.557</td><td>0.052</td><td>Buried &beta;-strand + catalytic S47 elbow (pLDDT 95.78, 3.83 &Aring; to D166)</td></tr>
+          <tr><td>PNPLA3 369–387</td><td>Proven LD amphipathic helix (QRLV)</td><td>+0.105</td><td>0.413</td><td>Surface amphipathic helix; mutating 370–373 abolishes LD targeting</td></tr>
+          <tr><td>PNPLA3 388–402</td><td>Proven C-terminal LD helix</td><td>+1.340</td><td>0.315</td><td>Amphipathic membrane-surface anchor flanking QRLV</td></tr>
+          <tr><td>DGAT2 70–112</td><td>True Class I ERTOLD hairpin</td><td>+1.74 to +2.14</td><td>0.039–0.209</td><td>Dual membrane-embedded helices with luminal turn</td></tr>
+          <tr><td>GPAT4 156–200</td><td>True Class I ERTOLD hairpin (Ctrl)</td><td>+1.71 to +2.00</td><td>0.071–0.085</td><td>Dual transmembrane helices; invalid control for Class II PNPLA3</td></tr>
+          <tr><td>SPART 431–503</td><td>Proven LD 3–11 amphipathic helices</td><td>-0.41 to +0.49</td><td>0.326–0.342</td><td>Two 33-mer cytosolic amphipathic helices in senescence domain</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">2. Vertebrate Evolution Separates Catalytic Constraint from Tail Anchoring</h2>
+    <p>Comparative codon analysis across forty-seven vertebrates splits the claimed anchor cleanly in two. Positions 45 through 51 around catalytic serine 47 evolve under fierce purifying constraint. Meanwhile, residues 54 through 62 drift neutrally across mammals and birds. A unitary transmembrane hairpin would instead preserve hydrophobic packing across the full span.</p>
+    <p>Stronger refutation emerges from co-evolutionary contact modeling across the full alignment. Sixty-three direct pairwise couplings tether residues 42 through 62 into the globular core. Those links match neural contact probabilities above ninety-eight percent. Meanwhile, arginine 371 inside the proven tail amphipathic motif exhibits zero amino-acid changes across forty-seven species.</p>
+    <p>Conversely, the final sixty-eight residues of the human protein drift rapidly and vanish in rodents. Rodent knock-in models therefore lack the entire distal tail while retaining the conserved droplet anchor. On the receptor side, spartin preserves intense purifying constraint across both its autophagy motif and twin droplet helices.</p>
+    <div class="fig-box">
+      <img class="fig-img" src="images/oc_r31_15_fig2.png" alt="Vertebrate selection and HyphAeon-Gen epistatic couplings across PNPLA3 domains">
+      <div class="fig-cap"><strong>Figure 2.</strong> Vertebrate codon selection (<code>HyPhy 3</code> <code>FEL</code>, <code>MEME</code>, <code>PRIME</code>, <code>RELAX Wave 4A</code>) and epistatic coupling landscape (<code>HyphAeon-Gen</code>, 2,770 active edges, Rung 4 Hobolth–Stone &Delta;LL = +84.70 nats) across 47 <code>PNPLA3</code> orthologs aligned with <code>SQUINT v0.2.3</code> and <code>BUSHWHACKER</code>.</div>
+    </div>
+    <div class="fig-box">
+      <img class="fig-img" src="images/oc_r31_15_fig3.png" alt="Six-gene comparative evolutionary rates and SPART domain RELAX analysis">
+      <div class="fig-cap"><strong>Figure 3.</strong> Comparative <code>BUSTED</code> / <code>FEL</code> selective constraint across 6 lipid-droplet pathway genes (<code>PNPLA3</code>, <code>SPART</code>, <code>ABHD5</code>, <code>PNPLA2</code>, <code>TM6SF2</code>, <code>PLIN2</code>) and <code>SPART</code> domain-partitioned <code>RELAX</code> (<code>UBR</code> intensified in both Primates K=1.107, Holm p=0.0009 and Rodents K=1.424, Holm p=7.8e-5; <code>HyphAeon-Gen</code> &Delta;LL = +237.90 nats).</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">3. Human Liver Biopsies and Isogenic Cells Expose Severe Confounds</h2>
+    <p>Streaming alignment of twenty-four genotyped human liver biopsies uncovered a direct transcriptional confound. Homozygous risk-allele livers express significantly less spartin messenger transcript than wild-type livers. That drop disappears completely when stratifying the same biopsies by histological steatosis grade. Baseline genotype thus alters receptor expression independently of droplet crowding.</p>
+    <p>Analysis of sixty isogenic hepatoma transcriptomes confirms that spartin repression precedes lipid loading. Mutant cells show a more than five-fold transcript reduction before any fatty acid is added. Quantitative proteomics from that same study also reveals pre-existing drops in autophagy adaptors and droplet coat proteins.</p>
+    <p>This baseline shift breaks the steady-state eviction logic of the proposed imaging screen. Measuring reduced spartin on fat droplets after lipid feeding cannot separate crowding from transcriptional loss. Moreover, hepatoma cells used in reference studies barely express the true spartin binding partner. By contrast, human risk livers actually elevate that specific autophagy partner as a compensatory signal.</p>
+    <div class="fig-box">
+      <img class="fig-img" src="images/oc_r31_15_fig4.png" alt="Human MASLD Focaloop cohort contrasts and Sherman isogenic Hep3B multi-omics">
+      <div class="fig-cap"><strong>Figure 4.</strong> Module 2 cohort audit: <strong>(A)</strong> <code>Focaloop v0.5.4</code> streaming quantification (15.0% archive = 79.3M global + 5.7M zoom reads, 18.59M mapped, 1,522 expressed panel genes) across 24 <code>rs738409</code>-genotyped human biopsies (<code>GSE239422</code> / <code>PRJNA999255</code>), and <strong>(B)</strong> isogenic <code>Hep3B</code> <code>I148M/I148M</code> vs <code>WT</code> RNA-seq (<code>GSE261297</code>, n=60) and TMT proteomics (<code>PXD046335</code>).</div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Gene</th><th>Human GG vs CC (Focaloop log2FC, FDR)</th><th>Human Steatosis Hi vs Lo (log2FC, p)</th><th>Hep3B RNA All Times (log2FC, p)</th><th>Hep3B Protein noOA (Ratio, adj.p)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>SPART (SPG20)</strong></td><td>-0.636 (FDR = 0.0043) <span class="pill-fail">Confound</span></td><td>-0.033 (p = 0.874)</td><td>-2.134 (p = 6.97e-50)</td><td>Not detected (DDA)</td></tr>
+          <tr><td><strong>SQSTM1</strong></td><td>-0.523 (FDR = 0.0217)</td><td>+0.223 (p = 0.238)</td><td>-0.023 (p = 0.802)</td><td>0.781 (adj.p = 0.0060)</td></tr>
+          <tr><td><strong>MAP1LC3C</strong></td><td>+0.454 (FDR = 0.0100) <span class="pill-warn">Partner</span></td><td>-0.019 (p = 0.899)</td><td>—</td><td>Not detected (DDA)</td></tr>
+          <tr><td><strong>MAP1LC3B</strong></td><td>-0.192 (FDR = 0.513)</td><td>-0.020 (p = 0.904)</td><td>+0.183 (p = 0.0020)</td><td>0.839 (adj.p = 0.0175)</td></tr>
+          <tr><td><strong>GABARAP</strong></td><td>+0.094 (FDR = 0.799)</td><td>+0.028 (p = 0.903)</td><td>+0.230 (p = 1.08e-10)</td><td>0.831 (adj.p = 0.0005)</td></tr>
+          <tr><td><strong>PNPLA3</strong></td><td>+0.080 (FDR = 0.799)</td><td>-0.065 (p = 0.722)</td><td>+0.005 (p = 0.955)</td><td>Not detected (DDA)</td></tr>
+          <tr><td><strong>PNPLA2</strong></td><td>-0.138 (FDR = 0.613)</td><td>-0.100 (p = 0.542)</td><td>-0.510 (p = 3.57e-09)</td><td>0.974 (adj.p = 0.363)</td></tr>
+          <tr><td><strong>ABHD5</strong></td><td>+0.473 (FDR = 0.240)</td><td>-0.452 (p = 0.100)</td><td>-0.180 (p = 0.0001)</td><td>—</td></tr>
+          <tr><td><strong>TM6SF2</strong></td><td>-0.111 (FDR = 0.779)</td><td>-0.155 (p = 0.497)</td><td>+0.073 (p = 0.064)</td><td>—</td></tr>
+          <tr><td><strong>PLIN3</strong></td><td>+0.235 (FDR = 0.081)</td><td>+0.080 (p = 0.457)</td><td>-0.269 (p = 0.0004)</td><td>0.794 (adj.p = 0.0028)</td></tr>
+          <tr><td><strong>GPAT4</strong></td><td>+0.070 (FDR = 0.729)</td><td>+0.073 (p = 0.532)</td><td>+1.070 (p = 7.32e-48)</td><td>1.230 (adj.p = 0.0652)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">4. Primary Literature Verification and Mechanistic Gaps</h2>
+    <p>All four foundational citations in this conjecture resolve to authentic peer-reviewed papers. However, surrounding mechanistic studies overturn both the novelty and pathway independence of the conjecture. Biochemical assays published in 2024 proved that wild-type and mutant phospholipase proteins stay soluble during microsome translocation. Those assays also confirmed cytosolic orientation on droplets in living human hepatocytes.</p>
+    <p>A companion structural study in 2025 mapped droplet targeting to four tail amphipathic helices. Mutating four residues around position 371 abolishes both droplet binding and coactivator sequestration. Other teams already established that mutant protein sequesters the triglyceride lipase coactivator directly. Large droplets also require neutral lipolysis before autophagosomes can engulf smaller remnants.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Reference / PMID</th><th>Verified Primary Finding</th><th>Impact on Claim</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Romeo et al. 2008 (PMID:18820647)</td><td>rs738409 I148M drives hepatic fat (&gt;2x in GG) and inflammation; S453I protective</td><td><span class="pill-ok">Verified</span> Foundational human genetics premise</td></tr>
+          <tr><td>Armisen et al. 2025 (PMID:39798707)</td><td>AZD2693 ASO reduces PNPLA3 mRNA 89% and hepatic steatosis -12.2% at 50 mg</td><td><span class="pill-ok">Verified</span> Shows clearing PNPLA3 works clinically</td></tr>
+          <tr><td>Cherubini et al. 2023 (PMID:37749332)</td><td>Female sex &times; I148M interaction; ER-&alpha; enhancer drives PNPLA3 transcription</td><td><span class="pill-ok">Verified</span> Source of 24 human liver runs in Module 2</td></tr>
+          <tr><td>Sun et al. 2024 (PMID:39054606)</td><td>TM6SF2 E167K binds PNPLA3 and impairs PUFA transfer from TG to PC</td><td><span class="pill-ok">Verified</span> Confirms PUFA transfer branch</td></tr>
+          <tr><td>Sherman et al. 2024 (PMID:38657050)</td><td>PNPLA3 stays cytosolic (HiBiT/LgBiT); &gt;90% non-inserted in cRM; PI3P/4P/5P binding</td><td><span class="pill-fail">Kills Gate 0</span> Gate 0 topology already tested and published</td></tr>
+          <tr><td>Granneman/Yang 2025 (PMID:39814233)</td><td>C-terminal AH (345–402, 370QRLV373) mediates LD binding and ABHD5 interaction</td><td><span class="pill-fail">Falsifies 42–62</span> Disproves hairpin anchor and GPAT4 control</td></tr>
+          <tr><td>Chung et al. 2023 (PMID:37443287)</td><td>SPART binds mature LDs via AH1/AH2 (431–503) and engages specifically LC3A &amp; LC3C</td><td><span class="pill-fail">Readout Fix</span> Gate 1 scores LC3B/GABARAP instead of LC3A/C</td></tr>
+          <tr><td>SPART Transfer 2024 (PMID:38190532)</td><td>Spartin trimerizes and transfers phospholipids via senescence domain for LD turnover</td><td><span class="pill-warn">Mechanism</span> Competition could perturb PL transfer, not just LIR</td></tr>
+          <tr><td>BasuRay 2017/2019/2024 (28520213, 31019090, 38294943)</td><td>I148M evades BFAR ubiquitylation and proteasomal/ATG7 autophagic clearance (~40x LD)</td><td><span class="pill-warn">Prior Art</span> WT PNPLA3 itself requires autophagy for clearance</td></tr>
+          <tr><td>Negoita 2019 (PMID:30171718) &amp; Wang/Yang 2019 (30802989, 30901101)</td><td>I148M impairs starvation lipophagy/LC3-II; PNPLA3 directly sequesters ABHD5/CGI-58</td><td><span class="pill-fail">Contradicts</span> Contradicts novelty and ATGL/ABHD5 independence</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">5. EvoMeter Scoring and Three-Gate U.S. Bench Budget</h2>
+    <p>Applying the standardized rubric yields a composite score of twenty-seven out of one hundred. Mechanistic validity, experimental independence, and novelty each score one out of five. Primary data refutes the claimed hairpin, exposes assay mismatches, and overlaps published findings. Falsification speed scores four out of five because rapid computational checks stop the plan early.</p>
+    <p>Running the naive three-gate plan would spend three hundred thirty-eight thousand dollars over fifteen months. Structural modeling and published assays already falsify the initial premise at zero bench cost. Halting now saves the entire budget before stem-cell engineering starts. A redesigned acute degron screen testing tail mutants would cost thirty-two thousand dollars instead.</p>
+    <div class="fig-box">
+      <img class="fig-img" src="images/oc_r31_15_fig5.png" alt="EvoMeter axis breakdown and 3-gate U.S. bench budget comparison">
+      <div class="fig-cap"><strong>Figure 5.</strong> <strong>(A)</strong> Weighted EvoMeter scoring across all five rubric axes (total = 27 / 100) and <strong>(B)</strong> cumulative three-gate U.S. bench cost comparing the naive $338k proposal against a Gate-0 stop ($0) and a minimally redesigned $86k ceiling.</div>
+    </div>
+    <div class="callout-info">
+      <div class="callout-title">Redesigned Minimal Gate 1 (If Pivoted Beyond Gate 0)</div>
+      <p style="margin-bottom:0;">Replace the misassigned hairpin model with mutations in the tail amphipathic motif around residue 371. Remove bulky tail degron tags that interfere directly with coactivator binding. Restore spartin transcript levels constitutively to control for baseline genotype repression. Score the true autophagy partners on size-stratified droplets alongside microlipophagy controls.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Audited strictly from primary biological records using in-house tools: SQUINT v0.2.3, BUSHWHACKER, HyPhy 3 v3.0.0 (GARD, WALRUS, FEL, MEME, PRIME, RELAX Wave 4A, HyphAeon-Gen), and Focaloop v0.5.4 (state archive oc_epsilon.focaloop.tar.zst).
+  </footer>
+
+</div>
+</body>
+</html>
