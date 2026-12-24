@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Conjecture A250_N125 Audit: Zinc Signaling Between Beta and Delta Cells</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --accent: #991b1b;
+      --accent-soft: #fee2e2;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 22px 60px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #7f1d1d 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fecaca;
+    }
+    .verdict-pill {
+      background: #ef4444;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 1.03rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-card.teal { border-top-color: var(--teal); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .kpi-card.teal .kpi-val { color: var(--teal); }
+    .kpi-card.amber .kpi-val { color: var(--amber); }
+    .kpi-lbl {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.32rem;
+      color: var(--ink);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+    p {
+      margin: 0 0 13px;
+      font-size: 1.0rem;
+      color: #1e293b;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 16px 0;
+    }
+    .callout.teal {
+      background: var(--teal-soft);
+      border-left-color: var(--teal);
+    }
+    .fig-wrap {
+      margin: 18px 0 8px;
+      text-align: center;
+    }
+    .fig-wrap img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .fig-cap {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 0.90rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-red { background: var(--accent-soft); color: var(--accent); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .footer-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 26px;
+    }
+  </style>
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/oc_a250_n125_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/oc_a250_n125_card.png">
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div class="eyebrow">Independent Empirical &amp; Evolutionary Audit &middot; Open Conjecture A250_N125</div>
+        <div class="verdict-pill">REFUTED &middot; EVOMETER 32 / 100</div>
+      </div>
+      <h1>Human Pancreatic Zinc Receptor Expression Marks Ductal Cells, Not Delta Cells, and Resists Natural Transporter Loss</h1>
+      <p class="subtitle">This empirical audit tested whether zinc exported by beta cells activates a zinc-sensing receptor on delta cells to suppress insulin secretion.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">0 / 59 (0.0%)</div>
+        <div class="kpi-lbl">Healthy human delta cells expressing the zinc-sensing receptor</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">27.1-Fold Ductal</div>
+        <div class="kpi-lbl">Higher receptor abundance in sorted human duct cells vs beta cells</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-val">K = 1.00 (p = 1.0)</div>
+        <div class="kpi-lbl">Zero receptor relaxation in hystricomorphs lacking the zinc transporter</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-val">94.2% Saved</div>
+        <div class="kpi-lbl">$14,500 Gate 1 validation vs $248,000 naive bench program</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>1. Executive Verdict</h2>
+      <p>This top-ranked metabolic conjecture suggests that zinc released from beta cells turns on a zinc-sensing receptor on neighboring delta cells. That signal would trigger somatostatin release and slow down insulin output. It would also explain why rare loss-of-function variants in the beta-cell zinc transporter protect against type 2 diabetes. Blocking the receptor is proposed as a glucose-dependent oral therapy.</p>
+      <p>This independent audit refutes this paracrine circuit on four fronts. First, raw human single-cell and sorted bulk sequencing runs show zero receptor transcripts in healthy human delta cells. Instead, the receptor is strongly enriched in pancreatic ductal and acinar cells. Second, published mouse knockout studies show the opposite outcome: deleting the receptor lowers insulin secretion and worsens glucose tolerance. Third, repeated natural loss of the zinc transporter across mammals never relaxes selection on the zinc-sensing receptor. Fourth, large human genetic cohorts show complete tolerance to receptor loss and zero association with type 2 diabetes.</p>
+      <div class="callout">
+        <strong>Bottom Line:</strong> The core hypothesis scores <strong>32 / 100</strong> on the EvoMeter rubric (Empirical Hold 1/5, Biological Impact 2/5, True Novelty 1/5, Bench Tractability 3/5, Falsifiability 4/5). Halt the proposed $248,000 gene-editing and donor program unless a $14,500 Gate 1 spatial and wild-type islet perifusion test overturns the public sequencing data.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Natural Transporter Loss Across Mammals Leaves the Zinc Receptor Intact</h2>
+      <p>If sensing beta-cell granule zinc drove receptor evolution, losing the beta-cell zinc transporter should weaken selection on the zinc-sensing receptor. The genome screen covered 899 vertebrate genomes from public reference databases. Of these, 814 species retain the zinc-sensing receptor and 763 retain the beta-cell zinc transporter. Remarkably, 105 species keep an intact receptor despite missing the transporter.</p>
+      <p>Using alignment-free sequence search on raw assemblies, alignment-free sequence search confirmed a decayed transporter exon in the guinea pig between its expected neighbors (97.88 nats model gain). Guinea pigs also carry zinc-free insulin lacking the key histidine at position 10 of the insulin beta chain. Extending the search across hystricomorph rodents revealed three more independent transporter pseudogenes. Degu carries three premature stop codons plus zinc-free insulin. Naked mole-rat carries a premature stop at codon 147, and Damaraland mole-rat carries three premature stop codons. Marsupials (opossum, koala, Tasmanian devil, sugar glider, dunnart) and snakes also lack the transporter.</p>
+      <p>Despite losing granule zinc loading in all of these species, every transporter-loss mammal preserves the full receptor reading frame. All four extracellular zinc-binding residues (histidines 17, 19, and 198, plus aspartate 313) remain 100% unchanged. Core receptor signaling motifs also remain completely conserved across guinea pig, degu, naked mole-rat, and marsupials.</p>
+      <div class="fig-wrap">
+        <img src="images/oc_a250_n125_fig1.png" alt="Natural SLC30A8 loss across mammals and GPR39 functional site conservation" />
+        <div class="fig-cap"><strong>Figure 1.</strong> (A) Synteny and coding-sequence audit across mammals and reptiles using <code>SQUINT search</code> and RefSeq assemblies: hystricomorph rodents (<em>Cavia porcellus</em>, <em>Octodon degus</em>, <em>Heterocephalus glaber</em>, <em>Fukomys damarensis</em>), marsupials, and snakes lose <code>SLC30A8</code> while keeping <code>GPR39</code> Zn2+-binding residues (<code>His17</code>, <code>His19</code>, <code>His198</code>, <code>Asp313</code>) intact. (B) Site-level <code>FEL</code> purifying selection and <code>CONTRAST-FEL</code> parity at functional <code>GPR39</code> codons.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>3. Codon-Aware Selection Models Confirm Zero Coevolutionary Relaxation</h2>
+      <p>Codon-aware alignments spanned alignments across 35 to 47 vertebrate species for all six pathway genes alongside minimum-description-length trees. Selection models tested two foreground branch sets against intact species: all 11 transporter-loss lineages, and the 5 hystricomorph rodents alone. Insulin served as the internal positive control.</p>
+      <p>Because guinea pig and degu insulin no longer binds zinc crystals, insulin relaxes significantly in hystricomorph rodents (intensity parameter 0.555, probability 0.00204). By contrast, the zinc-sensing receptor shows zero relaxation in hystricomorphs (intensity parameter 1.000, probability 1.0). Across all 11 transporter-loss species, it shows no significant shift (intensity parameter 0.731, probability 0.333). Phenotype-linked selection tests confirm no association between transporter loss and receptor evolution (difference probability 0.969 overall and 0.973 in hystricomorphs).</p>
+      <p>Site-level contrast tests across all 1,157 receptor codons found zero sites with shifted rates after multiple-testing correction. Purifying selection remains strong at histidine 19 (probability 2.82e-7), histidine 17 (probability 1.77e-4), and aspartate 313 (probability 0.0435). Biophysical property models highlight 21 conserved packing sites in transmembrane helices and intracellular tails, none at the zinc pocket. Meanwhile, somatostatin receptor 5 intensifies selection in transporter-loss lineages (intensity parameter 1.550, probability 2.55e-6).</p>
+      <div class="fig-wrap">
+        <img src="images/oc_a250_n125_fig2.png" alt="HyPhy 3 RELAX selection intensity and FEL purifying fraction across pathway genes" />
+        <div class="fig-cap"><strong>Figure 2.</strong> (A) <code>HyPhy 3 RELAX</code> selection intensity (<code>K</code>) across five pathway genes under all-<code>SLC30A8</code>-loss and hystricomorph-only partitions: positive control <code>INS</code> relaxes significantly (<code>K=0.555, p=0.00204</code>), whereas <code>GPR39</code> shows no relaxation (<code>K=1.000</code> in hystricomorphs; <code>K=0.731, p=0.333</code> overall). (B) Tree-wide purifying site fractions from <code>FEL</code> and zero significant differential sites from <code>CONTRAST-FEL</code>.</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Gene</th>
+            <th>Taxa / Codons</th>
+            <th>FEL Purifying / Diversifying</th>
+            <th>BUSTED-auto p-value</th>
+            <th>RELAX K (SLC30A8-Loss)</th>
+            <th>RELAX K (Hystricomorphs)</th>
+            <th>CONTRAST-FEL q &le; 0.10</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>GPR39</code></td><td>45 / 1,157</td><td>321 / 2</td><td>0.00529</td><td>0.731 (p = 0.333)</td><td>1.000 (p = 1.000)</td><td>0 / 1,157</td></tr>
+          <tr><td><code>SLC30A8</code></td><td>35 / 763</td><td>215 / 6</td><td>0.445</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td><code>SSTR2</code></td><td>45 / 660</td><td>322 / 0</td><td>3.02e-7</td><td>0.833 (p = 0.0597)</td><td>1.046 (p = 1.000)</td><td>0 / 660</td></tr>
+          <tr><td><code>SSTR5</code></td><td>47 / 867</td><td>316 / 6</td><td>0.500</td><td>1.550 (p = 2.55e-6)</td><td>1.571 (p = 3.46e-4)</td><td>0 / 867</td></tr>
+          <tr><td><code>SST</code></td><td>46 / 121</td><td>100 / 0</td><td>0.0330</td><td>1.166 (p = 0.0313)</td><td>1.464 (p = 0.129)</td><td>0 / 121</td></tr>
+          <tr><td><code>INS</code></td><td>43 / 327</td><td>81 / 0</td><td>0.500</td><td>0.786 (p = 0.235)</td><td>0.555 (p = 0.00204)</td><td>0 / 327</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>4. Human Islet Forensics Show Ductal Enrichment and Delta-Cell Absence</h2>
+      <p>The audit quantified cellular expression directly from raw unitig archives across genome-wide coding catalogs in three cohorts. These covered 50 purified human single cells, 28 sorted deep bulk human pancreas samples, and 10 sorted mouse islet samples. Every cohort streamed 100% of unitig archives with 17.3-fold to 24.2-fold bandwidth savings, followed by zero-byte offline queries.</p>
+      <p>In the 50-cell human cohort, canonical cell markers matched expectations cleanly. Insulin averaged 470,686 transcripts per million in beta cells, glucagon 249,059 in alpha cells, and somatostatin 529,334 in delta cells. Ductal keratin 19 averaged 1,883 and acinar trypsinogen averaged 43,330. Yet the zinc-sensing receptor scored 0.00 transcripts per million in all 10 delta cells, all 10 beta cells, and all 10 alpha cells. Instead, it appeared in ductal cells (mean 14.02) and acinar cells (mean 3.47).</p>
+      <p>Across all 2,095 annotated cells in the full human single-cell dataset, 0 out of 59 healthy delta cells from six non-diabetic donors express the receptor. Seven diabetic delta cells showed low counts, with six coming from one donor and carrying ductal keratin 19 or acinar trypsinogen transcripts. Meanwhile, 28.5% of ductal cells (mean 3.67) and 21.6% of acinar cells (mean 1.44) express the receptor. Deep bulk sequencing of sorted human pancreas populations confirmed 27.1-fold higher levels in duct (36.85) than beta cells (1.36, adjusted probability 5.61e-16). Acinar cells also exceeded beta cells (adjusted probability 4.83e-4), while somatostatin receptor 5 was virtually absent in human beta cells (0.10 in bulk).</p>
+      <div class="fig-wrap">
+        <img src="images/oc_a250_n125_fig3.png" alt="Human single-cell and sorted bulk pancreas GPR39 expression" />
+        <div class="fig-cap"><strong>Figure 3.</strong> (A) <code>Focaloop v0.5.4</code> Logan quantification across 50 purified human cells from <code>E-MTAB-5061</code> (17.3x wire reduction): <code>GPR39</code> is 0.00 TPM in delta, beta, and alpha cells vs 14.02 TPM in ductal cells. (B) All 2,095 annotated <code>E-MTAB-5061</code> cells confirm 0/59 normal delta cells express <code>GPR39</code>, while ductal (28.5%) and acinar (21.6%) cells dominate. (C) Deep human FACS-sorted bulk pancreas (<code>PRJNA248621</code>, n=28, 17.8x wire reduction) shows 27.1-fold ductal over beta enrichment (<code>log2FC = +4.38, padj = 5.61e-16</code>).</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Human Cohort &amp; Gene</th>
+            <th>Delta</th>
+            <th>Beta</th>
+            <th>Alpha</th>
+            <th>Ductal</th>
+            <th>Acinar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Focaloop scRNA (n=50, TPM): <code>GPR39</code></strong></td><td>0.00 (0/10)</td><td>0.00 (0/10)</td><td>0.00 (0/10)</td><td>14.02 (3/10)</td><td>3.47 (4/10)</td></tr>
+          <tr><td><strong>Focaloop scRNA (n=50, TPM): <code>SLC30A8</code></strong></td><td>93.23 (8/10)</td><td>256.82 (7/10)</td><td>248.53 (10/10)</td><td>0.00 (0/10)</td><td>0.00 (0/10)</td></tr>
+          <tr><td><strong>Focaloop scRNA (n=50, TPM): <code>SST</code> / <code>INS</code></strong></td><td>529,334 / 298</td><td>18 / 470,686</td><td>78 / 402</td><td>110 / 1,083</td><td>56 / 169</td></tr>
+          <tr><td><strong>Focaloop scRNA (n=50, TPM): <code>SSTR2</code> / <code>SSTR5</code></strong></td><td>40.22 / 0.00</td><td>13.28 / 0.00</td><td>63.47 / 0.00</td><td>0.00 / 1.29</td><td>0.00 / 0.00</td></tr>
+          <tr><td><strong>Full E-MTAB-5061 (n=2,095, % det.): <code>GPR39</code></strong></td><td>6.1% (0% normal)</td><td>1.1%</td><td>4.1%</td><td>28.5%</td><td>21.6%</td></tr>
+          <tr><td><strong>Focaloop Bulk (n=28, TPM): <code>GPR39</code></strong></td><td>&mdash;</td><td>1.36</td><td>2.57</td><td>36.85</td><td>3.42</td></tr>
+          <tr><td><strong>Focaloop Bulk (n=28, TPM): <code>KRT19</code> / <code>CFTR</code></strong></td><td>&mdash;</td><td>17.03 / 2.43</td><td>11.74 / 3.27</td><td>380.74 / 630.31</td><td>28.94 / 44.37</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>5. Mouse Divergence, Inverse Knockout Phenotypes, and Prior Art</h2>
+      <p>The mouse sorted-islet audit shows why rodent results mislead human islet models. In fluorescence-sorted mouse islets, the receptor appears equally in beta cells (5.75) and delta cells (6.69; log2-fold change -0.046, adjusted probability 0.881), above alpha cells (2.65). Even in mice, the receptor is not specific to delta cells.</p>
+      <p>Published primary experiments also contradict This top-ranked metabolic conjecture's direction. Two independent knockout studies found that deleting the zinc-sensing receptor impairs glucose tolerance and reduces insulin secretion. Immunostaining localized the mouse receptor to beta cells and pancreatic ducts. Beta-cell overexpression protects mice from streptozotocin diabetes, while selective agonists fail to raise acute insulin in lean or obese rodents. Moreover, double knockout of the beta-cell zinc transporter and somatostatin in mice impairs chow-fed insulin secretion and worsens insulin resistance. Elsewhere, synthetic agonists trigger gastric somatostatin release and modulate spinal neurons, placing zinc-somatostatin coupling outside the pancreas.</p>
+      <p>Human population genetics confirms this lack of islet function. Across roughly 800,000 sequenced individuals, the zinc-sensing receptor tolerates loss-of-function variants freely (23 observed versus 18.4 expected, ratio 1.25, intolerance probability 6.11e-10). Open Targets records a 0.000 type 2 diabetes score for the receptor, versus 0.724 for the zinc transporter. Human Protein Atlas data place peak receptor transcripts in spermatogenic and ciliated cells rather than islets. All five cited references verified cleanly on PubMed, and recent human beta-cell work attributes transporter protection to reduced potassium-channel activity inside beta cells.</p>
+      <div class="fig-wrap">
+        <img src="images/oc_a250_n125_fig4.png" alt="Mouse vs human species divergence and human genetic plus knockout evidence" />
+        <div class="fig-cap"><strong>Figure 4.</strong> (A) Direct <code>Focaloop v0.5.4</code> comparison of mouse sorted islets (<code>PRJNA319646</code>, 24.2x wire reduction) vs human islet cells (<code>E-MTAB-5061</code>): mouse <code>Gpr39</code> is equal in beta and delta cells (<code>padj=0.88</code>), whereas human <code>GPR39</code> is absent in normal delta cells and enriched in ductal cells. (B) Summary scorecard showing inverse mouse knockout phenotypes, zero human genetic constraint (<code>gnomAD v4</code>), and zero <code>OpenTargets</code> T2D signal.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>6. EvoMeter Grading and 3-Gate 2026 U.S. Bench Triage</h2>
+      <p>The EvoMeter rubric yields a total score of <strong>32 / 100</strong>. Empirical Hold scores 1 / 5 because transporter genetics hold while the delta-cell receptor brake fails across human sequencing, mouse knockouts, double knockouts, and coevolution. Biological Impact scores 2 / 5 (capped at Hold plus one) due to broad ciliated and gut expression plus inverse knockout effects. True Novelty scores 1 / 5 because receptor zinc sensing, knockouts, gastric somatostatin release, and double knockouts are already published. Bench Tractability scores 3 / 5 and Falsifiability scores 4 / 5.</p>
+      <div class="callout teal">
+        <strong>Recommended 3-Gate Triage ($14,500 vs $248,000 Naive Spend):</strong> Skip pseudo-islet gene editing and rare-donor procurement until Gate 1 passes ($14,500 over 3 weeks). First, map receptor transcripts alongside somatostatin, insulin, and keratin 19 on human pancreas sections from three healthy and three diabetic donors ($4,800). Second, perifuse wild-type human islets with physiological zinc pulses plus a selective receptor antagonist, zinc chelator, and somatostatin blocker ($9,700). Halt at $14,500 (saving $233,500 or 94.2%) if fewer than 5% of delta cells carry receptor transcripts or zinc fails to elicit a receptor-dependent somatostatin surge. Only run Gate 2 ($22,000 dose-response epistasis) and Gate 3 ($32,000 edited pseudo-islets and hepatocyte controls, $68,500 total) if Gate 1 succeeds.
+      </div>
+      <div class="fig-wrap">
+        <img src="images/oc_a250_n125_fig5.png" alt="EvoMeter 32/100 breakdown and 3-gate 2026 US bench triage budget" />
+        <div class="fig-cap"><strong>Figure 5.</strong> (A) EvoMeter 5-axis rubric breakdown (<code>8*H + 5*min(I,H+1) + 4*N + 2*T + D = 32/100</code>). (B) Three-gate 2026 U.S. direct bench triage budget comparing the $248,000 naive pseudo-islet editing plan against the $14,500 Gate 1 kill/go filter (94.2% saved upon halt; 72.4% saved even if all three gates pass).</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Gate / Plan</th>
+            <th>2026 U.S. Direct Spend</th>
+            <th>Timeline</th>
+            <th>Assays &amp; Decision Rule</th>
+            <th>Savings vs Naive</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Naive Proposal Plan</strong></td><td>$248,000</td><td>24&ndash;36 weeks</td><td>Rare LoF donor islets + delta-specific CRISPR pseudo-islets + perifusion + hepatocyte clearance</td><td>Baseline</td></tr>
+          <tr><td><strong>Gate 1 (Kill/Go)</strong></td><td><strong>$14,500</strong></td><td>3 weeks</td><td>Multiplex human pancreas RNAscope (<code>GPR39+SST+INS+KRT19</code>) + WT human islet Zn2+ perifusion &plusmn; antagonist/CaEDTA/CYN154806</td><td><span class="badge badge-red">94.2% Saved if Halted</span></td></tr>
+          <tr><td><strong>Gate 2 (Conditional)</strong></td><td>$22,000</td><td>4 weeks</td><td>Glucose ramp (3 to 16.7 mM) SSTR2/5 epistasis &amp; KATP/MT1 intrinsic control in intact human islets</td><td>Conditional on G1</td></tr>
+          <tr><td><strong>Gate 3 (Conditional)</strong></td><td>$32,000</td><td>6 weeks</td><td>Isogenic delta-cell <code>GPR39</code> KO vs rescue human pseudo-islets + hepatocyte clearance control</td><td><span class="badge badge-teal">72.4% Saved ($68.5k total)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer-note">
+      Audit executed exclusively with <code>SQUINT v0.2.3</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code> Wave-2 (<code>WALRUS</code>, <code>GARD</code>, <code>FEL</code>, <code>MEME</code>, <code>BUSTED</code>, <code>RELAX</code>, <code>CONTRAST-FEL</code>, <code>PRIME</code>), and <code>Focaloop v0.5.4</code> (<code>oc_alpha.focaloop.tar.zst</code>, <code>oc_alpha_hbulk.focaloop.tar.zst</code>, <code>oc_alpha_mouse.focaloop.tar.zst</code> + <code>0</code>-new-byte offline queries).
+    </div>
+  </div>
+</body>
+</html>

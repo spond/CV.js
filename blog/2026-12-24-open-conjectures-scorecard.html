@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Conjectures EvoMeter Report Card: 2 Audited Claims | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Open Conjectures EvoMeter Audit: 2 Flagship Claims vs Empirical Data">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-24-open-conjectures-scorecard.html">
+    <meta name="twitter:description" content="Blind empirical audit of Open Conjectures flagship claims using the exact EvoMeter rubric alongside Claude Conjectures.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/open_conjectures_scorecard_card.png">
+
+    <meta property="og:title" content="Open Conjectures EvoMeter Report Card (2 Audited)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-24-open-conjectures-scorecard.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/open_conjectures_scorecard_card.png">
+    <meta property="og:description" content="Testing Open Conjectures Top-40 proposals against comparative genomics and raw public sequencing data.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0f172a;
+            --muted: #475569;
+            --subtle: #64748b;
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: #e2e8f0;
+            --accent: #0f766e;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.55; color: var(--ink); background: var(--bg); margin: 0; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+        header.top-bar { border-bottom: 1px solid var(--border); background: var(--surface); padding: 14px 0; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+        .back-link { font-weight: 600; font-size: 0.92rem; color: #1e40af; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        .cross-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #e0f2fe; color: #0369a1; text-decoration: none; border: 1px solid #bae6fd; }
+        .top-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--subtle); }
+        main { padding: 2rem 0 3.5rem 0; }
+        h1.title { font-family: 'Instrument Serif', serif; font-size: clamp(2.05rem, 4vw, 2.9rem); font-weight: 400; line-height: 1.1; margin: 0 0 0.7rem 0; color: #000000; }
+        .lead { font-size: 1.02rem; color: var(--muted); max-width: 860px; margin: 0 0 1.35rem 0; }
+        .kpi-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 1.15rem; }
+        @media (max-width: 760px) { .kpi-strip { grid-template-columns: 1fr; } }
+        .kpi-box { background: #0f172a; color: #ffffff; border-radius: 10px; padding: 14px 16px; }
+        .kpi-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.04em; color: #94a3b8; text-transform: uppercase; margin-bottom: 4px; }
+        .kpi-val { font-size: 1.24rem; font-weight: 800; line-height: 1.2; }
+        .kpi-sub { font-size: 0.8rem; color: #cbd5e1; margin-top: 4px; }
+        .h2h-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #f59e0b; border-radius: 10px; padding: 14px 18px; margin-bottom: 1.25rem; font-size: 0.91rem; color: #334155; }
+        .h2h-box strong { color: #0f172a; }
+        .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 0.75rem; }
+        .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+        .filter-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 700; padding: 6px 11px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: var(--surface); color: var(--ink); cursor: pointer; }
+        .filter-pill.active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+        .right-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .right-controls select, .right-controls input { font-family: 'Inter', sans-serif; font-size: 0.84rem; padding: 6px 10px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--ink); }
+        .right-controls input { width: 205px; }
+        details.rubric-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 14px; margin-bottom: 1.15rem; font-size: 0.88rem; color: #334155; }
+        details.rubric-box summary { cursor: pointer; font-weight: 700; color: #92400e; }
+        details.rubric-box ul { margin: 8px 0 4px 18px; padding: 0; }
+        details.rubric-box li { margin-bottom: 4px; }
+        .table-wrap { border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
+        table.leaderboard { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+        table.leaderboard thead th { background: var(--surface); border-bottom: 2px solid var(--border); padding: 11px 12px; text-align: left; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
+        table.leaderboard thead th.sortable { cursor: pointer; user-select: none; }
+        table.leaderboard thead th.sortable:hover { background: #e2e8f0; color: var(--ink); }
+        table.leaderboard tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s ease; }
+        table.leaderboard tbody tr:hover { background: #f8fafc; }
+        table.leaderboard td { padding: 13px 12px; vertical-align: top; }
+        .rank-cell { width: 88px; text-align: center; white-space: nowrap; }
+        .rank-num { display: block; font-family: 'JetBrains Mono', monospace; font-size: 1.32rem; font-weight: 700; line-height: 1.05; color: #0f172a; }
+        .prob-sub { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--subtle); margin-top: 2px; }
+        .meter-cell { width: 134px; text-align: center; white-space: nowrap; }
+        .evo-pill { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+        .tier-sub { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700; margin-top: 4px; letter-spacing: 0.02em; }
+        .axis-mini { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: var(--subtle); margin-top: 2px; cursor: help; }
+        .story-cell { min-width: 340px; }
+        .story-head { margin-bottom: 4px; line-height: 1.32; }
+        .story-title { font-weight: 700; font-size: 0.98rem; color: #0f172a; text-decoration: none; }
+        .story-title:hover { color: #1e40af; text-decoration: underline; }
+        .tag-chip { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--muted); background: #f1f5f9; padding: 1px 7px; border-radius: 4px; margin-left: 4px; vertical-align: middle; }
+        .story-takeaway { color: #334155; font-size: 0.88rem; line-height: 1.48; }
+        .triage-cell { width: 205px; }
+        .triage-nums { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--ink); white-space: nowrap; }
+        .triage-save { font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; font-weight: 700; color: var(--accent); margin-top: 2px; }
+        .triage-pivot { font-size: 0.79rem; color: var(--muted); margin-top: 4px; line-height: 1.32; }
+        .action-cell { width: 108px; text-align: right; white-space: nowrap; }
+        .dossier-btn { display: inline-block; font-size: 0.8rem; font-weight: 700; color: #ffffff; background: #0f172a; padding: 6px 11px; border-radius: 6px; text-decoration: none; }
+        .dossier-btn:hover { background: #1e40af; }
+        .claim-link { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--subtle); text-decoration: none; margin-top: 5px; }
+        .claim-link:hover { color: #1e40af; text-decoration: underline; }
+        .foot-note { margin-top: 1.2rem; font-size: 0.82rem; color: var(--subtle); line-height: 1.5; }
+    </style>
+</head>
+
+<body>
+    <header class="top-bar">
+        <div class="wrap top-nav">
+            <div class="nav-links">
+                <a href="../index.html" class="back-link">&larr; Sergei L. Kosakovsky Pond</a>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="cross-pill">&harr; Claude Conjectures Leaderboard (73 Audited)</a>
+            </div>
+            <span class="top-badge">Parallel Benchmark &middot; 2 Audited Open Conjectures</span>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <h1 class="title">Open Conjectures EvoMeter Report Card: 2 Flagship Claims Audited Against Data</h1>
+        <p class="lead">Blind primary-data verification of Top-40 proposals from Open Conjectures (Human Biology) using the exact same EvoMeter rubric and open in-house stack (SQUINT, HyPhy 3, WALRUS, BUSHWHACKER, Focaloop) applied to Claude Conjectures.</p>
+
+        <div class="kpi-strip">
+            <div class="kpi-box">
+                <div class="kpi-label">Open Conjectures Sample (Median 51%)</div>
+                <div class="kpi-val">2 Audited &middot; 1 Splat (50%)</div>
+                <div class="kpi-sub">0 &#9733; Certified &middot; 1 &#9679; Fresh &middot; 0 &#9680; Mixed &middot; Mean Hold 2.5/5 &middot; Novelty 1.5/5</div>
+            </div>
+            <div class="kpi-box" style="border: 1px solid #0f766e;">
+                <div class="kpi-label" style="color: #5eead4;">Claude Conjectures Baseline</div>
+                <div class="kpi-val" style="color: #5eead4;">Median 81% (73 Audits)</div>
+                <div class="kpi-sub">6.8% Splat rate &middot; Mammalian/human subset median: 87%</div>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-label" style="color: #fde68a;">Gated Bench Spend Saved*</div>
+                <div class="kpi-val">~74% Saved (~$360k mid)</div>
+                <div class="kpi-sub">Kill Gate-1 duds before launching $200k+ animal cohorts</div>
+            </div>
+        </div>
+
+        <div class="h2h-box">
+            <strong>Head-to-Head Note (Zero-Tool LLM Prose vs. Primary Biological Data):</strong> Open Conjectures reports an 86.1% overall (and 91.7% human-medicine) preference rate across five tool-free LLMs evaluating short text summaries. Subjecting Top-40 Open Conjectures to raw sequence alignments, vertebrate phylogenetics, and raw RNA-seq shows a sharper divergence: prose coherence and citation hygiene do not guarantee empirical hold. Even the #1 Bradley-Terry ranked claim (islet zinc activation of delta-cell GPR39) scores 32% Splat on single-cell pancreas RNA and natural transporter-loss mammals.
+        </div>
+
+        <div class="controls-bar">
+            <div class="filter-group">
+                <button class="filter-pill active" data-tier-filter="all">All (2)</button>
+                <button class="filter-pill" data-tier-filter="certified">&#9733; Certified (0)</button>
+                <button class="filter-pill" data-tier-filter="fresh">&#9679; Fresh (1)</button>
+                <button class="filter-pill" data-tier-filter="mixed">&#9680; Mixed (0)</button>
+                <button class="filter-pill" data-tier-filter="splat">&#10041; Splat (1)</button>
+            </div>
+            <div class="right-controls">
+                <select id="sortSelect" aria-label="Sort conjectures">
+                    <option value="score:desc">EvoMeter (High &rarr; Low)</option>
+                    <option value="btrank:asc">Open Conjectures BT Rank (#1 &rarr; #40)</option>
+                    <option value="saved:desc">Bench Spend Saved</option>
+                </select>
+                <input id="searchBox" type="search" placeholder="Search gene, pathway, or ID..." aria-label="Filter conjectures">
+            </div>
+        </div>
+
+        <details class="rubric-box">
+            <summary>Method &amp; Blinding Protocol (click to expand)</summary>
+            <ul>
+                <li><strong>Strict Blinding:</strong> Open Conjectures IDs, Bradley-Terry ranks, and site branding are stripped prior to assigning each independent audit lead (`Proposal Alpha`, `Beta`, `Gamma`...).</li>
+                <li><strong>Identical Rubric (0–100%):</strong> 8&times;Hold (0–5) + 5&times;min(Impact, Hold+1) + 4&times;True Novelty + 2&times;Tractability + 1&times;Trap Difficulty.</li>
+                <li><strong>Fair Domain Caveat:</strong> Open Conjectures targets translational human physiology assembled from published literature, whereas Claude Genome Gazing mines unannotated DNA/RNA patterns. Both are judged solely on whether independent public data support the mechanism and whether non-obvious confounders exist.</li>
+            </ul>
+        </details>
+
+        <div class="table-wrap">
+            <table class="leaderboard" id="ocTable">
+                <thead>
+                    <tr>
+                        <th class="sortable" data-sort="score">Rank <span class="sort-ind">&#8693;</span></th>
+                        <th class="sortable" data-sort="score">EvoMeter <span class="sort-ind">&#8595;</span></th>
+                        <th>Conjecture &amp; Plain-Language Takeaway</th>
+                        <th class="sortable" data-sort="saved">Bench Triage* <span class="sort-ind">&#8693;</span></th>
+                        <th style="text-align:right;">Dossier</th>
+                    </tr>
+                </thead>
+                <tbody id="ocBody">
+                    <tr data-tier='fresh' data-btrank='39' data-score='70' data-saved='151.0' data-search="r30_11 genomics protective allele rs11078928-c skips gsdmb exon 6 independently of ormdl3 to block granzyme a rupture across 63 genotyped human airway cohorts, rs11078928-c drops gsdmb exon-6 inclusion cleanly to zero while leaving neighboring ormdl3 flat. however, homozygous protective donors also halve total gsdmb mrna via intron-5 retention, requiring equimolar rescue controls alongside 2013–2023 prior art. run gate-1 equimolar isogenic rescue + uncleavable k244a rupture control ($38k)"><td class='rank-cell'><span class='rank-num'>01</span><span class='prob-sub'>OC #39/736</span><span class='prob-sub'>BT 73.3</span></td><td class='meter-cell'><span class='evo-pill' style='background:#f0fdfa; color:#0f766e; border:1px solid #99f6e4;'>● 70%</span><span class='tier-sub' style='color:#0f766e;'>FRESH</span><span class='axis-mini' title="Hold 4/5 (x8) + Impact 4/5 capped from 4/5 (x5) + Novelty 2/5 (x4) + Tractability 3/5 (x2) + Trap Difficulty 4/5 (x1)">H4·I4·N2·T3·D4</span></td><td class='story-cell'><div class='story-head'><a href='2026-12-24-gsdmb-exon6-granzyme-a-open-conjecture-r30-11.html' class='story-title'>Protective Allele rs11078928-C Skips GSDMB Exon 6 Independently of ORMDL3 to Block Granzyme A Rupture</a> <span class='tag-chip'>Genomics &middot; R30_11</span></div><div class='story-takeaway'>Across 63 genotyped human airway cohorts, rs11078928-C drops GSDMB exon-6 inclusion cleanly to zero while leaving neighboring ORMDL3 flat. However, homozygous protective donors also halve total GSDMB mRNA via intron-5 retention, requiring equimolar rescue controls alongside 2013–2023 prior art.</div></td><td class='triage-cell'><div class='triage-nums'>$240&ndash;285k &rarr; <strong>$38&ndash;185k</strong></div><div class='triage-save'>-58% (-$151k mid)</div><div class='triage-pivot'>Run Gate-1 equimolar isogenic rescue + uncleavable K244A rupture control ($38k)</div></td><td class='action-cell'><a href='2026-12-24-gsdmb-exon6-granzyme-a-open-conjecture-r30-11.html' class='dossier-btn'>Dossier &rarr;</a><a href='https://openconjectures.ai/c/R30_11' target='_blank' rel='noopener' class='claim-link'>OC R30_11 &#8599;</a></td></tr><tr data-tier='splat' data-btrank='1' data-score='32' data-saved='209.0' data-search="a250_n125 metabolism beta-cell zinc co-secreted via slc30a8 signals delta-cell gpr39 to brake insulin across 2,095 human islet cells and sorted bulk fractions, healthy delta cells show zero gpr39 expression while ductal cells carry 27-fold more. across 899 vertebrates, mammals lacking slc30a8 preserve 100% of gpr39 zinc-binding residues without selection relaxation. halt $248k editing cohort; run $14.5k pancreas rnascope + perifusion gate"><td class='rank-cell'><span class='rank-num'>02</span><span class='prob-sub'>OC #1/736</span><span class='prob-sub'>BT 81.9</span></td><td class='meter-cell'><span class='evo-pill' style='background:#fff1f2; color:#be123c; border:1px solid #fecdd3;'>✹ 32%</span><span class='tier-sub' style='color:#be123c;'>SPLAT</span><span class='axis-mini' title="Hold 1/5 (x8) + Impact 2/5 capped from 2/5 (x5) + Novelty 1/5 (x4) + Tractability 3/5 (x2) + Trap Difficulty 4/5 (x1)">H1·I2·N1·T3·D4</span></td><td class='story-cell'><div class='story-head'><a href='2026-12-24-islet-zinc-slc30a8-gpr39-open-conjecture-a250-n125.html' class='story-title'>Beta-Cell Zinc Co-Secreted Via SLC30A8 Signals Delta-Cell GPR39 to Brake Insulin</a> <span class='tag-chip'>Metabolism &middot; A250_N125</span></div><div class='story-takeaway'>Across 2,095 human islet cells and sorted bulk fractions, healthy delta cells show zero GPR39 expression while ductal cells carry 27-fold more. Across 899 vertebrates, mammals lacking SLC30A8 preserve 100% of GPR39 zinc-binding residues without selection relaxation.</div></td><td class='triage-cell'><div class='triage-nums'>$200&ndash;248k &rarr; <strong>$12&ndash;18k</strong></div><div class='triage-save'>-93% (-$209k mid)</div><div class='triage-pivot'>Halt $248k editing cohort; run $14.5k pancreas RNAscope + perifusion gate</div></td><td class='action-cell'><a href='2026-12-24-islet-zinc-slc30a8-gpr39-open-conjecture-a250-n125.html' class='dossier-btn'>Dossier &rarr;</a><a href='https://openconjectures.ai/c/A250_N125' target='_blank' rel='noopener' class='claim-link'>OC A250_N125 &#8599;</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="foot-note">*Cost ranges reflect 2026 wet-lab estimates comparing naive full-program validation against gated sequence/single-cell falsification triggers. Expanding cohort from pilot N=2 toward N=8 Top-40 flagship proposals one at a time.</p>
+    </main>
+
+    <script>
+    (function () {
+        var tbody = document.getElementById('ocBody');
+        var pills = document.querySelectorAll('.filter-pill');
+        var sortSel = document.getElementById('sortSelect');
+        var searchBox = document.getElementById('searchBox');
+        var activeTier = 'all';
+
+        function applyFilters() {
+            var q = (searchBox.value || '').trim().toLowerCase();
+            Array.prototype.forEach.call(tbody.rows, function (row) {
+                var tierOk = (activeTier === 'all') || (row.getAttribute('data-tier') === activeTier);
+                var qOk = (!q) || (row.getAttribute('data-search').indexOf(q) !== -1);
+                row.style.display = (tierOk && qOk) ? '' : 'none';
+            });
+        }
+
+        function sortRows(key, dir) {
+            var rows = Array.prototype.slice.call(tbody.rows);
+            rows.sort(function (a, b) {
+                var va = parseFloat(a.getAttribute('data-' + key)) || 0;
+                var vb = parseFloat(b.getAttribute('data-' + key)) || 0;
+                if (va !== vb) return dir === 'asc' ? va - vb : vb - va;
+                var sa = parseFloat(a.getAttribute('data-score')) || 0;
+                var sb = parseFloat(b.getAttribute('data-score')) || 0;
+                return sb - sa;
+            });
+            rows.forEach(function (r) { tbody.appendChild(r); });
+        }
+
+        sortSel.addEventListener('change', function () {
+            var parts = this.value.split(':');
+            sortRows(parts[0], parts[1]);
+        });
+
+        document.querySelectorAll('th.sortable').forEach(function (th) {
+            th.addEventListener('click', function () {
+                var key = th.getAttribute('data-sort');
+                var cur = sortSel.value.split(':');
+                var dir = (cur[0] === key && cur[1] === 'desc') ? 'asc' : 'desc';
+                if (sortSel) {
+                    var cand = key + ':' + dir;
+                    if (Array.prototype.some.call(sortSel.options, function (o) { return o.value === cand; })) sortSel.value = cand;
+                }
+                sortRows(key, dir);
+            });
+        });
+
+        pills.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                activeTier = btn.getAttribute('data-tier-filter');
+                pills.forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                applyFilters();
+            });
+        });
+
+        searchBox.addEventListener('input', applyFilters);
+    })();
+    </script>
+</body>
+
+</html>
