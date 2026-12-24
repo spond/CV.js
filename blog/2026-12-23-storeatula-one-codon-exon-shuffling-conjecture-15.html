@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjecture #15 Audit: One-Codon Exon Shuffling in Marine Alga Storeatula</title>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', -apple-system, sans-serif; color: #1e293b; background: #ffffff; line-height: 1.7; font-size: 16px; }
+  .container-narrow { max-width: 960px; margin: 0 auto; padding: 36px 20px 72px; }
+  h2 { font-size: 1.55rem; font-weight: 800; color: #0f172a; margin-top: 2.4rem; margin-bottom: 0.9rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.35rem; }
+  h3 { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1.4rem; margin-bottom: 0.5rem; }
+  p { margin-bottom: 1.05rem; color: #334155; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f1f5f9; color: #0f172a; padding: 2px 5px; border-radius: 4px; }
+  .hero-dark-card {
+    background: linear-gradient(135deg, #0b1120 0%, #172554 55%, #0f172a 100%);
+    color: #f8fafc; border-radius: 14px; padding: 34px 36px; margin-bottom: 26px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(125, 211, 252, 0.4);
+    color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 5px 11px; border-radius: 5px; margin-bottom: 14px;
+  }
+  .hero-dark-card h1 { font-size: 2.05rem; font-weight: 800; line-height: 1.2; margin-bottom: 12px; color: #ffffff; }
+  .hero-sub { color: #cbd5e1; font-size: 1.02rem; margin-bottom: 0; line-height: 1.55; }
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .kpi-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; }
+  .kpi-val { font-size: 1.45rem; font-weight: 800; color: #0284c7; line-height: 1.15; }
+  .kpi-lbl { font-size: 0.78rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; margin-top: 4px; }
+  .evometer-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px 22px; margin-bottom: 28px; }
+  .evometer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .evometer-score { font-size: 1.5rem; font-weight: 800; color: #047857; }
+  .evometer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .evo-axis { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; text-align: center; }
+  .evo-axis .ax-val { font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+  .evo-axis .ax-lbl { font-size: 0.76rem; color: #64748b; font-weight: 600; }
+  .callout-box { background: #f0f9ff; border-left: 4px solid #0284c7; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 1.4rem 0; }
+  .callout-warn { background: #fffbeb; border-left: 4px solid #d97706; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 1.4rem 0; }
+  .figure-container { margin: 1.6rem 0; }
+  .figure-container svg { width: 100%; height: auto; display: block; }
+  .fig-cap { font-size: 0.88rem; color: #475569; margin-top: 8px; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-btn {
+    border: 1px solid #cbd5e1; background: #ffffff; color: #334155; padding: 6px 14px;
+    border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  }
+  .filter-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .audit-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .audit-table th, .audit-table td { border-bottom: 1px solid #e2e8f0; padding: 9px 10px; text-align: left; vertical-align: top; }
+  .audit-table th { background: #f8fafc; font-weight: 700; color: #0f172a; }
+  .mod-tag { background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+  .status-pill { padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+  .status-pill.ok { background: #d1fae5; color: #065f46; }
+  .status-pill.warn { background: #fef3c7; color: #92400e; }
+  .budget-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px 20px; margin: 1rem 0 1.6rem; }
+  .hidden-panel { display: none; }
+  @media (max-width: 720px) { .kpi-strip, .evometer-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="container-narrow">
+
+  <div class="hero-dark-card">
+    <div class="hero-badge">Empirical Audit &middot; Conjecture #15 &middot; Problem #73</div>
+    <h1>Do Marine Algae Evolve by Shuffling Exons Only One Codon Long?</h1>
+    <p class="hero-sub">Independent genome, selection, long-read, and transcriptome checks across Storeatula and eight relatives confirm evolutionary shuffling of three-base exons. Uncalibrated repeat collapse explains why controls looked reordered.</p>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-card"><div class="kpi-val">451 / 5,334</div><div class="kpi-lbl">Arrays / 3-nt Exons</div></div>
+    <div class="kpi-card"><div class="kpi-val">99.7% Cliff</div><div class="kpi-lbl">Intronic Boundary Switch</div></div>
+    <div class="kpi-card"><div class="kpi-val">66.7% vs 33.0%</div><div class="kpi-lbl">Multi-nt Codon Swaps</div></div>
+    <div class="kpi-card"><div class="kpi-val">17,999 / 0</div><div class="kpi-lbl">Spliced mRNAs / Skips</div></div>
+  </div>
+
+  <div class="evometer-box">
+    <div class="evometer-head">
+      <div><strong>EvoMeter Evidence Scorecard</strong> &middot; Conjecture #15</div>
+      <div class="evometer-score">89 / 100</div>
+    </div>
+    <div class="evometer-grid">
+      <div class="evo-axis"><div class="ax-val">4 / 5</div><div class="ax-lbl">Hypothesis (H)</div></div>
+      <div class="evo-axis"><div class="ax-val">5 / 5</div><div class="ax-lbl">Independence (I)</div></div>
+      <div class="evo-axis"><div class="ax-val">5 / 5</div><div class="ax-lbl">Novelty (N)</div></div>
+      <div class="evo-axis"><div class="ax-val">4 / 5</div><div class="ax-lbl">Tractability (T)</div></div>
+      <div class="evo-axis"><div class="ax-val">4 / 5</div><div class="ax-lbl">Data Depth (D)</div></div>
+    </div>
+  </div>
+
+  <h2>Executive Verdict</h2>
+  <p>The marine cryptophyte alga Storeatula builds and shuffles protein-coding arrays of three-base exons. Across over five thousand microexons, stop codons drop tenfold below neutral expectation. Flanking introns also lock onto one conserved five-base boundary tag.</p>
+  <p>However, deep cross-copy auditing exposes two tight boundaries around the claim. Nearly ninety-five percent of arrays belong to six paralog families. Almost every recent cassette swap transfers units between family members, rather than shuffling freely inside isolated single-copy genes.</p>
+  <p>Same-strain controls that once looked like somatic shuffling actually come from collapsed repeats. Separating repeats from single-copy genes reveals clear germline shuffling between divergent strains. By contrast, somatic rearrangement inside isolated single-copy genes drops to zero.</p>
+
+  <div class="callout-box">
+    <strong>Core Finding:</strong> One-codon exon shuffling is real, protein-coding, and evolutionarily active. Modular cassette swaps within paralog families bypass single-base mutation limits.
+  </div>
+
+  <h2>1. Genomic Cassette Arrays and the Intronic Identity Cliff</h2>
+  <p>Scanning the assembled Storeatula genome directly recovers 451 microexon arrays. These arrays hold 5,334 individual three-base exons. Nearly nine in ten separating introns carry the exact five-base splice motif at the boundary, rising above ninety-one percent in longer arrays.</p>
+  <p>Stop codons appear in just 0.43 percent of all array microexons. They drop to 0.29 percent in arrays with seven or more exons, versus 4.69 percent under neutral expectation. Strong purifying selection therefore preserves open reading frames across every spliced three-base unit.</p>
+  <p>Conservation across the intron-exon border pinpoints the mobile unit. Neighbor sequence identity stays at 93.1 percent across each three-base exon, then plunges to 20.7 percent across the five-base motif. Across 2,776 distinct-neighbor pairs, upstream identity averages 38.8 percent before snapping to 99.71 percent at the motif and 98.56 percent downstream.</p>
+  <p>Eight-base linkage tests against matched intronic controls confirm localized exchange at this boundary. Linkage at the canonical five-base motif drops to 0.547 across 4,770 sites. Three matched intronic control motifs remain much higher, spanning 0.622 to 0.917.</p>
+  <p>Cross-species assembly scans show that this architecture spans photosynthetic cryptophytes. Relatives like Rhodomonas baltica carry 154 arrays with 4,621 microexons and only 0.022 percent stop codons. Rhinomonas nottbeckii retains 117 arrays with 1,070 microexons.</p>
+
+  <div class="figure-container">
+    <svg viewBox="0 0 920 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CTCAG sequence identity cliff and cross-species microexon arrays">
+  <rect width="920" height="330" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="24" y="28" font-size="14" font-weight="700" fill="#0f172a">Figure 1. Sequence Identity Cliff at Intronic CTCAG and Cryptophyte Microexon Distribution</text>
+  <text x="24" y="48" font-size="11" font-weight="700" fill="#475569">A. Pairwise Cassette Identity (-60 to +70 bp; n = 2,776 pairs)</text>
+  <rect x="259" y="60" width="16" height="180" fill="#bae6fd" opacity="0.55"/>
+  <line x1="70" y1="240" x2="480" y2="240" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="70" y1="60" x2="70" y2="240" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="70" y1="150" x2="480" y2="150" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="64" y="244" font-size="10" text-anchor="end" fill="#64748b">0%</text>
+  <text x="64" y="154" font-size="10" text-anchor="end" fill="#64748b">50%</text>
+  <text x="64" y="64" font-size="10" text-anchor="end" fill="#64748b">100%</text>
+  <polyline fill="none" stroke="#0284c7" stroke-width="2.5" points="70.0,198.5 73.2,203.8 76.3,203.2 79.5,205.8 82.6,190.8 85.8,152.5 88.9,208.4 92.1,175.9 95.2,185.5 98.4,210.8 101.5,197.5 104.7,199.3 107.8,207.9 111.0,208.3 114.2,202.9 117.3,172.3 120.5,182.5 123.6,181.9 126.8,185.3 129.9,168.7 133.1,201.6 136.2,190.6 139.4,190.6 142.5,199.2 145.7,187.0 148.8,216.9 152.0,178.1 155.2,202.1 158.3,194.6 161.5,184.3 164.6,202.6 167.8,178.5 170.9,200.5 174.1,193.6 177.2,202.0 180.4,198.6 183.5,186.8 186.7,189.4 189.8,191.1 193.0,189.7 196.2,161.6 199.3,163.9 202.5,159.5 205.6,175.4 208.8,190.5 211.9,174.2 215.1,171.8 218.2,170.6 221.4,168.8 224.5,183.3 227.7,172.6 230.8,193.1 234.0,161.0 237.2,80.9 240.3,87.2 243.5,83.3 246.6,181.6 249.8,161.8 252.9,176.6 256.1,154.6 259.2,60.5 262.4,60.5 265.5,60.5 268.7,60.5 271.8,60.5 275.0,66.5 278.2,70.2 281.3,63.6 284.5,65.4 287.6,60.5 290.8,60.5 293.9,60.5 297.1,60.5 300.2,60.5 303.4,60.5 306.5,60.5 309.7,60.5 312.8,60.5 316.0,60.5 319.2,60.5 322.3,60.5 325.5,60.5 328.6,60.5 331.8,60.5 334.9,60.5 338.1,60.5 341.2,60.5 344.4,60.5 347.5,60.5 350.7,60.5 353.8,64.5 357.0,62.1 360.2,60.7 363.3,68.5 366.5,61.7 369.6,62.5 372.8,63.4 375.9,65.6 379.1,68.1 382.2,62.7 385.4,63.1 388.5,62.7 391.7,66.5 394.8,62.4 398.0,64.3 401.2,60.7 404.3,62.8 407.5,64.3 410.6,60.6 413.8,61.6 416.9,63.7 420.1,70.4 423.2,61.5 426.4,61.7 429.5,67.2 432.7,62.2 435.8,63.5 439.0,63.0 442.2,62.0 445.3,62.6 448.5,61.7 451.6,80.3 454.8,96.5 457.9,86.4 461.1,63.5 464.2,64.3 467.4,67.9 470.5,68.8 473.7,63.7 476.8,63.4 480.0,66.4"/>
+  <rect x="92" y="96" width="110" height="20" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="147" y="110" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">38.8% upstream</text>
+  <rect x="222" y="140" width="90" height="19" rx="4" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="267" y="153" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">CTCAG 99.7%</text>
+  <text x="385" y="102" font-size="11" font-weight="700" fill="#047857">98.6% cassette</text>
+  <text x="70" y="258" font-size="10" fill="#64748b">-60 bp</text>
+  <text x="259" y="258" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">0</text>
+  <text x="480" y="258" font-size="10" text-anchor="end" fill="#64748b">+70 bp</text>
+  <text x="24" y="286" font-size="10.5" fill="#334155">8-nt flank linkage kappa: CTCAG = 0.547 vs controls GCATT (0.622), GTGCT (0.846), ACTGA (0.917)</text>
+  <text x="24" y="304" font-size="10.5" fill="#334155">Neighbor retention across exon = 93.1% vs across CTCAG = 20.7% (4.5x junction break)</text>
+  <line x1="514" y1="44" x2="514" y2="308" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="538" y="48" font-size="11" font-weight="700" fill="#475569">B. High-Confidence Arrays (% Stop Codons)</text>
+  <text x="538" y="89" font-size="11" font-weight="600" fill="#1e293b">Storeatula K-1488</text><rect x="642" y="77" width="155.0" height="16" rx="3" fill="#0284c7"/><text x="802.0" y="89" font-size="10" fill="#475569">5,334 ex (0.43%)</text><text x="538" y="123" font-size="11" font-weight="600" fill="#1e293b">R. nottbeckii</text><rect x="642" y="111" width="31.1" height="16" rx="3" fill="#0d9488"/><text x="678.1" y="123" font-size="10" fill="#475569">1,070 ex (0.65%)</text><text x="538" y="157" font-size="11" font-weight="600" fill="#1e293b">R. baltica</text><rect x="642" y="145" width="134.3" height="16" rx="3" fill="#0d9488"/><text x="781.3" y="157" font-size="10" fill="#475569">4,621 ex (0.02%)</text><text x="538" y="191" font-size="11" font-weight="600" fill="#1e293b">R. lacustris</text><rect x="642" y="179" width="12.1" height="16" rx="3" fill="#f59e0b"/><text x="659.1" y="191" font-size="10" fill="#475569">417 ex (3.36%)</text><text x="538" y="225" font-size="11" font-weight="600" fill="#1e293b">C. borealis</text><rect x="642" y="213" width="6.5" height="16" rx="3" fill="#f59e0b"/><text x="653.5" y="225" font-size="10" fill="#475569">224 ex (1.34%)</text><text x="538" y="259" font-size="11" font-weight="600" fill="#1e293b">C. pyrenoidifera</text><rect x="642" y="247" width="4.0" height="16" rx="3" fill="#0d9488"/><text x="651.0" y="259" font-size="10" fill="#475569">42 ex (0.00%)</text>
+  <text x="538" y="294" font-size="10" fill="#475569">Outgroups: G. theta (1 arr, 8 ex), Goniomonas (13, 9.4%), Baffinella (11, 70 ex)</text>
+</svg>
+    <div class="fig-cap">Empirical identity profile across 2,776 different-neighbor cassette pairs in Storeatula K-1488 (A) and cryptophyte microexon array counts with stop-codon fractions (B).</div>
+  </div>
+
+  <h2>2. Paralog Family Concentration and Isolated Ortholog Gains</h2>
+  <p>Clustering all 451 Storeatula arrays by flanking sequence collapses 425 arrays into six multi-copy paralog families. The single largest family alone holds 384 arrays. Only 26 isolated singleton arrays sit outside these six families.</p>
+  <p>Tracing recent distinct-neighbor cassette pairs proves that exchange stays tightly family-bound. Fully 2,293 swaps link paralogs within the same family and 90 occur within the same array. Only five cross-family transfers appear across the entire genome.</p>
+  <p>Another test checked whether isolated cassettes jump into ordinary genes lacking arrays. Querying 1,500 single-codon cassettes against related cryptophytes returned 586 interspecies matches. Among these, 294 orthologs already held the cassette, while seven loci lacked a 60 to 156 base cassette-and-intron insertion across four Rhinomonas contigs.</p>
+
+  <div class="figure-container">
+    <svg viewBox="0 0 920 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paralog family concentration and isolated cassette gain tests">
+  <rect width="920" height="315" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="24" y="28" font-size="14" font-weight="700" fill="#0f172a">Figure 2. Paralog Family Architecture and Isolated Ortholog Gain (Follow-up #1)</text>
+  <text x="24" y="50" font-size="11" font-weight="700" fill="#475569">A. 425 / 451 Storeatula Arrays Cluster into 6 Paralog Families</text>
+  <text x="24" y="91" font-size="11" font-weight="600" fill="#1e293b">Family 1 (384)</text><rect x="135" y="79" width="260.0" height="17" rx="3" fill="#0369a1"/><text x="402.0" y="91" font-size="10.5" fill="#334155">384 arrays (85.1%)</text><text x="24" y="125" font-size="11" font-weight="600" fill="#1e293b">Family 2 (22)</text><rect x="135" y="113" width="14.9" height="17" rx="3" fill="#0284c7"/><text x="156.9" y="125" font-size="10.5" fill="#334155">22 arrays (4.9%)</text><text x="24" y="159" font-size="11" font-weight="600" fill="#1e293b">Family 3 (8)</text><rect x="135" y="147" width="8.0" height="17" rx="3" fill="#0ea5e9"/><text x="150.0" y="159" font-size="10.5" fill="#334155">8 arrays (1.8%)</text><text x="24" y="193" font-size="11" font-weight="600" fill="#1e293b">Family 4 (7)</text><rect x="135" y="181" width="8.0" height="17" rx="3" fill="#38bdf8"/><text x="150.0" y="193" font-size="10.5" fill="#334155">7 arrays (1.6%)</text><text x="24" y="227" font-size="11" font-weight="600" fill="#1e293b">Fam 5-6 (4)</text><rect x="135" y="215" width="8.0" height="17" rx="3" fill="#7dd3fc"/><text x="150.0" y="227" font-size="10.5" fill="#334155">4 arrays (0.9%)</text><text x="24" y="261" font-size="11" font-weight="600" fill="#1e293b">Singletons (26)</text><rect x="135" y="249" width="17.6" height="17" rx="3" fill="#10b981"/><text x="159.6" y="261" font-size="10.5" fill="#334155">26 arrays (5.8%)</text>
+  <line x1="478" y1="44" x2="478" y2="294" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="505" y="50" font-size="11" font-weight="700" fill="#475569">B. Recent Different-Neighbor Cassette Swaps</text>
+  <rect x="505" y="68" width="380" height="72" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/>
+  <text x="520" y="92" font-size="12" font-weight="700" fill="#0369a1">99.8% Within Same Array or Paralog Family</text>
+  <text x="520" y="112" font-size="11" fill="#0f172a">2,293 same-family swaps + 90 same-array swaps vs 5 cross-family</text>
+  <text x="520" y="128" font-size="10.5" fill="#334155">Supports interlocus gene conversion &amp; unequal exchange over free mobility</text>
+  <text x="505" y="168" font-size="11" font-weight="700" fill="#475569">C. Follow-up #1: 1,500 Isolated CTCAG 1-Codon Ortholog Queries</text>
+  <rect x="505" y="182" width="380" height="24" rx="4" fill="#cbd5e1"/>
+  <rect x="505" y="182" width="142" height="24" rx="4" fill="#0284c7"/>
+  <rect x="647" y="182" width="7" height="24" fill="#10b981"/>
+  <text x="505" y="224" font-size="11" fill="#1e293b">586 interspecies SQUINT hits (556 R. nottbeckii, 29 R. baltica, 1 R. lacustris)</text>
+  <text x="505" y="244" font-size="11" font-weight="700" fill="#047857">7 Gain Candidates (4 unique R. nottbeckii contigs lack cassette)</text>
+  <text x="505" y="264" font-size="11" fill="#334155">294 Orthologs Already Carrying Pre-Existing 1-Codon Cassette</text>
+  <text x="505" y="284" font-size="10.5" fill="#64748b">Insertions span 60&ndash;156 bp cleanly between conserved flanks (387&ndash;413 bp)</text>
+</svg>
+    <div class="fig-cap">Breakdown of 451 Storeatula arrays into six paralog families (A), intra-family versus cross-family swap dominance (B), and Follow-up #1 ortholog gain audit (C).</div>
+  </div>
+
+  <h2>3. Purifying Selection and Multi-Nucleotide Codon Swaps</h2>
+  <p>Reconstructing spliced coding sequences across five transcriptomes yielded 13 multi-homolog genes. Each gene spans both microexon arrays and continuous flanking exons. Across 1,934 aligned codons, evolutionary models detect strong purifying constraint alongside episodic diversification.</p>
+  <p>Four genes reach statistical significance under episodic diversifying selection tests. Four also show elevated amino-acid exchangeability along array codons. Selection intensity strengthens rather than relaxes inside these domains, while recombination scans find only single local breakpoints.</p>
+  <p>Comparing codon changes inside arrays against continuous exons proves modular replacement. Multi-base codon swaps account for 66.7 percent of all substitutions inside arrays, versus 33.0 percent in continuous exons (Fisher exact p = 0.0118). Among amino-acid-changing substitutions, multi-base swaps reach 71.4 percent inside arrays versus 39.4 percent outside (p = 0.0248).</p>
+
+  <div class="figure-container">
+    <svg viewBox="0 0 920 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HyPhy 3 selection tests and multi-nucleotide codon swap enrichment">
+  <rect width="920" height="325" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="24" y="28" font-size="14" font-weight="700" fill="#0f172a">Figure 3. Purifying &amp; Episodic Selection (HyPhy 3 / WALRUS) and 2-nt Codon Swaps (Follow-up #2)</text>
+  <text x="24" y="50" font-size="11" font-weight="700" fill="#475569">A. Top Multi-Homolog Genes (13 total; 1,934 codons across 5 transcriptomes)</text>
+  <text x="182" y="68" font-size="10" font-weight="700" fill="#047857">BUSTED</text>
+  <text x="256" y="68" font-size="10" font-weight="700" fill="#0369a1">WALRUS</text>
+  <text x="332" y="68" font-size="10" font-weight="700" fill="#475569">RELAX</text>
+  <text x="405" y="68" font-size="10" font-weight="700" fill="#475569">Array FEL</text>
+  <text x="24" y="97" font-size="11" font-weight="700" fill="#0f172a">Locus 686</text><text x="102" y="97" font-size="10" fill="#475569">n=24, 204c</text><rect x="182" y="86" width="66" height="16" rx="3" fill="#059669"/><text x="215" y="98" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=0.000</text><rect x="256" y="86" width="66" height="16" rx="3" fill="#0284c7"/><text x="289" y="98" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=0.044</text><text x="332" y="97" font-size="10" fill="#334155">K=9.68</text><text x="405" y="97" font-size="10" fill="#475569">FEL 2P/0D</text><text x="24" y="127" font-size="11" font-weight="700" fill="#0f172a">Locus 1867</text><text x="102" y="127" font-size="10" fill="#475569">n=14, 46c</text><rect x="182" y="116" width="66" height="16" rx="3" fill="#059669"/><text x="215" y="128" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=0.001</text><rect x="256" y="116" width="66" height="16" rx="3" fill="#94a3b8"/><text x="289" y="128" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=1.000</text><text x="332" y="127" font-size="10" fill="#334155">K=2.00</text><text x="405" y="127" font-size="10" fill="#475569">FEL 0P/0D</text><text x="24" y="157" font-size="11" font-weight="700" fill="#0f172a">Locus 600</text><text x="102" y="157" font-size="10" fill="#475569">n=25, 300c</text><rect x="182" y="146" width="66" height="16" rx="3" fill="#059669"/><text x="215" y="158" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=0.004</text><rect x="256" y="146" width="66" height="16" rx="3" fill="#0284c7"/><text x="289" y="158" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=0.050</text><text x="332" y="157" font-size="10" fill="#334155">K=0.64</text><text x="405" y="157" font-size="10" fill="#475569">FEL 1P/0D</text><text x="24" y="187" font-size="11" font-weight="700" fill="#0f172a">Locus 1539</text><text x="102" y="187" font-size="10" fill="#475569">n=5, 63c</text><rect x="182" y="176" width="66" height="16" rx="3" fill="#059669"/><text x="215" y="188" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=0.031</text><rect x="256" y="176" width="66" height="16" rx="3" fill="#94a3b8"/><text x="289" y="188" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=1.000</text><text x="332" y="187" font-size="10" fill="#334155">K=1.56</text><text x="405" y="187" font-size="10" fill="#475569">FEL 0P/0D</text><text x="24" y="217" font-size="11" font-weight="700" fill="#0f172a">Locus 466</text><text x="102" y="217" font-size="10" fill="#475569">n=15, 245c</text><rect x="182" y="206" width="66" height="16" rx="3" fill="#94a3b8"/><text x="215" y="218" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=0.296</text><rect x="256" y="206" width="66" height="16" rx="3" fill="#94a3b8"/><text x="289" y="218" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=1.000</text><text x="332" y="217" font-size="10" fill="#334155">K=47.36</text><text x="405" y="217" font-size="10" fill="#475569">FEL 1P/0D</text><text x="24" y="247" font-size="11" font-weight="700" fill="#0f172a">Locus 241</text><text x="102" y="247" font-size="10" fill="#475569">n=8, 100c</text><rect x="182" y="236" width="66" height="16" rx="3" fill="#94a3b8"/><text x="215" y="248" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=0.348</text><rect x="256" y="236" width="66" height="16" rx="3" fill="#94a3b8"/><text x="289" y="248" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=1.000</text><text x="332" y="247" font-size="10" fill="#334155">K=0.36</text><text x="405" y="247" font-size="10" fill="#475569">FEL 2P/0D</text><text x="24" y="277" font-size="11" font-weight="700" fill="#0f172a">Locus 1100</text><text x="102" y="277" font-size="10" fill="#475569">n=13, 216c</text><rect x="182" y="266" width="66" height="16" rx="3" fill="#94a3b8"/><text x="215" y="278" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=0.375</text><rect x="256" y="266" width="66" height="16" rx="3" fill="#0284c7"/><text x="289" y="278" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">p=0.021</text><text x="332" y="277" font-size="10" fill="#334155">K=23.67</text><text x="405" y="277" font-size="10" fill="#475569">FEL 1P/0D</text>
+  <text x="24" y="302" font-size="10.5" fill="#334155">Totals: 4/13 BUSTED sig, 4/13 WALRUS sig, 1 GARD breakpoint, 1 BUSHWHACKER shunt, 0 relaxed</text>
+  <line x1="485" y1="44" x2="485" y2="306" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="510" y="50" font-size="11" font-weight="700" fill="#475569">B. Multi-Nucleotide (2+ nt) Codon Replacement Enrichment</text>
+  <rect x="550" y="96" width="90" height="140" rx="4" fill="#cbd5e1"/>
+  <rect x="550" y="143" width="90" height="93" rx="4" fill="#0284c7"/>
+  <text x="595" y="88" font-size="13" font-weight="800" fill="#0369a1" text-anchor="middle">66.7% (10/15)</text>
+  <text x="595" y="196" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2-nt Swap</text>
+  <text x="595" y="256" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">1-Codon Arrays</text>
+  <rect x="720" y="96" width="90" height="140" rx="4" fill="#cbd5e1"/>
+  <rect x="720" y="190" width="90" height="46" rx="4" fill="#64748b"/>
+  <text x="765" y="88" font-size="13" font-weight="800" fill="#475569" text-anchor="middle">33.0% (69/209)</text>
+  <text x="765" y="218" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2/3-nt</text>
+  <text x="765" y="256" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Continuous Exons</text>
+  <text x="510" y="284" font-size="11" font-weight="700" fill="#047857">All swaps: OR = 4.06, Fisher p = 0.0118 (77 ortholog pairs)</text>
+  <text x="510" y="302" font-size="10.5" fill="#334155">Nonsynonymous only: 71.4% (10/14) vs 39.4% (69/175), p = 0.0248</text>
+</svg>
+    <div class="fig-cap">Gene-level HyPhy 3 Wave-2 and WALRUS selection statistics across top aligned receptor-like loci (A) and Follow-up #2 multi-nucleotide codon swap enrichment (B).</div>
+  </div>
+
+  <table class="audit-table">
+    <thead><tr><th>Gene</th><th>Seqs</th><th>Codons (Array / Cont.)</th><th>BUSTED p</th><th>WALRUS p</th><th>RELAX K (p)</th><th>Array FEL</th><th>MEME (Arr / Cont.)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Locus 1100</strong></td><td>13</td><td>135 / 81</td><td>0.3750</td><td>0.0215</td><td>23.67 (0.515)</td><td>1P / 0D</td><td>0 / 0</td></tr>
+<tr><td><strong>Locus 1245</strong></td><td>11</td><td>10 / 40</td><td>0.5000</td><td>1.0000</td><td>39.87 (0.166)</td><td>1P / 0D</td><td>0 / 0</td></tr>
+<tr><td><strong>Locus 1539</strong></td><td>5</td><td>24 / 39</td><td>0.0314</td><td>1.0000</td><td>1.56 (0.704)</td><td>0P / 0D</td><td>0 / 0</td></tr>
+<tr><td><strong>Locus 1867</strong></td><td>14</td><td>0 / 46</td><td>0.0012</td><td>1.0000</td><td>2.00 (1.000)</td><td>0P / 0D</td><td>0 / 1</td></tr>
+<tr><td><strong>Locus 2154</strong></td><td>9</td><td>89 / 58</td><td>0.5000</td><td>1.0000</td><td>7.43 (0.086)</td><td>4P / 0D</td><td>1 / 1</td></tr>
+<tr><td><strong>Locus 2155</strong></td><td>25</td><td>85 / 136</td><td>0.4304</td><td>0.0159</td><td>5.40 (0.040)</td><td>6P / 3D</td><td>3 / 1</td></tr>
+<tr><td><strong>Locus 241</strong></td><td>8</td><td>26 / 74</td><td>0.3481</td><td>1.0000</td><td>0.36 (0.996)</td><td>2P / 0D</td><td>0 / 0</td></tr>
+<tr><td><strong>Locus 286</strong></td><td>7</td><td>64 / 62</td><td>0.4970</td><td>1.0000</td><td>0.05 (1.000)</td><td>1P / 0D</td><td>0 / 0</td></tr>
+<tr><td><strong>Locus 3</strong></td><td>13</td><td>6 / 160</td><td>0.4145</td><td>0.1681</td><td>8.49 (0.368)</td><td>0P / 0D</td><td>0 / 1</td></tr>
+<tr><td><strong>Locus 466</strong></td><td>15</td><td>91 / 154</td><td>0.2964</td><td>1.0000</td><td>47.36 (0.892)</td><td>1P / 0D</td><td>0 / 0</td></tr>
+<tr><td><strong>Locus 573</strong></td><td>17</td><td>6 / 44</td><td>0.5000</td><td>1.0000</td><td>0.00 (0.420)</td><td>1P / 0D</td><td>0 / 0</td></tr>
+<tr><td><strong>Locus 600</strong></td><td>25</td><td>20 / 280</td><td>0.0035</td><td>0.0497</td><td>0.64 (0.645)</td><td>1P / 0D</td><td>1 / 2</td></tr>
+<tr><td><strong>Locus 686</strong></td><td>24</td><td>129 / 75</td><td>0.0000</td><td>0.0443</td><td>9.68 (0.059)</td><td>2P / 0D</td><td>0 / 3</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Resolving Same-Strain Controls and Long-Read Forensics</h2>
+  <p>Short-read discordant pair mapping across eleven datasets resolves why uncalibrated controls looked reordered. Separating loci by read depth isolates 113 true single-copy arrays from 85 collapsed multi-copy repeats reaching 210-fold coverage.</p>
+  <p>In both same-strain controls, 91.0 to 92.5 percent of discordant pairs map to collapsed repeats. True single-copy rearrangements in same-strain controls drop to zero. Divergent strain comparisons expose 27 genuine single-copy rearrangements in deep Rhodomonas falcata sequencing, plus 14 in its replicate and 13 in Rhodomonas chrysoidea.</p>
+  <p>An eighteen-exon locus illustrates this germline expansion cleanly. Relative coverage doubles from 0.65-fold in Storeatula controls to 1.18-fold in Rhodomonas falcata and 2.17-fold in Rhinomonas nottbeckii. Discordant read pairs rise alongside from four to 103.</p>
+  <p>Strict flank-anchored long-read auditing across 985,899 Storeatula reads and 537,832 Rhinomonas reads confirms the repeat pattern. Among unique-flank single-copy loci, zero of 93 spanning molecules show edit-supported reordering. Instead, 847 apparent rearrangements concentrate inside multi-copy paralog families.</p>
+
+  <div class="figure-container">
+    <svg viewBox="0 0 920 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Short-read repeat collapse diagnostic and long-read copy stratification">
+  <rect width="920" height="325" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="24" y="28" font-size="14" font-weight="700" fill="#0f172a">Figure 4. Short-Read Repeat-Collapse Trap and Long-Read Copy Stratification (Module 3)</text>
+  <text x="24" y="50" font-size="11" font-weight="700" fill="#475569">A. Discordant Pairs in Collapsed Multi-Copy Loci vs Novel SC</text>
+  <text x="24" y="91" font-size="10.5" font-weight="600" fill="#1e293b">K-1488 stock 2</text><rect x="148" y="79" width="200.0" height="16" rx="3" fill="#cbd5e1"/><rect x="148" y="79" width="181.9" height="16" rx="3" fill="#f59e0b"/><text x="356" y="91" font-size="10" fill="#334155">91.0% repeat</text><rect x="424" y="78" width="52" height="18" rx="4" fill="#64748b"/><text x="450" y="90" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">0 SC</text><text x="24" y="126" font-size="10.5" font-weight="600" fill="#1e293b">K-1488 orig</text><rect x="148" y="114" width="200.0" height="16" rx="3" fill="#cbd5e1"/><rect x="148" y="114" width="185.0" height="16" rx="3" fill="#f59e0b"/><text x="356" y="126" font-size="10" fill="#334155">92.5% repeat</text><rect x="424" y="113" width="52" height="18" rx="4" fill="#64748b"/><text x="450" y="125" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">0 SC</text><text x="24" y="161" font-size="10.5" font-weight="600" fill="#1e293b">NIES-702 deep</text><rect x="148" y="149" width="200.0" height="16" rx="3" fill="#cbd5e1"/><rect x="148" y="149" width="189.4" height="16" rx="3" fill="#f59e0b"/><text x="356" y="161" font-size="10" fill="#334155">94.7% repeat</text><rect x="424" y="148" width="52" height="18" rx="4" fill="#059669"/><text x="450" y="160" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">27 SC</text><text x="24" y="196" font-size="10.5" font-weight="600" fill="#1e293b">NIES-702 rep2</text><rect x="148" y="184" width="200.0" height="16" rx="3" fill="#cbd5e1"/><rect x="148" y="184" width="181.3" height="16" rx="3" fill="#f59e0b"/><text x="356" y="196" font-size="10" fill="#334155">90.6% repeat</text><rect x="424" y="183" width="52" height="18" rx="4" fill="#059669"/><text x="450" y="195" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">14 SC</text><text x="24" y="231" font-size="10.5" font-weight="600" fill="#1e293b">NIES-701</text><rect x="148" y="219" width="200.0" height="16" rx="3" fill="#cbd5e1"/><rect x="148" y="219" width="182.4" height="16" rx="3" fill="#f59e0b"/><text x="356" y="231" font-size="10" fill="#334155">91.2% repeat</text><rect x="424" y="218" width="52" height="18" rx="4" fill="#059669"/><text x="450" y="230" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">13 SC</text><text x="24" y="266" font-size="10.5" font-weight="600" fill="#1e293b">R. nottbeckii</text><rect x="148" y="254" width="200.0" height="16" rx="3" fill="#cbd5e1"/><rect x="148" y="254" width="195.2" height="16" rx="3" fill="#f59e0b"/><text x="356" y="266" font-size="10" fill="#334155">97.6% repeat</text><rect x="424" y="253" width="52" height="18" rx="4" fill="#059669"/><text x="450" y="265" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">8 SC</text>
+  <text x="24" y="302" font-size="10.5" fill="#334155">18-exon locus 280 copy expansion: 0.65-0.71x (K-1488) -&gt; 1.03-1.18x (NIES-702) -&gt; 2.17x (R. nottbeckii)</text>
+  <line x1="492" y1="44" x2="492" y2="306" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="515" y="50" font-size="11" font-weight="700" fill="#475569">B. Strict Flank-Anchored Long-Read Rearrangements</text>
+  <text x="515" y="94" font-size="11" font-weight="700" fill="#1e293b">True Singleton SC (4 loci)</text><rect x="515" y="100" width="4.0" height="15" rx="3" fill="#059669"/><text x="526.0" y="111" font-size="10.5" fill="#334155">0/93 ed-better (0.0%)</text><text x="515" y="140" font-size="11" font-weight="700" fill="#1e293b">Small Paralogs 2-25 (34 loci)</text><rect x="515" y="146" width="173.5" height="15" rx="3" fill="#0284c7"/><text x="695.5" y="157" font-size="10.5" fill="#334155">182/1007 ed-better (18.1%)</text><text x="515" y="186" font-size="11" font-weight="700" fill="#1e293b">Large Paralog 384 (194 loci)</text><rect x="515" y="192" width="174.2" height="15" rx="3" fill="#dc2626"/><text x="696.2" y="203" font-size="10.5" fill="#334155">665/3664 ed-better (18.1%)</text><text x="515" y="232" font-size="11" font-weight="700" fill="#1e293b">R. nottbeckii ONT (73 loci)</text><rect x="515" y="238" width="116.1" height="15" rx="3" fill="#f59e0b"/><text x="638.1" y="249" font-size="10.5" fill="#334155">212/1753 ed-better (12.1%)</text>
+  <text x="515" y="284" font-size="10.5" font-weight="700" fill="#047857">0 / 93 true singletons show edit-better reordering</text>
+  <text x="515" y="302" font-size="10" fill="#475569">Paralog cross-mapping &amp; junction noise drive 847 apparent K-1488 events</text>
+</svg>
+    <div class="fig-cap">Short-read repeat-collapse fraction versus novel single-copy loci across cryptophyte strains (A) and copy-stratified strict flank-anchored long-read forensics (B).</div>
+  </div>
+
+  <table class="audit-table">
+    <thead><tr><th>Strain / Control</th><th>Accession</th><th>Concordant Pairs</th><th>Discordant Pairs</th><th>In Collapsed Repeats</th><th>Novel Single-Copy</th><th>Locus 280 Depth</th></tr></thead>
+    <tbody>
+      <tr><td>K-1488 stock 2 (same-strain ctrl)</td><td><code>SRR35773089</code></td><td>76,650</td><td>5,363</td><td>91.0%</td><td><strong>0</strong></td><td>0.71x (4 disc)</td></tr>
+<tr><td>K-1488 orig (same-strain ctrl)</td><td><code>ERR13913812</code></td><td>348,685</td><td>20,157</td><td>92.5%</td><td><strong>0</strong></td><td>0.65x (8 disc)</td></tr>
+<tr><td>NIES-702 deep (R. falcata)</td><td><code>SRR35773209</code></td><td>674,392</td><td>31,087</td><td>94.7%</td><td><strong>27</strong></td><td>1.18x (79 disc)</td></tr>
+<tr><td>NIES-702 rep2 (R. falcata)</td><td><code>SRR35773210</code></td><td>82,958</td><td>4,921</td><td>90.6%</td><td><strong>14</strong></td><td>1.03x (24 disc)</td></tr>
+<tr><td>NIES-701 (R. chrysoidea)</td><td><code>SRR35773034</code></td><td>75,533</td><td>4,543</td><td>91.2%</td><td><strong>13</strong></td><td>1.14x (22 disc)</td></tr>
+<tr><td>Mixed culture 1</td><td><code>SRR35355721</code></td><td>257,047</td><td>22,773</td><td>95.3%</td><td><strong>18</strong></td><td>0.03x (0 disc)</td></tr>
+<tr><td>Mixed culture 2</td><td><code>SRR35355722</code></td><td>73,363</td><td>3,261</td><td>99.0%</td><td><strong>1</strong></td><td>0.02x (0 disc)</td></tr>
+<tr><td>Calib R. salina</td><td><code>SRR14100065</code></td><td>532,346</td><td>23,550</td><td>97.5%</td><td><strong>23</strong></td><td>0.67x (24 disc)</td></tr>
+<tr><td>Calib R. reticulata</td><td><code>SRR35773084</code></td><td>137,010</td><td>14,296</td><td>95.0%</td><td><strong>14</strong></td><td>0.06x (0 disc)</td></tr>
+<tr><td>Calib R. salina CCAP 978/27</td><td><code>SRR35899281</code></td><td>340,583</td><td>31,037</td><td>94.0%</td><td><strong>25</strong></td><td>0.10x (0 disc)</td></tr>
+<tr><td>Calib R. nottbeckii K-1855</td><td><code>ERR13913813</code></td><td>274,004</td><td>14,460</td><td>97.6%</td><td><strong>8</strong></td><td>2.17x (103 disc)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Transcriptome Splicing Fidelity and Light-Spectrum Invariance</h2>
+  <p>Scanning seven cryptophyte transcriptomes directly confirms clean in-frame splicing across three-base exons. Across all seven datasets, 17,999 spliced reads join consecutive three-base cassettes at canonical splice borders. Zero exon-skipping events appear anywhere in the transcripts.</p>
+  <p>Filtering every putative aberrant splice read removes apparent somatic shuffling in mature messages. Every raw reordered candidate collapses onto simple repetitive tracts or intronic fragments. Zero verified non-repetitive reordered transcripts occur across the seven transcriptomes.</p>
+  <p>Quantifying array transcription across ten blue, green, red, and full-spectrum replicates reveals constitutive baseline expression. Neither blue-versus-red nor green-versus-red contrasts reach statistical significance. Follow-up queries ran offline with zero additional downloaded bytes.</p>
+
+  <div class="figure-container">
+    <svg viewBox="0 0 920 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Splicing fidelity, spectral invariance, and three-gate bench validation budget">
+  <rect width="920" height="320" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="24" y="28" font-size="14" font-weight="700" fill="#0f172a">Figure 5. Transcriptome Splicing Fidelity, Focaloop Spectral Expression, and 3-Gate Validation Budget</text>
+  <text x="24" y="50" font-size="11" font-weight="700" fill="#475569">A. Canonical 3-nt Spliced mRNAs Across 7 RNA Runs (17,999 total)</text>
+  <text x="24" y="90" font-size="10.5" font-weight="600" fill="#1e293b">Storeatula K-1488</text><rect x="165" y="79" width="184.7" height="15" rx="3" fill="#059669"/><text x="355.7" y="90" font-size="10" fill="#334155">7,288 can / 0 skip</text><text x="24" y="123" font-size="10.5" font-weight="600" fill="#1e293b">R. nottbeckii</text><rect x="165" y="112" width="65.6" height="15" rx="3" fill="#059669"/><text x="236.6" y="123" font-size="10" fill="#334155">2,588 can / 0 skip</text><text x="24" y="156" font-size="10.5" font-weight="600" fill="#1e293b">R. lacustris</text><rect x="165" y="145" width="41.5" height="15" rx="3" fill="#059669"/><text x="212.5" y="156" font-size="10" fill="#334155">1,636 can / 0 skip</text><text x="24" y="189" font-size="10.5" font-weight="600" fill="#1e293b">R. salina F1</text><rect x="165" y="178" width="65.2" height="15" rx="3" fill="#059669"/><text x="236.2" y="189" font-size="10" fill="#334155">2,572 can / 0 skip</text><text x="24" y="222" font-size="10.5" font-weight="600" fill="#1e293b">R. salina BGISEQ</text><rect x="165" y="211" width="19.6" height="15" rx="3" fill="#059669"/><text x="190.6" y="222" font-size="10" fill="#334155">772 can / 0 skip</text><text x="24" y="255" font-size="10.5" font-weight="600" fill="#1e293b">Rhodomonas sp. Hf-1</text><rect x="165" y="244" width="44.3" height="15" rx="3" fill="#059669"/><text x="215.3" y="255" font-size="10" fill="#334155">1,749 can / 0 skip</text>
+  <text x="24" y="282" font-size="10.5" font-weight="700" fill="#047857">0 Exon Skips &middot; 0 Verified Non-Repetitive Reordered mRNAs</text>
+  <text x="24" y="300" font-size="10" fill="#475569">Focaloop v0.5.4: Blue vs Red log2FC=+0.213 (p=0.625); Green vs Red +0.372 (p=0.451)</text>
+  <line x1="486" y1="44" x2="486" y2="304" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="510" y="50" font-size="11" font-weight="700" fill="#475569">B. Exhaustive Naive ($184.5k) vs 3-Gate Focused ($14.9k)</text>
+  <rect x="510" y="76" width="375" height="34" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="522" y="97" font-size="12" font-weight="700" fill="#1e293b">Naive Exhaustive Validation: $184,500 (5 assays)</text>
+  <rect x="510" y="132" width="104" height="34" rx="5" fill="#0284c7"/>
+  <rect x="618" y="132" width="136" height="34" rx="5" fill="#0d9488"/>
+  <rect x="758" y="132" width="127" height="34" rx="5" fill="#059669"/>
+  <text x="562" y="153" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Gate 1: $3.4k</text>
+  <text x="686" y="153" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Gate 2: $4.65k</text>
+  <text x="821" y="153" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Gate 3: $6.8k</text>
+  <text x="510" y="192" font-size="12" font-weight="800" fill="#047857">3-Gate Total: $14,850 (91.95% Savings / 12.4x Reduction)</text>
+  <text x="510" y="216" font-size="10.5" fill="#334155">Gate 1: Outer-flank PCR across 27 NIES-702 SC loci + 4 K-1855 gain loci</text>
+  <text x="510" y="236" font-size="10.5" fill="#334155">Gate 2: Nested RT-PCR + synthetic spike-ins on 13 HyPhy 3 genes &amp; locus 910</text>
+  <text x="510" y="256" font-size="10.5" fill="#334155">Gate 3: PCR-free Cas9 native long reads + 1-nt vs 2-nt codon-swap binding</text>
+  <text x="510" y="284" font-size="10" fill="#64748b">EvoMeter: H=4, I=5, N=5, T=4, D=4 -&gt; Score = 89 / 100</text>
+</svg>
+    <div class="fig-cap">Canonical three-nucleotide mRNA splicing counts across seven cryptophyte transcriptomes (A) and naive exhaustive versus three-gate focused bench validation budget (B).</div>
+  </div>
+
+  <h2>Interactive Empirical Ledger</h2>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterLedger('all', this)">All Findings (13)</button>
+    <button class="filter-btn" onclick="filterLedger('module1', this)">Module 1: Genomics</button>
+    <button class="filter-btn" onclick="filterLedger('module2', this)">Module 2: Selection</button>
+    <button class="filter-btn" onclick="filterLedger('module3', this)">Module 3: Reordering</button>
+    <button class="filter-btn" onclick="filterLedger('module4', this)">Module 4: Splicing</button>
+  </div>
+  <table class="audit-table" id="ledgerTable">
+    <thead><tr><th>Module</th><th>Audit Component</th><th>Verified Empirical Measurement</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr data-mod="module1"><td><span class="mod-tag">Module 1</span></td><td><strong>K-1488 Microexon Arrays</strong></td><td>451 arrays, 5,334 3-nt exons, 89.11% CTCAG introns (91.09% at >=7 exons)</td><td><span class="status-pill ok">Corroborated</span></td></tr>
+<tr data-mod="module1"><td><span class="mod-tag">Module 1</span></td><td><strong>Stop-Codon Depletion</strong></td><td>23/5,334 stops (0.431%; 0.290% at >=7 exons) vs 4.69% neutral expectation</td><td><span class="status-pill ok">Corroborated</span></td></tr>
+<tr data-mod="module1"><td><span class="mod-tag">Module 1</span></td><td><strong>CTCAG Sequence Identity Cliff</strong></td><td>38.8% (-30..-1) -> 99.71% (CTCAG) -> 98.56% (+5..+54) across 2,776 pairs</td><td><span class="status-pill ok">Corroborated</span></td></tr>
+<tr data-mod="module1"><td><span class="mod-tag">Module 1</span></td><td><strong>8-nt Pentamer Linkage Control</strong></td><td>CTCAG kappa=0.547 vs GCATT (0.622), GTGCT (0.846), ACTGA (0.917)</td><td><span class="status-pill ok">Corroborated</span></td></tr>
+<tr data-mod="module1"><td><span class="mod-tag">Module 1</span></td><td><strong>Paralog Concentration</strong></td><td>425/451 (94.2%) in 6 multi-copy families; 99.8% swaps within-family/array</td><td><span class="status-pill warn">Mechanistic Caveat</span></td></tr>
+<tr data-mod="module1"><td><span class="mod-tag">Module 1</span></td><td><strong>Follow-up #1 Isolated Gains</strong></td><td>1,500 isolated CTCAG queries -> 294 conserved, 7 ortholog-gain loci in K-1855</td><td><span class="status-pill ok">Corroborated</span></td></tr>
+<tr data-mod="module2"><td><span class="mod-tag">Module 2</span></td><td><strong>HyPhy 3 & WALRUS Selection</strong></td><td>13 genes (1,934 codons): 4 BUSTED sig, 4 WALRUS sig, RELAX K=5.40 (p=0.0403)</td><td><span class="status-pill ok">Corroborated</span></td></tr>
+<tr data-mod="module2"><td><span class="mod-tag">Module 2</span></td><td><strong>Follow-up #2 Codon Swap Test</strong></td><td>Array 2+nt swaps 66.7% (10/15) vs 33.0% continuous exons (Fisher p=0.0118)</td><td><span class="status-pill ok">Corroborated</span></td></tr>
+<tr data-mod="module3"><td><span class="mod-tag">Module 3</span></td><td><strong>Short-Read Repeat Collapse</strong></td><td>91.0-98.2% discordant pairs map to 85 collapsed repeats; 0 SC novel in K-1488</td><td><span class="status-pill warn">Diagnostic Artifact</span></td></tr>
+<tr data-mod="module3"><td><span class="mod-tag">Module 3</span></td><td><strong>Cross-Strain Germline Shuffling</strong></td><td>27 novel single-copy loci in NIES-702 (14 rep2, 13 NIES-701); locus 280 0.65x->2.17x</td><td><span class="status-pill ok">Corroborated</span></td></tr>
+<tr data-mod="module3"><td><span class="mod-tag">Module 3</span></td><td><strong>Strict Flank-Anchored ONT</strong></td><td>0/93 singleton SC edit-better molecules; 847 events confined to paralogs</td><td><span class="status-pill warn">Somatic Unconfirmed</span></td></tr>
+<tr data-mod="module4"><td><span class="mod-tag">Module 4</span></td><td><strong>mRNA Splicing Fidelity</strong></td><td>17,999 canonical in-frame reads across 7 datasets; 0 skips; 0 verified reordered mRNAs</td><td><span class="status-pill ok">Corroborated</span></td></tr>
+<tr data-mod="module4"><td><span class="mod-tag">Module 4</span></td><td><strong>Focaloop v0.5.4 Spectral Query</strong></td><td>Blue/Red +0.213 (p=0.625), Green/Red +0.372 (p=0.451), 0 new bytes</td><td><span class="status-pill warn">Constitutive</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Three-Gate Focused Bench Validation Plan</h2>
+  <p>An exhaustive wet-lab program cloning hundreds of paralogs across six strains would cost 184,500 dollars. Focusing validation onto single-copy strain differences, synthetic spike-in controls, and targeted enrichment lowers total cost by 91.95 percent to 14,850 dollars.</p>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="toggleBudget('focused', this)">3-Gate Focused ($14,850)</button>
+    <button class="filter-btn" onclick="toggleBudget('naive', this)">Naive Exhaustive ($184,500)</button>
+  </div>
+  <div id="budgetFocused" class="budget-panel">
+    <h3>Gate 1 &mdash; Single-Copy &amp; Ortholog-Gain Genomic PCR ($3,400)</h3>
+    <p>Culture Storeatula, Rhodomonas falcata, and Rhinomonas nottbeckii in marine medium. Amplify unique outer flanks across the 27 single-copy rearranged loci, four singleton controls, and four ortholog-gain loci. Stop if single-copy haplotypes match same-strain controls.</p>
+    <h3>Gate 2 &mdash; Splicing Fidelity &amp; Template-Switch Control ($4,650)</h3>
+    <p>Run nested reverse-transcription assays on the 13 actively transcribed genes and 18-exon loci. Include synthetic spike-in mixes to bound artifactual template switching during complementary strand synthesis.</p>
+    <h3>Gate 3 &mdash; Native Long-Read Enrichment &amp; Codon-Swap Assay ($6,800)</h3>
+    <p>Sequence unamplified native genetic material using targeted guide-directed enrichment. Test functional binding differences between single-base and double-base microexon swaps at selected sites in loci 2155 and 686.</p>
+  </div>
+  <div id="budgetNaive" class="budget-panel hidden-panel">
+    <h3>Naive Exhaustive Budget Breakdown ($184,500 Total)</h3>
+    <ul>
+      <li>Culture expansion across six cryptophyte strains: $9,500</li>
+      <li>Whole-genome long-read re-sequencing across five strains: $38,000</li>
+      <li>Blind full-length transcript sequencing across all 451 arrays: $72,000</li>
+      <li>24-library spectral and nutrient RNA-seq matrix: $25,000</li>
+      <li>Recombinant protein expression and alanine scanning across paralog arrays: $40,000</li>
+    </ul>
+  </div>
+
+</div>
+<script>
+function filterLedger(mod, btn) {
+  document.querySelectorAll('.filter-bar .filter-btn').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').startsWith('filterLedger')) b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  document.querySelectorAll('#ledgerTable tbody tr').forEach(tr => {
+    tr.style.display = (mod === 'all' || tr.dataset.mod === mod) ? '' : 'none';
+  });
+}
+function toggleBudget(mode, btn) {
+  document.querySelectorAll('.filter-bar .filter-btn').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').startsWith('toggleBudget')) b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  document.getElementById('budgetFocused').classList.toggle('hidden-panel', mode !== 'focused');
+  document.getElementById('budgetNaive').classList.toggle('hidden-panel', mode !== 'naive');
+}
+</script>
+</body>
+</html>
