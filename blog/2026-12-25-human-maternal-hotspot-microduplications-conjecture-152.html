@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Are Human Hotspot Microduplications Really Maternal? Testing Conjecture #152 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Human Maternal Hotspot Microduplications (#152)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-25-human-maternal-hotspot-microduplications-conjecture-152.html">
+    <meta name="twitter:description" content="Across gnomAD v4.1.1, HPRC long-read assemblies, 9,651 Icelandic children, 919 Korean trios, 25 human RNA-seq runs, and 13 primate orthologs, hotspot fragility holds up while maternal bias spans multiple indel classes and oocyte expression survives gene-length controls.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_152_card.png">
+
+    <meta property="og:title" content="Are Human Hotspot Microduplications Really Maternal? (#152)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-25-human-maternal-hotspot-microduplications-conjecture-152.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_152_card.png">
+    <meta property="og:description" content="Primary evaluation of Claude Conjecture #152 using gnomAD v4.1.1, HPRC HiFi assemblies, Icelandic and Korean families, SQUINT, HyPhy 3, and Focaloop v0.5.7.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+        .container-narrow { max-width: 820px; width: 100%; margin: 0 auto; padding: 0 24px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .header-links-right { display: flex; align-items: center; flex-wrap: wrap; gap: 0.9rem 1.35rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; overflow-wrap: anywhere; }
+        .table-wrap { max-width: 100%; overflow-x: auto; margin: 1.25rem 0 1.75rem; display: block; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.15rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+                <div class="header-links-right">
+                    <a href="https://conjectures.claude.com/genome-gazing/152" target="_blank" rel="noopener" class="back-link">Original Conjecture #152 &#8599;</a>
+                    <a href="../index.html" class="back-link">Sergei L. Kosakovsky Pond</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 25, 2026 &middot; Claude Conjecture #152 (Problem #83) &middot; Human Germline Mutagenesis &middot; 4 min read</div>
+        <h1 class="post-title">Do Human Genomic Hotspots Flip the Paternal Rule for 3&ndash;4-bp Microduplications?</h1>
+        <p class="lead">
+            Most new mutations in human children trace back to fathers. Male germline stem cells divide throughout adulthood, creating roughly four paternal mutations for every maternal one. <a href="https://conjectures.claude.com/genome-gazing/152" target="_blank" rel="noopener">Claude Conjecture #152</a> proposes a sharp exception inside compact hotspots where rare 3&ndash;4-bp duplications cluster and arise mostly in mothers. Rebuilding those hotspots across population genomes, long-read assemblies, Icelandic and Korean families, primate genomes, and twenty-five human RNA libraries confirms real fragility. Yet the maternal shift sweeps across multiple indel classes too.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Report Card Hub</a>
+            <a href="https://conjectures.claude.com/genome-gazing/152" target="_blank" rel="noopener" class="link-pill">Original Conjecture #152</a>
+            <a href="2026-12-21-primate-line1-egg-pirna-inserts-conjecture-300.html" class="link-pill">#300 Primate Egg Inserts</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Scope note:</strong> All findings below come from primary reanalysis of public human population variants, long-read assemblies, family trio datasets, primate alignments, and streamed RNA-seq archives; no new wet-lab experiments were performed here.</li>
+                <li><strong>Hotspot fragility is genuine and repeat-depleted:</strong> Reconstructed hotspots cover 6.775 Mb (2,843 autosomal loci) yet carry fewer repeats (35.8% vs 50.5% in flanks) and fewer multi-mapping 31-mers (9.8% vs 15.2%); full repeat masking raises held-out enrichment from 27.4&times; to 31.5&times;, and long-read HiFi singletons replicate it at 21.0&times;&ndash;22.8&times;.</li>
+                <li><strong>Icelandic hotspots flip 97.6% maternal, but not exclusively for duplications:</strong> Traced 3&ndash;4-bp duplications inside hotspots are 40 maternal versus 1 paternal (P = 5.23&times;10<sup>&minus;18</sup>), yet non-duplication 3&ndash;4-bp insertions (100% maternal), 3&ndash;4-bp deletions (67.5%), 1&ndash;2-bp insertions (50.0%), and point mutations (26.1%) also shift maternal alongside maternal non-crossover tracts (P = 1.15&times;10<sup>&minus;8</sup>).</li>
+                <li><strong>Oocyte transcription survives the gene-length confound:</strong> Streaming 9.85 gigabytes of human RNA-seq unitigs via Focaloop confirms high oocyte levels of meiotic cohesin <code>STAG3</code>, release factor <code>WAPL</code>, and break-repair enzymes <code>TOP2B</code> and <code>TDP2</code>, while multivariate regression across 1,916 genes proves oocyte expression (odds ratio 2.14, P = 1.66&times;10<sup>&minus;13</sup>) predicts 3&prime;-end hotspots independently of gene length (odds ratio 2.51) and testis expression (odds ratio 0.74).</li>
+                <li><strong>Pre-lab computational triage saves ~89%:</strong> Replacing blind whole-genome trio and chromatin screens ($240k&ndash;$480k) with targeted long-read phasing and low-input oocyte cut-and-tag profiling at top convergent hotspots narrows validation to $28k&ndash;$46k.</li>
+            </ul>
+        </div>
+
+        <div class="evometer-strip">
+            <div class="evometer-head">
+                <div>
+                    <strong style="font-size:1rem;">EvoMeter Evaluation &middot; Corroborated Core, Broadened Mechanism</strong>
+                    <div style="font-size:0.78rem; color:#475569;">Weighted Rubric: 8H + 5min(I, H+1) + 4N + 2T + D &middot; Legacy Tools Used: 0</div>
+                </div>
+                <div class="evometer-score">85 / 100</div>
+            </div>
+            <div class="evometer-axes">
+                <div class="evo-axis"><strong>H = 4 / 5</strong><br>Truth &amp; Support</div>
+                <div class="evo-axis"><strong>I = 4 / 5</strong><br>Biological Impact</div>
+                <div class="evo-axis"><strong>N = 5 / 5</strong><br>Novelty</div>
+                <div class="evo-axis"><strong>T = 4 / 5</strong><br>Lab Tractability</div>
+                <div class="evo-axis"><strong>D = 5 / 5</strong><br>Data Depth</div>
+            </div>
+        </div>
+
+        <h2>1. The Puzzle: Real Fragile Sites or Short-Read Repeat Artifacts?</h2>
+        <p>
+            Short insertions and deletions are notorious troublemakers in genome sequencing. Whenever short reads cross tandem repeats or duplicated blocks, alignment ambiguity can fabricate identical 3&ndash;4-bp insertions across unrelated donors. Two-thirds of human bases sit inside repetitive sequence or mobile elements.
+        </p>
+        <p>
+            Any claim of microduplication hotspots must therefore survive harsh sequence-context controls. Do these clusters vanish when repeats, segmental duplications, and non-unique 31-mers are stripped away? And why did long-read assemblies look weaker while the X chromosome stayed silent?
+        </p>
+        <p>
+            Streaming the gnomAD population catalog recovers 716,966 rare autosomal 3&ndash;4-bp duplications (allele count 1 to 5) copying adjacent unrepeated sequence. Holding out 108,246 East and South Asian variants leaves 608,720 mapping sites. Those sites define 2,843 autosomal hotspots spanning 6.775 megabases (median 1,900 bases), whereas twenty local motif-matched shuffles yield at most five hotspots by chance.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c152_fig1.png" alt="Repeat composition, sequence-mask sensitivity across gnomAD, HPRC long-read HiFi singletons, and Icelandic de novo calls, plus chrX maternal X-to-autosome signal">
+            <figcaption class="figure-caption"><strong>Figure 1 | Hotspots are repeat-depleted and replicate across long-read assemblies and the X chromosome.</strong> (A) RepeatMasker, LINE/LTR, Alu/SINE, non-unique k=31, tandem repeat (TRF), and segmental duplication shares across 2,843 autosomal hotspots (6.775 Mb), 20&ndash;100 kb flanks (302.2 Mb), and remaining callable sequence (2.45 Gb). (B) Context-adjusted hotspot-over-flank rate ratios (95% Poisson CI) for held-out gnomAD duplications, HPRC HiFi singletons, Icelandic novel de novo duplications, and matching SNV controls before and after masking repeats and multi-mapping k=31 bases. (C) X-to-autosome relative rates for masked and unmasked SNVs versus held-out duplications inside hotspots compared against 20&ndash;100 kb flanks.</figcaption>
+        </figure>
+
+        <p>
+            The repeat-masking control reverses expectations completely. Hotspots carry fewer RepeatMasker bases (35.8% vs 50.5% in flanks) and fewer non-unique 31-mers (9.8% vs 15.2%). Stripping every repeat class raises held-out enrichment from 27.4-fold to 31.5-fold while point mutations stay flat at 1.04-fold.
+        </p>
+        <p>
+            Long-read assemblies rule out short-read calling artifacts. Rare singletons observed once across 89 pangenome haplotype assemblies show 21.0-fold enrichment raw and 22.8-fold after full repeat masking (Figure 1). Singletons absent from gnomAD still retain a 13.2-fold excess against 1.11-fold for long-read point mutations.
+        </p>
+        <p>
+            X-chromosome silence also turns out to be an illusion. Because the X chromosome spends two-thirds of generations in females with three-quarters of autosomal population size, maternal mutation lifts its expected X-to-autosome ratio to 1.00 versus 0.64 for paternal point mutations. Inside 163 reconstructed X-chromosome hotspots, masked held-out duplications jump from 0.57 in flanks to 0.93 inside hotspots. Point mutations stay flat at 0.64.
+        </p>
+
+        <h2>2. Icelandic Families: Maternal Flip, Broader Indel Bias, Zero Age Drift</h2>
+        <p>
+            Reanalyzing 677,239 autosomal calls across 9,651 Icelandic children recovers the exact 818 clean 3&ndash;4-bp duplication sites. Excluding gnomAD-listed variants leaves 37 novel hotspot duplications against 88 in flanks. That equals an 18.9-fold excess (95% confidence interval 12.9&ndash;27.8), rising to 19.5-fold after repeat masking.
+        </p>
+        <p>
+            Phased hotspot calls flip dramatically toward mothers. Outside hotspots, 251 of 361 traced duplications come from fathers (69.5%), matching standard germline biology. Inside hotspots, 40 of 41 traced duplications come from mothers against one paternal call (97.6% maternal, Fisher P = 5.23&times;10<sup>&minus;18</sup>; Figure 2). Children with over 80% of mutations phased keep that ratio at 17 maternal versus 1 paternal.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c152_fig2.png" alt="Maternal share across six Icelandic de novo mutation classes inside versus outside hotspots, novel hotspot rate ratios, and maternal age distributions">
+            <figcaption class="figure-caption"><strong>Figure 2 | Icelandic hotspots reverse parent-of-origin across multiple indel classes without maternal-age drift.</strong> (A) Maternal share of traced Icelandic de novo calls inside the 2,843 hotspots versus outside hotspots across six variant classes, annotated with Fisher exact P-values. (B) Novel (gnomAD-absent) hotspot-to-flank rate ratios across all six mutation classes. (C) Maternal age at birth across 5,380 cohort background mothers compared against mothers of probands carrying novel hotspot 3&ndash;4-bp duplications (P = 0.71), all hotspot duplications (P = 0.17), and hotspot 3&ndash;4-bp deletions (P = 0.014; two-sided Mann-Whitney U).</figcaption>
+        </figure>
+
+        <p>
+            Yet the maternal shift is not exclusive to duplications. Inside those exact 2,843 hotspots, non-duplication 3&ndash;4-bp insertions trace 7-for-7 to mothers (100% vs 22.1% outside, P = 2.91&times;10<sup>&minus;5</sup>). Deletions of 3&ndash;4 bp reach 67.5% maternal (P = 2.94&times;10<sup>&minus;5</sup>), and 1&ndash;2-bp insertions hit 50.0% maternal (P = 4.20&times;10<sup>&minus;4</sup>). Even point mutations shift slightly maternal (26.1% vs 20.9%, P = 1.93&times;10<sup>&minus;4</sup>). Maternal non-crossover recombination tracts also overlap hotspots twice as often as paternal tracts (1.21% vs 0.57%, P = 1.15&times;10<sup>&minus;8</sup>).
+        </p>
+        <p>
+            Maternal age reveals a second surprise. Mothers carrying novel gnomAD-absent hotspot duplications average 27.86 years at birth versus 27.57 cohort-wide (P = 0.71; Figure 2). That null result shows zero accumulation across decades of oocyte arrest. By contrast, hotspot 3&ndash;4-bp deletions do shift toward older mothers (29.74 years, P = 0.014).
+        </p>
+
+        <h2>3. Resolving Gene Length From Oocyte Transcription</h2>
+        <p>
+            Conjecture #152 connects hotspots to convergent gene pairs whose 3&prime; ends face each other. However, the original analysis flagged a major worry: gene length predicted hotspot overlap almost as well as oocyte expression. Multivariate modeling across all 19,130 autosomal protein-coding genes breaks that tie cleanly.
+        </p>
+        <p>
+            Gene length strongly predicts 3&prime;-end hotspots (odds ratio 2.00 per standard deviation, P = 2.89&times;10<sup>&minus;83</sup>). Yet convergent 3&prime; orientation remains independently predictive (odds ratio 5.91, P = 6.45&times;10<sup>&minus;145</sup>), alongside maternal non-crossover rate (odds ratio 1.24, P = 2.60&times;10<sup>&minus;9</sup>; Figure 3). Tight convergent spacing boosts hotspot overlap four- to ten-fold inside every length quartile.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c152_fig3.png" alt="Multivariate logistic regression odds ratios across 19,130 autosomal protein-coding genes and hotspot overlap across gene-length quartiles for tight versus distant convergent pairs">
+            <figcaption class="figure-caption"><strong>Figure 3 | Convergent 3&prime; architecture and maternal non-crossover recombination predict hotspots independently of gene length.</strong> (A) Standardized multivariate logistic regression odds ratios (95% CI) predicting 3&prime;-end hotspot overlap across 19,130 autosomal protein-coding genes. (B) Hotspot overlap at the 3&prime; midpoint across 4,633 convergent gene pairs stratified by mean gene-length quartile, comparing tight convergent pairs (&minus;2 to +20 kb separation) against distant pairs (&gt;20 kb) and a +1 Mb shifted map control.</figcaption>
+        </figure>
+
+        <p>
+            Direct transcriptome quantification settles the oocyte link. Streaming 25 human expression runs (11 oocytes, 3 zygotes, 5 adult testes, and 6 fibroblasts; 9.85 gigabytes total) into an offline Focaloop archive quantifies 1,934 panel genes in one pass. Zero-new-byte queries confirm oocyte enrichment for meiotic cohesin <em>STAG3</em> (+3.69 log2 fold change vs testis, q = 5.71&times;10<sup>&minus;14</sup>), cohesin release factor (+2.47), topoisomerase 2 beta <em>TOP2B</em> (+2.31), and break-repair nuclease <em>TDP2</em> (+2.10; Figure 5).
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c152_fig5.png" alt="Focaloop oocyte-versus-testis expression fold changes for cohesin and repair factors, length-stratified convergent pair hotspot rates, and full multivariate logistic regression including oocyte and testis TPM">
+            <figcaption class="figure-caption"><strong>Figure 5 | Focaloop offline expression contrasts rescue the oocyte transcription signal within every gene-length tier.</strong> (A) Oocyte-versus-testis log2 fold changes from zero-new-byte offline Focaloop queries across cohesin subunits, topoisomerases, repair factors, and lineage controls (** q &lt; 0.01, *** q &lt; 0.001). (B) Convergent-pair hotspot overlap when both genes fall in the top versus bottom third of oocyte transcript abundance, stratified by gene-length terciles (n = 801 pairs). (C) Full multivariate logistic regression odds ratios across 1,916 autosomal panel genes incorporating oocyte, testis, and fibroblast transcript abundance alongside gene length and maternal non-crossover rate.</figcaption>
+        </figure>
+
+        <p>
+            Oocyte transcription survives full length adjustment. Across 1,916 panel genes, oocyte abundance independently predicts 3&prime;-end hotspots (odds ratio 2.14, P = 1.66&times;10<sup>&minus;13</sup>) alongside gene length (odds ratio 2.51, P = 6.87&times;10<sup>&minus;21</sup>) and convergent orientation (P = 1.01&times;10<sup>&minus;15</sup>). Testis expression runs in the opposite direction (odds ratio 0.74, P = 4.99&times;10<sup>&minus;3</sup>). Inside every length tercile of convergent pairs, high-oocyte pairs outpace low-oocyte pairs several-fold (Figure 5).
+        </p>
+
+        <h2>4. Korean Trios, Primate Fragility, and Repair-Protein Stasis</h2>
+        <p>
+            Checking 62,303 calls from 919 Korean children explains why that cohort looked uncertain. Zero indels in the Korean supplement passed the high-confidence tier, forcing all 5,379 indels into medium confidence. Yet all 9 Korean hotspot duplications (out of 81 total) pass 100% 31-mer uniqueness and avoid tandem repeats. They carry clean diploid allelic balance (0.41&ndash;0.56 at 25&ndash;53&times; depth), and 6 are absent from gnomAD (Figure 4).
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c152_fig4.png" alt="Korean trio allelic balance and de novo probability, five-primate SQUINT 3-4bp indel divergence at top human hotspots, and HyPhy 3 selection profiles across five repair genes">
+            <figcaption class="figure-caption"><strong>Figure 4 | Korean hotspot calls show clean read balance while primate alignments reveal conserved break-repair proteins and recurrent hotspot indels.</strong> (A) De novo probability versus allelic balance across Korean HIGH SNVs, MEDIUM indels, and the 9 hotspot 3&ndash;4-bp duplications. (B) Paired SQUINT five-primate 3&ndash;4-bp indel divergence rates across 12 top human hotspots versus matched +50 kb flanks (two-sided Mann-Whitney P = 0.0073). (C) HyPhy 3 FEL site classifications and WALRUS gene-wide selection P-values across 12&ndash;13 primate orthologs of topoisomerase II, cohesin, and TDP2 factors.</figcaption>
+        </figure>
+
+        <p>
+            Primate comparisons separate fragile locus structure from enzyme evolution. Aligning 12 top human hotspots against matched +50 kb flanks across five primates reveals a 3.6-fold higher median 3&ndash;4-bp gap rate at hotspots (9.4 vs 2.6 events/kb, P = 0.0073; Figure 4). Meanwhile, primate orthologs of all five cohesin and break-repair genes show strict purifying stasis with zero gene-wide diversifying selection (WALRUS P = 0.415&ndash;1.000).
+        </p>
+
+        <h2>5. Pre-Lab Comparative Triage &amp; Decisive Bench Experiments</h2>
+        <p>
+            Blind short-read trio re-sequencing and unstratified chromatin screens ($240k&ndash;$480k) waste effort on artifacts already ruled out by public data. Computational triage narrows physical validation to three targeted assays totaling $28k&ndash;$46k (~89% savings):
+        </p>
+        <ul>
+            <li><strong>Targeted long-read duplex phasing ($12k&ndash;$18k):</strong> Sequence the top 50 convergent 3&prime; autosomal and X-chromosome hotspots across 25 three-generation families using PacBio HiFi duplex reads to verify maternal phasing among untraced short-read calls and test co-occurrence with maternal non-crossover tracts.</li>
+            <li><strong>Low-input oocyte cohesin and topoisomerase profiling ($10k&ndash;$16k):</strong> Map <code>TOP2B</code>, <code>STAG3</code>/<code>RAD21</code>, and <code>TDP2</code> occupancy in germinal-vesicle oocytes across 30 high-oocyte convergent 3&prime; hotspots matched against length-paired controls.</li>
+            <li><strong>Mechanistic break-trap perturbation ($6k&ndash;$12k):</strong> Pulse low-dose etoposide or deplete <code>TDP2</code> in oocyte-like or early-cleavage models while sequencing top hotspot amplicons to measure the ratio of 3&ndash;4-bp duplications to 3&ndash;4-bp deletions and larger rearrangements.</li>
+        </ul>
+
+        <div class="callout-amber">
+            <div class="callout-title">What Remains Open</div>
+            <p style="margin-bottom: 0;">
+                Comparative genomics and bulk oocyte transcriptomics cannot resolve the physical lesion directly. Trapped topoisomerase breaks inside stalled cohesin rings, error-prone maternal non-crossover repair, or early pronuclear remodeling could each produce these mutations. Low-input oocyte chromatin profiling and phased long-read trio sequencing remain the decisive next steps.
+            </p>
+        </div>
+
+        <h2>6. Reference &amp; Primary Evidence Ledger</h2>
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Evidence Axis</th>
+                        <th>Primary Dataset / Tool</th>
+                        <th>Measured Outcome</th>
+                        <th>Verdict</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Hotspot Map &amp; Repeat Traps</strong></td>
+                        <td>gnomAD v4.1.1 (<code>GCA_000001405.15</code>), RepeatMasker, TRF, SegDup, exact <code>k=31</code></td>
+                        <td>716,966 dups &rarr; 2,843 hotspots (6.775 Mb, med 1,900 bp, max 5 shuffle hits); hotspots repeat-depleted (35.8% vs 50.5% flanks); masked held-out RR = 31.50&times; (SNV 1.04&times;)</td>
+                        <td><strong>Corroborated &amp; Strengthened</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Long-Read Replication</strong></td>
+                        <td>HPRC v1.1 HiFi wave VCF (89 haplotypes)</td>
+                        <td>AC=1 singletons &lt;0.1% / absent from gnomAD: RR = 21.00&times; raw, 22.75&times; masked; strictly gnomAD-absent singletons: 13.15&times; (SNVs 1.11&times;)</td>
+                        <td><strong>Corroborated</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>X-Chromosome Signal</strong></td>
+                        <td>gnomAD v4.1.1 <code>chrX</code> (163 hotspots)</td>
+                        <td>Masked held-out dup X/A ratio jumps from 0.574 (flanks) to 0.929 (hotspots; RR = 50.91&times;), while SNVs remain flat at 0.642 vs 0.643</td>
+                        <td><strong>Signal Recovered</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Icelandic De Novo &amp; PoO</strong></td>
+                        <td>Zenodo 14025565 (9,651 children, 677,239 calls, 5,420 age records, 28,660 oNCOs)</td>
+                        <td>Novel dup RR = 18.90&times; (19.50&times; masked); HS PoO = 40M/1P (97.6%, P = 5.23&times;10<sup>&minus;18</sup>; &gt;80%-phased 17M/1P); maternal shift extends to non-dup ins (100%), del3&ndash;4 (67.5%), ins1&ndash;2 (50.0%), SNVs (26.1%) + maternal oNCOs (P = 1.15&times;10<sup>&minus;8</sup>); zero maternal-age shift (P = 0.71)</td>
+                        <td><strong>Corroborated Core, Broadened Mechanism</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Korean Trio Replication</strong></td>
+                        <td>PMC11429951 (919 children, 62,303 calls)</td>
+                        <td>0 HIGH indels overall; 9/81 MEDIUM hotspot dups (6 gnomAD-absent) pass 9/9 k=31 uniqueness, 0/9 TRF/SD, AB 0.41&ndash;0.56, DP 25&ndash;53&times;</td>
+                        <td><strong>Clean Calls, Unphased</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Primate Fragility &amp; Repair Stasis</strong></td>
+                        <td>Ensembl EPO (5 primates) + 12&ndash;13 primate CDS via SQUINT v0.2.4 &amp; HyPhy 3</td>
+                        <td>Hotspots show 3.6&times; median 3&ndash;4-bp gap divergence across 5 primates (P = 0.0073); <code>TOP2A/B</code>, <code>TDP2</code>, <code>STAG3</code>, <code>RAD21</code> under purifying stasis (WALRUS P = 0.42&ndash;1.00, 0&ndash;4 div sites)</td>
+                        <td><strong>Fragility Confirmed</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Oocyte Expression &amp; GLM</strong></td>
+                        <td>Focaloop v0.5.7 across 25 Logan runs (9.85 GB; archive 4,080,126 B): <code>SRR14362699..720</code>, <code>SRR12358970..71</code>, <code>SRR7203705</code>, <code>SRR893053</code>, <code>SRR2130089</code>, <code>SRR6253464/65/69</code>, <code>SRR525100</code>, <code>SRR531456</code>, <code>DRR174813</code>, <code>DRR177151</code>, <code>SRR24726753/850</code>, <code>SRR25871229/31</code></td>
+                        <td>3 chained offline queries (7.8&ndash;8.5s, 0 new bytes); <code>STAG3</code> (+3.69), <code>WAPL</code> (+2.47), <code>TOP2B</code> (+2.31), <code>TDP2</code> (+2.10) enriched in oocytes; GLM across 1,916 genes confirms oocyte expr (OR = 2.14, P = 1.66&times;10<sup>&minus;13</sup>) independently of gene length (OR = 2.51), convergent orientation (P = 1.01&times;10<sup>&minus;15</sup>), and testis expr (OR = 0.74)</td>
+                        <td><strong>Oocyte Signal Rescued</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+            <a href="https://conjectures.claude.com/genome-gazing/152" target="_blank" rel="noopener" class="link-pill">Original Conjecture #152 &#8599;</a>
+            <a href="../index.html" class="link-pill">Research Index</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+                <div>Conjecture #152 (Problem #83, 81st Review) &middot; Pure In-House Stack: SQUINT v0.2.4, WALRUS, HyPhy 3 v3.0.0, Focaloop v0.5.7, and OpenMP C (0 legacy tools).</div>
+                <div><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; All Evaluated Conjectures</a></div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
