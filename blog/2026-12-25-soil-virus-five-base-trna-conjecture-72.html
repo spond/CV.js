@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Soil Viruses Encode a Five-Base Transfer RNA? | Conjecture #72 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do Soil Viruses Encode a Five-Base Transfer RNA? (#72)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-25-soil-virus-five-base-trna-conjecture-72.html">
+    <meta name="twitter:description" content="Multi-kb soil viral contigs, 98.6% noncarrier threonine conservation, wobble-paired TTACG switches, and 60/60 raw five-base reads hold up, while tRNA-less Myxococcus twins keep +2 slippage open and the marine claim goes unreplicated.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_72_card.png">
+
+    <meta property="og:title" content="Do Soil Viruses Encode a Five-Base Transfer RNA? (#72)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-25-soil-virus-five-base-trna-conjecture-72.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_72_card.png">
+    <meta property="og:description" content="Independent verification of Claude Conjecture #72 using SQUINT v0.2.4, BUSHWHACKER, HyPhy 3 (FEL, MEME, S-PRIME, Contrast-FEL, RELAX), and Focaloop v0.5.7.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; }
+        .container-narrow { width: 100%; max-width: min(820px, 100vw); margin: 0 auto; padding: 0 20px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.25rem 0 1.75rem; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .container-narrow { padding: 0 16px; }
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.05rem; overflow-wrap: break-word; }
+            p, li { overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+<header class="blog-header">
+    <div class="container-narrow">
+        <div class="header-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <div class="post-meta">December 25, 2026 &middot; Claude Conjecture #72 (Problem #93) &middot; Viral Genetic Codes &middot; 5 min read</div>
+    <h1 class="post-title">Do Soil Viruses Encode a Transfer RNA That Reads Five Bases at Once?</h1>
+    <p class="lead">
+        Virtually every genome on Earth reads messenger RNA three bases at a time, using transfer RNAs shaped around a seven-base anticodon loop. <a href="https://conjectures.claude.com/genome-gazing/72" target="_blank" rel="noopener">Claude Conjecture #72</a> proposes that soil viruses break that three-letter law with a swollen ten-nucleotide transfer RNA pairing directly with five-base <code>UUACC</code> and <code>UUACG</code> sites inside conserved coat genes. Independent sequence, raw-read, and virome checks strongly support the soil viral system—yet tRNA-less bacterial prophages preserve the exact same five-base threonine site, keeping ribosomal slippage on the table while a secondary marine claim fails to replicate.
+    </p>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Report Card Hub</a>
+        <a href="https://conjectures.claude.com/genome-gazing/72" target="_blank" rel="noopener" class="link-pill">Original Conjecture #72 &#8599;</a>
+        <a href="2026-12-13-squint.html" class="link-pill">SQUINT Search</a>
+        <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+        <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+        <a href="2026-12-19-focaloop-v057-differential-expression.html" class="link-pill">Focaloop v0.5.7</a>
+    </div>
+
+    <div class="callout-box">
+        <div class="callout-title">Key Takeaways (Plain Language)</div>
+        <ul style="margin-bottom: 0;">
+            <li><strong>Scope note:</strong> All findings below come from re-analyzing public metagenomes, topsoil viromes, raw Illumina spot reads, Logan unitig archives, and 238 bacterial genomes with our in-house sequence stack; no new wet-lab experiments were run here, and the original conjecture page notes an associated patent disclosure.</li>
+            <li><strong>The soil viral link is real and genetically matched:</strong> Multi-kilobase soil virus contigs encode a 10-nucleotide <code>tRNA-Thr(GGUAA)</code> inches from major capsid genes carrying in-frame <code>TTACC</code> sites, while a wobble-switched relative pairs <code>tRNA-Thr(CGUAA)</code> with <code>TTACG</code> at the exact same threonine position.</li>
+            <li><strong>Evolution and raw reads rule out sequencing noise:</strong> Across 132 capsid relatives, noncarrier genomes preserve canonical threonine codons at 98.6–98.7% of five-base positions while downstream purifying selection intensifies to 94.9%, and 60 of 60 raw Illumina DNA reads carry intact five-base alleles with zero three-base alternatives.</li>
+            <li><strong>Two serious caveats cap the verdict:</strong> Thirty-one <em>Myxococcaceae</em> genomes carry the exact <code>TTACC</code> threonine site inside <code>Mx alpha</code> prophages with zero 10-nucleotide viral tRNAs, proving <code>+2</code> ribosomal slippage can preserve these sites; meanwhile, an exhaustive scan of 9.4 gigabytes of deep-sea data fails to replicate the secondary marine pair.</li>
+            <li><strong>Targeted lab savings:</strong> Skipping whole-virome Ribo-seq, host culturing, and unverified ocean trench screens in favor of a two-gate heterologous capsid reporter assay cuts validation cost from $180k–$290k down to $28k–$46k (~84% saved).</li>
+        </ul>
+    </div>
+
+    <div class="evometer-strip">
+        <div class="evometer-head">
+            <span class="evometer-score">EvoMeter: 80 / 100 &middot; &#9679; Corroborated in Soil; Alternative Open</span>
+            <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Strong soil viral co-evolution; +2 slippage vs direct 5-base decoding unresolved</span>
+        </div>
+        <div class="evometer-axes">
+            <div class="evo-axis">Primary Support (H): 4 / 5</div>
+            <div class="evo-axis">Independent Checks (I): 4 / 5</div>
+            <div class="evo-axis">Novelty (N): 4 / 5</div>
+            <div class="evo-axis">Testability (T): 4 / 5</div>
+            <div class="evo-axis">Impact (D): 4 / 5</div>
+        </div>
+    </div>
+
+    <h2>1. A Viral Transfer RNA Built for Five-Base Pairing</h2>
+    <p>
+        Standard transfer RNAs fold into a cloverleaf whose seven-base anticodon loop presents three bases to the ribosome, locking proteins into triplets. Adding two extra nucleotides inside that loop normally breaks translation or causes messy frame errors. What makes this soil viral system striking is its precision.
+    </p>
+    <p>
+        Across multi-kilobase soil virus assemblies up to 18.6 kilobases long, a putative 10-nucleotide threonine transfer RNA sits within 8 to 923 base pairs of major capsid genes broken by in-frame <code>TTACC</code> stretches. One 9.3-kilobase capsid variant runs continuously from start to real stop across four separate <code>TTACC</code> interruptions. Even sharper is the wobble-paired match: an independent 2.9-kilobase soil contig flips its viral anticodon loop from <code>GGUAA</code> to <code>CGUAA</code> right alongside a capsid site carrying <code>TTACG</code> instead of <code>TTACC</code>.
+    </p>
+    <p>
+        Screening 97 representative <em>Streptosporangiaceae</em> host genomes and 141 <em>Myxococcaceae</em> genomes with a custom secondary-structure scanner confirms these expanded loops are strictly viral inventions. Host genomes encode zero true 10-nucleotide <code>GGUAA</code> or <code>CGUAA</code> transfer RNAs. Yet 96.8% of host threonine transfer RNAs and 100% of <em>Myxococcaceae</em> equivalents carry the <code>U36-A37-A38</code> determinant required for threonylcarbamoyladenosine (<code>t6A37</code>) modification, and the viral loops preserve that exact motif separated from the stem by a three-base spacer.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c72_fig1_genomic_tRNA.png" alt="Soil viral contig maps showing co-encoded 10-nucleotide tRNA-Thr and TTACC/TTACG capsids alongside host and viral anticodon loop structures">
+        <figcaption class="figure-caption"><strong>Figure 1 | Co-encoded soil viral transfer RNAs and conserved <code>t6A37</code> anticodon loop geometry.</strong> (A) Independently assembled topsoil contigs (up to 18,556 bp) pair <code>tRNA-Thr(GGUAA)</code> or wobble-switched <code>tRNA-Thr(CGUAA)</code> with in-frame <code>TTACC</code>/<code>TTACG</code> capsid sites; a 9,328 bp relative carries four in-frame <code>TTACC</code> interruptions from start to stop. (B) Across 238 candidate host genomes, 96.8% (91/94) of <em>Streptosporangiaceae</em> and 100% (136/136) of <em>Myxococcaceae</em> canonical <code>tRNA-Thr(GGU)</code> molecules preserve the <code>U36-A37-A38</code> <code>t6A37</code> determinant, while soil viruses insert a conserved three-nucleotide spacer (<code>ACC</code>/<code>AAA</code>) between <code>A37</code> and the closing stem; zero host genomes encode the viral 10-nt loop.</figcaption>
+    </figure>
+
+    <h2>2. Downstream Purifying Selection and Noncarrier Threonine</h2>
+    <p>
+        If those five-base motifs were broken pseudogene frameshifts, natural selection should evaporate downstream of each insertion. Phylogenetic modeling with <code>SQUINT</code>, <code>BUSHWHACKER</code>, and <code>HyPhy 3</code> across 132 homologous major capsid proteins reveals the exact opposite behavior.
+    </p>
+    <p>
+        At the two canonical capsid positions interrupted by <code>TTACC</code>, noncarrier viruses overwhelmingly preserve canonical three-base threonine codons: 71 of 72 noncarriers (98.6%) at site 373 and 78 of 79 (98.7%) at site 172, supported by massive synonymous-to-nonsynonymous ratios in <code>FEL</code>. Even stronger proof comes from the six-member wobble-switch clade, where one contig encodes <code>TTACG</code>, two encode <code>TTACC</code>, and the noncarrier encodes canonical <code>ACG</code>—four viral genomes, three distinct coding states, 100% threonine.
+    </p>
+    <p>
+        Selection downstream does not collapse; it tightens. Across the 413-codon capsid frame, purifying sites detected by <code>FEL</code> climb from 73.7% upstream of the first five-base site to 84.5% between sites and 94.9% in the C-terminal tail downstream of site 373. Biophysical property constraints in <code>S-PRIME</code> trace the identical climb (21.1% to 40.8% to 53.8%), while <code>Contrast-FEL</code> finds zero branch-group shifts and <code>RELAX</code> detects intensified selection on carrier lineages.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c72_fig2_selection_conservation.png" alt="HyPhy 3 FEL and S-PRIME selection density across capsid regions plus noncarrier codon conservation and Mx alpha prophage comparison">
+        <figcaption class="figure-caption"><strong>Figure 2 | Selection continues downstream of five-base sites and preserves ancestral threonine codons.</strong> (A) Across 132 soil viral major capsids, <code>FEL</code> purifying sites and <code>S-PRIME</code> biophysical constraints rise steadily downstream of the first and second <code>TTACC</code> sites (to 94.9% and 53.8%, respectively), while <code>Mx alpha</code> prophages also retain 65.3% downstream purifying sites despite lacking any 10-nt viral tRNA. (B) Noncarrier orthologs retain canonical threonine codons at 98.6–100% across soil five-base sites and 80% threonine / 20% serine at the <code>Mx alpha</code> <code>TTACC</code> position.</figcaption>
+    </figure>
+
+    <h2>3. Raw Sequencing Reads and Enriched Soil Viromes</h2>
+    <p>
+        Assembler stitching can occasionally fabricate strange joins from mixed strain populations. Checking raw unassembled Illumina spots across four soil metagenomes puts that worry to rest. Every single read spanning the mapped five-base capsid sites carries the five-nucleotide allele—60 out of 60 reads—with zero three-base short-form alleles hiding underneath.
+    </p>
+    <p>
+        Even better, raw reads capture evolutionary variation directly inside one topsoil community. Within a single uncultured soil sample, 900 raw sequencing reads match the wobble-switched <code>tRNA-Thr(CGUAA)</code> loop alongside 778 reads matching <code>tRNA-Thr(GGUAA)</code>, confirming that both variants actively circulate together in nature.
+    </p>
+    <p>
+        Are these genes merely integrated prophage fossils, or do free soil virions package and express them? Streaming 14.98 gigabytes of public soil unitig archives into <code>Focaloop v0.5.7</code> and querying zero-byte differential contrasts across 20 runs cleanly separates carriers from noncarriers. Carrier <code>TTACC</code> capsids surge between 39-fold and 2,180-fold in topsoil viromes over bulk soil metatranscriptomes, viral <code>tRNA-Thr(GGUAA)</code> shows positive virome enrichment, and a noncarrier homolog reverses completely toward cellular RNA.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c72_fig3_virome_raw_evidence.png" alt="Raw Illumina read verification of five-base sites and Focaloop v0.5.7 virome enrichment across 20 soil archives">
+        <figcaption class="figure-caption"><strong>Figure 3 | Raw DNA read confirmation and <code>Focaloop v0.5.7</code> soil virome enrichment.</strong> (A) Exact flanking-anchor retrieval across raw Illumina runs yields 60/60 intact five-base reads (0 short-form three-base variants) plus 778 <code>GGUAA</code> and 900 <code>CGUAA</code> raw tRNA reads coexisting in one topsoil run. (B) Offline contrasts over the compressed <code>c72.focaloop.tar.zst</code> archive show significant enrichment of three <code>TTACC</code> carrier capsids and viral <code>tRNA-Thr(GGUAA)</code> in topsoil viromes relative to bulk soil RNA, whereas host genomic controls and the noncarrier capsid homolog show opposite enrichment.</figcaption>
+    </figure>
+
+    <h2>4. Slippage Alternatives and an Unverified Marine Claim</h2>
+    <p>
+        Sequence conservation alone cannot tell whether the ribosome reads five consecutive bases directly with an expanded anticodon or instead reads three bases while slipping forward by two. Several biological clues demand caution before declaring a true five-base genetic code.
+    </p>
+    <p>
+        Scanning 141 <em>Myxococcaceae</em> genomes uncovers 101 intact <code>TTACC</code>-bearing <code>Mx alpha</code> prophage proteins across 31 species alongside 15 canonical three-base sister homologs. At the exact <code>TTACC</code> locus, 80% of sister homologs encode threonine and 20% encode serine, with 65.3% purifying selection continuing down the downstream tail—yet all 31 host genomes encode zero 10-nucleotide transfer RNAs. Arctic peat metagenomes and <code>UUAGC</code> relative assemblies also lack viral 10-nucleotide loops, though carrier <code>TTACC</code> sites lack canonical upstream Shine-Dalgarno slippery cues.
+    </p>
+    <p>
+        Meanwhile, a secondary marine viral family pairing <code>GGUUA</code> with <code>UAACC</code> and <code>GGUCA</code> with <code>UGACC</code> failed our independent verification. Exhaustively scanning 9.4 gigabytes of Yap Trench and Lau Basin assemblies alongside 90.74 million raw marine spots recovered zero assembled capsid–tRNA pairs and only one ambiguous single-read match. That deep-sea co-variation remains an unconfirmed single-event observation rather than settled evidence.
+    </p>
+
+    <h2>5. Pre-Lab Comparative Triage &amp; What a Lab Should Do Next</h2>
+    <p>
+        Launching broad soil-virus isolation, host culturing, whole-virome Ribo-seq, and deep-sea marine trench rescreening would burn $180,000 to $290,000 before isolating the core mechanism. Retire host culturing and ocean-trench confirmation immediately. A tightly focused two-gate heterologous reporter design settles five-base decoding versus ribosomal slippage for $28,000 to $46,000 (~84% saved).
+    </p>
+    <ul>
+        <li><strong>Retire immediately:</strong> Unverified deep-sea trench <code>GGUCA/UGACC</code> mining, blind soil metatranscriptome Ribo-seq screens, and brute-force <em>Streptosporangiaceae</em> host isolation attempts prior to heterologous validation.</li>
+        <li><strong>Run Gate 1 ($16k&ndash;$26k):</strong> Fuse the major capsid C <code>TTACC</code> and <code>TTACG</code> cassettes to a C-terminal affinity tag in a clean <em>Streptomyces</em> or <em>E. coli</em> reporter system alongside synthetic viral <code>tRNA-Thr(GGUAA)</code>, <code>tRNA-Thr(CGUAA)</code>, and a no-viral-tRNA slippage control; verify intact full-length peptide yield and single-threonine insertion directly by targeted <code>LC-MS/MS</code>.</li>
+        <li><strong>Run Gate 2 ($12k&ndash;$20k):</strong> Only if cognate viral tRNA expression rescues full-length translation strongly over background, delete the three-base <code>ACC</code> loop spacer, mutate <code>A37</code> to block <code>t6A37</code> modification, and benchmark against the tRNA-less <code>Mx alpha</code> <code>TTACC</code> prophage cassette.</li>
+    </ul>
+
+    <div class="callout-amber">
+        <div class="callout-title">What Remains Open</div>
+        Genomic co-localization, noncarrier threonine identity, downstream purifying selection, wobble-paired <code>CGUAA</code> switches, and raw read verification firmly establish the soil viral phenomenon, whereas marine co-variation lacks independent support. Comparative genomics cannot prove whether the viral <code>tRNA-Thr</code> physically pairs across five mRNA nucleotides in the A-site or promotes an efficient <code>+2</code> P-site hop—especially given 31 tRNA-less <code>Mx alpha</code> prophages preserving an intact <code>TTACC</code> threonine site—nor whether <code>A37</code> carries <code>t6A37</code> modification in vivo.
+    </div>
+
+    <h2>Reference &amp; Sample Ledger</h2>
+    <div class="table-wrap">
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Cohort / Dataset</th>
+                    <th>Primary Accessions / Anchors</th>
+                    <th>In-House Stack Check</th>
+                    <th>Key Quantitative Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Bacterial host &amp; prophage scan (238 GTDB genomes)</td>
+                    <td>97 <em>Streptosporangiaceae</em> + 141 <em>Myxococcaceae</em> reps; <code>MXAN_1862</code> prophage (<code>GCF_000012685.1</code>) &amp; 4 sister 3-base genera</td>
+                    <td>Custom Python/C stem-loop + <code>SQUINT search</code> + <code>HyPhy 3 FEL</code> / <code>S-PRIME</code></td>
+                    <td>0 viral 10-nt tRNAs in any bacterium; 96.8% / 100% <code>t6A37</code> host motif; 101 <code>TTACC</code> <code>Mx alpha</code> prophages (31 genomes, 80% Thr, 65.3% downstream <code>FEL</code>)</td>
+                </tr>
+                <tr>
+                    <td>Soil viral capsid &amp; tRNA assemblies</td>
+                    <td><code>SRR35907344_78981</code> (18.6 kb), <code>SRR34877076_265345</code> (11.1 kb), <code>SRR35907313_40640</code> (8.6 kb), <code>SRR34877076_70939</code> (9.3 kb), <code>SRR11835592_317553</code> (2.9 kb); Type-II tRNA <code>SRR22500537</code>, <code>SRR40431590</code>, <code>SRR40431569</code></td>
+                    <td>Six-frame <code>SQUINT</code> + <code>BUSHWHACKER</code> + <code>HyPhy 3</code> (132 capsid component + 6-taxon wobble clade)</td>
+                    <td>Site 373: 98.6% Thr (<code>p=2.50e-21</code>); Site 172: 98.7% Thr (<code>p=8.61e-25</code>); <code>FEL</code> 73.7%&rarr;84.5%&rarr;94.9%, <code>S-PRIME</code> 21.1%&rarr;40.8%&rarr;53.8%, <code>RELAX K=1.226</code> (<code>p=3.63e-19</code>), wobble <code>CGUAA</code>/<code>TTACG</code> 100% Thr</td>
+                </tr>
+                <tr>
+                    <td>Raw Illumina read spot checks</td>
+                    <td><code>SRR14194065</code>, <code>SRR14194035</code>, <code>SRR14194062</code>, <code>SRR35907313</code>, <code>SRR27234830</code></td>
+                    <td>Anchored k-mer extraction from raw SRA spots</td>
+                    <td>60/60 exact 5-base reads across 4 soil runs (0 short-form 3-base alleles); 900 <code>CGUAA</code> vs 778 <code>GGUAA</code> tRNA reads coexisting in <code>SRR27234830</code></td>
+                </tr>
+                <tr>
+                    <td>Soil virome vs metatranscriptome expression (20 runs)</td>
+                    <td><code>PRJEB23349</code> (soil RNA), topsoil viromes &amp; bulk metagenomes (14.98 GB unitigs); <code>DRR1121091</code> noncarrier; <code>ERR10503106</code> Arctic peat</td>
+                    <td><code>Focaloop v0.5.7</code> (<code>c72.focaloop.tar.zst</code>, 72,185 B, <code>zstd -t</code> ok, 3 offline 0-byte queries)</td>
+                    <td>6.5&times; wire reduction; <code>40640</code> capsid <code>log2FC=+8.16</code> (<code>padj=1.36e-5</code>), sibling <code>TTACC</code> <code>+11.09</code> / <code>+5.32</code>, viral tRNA <code>+5.13</code> (<code>p=0.0011</code>), noncarrier <code>-4.86</code> (<code>padj=2.3e-5</code>)</td>
+                </tr>
+                <tr>
+                    <td>Deep-sea marine stress test</td>
+                    <td>Yap Trench (<code>SRR7467835</code>, <code>SRR7467836</code>) &amp; Lau Basin (<code>SRR1217461</code>, 90.74M spots) + <code>SRR5915382</code></td>
+                    <td>9.4 GB Logan contig/unitig ORF scan + <code>NucStrstr</code> raw paired-read check</td>
+                    <td>0 assembled <code>GGUUA+UAACC</code> / <code>GGUCA+UGACC</code> capsid–tRNA pairs; 1 borderline paired spot across 90.74M raw reads</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+        <a href="https://conjectures.claude.com/genome-gazing/72" target="_blank" rel="noopener" class="link-pill">Original Conjecture #72 &#8599;</a>
+        <a href="2026-12-25-soil-bacterial-tpr-pocket-coevolution-conjecture-76.html" class="link-pill">#76 Soil TPR Pockets</a>
+    </div>
+</main>
+
+<footer class="blog-footer">
+    <div class="container-narrow">
+        <div>Part of the <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Report Card</a> &middot; Pure In-House Evolutionary Genomics Stack (<code>SQUINT</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>Focaloop</code>).</div>
+    </div>
+</footer>
+</body>
+</html>
