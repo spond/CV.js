@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #184: Does the Swamp Guppy Edit SINE Retrotransposon DNA? | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Primary comparative genomics, single-molecule HiFi verification, Focaloop v0.5.7 offline transcriptomics, and HyPhy 3 selection analysis on Claude Conjecture #184 (EvoMeter 77/100).">
+  <meta property="og:title" content="Conjecture #184: Does the Swamp Guppy Edit SINE Retrotransposon DNA?">
+  <meta property="og:description" content="Single-molecule HiFi and wild-fish DNA confirm 10+ A-to-G tracts (170x over common guppy), yet 80% track a diverged subfamily and RNASEH1 HBD accelerates (p=0.0071).">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_184_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_184_card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --indigo: #1e40af;
+      --teal: #0f766e;
+      --amber: #b45309;
+      --terra: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      font-size: 13.5px;
+    }
+    .back-link {
+      color: var(--indigo);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .meta-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.65rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+      line-height: 1.52;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 24px;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--indigo);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .link-pill:hover {
+      background: #eff6ff;
+      border-color: var(--indigo);
+    }
+    .evometer-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--indigo);
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 20px 16px 48px; }
+      .evometer-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .evo-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .evo-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .evo-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .evo-val.score { color: var(--indigo); }
+    .evo-val.verdict { color: var(--amber); font-size: 13px; }
+    .verdict-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--indigo);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      margin: 0 0 30px;
+    }
+    .verdict-box h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--indigo);
+    }
+    .verdict-box p { margin: 0; font-size: 15.5px; color: var(--ink); }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      margin: 38px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+    p { margin: 0 0 16px; }
+    figure {
+      margin: 26px 0 30px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    figcaption strong { color: var(--ink); }
+    .callout-box {
+      background: #f0fdf4;
+      border-left: 4px solid var(--teal);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .callout-amber {
+      background: #fffbeb;
+      border-left: 4px solid var(--amber);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      margin: 26px 0;
+    }
+    .callout-box h3, .callout-amber h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .callout-box h3 { color: var(--teal); }
+    .callout-amber h3 { color: var(--amber); }
+    .callout-box p:last-child, .callout-amber p:last-child { margin-bottom: 0; }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0 28px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    th {
+      background: var(--surface);
+      text-align: left;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border-bottom: 2px solid var(--border);
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      background: var(--surface);
+      padding: 1px 5px;
+      border: 1px solid #e2e8f0;
+      border-radius: 3px;
+      overflow-wrap: anywhere;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <nav class="top-nav">
+        <a class="back-link" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Conjectures Scorecard</a>
+        <span class="meta-tag">Conjecture #184 &middot; Problem #87 &middot; 84th Review</span>
+      </nav>
+      <h1>Does the Swamp Guppy Carve Heritable A-to-G Scars Into SINE DNA?</h1>
+      <p class="subtitle">Testing template-strand adenosine deamination across four swamp guppy assemblies, raw HiFi molecules, wild fish populations, 26 RNA-seq runs, fire corals, and ten host deaminase and repair genes.</p>
+      <div class="pill-row">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Scorecard</a>
+        <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/184" target="_blank" rel="noopener">Claude Conjecture #184</a>
+        <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_033032245.1/" target="_blank" rel="noopener">Poecilia picta UBC Genome</a>
+        <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA528814/" target="_blank" rel="noopener">Wild P. picta PRJNA528814</a>
+        <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/sra/SRR36097914" target="_blank" rel="noopener">P. picta HiFi SRR36097914</a>
+        <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_965112645.1/" target="_blank" rel="noopener">Millepora alcicornis</a>
+        <a class="link-pill" href="https://github.com/veg/hyphy" target="_blank" rel="noopener">HyPhy 3 &amp; In-House Stack</a>
+      </div>
+    </header>
+
+    <section class="evometer-strip" aria-label="EvoMeter Summary">
+      <div class="evo-cell">
+        <span class="evo-label">EvoMeter Score</span>
+        <span class="evo-val score">77 / 100 &middot; &#9679; Fresh</span>
+      </div>
+      <div class="evo-cell">
+        <span class="evo-label">Axes (H / I / N / T / D)</span>
+        <span class="evo-val">3 / 4 / 5 / 4 / 5</span>
+      </div>
+      <div class="evo-cell">
+        <span class="evo-label">Verdict</span>
+        <span class="evo-val verdict">PLAUSIBLE CORE, SUBFAMILY CONFOUND</span>
+      </div>
+      <div class="evo-cell">
+        <span class="evo-label">In-House Stack</span>
+        <span class="evo-val">SQUINT &middot; HyPhy 3 &middot; Focaloop</span>
+      </div>
+    </section>
+
+    <div class="verdict-box">
+      <h3>The Verdict in Plain Language</h3>
+      <p>The biological pattern in swamp guppy (<em>Poecilia picta</em>) and poison frog SINEs is physically real in PacBio HiFi reads and wild-caught fish. It is no assembly chimera. Yet two discoveries force a sharp revision of the mechanism. About 80% of the swamp guppy tracts share a ~20-site diverged subfamily haplotype rather than independent single-copy edits, while germline RNA editing fails to predict DNA tract hotspots and host <em>RNASEH1</em>&mdash;not any <em>ADAR</em> gene&mdash;shows positive selection.</p>
+    </div>
+
+    <h2>1. The Puzzle: Does a Swamp Fish Carve Heritable A-to-G Scars Into SINE DNA?</h2>
+    <p>Adenosine deaminases normally edit double-stranded RNA rather than DNA. Yet Claude Conjecture #184 proposes a bold exception. The swamp guppy (<em>Poecilia picta</em>) and several distantly related animals carry heritable tracts of five or more A-to-G changes locked onto the template strand of young SINE retrotransposons, which appear in sequencing reads as clustered T-to-C tracts. If genuine, animal germlines either recruit ADAR onto DNA-RNA hybrids during transcription or reinsert edited cDNA back into the genome.</p>
+    <p>Multicopy repeat tracts are classic traps, though. Consensus polishing glitches, non-allelic gene conversion from an older subfamily, and unmasked polymorphic motifs can all mimic hypermutation on paper. Before funding germline knockouts, we tested every piece of this claim against raw long reads, wild fish DNA, tissue transcriptomes, and host enzyme evolution using our pure in-house stack (<code>SQUINT</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3</code>, and <code>Focaloop</code>).</p>
+
+    <h2>2. Single-Molecule HiFi and Wild Fish Confirm Genuine Bursts&mdash;Yet Expose an 80% Subfamily Confound</h2>
+    <p>First, the raw strand asymmetry across poeciliids holds up cleanly. Masking every site polymorphic at 5% frequency across 7,959 full-length SINEs in the <em>P. picta</em> UBC assembly leaves 169 template-strand tracts versus 5 sense-strand controls. A 500-replicate shuffled null averages only 11.73. Outgroups lose that skew: common guppy yields 31 versus 8, sailfin molly yields 8 versus 6, and platyfish flips to 5 versus 10.</p>
+    <p>Does assembly polishing create those clusters? No. Unamplified PacBio HiFi reads confirm 54 of 55 covered tract loci on two or more independent molecules, with zero unconfirmed loci. Wild-caught fish agree. Across four wild <em>P. picta</em> genomes, 0.72% to 0.90% of aligned SINE reads carry eight or more T-to-C changes and zero reverse A-to-G bursts. Two wild common guppies produce just one such read out of 38,215&mdash;a 170-fold gulf.</p>
+    <p>The promoter and motif controls also survive. Tracts pack into full-length SINEs rather than 5&prime;-truncated copies (106 of 7,959 versus 1 of 1,232; age-matched odds ratio 2.21). Inside tracts, template adenines favor a 5&prime;-AA dinucleotide at 1.68-fold over background while avoiding 5&prime;-CA at 0.38-fold. Isolated singletons peak at 5&prime;-TA instead (3.09-fold), matching classic vertebrate CpA deamination.</p>
+
+    <figure>
+      <img src="images/c184_fig1.png" alt="Swamp guppy SINE template-strand tracts across poeciliids, 170-fold wild-fish DNA burst gulf versus common guppy, and 5-prime-AA motif enrichment" style="max-width: 100%; height: auto;">
+      <figcaption><strong>Figure 1. Swamp guppy SINE template tracts hold in wild DNA yet reflect two distinct processes.</strong> (A) Template-strand T-to-C tracts (&ge;5, masked at 5% polymorphism) vs sense A-to-G controls across four <em>P. picta</em> assemblies (<code>GCA_033032245.1</code>, <code>GCA_057379785.1</code>, <code>GCA_905332405.1</code>, <code>GCA_903067115.1</code>), <em>M. bifurca</em> (<code>GCA_052054765.1</code>), <em>P. reticulata</em> (<code>GCF_000633615.1</code>), <em>P. latipinna</em> (<code>GCF_001443285.1</code>), and <em>X. maculatus</em> (<code>GCF_002775205.1</code>). (B) Raw DNA read mismatch histograms across wild <em>P. picta</em> (<code>SRR8785505</code>, <code>SRR8785648</code>, <code>SRR8785706</code>; <code>PRJNA528814</code>) vs common guppy (<code>ERR1001650</code>, <code>ERR1016760</code>). (C) Template &minus;1 nucleotide enrichment inside tracts vs isolated singletons.</figcaption>
+    </figure>
+
+    <p>Here, however, haplotype forensics expose the key confound. While 112 of the 169 UBC tracts occupy unique 1:1 genomic flanks, 135 of the 169 (80%) carry four or more markers from a linked ~20-site variant block (<code>Subfamily_B</code>). That haplotype sits in 2.00% of <em>P. picta</em> copies versus 0.09% in common guppy. Even our equal-length 290 bp promoter test flips backward for this exact reason: copies with Box A/B variants show 3.72% tracts versus 1.67% in intact promoters because <code>Subfamily_B</code> carries a G-to-A allele inside Box B.</p>
+    <p>Filtering out <code>Subfamily_B</code> leaves just 15 private non-subfamily tracts in UBC. Strict 1:1 stock pairing yields zero non-subfamily allele-specific tracts between UBC and Flye, and only one between UBC and HVK. Either non-allelic gene conversion copies an anciently edited donor, or active editing acts on a tiny 15-locus fraction.</p>
+
+    <h2>3. Ovarian ADADs Surge While Inosine Cleavage Drops, Yet SINE RNAs Fail to Predict DNA Scars</h2>
+    <p>To profile host enzymes without multi-terabyte downloads, we indexed 799 targets across 26 poeciliid RNA-seq runs in <code>Focaloop v0.5.7</code>. Packing 114.5 GB of raw reads down to 8.98 GB of Logan unitigs produced an 899 KB state archive in 97.4 seconds (12.7-fold compression), supporting four chained offline queries at zero new network bytes.</p>
+    <p>Female germline expression shifts dramatically. Against head tissue, swamp guppy ovary rockets germline adenosine deaminase domain genes <code>ADAD1</code> (+11.19 log2FC) and <code>ADAD2</code> (+9.25) upward while somatic <code>ADAR</code> barely budges (+0.16). Meanwhile, inosine-destroying endonuclease V (<code>ENDOV</code>) drops &minus;2.99 log2FC against head and &minus;8.35 against testis, and the deoxyinosine glycosylase <code>MPG</code> drops &minus;3.55 versus testis. Ovarian follicles simultaneously boost all three Ribonuclease H subunits (<code>RNASEH1</code> +2.32, <code>RNASEH2B</code> +3.27, <code>RNASEH2C</code> +4.05).</p>
+
+    <figure>
+      <img src="images/c184_fig2.png" alt="Focaloop offline ovary expression shifts, tissue SINE RNA surge, and per-site antisense RNA versus DNA tract correlations" style="max-width: 100%; height: auto;">
+      <figcaption><strong>Figure 2. Female germline turns on ADADs and SINE transcription, yet antisense RNA editing decouples from DNA tracts.</strong> (A) Four chained zero-new-byte <code>Focaloop v0.5.7</code> contrasts across 26 Logan runs (<code>q1</code> ovary vs head, <code>q3</code> ovary vs testis). (B) Strand-calibrated <code>Ppic_SINE1_V</code> read density per 1M reads across ovary (<code>SRR21715856</code>), head (<code>SRR21715846</code>), ovarian follicle (<code>SRR29649339</code>), whole fish (<code>SRR20429709</code>), and muscle (<code>SRR21753546</code>). (C) Per-site Pearson <em>r</em> comparing DNA split-half / cross-species controls against antisense hyper-edited SINE RNA profiles.</figcaption>
+    </figure>
+
+    <p>Does ovarian SINE transcription explain the DNA scars? Direct site tests argue otherwise. Ovary accumulates <em>Ppic_SINE1_V</em> transcripts at 4,094 reads per million (11-fold over head, 36-fold over muscle), and isolated follicles favor sense Pol III transcripts (606 sense vs 357 antisense). Yet per-site hyper-editing in germline RNA does not match DNA tract hotspots. DNA split-half replicates correlate at +0.979 and <em>P. picta</em> versus <em>M. bifurca</em> hits +0.844, whereas ovary antisense RNA hits &minus;0.105 and follicle hits +0.048. Intronic tracts also show zero orientation bias (odds ratio 0.879), and strict 30 bp unique junction mapping shows tract loci are four-fold quieter in ovary than controls (30.2 vs 121.2 reads per locus).</p>
+
+    <h2>4. Frogs Share the Motif, Fire Corals Fail It, and Swamp Guppy RNASEH1 Accelerates</h2>
+    <p>Testing distant metazoans separates convergent editing from repeat chimeras. The Malagasy poison frog (<em>Mantella aurantiaca</em>) replicates swamp guppy closely: 529 template tracts versus 56 sense controls, a 6.6-fold excess over shuffled nulls, 5&prime;-AA enrichment at 2.08-fold, and a strong 16-trinucleotide motif correlation with <em>P. picta</em> (<em>r</em> = +0.403). Stick insect (<em>Dryococelus</em>) and spider (<em>Leviellus</em>) fade to 18 and 1 tracts once background variants are filtered.</p>
+    <p>Fire corals (<em>Millepora</em>) deliver a sharp negative check. Raw HiFi reads confirm 17 of 19 allele-specific tracts in <em>M. alcicornis</em> and 17 of 18 in <em>M. complanata</em>, and 27 of 30 downstream tracts in <em>M. alcicornis</em> match promoter indels. Even so, total masked tracts sit near shuffled nulls (859 vs 571 shuffled) and their 16-trinucleotide motif runs negatively against swamp guppy (<em>r</em> = &minus;0.365).</p>
+
+    <figure>
+      <img src="images/c184_fig3.png" alt="Fire coral, poison frog, stick insect, and spider masked tracts, coral 1-to-1 haplotype verification, and trinucleotide motif correlation with P. picta" style="max-width: 100%; height: auto;">
+      <figcaption><strong>Figure 3. Poison frogs replicate the swamp guppy signature while fire corals reverse the motif.</strong> (A) Masked template T-to-C (&ge;5) vs sense A-to-G tracts and 200x shuffled nulls across <em>M. complanata</em> (<code>GCA_964656905.1</code>), <em>M. alcicornis</em> (<code>GCA_965112645.1</code>), <em>M. dichotoma</em> (<code>GCA_965112555.1</code>), <em>Mantella aurantiaca</em> (<code>GCA_048565345.1</code>), <em>Dryococelus australis</em> (<code>GCA_029891345.1</code>), and <em>Leviellus thorelli</em> (<code>GCA_965183905.1</code>). (B) Strict 1:1 haplotype-specific tract comparisons and unamplified HiFi read support (<code>ERR14048070</code>, <code>ERR14048086</code>). (C) 16-trinucleotide &minus;1/+1 motif correlation vs <em>P. picta</em>.</figcaption>
+    </figure>
+
+    <p>Finally, <code>BUSHWHACKER</code>, <code>WALRUS</code>, and <code>HyPhy 3</code> reveal an unexpected evolutionary target across ten poeciliid candidates. Nine genes&mdash;<code>ADAD1</code>, <code>ADAD2</code>, <code>ADAR</code>, <code>ADARB1b</code>, <code>ADARB2</code>, <code>ADAT1</code>, <code>ADAT2</code>, <code>MPG</code>, and <code>ENDOV</code>&mdash;stay quiet on the <em>P. picta</em> branch (<code>BUSTED</code> <em>p</em> = 0.322&ndash;0.500; zero <code>S-PRIME</code> sites). Only the 100-codon hybrid-binding domain (HBD) of <code>RNASEH1</code> diverges rapidly on <em>P. picta</em> (branch length 0.1762, <code>BUSTED</code> <em>p</em> = 0.0071, <code>RELAX</code> <em>K</em> = 49.98 at <em>p</em> = 0.0417, <code>WALRUS</code> <em>p</em> = 0.0359, with 2 diversifying and 6 purifying <code>FEL</code> sites). Rather than a mutating deaminase, an R-loop sensor is what shifts in the swamp guppy.</p>
+
+    <figure>
+      <img src="images/c184_fig4.png" alt="HyPhy 3 and WALRUS selection tests across 10 poeciliid candidate genes showing RNASEH1 HBD divergence on P. picta" style="max-width: 100%; height: auto;">
+      <figcaption><strong>Figure 4. Host deaminases stand still while swamp guppy RNASEH1 hybrid-binding domain diverges sharply.</strong> (A) &minus;log10 <em>p</em>-values from branch-specific <code>HyPhy 3</code> (<code>BUSTED</code>, <code>RELAX</code>) and gene-wide <code>WALRUS</code> tests across 10 poeciliid genes. (B) <em>P. picta</em> terminal codon branch length vs <code>G-PRIME</code> global dN/dS (&beta;) highlighting the isolated burst in <code>RNASEH1</code> HBD (verified on <code>CM065373.1</code>).</figcaption>
+    </figure>
+
+    <h2>5. Pre-Lab Comparative Triage and Targeted Experimental Roadmap</h2>
+    <div class="callout-box">
+      <h3>Estimated Wet-Lab Savings: ~88% ($210k&ndash;$380k &rarr; $26k&ndash;$42k)</h3>
+      <p>Blind whole-genome bisulfite sequencing, generic ADAR ChIP-seq, and genome-wide CRISPR screens across fish and corals would spend $210k&ndash;$380k chasing 135 multicopy <code>Subfamily_B</code> haplotypes. Computational triage cuts the experimental program down to three surgical assays costing $26k&ndash;$42k:</p>
+      <p><strong>1. Targeted Duplex HiFi &amp; S9.6 DRIP-seq ($10k&ndash;$16k):</strong> Assay R-loop formation and de novo strand-resolved edits exclusively across the 15 non-<code>Subfamily_B</code> private loci and 13 allele-specific <em>P. picta</em> loci in F1 pedigree crosses.</p>
+      <p><strong>2. Germline ADAD1/ADAD2 Perturbation + RNASEH1 HBD Rescue ($10k&ndash;$16k):</strong> Morpholino or dCas13 knockdown of ovarian <code>ADAD1</code>/<code>ADAD2</code> alongside wild-type vs <em>P. picta</em> <code>RNASEH1</code> HBD alleles in developing oocytes.</p>
+      <p><strong>3. Biochemical Inosine Cleavage Assay ($6k&ndash;$10k):</strong> Test recombinant <code>MPG</code> and <code>ENDOV</code> against synthetic <em>Ppic_SINE1_V</em> R-loops carrying 5&prime;-AA-rich template deoxyinosines.</p>
+    </div>
+
+    <div class="callout-amber">
+      <h3>What Remains Open</h3>
+      <p>Two causal links still require physical bench proof before calling Conjecture #184 settled. First, we cannot distinguish computationally whether the 15 non-<code>Subfamily_B</code> private tracts in <em>P. picta</em> arise from ongoing germline R-loop deamination or low-frequency non-allelic gene conversion from <code>Subfamily_B</code> donors below our four-marker threshold. Second, somatic antisense SINE RNAs correlate weakly with DNA tract positions in whole-fish pools (<em>r</em> = +0.469) but fail in ovary (<em>r</em> = &minus;0.105), leaving cDNA reinsertion versus transient oocyte R-loop editing unresolved until F1 single-molecule duplex pedigree sequencing is run.</p>
+    </div>
+
+    <h2>6. Reference &amp; Primary Evidence Ledger</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset / Evidence Pillar</th>
+            <th>Accessions &amp; Scope</th>
+            <th>Primary Quantitative Metric</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Poeciliid Assemblies</strong></td>
+            <td><code>GCA_033032245.1</code>, <code>GCA_057379785.1</code>, <code>GCA_905332405.1</code>, <code>GCA_903067115.1</code> (<em>P. picta</em>); <code>GCA_052054765.1</code> (<em>M. bifurca</em>); <code>GCF_000633615.1</code> (<em>P. reticulata</em>)</td>
+            <td>UBC p5-masked: 169 TC&ge;5 vs 5 AG&ge;5 (null 11.73); 135/169 (80%) share &ge;4 <code>Subfamily_B</code> markers; 15 non-<code>Subfamily_B</code> private tracts.</td>
+          </tr>
+          <tr>
+            <td><strong>Single-Molecule HiFi &amp; Wild WGS</strong></td>
+            <td><code>SRR36097914</code> (455,066 HiFi reads); <code>PRJNA528814</code> (<code>SRR8785505</code>, <code>SRR8785648</code>, <code>SRR8785706</code>, <code>SRR8785894</code>); <code>ERR1001650</code>, <code>ERR1016760</code></td>
+            <td>HiFi confirms 54/55 covered loci (&ge;2 reads, 0 unconfirmed); wild <em>P. picta</em> 0.72%&ndash;0.90% &ge;8 TC vs <em>P. reticulata</em> 1/38,215 (170x gulf).</td>
+          </tr>
+          <tr>
+            <td><strong>Focaloop v0.5.7 Archive</strong></td>
+            <td>26 Logan runs (<code>SRR21715846–60</code>, <code>SRP516951</code>, <code>SRP387611</code>), 799 targets in <code>c184.focaloop.tar.zst</code> (899 KB, zstd verified)</td>
+            <td>12.7x compression (114.5 GB &rarr; 8.98 GB in 97.4s); 4 offline queries at 0 new bytes: <code>ADAD1</code> +11.19, <code>ADAD2</code> +9.25, <code>ENDOV</code> &minus;8.35, <code>MPG</code> &minus;3.55.</td>
+          </tr>
+          <tr>
+            <td><strong>RNA-vs-DNA Per-Site Tests</strong></td>
+            <td><code>SRR21715856</code> (ovary), <code>SRR29649339</code> (follicle), <code>SRR21715846</code> (head), <code>SRR20429709</code> (whole fish), <code>SRR21753546</code> (muscle)</td>
+            <td>Ovary SINE surge 4,094/M (11x head); per-site RNA-vs-DNA <em>r</em> = &minus;0.105 (ovary), +0.048 (follicle) vs +0.979 (DNA split-half).</td>
+          </tr>
+          <tr>
+            <td><strong>Metazoan &amp; Fire Coral Scan</strong></td>
+            <td><code>GCA_048565345.1</code> (<em>Mantella</em>), <code>GCA_965112645.1</code> / <code>ERR14048070</code> (<em>M. alcicornis</em>), <code>GCA_964656905.1</code> / <code>ERR14048086</code> (<em>M. complanata</em>), <code>GCA_029891345.1</code>, <code>GCA_965183905.1</code></td>
+            <td><em>Mantella</em>: 529 vs 56 (motif <em>r</em>=+0.403, 5&prime;-AA 2.08x). <em>M. alcicornis</em>: 52 vs 22 (1:1 alleles), 17/19 HiFi, motif <em>r</em>=&minus;0.365.</td>
+          </tr>
+          <tr>
+            <td><strong>HyPhy 3 &amp; BUSHWHACKER</strong></td>
+            <td>10 poeciliid codon alignments (<code>adad1</code>, <code>adad2</code>, <code>adar</code>, <code>adarb1b</code>, <code>adarb2</code>, <code>adat1</code>, <code>adat2</code>, <code>mpg</code>, <code>endov</code>, <code>rnaseh1</code> HBD on <code>CM065373.1</code>)</td>
+            <td>9/10 in stasis (<code>BUSTED</code> <em>p</em>=0.32&ndash;0.50); <code>RNASEH1</code> HBD <code>BUSTED</code> <em>p</em>=0.0071, <code>RELAX</code> <em>K</em>=49.98 (<em>p</em>=0.0417), <code>WALRUS</code> <em>p</em>=0.0359.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <a class="back-link" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Return to Conjectures Scorecard</a>
+      <span>Analysis executed strictly with in-house evolutionary software (SQUINT, BUSHWHACKER, WALRUS, HyPhy 3, Focaloop).</span>
+    </footer>
+  </div>
+</body>
+</html>
