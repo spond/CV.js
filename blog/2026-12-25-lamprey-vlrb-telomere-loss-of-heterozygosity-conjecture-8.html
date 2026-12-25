@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lamprey VLRB-to-Telomere Loss of Heterozygosity: Evaluating Conjecture #8 | Sergei L. Kosakovsky Pond</title>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sergeilkp">
+  <meta name="twitter:creator" content="@sergeilkp">
+  <meta name="twitter:title" content="Lamprey VLRB-to-Telomere Loss of Heterozygosity: Conjecture #8">
+  <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-25-lamprey-vlrb-telomere-loss-of-heterozygosity-conjecture-8.html">
+  <meta name="twitter:description" content="Across 73,000+ lamprey blood cells, 18.8M E. morii ONT reads, hagfish HiFi DNA, HyPhy 3 selection screens, and a 22-run Focaloop archive, lamprey VLRB cells lose distal chromosome 21 expression heterozygosity at 1x dosage while hagfish switches reflect germline paralog mosaicism.">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_8_card.png">
+  <meta property="og:title" content="Lamprey VLRB-to-Telomere Loss of Heterozygosity: Conjecture #8">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-25-lamprey-vlrb-telomere-loss-of-heterozygosity-conjecture-8.html">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_8_card.png">
+  <meta property="og:description" content="Blind review of Conjecture #8 using SQUINT, BUSHWHACKER, WALRUS, HyPhy 3, Focaloop v0.5.7, and OpenMP C callers: Evometer 88/100.">
+  <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --core-indigo: #1e40af;
+      --core-indigo-deep: #1e3a8a;
+      --clade-teal: #0f766e;
+      --bubble-ochre: #d97706;
+      --switch-terracotta: #b91c1c;
+      --text-dark: #111827;
+      --text-muted: #4b5563;
+      --bg-light: #f9fafb;
+      --border-gray: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.72;
+      color: var(--text-dark);
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+    .container-narrow {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header.blog-header {
+      border-bottom: 1px solid var(--border-gray);
+      padding: 1.35rem 0;
+      margin-bottom: 2.5rem;
+      background: var(--bg-light);
+    }
+    .header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .header-links-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      color: var(--text-muted);
+    }
+    .header-links-right a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .header-links-right a:hover { color: var(--core-indigo); text-decoration: underline; }
+    .back-link {
+      font-weight: 600;
+      color: var(--core-indigo);
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .post-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+    h1.post-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.75rem;
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 1.2rem 0;
+      color: #000000;
+    }
+    .lead {
+      font-size: 1.13rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.62;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 2rem;
+    }
+    .link-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      text-decoration: none;
+    }
+    .link-pill:hover { border-color: var(--core-indigo); }
+    .link-pill-primary {
+      background: var(--core-indigo);
+      border-color: var(--core-indigo);
+      color: #ffffff;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: 1.52rem;
+      margin-top: 2.6rem;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.02em;
+      color: #000000;
+      border-bottom: 2px solid var(--border-gray);
+      padding-bottom: 0.4rem;
+    }
+    p {
+      margin-bottom: 1.12rem;
+      font-size: 1.03rem;
+    }
+    .hero-dark-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 1.5rem 1.7rem;
+      margin: 1.8rem 0;
+      border: 1px solid #334155;
+    }
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      margin-bottom: 0.45rem;
+    }
+    .hero-headline {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+      line-height: 1.48;
+    }
+    .evometer-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.75rem 0;
+    }
+    .evometer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .evometer-score {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--core-indigo);
+    }
+    .evometer-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    .evo-pill {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 1.6rem 0;
+    }
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--core-indigo);
+      line-height: 1.2;
+    }
+    .stat-lbl {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .callout-box {
+      background-color: #eff6ff;
+      border-left: 4px solid var(--core-indigo);
+      padding: 1.15rem 1.35rem;
+      margin: 1.65rem 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .callout-warn {
+      background-color: #fffbeb;
+      border-left: 4px solid var(--bubble-ochre);
+      padding: 1.15rem 1.35rem;
+      margin: 1.65rem 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .figure-container {
+      margin: 2rem 0;
+    }
+    .figure-img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      display: block;
+    }
+    .figure-caption {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      line-height: 1.5;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 1rem 0;
+    }
+    .filter-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--core-indigo);
+      border-color: var(--core-indigo);
+      color: #ffffff;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.ledger-table th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+    table.ledger-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .mono-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      overflow-wrap: anywhere;
+    }
+    .text-right { text-align: right; }
+    .badge-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .badge-m1 { background: #dbeafe; color: #1e40af; }
+    .badge-m2 { background: #ccfbf1; color: #0f766e; }
+    .badge-m3 { background: #fef3c7; color: #92400e; }
+    .badge-m4 { background: #fee2e2; color: #991b1b; }
+    .badge-ctrl { background: #e2e8f0; color: #334155; }
+    .status-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .status-corroborated { background: #dcfce7; color: #166534; }
+    .status-mixed { background: #fef3c7; color: #92400e; }
+    .status-refuted { background: #fee2e2; color: #991b1b; }
+    .status-control { background: #e0e7ff; color: #3730a3; }
+    .budget-panel {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.6rem 0;
+    }
+    .budget-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+    footer.blog-footer {
+      border-top: 1px solid var(--border-gray);
+      margin-top: 3.5rem;
+      padding: 2rem 0 3rem 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    img, svg { max-width: 100%; height: auto; display: block; }
+    .figure-container img, figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    @media (max-width: 640px) {
+      h1.post-title { font-size: 2.0rem; }
+      .container-narrow { padding: 0 16px; }
+      .hero-dark-card, .evometer-box, .budget-panel { padding: 1rem 1.05rem; }
+      .evometer-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .link-pill { font-size: 0.72rem; padding: 6px 9px; }
+    }
+  </style>
+</head>
+<body>
+<header class="blog-header">
+  <div class="container-narrow">
+    <div class="header-nav">
+      <a class="back-link" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Claude Conjectures Report Card</a>
+      <div class="header-links-right">
+        <span style="text-transform:uppercase;letter-spacing:0.04em;font-weight:600;font-size:0.78rem;">Conjecture #8 &middot; 80th Review</span>
+        <a href="https://conjectures.claude.com/genome-gazing/8" target="_blank" rel="noopener">Original Conjecture #8 &#8599;</a>
+        <a href="../index.html">Sergei L. Kosakovsky Pond</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container-narrow">
+  <div class="post-meta">Adaptive Immunity &amp; Somatic Genetics</div>
+  <h1 class="post-title">Lamprey VLRB-to-Telomere Loss of Heterozygosity</h1>
+  <p class="lead">Across seventy-three thousand single lamprey blood cells, eighteen million long reads, hagfish germline genomic reads, and forty-seven evolutionary alignments, lamprey antibody-producing cells routinely silence or homogenize the distal arm of chromosome twenty-one while keeping one-fold transcript dosage.</p>
+
+  <div class="pill-row">
+    <a class="link-pill link-pill-primary" href="#sec-evometer">Evometer 88 / 100</a>
+    <a class="link-pill" href="#sec-chr21">73k+ Single Cells</a>
+    <a class="link-pill" href="#sec-emor">E. morii 10x ONT &amp; Synteny</a>
+    <a class="link-pill" href="#sec-hagfish">Hagfish HiFi Control</a>
+    <a class="link-pill" href="#sec-selection">HyPhy 3 Selection</a>
+    <a class="link-pill" href="#sec-ledger">Focaloop v0.5.7 &amp; Ledger</a>
+  </div>
+
+  <div class="hero-dark-card">
+    <div class="hero-eyebrow">Empirical Verdict &middot; Problem #82</div>
+    <div class="hero-headline">Strongly corroborated in lamprey antibody-producing cells across both sea lamprey and Arctic lamprey (polyclonal across singleton receptors, sharp boundary past the variable lymphocyte receptor B cluster, and copy-neutral 0.95–0.98&times; transcript dosage); refuted as interallelic recombination in Atlantic hagfish, where apparent parental switching already resides inside unrearranged germline tandem repeats.</div>
+    <div class="mono-cell" style="color:#cbd5e1;">
+      Pmar VLRB monoallelic: 39.8% / 54.8% vs 0.87% VLRA &amp; 3.5–4.5% blood | Lcam balanced: 16.9% (20.2% full) to 99.1% at 12 Mb | Dosage: 0.954–0.978x | Hagfish WGS DNA: 22.6% 5'->3a
+    </div>
+  </div>
+
+  <div class="evometer-box" id="sec-evometer">
+    <div class="evometer-head">
+      <div>
+        <strong style="font-size:1.05rem;">Evometer Score</strong>
+        <div class="mono-cell" style="color:#475569;">Formula: 8H + 5min(I, H+1) + 4N + 2T + D</div>
+      </div>
+      <div class="evometer-score">88 / 100</div>
+    </div>
+    <div class="evometer-bars">
+      <div class="evo-pill"><strong>H = 4/5</strong><br>Truth &amp; Support</div>
+      <div class="evo-pill"><strong>I = 5/5</strong><br>Biological Impact</div>
+      <div class="evo-pill"><strong>N = 5/5</strong><br>Novelty</div>
+      <div class="evo-pill"><strong>T = 3/5</strong><br>Lab Tractability</div>
+      <div class="evo-pill"><strong>D = 5/5</strong><br>Data Depth</div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-val">39.8% / 54.8%</div>
+      <div class="stat-lbl">Sea lamprey VLRB distal monoallelism vs 0.87% VLRA</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">0.954&ndash;0.978&times;</div>
+      <div class="stat-lbl">Copy-neutral transcript dosage ratio (vs 0.50&times; deletion)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">38.6% / 53.1%</div>
+      <div class="stat-lbl">Monoallelic rate inside singleton receptor clonotypes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">22.6% DNA</div>
+      <div class="stat-lbl">Hagfish HiFi genomic discordance matching RNA switches</div>
+    </div>
+  </div>
+
+  <h2 id="sec-chr21">1. The Puzzle: Does Antibody Assembly Strip Half a Lamprey Chromosome?</h2>
+  <p>Jawed vertebrates lock antibody expression to one chromosome by rearranging antigen receptor genes internally, leaving surrounding genes heterozygous. Jawless fishes assemble variable lymphocyte receptors through gene conversion instead, copying flanking leucine-rich repeats into an incomplete germline scaffold.</p>
+  <p>Conjecture eight makes an extraordinary genomic claim. It proposes that lamprey antibody-producing cells routinely lose heterozygosity across roughly ten megabases from the receptor locus to the chromosome end.</p>
+  <p>Three skeptical objections immediately threaten that interpretation. Clonal expansion of a few dividing lymphocytes could impersonate a widespread mechanism if one lucky mutant dominates the blood. Haploid terminal deletions would halve transcript output rather than leave diploid copy numbers intact. Finally, cross-mapping across tandem receptor paralogs or polymerase template switching could fabricate chimeric long reads.</p>
+
+  <h2>2. Polyclonal Monoallelism at Copy-Neutral One-Fold Dosage</h2>
+  <p>Custom compiled C allele callers scanned over seventy-three thousand valid blood cells across two sea lamprey specimens and an Arctic lamprey peripheral blood library. Held-out phasing splits cell barcodes into non-overlapping halves so the alleles used to call a cell never helped infer the chromosomal phase.</p>
+
+  <figure class="figure-container">
+    <img class="figure-img" src="images/c8_fig1.png" alt="Sea lamprey and Arctic lamprey chromosome 21 monoallelism, 1 Mb telomere boundary, and clonality independence">
+    <figcaption class="figure-caption"><strong>Figure 1.</strong> (A) Held-out distal chromosome 21 monoallelic rates in sea lamprey (P. marinus NC_133687.1 &gt;5.95 Mb: SRR38321595 VLRB 39.8% [127/319] vs VLRA 0.87% [4/462] and non-VLRB 4.53% [609/13,434]; SRR38321596 VLRB 54.8% [144/263] vs VLRA 0.86% [3/350] and non-VLRB 3.52% [356/10,106]) and Arctic lamprey (L. camtschaticum SRR37077293 mapped to L. reissneri NC_083780.1 &gt;5.8 Mb with MAF [0.35, 0.65] non-paralog filter: VLRB 16.85% held-out / 20.21% full vs proximal 5.09% and non-VLRB 13.24%), with copy-neutral transcript dosage ratios (0.975x, 0.954x, 0.978x). (B) 1 Mb haplotype share jumps at ~5.7 Mb and reaches 98.5–99.1% near the telomere. (C) Singleton CDR clonotypes show essentially identical monoallelism (38.6%, 53.1%, 16.9%) as expanded clones across 102–237 effective clones.</figcaption>
+  </figure>
+
+  <p>In sea lamprey blood, roughly forty to fifty-five percent of antibody-producing cells express only one parental haplotype past six megabases. Companion T-like cells expressing the sister receptor remain ninety-nine percent biallelic on the same chromosome arm, while non-lymphoid blood cells stay near four percent.</p>
+  <p>Clonal dominance fails completely as an explanation. Singleton cells carrying unique receptor sequences show virtually the same monoallelic rate as expanded clones. Over a hundred independent receptor clonotypes lose distal heterozygosity per animal, spanning both parental haplotypes evenly.</p>
+  <p>Transcript output settles the deletion objection just as cleanly. Dividing normalized distal chromosome twenty-one expression against control chromosomes yields median ratios between ninety-five and ninety-eight percent of biallelic cells. That invariant one-fold dosage points directly to copy-neutral mitotic recombination or chromosome-wide transcriptional silencing rather than uncompensated chromosome loss.</p>
+
+  <div class="callout-box">
+    <strong>Resolving Cross-Species Paralog Noise in Arctic Lamprey:</strong> Raw cross-mapping of Arctic lamprey (<code>SRR37077293</code>, 44,436 valid cells, 3,461 <code>VLRB</code>) onto the sister <em>Lethenteron reissneri</em> assembly (<code>NC_083780.1</code>) initially showed 26.7% apparent monoallelism proximal to the locus. Restricting markers to balanced diploid alleles in non-lymphoid cells (minor allele frequency 0.35&ndash;0.65) collapsed proximal artifacts to 5.09% while preserving a sharp transition across <code>VLRB</code> (<code>4.45&ndash;5.69 Mb</code>, bin 4: 56.0% major) out to 99.1% at bin 12 Mb (<code>dosage = 0.978&times;</code> across 236.9 effective clones). Note also that a separate sea lamprey short-read sample (<code>SRR31416759</code>, 101+101 bp) lacks inline 10x barcodes, confirming only the three barcoded blood cohorts carry cellular resolution.
+  </div>
+
+  <h2 id="sec-emor">3. Why Switched Long Reads Still Appear Biallelic, and Why VLRB Points Telomerically</h2>
+  <p>Single-cell long reads from Korean brook lamprey blood expose both real somatic mechanics and a tricky alignment pitfall. Standard reference anchoring initially skewed control cells by nearly nine to one because linked polymorphisms broke exact seeds. That bias was purely computational.</p>
+  <p>Replacing reference anchors with genome-unique symmetric seventeen-base probes fixed that asymmetry immediately. Once alleles were probed identically, non-lymphoid control monoallelism fell into balance, and sparse three-molecule sampling followed plain diploid binomial expectation around twenty-five percent.</p>
+
+  <figure class="figure-container">
+    <img class="figure-img" src="images/c8_fig2.png" alt="Korean brook lamprey 10x ONT VLRB parental switching and cross-species VLRB versus VLRA telomeric orientation">
+    <figcaption class="figure-caption"><strong>Figure 2.</strong> (A) E. morii blood 10x ONT (SRR28826946, 18.82M reads): UMI-deduplicated 5'-exon1 to 3'-constant switching reaches 20.04% in fully assembled spliced VLRB (388/1,936 UMIs; 328 P1->P2, 60 P2->P1) vs 16.73% in germline 3'-spacer transcripts (826/4,936 UMIs; 414 vs 412). Unbiased symmetric 17-mer probes yield 26.67% held-out distal CM165805.1 monoallelism in VLRB (12/45) vs 32.81% in non-VLRB (42/128) and 20.9% on control CM165800.1 (9/43), consistent with sparse 3-UMI binomial sampling (dashed 25% line). (B) Cross-species synteny across P. marinus (NC_133687.1 15.84 Mb; VLRB+ -> 2,752 telomeric repeats vs inward VLRA- on NC_133724.1), L. reissneri (NC_083780.1 15.94 Mb; VLRB+ vs inward VLRA- NC_083823.1), and E. morii (CM165805.1 12.74 Mb; VLRB- -> 14 left repeats vs VLRA- CM165827.1).</figcaption>
+  </figure>
+
+  <p>Dissecting molecular splicing marks separates somatic gene conversion from library chimeras inside the receptor transcript. Mature spliced molecules switch parental ends in twenty percent of transcripts, yet unspliced transcripts still carrying the intervening germline spacer also swap parental ends almost seventeen percent of the time.</p>
+  <p>Unlike mature sea lamprey blood cells, three of four purely switched long-read cells remained biallelic on distal markers. Two forces explain that contrast: genuine copy-choice gene conversion does not copy all the way to the telomere in every cell, while reverse transcriptase template switching blends parental ends inside pooled complementary libraries.</p>
+  <p>Comparative genome geometry explains why only the antibody locus shows distal monoallelism. Across all three lamprey genomes analyzed, the antibody locus sits five to eight megabases from a chromosome tip with transcription pointing straight outward toward telomeric repeats. Meanwhile, the T-like receptor sits inverted, pointing inward toward the centromere so break-induced replication cannot sweep through a distal chromosome arm.</p>
+
+  <h2 id="sec-hagfish">4. Hagfish Genomic Paralogs Mimic Interallelic Switching</h2>
+  <p>Extending the conjecture from lampreys to Atlantic hagfish reveals a decisive genomic trap. Full-length long-read complementary libraries from hagfish peripheral blood show twenty-one percent apparent switching between five-prime and three-prime markers, nearly matching lamprey numbers.</p>
+  <p>Sequencing data from unrearranged hagfish genomic DNA shatters the interallelic recombination explanation. Long genomic reads spanning the multi-copy hagfish cluster already encode almost twenty-three percent five-prime-to-three-prime discordance and twenty percent internal three-prime discordance before any lymphocyte ever differentiates.</p>
+
+  <figure class="figure-container">
+    <img class="figure-img" src="images/c8_fig3.png" alt="Hagfish germline HiFi WGS VLRB cluster mosaicism reproducing FL-cDNA switches above a 4.68% single-copy RT chimera floor">
+    <figcaption class="figure-caption"><strong>Figure 3.</strong> (A) Atlantic hagfish HiFi genomic DNA (ERR12303935) spanning the 2.72 Mb NC_136265.1 tandem VLRB cluster exhibits 22.57% (65/288) 5'->3a and 20.07% (58/289, 56:2 P2->P1 asymmetry) 3a<->3b discordance—quantitatively reproducing FL-cDNA ERR13757949 RNA (16.06% [149/928] and 17.90% [157/877, 150:7 asymmetry]) and pooled Animal 1 clustered assemblies (20.59% [208/1,010]). (B) Across 57 heterozygous non-VLR control loci (&gt;=500 bp), true single-copy genes (n=18) establish a 4.68% (82/1,752) RT chimera baseline separate from multi-copy paralogs (n=30, &gt;25%), plus 15 identical LRR cores shared across Animal 1 and Animal 2 (ERR13757950) from SMRT-cell index bleed.</figcaption>
+  </figure>
+
+  <p>Both genomic DNA and expressed blood transcripts share an identical fifty-to-one directional bias across nested constant haplotypes. Those discordant molecules come from reading across adjacent tandem cassettes sitting along a single nearly three-megabase chromosomal array rather than mitotic recombination between homologs.</p>
+  <p>Single-copy non-receptor heterozygous genes inside the same hagfish blood runs settle the technical library floor at just under five percent template-switching chimeras. Even multiplex sequencing index bleed leaves fifteen identical variable cores shared across two distinct animals sequenced on one cell. Whatever drives chromosome-arm loss in lamprey antibody cells does not explain hagfish chimeric reads.</p>
+
+  <h2 id="sec-selection">5. Helicasome Divergence and Purifying Selection Beyond the Break</h2>
+  <p>If lampreys routinely repair assembly breaks by break-induced replication all the way to the telomere, their recombination machinery and downstream genes should carry evolutionary scars. Forty-seven codon-aware evolutionary alignments across jawless and jawed vertebrates test both predictions directly.</p>
+
+  <figure class="figure-container">
+    <img class="figure-img" src="images/c8_fig4.png" alt="HyPhy 3 evolutionary selection across BIR factors and distal chromosome 21 vs chromosome 7 orthologs">
+    <figcaption class="figure-caption"><strong>Figure 4.</strong> (A) HyPhy 3 RELAX, WALRUS, and ESM-FEL across vertebrate recombination/BIR genes (cyclostome foreground): BLM shows significant selection intensification (K=1.89, p=0.0088; WALRUS p=6.14e-5; 102 ESM-FEL hyper-purifying sites), whereas POLD3 (K=0.43, p=0.0012) and WRN (K=0.32, p=8.1e-8) show significant relaxation, PIF1 is neutral-K (K=1.06, p=0.91; WALRUS p=0.0031), and RAD52 trends toward intensification (K=4.58, p=0.056). (B) Distal chromosome 21 orthologs (&gt;=5.8 Mb, n=15, median omega=0.214, median K=1.22, 4 intensified vs 1 relaxed) exhibit tighter purifying constraint than centromeric chromosome 21 (n=5, 0.263) or control chromosome 7 (n=22, 0.243, K=0.87).</figcaption>
+  </figure>
+
+  <p>Bloom syndrome helicase, the primary enzyme suppressing crossover recombination and stabilizing stalled replication forks, exhibits almost twofold selection intensification in cyclostomes alongside more than a hundred hyper-purifying sites. Conversely, the polymerase subunit driving break-induced replication synthesis and Werner helicase show sharp evolutionary relaxation.</p>
+  <p>Genes residing along the distal ten-megabase tail of chromosome twenty-one follow the classic evolutionary prediction for routine somatic hemizygosity or homozygosity. Compared with proximal genes and control chromosome seven, distal genes maintain lower nonsynonymous substitution rates and fourfold more genes under intensified selection than relaxation. Exposing recessive mutations inside mature lymphocytes appears to tighten purifying constraint across that entire chromosome tip.</p>
+
+  <div class="callout-warn">
+    <strong>Open Mechanistic Gate (Copy-Neutral BIR vs Chromosome Silencing):</strong> Single-cell RNA phasing alone proves only monoallelic <em>expression</em> at <code>0.95&ndash;0.98&times;</code> transcript dosage. Distinguishing physical copy-neutral mitotic homozygosity (break-induced replication to the telomere) from chromosome-wide allelic epigenetic silencing requires phasing both alleles directly in sorted single-cell genomic <code>DNA</code>.
+  </div>
+
+  <h2 id="sec-ledger">6. Compressed Cohort Replay and the Distal Chromosome Twenty-One Signal</h2>
+  <p>Twenty-two public lamprey and hagfish sequencing runs were distilled via reference-guided unitig streaming into a portable fifteen-megabyte archive. That pipeline reduced over one hundred thirty gigabytes of raw sequencing reads nearly eighteen-fold before producing an offline replay bundle.</p>
+
+  <figure class="figure-container">
+    <img class="figure-img" src="images/c8_fig5.png" alt="Focaloop v0.5.7 17.6x Logan unitig wire reduction and offline q3 volcano identifying distal chr21 LOC116944459 as #1 DEG">
+    <figcaption class="figure-caption"><strong>Figure 5.</strong> (A) Focaloop v0.5.7 compresses 131.58 GB raw RNA-seq (7.49 GB Logan unitigs, 17.6x wire reduction across 22 cyclostome runs) into c8.focaloop.tar.zst (15,156,455 bytes, zstd -t verified) and answers three chained offline contrasts (q1: 249 DEGs, q2: 710 DEGs, q3: 187 DEGs) with zero new bytes and blocked sockets. (B) Offline contrast q3 (L. camtschaticum immune vs non-immune tissues, n=11) identifies distal chr21 LOC116944459 (NC_133687.1 9.11 Mb, log2FC=+4.67, p=2.24e-12) as the single strongest genome-wide DEG alongside VLRB-locus LOC116944518 (5.58 Mb, +3.87, p=5.96e-8), without global distal chr21 inflation (15.1% vs 13.5% rest of genome).</figcaption>
+  </figure>
+
+  <p>Three chained differential expression contrasts executed completely offline against the compressed archive without touching network sockets. Inside Arctic lamprey immune tissues, the single strongest differentially expressed locus in the entire genome sits three megabases downstream of the antibody cluster on distal chromosome twenty-one.</p>
+  <p>Total gene counts along that distal arm show no wholesale overexpression relative to the rest of the genome. Only localized immune-activated genes rise. Bulk distal transcription stays balanced near parity.</p>
+
+  <h2>7. Interactive Evidence Ledger</h2>
+  <p>Every primary dataset, control assay, and evolutionary model evaluated across lampreys and hagfish is indexed below. Filtering isolates single-cell mapping, long-read splicing mechanics, hagfish germline DNA controls, evolutionary selection, and offline replay.</p>
+
+  <div class="filter-row" id="ledgerFilters">
+    <button class="filter-btn active" onclick="filterLedger('all', this)">All Evidence (11)</button>
+    <button class="filter-btn" onclick="filterLedger('m1', this)">Single-Cell Chr21</button>
+    <button class="filter-btn" onclick="filterLedger('m2', this)">E. morii &amp; Synteny</button>
+    <button class="filter-btn" onclick="filterLedger('m3', this)">Hagfish Controls</button>
+    <button class="filter-btn" onclick="filterLedger('m4', this)">HyPhy 3 &amp; Focaloop</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="ledger-table" id="ledgerTable">
+      <thead>
+        <tr>
+          <th>Track</th>
+          <th>Primary Evaluation</th>
+          <th>Measured Result</th>
+          <th>Interpretation</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="m1"><td><span class="badge-cat badge-m1">SC</span></td><td>P. marinus blood 10x held-out phasing (SRR38321595, SRR38321596)</td><td class="mono-cell">VLRB 39.8% (127/319) &amp; 54.8% (144/263) vs VLRA 0.87% &amp; 0.86%; non-VLRB 4.53% &amp; 3.52%</td><td>Strict VLRB lineage specificity</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+        <tr data-cat="m1"><td><span class="badge-cat badge-m1">SC</span></td><td>Clonality independence &amp; 1x transcript dosage (Pmar &amp; Lcam balanced)</td><td class="mono-cell">Singletons 38.6%, 53.1%, 16.9% mono; exp(H)=104.2, 102.0, 236.9; dosage 0.975x, 0.954x, 0.978x</td><td>Refutes clonal dominance &amp; 0.5x deletion</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+        <tr data-cat="m1"><td><span class="badge-cat badge-m1">SC</span></td><td>Arctic lamprey PBMC2 (SRR37077293 mapped to Lrei NC_083780.1)</td><td class="mono-cell">MAF [0.35, 0.65] filter: proximal 5.09% -> 16.85% held-out / 20.21% full (99.1% at 12 Mb)</td><td>Conserved sharp ~5.7 Mb LOH step</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+        <tr data-cat="m2"><td><span class="badge-cat badge-m2">LR</span></td><td>E. morii blood ONT UMI switch x splicing state (SRR28826946, 18.8M)</td><td class="mono-cell">Assembled (spacer3-): 388/1,936 (20.04%); germline spacer3+: 826/4,936 (16.73%)</td><td>Mix of local conversion &amp; RT chimeras</td><td><span class="status-pill status-mixed">Mixed</span></td></tr>
+        <tr data-cat="m2"><td><span class="badge-cat badge-m2">LR</span></td><td>E. morii unbiased Sym17 distal CM165805.1 LOH &amp; switched cells</td><td class="mono-cell">Held-out VLRB 26.7% (12/45) vs non-VLRB 32.8% (42/128); 3/4 pure-switched stay biallelic</td><td>Local conversion / sparse 3-UMI binomial limit</td><td><span class="status-pill status-mixed">Mixed</span></td></tr>
+        <tr data-cat="m2"><td><span class="badge-cat badge-m2">SY</span></td><td>SQUINT cross-species VLRB vs VLRA telomeric orientation (Pmar/Lrei/Emor)</td><td class="mono-cell">VLRB+ -> 2,752 repeats (Pmar), VLRB+ (Lrei), VLRB- -> 14L repeats (Emor); all VLRA- inward</td><td>Explains why VLRA lacks distal LOH</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+        <tr data-cat="m3"><td><span class="badge-cat badge-m3">HG</span></td><td>M. glutinosa FL-cDNA (ERR13757949-53) vs HiFi WGS DNA (ERR12303935)</td><td class="mono-cell">DNA 5'->3a 22.57% (65/288), 3a<->3b 20.07% (56:2); RNA 16.06% &amp; 17.90% (150:7) across NC_136265.1</td><td>Germline multi-locus cluster mosaicism</td><td><span class="status-pill status-refuted">Paralog Trap</span></td></tr>
+        <tr data-cat="m3"><td><span class="badge-cat badge-m3">HG</span></td><td>Hagfish 57 heterozygous non-VLR controls &amp; PacBio SMRT bleed</td><td class="mono-cell">18 single-copy genes: 82/1,752 (4.68% RT); 30 multicopy (&gt;25%); 15 LRR cores bleed ERR13757950</td><td>Cleanly separates RT floor &amp; bleed</td><td><span class="status-pill status-control">Control</span></td></tr>
+        <tr data-cat="m4"><td><span class="badge-cat badge-m4">EV</span></td><td>HyPhy 3 BIR machinery (BLM, WRN, POLD3, PIF1, RAD52)</td><td class="mono-cell">BLM K=1.89 (p=0.0088, 102 HP); POLD3 K=0.43 (p=0.0012); WRN K=0.32 (p=8.1e-8)</td><td>Cyclostome helicase divergence</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+        <tr data-cat="m4"><td><span class="badge-cat badge-m4">EV</span></td><td>Distal chr21 (&gt;=5.8 Mb, n=15) vs centromeric (n=5) vs chr7 (n=22)</td><td class="mono-cell">Distal w=0.214 (K=1.22, 4 int/1 rel) vs centro 0.263 vs chr7 0.243 (K=0.87)</td><td>Purifying purging on exposed distal arm</td><td><span class="status-pill status-corroborated">Corroborated</span></td></tr>
+        <tr data-cat="m4"><td><span class="badge-cat badge-ctrl">FL</span></td><td>Focaloop v0.5.7 c8.focaloop.tar.zst (15,156,455 bytes, 17.6x Logan)</td><td class="mono-cell">q1 249 DEGs; q2 710 DEGs; q3 187 DEGs (0 new bytes); #1 DEG LOC116944459 at chr21 9.11 Mb (+4.67)</td><td>Reproducible offline transcript contrast</td><td><span class="status-pill status-control">Control</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>8. Three-Gate Experimental Validation Plan</h2>
+  <p>Running blind whole-genome single-cell sequencing across unfractionated tissues and untested hagfish cohorts would cost nearly one hundred seventy thousand dollars. Targeting sorted lamprey lymphocytes for single-cell DNA allele phasing resolves the last mechanistic gate for twenty-four thousand four hundred dollars.</p>
+
+  <div class="budget-panel">
+    <div class="budget-summary">
+      <div>
+        <strong id="budgetTitle" style="font-size:1.05rem;">3-Gate Focused Validation Plan ($24,400)</strong>
+        <div id="budgetSubtitle" class="mono-cell" style="color:#0f766e;">Saves $143,600 (85.5% reduction vs naive $168,000)</div>
+      </div>
+      <div class="filter-row" style="margin:0;">
+        <button id="btnFocused" class="filter-btn active" onclick="toggleBudget('focused')">3-Gate Focused ($24,400)</button>
+        <button id="btnNaive" class="filter-btn" onclick="toggleBudget('naive')">Naive Exhaustive ($168,000)</button>
+      </div>
+    </div>
+    <div class="table-wrap" style="margin-bottom:0;">
+      <table class="ledger-table">
+        <thead>
+          <tr><th>Gate / Category</th><th>Experimental Assay</th><th>Scale</th><th class="text-right">Cost</th></tr>
+        </thead>
+        <tbody id="budgetFocusedBody">
+          <tr><td>Gate 1: DNA BIR vs Silencing</td><td>Single-cell parallel DNA + RNA amplicon phasing &amp; ddPCR across sorted P. marinus VLRB+ vs VLRA+ cells targeting heterozygous markers on NC_133687.1 (&gt;6 Mb vs &lt;5 Mb)</td><td class="mono-cell">3 sorted replicates</td><td class="mono-cell text-right">$9,200</td></tr>
+          <tr><td>Gate 2: E. morii Switch Linkage</td><td>Sorted E. morii VLRB+ single-cell DNA + full-length cDNA linkage tracking whether 5'-to-3' switched alleles show telomeric LOH or local conversion</td><td class="mono-cell">3 sorted pools</td><td class="mono-cell text-right">$7,400</td></tr>
+          <tr><td>Gate 3: Helicasome Perturbation</td><td>Targeted BLM / POLD3 / RAD52 perturbation in primary lamprey lymphoid VLRB assembly assays quantifying distal monoallelic shifts</td><td class="mono-cell">3 perturbation arms</td><td class="mono-cell text-right">$7,800</td></tr>
+        </tbody>
+        <tbody id="budgetNaiveBody" style="display:none;">
+          <tr><td>Naive</td><td>Unsorted whole-genome single-cell sequencing across multi-tissue lamprey cohorts</td><td class="mono-cell">18 captures &times; $4,500</td><td class="mono-cell text-right">$81,000</td></tr>
+          <tr><td>Naive</td><td>Multi-species hagfish long-read clonal screening without germline WGS paralog phasing</td><td class="mono-cell">16 captures &times; $3,000</td><td class="mono-cell text-right">$48,000</td></tr>
+          <tr><td>Naive</td><td>Unguided genome-wide selection and chromatin accessibility screen across cyclostome tissues</td><td class="mono-cell">14 assays &times; $2,785</td><td class="mono-cell text-right">$39,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="blog-footer">
+    <div>Conjecture #8 (Problem #82, 80th Review) &middot; Pure In-House Stack: SQUINT v0.2.4, BUSHWHACKER, WALRUS, HyPhy 3 v0.3.0 (FEL, RELAX, PRIME, ESM-FEL), Focaloop v0.5.7, and compiled OpenMP C callers (0 legacy tools).</div>
+    <div style="margin-top:8px;"><a href="2026-12-18-claude-conjectures-scorecard.html" style="color:var(--core-indigo);font-weight:600;text-decoration:none;">&larr; All Evaluated Conjectures</a> &middot; <a href="https://conjectures.claude.com/genome-gazing/8" target="_blank" rel="noopener" style="color:var(--text-muted);text-decoration:none;">Original Conjecture #8 &#8599;</a> &middot; <a href="../index.html" style="color:var(--text-muted);text-decoration:none;">Home</a></div>
+  </footer>
+</main>
+
+<script>
+function filterLedger(cat, btn) {
+  document.querySelectorAll('#ledgerFilters .filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#ledgerTable tbody tr').forEach(tr => {
+    tr.style.display = (cat === 'all' || tr.getAttribute('data-cat') === cat) ? '' : 'none';
+  });
+}
+function toggleBudget(mode) {
+  const isFocused = (mode === 'focused');
+  document.getElementById('budgetFocusedBody').style.display = isFocused ? '' : 'none';
+  document.getElementById('budgetNaiveBody').style.display = isFocused ? 'none' : '';
+  document.getElementById('btnFocused').classList.toggle('active', isFocused);
+  document.getElementById('btnNaive').classList.toggle('active', !isFocused);
+  document.getElementById('budgetTitle').textContent = isFocused
+    ? '3-Gate Focused Validation Plan ($24,400)'
+    : 'Naive Exhaustive Screening Plan ($168,000)';
+  document.getElementById('budgetSubtitle').textContent = isFocused
+    ? 'Saves $143,600 (85.5% reduction vs naive $168,000)'
+    : 'Unscreened multi-tissue WGS + hagfish screens (+$143,600 overhead)';
+}
+</script>
+</body>
+</html>
