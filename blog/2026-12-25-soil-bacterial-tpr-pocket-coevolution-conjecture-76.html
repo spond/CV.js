@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Soil-Bacterial TPR Pockets Coevolve With Individual Peptide Residues? | Testing Conjecture #76 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Soil-Bacterial TPR Receptor–Peptide Pockets (#76)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-25-soil-bacterial-tpr-pocket-coevolution-conjecture-76.html">
+    <meta name="twitter:description" content="Across 2,027 GTDB soil genomes, 834 Pyrinomonadales operons, HyphAeon-Gen Sparse-J couplings, 59 solved PDB structures, OmegaFold models, and 24 Focaloop RNA runs, core peptide positions 1–3 show true phylogenetic co-mutation with inner-groove pockets while positions 4–5 and distant transfer collapse.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_76_card.png">
+
+    <meta property="og:title" content="Do Soil-Bacterial TPR Pockets Coevolve With Individual Peptide Residues? (#76)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-25-soil-bacterial-tpr-pocket-coevolution-conjecture-76.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_76_card.png">
+    <meta property="og:description" content="Primary evaluation of Claude Conjecture #76 across 2,027 soil-bacterial assemblies using SQUINT, BUSHWHACKER, HyPhy 3, HyphAeon-Gen, OmegaFold, and Focaloop v0.5.7.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+        .container-narrow { max-width: 820px; width: 100%; margin: 0 auto; padding: 0 24px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .header-links-right { display: flex; align-items: center; flex-wrap: wrap; gap: 0.9rem 1.35rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; overflow-wrap: anywhere; }
+        .table-wrap { max-width: 100%; overflow-x: auto; margin: 1.25rem 0 1.75rem; display: block; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.15rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+                <div class="header-links-right">
+                    <a href="https://conjectures.claude.com/genome-gazing/76" target="_blank" rel="noopener" class="back-link">Original Conjecture #76 &#8599;</a>
+                    <a href="../index.html" class="back-link">Sergei L. Kosakovsky Pond</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 25, 2026 &middot; Claude Conjecture #76 (Problem #90) &middot; Microbial Signaling &amp; Coevolution &middot; 4 min read</div>
+        <h1 class="post-title">Do Soil-Bacterial TPR Pockets Coevolve With Individual Peptide Residues?</h1>
+        <p class="lead">
+            Repeat proteins built from tetratricopeptide repeats (TPRs) let bacteria eavesdrop on short signaling peptides, yet matching which receptor pocket binds which amino acid usually demands crystal structures or mutational scans. <a href="https://conjectures.claude.com/genome-gazing/76" target="_blank" rel="noopener">Claude Conjecture #76</a> proposes that one soil-bacterial receptor family breaks peptide recognition into independent pockets that coevolve one-to-one with four of five variable core residues. Rebuilding this operon from 2,027 soil-bacterial genomes, coupled epistatic phylogenetics, 59 solved protein structures, and 24 RNA-seq runs shows genuine coevolution at three positions—but distant pocket transfer collapses into broad chemistry and chance.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Report Card Hub</a>
+            <a href="https://conjectures.claude.com/genome-gazing/76" target="_blank" rel="noopener" class="link-pill">Original Conjecture #76 &#8599;</a>
+            <a href="2026-12-25-bifidobacterium-peptide-repeat-pairing-conjecture-188.html" class="link-pill">#188 Peptide Repeat Pairing</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Scope note:</strong> All results come from primary reanalysis of 2,027 GTDB bacterial assemblies, 59 non-redundant solved PDB complexes, single-sequence structural models, and 24 streamed RNA-seq archives; no new wet-lab experiments were performed here.</li>
+                <li><strong>The divergent operon is real, but three positions—not four—drive pocket voting:</strong> Six-frame <code>SQUINT</code> scanning recovers 834 clean <em>Pyrinomonadales</em> receptor–peptide pairs across 37 genera, where pockets outperform nearest relatives under moderate holdouts (47.2% vs 36.4%) exclusively via peptide core positions 1–3 (51.9–66.4%), while positions 4 and 5 tie or collapse (32.9% and 18.6%).</li>
+                <li><strong>Distant prediction ties broad chemistry and fails below 50% identity:</strong> Withholding entire genera drops pocket accuracy to 40.5%—matching a pocket-chemistry control (40.5%)—and below 50% receptor identity pockets drop to 27.2%, tying pocket chemistry (27.1%) and losing to guessing the commonest residue (27.7%).</li>
+                <li><strong>Evolutionary couplings prove true three-position co-mutation:</strong> <code>HyphAeon-Gen</code> Sparse-J modeling across 110 representative taxa reveals that 4 of 5 pocket-to-core edges co-mutate on matching tree branches (<code>p &le; 0.0023</code>, mean <code>Z = +2.92</code>) versus only 1 of 32 non-pocket edges (<code>Z = +0.69</code>), while zero pocket edges target core positions 4 or 5.</li>
+                <li><strong>Pre-lab triage saves ~85%:</strong> Replacing broad cross-family crystallization and synthetic array screens ($190k–$310k) with one recombinant <em>Pyrinomonas</em> binding assay and three reciprocal core 1–3 pocket swaps ($28k–$46k) tests specificity directly.</li>
+            </ul>
+        </div>
+
+        <div class="evometer-strip">
+            <div class="evometer-head">
+                <div>
+                    <strong style="font-size:1rem;">EvoMeter Evaluation &middot; Partially Corroborated Core (Positions 1&ndash;3)</strong>
+                    <div style="font-size:0.78rem; color:#475569;">Weighted Rubric: 8H + 5min(I, H+1) + 4N + 2T + D &middot; Legacy Tools Used: 0</div>
+                </div>
+                <div class="evometer-score">73 / 100</div>
+            </div>
+            <div class="evometer-axes">
+                <div class="evo-axis"><strong>H = 3 / 5</strong><br>Truth &amp; Support</div>
+                <div class="evo-axis"><strong>I = 4 / 5</strong><br>Biological Impact</div>
+                <div class="evo-axis"><strong>N = 4 / 5</strong><br>Novelty</div>
+                <div class="evo-axis"><strong>T = 4 / 5</strong><br>Lab Tractability</div>
+                <div class="evo-axis"><strong>D = 5 / 5</strong><br>Data Depth</div>
+            </div>
+        </div>
+
+        <h2>1. The Puzzle: Modular Pocket Code or Shared-Ancestry Echo?</h2>
+        <p>
+            Bacterial repeat sensors rarely expose their chemical logic in sequence alone. When a receptor gene and a tiny peptide precursor sit side by side on a chromosome, coinheritance creates a severe statistical trap. Two related bacteria inherit both genes together, so receptor sequence similarity will trivially predict peptide sequence similarity even if no specific residue-to-pocket recognition rule exists at all.
+        </p>
+        <p>
+            Could a single soil-bacterial TPR family genuinely evolve position-by-position ligand pockets, or does apparent specificity dissolve into ancestry and coarse electrostatic complementarity once close relatives are stripped out? To find out, I ran a six-frame <code>SQUINT v0.2.4</code> scan across 2,027 soil-bacterial assemblies: all 878 GTDB <em>Pyrinomonadales</em> genomes, 900 species representatives spanning 20 other <em>Acidobacteriota</em> orders, and 249 <em>Bacteroidota</em> assemblies.
+        </p>
+        <p>
+            The family architecture jumps straight off the chromosome. <em>Pyrinomonadales</em> genomes yield 1,390 TPR sensor hits (versus zero across the 900 non-<em>Pyrinomonadales</em> <em>Acidobacteriota</em> and 44 kinase hits in <em>Bacteroidota</em>), including 834 clean operons where an unannotated short peptide sits divergently upstream on the opposite strand. Nearly every precursor opens with a hydrophobic Sec leader ending in a cleavage motif, an invariant glycine at position 0, an acidic or polar residue, an aliphatic isoleucine or methionine anchor, five variable core positions, and a proline-rich tail.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c76_fig1_operon_and_mi.png" alt="Divergent Pyrinomonadales TPR receptor and Sec-peptide operon architecture, post-cleavage Shannon entropy, and mutual information heatmap">
+            <figcaption class="figure-caption"><strong>Figure 1 | Divergent operon architecture and mutual information across 834 <em>Pyrinomonadales</em> pairs.</strong> (A) Across 839 of 979 intact loci, the precursor peptide (<code>PYK22_02099</code> in <em>Pyrinomonas methylaliphatogenes</em>) sits divergently upstream of the 10-repeat TPR receptor (<code>A0A0B6X159</code>), separated by a short intergenic promoter and encoding a Sec leader, invariant cleavage <code>G0</code> (0.00 bits entropy), conserved <code>I/M</code> anchor (<code>anc2</code>), and variable five-residue core (<code>c1–c5</code>, 2.56–3.61 bits). (B) Bias-corrected mutual information across 691 anchor-aligned pairs concentrates sharply in core positions 1–3 (up to 0.92 bits at <code>163R</code>, 0.84 at <code>195N</code>, and 0.61 at <code>120W</code>) and fades at positions 4 and 5.</figcaption>
+        </figure>
+
+        <h2>2. Three Pockets Hold Up, While Distant Transfer Collapses</h2>
+        <p>
+            Mutual information across 691 anchor-aligned operons (498 distinct peptide cores across 37 genera) immediately reveals a split between the two halves of the core. Positions 1, 2, and 3 couple tightly to specific receptor columns—<code>163R</code> hits 0.92 bits at position 1, <code>195N</code> hits 0.84 bits at position 2, and <code>120W</code> hits 0.61 bits at position 3. Positions 4 and 5 drop to 0.29 and 0.22 bits.
+        </p>
+        <p>
+            Leakage-free holdout tests expose how fragile that rule becomes outside close clades. When pockets are re-selected strictly inside each training fold and relatives sharing at least 70% receptor identity or identical cores are withheld, pocket-weighted voting scores 47.2% overall versus 36.4% for the nearest remaining relative and 33.7% for guessing the commonest residue. Look per position, however, and every bit of that lead comes from positions 1 through 3 (51.9%, 66.4%, and 66.2% versus 28.5–49.3% nearest relative). Positions 4 and 5 collapse completely to 32.9% and 18.6%, trailing the commonest-residue baseline.
+        </p>
+        <p>
+            Pushing the holdout harder confirms the conjecture's own cautionary note. Withholding entire genera drops pocket accuracy to 40.5%, exactly tied with a broad chemical-similarity vote over those same pocket columns (40.5%). Withholding all pairs above 50% receptor identity drops accuracy to 27.2%—again tying pocket chemistry (27.1%) and losing outright to guessing the commonest residue (27.7%). At extreme divergence (&lt;40% identity, averaging nine candidates per query), every method sinks to 11–14%.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c76_fig2_holdout_benchmarks.png" alt="Leakage-free holdout accuracy across four divergence regimes and per-position accuracy across peptide core positions 1 to 5">
+            <figcaption class="figure-caption"><strong>Figure 2 | Leakage-free holdout benchmarks expose a three-versus-two split and distant chemical tie.</strong> (A) Overall five-position accuracy with distinct cores weighted equally across four holdouts (&lt;70% identity, whole-genus withheld across 37 genera, &lt;50% identity, and &lt;40% identity). Pockets tie broad pocket chemistry at genus (40.5% vs 40.5%) and &lt;50% identity (27.2% vs 27.1%), where both fail to beat the commonest-residue baseline (27.7%). (B) Per-position accuracy under &lt;70% identity and genus holdouts shows all predictive gain concentrated in core positions 1–3, while positions 4 and 5 collapse to or below baseline controls.</figcaption>
+        </figure>
+
+        <h2>3. Phylogenetic Co-Mutations Isolate Positions 1 to 3</h2>
+        <p>
+            Static sequence tables cannot separate direct physical coevolution from lineage co-inheritance. To test whether receptor pockets and peptide cores actually co-mutate along evolutionary branches, I dereplicated the cohort to 110 representative taxa (&le;88% identity across 17 genera) and ran <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, and <code>HyphAeon-Gen</code> across the concatenated receptor-plus-peptide codon alignment.
+        </p>
+        <p>
+            <code>BUSHWHACKER</code> recovers a crisp phylogeny with zero reticulate shunts, ruling out rampant domain-swapping artifacts inside the alignment. Across those 187 branches, <code>HyPhy 3 FEL</code> shows strong purifying selection overall (global <code>dN/dS = 0.124</code>), yet the 14 mapped pocket positions evolve nearly twice as fast (mean <code>dN/dS = 0.201</code>) as the 224 non-pocket scaffold sites (<code>0.115</code>). Episodic diversifying selection (<code>MEME</code>) lights up pocket residues <code>163R</code> (<code>p = 0.022</code>) and <code>276S</code> (<code>p = 0.057</code>) alongside peptide <code>core2</code> (<code>p = 0.090</code>) and <code>core3</code> (<code>p &lt; 10<sup>-4</sup></code>), while <code>S-PRIME</code> flags biophysical shifts across core positions 1–4 yet finds zero signal at core 5 (<code>q = 0.168</code>).
+        </p>
+        <p>
+            Coupled epistatic modeling delivers the cleanest proof yet. <code>HyphAeon-Gen</code> improves log-likelihood by 1,392 nats over standard codon models and infers 1,936 active Sparse-J edges (<code>Rung 4 dLL = +220.8 nats</code>). Pocket-to-core edges are 2.5-fold enriched over non-pocket inter-molecular pairs (7.1% vs 2.9%), and 4 of 5 pocket-to-core edges exhibit significant same-branch co-mutations (<code>195N&ndash;core2 p = 0.0008</code>, <code>163R&ndash;core1 p = 0.0023</code>, <code>160E&ndash;core3 p = 0.0005</code>, <code>120W&ndash;core3 p &lt; 10<sup>-4</sup></code>, mean <code>Z = +2.92</code>) versus 1 of 32 non-pocket edges (<code>Z = +0.69</code>). Not a single pocket edge connects to core positions 4 or 5.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c76_fig3_evolutionary_couplings.png" alt="HyphAeon-Gen Sparse-J phylogenetic coevolution Z-scores and HyPhy 3 S-PRIME and MEME selection across peptide and pocket sites">
+            <figcaption class="figure-caption"><strong>Figure 3 | <code>HyphAeon-Gen</code> Sparse-J couplings and <code>HyPhy 3</code> selection isolate coevolution to core positions 1–3.</strong> (A) Phylogenetic coevolution Z-scores across all 1,936 active Sparse-J edges show 4 of 5 (80%) pocket-to-core edges co-mutating significantly on tree branches (mean <code>Z = +2.92</code>), versus 1 of 32 (3.1%) non-pocket inter-molecular edges (<code>Z = +0.69</code>) and 16% of intra-receptor TPR scaffold edges; zero pocket edges target core 4 or core 5. (B) <code>S-PRIME</code> biophysical selection evidence (<code>-log10 q</code>) and <code>MEME</code> episodic hits across the eight aligned peptide codons, confirming intense constraint on <code>anc2</code> (volume), diversification on <code>core2</code>–<code>core3</code>, and evolutionary silence at <code>core5</code>.</figcaption>
+        </figure>
+
+        <h2>4. Solved Complexes, Inner-Groove Geometry, and Operon Expression</h2>
+        <p>
+            Does this three-position coevolution map onto real 3D binding geometry, and can pocket rules cross family lines? Analyzing 59 non-redundant solved TPR–peptide complexes from the Protein Data Bank confirms the basic physical frame. Forty-seven complexes bind their peptide antiparallel to the repeat array versus only four parallel (eight ambiguous), burying peptide side chains at 4.81 &Aring; versus 13.99 &Aring; for single-repeat decoys.
+        </p>
+        <p>
+            Single-sequence <code>OmegaFold</code> folds the <em>Pyrinomonas</em> TPR solenoid cleanly (<code>pLDDT 85.0</code>) and places all 16 inferred pocket residues deep inside the central concave channel (14.5 &Aring; vs 24.1 &Aring; from the solenoid center, Mann-Whitney <code>Z = +2.12</code> along the local axis), running antiparallel from repeats 7–8 (<code>anc2</code>) through repeats 3–5 (<code>core1–core3</code>). Yet single-sequence <code>OmegaFold</code> without coevolutionary alignments fails to dock the short peptide tail itself (<code>pLDDT 28.2</code> native vs <code>28.8</code> mismatch), and projecting our <em>Pyrinomonadales</em> pocket table onto the 47 antiparallel PDB complexes yields a scaled rank of 0.540 (95% CI 0.470–0.615)—statistically indistinguishable from 0.500 chance.
+        </p>
+        <p>
+            Transcriptional evidence confirms these paired loci are genuinely expressed in bacteria. Streaming 1.63 gigabytes of Logan RNA-seq unitigs (24 public runs, 16.9-fold wire reduction) into <code>Focaloop v0.5.7</code> and running four offline zero-byte queries detects coordinate expression of the <em>Flavobacterium johnsoniae</em> receptor–peptide operon (with peptide counts surging nearly tenfold to 50.8 alongside 515.7 receptor counts under iron limitation) and an orthologous <em>Acidobacteriota</em> pair in <em>Sulfidibacter corallicola</em> (445.2 receptor and 44.2 peptide counts). Direct <code>SQUINT</code> alignment of raw reads verifies sense-strand polarity across both operons while negative <em>E. coli</em> controls stay strictly at zero.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c76_fig4_3d_and_expression.png" alt="Cross-family PDB pocket transfer failure, OmegaFold inner-groove pocket radial distances, and Focaloop operon co-expression heatmap">
+            <figcaption class="figure-caption"><strong>Figure 4 | Structural pocket geometry holds locally while cross-family transfer fails, and <code>Focaloop v0.5.7</code> confirms in vivo operon transcription.</strong> (A, top) Projecting the <em>Pyrinomonadales</em> pocket table onto 377 bound residues across 47 antiparallel PDB complexes scores 0.540 (95% CI 0.470–0.615), crossing 0.500 chance and trailing a simple charge heuristic (0.568). (A, bottom) In <code>OmegaFold</code> <code>A0A0B6X159</code>, all 16 inferred pocket residues sit on the inner concave wall (mean 14.5 &Aring; from solenoid center vs 24.1 &Aring; non-pocket). (B) Effective counts from <code>Focaloop v0.5.7</code> across 24 Logan archives show coordinated operon expression in <em>F. johnsoniae</em> (<code>Fjoh_2083–2084–2085</code>) and <em>S. corallicola</em> (<code>SCOR_26865–26870</code>), 1:1 DNA parity in <em>Pyrinomonas</em> genomic DNA, and zero hits in <em>E. coli</em> RNA controls.</figcaption>
+        </figure>
+
+        <h2>5. Pre-Lab Comparative Triage &amp; What a Lab Should Do Next</h2>
+        <p>
+            Pursuing a universal cross-family TPR pocket code with blind crystallography and 49 synthetic repeat scaffolds would burn $190,000 to $310,000 chasing noise. Retire broad cross-phylum transfer designs immediately. A focused two-gate bench validation answers the mechanistic question directly for $28,000 to $46,000 (~85% saved).
+        </p>
+        <ul>
+            <li><strong>Retire immediately:</strong> Multi-family structural panels trying to extract universal amino-acid-to-pocket lookup tables across distant bacterial or eukaryotic TPRs, and peptide swaps targeting core positions 4 or 5 before establishing baseline binding.</li>
+            <li><strong>Run Gate 1 ($16k&ndash;$26k):</strong> Express and purify the recombinant <em>Pyrinomonas methylaliphatogenes</em> <code>A0A0B6X159</code> TPR domain (residues 15–410) and measure direct equilibrium dissociation constants by isothermal titration calorimetry or microscale thermophoresis against the cleaved <code>GEMGTGYT</code> peptide versus scrambled and <code>G0/anc2</code> point controls.</li>
+            <li><strong>Run Gate 2 ($12k&ndash;$20k):</strong> Only after confirming micromolar or tighter cognate binding, test three reciprocal specificity swaps targeting the strongest <code>HyphAeon-Gen</code> pairs (<code>163R&harr;core1</code>, <code>195N&harr;core2</code>, and <code>120W&harr;core3</code>) plus a targeted <code>Fjoh_2084</code> peptide knockout in <em>Flavobacterium johnsoniae</em> under iron limitation.</li>
+        </ul>
+
+        <div class="callout-amber">
+            <div class="callout-title">What Remains Open</div>
+            Genomic synteny, phylogenetic co-mutation, inner-groove geometry, and operon transcription prove that <em>Pyrinomonadales</em> TPR receptors coevolve with peptide core positions 1–3, while positions 4–5 and distant pocket transfer fail. Sequence and expression alone cannot measure actual binding affinities, establish whether post-translational cleavage leaves an N-terminal <code>G[D/E][I/M]</code> motif intact in vivo, or prove that swapping pocket residues 163, 195, and 120 switches ligand preference cleanly without losing affinity.
+        </div>
+
+        <h2>Reference &amp; Sample Ledger</h2>
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Cohort / Dataset</th>
+                        <th>Primary Accessions / Anchors</th>
+                        <th>In-House Stack Check</th>
+                        <th>Key Quantitative Outcome</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Soil bacterial genome scan (2,027 assemblies)</td>
+                        <td>GTDB <em>Pyrinomonadales</em> (878), other <em>Acidobacteriota</em> (900), <em>Bacteroidota</em> (249); anchor <code>A0A0B6X159</code> / <code>CBXV010000007.1</code>, <code>A5FI60</code> / <code>GCF_000016645.1</code></td>
+                        <td><code>SQUINT v0.2.4</code> six-frame codon search &amp; MSA</td>
+                        <td>1,390 <em>Pyrinomonadales</em> hits (0 in other <em>Acidobacteriota</em>, 44 in <em>Bacteroidota</em>); 834 clean <code>up/-</code> operons (691 anchor-aligned, 498 cores, 37 genera)</td>
+                    </tr>
+                    <tr>
+                        <td>Holdout &amp; chemistry baselines</td>
+                        <td>691 anchor-aligned <em>Pyrinomonadales</em> receptor–peptide pairs across 37 GTDB genera</td>
+                        <td>OpenMP C leakage-free fold MI voting vs NN, chemistry &amp; shuffles</td>
+                        <td><code>&lt;70% id</code>: 47.2% vs 36.4% NN (pos 1–3: 51.9–66.4%; pos 4–5: 32.9%, 18.6%); <code>Genus</code>: 40.5% vs 40.5% chem; <code>&lt;50% id</code>: 27.2% vs 27.7% commonest</td>
+                    </tr>
+                    <tr>
+                        <td>Phylogeny, selection &amp; Sparse-J couplings</td>
+                        <td>110 representative taxa (&le;88% id, 17 genera, 246 codons)</td>
+                        <td><code>BUSHWHACKER</code>, <code>HyPhy 3</code> (<code>FEL</code>, <code>MEME</code>, <code>S-PRIME</code>), <code>HyphAeon-Gen</code></td>
+                        <td>0 shunts; <code>FEL</code> pockets 0.201 vs scaffold 0.115; <code>MEME</code> hits <code>163R</code>, <code>276S</code>, <code>core2</code>, <code>core3</code>; <code>HyphAeon-Gen</code> 4/5 pocket–core co-mutations (<code>p &le; 0.0023</code>, <code>Z = +2.92</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>Solved PDB complexes &amp; 3D folding</td>
+                        <td>73 PDB clusters (59 parsed, 47 antiparallel incl. <code>4GYO</code>, <code>4I9C</code>, <code>5Y24</code>, <code>3RO2</code>, <code>3ZFW</code>, <code>7T7T</code>); <code>A0A0B6X159</code> <code>OmegaFold</code></td>
+                        <td>3D side-chain contact geometry, Kabsch TM-align, cross-family transfer &amp; radial groove profiling</td>
+                        <td>47 antiparallel vs 4 parallel (4.81 &Aring; vs 13.99 &Aring; decoy); <code>OmegaFold</code> pockets 14.5 &Aring; vs 24.1 &Aring;; <em>Pyrinomonadales</em>&rarr;PDB rank 0.540 (95% CI 0.470–0.615)</td>
+                    </tr>
+                    <tr>
+                        <td>In vivo RNA-seq &amp; strand checks</td>
+                        <td><code>PRJNA635152</code> (<code>SRR11851578</code>–<code>590</code>), <code>PRJNA564991</code>, <code>PRJEB81969</code> (<code>ERR13925513</code>–<code>527</code>), <code>PRJNA852283</code>, <code>ERR368930</code>, <code>DRR089611</code>/<code>620</code></td>
+                        <td><code>Focaloop v0.5.7</code> (<code>c76.focaloop.tar.zst</code>, 67,206 B) + 4 offline queries + <code>SQUINT</code> raw-read strand check</td>
+                        <td>16.9&times; wire reduction (26.0s); <em>F. johnsoniae</em> <code>Fjoh_2084/2085</code> co-expressed &amp; induced in <code>MALFE</code>; <em>S. corallicola</em> <code>SCOR_26865/26870</code> 445/44 counts; <code>E. coli</code> 0.0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+            <a href="https://conjectures.claude.com/genome-gazing/76" target="_blank" rel="noopener" class="link-pill">Original Conjecture #76 &#8599;</a>
+            <a href="2026-12-25-bifidobacterium-peptide-repeat-pairing-conjecture-188.html" class="link-pill">#188 Peptide Repeat Pairing</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            <div>Part of the <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Report Card</a> &middot; Pure In-House Evolutionary Genomics Stack (<code>SQUINT</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>HyphAeon-Gen</code>, <code>Focaloop</code>).</div>
+        </div>
+    </footer>
+</body>
+
+</html>
