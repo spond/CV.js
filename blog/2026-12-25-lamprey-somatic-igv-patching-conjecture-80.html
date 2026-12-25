@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Brook Lampreys Rebuild Split Ig V-Type Genes From Donor Segments? | Testing Conjecture #80 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Lamprey Somatic IgV Patching (#80)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-25-lamprey-somatic-igv-patching-conjecture-80.html">
+    <meta name="twitter:description" content="Single-molecule PacBio HiFi reads, 16 lamprey and hagfish genomes, streamed multi-tissue RNA-seq, and HyPhy 3 selection scans confirm somatic donor-V patching of split Ig V-type genes and pinpoint gill-specific cytidine deaminase LOC144737397.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_80_card.png">
+
+    <meta property="og:title" content="Do Brook Lampreys Rebuild Split Ig V-Type Genes From Donor Segments? (#80)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-25-lamprey-somatic-igv-patching-conjecture-80.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_80_card.png">
+    <meta property="og:description" content="Primary evaluation of Claude Conjecture #80 across single-molecule brook lamprey HiFi reads, 16 cyclostome assemblies, Focaloop v0.5.7 multi-tissue transcriptomes, BUSHWHACKER, and HyPhy 3.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+        .container-narrow { max-width: 820px; width: 100%; margin: 0 auto; padding: 0 24px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .header-links-right { display: flex; align-items: center; flex-wrap: wrap; gap: 0.9rem 1.35rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; overflow-wrap: anywhere; }
+        .table-wrap { max-width: 100%; overflow-x: auto; margin: 1.25rem 0 1.75rem; display: block; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.15rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+                <div class="header-links-right">
+                    <a href="https://conjectures.claude.com/genome-gazing/80" target="_blank" rel="noopener" class="back-link">Original Conjecture #80 &#8599;</a>
+                    <a href="../index.html" class="back-link">Sergei L. Kosakovsky Pond</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 25, 2026 &middot; Claude Conjecture #80 (Problem #85) &middot; Comparative Immunogenomics &middot; 4 min read</div>
+        <h1 class="post-title">Do Brook Lampreys Rebuild Split Immunoglobulin V-Type Genes From Germline Donor Segments?</h1>
+        <p class="lead">
+            Textbook immunology draws a sharp dividing line at the vertebrate jaw. Jawed vertebrates assemble antibodies and T-cell receptors with RAG recombinase, whereas jawless lampreys build unrelated variable lymphocyte receptors (VLRs) from leucine-rich repeats. <a href="https://conjectures.claude.com/genome-gazing/80" target="_blank" rel="noopener">Claude Conjecture #80</a> challenges that boundary by proposing that brook lampreys also somatically patch broken immunoglobulin variable (<code>IgV</code>) genes with donor cassettes. Re-testing raw long DNA reads, sixteen cyclostome genomes, streamed multi-tissue transcriptomes, and selection models upholds somatic DNA patching and uncovers a mucosal cytidine deaminase candidate.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Report Card Hub</a>
+            <a href="https://conjectures.claude.com/genome-gazing/80" target="_blank" rel="noopener" class="link-pill">Original Conjecture #80</a>
+            <a href="2026-12-25-gar-cd2-somatic-dna-inversion-conjecture-55.html" class="link-pill">#55 Gar CD2 Inversion</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+            <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Scope note:</strong> Every result below comes from independent primary reanalysis of public long DNA reads, sixteen cyclostome genome assemblies, and streamed multi-tissue RNA archives; no new wet-lab experiments were performed here.</li>
+                <li><strong>Single-molecule DNA patching is real and cleanly controlled:</strong> Screening 3.26 million brook lamprey HiFi reads isolates six unbroken molecules replacing the noncoding spacer with two to four donor cassettes across both phased haplotypes, while five negative-control loci, 19 single-SNP <code>IGVT_226</code> germline reads, and contaminating pipefish DNA yield zero overlapping patches.</li>
+                <li><strong>Mucosal tissues splice patched receptors alongside a gill deaminase surge:</strong> Donor-patched transcripts reach 14&ndash;22 distinct unitigs in gills and gut versus 0&ndash;3 in blood and kidney, and offline Focaloop queries pinpoint cytidine deaminase <code>LOC144737397</code> surging 13.14 log2 units in gills while <code>CDA1</code>-like <code>LOC144735681</code> stays flat across organs.</li>
+                <li><strong>Deep lamprey origin and ~88% pre-lab savings:</strong> Split <code>IgV</code> arrays span Northern and Southern Hemisphere lampreys yet vanish in hagfish, and targeted gill amplicon sequencing plus deaminase perturbation cuts validation costs from $180k&ndash;$360k down to $24k&ndash;$42k.</li>
+            </ul>
+        </div>
+
+        <div class="evometer-strip">
+            <div class="evometer-head">
+                <div>
+                    <strong style="font-size:1rem;">EvoMeter Evaluation &middot; Corroborated Core, Mucosal Enzyme &amp; Reticulate Donor Extension</strong>
+                    <div style="font-size:0.78rem; color:#475569;">Weighted Rubric: 8H + 5min(I, H+1) + 4N + 2T + D &middot; Legacy Tools Used: 0</div>
+                </div>
+                <div class="evometer-score">90 / 100</div>
+            </div>
+            <div class="evometer-axes">
+                <div class="evo-axis"><strong>H = 4 / 5</strong><br>Truth &amp; Support</div>
+                <div class="evo-axis"><strong>I = 5 / 5</strong><br>Biological Impact</div>
+                <div class="evo-axis"><strong>N = 5 / 5</strong><br>Novelty</div>
+                <div class="evo-axis"><strong>T = 4 / 5</strong><br>Lab Tractability</div>
+                <div class="evo-axis"><strong>D = 5 / 5</strong><br>Data Depth</div>
+            </div>
+        </div>
+
+        <h2>1. The Puzzle: Real Somatic Repair or Repetitive Chimera Artifacts?</h2>
+        <p>
+            Gene-conversion claims inside tandem immune gene clusters demand harsh controls. Whenever sequencing libraries cross duplicated cassettes or carry foreign DNA from another fish, alignment ambiguity can stitch unrelated fragments into convincing mosaics. Even worse, one polymorphic germline haplotype carrying a few single-nucleotide differences inside a short spacer can masquerade as spacer deletion if a screen only checks exact k-mer matches.
+        </p>
+        <p>
+            Those traps are real in the brook lamprey dataset. Its reference assembly actually harbors two pipefish scaffolds alongside genuine lamprey chromosomes, and several repetitive introns share short motifs across chromosomes. I therefore built an in-house single-molecule screen across all 3.26 million PacBio HiFi reads using strictly genome-wide unique 25-mer flanks, paired with five negative-control loci including two syntenic neighbors and an intact single-exon receptor.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/fig_c80_locus_and_hifi.png" alt="Conserved lamprey and hagfish synteny around the split IgV array plus six unbroken single-molecule HiFi donor-mosaic reconstructions and zero-patch negative controls">
+            <figcaption class="figure-caption"><strong>Figure 1 | Split <code>IgV</code> arrays sit inside conserved cyclostome synteny and undergo haplotype-resolved DNA patching on single HiFi molecules.</strong> (A) On <em>Lampetra planeri</em> chromosome <code>NC_136148.1</code>, six annotated split <code>IgV</code> genes, unannotated candidate <code>LOC_7644k</code>, and 18 transcribed donor V bins lie inside a conserved block (<code>DYNLRB1</code>&ndash;<code>BBS2</code>&ndash;<code>TRPC4AP</code>&ndash;<code>RECQL</code>&ndash;<code>EDEM2</code>&ndash;<code>PDCD5</code>&ndash;<code>RBFA</code>) whose hagfish orthologs lack split <code>IgV</code> and donor genes. (B) Six 11.2&ndash;16.1 kb reads from <code>ERR13342812</code>, <code>ERR13342829</code>, and <code>ERR13342839</code> excise the spacer cleanly and insert two to four donor cassettes, split evenly between productive in-frame alleles (top three) and non-productive frameshifts (bottom three), while all five control loci and <code>IGVT_226</code> stay at zero genuine patches.</figcaption>
+        </figure>
+
+        <h2>2. Single-Molecule DNA Proof Across Both Alleles</h2>
+        <p>
+            The uniqueness filter separates true somatic editing from repeat noise with zero ambiguity. Across 44 gigabases of brook lamprey HiFi DNA, exactly six unbroken reads replace the 129&ndash;156-base germline spacer in place with two to four donor V cassettes drawn from across the cluster (Figure 1). Each molecule anchors cleanly into unique chromosome flanks with more than three hundred unique locus k-mers on both sides.
+        </p>
+        <p>
+            Two biological signatures stand out immediately. Half of the edited reads stay open-reading-frame. Three of the six molecules yield completely stop-free variable domains running straight into the conserved <code>REKG</code> splice donor, whereas all three edited molecules at <code>IGVT_356</code> carry frameshifts or premature stops. That fifty-fifty split mirrors somatic assembly before cellular selection rather than germline pseudogene drift. Both parental chromosomes participate independently. Two productive edits at <code>IGVT_365</code> phase cleanly onto opposite haplotypes of the same animal using different donor combinations, ruling out a single hidden germline allele.
+        </p>
+        <p>
+            Every negative control drops cleanly to zero once repeat k-mers are stripped away. Neither syntenic neighbors nor distant immune genes suffer spacer excision across reads with strong flanking coverage, and all nineteen flagged molecules at <code>IGVT_226</code> turn out to retain an intact 47-base haplotype-1 germline spacer differing by one nucleotide. Although pipefish reads do populate these runs, zero pipefish-bearing molecules intersect any edited <code>IgV</code> read, and public sample metadata shows the Hi-C dataset from the same animal came from fin rather than gill.
+        </p>
+
+        <h2>3. Mucosal Splicing Surge and a Gill Cytidine Deaminase Candidate</h2>
+        <p>
+            Does transcription match the somatic DNA puzzle? Decomposing ten public <em>Lampetra</em> RNA-seq runs across six tissues uncovers a striking mucosal split (Figure 2). Gills and gut generate fourteen to twenty-two distinct donor-patched unitigs per sample spanning eighteen donor genomic bins, including a shared donor reused across different receptor backbones. Blood and kidney drop to zero to three patched unitigs even though blood expresses nearly threefold higher total stalk transcript.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/fig_c80_mucosal_deaminase.png" alt="Donor-patched IgV transcript coverage across ten Lampetra RNA runs alongside Focaloop multi-tissue expression heatmap showing gill-specific APOBEC-3Ca surge">
+            <figcaption class="figure-caption"><strong>Figure 2 | Spliced donor-patched <code>IgV</code> transcripts concentrate in gill and gut mucosa alongside a gill-specific <code>APOBEC-3Ca</code> surge.</strong> (A) Logan unitig junction counts across ten libraries from <code>PRJNA420358</code>, <code>PRJEB68291</code>, and <code>PRJNA1182959</code> show strong mucosal patching in gills and gut despite higher stalk transcript abundance in blood. (B) Offline Focaloop v0.5.7 quantification across thirteen libraries (12.82 GB streamed into a 1.29 MB archive) contrasts massive gill induction of <code>LOC144737397</code> (54,157&ndash;65,523 effective counts vs 1&ndash;372 elsewhere) against broad constitutive <code>CDA1</code>-like <code>LOC144735681</code>.</figcaption>
+        </figure>
+
+        <p>
+            Streaming thirteen multi-tissue transcriptomes into an offline Focaloop archive exposes a sharp enzymatic suspect. One lamprey cytidine deaminase lights up exclusively in gills. That enzyme, <code>LOC144737397</code> (annotated as <code>APOBEC-3Ca</code>-like), explodes past fifty-four thousand counts in both gill libraries while sitting near background in gut, blood, kidney, heart, and brain. It rises 13.14 log2 units over non-immune tissues (adjusted P = 4.75&times;10<sup>&minus;17</sup>) and 8.34 log2 units over blood and kidney, whereas the canonical VLR enzyme <code>CDA1</code> stays constitutively flat everywhere.
+        </p>
+
+        <h2>4. Hemisphere-Wide Ancestry, Hagfish Contrast, and Reticulate Donor Loops</h2>
+        <p>
+            Searching sixteen lamprey and hagfish assemblies with SQUINT resolves evolutionary timing across the jawless clade (Figure 3). Split <code>5'V</code>&ndash;<code>3'V</code>&ndash;<code>StalkTM</code> genes already appear in germline testis and sperm of five Northern genera alongside Southern Hemisphere pouched and short-headed lampreys, adding a conserved unannotated seventh locus on the main brook lamprey cluster. Both hagfishes preserve the surrounding syntenic neighborhood and intact single-exon <code>APAR</code> receptors yet carry zero split <code>IgV</code> genes, zero donor cassettes, and zero <code>AID</code>/<code>APOBEC-3Ca</code> homologs.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/fig_c80_evolution_comparative.png" alt="Sixteen-species presence matrix across Northern and Southern Hemisphere lampreys and hagfishes, BUSHWHACKER and S-PRIME donor loop plots, and HyPhy 3 selection bars">
+            <figcaption class="figure-caption"><strong>Figure 3 | Split <code>IgV</code> genes span both lamprey hemispheres while germline gene conversion and intensified deaminase selection shape diversity.</strong> (A) Presence matrix across assemblies of Northern lampreys, Southern Hemisphere <em>Geotria australis</em> and <em>Mordacia mordax</em>, and hagfishes <em>Eptatretus burgeri</em> and <em>Myxine glutinosa</em>. (B) Across 49 donor V cassettes, seven BUSHWHACKER reticulate shunts (amber bands) overlap twelve S-PRIME property-selected codons (blue circles, peaking at codon 137) and fifteen MEME episodic diversifying sites (red triangles). (C) HyPhy 3 tests contrast episodic selection and intensification on gill-enriched deaminases against purifying stasis in housekeeping <code>CDA</code>.</figcaption>
+        </figure>
+
+        <p>
+            Codon-level selection and network scans show both sides of the machinery evolving rapidly. Across forty-nine lamprey donor V segments, BUSHWHACKER uncovers seven germline gene-conversion shunts localized to hypervariable loops that directly overlap fifteen episodic diversifying MEME sites and twelve S-PRIME property-shifting codons (peaking at codon 137, adjusted q = 6.86&times;10<sup>&minus;6</sup>). Meanwhile, HyPhy 3 RELAX detects significant evolutionary intensification across the Family B deaminase lineage carrying <code>LOC144737397</code> (K = 1.29, P = 0.0085), standing in stark contrast to strict purifying constraint in housekeeping cytidine deaminase (mean omega = 0.089, zero diversifying sites).
+        </p>
+
+        <h2>5. Pre-Lab Comparative Triage &amp; Decisive Bench Experiments</h2>
+        <p>
+            Shotgun sequencing dozens of random lamprey tissues and running blind bulk chromatin screens ($180k&ndash;$360k) would duplicate artifacts already resolved here. Targeted validation narrows to three focused bench experiments totaling $24k&ndash;$42k (~88% savings):
+        </p>
+        <ul>
+            <li><strong>Paired single-animal HiFi duplex amplicons ($9k&ndash;$15k):</strong> Sequence <code>IGVT_356</code>, <code>IGVT_364</code>, <code>IGVT_365</code>, and <code>LOC_7644k</code> across matched gill, gut, blood, and sperm DNA from one brook lamprey to pin somatic edit frequency directly in mucosal tissues versus germline.</li>
+            <li><strong>Single-cell and spatial mapping of gill lymphocytes ($9k&ndash;$16k):</strong> Co-localize <code>LOC144737397</code> expression with spliced donor-patched <code>IgV</code> transcripts and <code>VLRA</code>/<code>VLRB</code>/<code>VLRC</code>/<code>VLRF</code> lineage markers inside brook lamprey gill filaments and gut mucosa.</li>
+            <li><strong>Deaminase perturbation assay ($6k&ndash;$11k):</strong> Knock down <code>LOC144737397</code> versus constitutive <code>LOC144735681</code> in developing larvae and measure the somatic patching ratio by targeted amplicon sequencing.</li>
+        </ul>
+
+        <div class="callout-amber">
+            <div class="callout-title">What Remains Open</div>
+            <p style="margin-bottom: 0;">
+                Public long-read DNA still proves somatic editing in fin/skin from one animal, because the same specimen's Hi-C run came from fin rather than gill. Demonstrating higher DNA editing frequency in gill lymphocytes, identifying whether <code>LOC144737397</code> directly initiates lesions, and detecting surface protein remain essential bench steps.
+            </p>
+        </div>
+
+        <h2>6. Reference &amp; Primary Evidence Ledger</h2>
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Evidence Axis</th>
+                        <th>Primary Dataset / In-House Tool</th>
+                        <th>Measured Outcome</th>
+                        <th>Verdict</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Single-Molecule HiFi &amp; Controls</strong></td>
+                        <td><code>PRJEB77190</code> (<code>ERR13342812</code>, <code>ERR13342829</code>, <code>ERR13342839</code>; 3,255,356 reads / 44.00 Gbp) + genome-unique 25-mer OpenMP C filter</td>
+                        <td>6 unbroken 11.2&ndash;16.1 kb patched molecules (<code>IGVT_356</code> &times;3, <code>IGVT_364</code> &times;1 <code>hap2</code>, <code>IGVT_365</code> &times;2 on both <code>hap1</code> &amp; <code>hap2</code>); 3/6 stop-free to <code>REKG</code>, 3/6 frameshifted; 0 genuine patches across <code>BBS2</code>, <code>TRPC4AP</code>, <code>RECQL</code>, <code>C3</code>, <code>APAR</code>, and 19 <code>IGVT_226</code> 1-SNP germline spacers</td>
+                        <td><strong>Corroborated Core</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pipefish Contaminant &amp; Hi-C Check</strong></td>
+                        <td><code>GCF_965212315.1</code> scaffolds <code>NW_027614070.1</code> / <code>NW_027614698.1</code> &amp; ENA <code>ERR13343096</code></td>
+                        <td>Pipefish scaffolds carry 23.1k&ndash;30.2k unique non-lamprey 25-mers, yet 0 pipefish-bearing reads overlap the 6 verified <code>IgV</code> molecules; <code>ERR13343096</code> Hi-C is recorded as <code>kcLamPlan1_fin</code> in ENA</td>
+                        <td><strong>Clean Separation</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mucosal Splicing &amp; Donors</strong></td>
+                        <td>10 <em>Lampetra</em> Logan RNA runs (<code>PRJNA420358</code>, <code>PRJEB68291</code>, <code>PRJNA1182959</code>)</td>
+                        <td>Gills &amp; gut yield 14&ndash;22 patched unitigs/sample (ka=74.2&ndash;181.6) hitting 18 donor bins on <code>NC_136148.1</code> (<code>7475k</code>&ndash;<code>7833k</code>) vs 0&ndash;3 (ka=0&ndash;6.0) in blood/kidney and 0 in heart/brain despite blood stalk ka=77.5k&ndash;223.6k</td>
+                        <td><strong>Mucosal Enrichment</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gill Deaminase Candidate</strong></td>
+                        <td>Focaloop v0.5.7 13-sample archive (12.82 GB unitigs &rarr; 1,294,137 B; 3 chained offline queries, 4.4&ndash;4.9s, 0 new bytes)</td>
+                        <td><code>LOC144737397</code> (<code>APOBEC-3Ca</code>-like): 54,157&ndash;65,523 counts in gills vs 1&ndash;372 elsewhere (+13.14 log2FC vs non-immune padj=4.75&times;10<sup>&minus;17</sup>; +8.34 vs blood/kidney padj=1.54&times;10<sup>&minus;6</sup>); <code>LOC144735681</code> (<code>CDA1</code>-like) flat (15.4k&ndash;32.8k, padj=0.34)</td>
+                        <td><strong>New Enzyme Lead</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>16-Genome &amp; Hagfish Span</strong></td>
+                        <td>SQUINT v0.2.4 across 16 assemblies (<code>GCA_964197795.3</code>..<code>GCA_036362905.1</code>, <code>GCF_056783735.1</code>) + <code>GCF_964187855.1</code></td>
+                        <td>Split <code>IgV</code> + unannotated <code>LOC_7644k</code> inside <code>DYNLRB1</code>&ndash;<code>BBS2</code>&ndash;<code>PDCD5</code>&ndash;<code>RBFA</code> across Northern &amp; Southern Hemisphere lampreys (including sperm/testes); 0 split <code>IgV</code>, 0 donors, 0 <code>APOBEC-3Ca</code>, intact <code>APAR</code> in both hagfishes</td>
+                        <td><strong>Lamprey Synapomorphy</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evolution &amp; Gene Conversion</strong></td>
+                        <td>HyPhy 3 v3.0.0 (WALRUS, BUSTED-MSS, RELAX, FEL, MEME, S-PRIME) &amp; BUSHWHACKER</td>
+                        <td>49 donor cassettes: 7 certified shunts (2.08&ndash;15.07 nats), WALRUS P=0.0068, 15 MEME + 12 S-PRIME loop sites (codon 137 q=6.86&times;10<sup>&minus;6</sup>); Family B deaminases RELAX K=1.285 (P=0.0085), BUSTED-MSS P=0.0032 vs purifying <code>CDA</code> (&omega;=0.089)</td>
+                        <td><strong>Adaptive Mechanics</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+            <a href="https://conjectures.claude.com/genome-gazing/80" target="_blank" rel="noopener" class="link-pill">Original Conjecture #80 &#8599;</a>
+            <a href="../index.html" class="link-pill">Research Index</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+                <div>Conjecture #80 (Problem #85, 82nd Review) &middot; Pure In-House Stack: SQUINT v0.2.4, WALRUS, BUSHWHACKER, HyPhy 3 v3.0.0, Focaloop v0.5.7, and OpenMP C (0 legacy tools).</div>
+                <div><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; All Evaluated Conjectures</a></div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
