@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Soil Protists Recode Their Mitochondrial RNA from U to G at Hundreds of Sites? | Testing Conjecture #10 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do Soil Protists Recode Mitochondrial RNA from U to G? (#10)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-26-soil-protist-u-to-g-mito-recoding-conjecture-10.html">
+    <meta name="twitter:description" content="Across Harvard Forest and Stordalen Mire DNA/RNA, native Danish soil nanopore reads, M13 ribonucleotide controls, Illumina strand-share libraries, HyPhy 3 selection, OmegaFold, and Focaloop v0.5.7, soil protist T->G recoding and template-strand nanopore anomalies hold up cleanly while Kraken 8-oxo-G loss is confounded and polymerase vs lesion etiology remains open.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_10_card.png">
+
+    <meta property="og:title" content="Do Soil Protists Recode Their Mitochondrial RNA from U to G at Hundreds of Sites? (#10)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-26-soil-protist-u-to-g-mito-recoding-conjecture-10.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_10_card.png">
+    <meta property="og:description" content="Independent verification of Claude Conjecture #10 using SQUINT v0.2.4, BUSHWHACKER, HyPhy 3 (FEL, RELAX, BUSTED, S-PRIME, code-scan), OmegaFold, custom ONT/Illumina strand probes, and Focaloop v0.5.7.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; }
+        .container-narrow { width: 100%; max-width: min(820px, 100vw); margin: 0 auto; padding: 0 24px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; overflow-wrap: anywhere; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.25rem 0 1.75rem; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .container-narrow { padding: 0 16px; }
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.05rem; overflow-wrap: break-word; }
+            p, li { overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+<header class="blog-header">
+    <div class="container-narrow">
+        <div class="header-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <div class="post-meta">Conjecture #10 &middot; Problem #112 &middot; December 26, 2026 &middot; Verification Report Card</div>
+    <h1 class="post-title">Do Soil Protists Recode Their Mitochondrial RNA from U to G at Hundreds of Sites?</h1>
+    <p class="lead">Testing whether uncultured rhizarian protists in forest and peat soils swap genomic thymines for RNA guanines at hundreds of conserved positions—and whether a hidden template-strand modification on native DNA leaves behind footprints in nanopore pores and short-read dropout.</p>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; All Conjecture Report Cards</a>
+        <a href="https://conjectures.claude.com/genome-gazing/10" target="_blank" rel="noopener" class="link-pill">Original Conjecture #10 &#8599;</a>
+    </div>
+
+    <div class="evometer-strip">
+        <div class="evometer-head">
+            <span style="font-weight:700; font-size:0.95rem; color:#0f172a;">EvoMeter Verdict: <strong>Partially Supported (Modified)</strong></span>
+            <span class="evometer-score">71 / 100</span>
+        </div>
+        <div class="evometer-axes">
+            <div class="evo-axis"><strong>H=3</strong> Hypothesis</div>
+            <div class="evo-axis"><strong>I=4</strong> Independence</div>
+            <div class="evo-axis"><strong>N=4</strong> Sample Size</div>
+            <div class="evo-axis"><strong>T=4</strong> Time/Controls</div>
+            <div class="evo-axis"><strong>D=3</strong> Documentation</div>
+        </div>
+    </div>
+
+    <div class="callout-box">
+        <div class="callout-title">Bottom Line Up Front</div>
+        <p style="margin-bottom:0;"><strong>Core recoding and strand anomalies hold up cleanly; mechanistic links split.</strong> Across Harvard Forest and Stordalen Mire assemblies and raw reads, <code>T&rarr;G</code> conversion hits 98.4% specificity once matching haplotypes are separated, reaches 98.3%–98.5% in RNA, removes internal stops, and coincides with a 37-fold template-strand error spike in native soil nanopore molecules alongside 1.9% short-read template dropout. Yet in the predatory protist <em>Kraken</em>, mitochondrial ORFs operate via direct <code>UAA/UAG&rarr;Glu</code> reassignment with only trace RNA <code>T&rarr;G</code> calls, while reported <code>8-oxo-G</code> repair loss is confounded by abundant host and bacterial repair loci.</p>
+    </div>
+
+    <h2>1. Separating Real U-to-G Recoding from Strain Mixing</h2>
+    <p>In biology, messenger RNA almost never changes uracil to guanine. That rule normally holds tight. Yet Claude Conjecture #10 proposes that soil rhizarians flip hundreds of mitochondrial genome <code>T</code> bases into <code>G</code> in mature transcripts, repairing shattered genes while carrying a DNA template modification that trips sequencers.</p>
+    <p>A naive alignment misses almost all of it. Because clustered <code>T&rarr;G</code> edits knock DNA-versus-RNA identity down to 94.2%–97.95%, a strict 98% filter drops Harvard Forest specificity to 5.0% (7 of 140 mismatches). Lowering the bar to 95% and deduplicating onto five confirmed Harvard Forest genomic contigs raises <code>T&rarr;G</code> purity to 98.4% (182 of 185 unique mismatches). Across raw paired-end Harvard Forest reads, RNA molecules carry <code>G</code> at 98.27% of those loci (2,268 of 2,308 calls), whereas paired genomic DNA carries faithful <code>T</code> at 99.49% (1,760 of 1,769 calls, only 0.23% <code>G</code>). Stordalen Mire peat RNA matches at 98.45% <code>G</code> (8,661 of 8,797 calls), though pairing mixed peat strains without haplotype separation dilutes contig-level <code>T&rarr;G</code> specificity to 55.7% due to ordinary synonymous polymorphism.</p>
+    <p>Does recoding restore functional proteins? Every single one of the 37 in-frame edits we mapped across Harvard Forest ORFs is nonsynonymous, converting nine internal <code>UAA</code> and <code>UAG</code> stop codons into glutamate and two into glycine. In the <em>Kraken</em> algal co-culture metagenome, five low-GC mitochondrial contigs encode zero in-frame <code>UGA</code> stops while expanding shattered 36–136 residue fragments up to 265–488 amino acids once <code>UAA</code> and <code>UAG</code> read as glutamate—a pattern confirmed by <code>HyPhy 3 code-scan</code> (<code>&Delta;LL = +35.90</code>, <code>p = 2.56 &times; 10<sup>&minus;16</sup></code>, with <code>RELAX K = 2.51</code> showing no relaxation of purifying selection). Still, scanning 56.09 million <em>Kraken</em> algal RNA pairs uncovered only 42 mapped pairs and 28 sparse <code>T&rarr;G</code> calls across those five contigs, pointing toward genomic codon reassignment rather than heavy soil-style RNA editing in that culture.</p>
+
+    <figure class="figure-container">
+        <img src="images/c10_fig1_tg_spectrum_orfs.png" alt="Identity cutoff effects on T-to-G specificity and HyPhy 3 codon reassignment log-likelihood deltas">
+        <figcaption class="figure-caption"><strong>Figure 1. Recoding signal vs. cutoff dilution and reading-frame restoration.</strong> (A) Alignment cutoffs at &ge;98% hide recoded transcripts that diverge by 2–6% from DNA, while strain mixing across Stordalen peat dilutes raw specificity relative to deduplicated Harvard Forest loci (98.4%). (B) <code>HyPhy 3 code-scan</code> strongly favors <code>TAA/TAG&rarr;E</code> reassignment over broken-codon controls, expanding <em>Kraken</em> mitochondrial reading frames.</figcaption>
+    </figure>
+
+    <h2>2. Native Nanopore Reads Confirm Strand-Specific Template Disruption</h2>
+    <p>If soil protists physically modify their DNA template strand to guide RNA polymerase or mark edit sites, native nanopore DNA sequencing should stumble specifically on the antisense template strand without PCR amplification. Across 72,076 filtered reads from a native Danish soil PromethION run, 24 mitochondrial molecules map cleanly to confirmed protist loci. The asymmetry is stark. Coding-strand reads match reference thymines with 0.60% error (1 of 167 calls across 11 molecules), indistinguishable from non-edited <code>T</code> controls (0.43%). Template-strand reads miscall those exact same <code>T&rarr;G</code> positions at 22.39% (30 of 134 calls across 13 molecules; 23.0% at &ge;93% identity)—a 37-fold jump over the coding strand.</p>
+    <p>Skeptics should immediately ask whether local 5-mer sequence context explains that spike, because nanopores are notoriously sensitive to native sequence motifs. Indeed, in our control re-analysis of the M13 single-ribonucleotide benchmark, even untreated DNA shows a local hotspot reaching 49.6% template error versus 9.6% coding error, while engineered ribonucleotides add +22.8% to +27.8% strand-specific miscalls. Controlling directly for exact 5-mer sequence context on the Danish soil protist contigs predicts 5.93% template error at those <code>T&rarr;G</code> motifs (against a 3.90% non-edited <code>T</code> template baseline), placing the observed 22.39% miscall rate 3.77-fold above matched context expectations. Even more tellingly, individual Danish template molecules spanning at least eight edit sites split cleanly into normal molecules (3 of 8 at 0%–7.1% error), intermediate molecules (4 of 8 at 16.7%–25.0%), and one hyper-altered molecule reaching 76.9% miscalls (10 of 13 sites: 7 <code>C</code>, 2 <code>G</code>, 1 <code>A</code>). By contrast, distant acid mine drainage R9.4.1 molecules aligned at 71% identity to a self-anchored <em>COX1</em> scaffold show weaker, noisier enrichment (12.68% template vs. 7.89% coding at homologous positions), underscoring how reference divergence inflates apparent mismatch symmetry.</p>
+
+    <figure class="figure-container">
+        <img src="images/c10_fig2_ont_strand_m13.png" alt="Nanopore strand asymmetry across Danish soil, acid mine drainage, M13 ribonucleotide controls, and single-molecule distributions">
+        <figcaption class="figure-caption"><strong>Figure 2. Native nanopore template-strand miscalls and molecule heterogeneity.</strong> (A) Template-strand error at Danish soil <code>T&rarr;G</code> sites (22.4% overall, 23.0% at &ge;93% identity) outpaces both coding-strand fidelity (0.60%) and matched 5-mer context baselines (5.93%), mirroring localized strand-specific shifts in M13 ribonucleotide controls. (B) Per-molecule error rates across Danish molecules with &ge;8 edit sites split into unmodified, intermediate, and hyper-altered template strands.</figcaption>
+    </figure>
+
+    <h2>3. Illumina Template Dropout and Unedited Genomic Copies</h2>
+    <p>Independent short-read chemistry reinforces the strand anomaly. In a peat strand-share Illumina library, template-strand reads (<code>R1&minus;/R2+</code>) plummet to 1.94% of coverage at <code>T&rarr;G</code> positions (59 of 3,046 calls) and 1.85% across edit-dense 100 bp windows, compared with 10.09% in distant 7-mer-matched windows (&gt;200 nt away) and 17.82% across all distal windows. Standard Harvard Forest metagenomic DNA retains balanced 46.01% template coverage at those sites, yet template-strand bases still exhibit 1.11% non-canonical calls (9 of 814: 5 <code>A</code> and 4 <code>G</code>, 5.3-fold above the 0.21% non-edited template baseline) while coding reads stay 100% faithful (0 of 955).</p>
+    <p>Could a small fraction of DNA molecules carry genuine genomic <code>G</code> alleles? No—at least not enough to explain transcripts that are 98.3% <code>G</code>. Nearly 99% of Harvard Forest template DNA reads carry canonical <code>T</code>, and RNA reads retain unedited <code>U</code> exclusively at tightly clustered edits (1.56%, 29 of 1,864 calls within 15 nt) while isolated sites read 100% <code>G</code> (0 of 154). That spacing signature leaves room for either co-transcriptional template modification or processive polymerase <code>G</code> insertion at clustered motifs.</p>
+
+    <figure class="figure-container">
+        <img src="images/c10_fig3_illumina_strand_drop.png" alt="Illumina template-strand dropout in peat library and DNA template miscopying vs RNA U retention">
+        <figcaption class="figure-caption"><strong>Figure 3. Short-read template dropout and template-strand miscopying.</strong> (A) Template-strand share collapses below 2% at clustered <code>T&rarr;G</code> windows in the peat strand-share library while remaining balanced (46.0%) in standard Harvard Forest DNA. (B) Standard DNA template strands show a 5.3-fold elevation in <code>T&rarr;A/G</code> miscopying (1.11%), while RNA <code>U</code> retention occurs exclusively in clustered blocks.</figcaption>
+    </figure>
+
+    <h2>4. AlkB Purifying Selection, Repair Confounders, and Offline Expression</h2>
+    <p>Conjecture #10 nominates expanded <code>AlkB</code> oxidative demethylases—alongside <code>8-oxo-G</code> repair loss—as candidate players behind this system. Across the <em>Kraken</em> culture assemblies, 74 non-overlapping <code>AlkB</code> loci emerge in DNA (78 in RNA), with 42 preserving the catalytic <code>HxDx...H</code> iron/2-oxoglutarate triad; <code>HyPhy 3 FEL</code> across 12 low-GC cores yields strong purifying selection (<code>&omega; = 0.0352</code>, 359 purifying sites, 0 diversifying), and <code>OmegaFold</code> folds intact core pockets (mean pLDDT 48.2–61.1 on full-length bacterial and protist cores, 26.6–33.9 on cropped multidomain fragments).</p>
+    <p>However, the clean narrative around <code>8-oxo-G</code> repair loss breaks down on close inspection. While <code>MTH1</code> is absent across all ten focal runs, <code>OGG1</code> (21 loci) and <code>MUTYH</code> (29 loci) appear robustly in the <em>Kraken</em> co-culture—nearly all on 50%–74% GC algal host and bacterial scaffolds, with only a single low-GC <code>OGG1</code> locus (37.9% contig GC). Bulk soil and peat metagenomes likewise harbor dozens of bacterial and eukaryotic <code>OGG1</code> and <code>MUTYH</code> contigs, preventing clean attribution without single-cell protist genomes. Finally, bundling 20 unitig assemblies (21.0 GB vs. 202.5 GB raw, 9.7-fold wire reduction) into a 356 KB <code>Focaloop v0.5.7</code> state archive confirms in zero-new-byte offline contrasts that <code>T&rarr;G</code>-restored protist transcripts persist at higher RNA/DNA ratios (mean <code>log<sub>2</sub>FC = &minus;1.38</code>) than soil <code>AlkB</code> (<code>&minus;5.75</code>) or housekeeping controls (<code>&minus;4.95</code>), cleanly separating soil protist activity from the <em>Kraken</em> algal co-culture (49 DEGs).</p>
+
+    <figure class="figure-container">
+        <img src="images/c10_fig4_alkb_focaloop.png" alt="AlkB and 8-oxo-G repair loci by GC regime and Focaloop v0.5.7 offline differential contrasts">
+        <figcaption class="figure-caption"><strong>Figure 4. Repair gene GC partitioning and offline <code>Focaloop v0.5.7</code> expression contrasts.</strong> (A) In the <em>Kraken</em> co-culture, <code>AlkB</code> cores evolve under strong purifying selection (<code>&omega; = 0.0352</code>), whereas <code>OGG1</code> and <code>MUTYH</code> sit almost exclusively on high-GC host or bacterial contigs. (B) Zero-new-byte offline contrasts across 20 soil, peat, and algal samples confirm distinct transcriptional signatures for restored protist loci.</figcaption>
+    </figure>
+
+    <div class="callout-amber">
+        <div class="callout-title">Limitations &amp; Open Mechanistic Gaps</div>
+        <ul style="margin-bottom:0;">
+            <li><strong>Template modification vs. direct polymerase <code>G</code> insertion:</strong> Native nanopore template miscalls (22.4%) and short-read template dropout (1.9%) strongly point to an altered DNA template strand, yet the chemical identity of that modification and why RNA polymerase specifically inserts <code>G</code> opposite it remain biochemically unresolved.</li>
+            <li><strong><code>8-oxo-G</code> repair loss remains unproven:</strong> Absence of <code>MTH1</code> and near-absence of low-GC <code>OGG1</code>/<code>MUTYH</code> are consistent with selective repair loss, but metagenomic co-assembly mixes host algae, fungi, and bacteria, leaving single-organism pathway completeness unverified.</li>
+            <li><strong>Soil protists vs. <em>Kraken</em>:</strong> While soil protist transcripts convert <code>U&rarr;G</code> at &gt;98% across hundreds of loci, the <em>Kraken</em> algal co-culture primarily relies on genomic <code>UAA/UAG&rarr;Glu</code> codon reassignment with only trace <code>T&rarr;G</code> RNA depth.</li>
+        </ul>
+    </div>
+
+    <h3>Summary Table: Datasets, In-House Stack &amp; Core Results</h3>
+    <div class="table-wrap">
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Verification Plank</th>
+                    <th>Public Datasets &amp; Accessions</th>
+                    <th>In-House Stack</th>
+                    <th>Observed Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>DNA vs. RNA <code>T&rarr;G</code> specificity &amp; ORF restoration</td>
+                    <td>Harvard Forest DNA/RNA (<code>SRR7093796</code>, <code>SRR7540366</code>), Stordalen peat (<code>SRR23247664</code>, <code>SRR30280426</code>, <code>SRR9648364</code>, <code>SRR23214421</code>, <code>SRR8555700</code>), <em>Kraken</em> co-culture (<code>PRJEB72149</code>: <code>ERR12682701</code>, <code>ERR12954319</code>)</td>
+                    <td><code>SQUINT v0.2.4</code>, custom banded DP aligner &amp; graph walker, <code>HyPhy 3 code-scan</code>, <code>RELAX</code>, <code>FEL</code>, <code>BUSTED</code></td>
+                    <td>Deduplicated Harvard Forest: 182/185 (98.4%) <code>T&rarr;G</code> at 94.2%–97.95% identity; 37/37 in-ORF edits nonsynonymous (9 stops &rarr; Glu); Stordalen mixed strains: 103/185 (55.7%) <code>T&rarr;G</code>; <code>code-scan &Delta;LL = +35.90</code> (<code>p = 2.56e-16</code>); <em>Kraken</em> 0/5 <code>UGA</code> stops, ORFs 92&rarr;313 aa (<code>COX1</code>) and 36&rarr;488 aa; trace <code>ERR12954319</code> RNA (42/41 pairs, 28 <code>T&rarr;G</code>)</td>
+                </tr>
+                <tr>
+                    <td>Nanopore strand asymmetry &amp; 5-mer / M13 controls</td>
+                    <td>Danish soil PromethION (<code>ERR11630394</code>), Acid mine drainage R9.4.1 (<code>SRR33906692</code>), M13 rNMP controls (<code>PRJNA928310</code>: <code>SRR23241244</code>, <code>SRR23241243</code>, <code>SRR23241242</code>)</td>
+                    <td>Custom C++17 OpenMP <code>ont_stream_filter</code> &amp; <code>ont_strand_probe</code> + per-molecule SW tracker</td>
+                    <td>Danish soil (24 mapped molecules): <code>T&rarr;G</code> coding 1/167 (0.60%) vs. template 30/134 (22.39%; 23.0% at &ge;93% pid), 3.77&times; above 5-mer matched baseline (5.93%); 5/8 template molecules altered (16.7%–76.9%) vs. 3/8 normal (0%–7.1%); M13 rNMP adds +22.8% to +27.8% vs. 49.6% unmodified hotspot; AMD self-anchor: 12.68% tmpl vs. 7.89% code</td>
+                </tr>
+                <tr>
+                    <td>Illumina template dropout, DNA errors &amp; RNA <code>U</code> retention</td>
+                    <td><code>SRR8555700</code> (strand-share DNA), <code>SRR7093796</code> (HF DNA), <code>SRR7540366</code> (HF RNA), <code>SRR30280426</code> (Stordalen RNA), <code>SRR23247664</code> (Peat DNA)</td>
+                    <td>Custom paired-end <code>illumina_strand_probe</code></td>
+                    <td><code>SRR8555700</code> template share: 1.94% at <code>T&rarr;G</code> sites &amp; 1.85% in dense 100 bp windows vs. 10.09% 7-mer &gt;200 nt controls &amp; 17.82% all distal; <code>SRR7093796</code> balanced (46.0% tmpl), template errors 1.11% (9/814: 5A, 4G) vs. 0.00% coding; RNA <code>G</code> = 98.27% (HF) &amp; 98.45% (Stordalen), clustered <code>U</code> 1.56% vs. isolated 0.00%</td>
+                </tr>
+                <tr>
+                    <td><code>AlkB</code> / repair evolution &amp; offline expression</td>
+                    <td>20 soil, peat &amp; algal Logan unitig sets (<code>PRJNA467311</code>, <code>PRJNA441476</code>, <code>PRJNA1148529</code>, <code>PRJNA386568</code>, <code>PRJNA539580</code>, <code>PRJNA518525</code>, <code>PRJEB72149</code>)</td>
+                    <td><code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code> (<code>FEL</code>, <code>S-PRIME</code>), <code>OmegaFold</code>, <code>Focaloop v0.5.7</code> (<code>c10.focaloop.tar.zst</code>)</td>
+                    <td>74 <em>Kraken</em> DNA <code>AlkB</code> loci (42/74 intact <code>HxDx...H</code>), <code>FEL &omega; = 0.0352</code> (359 purifying / 0 diversifying), <code>OmegaFold</code> pLDDT 26.6–61.1; <code>MTH1</code> 0 hits, <code>OGG1</code>/<code>MUTYH</code> mostly high-GC host/bacterial; <code>Focaloop</code> 356 KB archive (9.7&times; reduction, 0-byte queries): 63, 49, and 29 DEGs across 189 genes</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+        <a href="https://conjectures.claude.com/genome-gazing/10" target="_blank" rel="noopener" class="link-pill">Original Conjecture #10 &#8599;</a>
+    </div>
+</main>
+
+<footer class="blog-footer">
+    <div class="container-narrow">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+            <span>&copy; 2026 Sergei L. Kosakovsky Pond &middot; Pure In-House Stack Verification (<code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3 v3.0.0</code>, <code>Focaloop v0.5.7</code>, <code>OmegaFold</code>)</span>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
