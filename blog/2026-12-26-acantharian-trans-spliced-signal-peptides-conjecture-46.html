@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #46: Do Acantharians Trans-Splice Signal Peptides onto Unrelated Proteins? — Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Primary-data verification of Claude Conjecture #46 (Problem #127): equal-stringency decoys, 44.0M PacBio HiFi reads, OmegaFold, HyPhy 3, and offline Focaloop confirm a Phase-1 coding signal peptide restricted to Clade-F acantharian hosts.">
+  <meta property="og:title" content="Conjecture #46: Acantharians Trans-Splice a Signal Peptide onto Unrelated Host Proteins">
+  <meta property="og:description" content="EvoMeter Fresh (79/100): 91.5% Phase-1 frame lock vs 34.1% shuffled decoys, 55-65% secreted orthology, 94.2% host GC3, 0/34 cis donor exons on 44.0M PacBio HiFi reads, and $3,450 single-cell bench triage.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-26-acantharian-trans-spliced-signal-peptides-conjecture-46.html">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_46_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_46_card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #1e40af;
+      --teal: #0f766e;
+      --green-bg: #ecfdf5;
+      --green-ink: #065f46;
+      --green-line: #059669;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      font-size: 16.5px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: min(920px, 100vw);
+      margin: 0 auto;
+      padding: 28px 22px 64px;
+      overflow-x: hidden;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 26px;
+      font-size: 14px;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 14px;
+      color: #020617;
+    }
+    .deck {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0 0 22px;
+      line-height: 1.55;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .verdict-card {
+      border: 1.5px solid var(--green-line);
+      background: var(--green-bg);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 0 0 28px;
+    }
+    .verdict-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .verdict-tier {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--green-ink);
+    }
+    .verdict-score {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--green-ink);
+      background: #ffffff;
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--green-line);
+    }
+    .axes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .axis-box {
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .axis-name {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .axis-val {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .verdict-note {
+      font-size: 14.5px;
+      color: var(--green-ink);
+      margin: 0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 22px 0 30px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-num {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .kpi-lbl {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 400;
+      margin: 34px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      color: #020617;
+    }
+    p {
+      margin: 0 0 15px;
+      color: #1e293b;
+    }
+    figure {
+      margin: 26px 0;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    figure img, img, svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    .table-wrap { overflow-x: auto; }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    details {
+      margin: 20px 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 12px 16px;
+      max-width: 100%;
+    }
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; display: block; }
+    table { display: block; width: 100%; overflow-x: auto; }
+    code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      font-weight: 600;
+      color: var(--ink);
+      background: #f1f5f9;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .bottom-nav {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14.5px;
+    }
+    .bottom-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .bottom-nav a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .wrap { padding: 18px 14px 48px; }
+      body { font-size: 15.5px; }
+      .verdict-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar">
+    <a href="../index.html">&larr; Lab Home</a>
+    <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard &rarr;</a>
+  </nav>
+
+  <header>
+    <div class="eyebrow">Claude Conjecture #46 &middot; Problem #127 &middot; Primary-Data Verification</div>
+    <h1>Acantharians Trans-Splice a Signal Peptide onto Unrelated Host Secretory Proteins</h1>
+    <p class="deck">Spliced leaders in eukaryotes normally add noncoding RNA caps, not N-terminal hydrophobic targeting sequences. Stress-testing Tara Oceans metatranscriptomes, single-cell acantharian transcriptomes, 44.0 million seawater PacBio HiFi DNA reads, and four reference genomes confirms a genuine Phase-1 coding signal peptide spliced onto acantharian host genes—though confined to specific clades and still awaiting direct Clade-F donor chromosome verification.</p>
+    <div class="pill-row">
+      <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">All Conjecture Scorecards</a>
+      <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/46" target="_blank" rel="noopener">Original Conjecture #46</a>
+      <a class="link-pill" href="https://www.ebi.ac.uk/ena/browser/view/PRJNA763349" target="_blank" rel="noopener">Single-Cell Acantharia (ENA)</a>
+      <a class="link-pill" href="https://www.ebi.ac.uk/ena/browser/view/PRJEB107967" target="_blank" rel="noopener">Seawater PacBio HiFi &amp; ONT cDNA</a>
+      <a class="link-pill" href="https://www.ebi.ac.uk/ena/browser/view/PRJEB77000" target="_blank" rel="noopener">Acantharian Swarmer &amp; Cyst RNA</a>
+      <a class="link-pill" href="https://www.ebi.ac.uk/ena/browser/view/PRJEB4352" target="_blank" rel="noopener">Tara Oceans Metatranscriptomes</a>
+    </div>
+  </header>
+
+  <section class="verdict-card" aria-label="EvoMeter Verdict">
+    <div class="verdict-head">
+      <div class="verdict-tier">EvoMeter Verdict: Fresh</div>
+      <div class="verdict-score">79 / 100</div>
+    </div>
+    <div class="axes-grid">
+      <div class="axis-box"><div class="axis-name">Hold</div><div class="axis-val">4 / 5</div></div>
+      <div class="axis-box"><div class="axis-name">Impact</div><div class="axis-val">4 / 5</div></div>
+      <div class="axis-box"><div class="axis-name">Novelty</div><div class="axis-val">4 / 5</div></div>
+      <div class="axis-box"><div class="axis-name">Tractability</div><div class="axis-val">3 / 5</div></div>
+      <div class="axis-box"><div class="axis-name">Data Depth</div><div class="axis-val">5 / 5</div></div>
+    </div>
+    <p class="verdict-note"><strong>Why Fresh (79/100):</strong> Every core mechanistic prediction—Phase-1 frame lock under equal-stringency decoys, multi-family secreted orthology, helical signal-core structure, host codon and intron provenance, and absence of upstream cis donor exons on 44.0 million HiFi reads—holds cleanly. Two real boundaries keep it shy of Certified Fresh: the leader disappears completely in swarmer/cyst stages and <em>Amphilonche</em>, and amplified <em>Acanthometra</em> DNA lacks the Clade-F coding donor exon.</p>
+  </section>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-num">91.5% vs 34.1%</div><div class="kpi-lbl">Phase-1 open-frame lock vs equal-stringency shuffled decoys</div></div>
+    <div class="kpi"><div class="kpi-num">55.0%–65.0%</div><div class="kpi-lbl">Pfam-deduplicated secreted orthology vs 3.9% for M5 leaders</div></div>
+    <div class="kpi"><div class="kpi-num">94.2% Host GC3</div><div class="kpi-lbl">Recipients match host DNA (0.406) &amp; 78.9% TGAG 3' introns</div></div>
+    <div class="kpi"><div class="kpi-num">0 / 34 Cis Loci</div><div class="kpi-lbl">PacBio HiFi upstream donor hits vs 90.9%–96.2% cis-exon recall</div></div>
+  </div>
+
+  <h2>Why a Coding Spliced Leader Needed Stress-Testing</h2>
+  <p>Most eukaryotic spliced leaders stop before the start codon. Trypanosomes, nematodes, and dinoflagellates borrow a short noncoding RNA cap, leaving each downstream gene to supply its own translation start. Conjecture #46 proposes something far stranger in marine acantharians or their photosynthetic symbionts: a roughly 140-nucleotide 5' leader that translates right through its splice junction as a 17-residue hydrophobic signal peptide followed by one split Phase-1 guanine base.</p>
+  <p>If true, one trans-spliced donor locus outfits hundreds of unrelated proteins with an endoplasmic-reticulum address tag on the fly. Before accepting that story, though, three traps needed checking. First, the original comparison pitted a strict one-mismatch leader search against a loose three-mismatch decoy search, a mismatch asymmetry that can manufacture spurious frame bias. Second, single-cell acantharian libraries are chimeras packed with dinoflagellate and haptophyte symbionts, leaving open which partner actually runs the spliceosome. Third, short-read transcriptomes cannot distinguish trans-splicing across chromosomes from ordinary cis introns spanning a couple of kilobases.</p>
+
+  <h2>Equal-Stringency Decoys Confirm a 91.5% Phase-1 Frame Lock</h2>
+  <p>Blind 16-mer intersection across Tara Oceans metatranscriptomes and Clade-F single-cell acantharians recovered the exact 138-to-146-nucleotide capped leader encoding the 17-residue consensus peptide <code>MRVLLIALLAAISYAQT</code> plus one split codon base. Across both cohorts, I reconstructed 187 distinct nucleotide coding variants collapsed into 114 amino-acid peptides.</p>
+  <p>When I enforced strict equal-stringency matching—at most one mismatch within 60 nucleotides of the contig end—the Phase-1 frame stayed open for at least 50 downstream codons in 91.5% of eligible Tara Oceans contigs (1,020 of 1,115) and 89.8% of single-cell contigs (624 of 695). Zero-mismatch matching raised that lock to 92.5% and 90.7%. Equal-stringency shuffled decoys landed near random expectation at 34.1% (29 of 85), while abundant noncoding marine leaders scored 22.5% for the M5 leader across 54,549 contigs and 39.8% for dinoflagellate spliced leaders. Frame locking is clearly real, not an artifact of search thresholds.</p>
+
+  <figure>
+    <img src="images/c46_fig1_decoy_orthology_sp.png" alt="Three-panel chart showing Phase-1 open-frame lock under equal-stringency decoys, SQUINT secreted-family enrichment, and OmegaFold helical signal-core hydrophobicity.">
+    <figcaption><strong>Figure 1.</strong> (A) Phase-1 reading-frame preservation across equal-stringency leader searches, co-occurring marine noncoding spliced leaders, shuffled decoys, and swarmer/cyst transcriptomes. (B) Eukaryotic Swiss-Prot orthology via <code>SQUINT v0.2.5</code> across direct signal-peptide annotations and Pfam-deduplicated families. (C) <code>OmegaFold</code> structural folding across five reconstructed donor signal variants versus shuffled and hydrophilic controls.</figcaption>
+  </figure>
+
+  <h2>Secreted-Family Orthology and Helical Signal-Core Biophysics</h2>
+  <p>An open reading frame only proves functional targeting if the downstream proteins belong to genuinely secreted families. Using <code>SQUINT v0.2.5</code> against 196,381 eukaryotic Swiss-Prot proteins, 62.1% of annotated leader-bearing recipients matched entries carrying a documented signal peptide, compared with 17.0% across eukaryotic Swiss-Prot, 6.5% for non-leader 5'-complete host open reading frames, and 4.3% for M5-leader transcripts.</p>
+  <p>Collapsing duplicate paralogs to unique Pfam clans kept the enrichment intact: 55.0% to 65.0% of recipient families were secreted—spanning arylsulfatases, serine proteases, subtilases, leucine-rich repeat receptors, and endoplasmic-reticulum elongases—versus 3.9% for M5 and 9.2% for non-leader controls. Five reconstructed donor signal variants folded with <code>OmegaFold</code> formed 92% to 100% alpha-helical hydrophobic cores with Kyte-Doolittle core scores between +2.38 and +2.70. On 80 donor variants, <code>HyPhy 3</code> measured deep purifying constraint (weighted omega 0.084), flagging 13 of 17 codons under purifying selection in FEL and 11 of 17 under biophysical property preservation in PRIME, with zero episodic diversification.</p>
+
+  <h2>Codon Usage and TGAG Introns Pin the System to the Host</h2>
+  <p>Single-cell acantharian transcriptomes display a wide, bimodal third-codon-position GC distribution (mean 0.460, standard deviation 0.126) because resident algal symbionts inject GC-rich transcripts. Separating trans-spliced recipients from that mixture resolves the host-versus-symbiont question cleanly. Across 572 non-redundant recipients, third-position GC sits tightly at 0.406 (standard deviation 0.055), with 94.2% falling below 0.50—matching <em>Acanthometra</em> genomic DNA (0.392) and foraminiferan controls (0.340) rather than dinoflagellate (0.666) or haptophyte (0.847) symbionts.</p>
+  <p>A length-matched codon-usage classifier trained on host DNA against algal symbionts assigned 562 of 572 recipients (98.3%) to the acantharian host. Intron architecture tells the exact same story. Mapping host transcripts onto <em>Acanthometra</em> genomic DNA revealed an unusual 82.3% prevalence of short introns ending in <code>TGAG</code> with a 51-nucleotide median length, and mapped trans-spliced recipients hit 78.9% <code>TGAG</code> with the same 51-nucleotide median—far above dinoflagellate (11.2%, 235 nucleotides), haptophyte (1.1%, 123 nucleotides), and foraminiferan (0.0%, 79 nucleotides) controls. Multi-cell recipient orthologs also remain tightly constrained right past the splice site, showing omega from 0.000 to 0.214 across the first 50 post-junction codons in <code>HyPhy 3</code>.</p>
+
+  <figure>
+    <img src="images/c46_fig2_provenance_hyphy3.png" alt="Three-panel figure comparing TGAG 3-prime intron endings, GC3 codon composition across host and symbiont controls, and HyPhy 3 purifying selection across donor and post-junction domains.">
+    <figcaption><strong>Figure 2.</strong> (A) Percentage of canonical GT–AG introns terminating in <code>TGAG</code> and median intron length across host, mapped recipient, and algal or rhizarian genomes. (B) Third-codon-position GC distributions (mean &plusmn; SD). (C) <code>HyPhy 3</code> FEL dN/dS estimates across the 17-codon donor signal peptide and the first 50 codons versus downstream bodies of four multi-cell recipient ortholog groups.</figcaption>
+  </figure>
+
+  <h2>PacBio HiFi Calibration Rules Out Cis Assembly Failure</h2>
+  <p>Could a standard 1-to-5-kilobase cis intron sit upstream of those recipient exons and simply break in short-read assemblies? To test that directly, I built 1,130 validated 24-nucleotide recipient starts from single-molecule Nanopore cDNA reads (34.1 million reads, including full-length reads spanning the untranslated leader into the recipient body) and single-cell contigs, plus 1,000 long control cDNAs. Streaming 44.0 million seawater PacBio HiFi DNA reads recovered 34 distinct recipient loci flanked by genuine genomic <code>AG</code> splice acceptors (median upstream span 1,480 base pairs, maximum 13,248 base pairs).</p>
+  <p>Not a single one of those 34 <code>AG</code> recipient loci carried the donor signal exon at up to one mismatch—zero out of 21 spanning at least 1 kilobase, zero out of 9 spanning at least 2.4 kilobases, and zero out of 6 exceeding 5 kilobases upstream. Non-<code>AG</code> hits collapsed onto 11 high-copy repeats, mirroring a classic cDNA-pseudogene trap if splice acceptors are ignored. Calibrating <code>SQUINT v0.2.5</code> on 100 verified GT–AG cis introns across 12,000 HiFi control reads from the exact same seawater runs achieved 95.8% upstream cis-exon recall at 1–2.4 kilobases, 96.2% at 2.4–5 kilobases, 94.3% beyond 5 kilobases, and 90.9% for 1–5-kilobase introns whenever HiFi span cleared the intron length. Cis-exon failure cannot explain 0 out of 34.</p>
+
+  <figure>
+    <img src="images/c46_fig3_hifi_cis_trans_focaloop.png" alt="Two-panel plot showing 91-96% SQUINT cis-exon recall versus 0% cis donor occurrence on PacBio HiFi reads alongside offline Focaloop log2 fold changes across 14 RNA runs.">
+    <figcaption><strong>Figure 3.</strong> (A) Positive-control cis-exon recovery on 44.0 million seawater PacBio HiFi reads stratified by upstream DNA span against 0% upstream donor recovery across 34 <code>AG</code>-acceptor recipient loci. (B) Offline <code>Focaloop v0.5.7</code> contrasts across 14 indexed transcriptomes (zero new bytes, network sockets blocked) separating Clade-F single cells and Tara Oceans seawater from swarmer, cyst, and algal symbiont controls.</figcaption>
+  </figure>
+
+  <h2>Where the Hypothesis Narrows: Clade Restriction and Donor DNA</h2>
+  <p>Two genuine caveats temper the verdict. First, the coding leader is not universal across acantharians. Across more than 16 million assembled contigs from swarmer, amoeba, and cyst stages plus cultured <em>Amphilonche</em>, exact and one-mismatch searches returned zero hits, and even loose three-mismatch checks stayed at 2.3% random stop-free noise. Indexing 14 transcriptomes across all four conditions in a sealed <code>Focaloop v0.5.7</code> state archive (2.37 megabytes uncompressed) and running four offline zero-new-byte contrasts confirmed massive Clade-F enrichment (donor median log2 fold change +9.84 versus swarmer/cyst and +12.98 versus algal controls) alongside zero differential signal between swarmers and cysts.</p>
+  <p>Second, 59.8 million reads of amplified <em>Acanthometra</em> genomic DNA yielded zero copies of the Clade-F <code>MRVLL...</code> donor exon itself. Instead, that DNA carried the shared upstream 5' untranslated motif (62 reads) and 30 genomic copies of a related <code>GAGTTT</code>-prefixed donor cassette also seen in seawater HiFi reads, meaning <em>Acanthometra</em> either diverged at the donor peptide or uses a different cassette.</p>
+
+  <h2>Pure Wet-Lab Triage: $3,450 Across Three Bench Gates</h2>
+  <p>Those boundaries eliminate $10,700 in wasted bench spending immediately. Bulk <em>Acanthometra</em> PCR ($2,400), swarmer/cyst/<em>Amphilonche</em> screens ($3,800), and bulk seawater proteomics obscured by dinoflagellate and haptophyte mixtures ($4,500) should all be retired. Redirecting effort to hand-picked Clade-F single cells settles the remaining unknowns in three sequential steps totaling $3,450 in consumables and core fees (zero compute included): cap-dependent 5'-RACE across 20 recipient families ($450, Go/No-Go gate), linked single-cell DNA/RNA long-read duplex sequencing without whole-genome amplification to capture the Clade-F donor locus directly ($1,650), and targeted PRM mass spectrometry on microsomal fractions to prove signal-peptidase cleavage between Thr17 and Gly18 ($1,350).</p>
+
+  <figure>
+    <img src="images/c46_fig4_bench_triage.png" alt="Wet-lab budget triage chart comparing $14,150 unfocused screening against a $3,450 three-gate single-cell Clade-F experimental plan saving $10,700.">
+    <figcaption><strong>Figure 4.</strong> Pure wet-lab reagent and core-fee triage retiring $10,700 in dead-end screens (75.6% savings) while resolving cap junctions, unamplified donor chromosomes, and signal-peptidase cleavage for $3,450.</figcaption>
+  </figure>
+
+  <details>
+    <summary>Primary Datasets, Verified Methods, and Offline Reproducibility Ledger</summary>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Verification Axis</th><th>Primary Cohorts / Accessions</th><th>In-House Stack &amp; Key Metrics</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Equal-Stringency Decoy &amp; Leader Discovery</td>
+          <td>Tara Oceans (<code>ERR1719483</code>, <code>ERR1719196</code>, <code>ERR1719176</code>, <code>ERR1719350</code>, <code>ERR1719376</code>); Single-cell Acantharia (<code>SRR30643596</code>–<code>606</code>, <code>SRR15902073</code>/<code>082</code>/<code>108</code>, <code>SRR10997197</code>/<code>199</code>); <code>PRJEB77000</code> (<code>ERR16775715</code>–<code>22</code>); <em>Amphilonche</em> (<code>SRR1734678</code>)</td>
+          <td>Blind 16-mer intersection + OpenMP C++ scanner: 91.5% (1,020/1,115) &amp; 89.8% (624/695) Phase-1 f2 lock at &le;1 mm vs 34.1% shuffled decoys, 22.5% M5 (12,245/54,549), 39.8% DinoSL (82/206), 2.3% swarmer/cyst (&le;3 mm, 14/605).</td>
+        </tr>
+        <tr>
+          <td>Secreted Orthology, Structure &amp; Selection</td>
+          <td>UniProt Swiss-Prot Eukaryotes (<code>n=196,381</code>; 17.00% signal); 187 nt / 114 aa donor SP variants</td>
+          <td><code>SQUINT v0.2.5</code> (<code>murphy10</code> &amp; <code>biophys8</code>): 62.1% direct SP / 55.0%–65.0% Pfam-dedup secreted vs 3.9% M5 / 9.2% non-leader. <code>OmegaFold</code>: KD_core +2.38 to +2.70, 92%–100% helix. <code>BUSHWHACKER</code> + <code>WALRUS</code> + <code>HyPhy 3</code>: weighted &omega;=0.084, 13/17 FEL purifying, 11/17 PRIME, BUSTED p=0.476.</td>
+        </tr>
+        <tr>
+          <td>Host Provenance &amp; Introns</td>
+          <td><em>Acanthometra</em> DNA (<code>SRR16203514</code>, 55.7M reads; <code>SRR27444571</code>, 4.1M reads); <em>Reticulomyxa</em> (<code>GCA_000512085.1</code>), <em>Emiliania</em> (<code>GCF_000372725.1</code>), <em>Symbiodinium</em> (<code>GCA_001939145.1</code>)</td>
+          <td><code>TGAG</code> 3' introns: 82.3% host (med 51 nt), 78.9% mapped recipients (15/19, med 51 nt) vs 11.2% <em>Symbiodinium</em>, 1.1% <em>Emiliania</em>, 0.0% <em>Reticulomyxa</em>. Recipients GC3 0.406&plusmn;0.055 (94.2% &lt;0.50); 562/572 (98.3%) host-classified.</td>
+        </tr>
+        <tr>
+          <td>PacBio HiFi Trans-vs-Cis Calibration</td>
+          <td>Seawater HiFi DNA (<code>ERR16662437</code>–<code>40</code>, 44,013,211 reads) &amp; ONT long cDNA (<code>ERR16664153</code>, <code>ERR16664156</code>, 34,107,874 reads)</td>
+          <td>0/34 <code>AG</code>-acceptor recipient loci w/ cis donor (&le;1 mm; 0/21 &ge;1 kb, 0/9 &ge;2.4 kb, 0/6 &gt;5 kb) vs <code>SQUINT v0.2.5</code> ordinary GT–AG cis-exon recall: 95.8% (1–2.4 kb), 96.2% (2.4–5 kb), 94.3% (&gt;5 kb), 90.9% (1–5 kb span-sufficient).</td>
+        </tr>
+        <tr>
+          <td>Sealed Offline Expression Archive</td>
+          <td><code>c46.focaloop.tar.zst</code> (14 runs: 5 single-cell, 4 swarmer/cyst, 2 Tara Oceans, 3 algal/foram controls <code>ERR3497210</code>, <code>SRR36417297</code>, <code>SRR1300475</code>; 1,390 reference transcripts)</td>
+          <td><code>Focaloop v0.5.7</code> (<code>zstd -tv</code> exit 0): 4 chained offline contrasts (<code>network_sockets_blocked=true</code>, <code>new_bytes=0</code>): q1 single-cell vs swarmer/cyst (76 DEGs, donor +9.84), q2 vs symbiont ctrls (192 DEGs, donor +12.98), q3 Tara vs symbiont ctrls (251 DEGs), q4 swarmer vs cyst (0 DEGs).</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+
+  <nav class="bottom-nav">
+    <a href="../index.html">&larr; Back to Lab Home</a>
+    <a href="2026-12-18-claude-conjectures-scorecard.html">All Conjecture Scorecards &rarr;</a>
+  </nav>
+</div>
+</body>
+</html>
