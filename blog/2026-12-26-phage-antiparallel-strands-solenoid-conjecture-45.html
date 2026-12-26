@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Paired Giant-Phage Proteins Zip Together as Long Antiparallel Strands — or Stack as a Solenoid? | Conjecture #45 | Sergei L. Kosakovsky Pond</title>
+    <meta name="description" content="Independent verification of Claude Conjecture #45 (Problem #126) across 2,000-draw shuffles, 1,085 repeat controls, 219 PacBio HiFi molecules, SQUINT v0.2.4, HyPhy 3, OmegaFold, and Focaloop v0.5.7.">
+
+    <!-- Open Graph / Social Card -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Do Paired Giant-Phage Proteins Zip Together as Long Antiparallel Strands — or Stack as a Solenoid?">
+    <meta property="og:description" content="Conjecture #45 EvoMeter 71% (Mixed / Split): Tyr-His register specificity holds (20.9x), yet OmegaFold reveals a 36-aa parallel beta-solenoid and HiFi reads show 0/219 mirrored indels.">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_45_card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Conjecture #45: Paired Phage Proteins — Antiparallel Strands or Beta-Solenoid?">
+    <meta name="twitter:description" content="EvoMeter 71% (Mixed / Split). Register code holds across 10/11 clusters; 3D folding and single-molecule HiFi reads refute the antiparallel ribbon.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_45_card.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --border-gray: #e2e8f0;
+            --accent-amber: #b45309;
+            --accent-amber-bg: #fffbeb;
+            --accent-amber-border: #fcd34d;
+            --accent-teal: #0f766e;
+            --accent-indigo: #1d4ed8;
+            --accent-rose: #be123c;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: clip;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-body);
+            background-color: #ffffff;
+            line-height: 1.72;
+            font-size: 16.5px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            width: 100%;
+            min-width: 0;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        main {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+            padding: 2.5rem 0 1rem;
+        }
+
+        header.blog-header {
+            background-color: var(--bg-light);
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1rem 0;
+        }
+
+        .header-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.15s ease;
+        }
+
+        .back-link:hover { color: var(--accent-indigo); }
+
+        .post-meta {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.7rem;
+        }
+
+        h1.post-title {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 2.5rem;
+            line-height: 1.15;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        p.lead {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.25rem;
+            line-height: 1.55;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.8rem;
+        }
+
+        .link-pill {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.81rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .link-pill:hover { background: #e2e8f0; }
+
+        .link-pill-primary {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+
+        .link-pill-primary:hover { background: #1e293b; }
+
+        /* EvoMeter Strip */
+        .evometer-strip {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 18px;
+            align-items: center;
+            background: var(--accent-amber-bg);
+            border: 1.5px solid var(--accent-amber-border);
+            border-radius: 12px;
+            padding: 1.15rem 1.35rem;
+            margin: 1.6rem 0 1.9rem;
+        }
+
+        .evo-score-block {
+            text-align: center;
+            padding-right: 16px;
+            border-right: 1px solid var(--accent-amber-border);
+        }
+
+        .evo-score-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.25rem;
+            font-weight: 800;
+            line-height: 1.05;
+            color: var(--accent-amber);
+        }
+
+        .evo-tier-badge {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+        }
+
+        .evo-details {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #334155;
+            min-width: 0;
+        }
+
+        .evo-axes {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #78350f;
+            margin-bottom: 4px;
+            overflow-wrap: break-word;
+        }
+
+        @media (max-width: 640px) {
+            .evometer-strip { grid-template-columns: 1fr; }
+            .evometer-strip > * { min-width: 0; }
+            .evo-score-block {
+                border-right: none;
+                border-bottom: 1px solid var(--accent-amber-border);
+                padding-right: 0;
+                padding-bottom: 10px;
+            }
+            .back-link { font-size: 0.8rem; }
+            h1.post-title { font-size: 1.78rem; }
+            p.lead { font-size: 1.12rem; }
+        }
+
+        h2 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.72rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 2.6rem;
+            margin-bottom: 0.9rem;
+            line-height: 1.25;
+        }
+
+        h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-top: 1.7rem;
+            margin-bottom: 0.55rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.02rem;
+        }
+
+        ul {
+            margin-bottom: 1.2rem;
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 0.99rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #991b1b;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--accent-indigo);
+            padding: 1.15rem 1.35rem;
+            margin: 1.65rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-amber {
+            background-color: var(--accent-amber-bg);
+            border-left: 4px solid var(--accent-amber);
+            padding: 1.15rem 1.35rem;
+            margin: 1.65rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-title {
+            font-weight: 800;
+            color: var(--accent-indigo);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+        }
+
+        .callout-amber .callout-title { color: #92400e; }
+
+        .figure-container {
+            margin: 2rem -24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (max-width: 860px) {
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+        }
+
+        .figure-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            margin-top: 0.85rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 0 0.35rem;
+            line-height: 1.55;
+        }
+
+        .table-wrap {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-gray);
+            border-radius: 10px;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        table.data-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        table.data-table td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border-gray);
+            vertical-align: top;
+        }
+
+        table.data-table tr:last-child td { border-bottom: none; }
+
+        footer.blog-footer {
+            margin-top: 3.5rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <div class="nav-group">
+                    <a href="../index.html" class="back-link">&larr; Sergei L. Kosakovsky Pond</a>
+                    <a href="../cv.html" class="back-link">CV</a>
+                </div>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Conjectures Scorecard &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 26, 2026 &middot; Claude Conjectures #45 (Problem #126) &middot; Phage Structural Biology Review</div>
+        <h1 class="post-title">Do Paired Giant-Phage Proteins Zip Together as Long Antiparallel Strands — or Stack as a Solenoid?</h1>
+
+        <p class="lead">
+            Across salt marshes and coastal oceans, giant phages encode huge adjacent tandem-repeat proteins that align head-to-tail in reverse with striking aromatic-to-polar symmetry. <a href="https://conjectures.claude.com/genome-gazing/45" target="_blank" rel="noopener">Claude Conjecture #45</a> proposes that those two proteins pair residue by residue as long antiparallel strands. Independent testing splits that claim cleanly in two: the chemical pairing register is genuine, yet single-molecule long reads and 3D protein folding point instead to a 36-residue parallel beta-solenoid.
+        </p>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/45" target="_blank" rel="noopener" class="link-pill">Original Conjecture #45</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT v0.2.4</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+            <a href="https://github.com/veg/bushwhacker" target="_blank" rel="noopener" class="link-pill">BUSHWHACKER</a>
+            <a href="https://github.com/nekrut/focaloop" target="_blank" rel="noopener" class="link-pill">Focaloop v0.5.7</a>
+        </div>
+
+        <div class="evometer-strip">
+            <div class="evo-score-block">
+                <div class="evo-score-num">71%</div>
+                <span class="evo-tier-badge">Mixed / Split</span>
+            </div>
+            <div class="evo-details">
+                <div class="evo-axes">EvoMeter 71/100 &middot; H3 &middot; I4 (raw 4, cap 4) &middot; N4 &middot; T3 &middot; D5 &middot; 8*3 + 5*4 + 4*4 + 2*3 + 5</div>
+                <div>
+                    <strong>Verdict:</strong> The aromatic-vs-polar register code (20.9&times; <code>Tyr&ndash;His</code> enrichment, 10/11 clusters vs. 1.5% unrelated repeat controls) and near-1:1 bicistronic transcription are real. However, 3D folding forms a 36-aa parallel beta-solenoid (<code>pLDDT 73.1</code>), zero PacBio HiFi molecules show equal mirrored indels (0/219), and wrong-partner controls reproduce the <code>&plusmn;2/&plusmn;4</code> covariation rate (1.16&times;).
+                    <br><strong>Wet-Lab Triage:</strong> Skip full-length cross-linking and antiparallel mutagenesis ($180k&ndash;$300k). Crystallize the soluble 332-aa Phage 2 core, probe <code>Tyr&ndash;His</code> contacts, and confirm the junction transcript by RT-PCR ($32k&ndash;$54k; saves $197k / 82%).
+                </div>
+            </div>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>The sequence code beats tough negative controls:</strong> Phage 1 matches 195/235 antiparallel aromatic-to-polar pairs (83.0%) and Phage 2 matches 187/215 (87.0%), beating 2,000-draw shuffles and passing across 10/11 phage clusters versus only 16/1,085 (1.5%) unrelated repeat pairs.</li>
+                <li><strong>Pairwise chemistry is razor sharp:</strong> Aligning only on <code>Lys/Arg</code> anchors yields 20.9&times; enrichment for <code>Tyr&ndash;His</code> (74 vs. 3.55 expected) and 9.8&times; for <code>Trp&ndash;Gln</code>, while depleting <code>Trp&ndash;His</code> (0 vs. 4.33) and <code>Phe&ndash;His</code> (1 vs. 2.80).</li>
+                <li><strong>Single-molecule HiFi reads break the mirrored-indel prediction:</strong> Across 20 populated HiFi loci (219 spanning molecules), zero reads show equal mirrored deletions; 49 carry unequal co-indels, 7 show equal non-mirrored shifts 108&ndash;153 aa apart, and 6 alter one chain alone (up to &minus;78 and +63 aa).</li>
+                <li><strong>3D folding favors a 36-aa parallel beta-solenoid:</strong> Tethered Phage 2 cores fold at <code>pLDDT 73.1</code> into repeating 36-aa rungs (254 contacts) where Chain A stacks in parallel onto Chain B across the linker rather than zipping into an antiparallel ribbon.</li>
+                <li><strong>In-vivo RNA confirms ~1:1 co-transcription:</strong> Indexing 268.6 GB across 14 libraries with Focaloop v0.5.7 shows <code>Chain A : Chain B</code> ratios of 0.95&ndash;1.37 across four salt-marsh metatranscriptomes, linked by bicistronic junction reads.</li>
+            </ul>
+        </div>
+
+        <h2>1. The Antiparallel Register Signal Survives Strict Controls</h2>
+        <p>
+            Start with the raw numbers. Phage 1 pairs an upstream 1,154-residue Chain A with a downstream 971-residue Chain B separated by 39 nucleotides. Aligned tail-to-head without gaps, 195 of 235 aromatic-or-polar slots face an opposite partner across 957 overlapping residues.
+        </p>
+        <p>
+            Phage 2 scores even higher. Its 1,149-residue Chain A and 974-residue Chain B reach 187 matches out of 215 slots across 961 overlapping residues. Reverse-complement nucleotide base pairing explains nothing here. Only 25 of 957 codon pairs in Phage 1 and 26 of 961 in Phage 2 are reverse complements.
+        </p>
+        <p>
+            Shuffles test whether internal repeats manufacture that register by accident. Across 2,000 draws each, single-motif shuffles top out at 62 matches in Phage 1, three-repeat shuffles peak at 68, and 72-residue block shuffles reach 121. Even leaving 78 percent of residues untouched in place caps at 176 matches, still 19 short of the real phage.
+        </p>
+        <p>
+            Wider screening backs that specificity. Ten of eleven 10-mer phage clusters beat every shuffle tier above the 99th percentile. Out of 1,085 unrelated tandem-repeat pairs tested identically, just 16 pass at 1.47 percent. That kills simple repeat chance.
+        </p>
+        <p>
+            Specific amino acid chemistry seals the case. Anchoring alignments strictly on lysine and arginine removes circularity. Across all 11 clusters, tyrosine pairs with histidine 74 times against 3.55 expected (20.9-fold), and tryptophan pairs with glutamine 79 times against 8.06 expected. Meanwhile, tryptophan-histidine vanishes completely (0 versus 4.33 expected), and phenylalanine-histidine appears just once.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c45_fig1_antiparallel_code.png" alt="Antiparallel register matches vs 2,000 shuffles, 1,085 unrelated repeat controls, and K/R-aligned pairwise specificity">
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Antiparallel register enrichment and pairwise chemical selectivity.</strong> (A) Observed antiparallel matches for Phage 1 (<code>IMGVR_UViG_3300016727_000439</code>, 195/235) and Phage 2 (<code>IMGVR_UViG_3300047157_000186</code>, 187/215) exceed parallel pairings and 99th-percentile maxima across all 2,000-draw shuffle controls, including strict 78%-in-place shuffles. (B) Ten of eleven phage clusters pass all three shuffle tiers (median 55.4% across 17 pairs) versus 16/1,085 (1.47%, median 20.7%) unrelated tandem-repeat gene pairs. (C) Unbiased <code>Lys/Arg</code>-anchored alignments show 20.9&times; <code>Tyr&ndash;His</code> and 9.8&times; <code>Trp&ndash;Gln</code> enrichment alongside depletion of <code>Trp&ndash;His</code> (0/4.3) and <code>Phe&ndash;His</code> (1/2.8).
+            </figcaption>
+        </figure>
+
+        <h2>2. PacBio HiFi Molecules Refute Mirrored Length Coupling</h2>
+        <p>
+            Sequence patterns alone cannot prove physical contact. If Chain A and Chain B truly zip together along their entire lengths, deletions in one chain must be matched by equal deletions at the facing position of its partner. Long single-molecule PacBio HiFi reads spanning both genes put that prediction directly on trial.
+        </p>
+        <p>
+            We streamed eleven deep marine HiFi runs and isolated 20 distinct phage populations supported by at least four full-span reads. After enforcing ungapped alignment coverage and full-length single-chain reference mapping to avoid truncation bias, 219 single molecules remained. One hundred fifty-seven matched wild-type length.
+        </p>
+        <p>
+            Zero molecules showed equal mirrored indels. Not one. Instead, 49 spanning reads carried unequal co-occurring indels in the two halves. Another seven molecules showed equal length changes located 108 to 153 residues away from the facing register. Six more reads altered Chain B alone while leaving Chain A untouched, including a 78-residue deletion and a 63-residue insertion.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c45_fig2_hifi_indels.png" alt="PacBio HiFi single-molecule indel deltas across 219 spanning reads showing zero mirrored indels">
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Single-molecule PacBio HiFi indel patterns across 20 phage populations.</strong> (A) Length deltas across 219 validated molecules from 11 marine HiFi runs (<code>ERR10946523/24</code>, <code>ERR16662437</code>, <code>ERR9769279/80/81/85/98</code>, <code>SRR28395892</code>, <code>SRR31805819</code>, <code>SRR32280803</code>). Zero reads show equal-length indels at facing antiparallel coordinates, whereas 49 carry unequal co-indels (such as <code>pop_554</code> <code>&minus;39/&minus;48</code> &times;27 and <code>pop_181</code> <code>&minus;60/&minus;46</code> &times;4), 7 fall 108&ndash;153 aa off-register (<code>pop_440</code>, <code>pop_39</code>), and 6 affect only one chain (<code>pop_39</code> <code>0/&minus;78</code> &times;2 and <code>0/+63</code>). (B) Per-locus composition across populations with at least four spanning reads.
+            </figcaption>
+        </figure>
+
+        <h2>3. Repeat Periodicity, Site Selection, and Covariation Artifacts</h2>
+        <p>
+            Internal repeats complicate every evolutionary test on these genes. Scanning sequence identity across lags inside Phage 1 reveals sharp spikes every 36 residues, reaching 56.8 percent in Chain A and 55.5 percent in Chain B. Phage 2 peaks at 72 and 58 residues. That periodic backbone is why leaving 78 percent of positions fixed during shuffles still generates 176 apparent register matches.
+        </p>
+        <p>
+            Codon selection models still detect genuine constraint at facing slots. Aligning 15 orthologous lineages with SQUINT v0.2.4 and testing them in HyPhy 3 reveals strong episodic diversification across whole genes, yet site-level purifying constraint concentrates selectively on Chain A contact positions. Fifteen of 195 contact codons evolve under purifying selection below 0.05, nearly triple the rate at adjacent residues and five times the rate at alternating positions two residues away. All diversifying sites sit outside facing contacts.
+        </p>
+        <p>
+            By contrast, cross-chain covariation fails its negative controls. Joint substitutions separated by two or four residues initially show a 1.25-fold enrichment across all 669 Chain A events. Restricting the count to isolated single-site changes shrinks that signal to 1.08-fold. Worse still, pairing Chain A with a non-matching partner still produces a 1.16-fold spike driven by shared periodic hotspots rather than direct contact.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c45_fig3_coevolution_solenoid.png" alt="Sequence periodicity peaks at 36 and 72 aa, HyPhy 3 FEL purifying enrichment at contact positions, and wrong-partner covariation control">
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Internal repeat periodicity, site selection, and covariation controls.</strong> (A) Pairwise amino acid identity lags across residues <code>100:900</code> highlight dominant 36-aa (Phage 1: 56.8% A, 55.5% B) and 72-aa (Phage 2: 47.4%) repeat modules. (B) HyPhy 3 <code>FEL</code> across 15 lineages shows significant purifying selection enrichment on Chain A facing contacts (15/195 = 7.7%) relative to adjacent &plusmn;1 (11/390 = 2.8%, Fisher <code>p=0.010</code>) and alternating &plusmn;2 sites (4/256 = 1.6%, <code>p=0.0016</code>), alongside gene-wide <code>BUSTED</code> signal (Chain A <code>p=3.28e-36</code>; Chain B <code>p=6.84e-12</code>). (C) Joint <code>&plusmn;2/&plusmn;4</code> substitution ratios in the 7-taxon core drop to 1.08&times; on isolated substitutions while wrong-partner controls retain 1.16&times;.
+            </figcaption>
+        </figure>
+
+        <h2>4. OmegaFold Predicts a 36-Residue Parallel Beta-Solenoid</h2>
+        <p>
+            What 3D fold explains a 36-residue periodic sequence, strong <code>Tyr&ndash;His</code> and <code>Trp&ndash;Gln</code> pairing preferences, and tolerance for unequal single-chain deletions? Folding tethered core constructs in OmegaFold settles the geometry. The Phage 2 tethered dimer folds with high confidence, averaging 73.1 pLDDT across all 332 residues and exceeding 70 across two-thirds of the chain.
+        </p>
+        <p>
+            The resulting contact map looks nothing like an antiparallel ribbon. Look at the diagonal. Inside both Chain A and Chain B, alpha carbons sit within eight angstroms along sharp stripes spaced exactly 35 to 37 residues apart, totaling 254 solenoid contacts. Each 36-residue repeat winds into one rung of a parallel beta-solenoid.
+        </p>
+        <p>
+            Across the artificial flexible linker, Chain A does not double back in reverse. Instead, its final rung stacks in parallel directly onto the opening rung of Chain B, forming 93 cross-chain contacts offset forward by 41 to 43 residues. The expected antiparallel anti-diagonal remains completely empty. A 36-aa parallel beta-solenoid naturally tolerates single-rung deletions without breaking global folding, reconciling both the HiFi exceptions and the conserved repeating side-chain ladders.
+        </p>
+
+        <div class="callout-amber">
+            <div class="callout-title">Focaloop v0.5.7 Transcriptional Stoichiometry &amp; Offline Contrasts</div>
+            <p style="margin-bottom: 0.55rem;">
+                Full-depth streaming across 14 metatranscriptome and metagenome libraries (268.57 GB, 290.09 million reads, 7,130 mapped reads into <code>c45.focaloop.tar.zst</code>) confirms that Chains A and B are expressed as a balanced bicistronic operon:
+            </p>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Equimolar salt-marsh expression:</strong> Across four Skidaway salt-marsh RNA libraries (<code>SRR7635271</code>, <code>SRR6824227</code>, <code>SRR6824250</code>, <code>SRR7635123</code>), <code>Phage1_ChainA : Phage1_ChainB</code> TPM ratios stay tightly bounded at 1.02, 0.95, 1.15, and 1.37, joined by 37.8 reads directly spanning the 39-nt intergenic junction (89.6&ndash;144.2 kTPM).</li>
+                <li><strong>Marine coastal co-expression:</strong> Coastal seawater RNA (<code>SRR22270297</code>) likewise yields near-1:1 stoichiometry for the marine homolog pair <code>Marine297_Chain_1 : Chain_2</code> (439.0 vs. 514.2 kTPM, ratio 0.85:1).</li>
+                <li><strong>Four chained 0-new-byte offline queries:</strong> Testing against the saved state archive with network sockets blocked confirmed significant salt-marsh RNA induction over marine HiFi DNA for <code>Phage1_ChainB</code> (<code>log2FC=+2.31, p=3.41e-03</code>), strong marine induction for <code>Marine297_Chain_2</code> (<code>log2FC=+6.83, p=8.95e-09</code>), and sharp habitat separation between salt-marsh and seawater phages (<code>log2FC=&minus;13.26, p=5.72e-06</code>).</li>
+            </ul>
+        </div>
+
+        <figure class="figure-container">
+            <img src="images/c45_fig4_omegafold_focaloop.png" alt="OmegaFold 332-aa Phage 2 contact map showing 36-aa parallel beta-solenoid and Focaloop v0.5.7 equimolar A:B TPM ratios">
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | 3D OmegaFold beta-solenoid geometry and Focaloop v0.5.7 RNA stoichiometry.</strong> (A) Alpha-carbon distance matrix for tethered <code>Phage 2</code> core (332 aa, mean <code>pLDDT 73.1</code>) shows 254 intra-chain <code>&le;8 &Aring;</code> contacts at lag <code>|i-j|=36</code> and 93 parallel cross-chain bridge contacts (<code>j-i=+41..43</code>), while the antiparallel anti-diagonal stays empty. (B) Confidence and lag-36 contact counts across all six OmegaFold constructs. (C) Focaloop v0.5.7 abundance (kTPM) across four Skidaway Island metaTs (<code>A:B = 0.95&ndash;1.37</code>) and coastal seawater <code>SRR22270297</code> (<code>0.85:1</code>).
+            </figcaption>
+        </figure>
+
+        <h2>5. Reference &amp; Sample Ledger</h2>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Resource / Accession</th>
+                        <th>Ecosystem / Role</th>
+                        <th>Tool / Probe</th>
+                        <th>Key Measurement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>IMGVR_UViG_3300016727_000439</code> (Phage 1)</td>
+                        <td>Skidaway salt marsh (<code>SRR6824250</code>); 8,114 nt</td>
+                        <td>C/OpenMP, SQUINT, HyPhy 3, OmegaFold</td>
+                        <td>195/235 antiparallel (83.0%); 36-aa repeat 56.8%; A:B TPM 0.95&ndash;1.37</td>
+                    </tr>
+                    <tr>
+                        <td><code>IMGVR_UViG_3300047157_000186</code> (Phage 2)</td>
+                        <td>Coastal marine (<code>SRR32280803</code>); 249,819 nt</td>
+                        <td>C/OpenMP, OmegaFold, HyPhy 3</td>
+                        <td>187/215 antiparallel (87.0%); OmegaFold pLDDT 73.1 (36-aa solenoid)</td>
+                    </tr>
+                    <tr>
+                        <td><code>SRR7635271</code>, <code>SRR7635123</code>, <code>SRR6824227</code>, <code>SRR6824250</code></td>
+                        <td>Skidaway Island salt-marsh metaT (4 runs)</td>
+                        <td>Focaloop v0.5.7 (<code>c45.focaloop.tar.zst</code>)</td>
+                        <td>Phage 1 A:B TPM 1.02, 1.37, 0.95, 1.15; 37.8 junction reads</td>
+                    </tr>
+                    <tr>
+                        <td><code>SRR7635122</code>, <code>SRR6977656</code></td>
+                        <td>Skidaway salt-marsh metaG DNA controls</td>
+                        <td>Focaloop v0.5.7</td>
+                        <td>486 and 137 mapped phage reads confirming local DNA template</td>
+                    </tr>
+                    <tr>
+                        <td><code>SRR22270297</code></td>
+                        <td>Coastal marine RNA (<code>Marine297_Chain_1/2</code>)</td>
+                        <td>Focaloop v0.5.7 (<code>q0003</code>, <code>q0004</code>)</td>
+                        <td>439.0 vs 514.2 kTPM (0.85:1); <code>log2FC=+6.83</code> vs marine DNA</td>
+                    </tr>
+                    <tr>
+                        <td><code>ERR10946523/24</code>, <code>ERR16662437</code>, <code>ERR9769279/80/81/85/98</code>, <code>SRR28395892</code>, <code>SRR31805819</code>, <code>SRR32280803</code></td>
+                        <td>11 marine PacBio HiFi long-read runs</td>
+                        <td>Custom C HiFi caller + Focaloop</td>
+                        <td>20 populations (&ge;4 reads), 219 reads: 0 mirrored, 49 unequal, 7 non-mirrored, 6 single-chain</td>
+                    </tr>
+                    <tr>
+                        <td>1,085 tandem-repeat negative pairs (<code>ERR1700908</code>, Tara, METAVR)</td>
+                        <td>Unrelated repeat-gene null controls</td>
+                        <td>C/OpenMP shuffle pipeline</td>
+                        <td>16/1,085 pass (1.47%) vs 10/11 (90.9%) phage clusters</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>6. Decisive Bench Verification Protocol</h2>
+        <p>
+            Treat the paired phage proteins as stacked 36-residue parallel beta-solenoid partners rather than an extended two-strand antiparallel ribbon. That distinction immediately saves roughly four-fifths of wet-lab spend by dropping full-length chemical cross-linking screens. Co-express the soluble 332-residue Phage 2 core on its own first, verify beta-sheet stacking by circular dichroism and X-ray crystallography, and mutate the enriched tyrosine-histidine ladder to test whether those contacts stabilize inter-solenoid docking rather than intramolecular rungs.
+        </p>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            <p style="margin-bottom: 0.3rem;">
+                <strong>Methodology Note:</strong> Executed exclusively with the in-house evolutionary and structural genomics stack (<code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3</code>, <code>OmegaFold</code>, <code>Focaloop v0.5.7</code>, and custom OpenMP/C++ tools).
+            </p>
+            <p style="margin-bottom: 0;">
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Return to Claude Conjectures Master Scorecard</a>
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>
