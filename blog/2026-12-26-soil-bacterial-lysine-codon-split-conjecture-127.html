@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do Soil Bacteria Split AAA and AAG Into Two Different Lysines? — Conjecture #127</title>
+  <meta name="description" content="Independent verification of Claude Conjecture #127 (Problem #108) across 1.93M MS2 spectra, 20 soil peptide tables, 581 Solirubrobacterales genomes, OmegaFold structures, and 24 metatranscriptomes." />
+  <meta property="og:title" content="Do Soil Bacteria Split AAA and AAG Into Two Different Lysines? — Conjecture #127" />
+  <meta property="og:description" content="Genomics holds, proteomics fails: dual LysRS-2 operons remodel Motif 2 and partition AAA codons, while peat missed cleavages and soil +30.011 Da marks collapse under flank and CH2O adduct controls." />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_127_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_127_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --accent: #b45309;
+      --accent-soft: #fffbeb;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --crimson: #be123c;
+      --crimson-soft: #fff1f2;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 22px 64px;
+    }
+    header.report-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: #94a3b8;
+      background: var(--surface-alt);
+    }
+    .link-pill.primary {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+    .link-pill.primary:hover {
+      background: #1e293b;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.05rem, 4.4vw, 2.85rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin: 0 0 14px;
+      color: #0f172a;
+    }
+    .subtitle {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+    .evometer-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--amber-soft);
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 22px 0 26px;
+    }
+    .evometer-score-block {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .evometer-score {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .verdict-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--amber);
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .evometer-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .metric-chip {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.2px;
+      color: #92400e;
+      font-weight: 500;
+    }
+    h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      margin: 38px 0 12px;
+      color: #0f172a;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin: 24px 0 8px;
+      color: #1e293b;
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+      overflow-wrap: anywhere;
+    }
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0;
+    }
+    .callout.teal {
+      border-left-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .callout.crimson {
+      border-left-color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+    .callout-amber {
+      border-left: 4px solid var(--amber);
+      background: var(--amber-soft);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0;
+    }
+    .callout > strong:first-child,
+    .callout-amber > strong:first-child {
+      display: block;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+    .figure-container {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .figure-container img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    .figure-container figcaption {
+      margin-top: 10px;
+      font-size: 13.8px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.6px;
+      text-align: left;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .triage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .triage-card .label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .triage-card .val {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    details {
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 10px 16px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: #0f172a;
+    }
+    details ul {
+      margin: 10px 0 4px;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer.report-footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .container { padding: 18px 14px 48px; }
+      body { font-size: 15.5px; }
+      .evometer-strip { padding: 12px 14px; }
+      .verdict-badge { white-space: normal; }
+      .metric-chip { font-size: 11.5px; }
+      .triage-grid { grid-template-columns: 1fr; }
+      th { white-space: normal; }
+      th, td { padding: 8px 9px; font-size: 12.8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="report-header">
+      <div class="nav-row">
+        <a class="link-pill primary" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Conjectures Scorecard</a>
+        <a class="link-pill" href="../index.html">Sergei L. Kosakovsky Pond</a>
+        <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/127" target="_blank" rel="noopener">Original Conjecture #127</a>
+        <a class="link-pill" href="https://www.ebi.ac.uk/pride/archive/projects/PXD009096" target="_blank" rel="noopener">Peat MS2 (Stordalen)</a>
+        <a class="link-pill" href="https://www.ebi.ac.uk/pride/archive/projects/PXD011738" target="_blank" rel="noopener">Soil SIP MS2</a>
+        <a class="link-pill" href="https://www.ebi.ac.uk/ena/browser/view/PRJNA488251" target="_blank" rel="noopener">Soil Metagenome Reads</a>
+      </div>
+      <div class="eyebrow">Independent Verification Report Card · Problem #108 · Genetic Code Evolution</div>
+      <h1>Do Soil Bacteria Split AAA and AAG Into Two Different Lysines?</h1>
+      <p class="subtitle">We tested Claude Conjecture #127 from raw spectra and raw reads up using our pure in-house pipeline: custom OpenMP mass-spectrometry searches across 1.93 million spectra, raw-read codon phasing, 581 soil bacterial genomes, OmegaFold pockets, and 24 streamed metatranscriptomes.</p>
+      <div class="evometer-strip">
+        <div class="evometer-score-block">
+          <span class="evometer-score">68<span style="font-size:1.1rem;font-weight:500;color:#92400e">/100</span></span>
+          <span class="verdict-badge">GENOMICS HOLDS · PROTEOMICS FAILS</span>
+        </div>
+        <div class="evometer-metrics">
+          <span class="metric-chip" title="Evidence Hold (0-5)">Hold H=3</span>
+          <span class="metric-chip" title="Bench Impact capped at min(5, H+1)">Impact I=4 (cap)</span>
+          <span class="metric-chip" title="Novelty">Novelty N=4</span>
+          <span class="metric-chip" title="Computational Tractability">Tractability T=3</span>
+          <span class="metric-chip" title="Public Data & Scope Discipline">Data D=2</span>
+          <span class="metric-chip">Bench Spend: -85% ($248k &rarr; $37k)</span>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Verdict in Plain English</h2>
+      <p><strong>The genomic biology is real, yet both bulk metaproteomic proofs collapse under strict controls.</strong> Across 581 soil bacterial genomes, uncultured peat and agricultural lineages carry a second lysyl-tRNA synthetase paired with lysine-modifying enzymes and sharp codon restrictions. Their catalytic pockets remodel right at the substrate-binding position while keeping the backbone geometry intact. Something strange is genuinely happening at the ribosome or metabolic edge of these bacteria.</p>
+      <p>The mass-spectrometry claims do not survive re-analysis. Across 1.57 million peat spectra, trypsin skips <code>AAA</code> lysines no more often than <code>AAG</code> lysines once you separate bog cohorts and adjust for adjacent acidic amino acids. Worse, 100% of those uncut <code>AAA</code> peptides emit canonical L-lysine fragment ions rather than an isomer signature. In agricultural soil, the reported <code>+30.011 Da</code> mass shift hits peptide N-termini and localized <code>AAG</code> sites just as readily, while unmodified <code>AAA</code> peptides appear at community baseline rates in raw DNA-phased reads.</p>
+      <div class="callout teal">
+        <strong>What this changes for the bench</strong>
+        Do not burn months trying to isolate and culture slow-growing peat or agricultural soil bacteria. A two-stage campaign starting with recombinant synthetase biochemistry and methanol-free targeted mass spectrometry cuts a naive <strong>$185k–$310k</strong> budget down to <strong>$28k–$46k</strong>, saving <strong>85%</strong>.
+      </div>
+    </section>
+
+    <section>
+      <h2>1. Peat Missed Cleavages Track Acidic Flanks, Not Codon Identity</h2>
+      <p>The conjecture noticed a clean trypsin pattern in Nordic peatland spectra: peptides from the uncultured peat clade appeared to miss trypsin cuts at <code>AAA</code> lysines while missing canonical low-mass lysine fragments. We searched 79 raw spectrum files totaling 1,567,914 scans across Stordalen mire and Minnesota spruce bog against strictly classified peat contigs, 40 reference genomes, and 250,000 community control proteins.</p>
+      <p>Two ordinary confounders explain the entire signal. First, pooled missed-cleavage rates at 5% false discovery are indistinguishable: 33.3% at <code>AAA</code> versus 36.3% at <code>AAG</code> (Fisher <code>P = 0.846</code>). Second, Stordalen mire shows almost no missed cuts at <code>AAA</code> (5.9%), whereas Minnesota spruce bog shows over 55% missed cuts for both codons alike. Stratifying by cohort and local acidic flanking residues (<code>D</code> or <code>E</code>) drives the Mantel-Haenszel odds ratio to <code>0.504</code>, leaving 90.9% of uncut <code>AAA</code> sites sitting directly beside glutamate or aspartate.</p>
+      <p>Why were low-mass isomer ions missing? Look at the scan windows and the spectra themselves. Both peat cohorts cut off low-mass scans around 100 to 112 daltons, erasing the 84.08 dalton immonium window for every peptide in the run. Above that cutoff, 26 of 26 uncut <code>AAA</code> spectra display strong canonical L-lysine fragments at 129.10, 130.09, and 147.11 daltons, matching uncut <code>AAG</code> controls ion for ion while putative isomer peaks stay at noise.</p>
+
+      <figure class="figure-container">
+        <img src="images/c127_fig1.png" alt="Stratified trypsin missed-cleavage rates and MS2 lysine immonium fragment intensities across Stordalen mire and Minnesota spruce bog spectra." loading="lazy" />
+        <figcaption><strong>Figure 1.</strong> (A) Trypsin missed-cleavage rates in <em>Palsa-744</em> across Stordalen mire and Minnesota SPRUCE bog, stratified by adjacent acidic (D/E) or proline (KP) flanks (5% global FDR). (B) Mean base-peak normalized MS2 intensities for canonical L-lysine ions (129.10, 130.09, 147.11 Da) versus putative isomer ions (102.09, 112.09 Da) at K-containing peat peptides.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>2. Agricultural Soil Shows Chemical CH2O Adducts and Abundant Unmodified AAA</h2>
+      <p>In agricultural rhizosphere soil, the original conjecture hit an internal contradiction and left it unresolved. It flagged an apparent enrichment of <code>+30.011 Da</code> lysine shifts at <code>AAA</code> codons, yet localized fragment tests failed (<code>P = 0.17</code>) and published soil tables still contained unmodified <code>AAA</code> peptides. We went straight to 362,261 raw spectra, 20 published peptide tables, and raw metagenomic DNA reads from the exact same soil experiment.</p>
+      <p>Chemical amine adducts explain the <code>+30.011 Da</code> shift. That exact mass equals one formaldehyde equivalent (<code>CH2O</code>), and the underlying soil experiment fed <code>13C</code>-labeled methanol to microbes. Sure enough, our target-decoy search uncovered 24 peptide N-termini carrying <code>+30.011 Da</code> in background community bacteria at 1% false discovery—a signature of non-enzymatic amine chemistry. Among cleanly bracketed and localized lysine adducts at 5% FDR, zero of five map to <code>AAA</code>; all five map to <code>AAG</code>.</p>
+      <p>Meanwhile, unmodified <code>AAA</code> lysines fail the conjecture's own falsification test across every data source. Across all 20 soil peptide tables, 12.0% of unique unmodified lysines in the target family are encoded by <code>AAA</code> (50 of 417), virtually identical to the 12.5% community baseline. Phasing peptides directly against raw soil DNA reads yields two unambiguous <code>AAA</code>-only sites, 23 <code>AAG</code>-only sites, and 17 sites that freely swap <code>AAA</code> and <code>AAG</code> alleles inside the same bacterial population.</p>
+
+      <figure class="figure-container">
+        <img src="images/c127_fig2.png" alt="Comparison of +30.011 Da chemical adducts, unmodified AAA rates across 20 soil tables, and raw metagenomic DNA phasing." loading="lazy" />
+        <figcaption><strong>Figure 2.</strong> (A) Target PSMs and localized <code>+30.011 Da</code> assignments in farm soil MS2 spectra (362k scans). (B) Unmodified <code>AAA</code> share across 20 published soil tables and direct phasing of agricultural soil peptides against raw metagenomic reads.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>3. Two Real LysRS-2 Operons Split Motif 2 and Purge Different Codons</h2>
+      <p>Strip away the proteomic noise, and a remarkable evolutionary system emerges across 581 genomes. A second lysyl-tRNA synthetase (<code>LysRS-2</code>) sits in 135 of 140 peat <em>Palsa-744</em> genomes and 220 of 304 agricultural <em>Family 70-9</em> genomes, versus zero of 137 outgroup controls. In <em>Palsa-744</em>, 101 genomes lock <code>LysRS-2</code> directly beside a lysine 5,6-aminomutase pair (median intergenic gap 0 bp, 102/105 same strand). In <em>Family 70-9</em>, 205 genomes fuse it syntenically beside a putative <code>PrmC2</code> methyltransferase (214/214 within 5 kb on the same strand, median gap 17 bp).</p>
+      <p>Selection models and OmegaFold confirm active divergence rather than decaying pseudogenes. Across 81 aligned synthetases, <code>HyPhy 3 RELAX</code> rejects neutral drift in favor of slightly intensified selection on <code>LysRS-2</code> (<code>K = 1.063, P = 0.0253</code>), while <code>WALRUS</code> flags strong gene-wide episodic diversification (<code>LRT = 35.19</code>). Right at the classic Motif-2 substrate pocket residue, housekeeping <code>LysRS-1</code> keeps aspartate in 98.2% of genomes. <code>LysRS-2</code> splits along partner lines: 98.7% of peat enzymes swap aspartate for small hydrophobics (valine, cysteine, or alanine), whereas 99.5% of agricultural enzymes swap it for bulky phenylalanine (<code>MEME P = 1.39e-03</code>), holding the 26-residue pocket backbone rigid within <code>0.28–0.35 Å</code>.</p>
+      <p>Codon usage splits just as sharply between the two lineages. Despite GC3 near 75%, overall <code>AAA</code> usage jumps from 11.0%–13.7% in controls to 21.9%–23.3% in <code>LysRS-2</code> clades. Yet the two lineages purge <code>AAA</code> from different catalytic anchors: agricultural <em>VAYN01</em> suppresses <code>AAA</code> at Walker-A ATP P-loops (1 of 342, 0.29%) while tolerating 42.4% <code>AAA</code> at catalytic <code>KMSKS</code> lysines, whereas peat <em>Palsa-744</em> eliminates <code>AAA</code> from <code>KMSKS</code> completely (0 of 276) and drops conserved lysines to 1.91%. Testing the conjecture's wobble-tRNA follow-up reveals that the sulfurtransferase <code>MnmA</code> is intact (578/581) under intensified selection (<code>K = 1.1207, P = 7.34e-05</code>), while <code>MnmE</code> and <code>MnmG</code> are missing across the entire bacterial order—not specifically lost alongside <code>LysRS-2</code>.</p>
+
+      <figure class="figure-container">
+        <img src="images/c127_fig3.png" alt="Dual-operon LysRS-2 distribution across 581 Solirubrobacterales genomes and lineage-specific AAA depletion at P-loop versus KMSKS sites." loading="lazy" />
+        <figcaption><strong>Figure 3.</strong> (A) Distribution of <code>LysRS-2</code> operons paired with 5,6-aminomutase (<em>KamD/E</em>) or methyltransferase (<em>PrmC2</em>) across 581 GTDB v232 genomes, annotated with <code>HyPhy 3</code> and <code>OmegaFold</code> Motif-2 pocket results. (B) Lineage-specific <code>AAA/(AAA+AAG)</code> depletion across functional site classes.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>4. Native Metatranscriptomics Shows Why Bulk Proteomics Missed the System</h2>
+      <p>Why would a conserved, co-evolving synthetase pair vanish in bulk metaproteomics while leaving unmodified <code>AAA</code> lysines intact? We streamed 24 peat, bog, and mineral-soil metatranscriptomes through <code>Focaloop v0.5.7</code> against an 873-gene catalog combining native assembled <em>Palsa-744</em> and <em>Family 70-9</em> contigs with reference markers. Streaming compressed unitigs cut data movement by 9.9-fold (7.74 GB versus 76.62 GB raw FASTQ) into a verified 1.57 MB archive queried three times offline with zero new bytes downloaded.</p>
+      <p>In situ expression exposes an immense gap between housekeeping and secondary translation genes. Across native agricultural soil contigs, housekeeping <code>LysRS-1</code> captures 307,018 reads while secondary <code>LysRS-2</code> catches just 29.4 reads—a >10,000-fold gap. Native peat contigs tell the same story: chaperonin <code>GroEL</code> accumulates 5,245 reads and <code>AtpA</code> draws 1,520 reads, yet native peat <code>KamD</code> logs 45.5 reads while <code>LysRS-2</code> and <code>KamE</code> register zero. Whatever job these secondary operons perform, they stay transcriptionally quiet under bulk environmental growth.</p>
+
+      <figure class="figure-container">
+        <img src="images/c127_fig4.png" alt="Native metatranscriptomic read abundance across 24 peat and soil samples and wet-lab validation cost comparison." loading="lazy" />
+        <figcaption><strong>Figure 4.</strong> (A) Native <em>Palsa-744</em> and <em>Family 70-9</em> transcript abundance streamed via <code>Focaloop v0.5.7</code> across 24 Logan metatranscriptomes, highlighting >10,000-fold suppression of secondary <code>LysRS-2</code> relative to <code>LysRS-1</code>. (B) Estimated wet-lab campaign costs comparing naive isolation-first validation against a two-stage recombinant biochemical triage.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Verification Plank</th>
+              <th>Original Conjecture Claim</th>
+              <th>Our Independent Result</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Peat missed <code>AAA</code> cleavages (<code>PXD009096</code>, <code>PXD019912</code>)</td>
+              <td>Enriched uncut <code>AAA</code> lacking canonical isomer ions</td>
+              <td>33.3% <code>AAA</code> vs 36.3% <code>AAG</code> (<code>MH OR = 0.504, P = 0.846</code>); 91% flank D/E; 100% show 129/130/147 L-Lys ions</td>
+              <td><strong>Refuted</strong></td>
+            </tr>
+            <tr>
+              <td>Soil <code>+30.011 Da</code> &amp; absent unmodified <code>AAA</code> (<code>PXD011738</code>, <code>PRJNA488251</code>)</td>
+              <td>Enzymatic <code>+30.011 Da</code> mark concentrated at <code>AAA</code> codons</td>
+              <td>24 <code>Nterm+30.011</code> CH2O adducts; 0/5 localized at <code>AAA</code>; 50 unmodified <code>AAA</code> (12.0%) in 20 tables &amp; 2 DNA-phased <code>AAA</code> loci</td>
+              <td><strong>Refuted</strong></td>
+            </tr>
+            <tr>
+              <td><code>LysRS-2</code> + partner operons (581 GTDB v232 genomes)</td>
+              <td>Syntenic <code>LysRS-2</code> + <code>KamD/E</code> or <code>PrmC2</code> with Motif-2 switch</td>
+              <td>355/444 target vs 0/137 ctrls; <code>V/C/A-FRNE</code> vs <code>F-FRNE</code> (<code>0.28–0.35 Å</code> RMSD, <code>MEME P = 1.39e-03</code>, <code>RELAX K = 1.063</code>)</td>
+              <td><strong>Confirmed</strong></td>
+            </tr>
+            <tr>
+              <td>Functional <code>AAA</code> avoidance &amp; wobble tRNA check</td>
+              <td>Avoidance at critical sites; possible wobble loss</td>
+              <td><em>VAYN01</em> P-loop 0.29% vs <code>KMSKS</code> 42.4%; <em>Palsa-744</em> <code>KMSKS</code> 0.00%; <code>MnmE/G</code> order-wide absent, <code>MnmA</code> intact</td>
+              <td><strong>Split / Nuanced</strong></td>
+            </tr>
+            <tr>
+              <td>In situ expression (<code>Focaloop v0.5.7</code>, 24 Logan runs)</td>
+              <td>Conditional or niche-restricted expression</td>
+              <td>9.9x wire reduction (1.57 MB archive); 5/11/36 offline DEGs (0 new bytes); <code>LysRS-2</code> silent or >10,000x below <code>LysRS-1</code></td>
+              <td><strong>Confirmed</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Bench Triage Plan: Cut Validation Costs by 85%</h2>
+      <p>Trying to culture uncultured peat and farm bacteria first is a trap. Because both secondary operons sit silent in bulk samples, a naive campaign combining isolation, bulk isotope proteomics, enzymology, and depth multi-omics runs <strong>$185k–$310k</strong>. Inverting the order drops the cost to <strong>$28k–$46k</strong> while directly testing the active biochemical hypothesis in weeks.</p>
+      <div class="triage-grid">
+        <div class="triage-card">
+          <div class="label">Stage 1 · Cell-Free Enzymology</div>
+          <div class="val">$10k–$16k</div>
+          <div style="font-size:13.5px;color:#4b5563;margin-top:4px;">Synthesize &amp; co-express <em>Palsa-744</em> (<code>VFRNE + KamD/E</code>) and <em>70-9</em> (<code>FFRNE + PrmC2</code>); assay ATP-PPi exchange &amp; tRNA charging with L-Lys, beta-Lys, and methylated lysines.</div>
+        </div>
+        <div class="triage-card">
+          <div class="label">Stage 2 · Adduct-Free Targeted MS2</div>
+          <div class="val">$18k–$30k</div>
+          <div style="font-size:13.5px;color:#4b5563;margin-top:4px;">Run methanol/formaldehyde-free (<code>H2O</code>-washed) enrichment only if Stage 1 yields alternative aminoacylation, using heavy-labeled peptide standards on phased <code>AAA</code> vs <code>AAG</code> alleles.</div>
+        </div>
+        <div class="triage-card">
+          <div class="label">Total Budget Saved</div>
+          <div class="val" style="color:#0f766e;">85.0% ($157k–$264k)</div>
+          <div style="font-size:13.5px;color:#4b5563;margin-top:4px;">Avoids blind culturing and artifactual <code>CH2O</code> SIP proteomics until enzymatic charging is proven in vitro.</div>
+        </div>
+      </div>
+
+      <div class="callout-amber">
+        <strong>What Remains Open</strong>
+        Does either remodeled Motif-2 pocket (<code>V/C/A-FRNE</code> or <code>F-FRNE</code>) actually charge beta-lysine, methyl-lysine, or another non-canonical substrate onto <code>tRNA-Lys</code>—or do these operons carry out stress-inducible post-translational modification or antibiotic synthesis decoupled from ribosomal codon reassignment? Why <em>VAYN01</em> tolerates 42.4% <code>AAA</code> at <code>CysS KMSKS</code> while purging <code>AAA</code> at Walker-A P-loops (0.29%) also awaits stress-condition ribosome profiling.
+      </div>
+    </section>
+
+    <details>
+      <summary>Datasets, Tools, and Reproducibility Ledger (Pure In-House Stack)</summary>
+      <ul>
+        <li><strong>MS2 Proteomics (0 legacy search engines):</strong> Custom OpenMP target-decoy hyperscore &amp; neutral-loss engine searching 60 MGFs from <code>PXD009096</code> (508,165 spectra), 19 MGFs from <code>PXD019912</code> (1,059,749 spectra), and 22 Orbitrap Elite RAW/MGF files from <code>PXD011738</code> (362,261 spectra, converted via <code>ThermoRawFileParser v1.4.4</code>), plus 20 PRIDE peptide tables (<code>PXD011737</code>, <code>PXD011738</code>, <code>PXD011739</code>, <code>PXD011891</code>, <code>PXD011892</code>).</li>
+        <li><strong>Metagenomic Assembly &amp; Raw-Read Phasing:</strong> Competitive <code>SQUINT v0.2.4</code> binning of <code>ERZ28653421</code> (3,907 strict <em>Palsa-744</em> contigs, 673,609 ORFs) plus <code>ERZ23579035</code>, <code>ERZ23872266</code>, <code>ERZ23872290</code>, <code>ERZ23872293</code>, and <code>ERZ23832062</code>; direct peptide phasing against raw <code>PRJNA488251</code> Logan unitigs (<code>SRR8197394</code>, <code>SRR8199877</code>, <code>SRR8196864</code>, <code>SRR8198157</code>, <code>SRR8196863</code>).</li>
+        <li><strong>Genomics, Selection &amp; Structure:</strong> 581 GTDB v232 <em>Solirubrobacterales</em> genomes (including <code>GCA_035473555.1</code>, <code>GCA_963699225.1</code>, <code>GCA_035764245.1</code>, <code>GCA_965200635.1</code>) scanned with custom Table-11 ORF/cloverleaf scanner, <code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3 v3.0.0</code> (<code>FEL</code>, <code>MEME</code>, <code>PRIME</code>, <code>RELAX</code>), and <code>OmegaFold</code>.</li>
+        <li><strong>Metatranscriptomics Archive:</strong> <code>Focaloop v0.5.7</code> archive <code>c127.focaloop.tar.zst</code> (1,566,720 bytes, <code>zstd -tv</code> exit 0) built from 24 Logan unitig runs (<code>PRJNA386568</code>, <code>PRJNA420301</code>; 9.9x reduction) and queried three times offline (<code>q0001–q0003</code>, 0 new bytes).</li>
+      </ul>
+    </details>
+
+    <footer class="report-footer">
+      <div class="nav-row" style="margin-bottom:10px;">
+        <a class="link-pill primary" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Conjectures Scorecard</a>
+        <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/127" target="_blank" rel="noopener">Original Conjecture #127</a>
+        <a class="link-pill" href="https://gtdb.ecogenomic.org/" target="_blank" rel="noopener">GTDB v232</a>
+      </div>
+      Independent verification by the Sergei L. Kosakovsky Pond Lab using a pure in-house evolutionary, structural, and proteomic software stack (zero legacy alignment, HMM, or MS2 tools).
+    </footer>
+  </div>
+</body>
+</html>
