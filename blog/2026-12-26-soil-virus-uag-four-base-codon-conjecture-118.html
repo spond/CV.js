@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Soil Virus Transfer RNAs Read Stop Codon UAG as a Four-Letter Word? | Testing Conjecture #118 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do Soil Virus Transfer RNAs Read UAG as Four Bases? (#118)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-26-soil-virus-uag-four-base-codon-conjecture-118.html">
+    <meta name="twitter:description" content="Across 382 viral contigs, HyPhy 3 selection, BUSHWHACKER trees, raw metagenome and RNA-seq reads, and Focaloop v0.5.7, soil virus UAG+1 capsids show real 4-bp purifying selection and polyphyletic Ala/His/Tyr tRNA matching, while genome-wide TAG depletion fails and +1 slippage stays open.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_118_card.png">
+
+    <meta property="og:title" content="Do Soil Virus Transfer RNAs Read Stop Codon UAG as a Four-Letter Word? (#118)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-26-soil-virus-uag-four-base-codon-conjecture-118.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_118_card.png">
+    <meta property="og:description" content="Independent verification of Claude Conjecture #118 using SQUINT v0.2.4, BUSHWHACKER, HyPhy 3 (FEL, RELAX, BUSTED, PRIME, code-scan, dual-frame), raw FASTQ flank matching, and Focaloop v0.5.7.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; }
+        .container-narrow { width: 100%; max-width: min(820px, 100vw); margin: 0 auto; padding: 0 24px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; overflow-wrap: anywhere; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.25rem 0 1.75rem; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .container-narrow { padding: 0 16px; }
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.05rem; overflow-wrap: break-word; }
+            p, li { overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+<header class="blog-header">
+    <div class="container-narrow">
+        <div class="header-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <div class="post-meta">December 26, 2026 &middot; Claude Conjecture #118 (Problem #106) &middot; Viral Genetic Codes &middot; 5 min read</div>
+    <h1 class="post-title">Do Soil Virus Transfer RNAs Read Stop Codon UAG as a Four-Letter Word?</h1>
+    <p class="lead">
+        Ribosomes almost universally read genetic messages three letters at a time, halting cleanly whenever an in-frame <code>UAG</code> stop codon appears. <a href="https://conjectures.claude.com/genome-gazing/118" target="_blank" rel="noopener">Claude Conjecture #118</a> proposes that an uncultured soil virus family breaks both rules at once: viral transfer RNAs with a <code>CUA</code> anticodon would decode <code>UAG</code> plus one extra nucleotide—especially <code>UAGA</code>—as alanine, tyrosine, or histidine depending on the lineage. Across 382 viral contigs, raw sequencing reads, phylogenetic selection scans, and soil metatranscriptomes, the capsid co-evolution holds up cleanly, while genome-wide stop depletion fails and triplet decoding plus ribosomal slippage remains wide open.
+    </p>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Report Card Hub</a>
+        <a href="https://conjectures.claude.com/genome-gazing/118" target="_blank" rel="noopener" class="link-pill">Original Conjecture #118 &#8599;</a>
+        <a href="2026-12-25-soil-virus-five-base-trna-conjecture-72.html" class="link-pill">Related: #72 (5-Base tRNA)</a>
+        <a href="2026-12-25-viral-two-loop-trna-long-codons-conjecture-29.html" class="link-pill">Related: #29 (2-Loop tRNA)</a>
+        <a href="2026-12-13-squint.html" class="link-pill">SQUINT Search</a>
+        <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+        <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+        <a href="2026-12-19-focaloop-v057-differential-expression.html" class="link-pill">Focaloop v0.5.7</a>
+    </div>
+
+    <div class="callout-box">
+        <div class="callout-title">Key Takeaways (Plain Language)</div>
+        <ul style="margin-bottom: 0;">
+            <li><strong>Scope note:</strong> Every result here comes from re-analyzing public watershed, farmland, topsoil virome, and soil metatranscriptome assemblies, Logan unitig archives, and raw Illumina spot reads with our in-house sequence stack; no new wet-lab experiments were performed, and the original conjecture notes an associated patent filing.</li>
+            <li><strong>Capsid reading frames and raw reads are genuine:</strong> Across 382 harvested viral contigs (135 lineages at 95% DNA identity), unbiased alignment recovers 85 of 90 interruptions starting with <code>TAG</code>, <code>HyPhy 3</code> confirms intense purifying selection exclusively in the reconstructed four-base frame (global <code>dN/dS</code> = 0.037 vs 0.91–1.04 in shifted frames), and 604 of 604 length-matched raw DNA and RNA reads (out of 899.2 million spots scanned) confirm intact <code>TAGN</code> alleles with zero editing or short-form variants.</li>
+            <li><strong>Upstream <code>CUA</code> tRNAs switch amino acids polyphyletically:</strong> Seventeen of 18 interrupted lineages with sufficient upstream DNA encode a <code>CUA</code> transfer RNA compared with 0 of 10 intact relatives, and strict acceptor-stem rules match conserved alanine, tyrosine, or histidine residues at 18 of 18 sites across interspersed <code>BUSHWHACKER</code> clades (0 of 488 arginine codons at <code>TAGA</code> positions).</li>
+            <li><strong>Two key planks wobble or break:</strong> Extending the alanine rule to <code>G3:U70</code> without <code>A73</code> misclassifies three <code>C73</code>-bearing histidine sites, whole-body transfer RNA scoring agrees only 44.8% due to <code>Arg</code>/<code>Cys</code> body features, non-capsid genes on long carrier contigs retain 11.3–19.0% <code>TAG</code> stops (non-significant vs intact controls), and all four five-nucleotide sites fold into eight-nucleotide anticodon loops rather than nine.</li>
+            <li><strong>Targeted lab savings:</strong> Skipping whole-soil culturing, ribosome profiling, and anti-release-factor screens in favor of a two-gate heterologous capsid reporter plus targeted mass spectrometry cuts bench costs from $195k–$310k down to $32k–$50k (~84% saved).</li>
+        </ul>
+    </div>
+
+    <div class="evometer-strip">
+        <div class="evometer-head">
+            <div>
+                <strong style="font-size:0.95rem;">EvoMeter Score &mdash; &#9679; Corroborated in Capsid; Pairing vs. Slippage Open</strong>
+                <div style="font-size:0.83rem;color:var(--text-muted);">Formula: <code>8H + 5&middot;min(I, H+1) + 4N + 2T + D</code> &middot; Independent cap at <code>min(I, H+1) = 4</code></div>
+            </div>
+            <div class="evometer-score">80 / 100</div>
+        </div>
+        <div class="evometer-axes">
+            <div class="evo-axis"><strong>H = 4 / 5</strong><br>Strong capsid &amp; tRNA link; pairing vs slippage open</div>
+            <div class="evo-axis"><strong>I = 4 / 5</strong><br>Raw DNA/RNA, HyPhy 3, trees &amp; Focaloop agree</div>
+            <div class="evo-axis"><strong>N = 4 / 5</strong><br>Lineage-switched UAGA across 3 amino acids</div>
+            <div class="evo-axis"><strong>T = 4 / 5</strong><br>Testable via 2-gate capsid reporter + LC-MS/MS</div>
+            <div class="evo-axis"><strong>D = 4 / 5</strong><br>382 contigs &amp; 22 unitig cohorts across studies</div>
+        </div>
+    </div>
+
+    <h2>1. The Puzzle: Stop Codons Inside an Essential Coat Gene</h2>
+    <p>
+        Standard translation halts at <code>UAG</code> and collapses whenever an extra base shifts the reading frame. Finding both errors jammed inside a viral capsid N-terminus therefore looks at first glance like a sequencing glitch or a dead pseudogene. Even if the gene is alive, a ribosome might simply skip the first <code>U</code> of <code>UAGA</code> and read <code>AGA</code> as arginine, leaving no room for an exotic four-base transfer RNA.
+    </p>
+    <p>
+        To test those mundane traps without pre-baked bias, I streamed watershed assemblies, farmland assemblies, soil metatranscriptomes, and sister metagenomes through <code>SQUINT v0.2.4</code> protein search, harvesting 382 homologous capsid contigs that collapse into 135 lineages at 95% nucleotide identity. I then built a custom dynamic-programming aligner that penalizes <code>TAG</code>, <code>TAA</code>, <code>TGA</code>, and any two-, four-, or five-nucleotide frameshift identically.
+    </p>
+    <p>
+        The output is stark. Across 216 high-confidence capsid reconstructions, 85 of 90 interruptions begin with <code>TAG</code>—led by 67 <code>TAGA</code> sites alongside seven <code>TAG</code> triplets and seven five-nucleotide <code>TAGNN</code> variants—while intact relatives never once encode arginine across 488 aligned observations at conserved <code>TAGA</code> columns.
+    </p>
+
+    <h2>2. Purifying Selection Tracks the Reconstructed Four-Base Frame</h2>
+    <p>
+        Could these interrupted capsids be decaying viral relics or internal restarts downstream of the N-terminus? If selection had evaporated, nonsynonymous mutations would accumulate freely on both sides of each interruption. Running <code>HyPhy 3</code> across the 36 most complete lineages rejects that pseudogene hypothesis cleanly.
+    </p>
+    <p>
+        In the reconstructed four-base frame, global <code>dN/dS</code> sits at 0.0371 across 145 N-terminal codons, with 88.3% of sites under significant purifying selection in <code>FEL</code> (0.0340 before, 0.0444 between, and 0.0682 after the sites, compared with 0.0611 in intact relatives). Shift that identical DNA by one or two nucleotides and selection vanishes immediately into neutral noise, leaping to 0.9063 and 1.0392 with only 1.4% purifying sites.
+    </p>
+    <p>
+        Branch-site tests sharpen that contrast further. <code>HyPhy 3 RELAX</code> detects statistically significant intensification of selection on interrupted lineages relative to intact controls (<code>K = 1.154</code>, <code>p = 0.0026</code>), <code>BUSTED</code> flags episodic diversifying bursts (<code>p = 8.90e-5</code>), and <code>code-scan</code> overwhelmingly favors foreground <code>TAG</code> reassignment over every neutral control codon (<code>p = 8.70e-110</code>, multihit best fit alanine).
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c118_fig1_selection_spectrum.png" alt="Unbiased interruption spectrum, conserved amino acids at TAG sites, and HyPhy 3 dN/dS across reading frames">
+        <figcaption class="figure-caption"><strong>Figure 1 | Unbiased <code>TAG</code> interruption dominance, amino-acid splits, and reading-frame selection.</strong> (A) Dynamic-programming alignment with equal penalties across stop codons and frameshifts recovers 85/90 <code>TAG</code>-led events. (B) Conserved intact relatives split across alanine (20), histidine (11), and tyrosine (5), with 0/488 arginine observations at <code>TAGA</code> positions. (C) <code>HyPhy 3</code> purifying selection holds across all segments of the reconstructed frame (0.034–0.068) and collapses in shifted +1/+2 frames (0.906–1.039).</figcaption>
+    </figure>
+
+    <h2>3. Polyphyletic Upstream Transfer RNAs and Why Body Classifiers Disagree</h2>
+    <p>
+        If these viruses supply their own suppressor, the gene should travel next to the capsid and match its amino acid independently across the tree. Scanning up to 1.3 kilobases upstream with our custom cloverleaf and thermodynamic hairpin folder detects a <code>CUA</code> transfer RNA in 17 of 18 interrupted lineages versus 0 of 10 intact controls (Fisher exact <code>p = 8.38e-7</code>). Within every multi-site lineage tested (9 of 9), all interrupted positions correspond to the same conserved residue.
+    </p>
+    <p>
+        Two surprising nuances emerged when I compared acceptor-end rules against whole-body predictors and the core capsid tree. Under strict identity rules—<code>G3:U70</code> plus <code>A73</code> for alanine, <code>G-1:C73</code> without <code>G3:U70</code> for histidine, and <code>A73</code> plus a long variable arm for tyrosine—18 of 18 classified sites match conserved residues, and <code>BUSHWHACKER</code> trees confirm that alanine, histidine, and tyrosine carriers intersperse polyphyletically with 1.000 MDL support rather than descending from one ancestor (permutation <code>p = 0.00010</code>).
+    </p>
+    <p>
+        Yet relaxing the alanine rule to <code>G3:U70</code> alone without requiring <code>A73</code> breaks three histidine sites that carry <code>C73</code>, dropping accuracy to 89.7%. Worse, scoring non-acceptor body features alone classifies 15 of 17 viral transfer RNAs as arginine (11) or cysteine (4) via <code>A20</code>, <code>G1:C72</code>, <code>U73</code>, and short variable arms, explaining why whole-sequence predictors drop to 44.8% agreement.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c118_fig2_trna_identity.png" alt="Upstream CUA tRNA enrichment, strict versus loose acceptor rules, and Arg/Cys body classifier bias">
+        <figcaption class="figure-caption"><strong>Figure 2 | Upstream <code>CUA</code> transfer RNA enrichment, acceptor-end rules, and whole-body classifier bias.</strong> (A) Seventeen of 18 interrupted lineages encode a <code>CUA</code> tRNA within 1.3 kb upstream versus 0/10 intact controls. (B) Strict acceptor rules match 18/18 sites, whereas post-hoc loose <code>G3:U70</code> misclassifies three <code>C73</code> histidine sites as alanine (26/29). (C) Removing acceptor weighting shifts 88.2% (15/17) of viral tRNAs toward arginine or cysteine body features.</figcaption>
+    </figure>
+
+    <h2>4. Four-Base Pairing vs. Slippage and Non-Capsid Stop Codon Usage</h2>
+    <p>
+        Does the anticodon loop physically pair with four nucleotides, or does it read <code>UAG</code> as a triplet and slip forward by one base? Across 32 testable site–tRNA pairs, 31 are complementary at the fourth base, yet 29 of those 32 are invariant <code>A&ndash;U</code> pairs with zero intra-lineage fourth-base polymorphism (0 of 28 sites versus 34 of 969 fourfold-degenerate codons). Two of three non-<code>A&ndash;U</code> pairs do show <code>G&ndash;C</code> complementarity at <code>TAGCC</code> and <code>TAGCT</code>, while one <code>TAGT</code> site pairs with <code>U</code> across a mismatch, leaving far too few non-<code>A&ndash;U</code> variants to settle direct pairing.
+    </p>
+    <p>
+        Thermodynamic folding adds an awkward wrinkle for strict loop-size rulers. Although 38 of 40 four-nucleotide sites sit beside predicted eight-nucleotide loops, all four five-nucleotide sites (<code>TAGAT</code>, <code>TAGCC</code>, <code>TAGCT</code>) also fold into eight-nucleotide loops rather than nine, while two three-nucleotide <code>TAG</code> sites sit opposite nine-nucleotide loops.
+    </p>
+    <p>
+        Even sharper is what failed outside the capsid gene. Calling Table-11 non-capsid ORFs across long carrier contigs up to 42.8 kilobases shows no genome-wide depletion of <code>TAG</code> stops: 19.0% of all non-capsid ORFs (45 of 237) and 11.3% of high-coding flanking genes (<code>GC3 &ge; 0.70</code>) still terminate in <code>TAG</code>, indistinguishable from intact controls (22.5% and 13.9%, Fisher <code>p = 0.39</code> and <code>0.60</code>), alongside eight canonical release-factor-like <code>GGQ</code> motif hits on carrier assemblies.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c118_fig3_pairing_and_stops.png" alt="4th-base complementarity, MFE anticodon loop sizes vs site lengths, and non-capsid TAG stop usage">
+        <figcaption class="figure-caption"><strong>Figure 3 | Fourth-base pairing constraints, loop-size mismatches, and non-capsid stop usage.</strong> (A) Fourth-base complementarity reaches 29/29 for <code>A&ndash;U</code> and 2/3 for non-<code>A&ndash;U</code>, while fourth-base polymorphism is 0/28. (B) Minimum-free-energy folding places 4/4 five-nucleotide sites inside 8-nt loops rather than 9-nt loops. (C) Across long carrier contigs, non-capsid ORFs retain 11.3–19.0% <code>TAG</code> stops (non-significant versus intact controls), refuting genome-wide <code>TAG</code> elimination.</figcaption>
+    </figure>
+
+    <h2>5. Raw Reads and Soil Metatranscriptomes Confirm Intact Transcripts</h2>
+    <p>
+        Before trusting any mechanism, we must be sure neither the extra base nor the transcript itself is an assembly artifact. Streaming 899.2 million raw Illumina reads across ten metagenome and soil metatranscriptome libraries with exact 18-mer flanking anchors yields 604 of 604 reads matching the assembled site length (603 exact nucleotide matches, 1 single-base variant, and zero three-base alleles or indels).
+    </p>
+    <p>
+        That confirmation holds directly inside raw soil RNA. One soil metatranscriptome carries unedited <code>TAGA</code> transcripts at codons 122 and 127 without RNA editing or base deletion. Indexing 22 public soil metatranscriptomes, topsoil viromes, and soil DNA unitig archives into <code>Focaloop v0.5.7</code> (achieving a 6.4-fold wire reduction across 19.0 gigabytes of unitigs) and running three offline zero-byte queries separates DNA-abundant viral loci (15 differential hits at <code>FDR &lt; 0.05</code>) from actively transcribed soil RNA capsid fragments.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c118_fig4_raw_and_focaloop.png" alt="Raw Illumina DNA and RNA 18-mer flank verification counts and Focaloop v0.5.7 soil metatranscriptome contrasts">
+        <figcaption class="figure-caption"><strong>Figure 4 | Raw DNA/RNA read continuity and <code>Focaloop v0.5.7</code> soil metatranscriptome profile.</strong> (A) Exact 18-mer flank matching across raw metagenomes and soil RNA-seq (<code>SRR16936383</code>) confirms 100% length fidelity with zero indels or short-form alleles. (B) Offline zero-byte queries across <code>c118.focaloop.tar.zst</code> (22 runs, 19.0 GB unitigs) show active capsid mRNA persistence in soil metatranscriptomes alongside DNA enrichment across bulk soil and topsoil viromes.</figcaption>
+    </figure>
+
+    <h2>6. Pre-Lab Comparative Triage &amp; What a Lab Should Do Next</h2>
+    <p>
+        Chasing uncultured soil phage isolation, genome-wide ribosome profiling, and blind anti-release-factor screens across environmental samples would consume $195,000 to $310,000 before settling how one capsid site is translated. Retire native phage culturing and genome-wide stop-suppression screens now. A two-gate heterologous reporter design answers both mechanism and amino-acid specificity for $32,000 to $50,000 (~84% saved).
+    </p>
+    <ul>
+        <li><strong>Retire immediately:</strong> Native uncultured soil host isolation, whole-metatranscriptome ribosome profiling before reporter validation, and blind searches for viral release-factor inhibitors given persistent 11–19% non-capsid <code>TAG</code> stops.</li>
+        <li><strong>Run Gate 1 ($18k&ndash;$28k):</strong> Express C-terminally tagged capsid N-terminal cassettes carrying <code>UAGA</code>, <code>UAGCC</code>, and <code>UAGAU</code> in a clean <em>Streptomyces</em> or <em>E. coli</em> system alongside their matched synthetic alanine, histidine (<code>C73</code>/<code>G-1</code>), or tyrosine viral <code>CUA</code> tRNAs plus tRNA-free slippage controls, verifying full-length protein and inserted residue identity directly by <code>LC-MS/MS</code>.</li>
+        <li><strong>Run Gate 2 ($14k&ndash;$22k):</strong> Only where cognate viral tRNA boosts full-length yield cleanly over background, swap the fourth mRNA base (<code>UAGC</code>, <code>UAGG</code>, <code>UAGU</code>) against compensatory loop-33 mutations to distinguish direct four-base A-site pairing from triplet decoding plus obligate <code>+1</code> slippage.</li>
+    </ul>
+
+    <div class="callout-amber">
+        <div class="callout-title">What Remains Open</div>
+        Purifying selection in the four-base capsid frame, raw DNA and RNA sequence continuity, and polyphyletic alanine/tyrosine/histidine tRNA matching are firmly established. Comparative genomics still cannot separate direct four-base anticodon pairing from triplet <code>UAG</code> decoding followed by a <code>+1</code> ribosomal slip—especially because five-nucleotide sites sit inside eight-nucleotide loops, <code>A&ndash;U</code> pairs dominate, and long carrier contigs retain 11–19% <code>TAG</code> stops in other genes.
+    </div>
+
+    <h2>Reference &amp; Sample Ledger</h2>
+    <div class="table-wrap">
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Probe / Cohort</th>
+                    <th>Primary Accessions &amp; Anchors</th>
+                    <th>In-House Stack Check</th>
+                    <th>Key Quantitative Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Capsid harvest &amp; lineage panel (382 contigs)</td>
+                    <td><code>GCA_040384165.1</code>, <code>GCA_040384245.1</code>, <code>GCA_040384425.1</code>; <code>ERZ27394034</code>, <code>ERZ23872177</code>; <code>ERR15350413</code>, <code>ERR15362291</code>, <code>SRR14194045</code>, <code>SRR14194072</code>, <code>SRR26786773</code>, <code>SRR29078144</code>, <code>SRR29078296</code>, <code>SRR22868754</code>, <code>SRR30830906</code>, <code>SRR35799993</code></td>
+                    <td><code>SQUINT v0.2.4</code> two-pass protein search + unbiased C DP aligner (equal stop/FS penalty)</td>
+                    <td>216 high-confidence capsids (135 lineages at 95% DNA); 85/90 interruptions start with <code>TAG</code> (67 <code>TAGA</code>, 7 <code>TAG</code>, 4 <code>TAGAT</code>, 3 <code>TAGCC/CT</code>); 36 conserved sites split 20 Ala / 11 His / 5 Tyr; 0/488 Arg at <code>TAGA</code></td>
+                </tr>
+                <tr>
+                    <td>Selection &amp; tree verification (36 lineages)</td>
+                    <td>Representative interrupted (<code>INT_*</code>) &amp; intact (<code>CTL_*</code>) N-terminal and core capsids; 17 upstream <code>CUA</code> tRNAs</td>
+                    <td><code>BUSHWHACKER</code> + <code>HyPhy 3</code> (<code>FEL</code>, <code>RELAX</code>, <code>BUSTED</code>, <code>PRIME</code>, <code>code-scan</code>, <code>dual-frame</code>)</td>
+                    <td>Frame-0 <code>MG94 omega</code> = 0.0371 (88.3% purifying; 0.034/0.044/0.068 by segment) vs +1/+2 frames (0.906/1.039, 1.4% pur.); <code>RELAX K=1.154</code> (<code>p=0.0026</code>); <code>code-scan p=8.70e-110</code>; polyphyletic <code>BUSHWHACKER</code> clades (1.000 support)</td>
+                </tr>
+                <tr>
+                    <td>Upstream tRNA identity &amp; loop folding</td>
+                    <td>18 interrupted vs 10 intact lineages (&ge;750 bp upstream); <code>JAWVGW010001539.1</code>, <code>JAWVGW010001846.1</code>, <code>ERR15350413_54667</code>, <code>SRR14194043_58408</code></td>
+                    <td>Custom cloverleaf + Turner MFE hairpin DP + body classifier + 10,000-shuffle permutation</td>
+                    <td>17/18 interrupted vs 0/10 intact carry <code>CUA</code> tRNA (<code>p=8.38e-7</code>); strict match 18/18, loose <code>G3:U70</code> 26/29 (3 <code>His C73</code> failures), whole-body 13/29 (88.2% <code>Arg/Cys</code> bias); permutation <code>p=0.00010</code>; 4/4 5-nt sites in 8-nt loops; 0/28 4th-base variation</td>
+                </tr>
+                <tr>
+                    <td>Non-capsid stop usage &amp; accessory ORFs</td>
+                    <td>16 carrier (&ge;2.5 kb, 237 ORFs) vs 13 intact lineages (173 ORFs)</td>
+                    <td>Table-11 greedy non-overlapping ORF caller + Fisher exact + 6-mer sharing</td>
+                    <td>Carrier <code>TAG</code> stops: 45/237 (19.0%) vs 39/173 (22.5%) intact (<code>p=0.39</code>); <code>GC3&ge;0.70</code> &le;10 kb: 13/115 (11.3%) vs 26/187 (13.9%, <code>p=0.60</code>); 8 <code>GGQ</code>-motif ORFs</td>
+                </tr>
+                <tr>
+                    <td>Raw Illumina DNA &amp; RNA read checks</td>
+                    <td><code>SRR16936383</code> (RNA), <code>SRR16936379</code> (RNA), <code>SRR16936390</code> (RNA), <code>SRR29078144</code>, <code>SRR26786773</code>, <code>ERR15350413</code>, <code>SRR14194072</code>, <code>ERR15362291</code>, <code>SRR30830906</code>, <code>SRR23882323</code></td>
+                    <td>Exact 18-mer left/right flank scanner (<code>c118_raw_flank_v2</code>) over raw FASTQ pairs</td>
+                    <td>899,240,467 spots scanned across 10 complete runs: 604/604 length-matching reads across 30 site calls (603 exact, 1 single-nt variant, 0 indels/3-base alleles), including <code>SRR14194072</code> (165/165), <code>SRR26786773</code> (149/150 exact, 150/150 length), <code>ERR15362291</code> (132/132), <code>SRR29078144</code> (106/106), <code>ERR15350413</code> (31/31), <code>SRR23882323</code> (9/9 <code>TAGCC</code>), <code>SRR30830906</code> (8/8 <code>TAGAT</code>), and <code>SRR16936383</code> RNA (3/3 <code>TAGA</code>)</td>
+                </tr>
+                <tr>
+                    <td>Soil metatranscriptome archive (22 runs)</td>
+                    <td>12 <code>PRJNA780648</code> soil RNA-seq + 4 topsoil viromes + 6 bulk soil DNA metagenomes (19.0 GB unitigs)</td>
+                    <td><code>Focaloop v0.5.7</code> (<code>c118.focaloop.tar.zst</code>, 72 KB, <code>zstd -tv</code> ok, 3 offline 0-byte queries)</td>
+                    <td>6.4&times; wire reduction; 15 DEGs (<code>Soil_MetaT vs Soil_MetaG</code>), 14 DEGs (<code>Topsoil_Virome vs Soil_MetaT</code>), 0 DEGs (<code>Topsoil_Virome vs Soil_MetaG</code>); <code>ERZ23872177__NODE_33720</code> (34.7 reads, <code>log2FC=+0.17</code> MetaT vs MetaG) &amp; <code>NODE_39844</code> (133.9 reads) persist in soil RNA alongside cellular controls (<code>SOIL_BG_RNA_NODE_6/7</code> <code>log2FC=+6.37/+6.24</code>)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+        <a href="https://conjectures.claude.com/genome-gazing/118" target="_blank" rel="noopener" class="link-pill">Original Conjecture #118 &#8599;</a>
+        <a href="2026-12-25-soil-virus-five-base-trna-conjecture-72.html" class="link-pill">Conjecture #72 Report Card</a>
+        <a href="2026-12-25-viral-two-loop-trna-long-codons-conjecture-29.html" class="link-pill">Conjecture #29 Report Card</a>
+    </div>
+</main>
+
+<footer class="blog-footer">
+    <div class="container-narrow">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+            <span>&copy; 2026 Sergei L. Kosakovsky Pond &middot; Pure In-House Stack Verification (<code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3 v3.0.0</code>, <code>Focaloop v0.5.7</code>)</span>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
