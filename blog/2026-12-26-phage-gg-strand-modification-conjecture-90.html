@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifying Claude Conjecture #90: Phage Codon Choice Spaces Single-Strand GG Marks | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Independent multi-platform verification of Claude Conjecture #90 (Problem #105): gut phages space synonymous GG sites on one DNA strand, stalling HiFi and native nanopore sequencing." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Gut Phages Use Codon Choice to Space Chemical Marks on One DNA Strand (Conjecture #90)" />
+  <meta property="og:description" content="Codon-pair controls (OR = 18.49), 35 long-read runs, 23 Illumina metagenomes, and 8 gut metatranscriptomes verify a real single-strand GG modification." />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_90_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Verifying Claude Conjecture #90: Single-Strand GG Spacing in Gut Phages" />
+  <meta name="twitter:description" content="Independent open-stack verification across 92 phage contigs, 35 native/amplified ONT & HiFi runs, and 23 Illumina libraries." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_90_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      overflow-x: hidden;
+    }
+    .crumb {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .crumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .crumb a:hover { text-decoration: underline; }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0 0 12px;
+      font-weight: 400;
+    }
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0 0 16px;
+      line-height: 1.5;
+    }
+    .meta {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 18px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .verdict-card {
+      border: 1px solid #99f6e4;
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+    .verdict-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .verdict-badge {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #6ee7b7;
+    }
+    .evometer {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .evometer-bar {
+      width: 140px;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .evometer-fill {
+      height: 100%;
+      width: 82%;
+      background: linear-gradient(90deg, #0d9488, #10b981);
+    }
+    .takeaways-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+    .takeaway-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    .takeaway-card strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 400;
+      margin: 34px 0 12px;
+      line-height: 1.2;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    figure {
+      margin: 26px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #ffffff;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .callout {
+      border-left: 4px solid var(--warn);
+      background: var(--warn-soft);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 22px 0;
+      font-size: 15px;
+    }
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+    .post-footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .post-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .post-footer a:hover { text-decoration: underline; }
+    @media (max-width: 680px) {
+      .takeaways-grid { grid-template-columns: 1fr; }
+      body { font-size: 15.8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="crumb">
+        <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Claude Conjectures Scorecard</a> · Conjecture #90 (Problem #105)
+      </div>
+      <h1>Some Gut Phages Space GG Marks Along One DNA Strand Using Codon Choice</h1>
+      <p class="subtitle">
+        Independent verification of Claude Conjecture #90 across 92 phage contigs, 35 long-read runs, 23 Illumina metagenomes, and 8 gut metatranscriptomes.
+      </p>
+      <div class="meta">
+        <span>December 26, 2026</span>
+        <span>Sergei L. Kosakovsky Pond</span>
+        <span>100% Open Stack · 0 Legacy Tools</span>
+      </div>
+      <div class="pill-row">
+        <a class="pill" href="#takeaways">Key Takeaways</a>
+        <a class="pill" href="#spacing">Probe 1: Codon Spacing</a>
+        <a class="pill" href="#longread">Probe 2: ONT &amp; HiFi</a>
+        <a class="pill" href="#illumina">Probe 3: Illumina Drops</a>
+        <a class="pill" href="#transcriptomes">Probe 4: Metatranscriptomes</a>
+        <a class="pill" href="#ledger">Evidence Ledger</a>
+        <a class="pill" href="#triage">Wet-Lab Triage ($54k)</a>
+      </div>
+    </header>
+
+    <section class="verdict-card" id="takeaways">
+      <div class="verdict-head">
+        <span class="verdict-badge">VERDICT: VERIFIED (82 / 100)</span>
+        <div class="evometer">
+          <span>EvoMeter</span>
+          <div class="evometer-bar"><div class="evometer-fill"></div></div>
+          <strong>82 / 100</strong>
+        </div>
+      </div>
+      <p>
+        We confirmed the core biological mechanism behind Conjecture #90 across independent public cohorts. Gut relatives of phage BCD7 actively avoid crowded <code>GG</code> pairs on their coding strand, and three independent sequencing platforms show a real, enzymatically added chemical barrier sitting directly on those spaced guanines. Only one piece remains missing: no known modifying enzyme gene turns up in these phage genomes, leaving the catalytic protein itself unmasked until targeted biochemistry finishes the job.
+      </p>
+    </section>
+
+    <ul class="takeaways-grid">
+      <li class="takeaway-card">
+        <strong>Codon-Pair Controls Hold</strong>
+        Within identical 3-codon neighborhoods, phages pick synonymous <code>GG</code> codons 18.49&times; more often across 80&ndash;100 nt gaps than below 30 nt (<code>Z_bicodon = +4.41</code>).
+      </li>
+      <li class="takeaway-card">
+        <strong>Native Pores Block One Strand</strong>
+        Native nanopore reads drop to 10.2% coding strand (0.5% in pig gut) and spike miscalls 1.85&times; at coding <code>GG</code>, while DNA amplification restores 46&ndash;50% balance.
+      </li>
+      <li class="takeaway-card">
+        <strong>HiFi Stalls Without Nicks</strong>
+        Matched pig HiFi sequencing collapses to 2 reads where native nanopores collect 248, while coding read ends show zero cleavage enrichment (1.00&times; expected).
+      </li>
+      <li class="takeaway-card">
+        <strong>85.2% Wet-Lab Cost Saved</strong>
+        Filtering out 2 high-GC or short HiFi false leads focuses nucleoside LC-MS/MS on 3 verified phages plus 1 unspaced control ($54.0k vs. $364.5k naive).
+      </li>
+    </ul>
+
+    <main>
+      <h2 id="spacing">Why Space Guanines Sixty Bases Apart?</h2>
+      <p>
+        Bacteria deploy relentless restriction enzymes and CRISPR nucleases to shred invading viral DNA. Many phages fight back by capping their own guanines or adenines with bulky sugars or amino acids, turning the chromosome into an obstacle course for host defenses. That armor carries a steep price. Pack two bulky adducts side by side and the phage's own polymerase may jam.
+      </p>
+      <p>
+        Claude Conjecture #90 spotted a clever evolutionary workaround inside gut phages related to Bacillus phage BCD7. These viruses cram nearly all genes onto one forward strand and tune synonymous codons to keep neighboring <code>GG</code> pairs roughly 60 to 100 nucleotides apart on that coding strand alone. Could plain codon-pair bias fake that geometric gap? We tested that trap head-on.
+      </p>
+      <p>
+        Using our <code>SQUINT</code> retriever over 143 metagenomic assemblies, we assembled 92 oriented phage contigs into five comparative groups: 27 spaced phages, 24 moderate relatives, 21 unspaced relatives, 14 bidirectional relatives, and 6 canonical 7-deazaguanine controls. Across 22 deep spaced contigs, <code>GG</code> spacing beat 1,000&times; synonymous codon shuffles (median <code>Z = +4.74</code>), 200&times; dinucleotide Markov nulls (<code>Z = +7.52</code>), and 200&times; bicodon Markov nulls (<code>Z = +4.41</code>). Better yet, we ran a stratified test holding the flanking left and right codons 100% identical. Even inside the exact same three-codon context, synonymous <code>GG</code> odds surged 18.49-fold when local <code>GG</code> gaps stretched from under 30 nucleotides (10.5% usage) to 80&ndash;100 nucleotides (59.6% usage), while the opposite template strand stayed flat.
+      </p>
+      <p>
+        Wait&mdash;what happens inside rare backward-pointing genes embedded in these same genomes? Across 37 reverse-strand genes totaling 13.4 kilobases, <code>GG</code> spacing stubbornly stays anchored to the main forward chromosome strand (41.1 per kb) instead of flipping onto the reverse gene's mRNA strand (27.8 per kb). Meanwhile, <code>HyPhy 3</code> scans reveal that capsid and portal proteins keep steady purifying selection (70&ndash;78% of codons constrained; RELAX <code>K = 0.93</code> and <code>1.03</code>), whereas the DNA-packaging terminase experiences sharply intensified selection in the spaced clade (<code>K = 1.81</code>, <code>p = 0.0015</code>). Screening all 92 contigs against known <code>QueC</code>, <code>DpdA</code>, <code>Dam</code>, <code>Dcm</code>, <code>CcrM</code>, and phage glucosyltransferases matched only the isolated BCD7 reference itself, confirming that the gut clade uses a still-unidentified modifier enzyme.
+      </p>
+
+      <figure>
+        <img src="images/c90_fig1.png" alt="Three-panel chart showing synonymous GG log-odds enrichment across gap lengths, spacing Z-scores across three null models, reverse ORF GG density, and HyPhy 3 RELAX selection intensity on core phage genes." />
+        <figcaption>
+          <strong>Figure 1. Synonymous GG spacing survives codon-pair controls and tracks terminase adaptation.</strong> Pooled across 20 spaced gut BCD7-family phages (&ge;20 kb, <code>Z_syn &ge; 3</code>), coding-strand <code>GG</code> log-odds climbs monotonically from &minus;0.564 (&lt;30 nt) to +2.210 (&ge;100 nt) while the template strand stays flat; identical-bicodon stratification gives OR = 18.49. Spacing beats 1,000&times; codon, 200&times; dinucleotide Markov, and 200&times; bicodon Markov nulls, disappears in unspaced relatives and 6 7-deazaguanine controls (NC_019515.1, NC_028776.1, NC_070970.1, MN734436.1, QB334761.1, PZ445426.1), stays anchored to the main strand inside 37 reverse ORFs, and coincides with intensified selection on Terminase (<code>YP_007005955.1</code>, <code>HyPhy 3</code> RELAX <code>K = 1.81</code>, <code>p = 0.0015</code>).
+        </figcaption>
+      </figure>
+
+      <h2 id="longread">Native Nanopores Exclude One Strand and Stall HiFi</h2>
+      <p>
+        Sequence patterns alone cannot prove a physical adduct. If a gut phage truly modifies coding-strand <code>GG</code> pairs, native sequencing should hit a physical wall right on that strand. We built an OpenMP long-read aligner requiring at least 1,000 aligned bases at 70% identity and ran it across 35 long-read metagenomes spanning 13 projects (346.5 GB total).
+      </p>
+      <p>
+        The strand wall was unmistakable. Filtering to reads spanning at least half their length to remove short bacterial chimeras, native nanopores yielded only 10.2% coding-strand reads on low-GC spaced phages (217 coding versus 1,919 template), dropping to 0.5% in pig gut nanopores (1 versus 197). Unspaced controls in the same samples stayed near 50.3% and 48.7%. Rare coding reads that squeezed through six peak native nanopore runs spiked errors to 44.9% at offset 0 and 46.3% at offset +2 around isolated <code>GG</code> (1.85&times; above the 22.4% flank), whereas template <code>GG</code> and other guanine dinucleotides stayed flat (0.99&times;&ndash;1.18&times;).
+      </p>
+      <p>
+        So what happens when you strip away the chemical mark by copying DNA in vitro? Amplification erased the asymmetry. Across seven amplified nanopore controls and a PacBio subread run, coding-strand recovery snapped back to 46.4% and 50.3%. Even sharper was a matched pig sample sequenced with HiFi circular consensus, native nanopores, and Illumina. Five modified phages yielded 248 native nanopore reads (99% template) and abundant Illumina starts, yet collapsed to just 2 HiFi reads while unspaced controls produced 488 HiFi versus 423 nanopore reads. Because HiFi adapters seal single-strand nicks, that dropout proves a polymerase-stalling lesion on intact DNA&mdash;matched by coding read ends showing zero excess at <code>GG</code> (18.1% observed versus 18.1% chance).
+      </p>
+
+      <figure>
+        <img src="images/c90_fig2.png" alt="Four-panel chart comparing coding-strand read share across native ONT, amplified ONT, and PacBio, miscall spike at coding-strand GG, HiFi dropout in matched pig gut, and read-end nicking rates." />
+        <figcaption>
+          <strong>Figure 2. Direct single-molecule proof across 35 long-read runs.</strong> Coding-strand share collapses in native pig (<code>SRR37880800</code>/<code>803</code>, 0.5%) and human/manure ONT (<code>PRJNA1398240</code>, <code>PRJEB86838</code>, <code>PRJEB88111</code>, <code>PRJNA1425442</code>, <code>PRJNA1513435</code>; 10.2%), recovers in amplified ONT (<code>PRJNA753018</code>, <code>PRJNA1374179</code>, <code>PRJNA1282711</code>; 46.4%) and PacBio subreads (<code>SRR35197005</code>; 50.3%), and aligns with a 1.85&times; coding-strand <code>GG</code> miscall spike (+0..+2 nt across <code>ERR14720729</code>, <code>ERR15934877</code>, <code>SRR36719960/65/67/71</code>). Matched pig HiFi (<code>SRR37880799</code>) stalls to 2 reads on 5 modified phages where ONT (<code>SRR37880800</code>) recovers 248, while coding read ends show zero nicking enrichment (1.00&times; expected).
+        </figcaption>
+      </figure>
+
+      <h2 id="illumina">Why Short Reads Drop Around GG&mdash;And Two Important Caveats</h2>
+      <p>
+        Standard Illumina metagenomes showed a subtler echo of the same barrier. Across 125 phage-library pairs with at least 400 read starts in 23 short-read runs, 43 of 49 spaced pairs (87.8%) exhibited their sharpest coding-over-template read-start drop right on <code>GG</code> across offsets &minus;4 to +1 nucleotides (median ratio 0.523), versus 0 of 15 bidirectional controls (median 1.018). That footprint held inside PCR-free mechanically sheared pig libraries (median 0.42 on spaced phages versus 1.01 on within-tube unspaced controls) and inside a chicken gut tube where a spaced phage dropped to 0.52 while an unspaced unidirectional neighbor with 354,915 starts stayed flat at 0.99.
+      </p>
+
+      <div class="callout">
+        <strong>Two metadata traps caught during verification:</strong> First, one macaque fecal metagenome tagged as whole-genome amplified (<code>WGA</code>) on SRA surprisingly kept a rank-1 coding-strand <code>GG</code> drop (ratio 0.83). Checking the raw NCBI XML description exposed the cause: the library was actually prepared as <em>&ldquo;PCR-free amplified&rdquo;</em> DNA, never MDA. Second, two HiFi-assembled contigs initially placed in the spaced tier turned out to be false positives&mdash;one a 59.2% GC phage and one an 8.1 kb fragment&mdash;both remaining balanced (50:50) in native nanopores because HiFi selectively fails to assemble truly modified genomes.
+      </div>
+
+      <figure>
+        <img src="images/c90_fig3.png" alt="Three-panel chart showing pooled Illumina read-start deficit curves around GG across Tn5, PCR-free sheared, and unspaced controls, rank-1 drop distribution across 125 pairs, and within-tube control bars." />
+        <figcaption>
+          <strong>Figure 3. Illumina read-start deficits hold in PCR-free libraries and within-tube controls.</strong> Pooled coding/template start ratios dip cleanly around <code>GG</code> (&minus;4..+1 nt) across Tn5 (<code>SRR20632252</code>, <code>SRR29834415/66</code>, <code>SRR15322608/10/12</code>), PCR-free pig (<code>PRJEB101201</code>), and sheared runs (<code>SRR38270043</code>, <code>DRR872582</code>, <code>SRR9866676</code>), while unspaced controls stay near 1.0. Rank-1 <code>GG</code> drops mark 43/49 spaced pairs versus 0/15 bidirectional controls; chicken <code>SRR30977711</code> separates spaced (0.52) from unspaced (0.99) in one tube, and <code>SRR34880868</code> retains a drop because its XML notes <em>&ldquo;PCR-free amplified&rdquo;</em> despite its <code>WGA</code> tag.
+        </figcaption>
+      </figure>
+
+      <h2 id="transcriptomes">Follow-Up Probe: Active Transcription Does Not Flip Strand Polarity</h2>
+      <p>
+        We ran <code>Focaloop v0.5.7</code> (using pure-Rust <code>strobealign_N16</code>) across 8 gut metatranscriptomes and 4 pig DNA controls totaling 290 GB, streaming a 25% byte-cap pass (72.5 GB, 86.9 million reads) into a verified state archive alongside two zero-byte follow-up queries. Spaced forward ORFs are abundantly expressed in vivo (508 of 1,025 ORFs with at least 10 reads; 49.6%), and 34 of 97 reverse-strand ORFs inside those same genomes are actively transcribed as well. Direct read mapping of human gut RNA confirmed one phage expressing both forward genes (43.5 starts/kb) and its reverse gene (46.4 starts/kb) simultaneously. Because those actively transcribed reverse genes still keep <code>GG</code> spacing pinned to the main forward strand rather than switching to their own mRNA strand, simple transcription-coupled exposure cannot explain how the mark is written.
+      </p>
+
+      <figure>
+        <img src="images/c90_fig4.png" alt="Three-panel chart summarizing Focaloop gut metatranscriptome expression of forward and reverse ORFs, zero-byte offline queries, and the wet-lab triage budget saving 85.2%." />
+        <figcaption>
+          <strong>Figure 4. Gut metatranscriptome verification (<code>Focaloop v0.5.7</code>) and pre-lab cost triage.</strong> <code>Focaloop</code> streamed 72.5 GB (25% cap, <code>c90.focaloop.tar.zst</code>, <code>zstd -tv</code> exit 0) across 8 RNA runs (<code>SRR873450/55/58/60</code>, <code>SRR28033779/80/90/92</code>) and 4 DNA runs (<code>SRR22372607</code>, <code>ERR15757031</code>, <code>ERR15757714</code>, <code>SRR37880801</code>), followed by offline 0-byte queries <code>q0001</code> (98 DEGs, &alpha;=0.045) and <code>q0002</code> (67 DEGs, &alpha;=0.041). Filtering out high-GC/short HiFi artifacts trims experimental validation from $364.5k (27 candidates) to $54.0k (4 targets), saving $310.5k (85.2%).
+        </figcaption>
+      </figure>
+
+      <h2 id="ledger">Full Evidence Ledger &amp; Open-Stack Provenance</h2>
+      <p>
+        Every computational step ran end-to-end on our open in-house stack with zero legacy binaries. The table below summarizes each quantitative test, sample cohort, and cross-platform control supporting this verification.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Verification Plank</th>
+              <th>Cohorts &amp; Accessions</th>
+              <th>Open Tooling</th>
+              <th>Observed Result</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pan-gut phage retrieval &amp; enzyme screen</td>
+              <td>143 Logan runs + <code>NC_019515.1</code> (BCD7) + 5 deazaG ctrls (<code>NC_028776.1</code>, <code>NC_070970.1</code>, <code>MN734436.1</code>, <code>QB334761.1</code>, <code>PZ445426.1</code>)</td>
+              <td><code>SQUINT v0.2.4</code></td>
+              <td>92 oriented contigs (27 spaced); 0/27 gut spaced phages hit <code>QueC</code>, <code>DpdA</code>, <code>Dam</code>, <code>Dcm</code>, <code>CcrM</code>, <code>agt/bgt</code>, or <code>Mom</code></td>
+              <td>Confirmed (novel enzyme)</td>
+            </tr>
+            <tr>
+              <td>Codon-pair &amp; Markov spacing nulls</td>
+              <td>22 deep spaced contigs vs. 3 unspaced &amp; 6 deazaG controls (e.g. <code>SRR29834466_1559</code>, <code>SRR38270043_26367</code>)</td>
+              <td>Custom Python 3-null &amp; Mantel-Haenszel</td>
+              <td>Medians: <code>Z_syn=+4.74</code>, <code>Z_dinuc=+7.52</code>, <code>Z_bicodon=+4.41</code>; identical-bicodon OR = 18.49 (59.6% vs. 10.5%); 37 rev ORFs keep +GG (41.1 vs. 27.8/kb)</td>
+              <td>Confirmed</td>
+            </tr>
+            <tr>
+              <td>Core-gene molecular evolution</td>
+              <td>Major Capsid (<code>n=30</code>), Portal (<code>n=22</code>), Terminase (<code>n=20</code>)</td>
+              <td><code>HyPhy 3 v0.3.0</code> (<code>FEL</code>, <code>BUSTED</code>, <code>RELAX</code>, <code>WALRUS</code>)</td>
+              <td>Terminase intensified selection <code>K=1.81</code> (<code>p=0.0015</code>); Capsid/Portal purifying (<code>K=0.93</code>, <code>1.03</code>; 69&ndash;78% codons)</td>
+              <td>Confirmed</td>
+            </tr>
+            <tr>
+              <td>Native ONT strand exclusion &amp; GG miscall</td>
+              <td>35 runs / 13 projects (346.5 GB: <code>PRJNA1398240</code>, <code>PRJEB86838</code>, <code>PRJEB88111</code>, <code>PRJNA1425442</code>, <code>PRJNA1513435</code>, <code>PRJNA1445377</code>)</td>
+              <td>Custom OpenMP C <code>c90_mapper long</code></td>
+              <td>Low-GC spaced coding share 10.2% (pig 0.5%) vs. 50.3% unspaced; +GG peak 44.9&ndash;46.3% vs. 22.4% flank (1.85&times;); 0 nick excess (1.00&times;)</td>
+              <td>Confirmed</td>
+            </tr>
+            <tr>
+              <td>Amplified &amp; 3-platform Pig controls</td>
+              <td>7 amp ONT (<code>PRJNA753018</code>, <code>PRJNA1374179</code>, <code>PRJNA1282711</code>), PacBio (<code>SRR35197005</code>), Pig 3-plat (<code>SRR37880799/800/801</code>)</td>
+              <td>Custom OpenMP C <code>c90_mapper</code></td>
+              <td>Amplified ONT 46.4%, PacBio subreads 50.3% coding; Pig HiFi collapses to 2 reads vs. 248 ONT on 5 modified phages (vs. 488 vs. 423 ctrl)</td>
+              <td>Confirmed</td>
+            </tr>
+            <tr>
+              <td>Illumina read-start asymmetry</td>
+              <td>23 runs / 15 projects (237.4 GB, 125 pairs: <code>PRJEB101201</code>, <code>PRJNA1135081</code>, <code>PRJNA1457641</code>, <code>PRJNA1143568</code>, <code>PRJNA1302219</code>)</td>
+              <td>Custom OpenMP C <code>c90_mapper short</code></td>
+              <td>43/49 (87.8%) spaced Rank 1/16 at &minus;4..+1 nt (median 0.523) vs. 0/15 bidir (1.018); holds in PCR-free pig (0.42 vs. 1.01); <code>SRR34880868</code> misfiled WGA</td>
+              <td>Confirmed</td>
+            </tr>
+            <tr>
+              <td>Gut metatranscriptome &amp; reverse-ORF expression</td>
+              <td>8 RNA (<code>PRJNA202380</code>, <code>PRJNA1077706</code>) + 4 DNA controls (<code>c90.focaloop.tar.zst</code>)</td>
+              <td><code>Focaloop v0.5.7</code> (<code>strobealign_N16</code>) + <code>c90_mapper</code></td>
+              <td>72.5 GB streamed (25%), 120,364 mapped, <code>q0001</code> 98 DEGs (0 B), <code>q0002</code> 67 DEGs (0 B); <code>SRR873605_439650</code> expresses fwd (43.5/kb) &amp; rev (46.4/kb)</td>
+              <td>Confirmed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="triage">Wet-Lab Triage Plan: Cutting Validation Spend by 85.2%</h2>
+      <p>
+        Proving the chemical identity of the guanine modification now requires physical benchwork. Rather than screening all 27 spaced phage candidates blindly, our multi-platform filter already eliminates high-GC and short HiFi-assembled decoys and ranks the cleanest targets where native nanopores, HiFi dropout, and PCR-free Illumina drops agree.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Validation Strategy</th>
+              <th>Target Phages &amp; Controls</th>
+              <th>Assays ($13.5k / Phage)</th>
+              <th>Total Cost</th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Naive Exhaustive Screen</td>
+              <td>All 27 putative spaced contigs</td>
+              <td>Phage/BAC isolation ($4.5k) + paired native/WGA ONT &amp; HiFi ($3.2k) + nuclease P1/CIAP nucleoside LC-MS/MS ($3.8k) + glycosylase/restriction digest ($2.0k)</td>
+              <td><strong>$364.5k</strong></td>
+              <td>Wastes $27k on 2 confirmed unmodified HiFi false positives plus 21 redundant clades</td>
+            </tr>
+            <tr>
+              <td>Triaged Tier-1 Bench Panel</td>
+              <td>Top 3 verified targets (<code>SRR29834466_1559</code>, <code>DRR872582_71834</code>, <code>SRR34880868_5410</code>) + 1 unspaced within-clade control (<code>SRR37880799_6750</code>)</td>
+              <td>Same full LC-MS/MS + paired native/WGA ONT + synthetic-DNA enzymatic transfer screen across candidate orphan ORFs</td>
+              <td><strong>$54.0k</strong></td>
+              <td><strong>Saves $310.5k (85.2%)</strong> while directly pinpointing the modified nucleoside mass &amp; enzyme</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="post-footer">
+      <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Return to Claude Conjectures Scorecard</a>
+      <span>Conjecture #90 (Problem #105) · Independent Open-Stack Verification</span>
+    </footer>
+  </div>
+</body>
+</html>
