@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Naegleria Amoebae Methylate Ten-Base Gapped Palindromes? | Conjecture #119 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do Naegleria Amoebae Methylate Ten-Base Gapped Palindromes? (#119)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-25-naegleria-gapped-palindromes-conjecture-119.html">
+    <meta name="twitter:description" content="Independent verification across 13 N. gruberi EM-seq/WGBS runs, 10 PacBio RS II runs, native ONT reads, Willaertia assemblies, HyPhy 3, and Focaloop v0.5.7 confirms the 5'-G...C-3' motif while leaving strand-copying memory open.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_119_card.png">
+
+    <meta property="og:title" content="Do Naegleria Amoebae Methylate Ten-Base Gapped Palindromes? (#119)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-25-naegleria-gapped-palindromes-conjecture-119.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_119_card.png">
+    <meta property="og:description" content="Independent evaluation of Claude Conjecture #119 using custom conversion-aware EM-seq aligners, PacBio IPD profiling, SQUINT v0.2.4, BUSHWHACKER, HyPhy 3, and Focaloop v0.5.7.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; }
+        .container-narrow { width: 100%; max-width: min(820px, 100vw); margin: 0 auto; padding: 0 20px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.25rem 0 1.75rem; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .container-narrow { padding: 0 16px; }
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.05rem; overflow-wrap: break-word; }
+            p, li { overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+<header class="blog-header">
+    <div class="container-narrow">
+        <div class="header-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <div class="post-meta">December 25, 2026 &middot; Claude Conjecture #119 (Problem #98) &middot; Eukaryotic Epigenetics &middot; 5 min read</div>
+    <h1 class="post-title">Do <em>Naegleria</em> Amoebae Methylate Ten-Base Gapped Palindromes?</h1>
+    <p class="lead">
+        Most cells copy cytosine methylation across DNA strands at tight two-base <code>CG</code> palindromes, leaving asymmetric sites dependent on histone or small-RNA guides. <a href="https://conjectures.claude.com/genome-gazing/119" target="_blank" rel="noopener">Claude Conjecture #119</a> proposes that heterolobosean amoebae instead methylate symmetric <code>5'-G...C-3'</code> sites spaced roughly one helical turn apart, coupling two opposite-strand cytosines without <code>CG</code>. Independent re-alignment of 13 methylation runs, 10 PacBio SMRT libraries, native Nanopore reads, 11 RNA-seq transcriptomes, and 11 heterolobosean genomes confirms the gapped motif across three genera—while proving that direct strand-to-strand epigenetic copying remains unestablished.
+    </p>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Report Card Hub</a>
+        <a href="https://conjectures.claude.com/genome-gazing/119" target="_blank" rel="noopener" class="link-pill">Original Conjecture #119 &#8599;</a>
+        <a href="2026-12-13-squint.html" class="link-pill">SQUINT Search</a>
+        <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+        <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+        <a href="2026-12-19-focaloop-v057-differential-expression.html" class="link-pill">Focaloop v0.5.7</a>
+    </div>
+
+    <div class="callout-box">
+        <div class="callout-title">Key Takeaways (Plain Language)</div>
+        <ul style="margin-bottom: 0;">
+            <li><strong>Scope note:</strong> Every result below comes from re-analyzing public EM-seq, bisulfite, PacBio RS II, Nanopore, and RNA-seq runs alongside 11 heterolobosean assemblies using custom C/OpenMP aligners and our in-house sequence stack; no new wet-lab experiments were performed.</li>
+            <li><strong>The one-turn <code>5'-G...C-3'</code> motif is real and allele-dependent:</strong> In <em>Naegleria gruberi</em> methylated windows, methylation jumps to 49.7% at <code>-9</code> and 42.6% at <code>-10</code> upstream <code>G</code> versus 14–16% nearby, unmethylated lambda stays flat at 0.28–0.53%, and polymorphic <code>G</code>-loss collapses methylation from 81.0% down to 2.4%.</li>
+            <li><strong>Two surprises clarify the limits and cross-species span:</strong> The non-<code>G</code> methylated outlier turns out to be <code>(ACCCAA)n</code> telomeric repeats (76–91% in both EM-seq and bisulfite), while native <em>Willaertia magna</em> Nanopore reads show elevated basecall uncertainty across the exact 8–22 bp window where <code>5'-G...C-3'</code> pairs are depleted four-fold.</li>
+            <li><strong>Copying across replication stays open:</strong> Single-read <code>CC</code> coupling holds cleanly (<code>phi = 0.96–0.97</code>), yet 5-azacytidine, decitabine, and zebularine fail to uncouple <code>CC</code> reads or derepress any of 32 silenced windows, while directional EM-seq recovers at most 1–3 duplex end-collisions per run.</li>
+            <li><strong>Targeted lab savings:</strong> Replacing whole-genome inhibitor timecourses and blind knockdowns with targeted hairpin duplex EM-seq and recombinant <code>DNMT1</code> spacing biochemistry trims validation from $170k–$280k down to $28k–$48k (~83% saved).</li>
+        </ul>
+    </div>
+
+    <div class="evometer-strip">
+        <div class="evometer-head">
+            <span class="evometer-score">EvoMeter: 80 / 100 &middot; &#9679; Corroborated Motif; Copying Open</span>
+            <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Gapped motif &amp; cross-genera span confirmed; post-replicative copying unproved</span>
+        </div>
+        <div class="evometer-axes">
+            <div class="evo-axis">Primary Support (H): 4 / 5</div>
+            <div class="evo-axis">Independent Checks (I): 4 / 5</div>
+            <div class="evo-axis">Novelty (N): 4 / 5</div>
+            <div class="evo-axis">Testability (T): 4 / 5</div>
+            <div class="evo-axis">Impact (D): 4 / 5</div>
+        </div>
+    </div>
+
+    <h2>1. The Puzzle: How Would an Enzyme Read Ten Bases Between Partners?</h2>
+    <p>
+        Standard maintenance methyltransferases recognize palindromic <code>CG</code> or <code>CHG</code> sites because the two target cytosines sit almost side by side. When one strand carries a methyl group after DNA replication, the enzyme flips out its immediate neighbor on the opposite strand. What happens when two cytosines lie ten base pairs apart?
+    </p>
+    <p>
+        At that distance, the cytosines sit roughly one full helical turn apart on opposite strands of B-form DNA, facing away from a single short catalytic pocket. A naive bioinformatics scan across sparse amoeba methylomes could easily be fooled by sequence-dependent enzymatic conversion failure, multi-mapping repeats, or local AT/GC composition waves. I built a custom conversion-aware OpenMP paired-end aligner from scratch, indexed the <em>Naegleria gruberi</em> genome alongside the unmethylated phage lambda spike-in, and re-called every cytosine across 12 EM-seq runs and one whole-genome bisulfite library.
+    </p>
+
+    <h2>2. Upstream Guanine Specificity and the Hidden Telomeric Exception</h2>
+    <p>
+        Inside 965 consensus methylated 500-bp windows, cytosine methylation spikes exclusively when a guanine sits 9 or 10 bases upstream on the same strand. Pooled across all 12 EM-seq runs, methylation hits 49.7% at offset <code>-9</code> and 42.6% at offset <code>-10</code>, jumping more than threefold over flanking distances from <code>-14</code> to <code>-6</code> (14.2–16.3%). Across the 11 treated and solvent runs, cytosines with an upstream guanine at <code>-9</code> or <code>-10</code> represent only 28.6–29.1% of cytosines yet capture 78.9–84.5% of all 5-methylcytosine calls.
+    </p>
+    <p>
+        Technical conversion bias cannot explain that enrichment. Unmethylated phage lambda DNA spiked into the same reactions shows virtually identical conversion noise with or without the upstream guanine (0.28–0.53% across all EM-seq runs). Even cleaner genetic proof comes from 14 high-depth polymorphic loci inside methylated molecules where reads carry both guanine and non-guanine alleles at <code>-9</code> or <code>-10</code>. Guanine-bearing alleles average 81.0% methylation (230/284), whereas alleles lacking the guanine plunge to 2.4% (8/340).
+    </p>
+    <p>
+        Because <code>5'-G...C-3'</code> reads identically on both strands, the partner cytosine opposite the guanine also correlates strongly across loci (<code>r = 0.78–0.90</code> across all 13 runs, versus <code>0.58–0.63</code> for opposite-strand guanine-bearing controls). Yet inspecting the handful of outlier windows where methylation lacked any upstream guanine uncovered a striking surprise. Those regions are <code>(ACCCAA)n</code> and <code>(GGGTTT)n</code> telomeric repeats that contain zero guanines on the cytosine-rich strand, and both EM-seq (75.6–91.3%) and chemical bisulfite sequencing (83.0%) call them heavily methylated, alongside a single low-GC coding locus showing 35–43% non-<code>G</code> methylation in the untreated DNA source.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c119_fig1_motif_and_alleles.png" alt="Offset profile, allelic G-loss validation, telomeric exception, and partner correlation across N. gruberi EM-seq runs">
+        <figcaption class="figure-caption"><strong>Figure 1 | Upstream guanine specificity, allelic G-loss collapse, and telomeric exceptions in <em>Naegleria gruberi</em>.</strong> (A) Pooled cytosine methylation across offsets <code>-20</code> to <code>+20</code> inside consensus methylated windows (<code>PRJNA1214807</code>, 12 EM-seq runs, telomeric repeats excluded) peaks sharply at <code>-9</code> (49.7%) and <code>-10</code> (42.6%) above the 0.39% lambda control (<code>J02459.1</code>). (B) Per-run methylation with vs without <code>-9/-10</code> <code>G</code>, pooled polymorphic <code>G</code>-loss alleles (81.0% vs 2.4%, 14 loci), lambda control, and <code>(ACCCAA)n</code> telomeric repeats (<code>NW_003163310.1:0-500</code>, 75.6–91.3%). (C) Cross-locus correlation between opposite-strand <code>5'-G...C-3'</code> partners (<code>r = 0.78–0.90</code>) exceeds same-strand (<code>0.71–0.74</code>) and opposite-strand (<code>0.58–0.63</code>) guanine-bearing controls.</figcaption>
+    </figure>
+
+    <h2>3. Coupled Cytosine Pairs Resist Drugs and Lack Duplex Copying Proof</h2>
+    <p>
+        Adjacent <code>CC</code> dinucleotides lying 9 and 10 bases downstream of one guanine share a single partner cytosine on the opposite strand. If methylation on one strand tracks that shared partner, both cytosines on a single sequencing read should rise and fall together. They do. In solvent-treated runs, only 10.4% of methylated shared-partner <code>CC</code> reads are discordant, compared with 29.7% when adjacent cytosines point to separate guanines and 88.9% expected under independent methylation.
+    </p>
+    <p>
+        Restricting the test to 1,083 partly methylated loci (10–90% methylation) raises mean per-locus <code>phi</code> to 0.972 for shared partners versus 0.738 for separate partners, and 0.963 versus 0.679 even where regional correlation falls below 0.7. That coupling is real. What breaks down is the leap to post-replicative strand-to-strand memory.
+    </p>
+    <p>
+        Treating amoebae with the methyltransferase inhibitors 5-azacytidine, decitabine, or zebularine barely nudges global methylation (<code>p = 0.200</code> to <code>0.180</code>) and leaves shared-partner coupling intact (<code>phi = 0.961</code> under 5-azacytidine). Quantifying all 11 matching RNA-seq runs from the same experiment via <code>Focaloop v0.5.7</code> (213,576 compressed bytes; 23.6x wire reduction across Logan unitigs) confirms that methylated windows are strongly silenced at baseline (median expression 3.9 versus 187.2 for unmethylated genes) yet zero of 32 methylated windows derepress under any inhibitor. Instead, decitabine modestly induces the amoeba's own <code>DNMT1</code> transcript (<code>+0.47 log2FC</code>, adjusted <code>p = 0.014</code>). Meanwhile, searching directional EM-seq fragments for identical start-and-end collisions on top and bottom strands yields just 1 to 3 pairs per run inside methylated windows—far too few to distinguish template copying from simultaneous dual-strand catalysis.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c119_fig2_coupling_and_drugs.png" alt="Single-read CC discordance, per-locus phi across drugs, and Focaloop RNA silencing across 11 N. gruberi runs">
+        <figcaption class="figure-caption"><strong>Figure 2 | Single-read <code>CC</code> coupling holds across cytidine-analog treatments that fail to derepress silenced windows.</strong> (A) Discordance among methylated single reads at shared-partner <code>CC</code> sites (<code>10.4–15.6%</code> in EM-seq) versus separate-partner controls (<code>29.7–35.7%</code>) and independent-loss expectations (<code>88.9–92.5%</code>) across solvent, 5-azacytidine, decitabine, zebularine, untreated, and bisulfite runs (<code>SRR32097000</code>, <code>SRR32097012–22</code>, <code>SRR33639630</code>). (B) Mean per-locus <code>phi</code> at partly methylated loci (0.1–0.9) remains 0.96–0.97 even under 5-azacytidine and weak regional coupling (<code>r_phi &lt; 0.7</code>). (C) <code>Focaloop v0.5.7</code> RNA expression across 11 <code>PRJNA1214807</code> runs (<code>SRR32097001–11</code>) shows 48-fold silencing of methylated windows with 0/32 derepressed by any drug.</figcaption>
+    </figure>
+
+    <h2>4. Cross-Genera Shifting Reach, Native Nanopore Evidence, and Purifying DNMT1</h2>
+    <p>
+        Does this helical-turn geometry extend beyond <em>N. gruberi</em>? Streaming raw polymerase interpulse durations from 10 public PacBio RS II runs of <em>Naegleria lovaniensis</em> confirms the shifted spacing out of sample. Selecting the top 1% guanine-elevated 500-bp windows (597 windows) on five discovery runs and evaluating the five held-out runs yields sharp context-adjusted kinetic spikes at <code>-8</code> (<code>+0.148</code> log2 units) and <code>-9</code> (<code>+0.215</code>), dropping back to zero at <code>-7</code> and <code>-10</code>. Yet across 101 million partner comparisons inside dual-strand PacBio molecules, partner covariance (<code>r = 0.0069</code>) is indistinguishable from neighboring non-partner controls (<code>r = 0.0083</code>).
+    </p>
+    <p>
+        In the distantly related amoeba <em>Willaertia magna</em>, both ancient mutation footprints and live native Nanopore signals converge on a wider 8–22 bp window. Across three independent <em>W. magna</em> assemblies, the lowest-1% GC compartment (~5.2% GC, 98–99% non-coding repetitive DNA) suffers a four-fold deficit of outward <code>5'-G...C-3'</code> pairs specifically at 8–22 bp (<code>0.19–0.46x</code> expected) even after dinucleotide-preserving Markov normalization, while inward <code>5'-C...G-3'</code> controls remain flat (<code>0.83–1.25x</code>). Scanning 250,000 native <em>W. magna</em> PromethION reads reveals that surviving <code>5'-G...C-3'</code> pairs at 9–22 bp trigger a sharp spike in low-quality basecalls (35–45% versus 20–25% for controls), a signature completely absent from <em>Naegleria clarki</em> Nanopore reads.
+    </p>
+    <p>
+        Searching 11 heterolobosean genomes with <code>SQUINT v0.2.4</code>, building trees with <code>BUSHWHACKER</code>, and testing selection across 1,365 codons with <code>HyPhy 3</code> clarifies the enzymatic hardware behind that species difference. <em>Willaertia magna</em> carries duplicated Class I <code>DNMT1</code> paralogs alongside a divergent Class II cytosine-5 methyltransferase, whereas <em>Naegleria</em> species encode a single Class I <code>DNMT1</code> under strongly intensified purifying selection relative to <em>Willaertia</em> and <em>Acrasis</em> (<code>RELAX K = 1.508</code>, <code>p = 6.17e-8</code>; 229 <code>FEL</code> purifying sites; <code>BUSTED p = 0.50</code>). Coding genes inside methylated <em>N. gruberi</em> windows also retain <code>5'-G...C-3'</code> at 0.97x expected—despite massive <code>CG</code> depletion (0.37x)—keeping target motifs intact inside viral and transposon proteins.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c119_fig3_lovaniensis_willaertia.png" alt="N. lovaniensis PacBio kinetics, Willaertia C-pair deficit, and native ONT basecall uncertainty">
+        <figcaption class="figure-caption"><strong>Figure 3 | Independent replication in <em>N. lovaniensis</em> PacBio kinetics and <em>Willaertia magna</em> Nanopore basecalls.</strong> (A) Context-adjusted log2 interpulse durations in 5 held-out <em>N. lovaniensis</em> PacBio runs (<code>SRR6921881–85</code>) inside 597 discovery windows (<code>SRR6921876–80</code>) peak at <code>-8</code> and <code>-9</code>, while ZMW single-molecule covariance stays identical for partners and non-partners. (B) Dinucleotide-Markov observed/expected ratios in the lowest-1% GC windows of <em>W. magna</em> (<code>GCA_902984215.1</code>, <code>GCA_041937235.1</code>) collapse to 0.19–0.46 across 8–22 bp for <code>5'-G...C-3'</code> but not inward <code>5'-C...G-3'</code> or <em>N. lovaniensis</em>. (C) Surviving 9–22 bp <code>5'-G...C-3'</code> pairs in native <em>W. magna</em> ONT reads (<code>SRR29622823</code>) spike to 35–45% low-quality calls (<code>Q &lt; 15</code>), absent in <em>N. clarki</em> (<code>SRR29621670</code>).</figcaption>
+    </figure>
+
+    <figure class="figure-container">
+        <img src="images/c119_fig4_dnmt_evolution.png" alt="HyPhy 3 WALRUS domains and RELAX selection on Heterolobosea DNMT1 plus CDS 5'-G...C-3' retention">
+        <figcaption class="figure-caption"><strong>Figure 4 | Purifying intensification on <em>Naegleria</em> <code>DNMT1</code> and preservation of <code>5'-G...C-3'</code> in coding sequences.</strong> (A) <code>WALRUS</code> domain-mean <code>dN/dS</code> across the 1,365-codon Heterolobosea Class I <code>DNMT1</code> alignment (<code>GCF_000004985.1</code>, <code>GCF_003324165.1</code>, <code>GCF_008403515.1</code>, <code>GCA_041937235.1</code>, <code>GCA_026419775.2</code>, and <code>GCA_016618085.1</code>) with catalytic motifs and Target Recognition Domain marked; <code>HyPhy 3 RELAX</code> shows intensified purifying selection on <em>Naegleria</em> (<code>K = 1.508</code>, <code>p = 6.17e-8</code>). (B) Unlike canonical <code>CG</code> (0.31–0.38x), <code>5'-G...C-3'</code> (8–9 bp gap) remains un-depleted (0.97–1.01x) across host, methylated, and TE/viral coding sequences.</figcaption>
+    </figure>
+
+    <h2>5. Pre-Lab Comparative Triage &amp; What a Lab Should Do Next</h2>
+    <p>
+        Before funding wet-lab follow-ups, computational triage separates proven motif biology from open copying mechanics. A naive bench campaign running whole-genome hairpin EM-seq across multiple amoeba species, multi-dose cytidine-analog timecourses, and pooled CRISPR knockdowns of every candidate methyltransferase without knowing that <em>Naegleria</em> resists analog derepression or methylates telomeres independently would burn roughly $170k–$280k.
+    </p>
+    <p>
+        Instead, a focused two-gate validation plan costs $28k–$48k (~83% saved). First, perform targeted hairpin-adapter duplex EM-seq across ~500 partly methylated <code>5'-G...C-3'</code> loci (plus <code>(ACCCAA)n</code> telomere controls) in synchronized S-phase versus G2/M <em>N. gruberi</em> nuclei to measure genuine hemimethylated intermediates across one cell cycle. Second, express purified recombinant <em>N. gruberi</em> <code>DNMT1</code> and assay synthetic duplex substrates spanning 7–12 bp <code>5'-G...C-3'</code> spacings in unmethylated versus hemimethylated states to test directly whether one dimer methylates both strands simultaneously or copies a pre-existing mark across one helical turn.
+    </p>
+
+    <div class="callout-amber">
+        <div class="callout-title">What Remains Open</div>
+        <p style="margin-bottom: 0;">
+            Sequence and single-read correlation data prove that <em>N. gruberi</em> methylates <code>5'-G...C-3'</code> partners together on individual strands, and that <em>Willaertia</em> and <em>N. lovaniensis</em> share shifted spacing footprints, but they cannot distinguish post-replicative copying from simultaneous catalysis coupled to unpaired erasure. Likewise, the enzyme responsible for guanine-free methylation of <code>(ACCCAA)n</code> telomeres and whether <em>Willaertia</em>'s duplicated <code>DNMT1</code> paralogs divide its 8–22 bp span require direct biochemical assays.
+        </p>
+    </div>
+
+    <h2>Reference &amp; Sample Ledger</h2>
+    <div class="table-wrap">
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Cohort / Plank</th>
+                    <th>Accessions</th>
+                    <th>Sample &amp; Method Scope</th>
+                    <th>Primary Verified Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><em>N. gruberi</em> EM-seq &amp; WGBS</td>
+                    <td><code>PRJNA1214807</code>, <code>SRR32097000</code>, <code>SRR32097012–22</code>, <code>SRR33639630</code>, <code>GCF_000004985.1</code>, <code>J02459.1</code></td>
+                    <td>12 EM-seq + 1 WGBS run; custom C/OpenMP 3-letter aligner</td>
+                    <td>965 consensus windows; <code>-9/-10 G</code> = 49.7%/42.6% (78.9–84.5% 5mC); Lambda 0.28–0.53%; 14 G-loss loci 81.0% vs 2.4%; <code>(ACCCAA)n</code> telomeres 76–91%</td>
+                </tr>
+                <tr>
+                    <td>Single-read <code>CC</code> &amp; RNA-seq</td>
+                    <td><code>SRR32097001–11</code> (RNA-seq Logan), <code>SRR32097014–22</code> (EM-seq)</td>
+                    <td>Per-locus <code>phi</code> + <code>Focaloop v0.5.7</code> expressionloop (213,576 B <code>.tar.zst</code>)</td>
+                    <td>DMSO shared <code>phi = 0.972</code> (0.963 weak-reg) vs 0.738; 5-Aza <code>phi = 0.961</code>; 0/32 methylated windows derepressed; 1–3 exact <code>OT+OB</code> frags/run</td>
+                </tr>
+                <tr>
+                    <td><em>N. lovaniensis</em> PacBio RS II</td>
+                    <td><code>SRR6921876–80</code> (disc), <code>SRR6921881–85</code> (hold), <code>GCF_003324165.1</code></td>
+                    <td>Custom C/OpenMP banded DP kinetic profiler + ZMW dual-strand test</td>
+                    <td>Held-out 597 windows peak at <code>-8</code> (<code>+0.148</code>) and <code>-9</code> (<code>+0.215</code>); ZMW partner <code>r = 0.0069</code> vs non-partner <code>0.0083</code></td>
+                </tr>
+                <tr>
+                    <td><em>Willaertia</em> &amp; <em>N. clarki</em> C-pairs / ONT</td>
+                    <td><code>GCA_902984215.1</code>, <code>GCA_041937235.1</code>, <code>GCA_045837595.1</code>, <code>SRR29622823</code>, <code>SRR29621670</code></td>
+                    <td>1-kb dinucleotide Markov O/E + custom ONT base-uncertainty scanner</td>
+                    <td><em>W. magna</em> 8–22 bp <code>5'-G...C-3'</code> O/E = 0.19–0.46; ONT <code>Q&lt;15</code> spikes to 35–45% (absent in <em>N. clarki</em>)</td>
+                </tr>
+                <tr>
+                    <td>Heterolobosea DNMT Evolution</td>
+                    <td><code>GCF_000004985.1</code>, <code>GCF_003324165.1</code>, <code>GCF_008403515.1</code>, <code>GCA_041937235.1</code>, <code>GCA_026419775.2</code>, <code>GCA_016618085.1</code></td>
+                    <td><code>SQUINT v0.2.4</code> + <code>BUSHWHACKER</code> + <code>HyPhy 3</code> (1,365 codons)</td>
+                    <td><code>RELAX K = 1.508</code> (<code>p = 6.17e-8</code>) intensification on <em>Naegleria</em> DNMT1; 229 FEL purifying sites; <code>5'-G...C-3'</code> O/E 0.97 in methylated CDS</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+        <a href="https://conjectures.claude.com/genome-gazing/119" target="_blank" rel="noopener" class="link-pill">Original Conjecture #119 &#8599;</a>
+    </div>
+</main>
+
+<footer class="blog-footer">
+    <div class="container-narrow">
+        <p style="margin-bottom:0.4rem;">&copy; 2026 Sergei L. Kosakovsky Pond &middot; Temple University &middot; Pure In-House Evolutionary Genomics Stack</p>
+        <p style="margin-bottom:0;"><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Return to Claude Conjectures Report Card</a></p>
+    </div>
+</footer>
+</body>
+</html>
