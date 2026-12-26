@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifying Claude Conjecture #126: Tailed Phage Radical SAM DNA Modification | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Independent open-stack verification of Claude Conjecture #126 (Problem #107): tailed phages encode active cobalamin-dependent radical SAM enzymes that replace canonical DNA methylases, though native nanopore Q-drop amplitude attenuates sharply under background normalization." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Tailed Phages Carry Active Cobalamin-Dependent Radical SAM DNA Modifiers (Conjecture #126)" />
+  <meta property="og:description" content="EvoMeter 82/100 across 6 ONT cohorts, 11 Illumina libraries, 15 metatranscriptomes, HyPhy 3 selection screens, and OmegaFold B12 pocket superpositions." />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_126_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Verifying Claude Conjecture #126: Phage Radical SAM DNA Marks" />
+  <meta name="twitter:description" content="Open-stack evaluation across 5M+ nanopore reads, 11 Illumina metagenomes, 15 RNA-Seq runs, and OmegaFold structural modeling." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_126_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      width: 100%;
+      max-width: min(880px, 100vw);
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      overflow-x: hidden;
+    }
+    main, header, section, figure, .table-wrap, .verdict-card {
+      max-width: 100%;
+      min-width: 0;
+    }
+    h1, .subtitle, p, li, figcaption, .crumb, .meta {
+      overflow-wrap: break-word;
+    }
+    code {
+      overflow-wrap: anywhere;
+    }
+    .crumb {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .crumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .crumb a:hover { text-decoration: underline; }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0 0 12px;
+      font-weight: 400;
+    }
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0 0 16px;
+      line-height: 1.5;
+    }
+    .meta {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 18px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .verdict-card {
+      border: 1px solid #99f6e4;
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+    .verdict-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .verdict-badge {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #6ee7b7;
+    }
+    .evometer {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .evometer-bar {
+      width: 140px;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .evometer-fill {
+      height: 100%;
+      width: 82%;
+      background: linear-gradient(90deg, #0d9488, #10b981);
+    }
+    .takeaways-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+    .takeaway-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    .takeaway-card strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 400;
+      margin: 34px 0 12px;
+      line-height: 1.2;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p {
+      margin: 0 0 16px;
+    }
+    figure {
+      margin: 26px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #ffffff;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .callout {
+      border-left: 4px solid var(--warn);
+      background: var(--warn-soft);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 22px 0;
+      font-size: 15px;
+    }
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .post-footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .post-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .post-footer a:hover { text-decoration: underline; }
+    @media (max-width: 720px) {
+      .takeaways-grid { grid-template-columns: 1fr; }
+      .page { padding: 18px 14px 44px; }
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="crumb">
+        <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Claude Conjectures Scorecard</a>
+        &nbsp;/&nbsp; Conjecture #126 (Problem #107)
+      </nav>
+      <h1>Do Tailed Phages Mark DNA Motifs With a Radical SAM Enzyme?</h1>
+      <p class="subtitle">
+        Independent verification across five million long nanopore reads, eleven Illumina metagenomes, fifteen metatranscriptomes, phylogenetic selection scans, and structural modeling confirms an active cobalamin-dependent radical SAM cassette while revealing severe basecaller noise behind raw quality drops.
+      </p>
+      <div class="meta">
+        <span>CONJECTURE #126 &middot; PROBLEM #107</span>
+        <span>OPEN STACK: SQUINT &middot; BUSHWHACKER &middot; HYPHY 3 &middot; FOCALOOP &middot; OMEGAFOLD</span>
+        <span>LEGACY TOOLS: 0</span>
+      </div>
+      <div class="pill-row">
+        <a class="pill" href="https://conjectures.claude.com/genome-gazing/126" target="_blank" rel="noopener">Original Conjecture #126</a>
+        <span class="pill">6 ONT Runs (5.0M+ reads)</span>
+        <span class="pill">11 Illumina Metagenomes</span>
+        <span class="pill">15 Focaloop MetaT Runs</span>
+        <span class="pill">5 OmegaFold B12 Structures</span>
+      </div>
+    </header>
+
+    <section class="verdict-card">
+      <div class="verdict-head">
+        <span class="verdict-badge">VERDICT: SUBSTANTIATED CORE (82 / 100)</span>
+        <div class="evometer" title="EvoMeter: 8*H(4) + 5*min(I(4),5) + 4*N(4) + 2*T(5) + D(4) = 82/100">
+          <span>EVOMETER: <strong>82 / 100</strong></span>
+          <div class="evometer-bar"><div class="evometer-fill"></div></div>
+        </div>
+      </div>
+      <p style="margin-bottom:0;">
+        Tailed phages genuinely encode an actively transcribed, cobalamin-binding radical SAM enzyme that replaces canonical DNA methylases and survives multiple library-bias checks. Yet raw nanopore quality drops behave very differently once background k-mer error is removed, leaving the exact modified chemical adduct ready for targeted mass spectrometry.
+      </p>
+    </section>
+
+    <ul class="takeaways-grid">
+      <li class="takeaway-card">
+        <strong>1. Basecaller Noise vs. Real Signal</strong>
+        Un-normalized nanopore quality drops fire on 53.3% to 100.0% of ordinary reads. Subtracting run background rescues genuine +4.05 to +5.54 pp GTC shifts and strand-biased GAA subpopulations in two livestock cohorts.
+      </li>
+      <li class="takeaway-card">
+        <strong>2. The "Amplified" Library Paradox</strong>
+        Background contigs split PCR-tagged libraries into post-tagmentation Nextera runs retaining 4.4x Tn5 GAA bias versus genuine whole-genome amplification and mechanical shearing, both of which erase cut-site depletion.
+      </li>
+      <li class="takeaway-card">
+        <strong>3. B12 Pocket &amp; Live Swap</strong>
+        OmegaFold models match experimental cobalamin-dependent TokK (TM up to 0.754, 3.4&ndash;4.3 &Aring; pocket anchors). No intact phage co-encodes a classic methylase, yet one truncated locus captures a live NPPY replacement.
+      </li>
+      <li class="takeaway-card">
+        <strong>4. Active RNA &amp; 90.8% Triage</strong>
+        Focaloop metatranscriptomics shows 45.7% of intact enzymes actively expressed (five significant DEGs) while all 14 disrupted alleles stay silent. Three computational gates cut bench validation from $221.0k to $20.4k.
+      </li>
+    </ul>
+
+    <main>
+      <h2 id="ont">Nanopore Q-Drops: Basecaller Context Noise Meets Strand Subpopulations</h2>
+      <p>
+        Conjecture #126 began with an intriguing discrepancy. Some tailed phages inhabiting wastewater and livestock guts lack any recognizable DNA methyltransferase next to their packaging genes, yet carry a radical SAM enzyme instead. The original write-up reported sharp nanopore basecall quality drops at three-base DNA motifs that switched specificity across enzyme clades, while candidly noting a 55% to 70% drop-off across held-out runs.
+      </p>
+      <p>
+        We tested that long-read signal across six public nanopore datasets totaling over five million reads of at least 2,500 base pairs. Raw single-read scans revealed an immediate catch. Scanning every trinucleotide inside a read without normalization flagged 53.3% to 100.0% of all background metagenome reads at the eight-percentage-point threshold, driven by native basecaller quirks on purine-rich trimers like GAG, TAG, and GGG.
+      </p>
+      <p>
+        Subtracting each dataset's run-wide k-mer baseline cleanly separates signal from noise. In two independent livestock wastewater and pig manure runs, phage reads carrying intact radical SAM genes shift GTC low-quality rates upward by +5.54 and +4.05 percentage points above background, with roughly one-third crossing +8 points. Two held-out sludge and mouse gut runs collapse flat once background-adjusted, confirming the reported attenuation. Mapping reads back onto native phage sequences resolves why population averages look modest. On our deepest wastewater phage clusters, only 3% to 10% of individual molecules trigger strong drops, yet those drops break cleanly by DNA strand&mdash;GAA marks cluster on plus-strand reads while complementary TTC and CTT shifts appear on minus-strand reads.
+      </p>
+
+      <figure>
+        <img src="images/c126_fig1.png" alt="Two-panel plot showing run-background-normalized GTC and GAA Delta-Delta-Q shifts across six nanopore cohorts and strand-asymmetric subpopulations in SRR37829895." />
+        <figcaption>
+          <strong>Figure 1. Background-normalized nanopore quality drops and strand-specific subpopulations across six ONT cohorts.</strong> Panel A contrasts raw background false-positive rates (53.3%&ndash;100.0% at &ge;8 pp) against background-subtracted <code>Delta-Delta-Q</code> for phage <code>rSAM</code> reads in <code>SRR37829895</code> (+5.54 pp GTC), <code>DRR596271</code> (+4.05 pp GTC), <code>SRR37062729</code>, <code>SRR35831521</code>, <code>SRR34720678</code>, and <code>SRR40218710</code>. Panel B shows reference-mapped subpopulations (&ge;10 pp) on native <code>SRR37829895</code> clusters: cluster <code>2185428</code> (<code>n=2,727</code> reads) concentrates <code>GAA</code> drops on plus strands (54 vs. 3) while shifting minus strands toward <code>CTT</code> (33) and <code>TTC</code> (21).
+        </figcaption>
+      </figure>
+
+      <h2 id="tn5">Short-Read Tn5 Depletion, WGA Washout, and a Live Enzyme Swap</h2>
+      <p>
+        The original report also flagged a puzzling metadata snag: twelve of thirty-nine modified phages came from Illumina libraries labeled as PCR-amplified. Short-read transposase fragmentation leaves footprints on modified DNA only when native phage genomes meet the Tn5 enzyme before PCR.
+      </p>
+      <p>
+        Checking read-start positions on unremarkable background contigs across eleven Illumina metagenomes cracks that paradox wide open. Four datasets, including a cow rumen library labeled PCR in public metadata, show an unmistakable four-fold suppression of GAA starts right at the Tn5 cleavage footprint. That proves the PCR label marks routine post-tagmentation library amplification after native DNA already met transposase. By contrast, true pre-fragmentation whole-genome amplification and randomly sheared libraries sit right near parity around one.
+      </p>
+      <p>
+        Once normalized against each run's background footprint, intact Tn5-cut phage contigs from chicken gut and mine water still show sharp two-to-four-fold motif depletion at GAA, CTT, and TTC. Deeply sequenced sheared and amplified controls stay flat near parity even past one hundred thousand cuts. We also checked whether cryptic phage methylases hide nearby and whether CRISPR spacer-acquisition motifs drive selection. Scanning 4,576 six-frame proteins across 84 phage contigs found zero canonical methylases on all 70 intact radical SAM genomes. Remarkably, one truncated locus in pig gut captures an evolutionary swap in flagrante delicto: an inactivated radical SAM fragment sits directly beside a newly acquired 302-residue Rossmann N6-adenine methylase. Genome-wide Type I-E and I-D PAM trinucleotide densities match background contigs, indicating enzymatic masking rather than sequence-level motif purging.
+      </p>
+
+      <figure>
+        <img src="images/c126_fig2.png" alt="Two-panel plot separating Tn5-tagmented from WGA and sheared Illumina runs across 11 metagenomes and comparing normalized cut-site O/E ratios." />
+        <figcaption>
+          <strong>Figure 2. Separating post-tagmentation library PCR from whole-genome amplification and confirming methylase absence.</strong> Panel A ranks 11 Illumina metagenomes by <code>CTRL__</code> contig 5&prime; read-start <code>GAA</code> ratio: <code>SRR29871630</code> (PCR-tagged Nextera, 0.229), <code>SRR35866690</code> (0.281), <code>SRR35305832</code> (0.283), and <code>SRR30977708</code> (0.300) retain strong Tn5 footprints, whereas DNBSEQ WGA (<code>SRR39964076</code>, 0.915) and sheared runs (<code>SRR41605818</code>, 0.929) do not. Panel B shows baseline-normalized <code>O/E</code> depletion in intact Tn5 phage contigs (0.26&ndash;0.49) versus flat WGA/sheared controls (0.98&ndash;1.16) and the <code>ERR14314264_269051</code> truncated-<code>rSAM</code> to <code>NPPY</code> methylase swap.
+        </figcaption>
+      </figure>
+
+      <h2 id="evo">Evolutionary Selection &amp; Cobalamin Pocket Geometry</h2>
+      <p>
+        If these phage enzymes genuinely modify DNA, their catalytic core and cofactor pocket should experience strong purifying selection while allowing substrate-tuning residues to evolve. We aligned 65 diverse intact phage radical SAM coding sequences across 6,076 codon columns and built maximum-likelihood phylogenies alongside flanking packaging genes.
+      </p>
+      <p>
+        Evolutionary comparisons strongly support functional specialization. Gene-wide episodic diversifying selection is overwhelming, yet 1,064 codons remain under tight purifying constraint and site-level biophysical modeling flags 193 property-selected positions. Constraint peaks sharply inside the CxxxCxxC iron-sulfur core, where 20.1% of codons show conserved volume and hydrophobicity selection, while sixty-two of sixty-five lineages preserve the acidic N-terminal cobalamin pocket loop. Meanwhile, tree topologies for flanking partitioning and terminase genes share zero exact bipartitions with the radical SAM tree, confirming modular horizontal cassette shuffling across phage genera.
+      </p>
+      <p>
+        Folding five representative phage enzymes with OmegaFold places every N-terminal Rossmann domain squarely on top of experimental cobalamin-dependent TokK crystal structures, achieving TM-scores up to 0.754 and outperforming non-cobalamin radical SAM controls. Superposing the experimental vitamin B12 cofactor into the predicted phage structures puts conserved glycine and glutamate pocket loops within 3.4 to 4.3 angstroms of the corrin ring.
+      </p>
+
+      <figure>
+        <img src="images/c126_fig3.png" alt="Two-panel plot showing HyPhy 3 domain selection rates across 65 phage radical SAM sequences and OmegaFold N-terminal TM-scores against 7KDY, 7MJV, and 4JC0." />
+        <figcaption>
+          <strong>Figure 3. <code>HyPhy 3</code> domain selection and <code>OmegaFold</code> cobalamin pocket alignment.</strong> Panel A shows domain-level percentages of purifying (<code>FEL</code>), biophysical (<code>S-PRIME</code>), and episodic diversifying (<code>MEME</code>) sites across 65 aligned sequences, alongside <code>BUSTED</code> (<code>LRT=56.85</code>, <code>p=2.27e-13</code>), <code>RELAX</code> (<code>K=0.934</code>, <code>p=0.0037</code>), and zero shared <code>BUSHWHACKER</code> splits with flanking <code>ParB</code>/terminase trees. Panel B compares N-terminal Rossmann <code>TM-scores</code> across five folded phage enzymes (mean <code>pLDDT 84.5&ndash;89.3</code>) superposed onto <code>7KDY</code> (<code>TokK+B12</code>, 0.516&ndash;0.754; <code>GGPE</code> 3.57&ndash;4.30 &Aring;) versus non-B12 controls <code>7MJV</code> and <code>4JC0</code>.
+        </figcaption>
+      </figure>
+
+      <h2 id="focaloop">Metatranscriptomics &amp; Pre-Lab Triage Plan</h2>
+      <p>
+        Genomic conservation alone cannot rule out silent prophage relics. We streamed fifteen gut and wastewater metatranscriptomes through our Focaloop pipeline, achieving a 17.6-fold wire reduction and bundling the verified counts into an integrity-checked state archive for offline zero-byte queries.
+      </p>
+      <p>
+        Expression cleanly separates live enzymes from broken cassettes. Nearly half of intact radical SAM genes express actively across hosts, reaching a peak baseMean of 210.6 with five significant host-specific differentially expressed genes alongside flanking partitioning proteins. By stark contrast, all fourteen truncated or disrupted alleles remain near zero expression with zero significant calls, including the live methylase-swap remnant.
+      </p>
+
+      <figure>
+        <img src="images/c126_fig4.png" alt="Two-panel plot comparing Focaloop v0.5.7 RNA expression across gene classes and a 3-gate wet-lab validation cost funnel saving 90.8%." />
+        <figcaption>
+          <strong>Figure 4. <code>Focaloop v0.5.7</code> expression verification and wet-lab triage budget.</strong> Panel A compares peak RNA <code>baseMean</code>, detection fraction, and <code>DEGs</code> (<code>padj &lt; 0.05</code>) across gene categories in <code>c126.focaloop.tar.zst</code> (<code>zstd -tv</code> exit 0), with two offline zero-byte queries (<code>q0001</code>: 29 DEGs; <code>q0002</code>: 16 DEGs). Panel B traces a three-gate triage trimming 65 diverse intact candidates ($221.0k naive at $3.4k/locus) down to five top active loci plus one disrupted control ($20.4k, saving 90.8%).
+        </figcaption>
+      </figure>
+
+      <div class="callout">
+        <strong>Scientific Bottom Line:</strong> Tailed phages genuinely carry active, cobalamin-dependent radical SAM cassettes that replace DNA methylases and alter Tn5 cut patterns. However, raw un-normalized nanopore quality drops suffer severe basecaller k-mer artifacts, so mass spectrometry and anaerobic enzymatic reconstitution remain essential to identify the exact chemical adduct.
+      </div>
+
+      <h2 id="ledger">Full Evidence Ledger &amp; Open-Stack Provenance</h2>
+      <p>
+        Every test below ran end-to-end on our open in-house stack with zero legacy binaries. The table details the sample cohorts, tools, observed counts, and outcomes across all five verification planks.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Verification Plank</th>
+              <th>Cohorts &amp; Accessions</th>
+              <th>Open Tooling</th>
+              <th>Observed Result</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nanopore Q-drops &amp; k-mer baseline</td>
+              <td>6 ONT runs (<code>SRR37829895</code>, <code>DRR596271</code>, <code>SRR37062729</code>, <code>SRR35831521</code>, <code>SRR34720678</code>, <code>SRR40218710</code>)</td>
+              <td><code>ont_trimer_scan</code>, <code>ont_qdrop</code>, <code>SQUINT v0.2.4</code></td>
+              <td>Raw bg flags 53.3%&ndash;100.0% reads; normalized <code>GTC DDQ</code> = +5.54 pp (<code>SRR37829895</code>) &amp; +4.05 pp (<code>DRR596271</code>); strand-biased <code>GAA</code>/<code>TTC</code> on <code>2185428</code>; held-out attenuation confirmed</td>
+              <td>Partially Confirmed</td>
+            </tr>
+            <tr>
+              <td>Illumina Tn5 vs. PCR/WGA confounder</td>
+              <td>11 metagenomes (<code>SRR30977708</code>, <code>SRR35866690</code>, <code>SRR35305832</code>, <code>SRR29871630</code>, <code>SRR39964076</code>, <code>SRR41605818</code>, <code>SRR29243423/37</code>, <code>SRR39925902</code>, <code>SRR39886600</code>, <code>SRR12447084</code>)</td>
+              <td>OpenMP C <code>cut_scan</code></td>
+              <td><code>CTRL__</code> separates Tn5 runs (<code>0.229&ndash;0.300</code>, incl. Nextera <code>PCR</code> <code>SRR29871630</code>) from DNBSEQ <code>WGA</code> (<code>0.915</code>, <code>12k</code> cuts <code>O/E=1.16</code>) &amp; sheared (<code>0.929</code>); intact Tn5 loci drop to <code>O/E=0.26&ndash;0.49</code></td>
+              <td>Confirmed</td>
+            </tr>
+            <tr>
+              <td>Cryptic MTase screen &amp; CRISPR PAMs</td>
+              <td>84 phage contigs (<code>4,576</code> 6-frame ORFs; <code>615.4 kb</code> vs. <code>93</code> bg contigs) &amp; MTase PDBs (<code>2G1P</code>, <code>1HMY</code>, <code>2ADM</code>, <code>1NW7</code>, <code>1G38</code>)</td>
+              <td><code>SQUINT v0.2.4</code> &amp; motif scanner</td>
+              <td><code>0/70</code> intact <code>rSAM</code> carry <code>NPPY</code>/<code>DPPY</code>; <code>ERR14314264_269051</code> captures live <code>rSAM_trunc</code> &rarr; <code>NPPY</code> swap; PAMs unpurged (<code>CTT O/E=1.06 vs 1.11</code>, <code>GTC 0.81 vs 0.80</code>)</td>
+              <td>Confirmed</td>
+            </tr>
+            <tr>
+              <td>Phylogenetics &amp; B12 structural pocket</td>
+              <td>65 intact <code>rSAM</code> CDSs, <code>ParB</code>/<code>Terminase</code> flanks, &amp; PDBs (<code>7KDY</code>, <code>9CCB</code>, <code>7MJV</code>, <code>4JC0</code>)</td>
+              <td><code>BUSHWHACKER</code>, <code>HyPhy 3 v0.3.0</code>, <code>OmegaFold</code></td>
+              <td><code>BUSTED p=2.27e-13</code>; <code>193 S-PRIME</code> sites (20.1% core); <code>RELAX K=0.934</code> (<code>p=0.0037</code>); 0 shared splits with <code>ParB</code>/Term; <code>OmegaFold TM=0.516&ndash;0.754</code> vs <code>7KDY</code> (3.4&ndash;4.3 &Aring;)</td>
+              <td>Confirmed</td>
+            </tr>
+            <tr>
+              <td>Metatranscriptome transcription</td>
+              <td>15 MetaT runs (6 WW/sludge, 5 pig, 4 chicken; <code>c126.focaloop.tar.zst</code>)</td>
+              <td><code>Focaloop v0.5.7</code> (<code>zstd -tv</code> exit 0)</td>
+              <td>17.6&times; wire savings; intact <code>32/70</code> expressed (max <code>210.6</code>, 5 DEGs) vs. truncated <code>0</code> DEGs (max <code>1.74</code>); offline queries <code>q0001</code> (29 DEGs) &amp; <code>q0002</code> (16 DEGs)</td>
+              <td>Confirmed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="triage">Wet-Lab Validation Triage: Cutting Spend by 90.8%</h2>
+      <p>
+        Computational footprints now point directly to a compact bench panel. Instead of expressing and reconstituting all sixty-five intact radical SAM variants blindly, three strict filters isolate five active candidates spanning distinct ecosystems alongside one silent disrupted negative control.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Validation Strategy</th>
+              <th>Targets Tested</th>
+              <th>Assay Package ($3.4k / Locus)</th>
+              <th>Total Cost</th>
+              <th>Efficiency Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Naive Exhaustive Screen</td>
+              <td>All 65 diverse intact phage <code>rSAM</code> loci</td>
+              <td>Paired native/WGA ONT capture ($1.15k) + B12/Fe-S heterologous expression ($0.65k) + anaerobic reconstitution ($0.90k) + LC-MS/MS &amp; Tn5 protection ($0.70k)</td>
+              <td><strong>$221.0k</strong></td>
+              <td>Screens 54 silent, low-transcription, or structurally divergent decoys</td>
+            </tr>
+            <tr>
+              <td>3-Gate Computational Triage</td>
+              <td>5 top candidates (<code>SRR37837382_752</code>, <code>SRR39964082_61565</code>, <code>SRR30977708_14154</code>, <code>Cluster_420205</code>, <code>SRR39964092_4303</code>) + 1 disrupted control (<code>ERR14314264_269051</code>)</td>
+              <td>Same full native/WGA sequencing, anaerobic B12/SAM reconstitution, &amp; LC-MS/MS nucleoside mass determination</td>
+              <td><strong>$20.4k</strong></td>
+              <td><strong>Saves $200.6k (90.8%)</strong> while covering active RNA, structural B12 pocket, &amp; Tn5 depletion</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="post-footer">
+      <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Return to Claude Conjectures Scorecard</a>
+      <span>Conjecture #126 (Problem #107) &middot; Independent Open-Stack Verification</span>
+    </footer>
+  </div>
+</body>
+</html>
