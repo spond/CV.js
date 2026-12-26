@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Treble-Clef Zinc Fingers of Bacterial Genomic Islands Read Insertion Sites Segment by Segment? Evaluating Claude Conjecture #21 — Sergei L. Kosakovsky Pond</title>
+    <meta name="description" content="Independent verification of Claude Conjecture #21 (Problem #117) using SQUINT, BUSHWHACKER, WALRUS, HyPhy 3, OmegaFold, and Focaloop v0.5.7.">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Treble-Clef Zinc Fingers of Bacterial Genomic Islands (Conjecture #21)">
+    <meta property="og:description" content="Out-of-sample decoy ranking collapses from 25/178 to 0/178, BUSHWHACKER co-phylogeny tracks island backbones (r=0.73 vs 0.18), and HyPhy 3 finds 0/54 diversifying repeat codons.">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-26-treble-clef-zinc-fingers-genomic-islands-conjecture-21.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_21_card.png">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Treble-Clef Zinc Fingers of Bacterial Genomic Islands (Conjecture #21)">
+    <meta name="twitter:description" content="EvoMeter 45/100 (Splat): 0/178 strict leave-family-out decoy rank, 0 excised circles in 40.76M reads, backbone co-inheritance, and 30-35 A OmegaFold repeat geometry.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_21_card.png">
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --clade-teal: #0f766e;
+            --core-indigo: #1e40af;
+            --warn-amber: #b45309;
+            --danger-red: #be123c;
+            --bg-light: #f8fafc;
+            --border-gray: #e2e8f0;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.72;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 940px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 0.95rem 0;
+            background: #ffffff;
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.92rem;
+        }
+        .header-nav a {
+            color: var(--core-indigo);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .header-nav a:hover { text-decoration: underline; }
+
+        header.post-hero {
+            background: linear-gradient(135deg, #fff1f2 0%, #f8fafc 100%);
+            border-bottom: 1px solid var(--border-gray);
+            padding: 2.8rem 0 2.4rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .verdict-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .badge-splat { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+        .badge-domain { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+        .badge-evo { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.6rem;
+            line-height: 1.14;
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+            color: #0f172a;
+        }
+
+        .post-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 1.3rem;
+        }
+
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            margin-top: 1.4rem;
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid var(--border-gray);
+            border-radius: 10px;
+            padding: 13px 15px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        }
+
+        .kpi-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.28rem;
+            font-weight: 700;
+            color: var(--clade-teal);
+            line-height: 1.2;
+        }
+
+        .kpi-val.indigo { color: var(--core-indigo); }
+        .kpi-val.red { color: var(--danger-red); }
+        .kpi-val.amber { color: var(--warn-amber); }
+
+        .kpi-lbl {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        h2 {
+            font-size: 1.48rem;
+            font-weight: 800;
+            margin-top: 2.6rem;
+            margin-bottom: 0.85rem;
+            color: #0f172a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.35rem;
+        }
+
+        p {
+            margin-bottom: 1.12rem;
+            font-size: 1.02rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88em;
+            background: #f1f5f9;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+
+        .callout-teal {
+            background: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .callout-teal ul { padding-left: 1.25rem; }
+        .callout-teal li { margin-bottom: 0.4rem; }
+
+        .callout-amber {
+            background: #fffbeb;
+            border-left: 4px solid #d97706;
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        figure.figure-container {
+            margin: 1.9rem 0;
+            background: #f8fafc;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 14px;
+            overflow-x: auto;
+        }
+
+        figure.figure-container img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 6px;
+        }
+
+        figcaption.figure-caption {
+            margin-top: 10px;
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            padding: 0 4px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+
+        .evometer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 1.2rem 0;
+        }
+
+        .evo-cell {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0.65rem;
+            text-align: center;
+        }
+
+        .evo-letter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--danger-red);
+        }
+
+        .evo-score {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .sub-note {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 1.8rem;
+            padding-top: 1.4rem;
+            border-top: 1px solid var(--border-gray);
+        }
+
+        .link-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .link-pill-primary {
+            background: #0f766e;
+            color: #ffffff;
+            border-color: #0f766e;
+        }
+
+        footer.blog-footer {
+            margin-top: 3.5rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        img, svg { max-width: 100%; height: auto; }
+
+        @media (max-width: 760px) {
+            .evometer-grid { grid-template-columns: repeat(2, 1fr); }
+            h1.post-title { font-size: 1.95rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html">&larr; Sergei L. Kosakovsky Pond</a>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="../index.html">Home</a>
+                    <a href="../cv.html">CV</a>
+                    <a href="2026-12-18-claude-conjectures-scorecard.html">Conjectures Scorecard</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <header class="post-hero">
+        <div class="container-narrow">
+            <div class="badge-row">
+                <span class="verdict-badge badge-splat"><i class="fas fa-times-circle"></i> Verdict: Not Supported (Splat)</span>
+                <span class="verdict-badge badge-domain">Bacterial Genomic Islands</span>
+                <span class="verdict-badge badge-evo">EvoMeter: 45% &#10041; Splat</span>
+            </div>
+            <h1 class="post-title">Do Treble-Clef Zinc Fingers of Bacterial Genomic Islands Read Insertion Sites Segment by Segment? Evaluating Claude Conjecture #21</h1>
+            <div class="post-meta">
+                <span><i class="far fa-calendar"></i> December 26, 2026</span>
+                <span><i class="fas fa-microscope"></i> Problem #117 &middot; SQUINT &times; BUSHWHACKER &times; HyPhy 3 &times; OmegaFold &times; Focaloop</span>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" style="color: #0f766e; font-weight: 700; text-decoration: none;">&larr; All Conjectures Scorecard</a>
+            </div>
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-val red">0 / 178</div>
+                    <div class="kpi-lbl">Out-of-sample top-1k rank (vs. 25/178 leaky)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val red">0 / 40.76M</div>
+                    <div class="kpi-lbl">Excised circles or empty attB reads</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val">r = 0.73 vs 0.18</div>
+                    <div class="kpi-lbl">GinD&ndash;ZF vs. ZF&ndash;VirB6 co-phylogeny</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val indigo">0 / 54 Sites</div>
+                    <div class="kpi-lbl">FEL diversifying repeat codons (38 purifying)</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="callout-teal">
+            <div class="callout-title" style="color: #0f766e;">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Out-of-sample target ranking collapses to zero:</strong> An in-sample leaky 4-position model ranks <code>25/178</code> non-terminal-PR arrays in the top <code>1,000</code> out of <code>5.0M</code> clostridial decoy sites (<code>14.0%</code>), yet five strict leave-family-out, fixed-chemistry, and shuffled-finger controls all drop to <code>0/178</code> (<code>0.0%</code>).</li>
+                <li><strong>Long cargo spacers and stationary islands:</strong> Occupied-versus-empty sister alignments show <code>1,070 bp</code> and <code>853 bp</code> of accessory cargo between the zinc-finger stop codon and host target genes, while <code>40.76M</code> raw cultured reads yield zero excised circles and zero true empty junctions after filtering <code>777</code> Shine-Dalgarno repeat traps.</li>
+                <li><strong>Fingers track the island backbone, not the insertion target:</strong> Across nine shared homologous taxa, <code>BUSHWHACKER</code> co-phylogeny links the <code>GinD</code> integrase strongly to the zinc-finger array (<code>Mantel r = 0.7324</code>, <code>3/6</code> shared splits) while showing near-zero congruence between fingers and the <code>VirB6</code> insertion target (<code>r = 0.1803</code>, <code>0/9</code> splits).</li>
+                <li><strong>Structural fold plausible, sequence code absent:</strong> <code>OmegaFold</code> models tandem 3-finger domains with regular <code>30.2&ndash;35.3 &Aring;</code> spacing (<code>pLDDT 83.9&ndash;87.8</code>), <code>HyPhy 3</code> finds pure purifying scaffold constraint (<code>0/54</code> diversifying sites), and <code>Focaloop v0.5.7</code> shows islands are silenced in vivo.</li>
+            </ul>
+        </div>
+
+        <div class="pill-row" style="margin-top: 1rem; padding-top: 0; border-top: none;">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/21" target="_blank" rel="noopener" class="link-pill">Read Claude Conjecture #21</a>
+        </div>
+
+        <h2>1. Does the Zinc-Finger Tail Actually Touch the Target Site?</h2>
+        <p>
+            Modular DNA-binding arrays have fooled bioinformaticians before, yet <a href="https://conjectures.claude.com/genome-gazing/21" target="_blank" rel="noopener">Claude Conjecture #21</a> offered an alluring structural hypothesis. Gut clostridial genomic islands known as <code>GInts</code> always park downstream of four conserved mobilization genes (<code>ginA</code> through <code>ginD</code>) a tandem array of treble-clef <code>DUF4379</code> zinc fingers. Does each finger really read a matching nine-base-pair segment of the downstream insertion target?
+        </p>
+        <p>
+            Scanning <code>1,523</code> clostridial genomes, <code>8.15M</code> metagenome contigs, and <code>10</code> Logan unitig runs uncovered <code>849</code> finger contigs and <code>378</code> unique arrays. Those split cleanly into <code>360</code> non-terminal-PR loci and <code>18</code> terminal-PR loci. An unbiased <code>GinD</code>-plus-finger k-mer scan across all <code>8.15M</code> metagenome contigs also confirmed that <code>30/30</code> collinear loci keep canonical <code>65&ndash;70 aa</code> repeat spacing with zero hidden compact arrays. When we aligned two focal islands against empty sister chromosomes lacking the insertion, however, a physical mismatch jumped off the screen. The zinc-finger stop codon sits upstream of <code>1,070 bp</code> of histidine-phosphatase cargo in <em>Butyrivibrio</em> and <code>853 bp</code> of toxin-antitoxin cargo in a pig-gut relative. Any fixed-offset DNA window at <code>53 bp</code> downstream lands squarely inside passenger cargo rather than chromosomal target sequence (Figure 1).
+        </p>
+        <p>
+            Raw short reads from cultured carrier strains reinforced that stasis. Across <code>40.76M</code> reads, intact left and right boundaries appear hundreds of times per locus (<code>246&ndash;549</code> left and <code>267&ndash;1,064</code> right). Circular excision junctions appear zero times. A naive empty-site query in <em>Sarcina</em> flagged <code>789</code> candidate hits, yet <code>777</code> collapsed onto an <code>18-bp</code> Shine-Dalgarno ribosome-binding repeat and two lacked upstream anchors, leaving zero verified excision events. Right-flank off-target screens likewise yielded only <code>4</code> and <code>10</code> sequencing-adapter chimeras alongside a single unitig match across <code>71.30M</code> public Logan assemblies.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c21_fig1_architecture_and_raw_stability.png" alt="Carrier genomic island cargo spacers and raw sequencing junction stability">
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Occupied cargo spacers and stationary raw junctions across cultured carriers.</strong> <strong>A.</strong> Comparing <em>Butyrivibrio</em> NC3005 (<code>GCF_000424545.1</code>) to four empty sisters (<code>GCF_000424585.1</code>, <code>GCF_008935055.1</code>, <code>GCF_000621865.1</code>, <code>GCF_900205965.1</code>) reveals a <code>1,070 bp</code> histidine-phosphatase and terminator spacer between the <code>DUF4379</code> stop codon and <code>Maff2</code>; <code>INlla16_c4</code> carries an <code>853 bp</code> <code>BrnT/BrnA</code> spacer against two empty sisters, and all <code>30/30</code> unbiased <code>GinD+PF14311</code> loci use <code>65&ndash;70 aa</code> spacing. <strong>B.</strong> Raw reads from <code>SRR896053</code> (<code>17.88M</code>), <code>SRR4063479</code> (<code>9.99M</code>), and <code>SRR4140249</code> (<code>12.89M</code>) preserve intact <code>attL</code> and <code>attR</code> junctions with <code>0</code> circles and <code>0</code> verified empty <code>attB</code> reads once <code>777</code> <em>Sarcina</em> <code>GAAAGGAGGAGGAACCGG</code> repeat traps are removed.
+            </figcaption>
+        </figure>
+
+        <h2>2. Why Does Apparent Target Recognition Collapse Out of Sample?</h2>
+        <p>
+            Early covariation statistics seemed tempting until checked against proper splits. Across <code>178</code> non-terminal-PR arrays and <code>18</code> aligned finger positions, mutual information peaks modestly at <code>0.0723 bits</code> downstream of the zinc-knuckle motif and <code>0.1156 bits</code> past the poly-thymidine tract. At the headline base-pair preferences, histidine matches guanine at <code>41.9%</code> and asparagine matches adenine at <code>40.9%</code>. Both remain far below a deterministic reading code and beat <code>95%</code> of shuffled arrays in zero loci out of <code>34&ndash;134</code> tests. Even codon frame fails a strict nine-base-pair reading rule, with <code>54/81</code> loci landing out of frame at the hypothesized target start (Figure 2A).
+        </p>
+        <p>
+            Why, then, could a four-position model ever rank native targets highly across random genomes? Decoy benchmarking across <code>33</code> GC-matched clostridial chromosomes totaling <code>82.5 Mb</code> exposes classic data leakage. When each array's own sequence cluster and protein family remain in training, <code>25/178</code> arrays (<code>14.0%</code>) rank their true flanking window inside the top <code>1,000</code> out of <code>5.0M</code> genomic positions, shifting the median rank from <code>1.68M</code> down to <code>30,427</code>. Enforce strict leave-family-out and leave-cluster-out splits, and every shred of predictive rank evaporates (Figure 2B). Across <code>stop+53</code> 4-position, <code>stop+17</code> 4-position, full 18-position, fixed-chemistry, and cross-family controls, native-target top-1,000 recall hits <code>0/178</code> (<code>0.0%</code>). Median ranks settle at <code>2.45M&ndash;3.32M</code> beside <code>2.18M&ndash;3.36M</code> shuffled baselines.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c21_fig2_covariation_and_decoy_leakage.png" alt="Phase mismatch, amino-acid base covariation, and leave-family-out decoy ranking collapse">
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Reading-frame drift, weak covariation, and data-leakage collapse across 33 GTDB R232 decoy genomes.</strong> <strong>A.</strong> Downstream reading-frame phases at <code>stop+53 bp</code> scatter across frames (<code>27</code> in-frame, <code>54</code> out-of-frame), while <code>18&times;9</code> covariation peaks at <code>0.072&ndash;0.116 bits</code> and chemistry shuffles stay at random <code>0.0%&ndash;5.1%</code> rates. <strong>B.</strong> Cumulative true-target rank across <code>5.0M</code> positions per GC-matched decoy (<code>N=178</code> non-PR arrays): leaky in-sample scoring achieves <code>25/178</code> top-1,000 hits (<code>med=30,427</code>), whereas five strict out-of-sample and chemistry controls all collapse to <code>0/178</code> top-1,000 hits indistinguishable from shuffled fingers.
+            </figcaption>
+        </figure>
+
+        <h2>3. Do Zinc Fingers Track the Target Gene or the Island Backbone?</h2>
+        <p>
+            Phylogeny settles what leaky scoring blurs. If tandem fingers co-evolved to track the DNA sequences of specific insertion targets, the zinc-finger tree should mirror the target-gene tree rather than the integrase-operon tree. If fingers instead ride along passively inside horizontal islands, finger phylogenies should track the island mobilization machinery while showing zero congruence with host targets.
+        </p>
+        <p>
+            Using <code>BUSHWHACKER</code> across nine homologous triplets sharing <code>GinD</code>, tandem zinc fingers, and the <code>VirB6</code> insertion target cleanly separates those histories (Figure 3A). Distance congruence between <code>GinD</code> and the three-finger domain reaches <code>Mantel r = 0.7324</code> with half of all bipartitions shared (<code>3/6</code> splits), tightening further to <code>r = 0.9766</code> and <code>2/2</code> splits across the five highest-confidence arrays. Between fingers and the <code>VirB6</code> target gene, congruence plunges to <code>r = 0.1803</code> with <code>0/9</code> shared splits, just like <code>GinD</code> versus <code>VirB6</code> (<code>r = 0.0279</code>, <code>0/12</code> splits).
+        </p>
+        <p>
+            Natural finger-number variation tests the nine-base-pair rule directly without any statistical training model. Suppose two islands share homologous C-terminal fingers but differ by one to three N-terminal repeats. Under segment-by-segment binding, losing three fingers should shift the right-flank target boundary by <code>27 bp</code>, or <code>9 bp</code> per missing repeat. Across <code>34</code> finger-count variant pairs, the clean homologous cases shift by <code>0 bp</code>, <code>0 bp</code>, and <code>1 bp</code> (Figure 3B). Even the slight differing-base match advantage in <code>14</code> sister pairs (<code>32.2%</code> own versus <code>19.9%</code> sister across <code>146</code> sites) never survives out-of-sample decoy evaluation.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c21_fig3_cophylogeny_and_shift_tests.png" alt="BUSHWHACKER co-phylogeny and finger-count insertion shift tests">
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Island-backbone co-inheritance and finger-count boundary stability.</strong> <strong>A.</strong> <code>BUSHWHACKER</code> co-phylogeny across <code>9</code> shared homologous loci shows strong congruence between <code>GinD</code> and 3-finger domains (<code>Mantel r = 0.7324</code>, <code>3/6</code> splits) but near-zero congruence between either island gene and the <code>VirB6</code> insertion target (<code>r = 0.0279</code> and <code>0.1803</code>, <code>0</code> shared splits). <strong>B.</strong> Among <code>7</code> C-terminally homologous finger-count variant pairs (out of <code>34</code> pairs total), observed boundary shifts stay near <code>0&ndash;8 bp</code> (specifically <code>0, 0, +1 bp</code> for the cleanest <code>c=3..5</code> pairs) instead of the predicted <code>9 bp</code> per finger.
+            </figcaption>
+        </figure>
+
+        <h2>4. What Is Conserved Inside the Fold—and Are Islands Even Active In Vivo?</h2>
+        <p>
+            Before discarding the hypothesis completely, we asked whether selection or 3D folding hints at an alternative role for these fingers. Why keep crisp tandem repeats if they do not read nine-base target words? Running <code>HyPhy 3</code> across <code>51</code> aligned <code>54</code>-codon repeat units yielded a sharp negative result for adaptive target-switching: gene-wide episodic diversification is null (<code>LRT = 0.0</code>, <code>p = 1.0</code>), and sitewise scans find zero diversifying codons alongside <code>38/54</code> purifying positions (Figure 4A). Biochemical constraint analysis via <code>S-PRIME</code> flags <code>24/54</code> conserved sites dominated by hydrophobic packing, isoelectric charge, residue volume, and sheet geometry alongside invariant zinc-coordinating cysteines.
+        </p>
+        <p>
+            <code>OmegaFold</code> models across four representative three-finger arrays confirm genuine structural regularity (Figure 4B). Mean backbone confidence reaches <code>83.9&ndash;87.8</code> overall and <code>86.9&ndash;90.4</code> inside zinc-finger cores. Adjacent <code>C3</code> zinc ligands sit at <code>30.15&ndash;35.28 &Aring;</code>—almost one turn of B-form DNA—with inter-finger angles between <code>27.4&deg;</code> and <code>57.4&deg;</code>. That physical scaffold is real. Yet <code>Focaloop v0.5.7</code> offline interrogation across <code>17</code> public DNA and rumen RNA datasets proves these islands stay constitutively silent in the gut (Figure 4C). Host housekeeping genes stay actively transcribed relative to their DNA baseline, while island transfer and zinc-finger genes drop by <code>4.15</code> to <code>15.78</code> log-two units. Those numbers point toward a tightly repressed accessory or DNA-tethering module rather than an active modular target-reader.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c21_fig4_hyphy3_omegafold_and_focaloop.png" alt="HyPhy 3 purifying scaffold selection, OmegaFold 3-finger geometry, and Focaloop offline repression">
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Scaffold-constrained repeats fold regularly while remaining transcriptionally silent in vivo.</strong> <strong>A.</strong> <code>HyPhy 3</code> <code>FEL</code> and <code>S-PRIME</code> across <code>51</code> aligned <code>DUF4379</code> repeats (<code>54</code> codons; <code>BUSTED p = 1.0</code>) reveal <code>0/54</code> diversifying codons, <code>38/54</code> purifying codons, and <code>24/54</code> conserved biochemical constraints (plus purifying <code>GinD</code> and <code>GinA</code> backbones). <strong>B.</strong> <code>OmegaFold</code> confidence traces across <code>NC3005</code>, <code>Porcincola</code>, <code>INlla16_c4</code>, and <code>metag_nonPR</code> show <code>C3&ndash;C3</code> spans of <code>30.2&ndash;35.3 &Aring;</code>. <strong>C.</strong> Chained <code>0</code>-new-byte offline <code>Focaloop v0.5.7</code> queries against <code>c21.focaloop.tar.zst</code> (<code>ERR17584337..44</code> rumen RNA vs. DNA) contrast active housekeeping transcription against repressed <code>GInt</code> loci.
+            </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Verification Line</th>
+                        <th>Sample / Reference</th>
+                        <th>Observed Quantitative Result</th>
+                        <th>Outcome</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Locus Architecture &amp; Raw Reads</strong></td>
+                        <td><code>GCF_000424545.1</code>, <code>GCF_009696445.1</code>, <code>GCF_900104155.1</code>, <code>SRR896053</code>, <code>SRR4063479</code>, <code>SRR4140249</code>, <code>GCA_003324335.1</code>, <code>GCA_024712465.1</code>, <code>ERZ1426660</code>, <code>SRR12529157</code></td>
+                        <td><code>378</code> arrays (<code>360</code> non-PR, <code>18</code> PR); <code>30/30</code> collinear <code>GinD+PF14311</code> at <code>65&ndash;70 aa</code>; <code>1,070 bp</code> &amp; <code>853 bp</code> cargo spacers; <code>0</code> circles &amp; <code>0</code> verified <code>attB</code> in <code>40.76M</code> reads (<code>777</code> SD traps); <code>1/71.30M</code> Logan hit</td>
+                        <td>Refutes proximity &amp; active excision</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Covariation &amp; Decoy Ranking</strong></td>
+                        <td><code>178</code> non-PR arrays vs. <code>33</code> GTDB R232 clostridial decoys (<code>5.0M</code> pos each, <code>82.5 Mb</code>)</td>
+                        <td>Peak MI <code>0.0723</code>/<code>0.1156 bits</code>; <code>H&rarr;G 41.9%</code>, <code>N&rarr;A 40.9%</code>; <code>54/81</code> out-of-frame at <code>stop+53</code>; In-sample leaky <code>25/178</code> (<code>14.0%</code>) vs. <strong>all 5 strict LCO/chem/control tests <code>0/178</code> (<code>0.0%</code>)</strong></td>
+                        <td>In-sample artifact; zero out-of-sample rank</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. BUSHWHACKER Co-Phylogeny &amp; Shifts</strong></td>
+                        <td><code>9</code> shared homologous <code>GinD + ZF3 + VirB6</code> taxa; <code>34</code> finger-count pairs; <code>14</code> allele pairs</td>
+                        <td><code>GinD vs. ZF3</code> <code>r=0.7324</code> (<code>3/6</code> splits; <code>n=5</code> <code>r=0.9766</code>) vs. <code>ZF3 vs. VirB6</code> <code>r=0.1803</code> (<code>0/9</code> splits); homologous shift <code>0, 0, +1 bp</code> vs. <code>9 bp/finger</code>; differing-base <code>32.2% vs. 19.9%</code></td>
+                        <td>Backbone co-inheritance, not target tracking</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. HyPhy 3, OmegaFold &amp; Focaloop</strong></td>
+                        <td><code>51</code> repeat CDS; <code>4</code> 3-finger structures; <code>ERR17584337..44</code> &amp; carrier DNA (<code>c21.focaloop.tar.zst</code>)</td>
+                        <td><code>BUSTED p=1.0</code>; <code>FEL 0/54</code> div / <code>38/54</code> pur; <code>S-PRIME 24/54</code> scaffold; <code>OmegaFold pLDDT 83.9&ndash;87.8</code> (<code>C3&ndash;C3 30.2&ndash;35.3 &Aring;</code>); <code>Focaloop</code> <code>7.0&times;</code> wire reduction, <code>3</code> offline queries (<code>0</code> bytes), islands repressed (<code>-4.15</code> to <code>-15.78 log2FC</code>)</td>
+                        <td>Folded scaffold; silenced in vivo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            Launching a blind bench campaign across four clostridial anaerobes—building deletion mutants, running ChIP-seq across cargo flanks, and mutagenesis-scanning shuffled nine-base targets—typically consumes <strong>$85,000&ndash;$140,000</strong> over 12&ndash;18 months. Our negative controls trim that validation footprint by <code>86.7%</code> into a targeted <strong>$12,000&ndash;$18,000</strong> bench experiment lasting 6&ndash;8 weeks: drop constitutive excision PCR and speculative 9-bp finger-shuffling libraries altogether, test inducible <code>GinABCD</code> activation in a clean heterologous host, and probe whether the folded <code>DUF4379</code> scaffold binds sequence-nonspecific architectural DNA or the internal <code>attL/attR</code> cargo junction instead.
+        </p>
+
+        <div class="evometer-grid">
+            <div class="evo-cell"><div class="evo-letter">H</div><div class="evo-score">1 / 5</div><div class="sub-note">Code hypothesis fails strict OOS</div></div>
+            <div class="evo-cell"><div class="evo-letter">I</div><div class="evo-score">3 / 5</div><div class="sub-note">Folds cleanly; scaffold role open</div></div>
+            <div class="evo-cell"><div class="evo-letter">N</div><div class="evo-score">4 / 5</div><div class="sub-note">Distinct modular-island test</div></div>
+            <div class="evo-cell"><div class="evo-letter">T</div><div class="evo-score">4 / 5</div><div class="sub-note">Focused $12k&ndash;$18k reporter</div></div>
+            <div class="evo-cell"><div class="evo-letter">D</div><div class="evo-score">3 / 5</div><div class="sub-note">Caught leakage, cargo &amp; SD traps</div></div>
+        </div>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">Technical Traps Caught &amp; Residual Functional Puzzle</div>
+            <p style="margin-bottom: 0.45rem; font-size: 0.94rem;">
+                Four distinct pitfalls explain how an appealing computational pattern emerged without real base-by-base target reading: training and testing within the same protein cluster creates <code>14.0%</code> decoy leakage that vanishes completely under leave-family-out splits; accessory cargo spacers of <code>853&ndash;1,070 bp</code> displace the predicted downstream window away from empty chromosomal targets; bare short-read probes pick up <code>777</code> <em>Sarcina</em> Shine-Dalgarno repeats and sequencing-adapter chimeras as bogus excision sites; and silent prophage or island transcription in baseline metagenomes masks regulatory cues that might awaken <code>GinD</code> mobilization under stress.
+            </p>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/21" target="_blank" rel="noopener" class="link-pill">Source: Claude Conjecture #21</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure in-house comparative genomics review of Claude Conjecture #21 (Problem #117) &middot; Tools: SQUINT v0.2.4, BUSHWHACKER, WALRUS, HyPhy 3 v3.0.0 (BUSTED, FEL, S-PRIME), OmegaFold, Focaloop v0.5.7 (<code>c21.focaloop.tar.zst</code>, 7.0&times; wire reduction, 3 chained zero-byte offline queries), &amp; ENA/SRA/GTDB/Logan. <a href="2026-12-18-claude-conjectures-scorecard.html">Back to Conjectures Scorecard</a>.
+        </div>
+    </footer>
+</body>
+
+</html>
