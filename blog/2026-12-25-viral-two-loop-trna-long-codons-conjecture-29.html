@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can Two-Looped Viral tRNAs Read 8–16 Nucleotides as a Single Codon? | Testing Conjecture #29 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Two-Looped Viral tRNAs &amp; 8–16-nt Codon Sockets (#29)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-25-viral-two-loop-trna-long-codons-conjecture-29.html">
+    <meta name="twitter:description" content="Across 53 unique Logan assemblies, 461.7M raw paired-end reads, transparent two-loop tRNA folding, Focaloop v0.5.7 RNA-seq contrasts, and HyPhy 3 selection scans, capsid inserts are authentic DNA alleles with intact downstream purifying constraint, yet tRNA loop-2 statistics collapse under founder control and authentic viral transcripts remain unsampled.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_29_card.png">
+
+    <meta property="og:title" content="Can Two-Looped Viral tRNAs Read 8–16 Nucleotides as a Single Codon? (#29)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-25-viral-two-loop-trna-long-codons-conjecture-29.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_29_card.png">
+    <meta property="og:description" content="Independent evaluation of Claude Conjecture #29 across 461.7 million paired-end reads, SQUINT v0.2.4, Focaloop v0.5.7, BUSHWHACKER, WALRUS, and HyPhy 3.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+        .container-narrow { max-width: 820px; width: 100%; margin: 0 auto; padding: 0 24px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .header-links-right { display: flex; align-items: center; flex-wrap: wrap; gap: 0.9rem 1.35rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; overflow-wrap: anywhere; }
+        .table-wrap { max-width: 100%; overflow-x: auto; margin: 1.25rem 0 1.75rem; display: block; }
+        table.ledger-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        table.ledger-table th { background: #f8fafc; color: #0f172a; font-weight: 700; text-align: left; padding: 9px 11px; border-bottom: 2px solid #cbd5e1; white-space: nowrap; }
+        table.ledger-table td { padding: 8px 11px; border-bottom: 1px solid var(--border-gray); vertical-align: top; color: #1f2937; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        footer.blog-footer { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid var(--border-gray); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 640px) {
+            h1.post-title { font-size: 2.05rem; }
+            .figure-container { margin: 1.5rem 0; padding: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a class="back-link" href="2026-12-18-claude-conjectures-scorecard.html">← Back to Conjectures Scorecard</a>
+                <div class="header-links-right">
+                    <a class="back-link" href="https://conjectures.claude.com/genome-gazing/29" target="_blank" rel="noopener">Original Conjecture #29 ↗</a>
+                    <a class="back-link" href="../index.html">spond.github.io</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">Conjecture Verification · Problem #95 · December 25, 2026</div>
+        <h1 class="post-title">Can Two-Looped Viral tRNAs Read 8–16 Nucleotides as a Single Codon?</h1>
+        <p class="lead">Freshwater bacteriophages carry strange 8- to 16-nucleotide inserts smack inside essential structural proteins alongside viral tRNAs sporting an unusual second loop. Independent read-level, structural, transcriptomic, and selection checks confirm real genes under deep purifying constraint—yet founder sharing and missing RNA leave the giant-codon mechanism unproven.</p>
+
+        <div class="pill-row">
+            <a class="link-pill link-pill-primary" href="https://conjectures.claude.com/genome-gazing/29" target="_blank" rel="noopener">Source: Conjecture #29 (Problem #95) ↗</a>
+            <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Scorecard &amp; EvoMeter</a>
+            <span class="link-pill">Verdict: Partially Corroborated (77/100)</span>
+        </div>
+
+        <div class="evometer-strip">
+            <div class="evometer-head">
+                <div>
+                    <strong style="font-size:0.95rem;">EvoMeter Score — Partially Corroborated (Suggestive · ● Fresh)</strong>
+                    <div style="font-size:0.83rem;color:var(--text-muted);">Formula: <code>8H + 5·min(I, H+1) + 4N + 2T + D</code> · Independent cap at <code>min(I, H+1) = 4</code></div>
+                </div>
+                <div class="evometer-score">77 / 100</div>
+            </div>
+            <div class="evometer-axes">
+                <div class="evo-axis"><strong>H = 3/5</strong><br>Plausible DNA, unproven translation</div>
+                <div class="evo-axis"><strong>I = 5/5</strong><br>100% raw reads &amp; FEL purification</div>
+                <div class="evo-axis"><strong>N = 5/5</strong><br>Novel multi-nt tRNA loop-2 hypothesis</div>
+                <div class="evo-axis"><strong>T = 4/5</strong><br>900-bp cell-free + LC-MS/MS testable</div>
+                <div class="evo-axis"><strong>D = 5/5</strong><br>5 independent genomic/RNA/evo lines</div>
+            </div>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Bottom Line in Plain English</div>
+            <p style="margin-bottom:0;">These 8- to 16-nucleotide viral inserts are neither sequencing errors nor decaying pseudogenes. Every spanning read across 461.7 million raw read pairs carries the exact genomic insert, downstream capsid domains remain under intense purifying selection with zero pseudogenes, and splicing motifs are absent. Still, two key pillars wobble: duplicate submissions inflate apparent diversity, tRNA Loop-2 complementarity statistics vanish once shared founder lineages are controlled, and zero authentic freshwater transcriptomes express these phages.</p>
+        </div>
+
+        <h2>1. The Conjecture and Two Hidden Metadata Traps</h2>
+        <p>Standard genetic translation marches three nucleotides at a time. Rare engineered and suppressor tRNAs can nudge the ribosome by four bases, but <a href="https://conjectures.claude.com/genome-gazing/29" target="_blank" rel="noopener">Conjecture #29</a> makes a far bolder leap: freshwater tailed phages may carry dedicated viral tRNAs with an extra stem-loop that swallows 5, 8, 9, 15, or even 16 nucleotides in a single decoding step, replacing one conserved amino acid inside major capsid and decoration proteins.</p>
+
+        <p>Before testing ribosomes, we checked the public databases themselves. Two hidden metadata traps jump straight out of the archive records and cut the apparent evidence down to size.</p>
+
+        <ul>
+            <li><strong>A duplicate BioProject mirror:</strong> Three Florida spring metagenomes submitted under two separate project accessions share exact read counts (<code>42,481,767</code>, <code>47,428,038</code>, and <code>33,590,807</code> pairs), exact base counts, and <code>329/337</code> nucleotide-identical recovered contigs, inflating raw hit tallies if counted twice.</li>
+            <li><strong>Misfiled DNA viromes labeled as RNA:</strong> Both the Harbin riverbank-filtration survey and the Jiangxi freshwater virome carry <code>RNA-Seq</code> library strategy tags in NCBI SRA even though their project descriptions explicitly document purified viral DNA extraction.</li>
+        </ul>
+
+        <p>Deduplicating mirrored runs and clustering identical sequence-socket alleles across 53 unique Logan assemblies via <code>SQUINT v0.2.4</code> shrinks the viral insert catalog dramatically. Instead of dozens of independent experiments, nature offers 44 unique 5-nt stop alleles, 12 unique 9-nt stop alleles, 3 unique 8-nt arginine alleles, 1 single clonal 15-nt allele shared across six Harbin runs, and 1 16-nt non-stop allele.</p>
+
+        <figure class="figure-container">
+            <img src="images/c29_fig1_inserts_and_reads.png" alt="Three-panel summary showing clonal collapse after deduplication, preceding-U avoidance in 5-nt vs 9-nt alleles, and 100% raw paired-end read verification across 461.7 million pairs.">
+            <figcaption class="figure-caption"><strong>Figure 1. Clonal collapse, splicing/slippage controls, and raw read verification.</strong> <strong>(A)</strong> Raw contig counts excluding duplicate BioProject <code>PRJNA540674</code> versus unique sequence-socket alleles (<code>5nt_Stop</code>: 50→44; <code>9nt_Stop</code>: 16→12; <code>8nt_Arg</code>: 12→3; <code>15nt_Stop</code>: 6→1; <code>16nt_other</code>: 1→1). <strong>(B)</strong> Preceding <code>-1 U</code> frequency drops sharply at 5-nt stops (<code>5/44</code>, <code>11.4%</code>, Fisher <code>p = 0.0067</code> vs. <code>886/3,017</code> baseline) compared with 9-nt stops (<code>3/12</code>, <code>25.0%</code>). <strong>(C)</strong> Raw paired-end scanning across 11 runs (<code>461,654,487</code> pairs: Harbin <code>SRR39021947/49/50/51/52/53/56</code>, Matano <code>SRR35384741</code>, groundwater <code>ERR3281027</code>, Jiangxi <code>SRR29948363/66</code>) confirms 100% insert fidelity and <code>6/28</code> vs. <code>0/13</code> mate-pair linkage to the two-looped tRNA.</figcaption>
+        </figure>
+
+        <h2>2. Raw Reads Hold Firm, While Splicing Fails</h2>
+        <p>Could assembly chimeras explain a 15-nt or 9-nt insert? We bypassed assembled contigs entirely and scanned 461.7 million raw paired-end reads in <code>11</code> freshwater, groundwater, and lake runs with an OpenMP C scanner. Every single read spanning the socket carries the intact genomic insert: <code>520/520</code> in Harbin, <code>18/18</code> in Lake Matano, <code>10/10</code> in groundwater, and <code>28/28</code> in Jiangxi capsids.</p>
+
+        <p>Even sharper is a natural sister-phage experiment hiding inside the Jiangxi virome. Both the 9-nt insert-bearing decoration phage and its uninterrupted sister lineage swim in the exact same samples. Across those two runs, <code>6/28</code> (<code>21.4%</code>) insert-bearing read pairs link directly onto the two-looped viral tRNA gene on their mate read, compared with <code>0/13</code> (<code>0.0%</code>) in the insert-free sister.</p>
+
+        <p>Alternative RNA-level explanations also stumble against the sequence geometry itself:</p>
+        <ul>
+            <li><strong>Intron excision fails:</strong> Exhaustive simulated RNA splicing across <code>1–39 nt</code> excisions cannot reconstruct the ancestral conserved residue in <code>10/12</code> unique 9-nt alleles or the Harbin 15-nt allele, and canonical archaeal bulge-helix-bulge splicing motifs score zero across all five representative sockets.</li>
+            <li><strong>Preceding uridine and repeat signals split:</strong> Five-nucleotide inserts strongly avoid an upstream uridine (<code>5/44</code> vs. <code>29.4%</code> baseline, <code>p = 0.0067</code>), consistent with stop-codon competition or +2 frameshifting, whereas 9-nt alleles sit closer to background (<code>3/12</code>, <code>25.0%</code>) and lack exact codon-hop repeats in <code>8/12</code> unique alleles.</li>
+        </ul>
+
+        <h2>3. Two-Looped tRNAs Collapse Under Founder Control</h2>
+        <p>Why did the original report see an almost uncanny match between the viral tRNA's extra loop and the insert's 3′ end, yet still miss <code>5/6</code> predicted pairs? To eliminate black-box structure callers, we wrote a transparent cloverleaf and extra-arm RNA folder in Python and stressed its pairing cutoffs.</p>
+
+        <p>Under strict pairing (at least 6/7 acceptor pairs, 4/5 T-stem pairs, and a 4-bp second-loop stem), we recover <code>15</code> unique tRNA alleles (<code>37</code> raw folds: <code>12</code> single-loop, <code>25</code> multi-loop). All five flagship phages fold cleanly into <code>97–103 nt</code> two-looped structures whose extra loop forms exact 4- or 5-bp Watson–Crick pairs with the insert tail. Relax those stems by just a single base pair, however, and candidate folds explode nearly sevenfold to <code>109</code> unique sequences (<code>243</code> raw, <code>231</code> multi-loop) scattered inside ordinary protein-coding frames—explaining why permissive scans drown in false positives.</p>
+
+        <p>More sobering still is what happens when we permute Loop-2 complementarity properly. Shuffling nucleotides inside each lineage yields an apparently crisp match (<code>p = 0.0043</code>). Yet three of the four stop-reading lineages share nearly the same <code>CCGT[T/A]</code> tail inherited from a single founder motif, so permuting pairings across lineages erases statistical significance completely (<code>p = 0.2521</code>).</p>
+
+        <figure class="figure-container">
+            <img src="images/c29_fig2_trna_and_focaloop.png" alt="Panel A compares strict versus relaxed tRNA candidate folding counts and permutation p-values; Panel B shows Focaloop v0.5.7 effective read counts across 14 Logan unitig runs.">
+            <figcaption class="figure-caption"><strong>Figure 2. Folding sensitivity, founder permutation, and transcriptome expression contrast.</strong> <strong>(A)</strong> Relaxing tRNA base-pairing thresholds by 1 bp inflates multi-loop calls from <code>37</code> raw (<code>15</code> unique) to <code>243</code> raw (<code>109</code> unique), while Loop-2 complementarity drops from <code>p = 0.0043</code> (nucleotide shuffle) to <code>p = 0.2521</code> under lineage permutation. <strong>(B)</strong> <code>Focaloop v0.5.7</code> streamed <code>14</code> Logan unitig archives (<code>11.7 GB</code> vs. <code>109.7 GB</code> raw FASTQ, archived at <code>39,804</code> bytes, <code>zstd -t</code> verified): housekeeping genes appear in authentic freshwater/aquifer metatranscriptomes (<code>499.2</code> and <code>319.5</code> max) with <code>0.00</code> viral reads, whereas unspliced capsid/decor inserts and two-looped tRNAs appear strictly in misfiled DNA viromes (<code>0.00</code> unique spliced decoys).</figcaption>
+        </figure>
+
+        <p>Because public databases misfiled DNA viromes as RNA-seq, we ran <code>Focaloop v0.5.7</code> across 14 Logan unitig archives, contrasting those misfiled viromes against genuine freshwater metatranscriptomes, aquifer metatranscriptomes, and negative eukaryotic controls. Authentic RNA runs express abundant housekeeping markers (up to <code>499.20</code> and <code>319.50</code> effective counts) and zero viral sequences. Meanwhile, the misfiled DNA viromes pack <code>1,130.07</code> unspliced Harbin 15-nt counts and <code>105.29</code> two-looped tRNA counts against <code>0.00</code> spliced decoys, proving that intact viral DNA dominates these samples while active transcription remains unmeasured.</p>
+
+        <h2>4. Downstream Capsids Stay Deeply Purified</h2>
+        <p>Could these inserts simply break the gene and leave behind drifting viral pseudogenes? Evolutionary selection models inside <code>HyPhy 3</code>, <code>BUSHWHACKER</code>, and <code>WALRUS</code> settle that question decisively. Across a 20-taxon, 235-codon capsid alignment spanning the socket, every structural indicator points to ongoing, stringent protein function.</p>
+
+        <p>First, <code>BUSHWHACKER</code> finds zero ribosomal reading-frame shunts, and <code>WALRUS</code> certifies zero pseudogenic branches while intensifying constraint on 22 branches. Second, <code>FEL</code> flags <code>205/235</code> (<code>87.2%</code>) capsid codons under pervasive purifying selection (<code>p ≤ 0.05</code>) with zero diversifying sites, and <code>WALRUS</code> partitions the capsid into three purifying cores: upstream (codons 1–93, mean <code>ω = 0.157</code>), the insert socket itself (94–109, mean <code>ω = 0.0098</code>), and the downstream domain (110–235, mean <code>ω = 0.126</code>).</p>
+
+        <figure class="figure-container">
+            <img src="images/c29_fig3_evolutionary_purifying.png" alt="Site-level HyPhy 3 FEL dN/dS profile across the 235-codon capsid alignment with WALRUS spatial domains, 13 S-PRIME sites, and RELAX comparison bars.">
+            <figcaption class="figure-caption"><strong>Figure 3. Downstream capsid conservation and biophysical selection tests.</strong> <strong>(A)</strong> Site-level <code>HyPhy 3 FEL</code> <code>ω = β/α</code> across the 235-codon capsid alignment shows deep purifying constraint across upstream (<code>mean ω = 0.157</code>), socket (<code>94–109</code>, <code>mean ω = 0.0098</code>), and downstream (<code>mean ω = 0.126</code>) cores; red diamonds mark <code>13</code> <code>S-PRIME</code> biophysical constraint sites (<code>q ≤ 0.10</code>). <strong>(B)</strong> Split-domain <code>FEL</code> proportions (<code>83.7%</code> upstream vs. <code>79.9%</code> downstream; <code>54.6%</code> in decoration proteins) and <code>RELAX</code> tests between insert-bearing and insert-free lineages reveal zero downstream relaxation (<code>K = 1.069, p = 0.585</code> full downstream; <code>K = 1.073, p = 0.708</code> full capsid).</figcaption>
+        </figure>
+
+        <p>Split alignments reinforce the pattern: downstream of the insert, <code>79.9%</code> of sites remain purified (median <code>ω = 0.017</code>, zero episodic diversifying <code>MEME</code> hits), matching upstream conservation (<code>83.7%</code>, median <code>ω = 0.025</code>). Comparing insert-bearing clades against insert-free sister phages in <code>RELAX</code> reveals no relaxation in full capsids (<code>K = 1.073, p = 0.708</code>), downstream domains (<code>K = 1.069, p = 0.585</code>), or decoration proteins (<code>K = 25.00, p = 0.201</code>), while <code>S-PRIME</code> pinpoints 13 flanking biophysical constraint sites (5 upstream, 8 downstream) bracing an invariant socket.</p>
+
+        <div class="callout-amber">
+            <div class="callout-title">Pre-Lab Triage &amp; Cost Savings (~87% Saved)</div>
+            <p style="margin-bottom:0.55rem;"><strong>Naive wet-lab path ($180,000–$290,000):</strong> Attempt blind host culturing of uncultivated freshwater prokaryotes, isolate environmental virions, run untargeted shotgun proteomics across spring water, and build combinatorial mutagenesis libraries across 5- to 16-nt variants.</p>
+            <p style="margin-bottom:0;"><strong>Focused two-gate path ($22,000–$38,000):</strong> <em>Gate 1 ($8k–$14k)</em> synthesizes two 900-bp reporters (Harbin 15-nt <code>TAGCCCCCATCGGTC</code> and groundwater 9-nt <code>TAACCCGTT</code>) paired with or without their cognate <code>101–102 bp</code> viral tRNAs in cell-free translation, using targeted LC-MS/MS across the <code>Thr–[X]–Ala</code> junction plus RT-PCR across mRNA to distinguish direct decoding from cryptic splicing. <em>Gate 2 ($14k–$24k)</em> mutates Loop-2 pairing bases and the insert 3′ tail only if intact full-length protein appears at Gate 1.</p>
+        </div>
+
+        <h2>5. What Remains Open</h2>
+        <ul>
+            <li><strong>Direct protein &amp; ribosome proof:</strong> Neither intact peptide sequencing across the <code>Thr–[X]–Ala</code> junction nor ribosome profiling exists yet to distinguish single-step two-looped decoding from ribosomal bypassing (hopping) over an untranslated stem-loop.</li>
+            <li><strong>Genuine viral metatranscriptomes:</strong> Because public freshwater RNA runs lacked these phages while the positive runs were misfiled DNA viromes, the field still lacks direct cDNA verification from an infected host cell.</li>
+            <li><strong>5/6 missing pairs &amp; founder breadth:</strong> Most 9-nt and 5-nt clades still lack identified co-occurring two-looped tRNAs on current short contigs, leaving open whether tRNA genes sit elsewhere on broken assemblies or whether non-tRNA translational recoding handles some alleles.</li>
+        </ul>
+
+        <h2>Reference &amp; Sample Ledger</h2>
+        <div class="table-wrap">
+            <table class="ledger-table">
+                <thead>
+                    <tr>
+                        <th>Evidence Axis / Sample</th>
+                        <th>Accessions / Tooling</th>
+                        <th>Key Quantitative Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Duplicate BioProject Trap</strong></td>
+                        <td><code>PRJNA540674</code> (<code>SRR8996931/37/38</code>) vs. <code>PRJNA666620</code> (<code>SRR12852567/69/70</code>)</td>
+                        <td>Exact read/base match across all 3 pairs; <code>81/83</code>, <code>158/163</code>, <code>90/91</code> identical contigs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Raw Paired-End Verification</strong></td>
+                        <td>Harbin <code>SRR39021947..56</code>; Matano <code>SRR35384741</code>; GW <code>ERR3281027</code>; Jiangxi <code>SRR29948363/66</code></td>
+                        <td><code>461,654,487</code> pairs scanned; <code>520/520</code> (15-nt), <code>18/18</code> (8-nt), <code>10/10</code> (9-nt), <code>28/28</code> (JX 9-nt); <code>6/28</code> vs. <code>0/13</code> tRNA mate linkage</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transparent tRNA Folding &amp; Perm.</strong></td>
+                        <td>Custom Python cloverleaf + Loop-2 folder across <code>101–103 nt</code> candidates</td>
+                        <td>Strict: <code>15</code> unique (<code>37</code> raw); Relaxed: <code>109</code> unique (<code>243</code> raw); Loop-2 perm. <code>p = 0.0043</code> (nuc.) → <code>0.2521</code> (lineage)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transcriptome Contrast</strong></td>
+                        <td><code>Focaloop v0.5.7</code> over 14 Logan unitig runs (<code>c29.focaloop.tar.zst</code>, <code>39,804</code> B, <code>zstd -t</code> OK)</td>
+                        <td><code>9.4×</code> wire reduction (<code>11.7 GB</code> vs. <code>109.7 GB</code>); <code>0.00</code> viral counts in real freshwater/aquifer MetaT; <code>1,130.07</code> vs. <code>0.00</code> spliced decoy in misfiled DNA virome</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Selection &amp; Pseudogene Scan</strong></td>
+                        <td><code>BUSHWHACKER</code> + <code>HyPhy 3</code> (<code>WALRUS</code>, <code>FEL</code>, <code>MEME</code>, <code>S-PRIME</code>, <code>RELAX</code>)</td>
+                        <td><code>0</code> shunts; <code>0</code> pseudogenes; <code>205/235</code> capsid <code>FEL</code> purifying; downstream <code>79.9%</code> purifying (<code>RELAX K = 1.069, p = 0.585</code>); <code>13</code> <code>S-PRIME</code> sites</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="blog-footer">
+            <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap: 1rem;">
+                <div>
+                    <strong>Sergei L. Kosakovsky Pond</strong> · Temple University<br>
+                    Pure In-House Evolutionary Verification Stack: <code>SQUINT v0.2.4</code>, <code>Focaloop v0.5.7</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3</code>.
+                </div>
+                <div>
+                    <a class="back-link" href="2026-12-18-claude-conjectures-scorecard.html">← Conjectures Scorecard</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+
+</html>
