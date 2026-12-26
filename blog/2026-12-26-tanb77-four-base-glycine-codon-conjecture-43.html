@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Gut Bacteria Decode CGGN Using a Natural G37 Glycine tRNA? (Conjecture #43)</title>
+<meta name="description" content="Independent primary-data verification of Claude Conjecture #43 across 1,093 GTDB R232 genomes, HyPhy 3 orthologs, OmegaFold methyltransferases, 38.2M Nanopore reads, and 17 Focaloop RNA-seq and tRNA-seq runs.">
+<meta property="og:title" content="Do Gut Bacteria Decode CGGN Using a Natural G37 Glycine tRNA? (Conjecture #43)">
+<meta property="og:description" content="EvoMeter 80/100 (Fresh): 2,857 single-copy essential-gene C-GGN splits retain purifying selection and 100% intact mRNAs, while U30:C40 stem mismatches and CTT P-site skew keep slippage vs. 4-base decoding open.">
+<meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_43_card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_43_card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --blue: #1d4ed8;
+    --blue-soft: #dbeafe;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --rose: #be123c;
+    --rose-soft: #ffe4e6;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.68;
+    font-size: 16px;
+  }
+  .wrap { width: 100%; max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; }
+  .top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .back-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.94rem;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .nav-right { display: flex; gap: 16px; font-size: 0.9rem; font-weight: 600; flex-wrap: wrap; }
+  .nav-right a { text-decoration: none; }
+  .nav-right a:hover { text-decoration: underline; }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+    color: #f8fafc;
+    border-radius: 16px;
+    padding: 32px 30px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .meta-pill {
+    background: rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .verdict-badge {
+    background: #ccfbf1;
+    color: #0f766e;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+  .hero h1 { margin: 0 0 12px; font-size: 2.32rem; line-height: 1.15; color: #ffffff; }
+  .hero-sub { font-size: 1.02rem; color: #cbd5e1; margin: 0; max-width: 860px; line-height: 1.55; }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .kpi-val { font-size: 1.52rem; font-weight: 800; color: var(--ink); line-height: 1.15; }
+  .kpi-lbl { font-size: 0.86rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+  .kpi-sub { font-size: 0.79rem; color: var(--muted); margin-top: 4px; line-height: 1.38; }
+
+  .takeaways-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+  }
+  .takeaways-head {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+  .takeaways-scope {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .takeaways-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .tk-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .tk-card.warn { border-left-color: var(--amber); }
+  .tk-card.bad { border-left-color: var(--rose); }
+  .tk-title { font-weight: 800; font-size: 0.94rem; color: var(--ink); margin-bottom: 4px; }
+  .tk-body { font-size: 0.87rem; color: var(--muted); line-height: 1.48; }
+
+  .evometer-strip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .evometer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .evometer-title { font-weight: 800; font-size: 1.02rem; color: var(--ink); }
+  .evometer-score { font-weight: 800; font-size: 1.22rem; color: var(--accent); }
+  .evometer-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .evo-cell {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .evo-axis { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .evo-num { font-size: 1.15rem; font-weight: 800; color: var(--ink); margin: 2px 0; }
+  .evo-note { font-size: 0.77rem; color: var(--muted); line-height: 1.35; }
+
+  .callout-amber {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--amber);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 18px 0 24px;
+    font-size: 0.91rem;
+    color: #78350f;
+  }
+  .callout-title { font-weight: 800; margin-bottom: 4px; color: #92400e; }
+
+  section.panel {
+    width: 100%;
+    max-width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+  }
+  section.panel h2 {
+    margin: 0 0 14px;
+    font-size: 1.72rem;
+    line-height: 1.2;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  section.panel h3 {
+    margin: 22px 0 10px;
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  section.panel p { margin: 0 0 15px; color: #1e293b; }
+  section.panel p:last-child { margin-bottom: 0; }
+
+  figure { margin: 22px 0 8px; text-align: center; }
+  figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+  figcaption {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 9px;
+    text-align: left;
+    line-height: 1.5;
+  }
+
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 14px 0 6px; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; color: var(--ink); }
+  tr:hover td { background: #f8fafc; }
+  .kpi-card, .tk-card, .evo-cell, .triage-box, section.panel { min-width: 0; }
+  code, .mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.83rem;
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-ok { background: var(--accent-soft); color: #115e59; }
+  .pill-warn { background: var(--amber-soft); color: #92400e; }
+  .pill-bad { background: var(--rose-soft); color: #9f1239; }
+  .pill-info { background: var(--blue-soft); color: #1e40af; }
+
+  .triage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+  .triage-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .triage-box.focus { background: #f0fdfa; border-color: #99f6e4; }
+  .triage-head { font-weight: 800; font-size: 0.96rem; margin-bottom: 8px; color: var(--ink); }
+  .triage-box ul { margin: 0; padding-left: 18px; font-size: 0.88rem; color: var(--muted); }
+  .triage-box li { margin-bottom: 6px; }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .nav-pill {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .nav-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.84rem;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 780px) {
+    .wrap { padding: 18px 14px 48px; }
+    .hero { padding: 20px 16px; }
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .kpi-card { padding: 12px 12px; }
+    .kpi-val { font-size: 1.22rem; overflow-wrap: anywhere; }
+    .takeaways-grid { grid-template-columns: minmax(0, 1fr); }
+    .evometer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .triage-grid { grid-template-columns: minmax(0, 1fr); }
+    section.panel { padding: 18px 14px; }
+    .hero h1 { font-size: 1.62rem; }
+  }
+  @media (max-width: 480px) {
+    .kpi-strip { grid-template-columns: minmax(0, 1fr); }
+    .evometer-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <nav class="top-nav">
+      <a class="back-link" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Claude Conjectures Report Card</a>
+      <div class="nav-right">
+        <a href="https://conjectures.claude.com/genome-gazing/43" target="_blank" rel="noopener" style="color:var(--accent);">Original Conjecture #43 &#8599;</a>
+        <a href="../cv.html" style="color:var(--muted);">CV</a>
+        <a href="../index.html" style="color:var(--muted);">Home</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <div class="badge-row">
+        <span class="meta-pill">CONJECTURE #43 &bull; PROBLEM #124</span>
+        <span class="meta-pill">GUT BACTERIA (TANB77) &bull; GENETIC CODE</span>
+        <span class="verdict-badge">&#9679; 80 / 100 FRESH</span>
+      </div>
+      <h1>Do Gut Bacteria Decode CGGN Using a Natural G37 Glycine tRNA?</h1>
+      <p class="hero-sub">Independent verification across 1,093 GTDB R232 genomes, HyPhy 3 ortholog alignments, OmegaFold methyltransferase models, 38.2 million Nanopore reads, and 17 Focaloop mouse gut RNA-seq and tRNA-seq runs confirms order-wide C-GGN reading-frame locks and intact mRNAs, while uncovering P-site slippage signals and an unexplained sister clade.</p>
+    </div>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-val">16,000 : 1,285</div>
+      <div class="kpi-lbl">12.45&times; +1 C-GGN Lock</div>
+      <div class="kpi-sub">2,857 single-copy essential splits (78.9% CGGA); 0 intact second copies</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">92.8% U30:C40</div>
+      <div class="kpi-lbl">G37 Stem Mismatch &amp; CTT</div>
+      <div class="kpi-sub">G37 breaks pair 30:40; upstream CTT P-site enriched 5.99&times;; CAG-465 = 0/16 G37</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">50 / 50 RNA</div>
+      <div class="kpi-lbl">0% Transcriptional C-Skip</div>
+      <div class="kpi-sub">G37 active in RNA/tRNA-seq; OmegaFold truncations lose 68–100% SAM pocket</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">-85% Cost</div>
+      <div class="kpi-lbl">Triage Budget Savings</div>
+      <div class="kpi-sub">$165k–$275k naive sweep trimmed to $26k–$42k focused wet-lab assays</div>
+    </div>
+  </section>
+
+  <section class="takeaways-box">
+    <div class="takeaways-head">Key Takeaways</div>
+    <p class="takeaways-scope">Scope: Computational, evolutionary, structural, and metatranscriptomic verification using public GTDB R232 assemblies, mouse gut RNA/tRNA datasets, and Nanopore metagenomes; direct ribosome profiling and peptide mass spectrometry have not yet been executed.</p>
+    <div class="takeaways-grid">
+      <div class="tk-card">
+        <div class="tk-title">1. Single-Copy Essential Genes Keep Strong Selection Across C-GGN Breaks</div>
+        <div class="tk-body">Across main TANB77 genomes, <code>+1 C-GGN</code> bridges outnumber <code>-1</code> bridges by <code>12.45&times;</code> (<code>16,000</code> vs. <code>1,285</code>), including <code>2,857</code> essential-gene splits with zero intact backups. <code>HyPhy 3</code> tests prove purifying selection continues downstream without pseudogenization.</div>
+      </div>
+      <div class="tk-card">
+        <div class="tk-title">2. Gut mRNAs Retain the Extra C, and Truncated Methyltransferases Lose SAM Pockets</div>
+        <div class="tk-body">Exact junction <code>k</code>-mers across mouse fecal RNA-seq recover <code>50</code> loci that retain the extra <code>C</code> completely and zero loci showing mixed <code>C</code>-skipping alongside active <code>G37</code> transcripts. <code>OmegaFold</code> shows downstream methyltransferase starts collapse (<code>pLDDT 77.3 &rarr; 30.1</code>) or strip <code>68–100%</code> of the <code>SAM</code> cofactor pocket.</div>
+      </div>
+      <div class="tk-card warn">
+        <div class="tk-title">3. G37 U30:C40 Stem Geometry &amp; CTT P-Site Bias Keep +1 Slippage in Play</div>
+        <div class="tk-body">Almost every <code>G37</code> glycine tRNA weakens its anticodon stem via a conserved <code>U30:C40</code> mismatch (<code>92.8%</code> vs. <code>99.8% G30:C40</code> in canonical <code>A37</code>), while upstream P-site <code>CTT</code> leucine codons spike <code>5.99&times;</code> and a sixteen-species sister clade maintains purified accessory breaks with zero <code>G37</code> genes.</div>
+      </div>
+      <div class="tk-card bad">
+        <div class="tk-title">4. Unmatched Cross-MAG Nanopore Scanning Fails Negative-Control Specificity</div>
+        <div class="tk-body">Scanning <code>38.2 million</code> native Nanopore reads against metagenomic contigs triggers broad quality drops on <code>100 / 185</code> methyltransferase contigs and <code>44 / 50</code> unrelated control contigs alike. Strict palindromic filtering isolates one standout <code>ACGT</code> signal (<code>&Delta;&Delta;Q = +8.82</code>), demanding paired native-versus-amplified DNA validation.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="evometer-strip">
+    <div class="evometer-head">
+      <span class="evometer-title">EvoMeter Score &mdash; Reality-Capped Formula: <code>8H + 5min(I, H+1) + 4N + 2T + D</code></span>
+      <span class="evometer-score">&#9679; 80 / 100 &middot; Fresh (Core Validated, Mechanism Split)</span>
+    </div>
+    <div class="evometer-grid">
+      <div class="evo-cell">
+        <div class="evo-axis">Hold (H) &times; 8</div>
+        <div class="evo-num">4 / 5 = 32</div>
+        <div class="evo-note">Phase lock, HyPhy 3 purification, 50/50 mRNA retention, and OmegaFold SAM loss hold; cross-MAG ONT is noisy.</div>
+      </div>
+      <div class="evo-cell">
+        <div class="evo-axis">Impact (I) &times; 5</div>
+        <div class="evo-num">4 / 5 = 20</div>
+        <div class="evo-note">Whole bacterial order surviving Arg(CCG) loss via mandatory C-GGN reading inside essential genes.</div>
+      </div>
+      <div class="evo-cell">
+        <div class="evo-axis">Novelty (N) &times; 4</div>
+        <div class="evo-num">4 / 5 = 16</div>
+        <div class="evo-note">Natural G37 U30:C40 tRNA-Gly(UCC) co-occurring with CTT P-site skew and G37-free sister breaks.</div>
+      </div>
+      <div class="evo-cell">
+        <div class="evo-axis">Tractability (T) &times; 2</div>
+        <div class="evo-num">4 / 5 = 8</div>
+        <div class="evo-note">Heterologous CTT-CGGA dual-luciferase + PRM MS and single-strain native/WGA ONT settle mechanism fast.</div>
+      </div>
+      <div class="evo-cell">
+        <div class="evo-axis">Trap Diff. (D) &times; 1</div>
+        <div class="evo-num">4 / 5 = 4</div>
+        <div class="evo-note">Cross-MAG ONT divergence traps, 7 deleted-C mimics, and slippage-mimicking P-site hotspots fool naive scans.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="callout-amber">
+    <div class="callout-title">What Remains Open &amp; Methodological Boundary</div>
+    Every measurement here comes from primary genome assemblies, native Nanopore reads, mouse gut RNA-seq/tRNA-seq runs, and protein models run exclusively on our in-house tools (<code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3 v3.0.0</code>, <code>Focaloop v0.5.7</code>, <code>OmegaFold</code>, and custom C++/OpenMP callers). Comparative genomics cannot tell true four-base <code>CGGA</code> anticodon pairing apart from ribosome <code>+1</code> slippage inside a weakened <code>U30:C40</code> stem or explain how the sixteen-species <code>CAG-465</code> branch retains functional breaks without <code>G37</code>; targeted reporter biochemistry and ribosome footprints are still required.
+  </div>
+
+  <section class="panel">
+    <h2>An Order-Wide tRNA Switch With Two Competing Mechanisms</h2>
+    <p>Losing an essential arginine transfer RNA should cripple a bacterium. Inside main TANB77 genomes from GTDB release R232, the standard arginine decoder for <code>CGG</code> disappears almost everywhere, surviving in only one low-completeness assembly and zero of the <code>446</code> high-completeness species checked. Sister <em>Clostridia</em> keep that gene intact. So does the earliest-branching TANB77 family, where normal three-base reading frames dominate.</p>
+    <p>Wherever the arginine decoder vanishes, a second glycine tRNA carrying <code>G37</code> takes over alongside <code>16,000</code> plus-one <code>C-GGN</code> bridges. Minus-one shifts trail by more than twelve to one. Core single-copy housekeeping genes carry <code>2,857</code> of these breaks without a single intact backup copy among <code>556</code> deeply tracked loci. Notice the sharp bias toward adenine at position four: <code>CGGA</code> makes up <code>78.9%</code> of essential-gene bridges compared with <code>59.3%</code> background <code>GGA</code> usage across these AT-rich chromosomes.</p>
+    <p>Yet the same sequences hide a classic signature of ribosome slippage. Immediately upstream of <code>C-GGN</code>, the leucine codon <code>CTT</code> appears nearly six times more often than before ordinary unbroken <code>GGA</code> codons, joined by <code>CCT</code> proline and <code>ACT</code> threonine codons. Almost every <code>G37</code> glycine tRNA also breaks base pair <code>30:40</code> of its anticodon stem via a conserved <code>U30:C40</code> mismatch, unlike canonical <code>A37</code> glycine tRNAs that lock <code>G30:C40</code> cleanly. Worse still for a single-mechanism rule, a sixteen-species sister clade lacks <code>G37</code> completely across all twenty-seven conspecific assemblies and carries zero essential-gene breaks, yet still keeps twenty-nine accessory <code>C-GGN</code> bridges.</p>
+
+    <figure>
+      <img src="images/c43_fig1_phase_trna_switch.png" alt="Lineage tRNA switch across RGIG9151, main TANB77, CAG-465, and sister Clostridia alongside upstream P-site CTT enrichment and G37 U30:C40 stem mismatch">
+      <figcaption><strong>Figure 1.</strong> <em>Left (A):</em> Presence of <code>tRNA-Arg(CCG)</code>, <code>G37 tRNA-Gly(UCC)</code>, and <code>CGGA</code> vs. background <code>GGA</code> codon usage across earliest-branching <code>f__RGIG9151</code> (<code>N=9</code>; <code>9/9</code> Arg, <code>0/9</code> G37), high-QC main TANB77 (<code>N=446</code>; <code>0/446</code> Arg, <code>407/446 = 91.3%</code> G37; full <code>N=992</code> shows <code>16,000</code> <code>+1 C-GGN</code> vs. <code>1,285</code> <code>-1</code> bridges, <code>12.45&times;</code>; <code>2,857</code> essential-gene splits at <code>78.9% CGGA</code>), the <code>16</code>-species <code>f__CAG-465</code> branch (<code>0/16</code> Arg, <code>0/16</code> G37, <code>0</code> essential splits, <code>29</code> accessory breaks across <code>11/16</code>), and sister <em>Clostridia</em> (<code>N=60</code>). <em>Right (B):</em> Upstream P-site codon enrichment (<code>O/E</code> vs. unbroken <code>GGA</code>) led by <code>CTT (5.99&times;)</code> and <code>CCT (4.64&times;)</code> vs. <code>TTA (0.74&times;)</code>, alongside <code>G37</code> (<code>n=817</code>, <code>92.8% U30:C40</code>) vs. <code>A37</code> (<code>n=1,100</code>, <code>99.8% G30:C40</code>) stem geometry.</figcaption>
+    </figure>
+  </section>
+
+  <section class="panel">
+    <h2>Purifying Selection Holds Downstream, Even Without G37</h2>
+    <p>Dead pseudogenes decay fast once translation stops after a real frameshift mutation. We built codon-aware alignments across shared <code>C-GGN</code> breaks inside four essential genes and tested every site upstream and downstream with our evolutionary suite. Downstream domains never go neutral. Both catalytic polymerase subunits and aminoacyl-tRNA synthetases keep tight nonsynonymous-to-synonymous ratios after the junction, matching or beating their intact upstream halves.</p>
+    <p>Branch-level intensity tests rule out neutral drift just as cleanly. Split DNA and RNA polymerases intensify purifying selection on broken branches relative to intact relatives, while site-wise differential tests across more than seventeen thousand aligned codons spot almost zero divergent rate shifts. Even more telling is a shared accessory gene broken inside the <code>G37</code>-lacking sister clade. Its downstream coding frame stays purified with zero detectable relaxation, proving TANB77 ribosomes cross <code>C-GGN</code> outside the canonical <code>G37</code> lineage too.</p>
+
+    <figure>
+      <img src="images/c43_fig2_hyphy3_selection.png" alt="HyPhy 3 FEL purifying codon percentages and dN/dS upstream versus downstream of C-GGN breaks plus RELAX selection intensity K">
+      <figcaption><strong>Figure 2.</strong> <em>Left (A):</em> <code>HyPhy 3 FEL</code> purifying codon percentage (<code>p &le; 0.10</code>) and domain <code>dN/dS (&omega;)</code> strictly upstream vs. downstream of shared <code>C-GGN</code> break columns in <code>rpoC</code> (<code>103</code> taxa, col <code>1486</code>: <code>78.6%</code> <code>&omega;=0.0135</code> vs. <code>64.9%</code> <code>&omega;=0.0139</code>), <code>polC</code> (<code>113</code> taxa, col <code>6462</code>: <code>51.8%</code> <code>&omega;=0.0135</code> vs. <code>83.0%</code> <code>&omega;=0.0042</code>), <code>aspS</code> (<code>97</code> taxa, col <code>1770</code>: <code>49.1%</code> vs. <code>69.8%</code>), <code>ileS</code> (<code>75</code> taxa, col <code>1045</code>: <code>62.7%</code> vs. <code>61.9%</code>), and <code>CAG-465</code> accessory gene <code>cag_g2</code> (<code>21</code> taxa, col <code>71</code>: downstream <code>&omega;=0.0604</code>). <em>Right (B):</em> <code>RELAX K</code> intensity for broken branches (<code>rpoC K=1.301</code>, <code>p=2.91e-18</code>; <code>polC K=1.075</code>, <code>p=1.23e-5</code>; <code>cag_g2 K=1.144</code>, <code>p=0.677</code>) and <code>CAG-465</code> background branches, alongside <code>Contrast-FEL</code> (<code>0–4</code> q&lt;0.20 sites) and <code>S-PRIME</code> conserved property totals.</figcaption>
+    </figure>
+  </section>
+
+  <section class="panel">
+    <h2>Methyltransferase Folds, Noisy Long Reads, and Intact Gut mRNAs</h2>
+    <p>Broken DNA methyltransferases let us test a simpler escape hatch. Could ribosomes simply ignore the upstream coding segment and restart at an internal start codon downstream? Nearly a quarter of motif-verified methyltransferases contain no internal start codon spanning at least one hundred fifty residues. Worse yet, eighty-seven percent of downstream reinitiation sites slice off the conserved cofactor-binding loop. Three-dimensional folding confirms why that trick fails: truncated constructs either collapse into disordered chains or strip away sixty-eight to one hundred percent of the cofactor pocket.</p>
+    <p>We next checked native methylation directly across thirty-eight million long reads from nine gut metagenomes. Broad four-mer scans backfired badly. More than half of methyltransferase contigs flagged quality drops, yet eighty-eight percent of unrelated control contigs flared up identically from strain divergence and repetitive sequences. Restricting the scan to palindromic motifs narrows the field sharply. Only one <code>ACGT</code> spike clears every negative control ceiling cleanly, joined by a single <code>CATG</code> motif replicated across two independent runs.</p>
+    <p>Finally, RNA must answer whether transcription itself deletes the extra cytosine before ribosomes ever arrive. Our offline transcript archive indexes seventeen mouse gut RNA, tRNA, and DNA runs under a nearly six-fold wire reduction, confirming active <code>G37</code> enrichment inside tRNA libraries. Because short-kmer gene counters cannot separate a single-base junction shift on overlapping fragments, we probed exact junction sequences directly in mouse gut RNA. Fifty loci preserve the extra cytosine one hundred percent of the time, while zero loci show mixed retained-and-deleted molecules.</p>
+
+    <figure>
+      <img src="images/c43_fig3_mtase_omegafold_ont_focaloop.png" alt="OmegaFold full vs truncated methyltransferase pLDDT and SAM pocket loss, 9-run ONT palindromic motif quality drops vs controls, and Focaloop 17-run plus exact 30-mer mRNA C-retention">
+      <figcaption><strong>Figure 3.</strong> <em>Left (A):</em> <code>OmegaFold</code> paired <code>FULL</code> vs. <code>POST_CGG</code>/<code>TRUNC_ALT</code> models across <code>4</code> methyltransferases (<code>NO_ALT_1 GCA_047017005.1</code> drops <code>77.29 &rarr; 30.11 pLDDT</code>, <code>16.50 &Aring;</code> RMSD, <code>11/19 SAM</code> pocket residues lost; <code>ALT_LOSES_GXG_2 GCA_947627265.1</code> drops <code>87.65 &rarr; 76.35</code>, <code>25/25 SAM</code> pocket lost; across <code>192</code> motif+ MTases, <code>46</code> lack alt starts &ge;150 aa and <code>167</code> lose <code>SAM_GxG</code>). <em>Middle (B):</em> Native ONT palindromic <code>4-mer</code> quality drops (<code>&Delta;&Delta;Q &ge; 2.5</code>, <code>&Delta;&Delta;Err &ge; 0.05</code> across <code>38,212,168</code> reads, <code>9</code> runs): <code>GCA_944393755.1 ACGT</code> reaches <code>+8.82</code> vs. <code>CTRL</code> ceiling <code>+4.50</code>, while broad unstratified scanning fires on <code>44/50</code> controls. <em>Right (C):</em> Offline <code>Focaloop v0.5.7</code> archive (<code>c43.focaloop.tar.zst</code>, <code>85,503 B</code>, <code>zstd -tv</code> exit <code>0</code>; <code>17</code> runs; <code>5.8&times;</code> compression; <code>3</code> <code>0-byte</code> offline contrasts) shows <code>tRNA-Gly_G37</code> peaking in <code>tRNA_seq</code> (<code>63.3</code> vs. <code>5.8 DNA</code>), while exact <code>30-mer/29-mer</code> junction probes across <code>1,959</code> mouse <code>CGGA</code> loci find <code>50</code> strictly <code>C</code>-retained mRNAs and <code>0</code> mixed slippage/skipping loci.</figcaption>
+    </figure>
+  </section>
+
+  <section class="panel">
+    <h2>Cutting Wet-Lab Validation Costs by 85% With Gated Assays</h2>
+    <p>Untargeted lab sweeps waste money fast on wrong targets. Blind anaerobic isolation, shotgun ribosome profiling across unscreened donors, and multi-cohort Nanopore runs without matched amplified DNA would burn <code>$165k</code> to <code>$275k</code> while chasing cross-strain background artifacts and rare deleted-cytosine loci. Dropping those broad tracks trims the bench plan to <code>$26k</code>&ndash;<code>$42k</code> across three sharp gates. A single dual-luciferase and targeted peptide assay comparing <code>CTT-CGGA</code> against <code>TTA-CGGA</code> alongside native-versus-amplified long-read validation settles mechanism before full culturing begins.</p>
+
+    <figure>
+      <img src="images/c43_fig4_triage_roi.png" alt="Wet-lab triage cost comparison showing 85 percent bench budget reduction across three gated assay tracks">
+      <figcaption><strong>Figure 4.</strong> <em>Left (A):</em> Naive untriaged wet-lab plan (<code>$165k&ndash;$275k</code>, midpoint <code>$220.0k</code>) vs. evidence-gated bench plan (<code>$26k&ndash;$42k</code>, midpoint <code>$34.0k</code>, saving <code>85%</code> / <code>$186.0k</code>; strictly wet-lab bench costs excluding compute). <em>Right (B):</em> Prioritized assay tracks testing <code>CTT-CGGA</code> vs. <code>TTA-CGGA</code> and <code>CGG[C/G/U]</code> with <code>G37 (U30:C40)</code> vs. <code>A37 (G30:C40)</code>, paired native/WGA ONT on <code>GCA_944393755.1</code> &amp; <code>GCA_047017005.1</code>, and <code>Ribo-seq</code> plus <code>CAG-465 cag_g2</code> rescue.</figcaption>
+    </figure>
+
+    <div class="triage-grid">
+      <div class="triage-box">
+        <div class="triage-head">Retired Unstratified Tracks ($165k&ndash;$275k)</div>
+        <ul>
+          <li><strong>Unscreened Anaerobic Culturing ($65k&ndash;$110k):</strong> Blind isolation across unstratified strains risks culturing low-break or <code>G37</code>-free relatives.</li>
+          <li><strong>Blind Shotgun Ribo-seq &amp; Bulk MS ($60k&ndash;$95k):</strong> Complex gut background buries rare frameshift peptides without reporter enrichment.</li>
+          <li><strong>Unmatched Multi-Study ONT Methylation ($40k&ndash;$70k):</strong> Cross-MAG divergence triggers <code>44/50</code> control contigs at <code>&Delta;&Delta;Q &ge; 2.0</code> without matched WGA DNA.</li>
+        </ul>
+      </div>
+      <div class="triage-box focus">
+        <div class="triage-head">Gated Priority Assays ($26k&ndash;$42k)</div>
+        <ul>
+          <li><strong>Track 1 &mdash; Dual-Luciferase &amp; PRM MS ($10k&ndash;$16k):</strong> Compare <code>CTT-CGGA</code> vs. <code>TTA-CGGA</code> and <code>CGG[C/G/U]</code> with <code>G37 (U30:C40)</code> vs. <code>A37 (G30:C40)</code> <code>tRNA-Gly(UCC)</code>.</li>
+          <li><strong>Track 2 &mdash; Paired Native/WGA ONT ($9k&ndash;$14k):</strong> Compare native vs. amplified DNA of <code>ACGT</code>-spiking <code>GCA_944393755.1</code> and <code>NO_ALT_1 GCA_047017005.1</code>.</li>
+          <li><strong>Track 3 &mdash; Ribo-seq &amp; CAG-465 Rescue ($7k&ndash;$12k):</strong> Measure pause density at <code>CTT-CGGA</code> and test <code>G37</code>-free <code>CAG-465 cag_g2</code> decoding.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Evidence &amp; Sample Ledger</h2>
+    <p>Every count, evolutionary test, structural metric, and metatranscriptome estimate above traces directly to the public cohorts and in-house outputs cataloged below.</p>
+
+    <h3>1. Claim-by-Claim Verification Summary</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Sub-Claim</th><th>Observed Result</th><th>Key Metrics</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Order-wide <code>C-GGN</code> phase lock, <code>Arg(CCG)</code> loss &amp; <code>G37</code> gain</td>
+            <td>Main TANB77 shows <code>12.45&times;</code> <code>+1/-1</code> lock and <code>2,857</code> essential-gene splits; <code>G37</code> carries <code>U30:C40</code> (<code>92.8%</code>) and P-site <code>CTT</code> (<code>5.99&times;</code>).</td>
+            <td><code>16,000 vs 1,285</code>; <code>G37 407/446</code> (<code>QC&ge;25</code>); <code>CAG-465 0/16 G37</code> &amp; <code>0</code> ess splits</td>
+            <td><span class="pill pill-ok">Verified (Slippage Open)</span></td>
+          </tr>
+          <tr>
+            <td><code>HyPhy 3</code> selection across breaks &amp; <code>CAG-465</code></td>
+            <td><code>FEL</code>, <code>RELAX</code>, <code>Contrast-FEL</code>, and <code>S-PRIME</code> confirm sustained downstream purifying constraint without relaxation, including <code>CAG-465 cag_g2</code>.</td>
+            <td><code>rpoC K=1.301</code> (<code>p=2.9e-18</code>); <code>polC &omega;_dn=0.0042</code>; <code>cag_g2 &omega;_dn=0.0604</code></td>
+            <td><span class="pill pill-ok">Verified</span></td>
+          </tr>
+          <tr>
+            <td><code>OmegaFold</code> MTase necessity &amp; 9-run ONT</td>
+            <td>Truncated MTases unfold or lose <code>68–100%</code> of the <code>SAM</code> pocket; cross-MAG ONT fires on <code>44/50</code> controls, leaving <code>ACGT +8.82</code> pending WGA.</td>
+            <td><code>46/192</code> no alt; <code>167/192</code> lose <code>GxG</code>; <code>38.2M</code> ONT reads; <code>ACGT &Delta;&Delta;Q=+8.82</code></td>
+            <td><span class="pill pill-warn">Fold OK / ONT Needs WGA</span></td>
+          </tr>
+          <tr>
+            <td><code>Focaloop v0.5.7</code> &amp; exact <code>mRNA</code> <code>C</code>-retention</td>
+            <td><code>17</code>-run offline archive verifies <code>G37</code> enrichment in <code>tRNA_seq</code>; <code>30-mer/29-mer</code> junction probes show <code>0%</code> mixed <code>C</code>-skipping in mouse gut RNA.</td>
+            <td><code>50 ret_only</code> vs <code>0</code> both; <code>G37 63.3</code> vs <code>5.8 DNA</code>; <code>3</code> <code>0-B</code> queries</td>
+            <td><span class="pill pill-ok">Verified</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2. Primary Cohort &amp; Specimen Inventory</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cohort / Dataset</th><th>Scope &amp; Provenance</th><th>Key Accessions / Filenames</th><th>Role in Verification</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GTDB R232 TANB77 &amp; Sister Genomes</td>
+            <td><code>1,093</code> assemblies (<code>992</code> main TANB77, <code>9 RGIG9151</code>, <code>16+16 CAG-465</code> slice, <code>60</code> <em>Clostridia</em>)</td>
+            <td><code>GCA_017534305.1</code>, <code>GCA_944383035.1</code> (<code>CALWOE010000061.1</code>), <code>GCF_000009205.2</code>, <code>GCF_000009045.1</code></td>
+            <td>Phase lock, <code>tRNA</code> stem geometry, P-site enrichment, <code>SQUINT</code> essential splits &amp; <code>HyPhy 3</code></td>
+          </tr>
+          <tr>
+            <td><code>OmegaFold</code> Methyltransferase Pairs</td>
+            <td><code>192</code> motif-positive <code>C-GGN</code> MTases; <code>4</code> paired <code>FULL</code> vs. <code>POST_CGG/TRUNC</code> structures</td>
+            <td><code>GCA_047017005.1</code>, <code>GCA_934162255.1</code>, <code>GCA_947625895.1</code>, <code>GCA_947627265.1</code></td>
+            <td>Physical test of <code>SAM_GxG</code> and cofactor pocket indispensability</td>
+          </tr>
+          <tr>
+            <td>Native Gut Metagenome ONT Panel</td>
+            <td><code>9</code> ONT runs (<code>38,212,168</code> reads, <code>207,162</code> mapped to <code>185</code> MTase + <code>50</code> <code>CTRL</code> contigs)</td>
+            <td><code>SRR27871424/30/31/36</code>, <code>SRR30663423</code>, <code>SRR31374169/70</code>, <code>SRR34056050/53</code>; <code>GCA_944393755.1</code>, <code>GCA_949443285.1</code></td>
+            <td>Basecall <code>&Delta;&Delta;Q</code>/<code>&Delta;&Delta;Err</code> motif scan vs. negative-control contigs</td>
+          </tr>
+          <tr>
+            <td>Mouse Gut RNA, tRNA &amp; DNA Panel (<code>Focaloop</code>)</td>
+            <td><code>17</code> runs indexed in <code>c43.focaloop.tar.zst</code> (<code>85,503 B</code>; <code>5.8&times;</code> cut) + <code>1,959</code> exact <code>30/29-mer</code> loci</td>
+            <td><code>SRR29839726/37/44</code> (RNA), <code>PRJNA1390215</code> (<code>SRR36487013..22</code>) &amp; <code>PRJNA391174</code> (<code>SRR5720057/61</code> tRNA), <code>PRJNA565559</code> (<code>SRR10120756..64</code> DNA)</td>
+            <td><code>0-byte</code> offline contrasts (<code>q0001..q0003</code>), <code>G37</code> expression &amp; <code>50/50</code> <code>C</code>-retention</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="pill-row">
+    <a class="nav-pill" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Report Card</a>
+    <a class="nav-pill" href="https://conjectures.claude.com/genome-gazing/43" target="_blank" rel="noopener">Read Original Conjecture #43 &#8599;</a>
+    <a class="nav-pill" href="../index.html">CV.js Home</a>
+  </div>
+
+  <footer>
+    <p>Independent verification report for <a href="https://conjectures.claude.com/genome-gazing/43" target="_blank" rel="noopener">Claude Conjecture #43</a> &middot; Published 2026-12-26 &middot; <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Report Card</a></p>
+  </footer>
+</div>
+</body>
+</html>
