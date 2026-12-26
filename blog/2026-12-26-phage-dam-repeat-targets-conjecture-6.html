@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Short 14-Residue Repeats Aim Phage Dam Methyltransferases? — Conjecture #6</title>
+    <meta name="description" content="Independent verification of Claude Conjecture #6 (Problem #109) across 30 ONT and PacBio HiFi metagenomes (611.4 Gb), 35,057 close phage pairs, OmegaFold, HyPhy 3, and Focaloop metatranscriptomics.">
+    <meta property="og:title" content="Do Short 14-Residue Repeats Aim Phage Dam Methyltransferases? — Conjecture #6">
+    <meta property="og:description" content="Native ONT error signatures confirm second-last repeat 6mA specificity (1.69x vs 0.83x PCR river control, p = 0.0005), single-residue target swaps across 35,057 pairs, HyPhy 3 S-PRIME biophysical selection, and GARD cassette recombination.">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_6_card.png">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Do Short 14-Residue Repeats Aim Phage Dam Methyltransferases? — Conjecture #6">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_6_card.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-primary: #1e40af;
+            --accent-secondary: #0f766e;
+            --accent-amber: #b45309;
+            --border-color: #e2e8f0;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Instrument Serif', Georgia, serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+        * { box-sizing: border-box; }
+        img, svg { max-width: 100%; height: auto; }
+        html, body { max-width: 100%; overflow-x: clip; }
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 1.4rem;
+        }
+        .blog-header {
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            padding: 2.2rem 0 2rem;
+            margin-bottom: 2.4rem;
+        }
+        .back-link {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            text-decoration: none;
+            margin-bottom: 1rem;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .badge-fresh { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+        .badge-prob { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+        .badge-stack { background: #ccfbf1; color: #0f766e; border: 1px solid #99f6e4; }
+        h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4.4vw, 2.9rem);
+            font-weight: 400;
+            line-height: 1.13;
+            margin: 0 0 0.85rem;
+            color: var(--text-primary);
+        }
+        .subtitle {
+            font-size: 1.07rem;
+            color: var(--text-secondary);
+            margin: 0 0 1.25rem;
+        }
+        .meta-line {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+        .evometer-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 0.75rem;
+            margin: 1.6rem 0 1.8rem;
+        }
+        .evo-card {
+            min-width: 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--accent-primary);
+            border-radius: 6px;
+            padding: 0.75rem 0.9rem;
+        }
+        .evo-card.teal { border-top-color: var(--accent-secondary); }
+        .evo-card.amber { border-top-color: var(--accent-amber); }
+        .evo-val {
+            font-family: var(--font-mono);
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .evo-lbl {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+            line-height: 1.3;
+        }
+        h2 {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 400;
+            margin: 2.3rem 0 0.75rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        p { margin: 0 0 1.1rem; }
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.87em;
+            background: #f1f5f9;
+            padding: 0.12rem 0.36rem;
+            border-radius: 4px;
+        }
+        .callout-box {
+            background: #eff6ff;
+            border-left: 4px solid var(--accent-primary);
+            padding: 1rem 1.2rem;
+            border-radius: 0 6px 6px 0;
+            margin: 1.5rem 0;
+        }
+        .callout-box h3 {
+            margin: 0 0 0.45rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--accent-primary);
+        }
+        .callout-amber {
+            background: #fffbeb;
+            border-left: 4px solid var(--accent-amber);
+            padding: 1rem 1.2rem;
+            border-radius: 0 6px 6px 0;
+            margin: 1.5rem 0;
+        }
+        .callout-amber h3 {
+            margin: 0 0 0.45rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--accent-amber);
+        }
+        .callout-box ul, .callout-amber ul {
+            margin: 0.4rem 0 0;
+            padding-left: 1.25rem;
+        }
+        .callout-box li, .callout-amber li { margin-bottom: 0.4rem; }
+        .figure-container {
+            margin: 1.8rem 0;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.85rem;
+        }
+        .figure-container img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .figure-container figcaption {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.7rem;
+            line-height: 1.5;
+        }
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1.4rem 0 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.65rem 0.85rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+        th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+        tr:last-child td { border-bottom: none; }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin: 1.6rem 0;
+        }
+        .link-pill {
+            display: inline-block;
+            padding: 0.48rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+        }
+        .link-pill-primary {
+            background: var(--accent-primary);
+            color: #ffffff;
+            border-color: var(--accent-primary);
+        }
+        .link-pill:hover { opacity: 0.9; }
+        .blog-footer {
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            padding: 1.8rem 0 2.4rem;
+            margin-top: 3rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+        .blog-footer a { color: var(--accent-primary); text-decoration: none; font-weight: 600; }
+        .blog-footer a:hover { text-decoration: underline; }
+        @media (max-width: 600px) {
+            .container-narrow { padding: 0 1rem; }
+            .evometer-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+            .evo-card { padding: 0.65rem 0.7rem; }
+            .evo-val { font-size: 0.98rem; }
+            h1 { font-size: 1.85rem; }
+        }
+    </style>
+</head>
+<body>
+<header class="blog-header">
+    <div class="container-narrow">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; All Conjecture Scorecards</a>
+        <div class="badge-row">
+            <span class="badge badge-fresh">&#9679; Fresh &middot; EvoMeter 89 / 100</span>
+            <span class="badge badge-prob">Claude Conjecture #6 &middot; Problem #109</span>
+            <span class="badge badge-stack">Pure In-House Stack</span>
+        </div>
+        <h1>Do Short 14-Residue Repeats Aim Phage Dam Methyltransferases at Four-Base DNA Targets?</h1>
+        <p class="subtitle">Native nanopore reads across 611.4 Gb of metagenomes, 35,057 close-relative phage swaps, OmegaFold structures, HyPhy 3 property selection, and Focaloop metatranscriptomics put the modular repeat code under the microscope.</p>
+        <div class="meta-line">Sergei L. Kosakovsky Pond &middot; 2026-12-26 &middot; Independent Verification Report</div>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <div class="evometer-strip">
+        <div class="evo-card">
+            <div class="evo-val">89 / 100</div>
+            <div class="evo-lbl">EvoMeter Score (&#9679; Fresh; H=4, I=5, N=5, T=4, D=4)</div>
+        </div>
+        <div class="evo-card teal">
+            <div class="evo-val">1.69x vs 0.83x</div>
+            <div class="evo-lbl">Quality-matched N-1 O/E: native sludge (p=0.0005) vs PCR river</div>
+        </div>
+        <div class="evo-card">
+            <div class="evo-val">78.2% Pairs</div>
+            <div class="evo-lbl">Closest-relative residue swaps win at 1.64x vs 1.12x (n=3,737)</div>
+        </div>
+        <div class="evo-card amber">
+            <div class="evo-val">62.5% S-PRIME</div>
+            <div class="evo-lbl">Variable code sites under property selection vs 0–2.5% scaffold</div>
+        </div>
+    </div>
+
+    <div class="callout-box">
+        <h3>Verdict in Plain English</h3>
+        <p><strong>The modular repeat code holds cleanly across native nanopore cohorts, close phage relatives, and protein evolution.</strong> Four variable residues inside the second-last 14-amino-acid repeat predict sense-strand adenine methylation on single unamplified DNA molecules. PCR wipes that signal out, and circular-consensus HiFi base-quality scores bury it.</p>
+    </div>
+
+    <p>Bacterial Dam methyltransferases are stubborn specialists. They recognize one four-base motif and rarely switch. Claude Conjecture #6 proposes that a widespread clade of tailed phage Dam relatives breaks this rule by attaching a C-terminal array of 14-residue cassettes anchored on conserved <code>P-H-L-G</code>, <code>A-G</code>, and <code>G-V-N</code> scaffolds. Four variable amino acids inside each cassette supposedly specify a four-base DNA target, with the second-last repeat calling the active shot. If true, one cassette swap could hand a phage a new epigenetic shield overnight.</p>
+
+    <p>Could nanopore sequencing bias fake that pattern? We tested every plank from scratch without legacy alignment or tree binaries. Our OpenMP C base-quality scanner, seven-mer baseline model, and Table-11 frame caller screened 30 public runs totaling 134.0 million reads and 611.4 Gb across sludge reactors, lakes, PCR-amplified rivers, and PacBio HiFi metagenomes.</p>
+
+    <h2>Can raw nanopore reads separate real methylation from sequencing noise?</h2>
+
+    <p>Nanopore pores hesitate slightly over 6-methyladenine, lifting local low-confidence calls (<code>Phred &lt;= 15</code>). Every native read therefore carries an enzyme sequence alongside a direct epigenetic footprint of what it modified. Skeptics rightly ask whether read quality or local composition creates illusory dips.</p>
+
+    <p>Across five native activated-sludge nanopore runs (47.0 Gb), strict framing recovered 1,237 single reads encoding both an intact <code>DPPY</code> catalytic core and a complete repeat array. About 36.3% carried one repeat, while the rest packed two to eight tandem cassettes. Matching reads tightly inside the 4–16% uncertain-base window left 832 molecules and isolated the peak at the second-last repeat (<code>N-1</code>).</p>
+
+    <p>Here the observed-to-expected low-Phred ratio hit 1.69x (95% CI 1.59–1.80) on predicted targets versus 1.01x on one-nucleotide mismatch controls. Two thousand random label permutations never came close (mean 1.06x, max 1.18x, p = 0.0005). Adjacent repeats <code>N-2</code> (1.46x) and <code>N</code> (1.38x) ran weaker, though 55.2% of quality-matched three-or-more-repeat reads showed joint activity across neighbors. Sense-strand adenine motifs like <code>GGAG</code> climbed to 2.01x, whereas non-adenine reverse complements stayed flat at 0.72x.</p>
+
+    <p>Four independent checks ruled out artifacts. First, eleven external native wastewater and lake nanopore runs (233.2 Gb) replicated <code>N-1</code> enrichment at 1.76x (p = 0.0080) versus 1.03x controls. Second, five PCR-amplified river runs (150.0 Gb) erased the signal completely (0.83x quality-matched, p = 0.333) and exposed clonal amplification through exact 15-bp end duplicates (6/136 reads vs 0/1,532 native). Third, nine PacBio HiFi consensus libraries (181.2 Gb, 17,593 strict reads) collapsed to 1.13x because circular consensus forces 88.0% of reads below 1% uncertain bases, proving raw polymerase kinetics are essential there. Fourth, our seven-mer model explained why <code>CCAG</code> looked muted (1.05x): bacterial <code>Dcm</code> methylation at <code>CCWGG</code> pushes background <code>CCAGG</code> errors to 0.610 versus 0.407 overall.</p>
+
+    <figure class="figure-container">
+        <img src="images/c6_fig1_native_vs_pcr_polarity.png" alt="Repeat-position polarity across native ONT, PCR-amplified river ONT, and PacBio HiFi CCS reads alongside strand-specific 6mA enrichment and Dcm CCAG confound.">
+        <figcaption><strong>Figure 1. Native nanopore reads isolate second-last repeat specificity and reveal a host Dcm confound.</strong> <em>Panel A</em> compares observed-to-expected <code>Phred &lt;= 15</code> calls across repeat positions in quality-matched native sludge runs (<code>SRR38976556/61/79/89/99</code>, <code>n=832</code>), independent WWTP/lake native runs (<code>ERR14822387–423</code>, <code>SRR25230088</code>, <code>SRR32608975/87/9001</code>, <code>n=150</code>), PCR-amplified river runs (<code>PRJNA1454989</code>, <code>PRJNA1126728</code>, <code>n=55</code>), and PacBio HiFi CCS runs (<code>ERR14064712–15</code>, <code>SRR40028249–61</code>, <code>n=17,593</code>). <em>Panel B</em> contrasts sense-strand 6mA motifs against one-nucleotide mismatch controls and non-adenine reverse complements, highlighting elevated <code>CCAGG</code> background from bacterial <code>Dcm</code>.</figcaption>
+    </figure>
+
+    <h2>Does swapping one amino acid rewrite the four-base target?</h2>
+
+    <p>Broad correlations can confuse GC drift with enzyme specificity. A sharper natural experiment compares close phage cousins sharing identical genomic motifs while differing at one code residue. Using exact 5-amino-acid and 11-mer matching across sludge molecules, we built 35,057 close pairs (6,708 tightest swaps at &gt;=70% 5-aa or &gt;=45% 11-mer overlap) and tested shared sites directly.</p>
+
+    <p>Seven of eight residue rules held decisively. Lysine at residue 2 predicted base 4 cytosine at 1.78x versus 1.03x in mismatched cousins (1,060/1,274 pairs), arginine at residue 11 predicted base 2 guanine at 1.64x versus 1.03x (1,138/1,415), and asparagine at residue 8 predicted base 1 guanine at 1.61x versus 1.05x (1,008/1,203). Within the 6,708 closest swaps, predictions beat non-predictor cousins in 78.2% of head-to-head tests (1.64x vs 1.12x across 3,737 pairs).</p>
+
+    <p>Out-of-sample checks confirmed the pattern. Seven rules replicated cleanly across eleven external lake and treatment-plant runs (1.38x to 1.91x), leaving one clear failure: position 3 arginine predicting cytosine fell to 1.17x on just two external molecules (1.36x on 64 molecules in sludge). Direct read inspection also caught Follow-up #2 in action, pairing two molecules sharing 91.1% nucleotide 11-mer identity where a three-cassette deletion slid <code>N-1</code> from <code>GCAC</code> onto <code>CGAG</code>.</p>
+
+    <figure class="figure-container">
+        <img src="images/c6_fig2_single_residue_and_close_relatives.png" alt="Close-relative shared-site controls across 35,057 phage pairs, out-of-sample replication across 11 WWTP/lake runs, and a Follow-up #2 three-cassette deletion example.">
+        <figcaption><strong>Figure 2. Single-residue specificity survives shared-site cousin controls and cassette deletions.</strong> <em>Panel A</em> plots observed-to-expected error rates on shared sites across 35,057 sludge phage pairs (<code>&gt;=45%</code> 5-aa or <code>&gt;=25%</code> 11-mer overlap). <em>Panel B</em> checks out-of-sample replication across 11 WWTP/lake native ONT runs. <em>Panel C</em> illustrates a three-cassette deletion between close cousins (<code>SRR38976556.482082</code> vs <code>SRR38976599.694933</code>, 91.1% 11-mer identity) shifting the active <code>N-1</code> cassette from <code>GCAC</code> to <code>CGAG</code>.</figcaption>
+    </figure>
+
+    <h2>How do 3D folding and selection tests see the repeat array?</h2>
+
+    <p>Why maintain multiple silent cassettes at all? We folded ten enzymes with <code>OmegaFold</code> and modeled aligned three-repeat (32 sequences, 397 codons) and two-repeat (45 sequences, 354 codons) cores via <code>WALRUS</code>, <code>BUSHWHACKER</code>, and <code>HyPhy 3</code>. Classical T4 and <em>E. coli</em> Dam hold rigid recognition loops (95.7–96.1 pLDDT). Phage repeat enzymes instead pair a rock-solid catalytic <code>DPPY</code> core (78.4–87.1 pLDDT) with a flexible apo-state <code>N-1</code> recognition apex (19.7–28.5 pLDDT) extending 22–61 &Aring; from catalysis and braced by a stiffer terminal <code>N</code> hinge (22.3–49.6 pLDDT).</p>
+
+    <p>Evolutionary tests pinpoint those exact four code positions. Under <code>HyPhy 3</code> <code>S-PRIME</code>, biophysical property selection (volume, alpha-helix propensity, and charge) lights up 62.5% (10/16, p &lt;= 0.05) of variable sites (2, 3, 8, 11) in three-repeat arrays and 50.0% (6/12, 33.3% FDR q &lt;= 0.10, focused on <code>N-1</code>) in two-repeat arrays, versus 0–2.5% across conserved <code>P-H-L-G / A-G / G-V-N</code> scaffolds (dN/dS 0.069–0.102). Meanwhile, <code>GARD</code> locates recombination breakpoints inside and flanking the array (&Delta;AICc +373.2 and +925.2), <code>BUSHWHACKER</code> certifies one topological shunt per dataset (posterior prob 0.9996), and <code>RELAX</code> detects zero core relaxation across 50 single- versus multi-repeat sequences (K = 1.001, p = 0.938).</p>
+
+    <figure class="figure-container">
+        <img src="images/c6_fig3_omegafold_and_hyphy3.png" alt="OmegaFold pLDDT structural polarity across 9 structures and HyPhy 3 S-PRIME property selection with GARD recombination breakpoints.">
+        <figcaption><strong>Figure 3. Apo-state loop flexibility, property-level selection at code sites, and array recombination breakpoints.</strong> <em>Panel A</em> tracks <code>OmegaFold</code> pLDDT across T4/<em>E. coli</em> Dam and multi-repeat homologs (<code>WOH94956</code>, <code>GAA0260457</code>, <code>EIU48433</code>, <code>AGC72750</code>, and sludge phage reads). <em>Panel B</em> shows <code>HyPhy 3</code> <code>S-PRIME</code> and <code>FEL</code> selection percentages across structural partitions alongside <code>GARD</code> breakpoints and <code>BUSHWHACKER</code> shunts in 3-repeat (<code>n=32</code>) and 2-repeat (<code>n=45</code>) alignments.</figcaption>
+    </figure>
+
+    <h2>Are multi-repeat phage enzymes expressed in sludge, and what should a wet lab test first?</h2>
+
+    <p>We next checked whether these enzymes act in bulk wastewater. Streaming 66.26 million paired-end reads (48.09 GB, 50% byte cap) through <code>Focaloop v0.5.7</code> across ten sludge DNA, sludge RNA, bioreactor RNA, compost RNA, and river RNA runs produced a verified 61 KB archive (<code>zstd -tv</code> exit 0) tracking 78 genes (39 methyltransferases, 24 <em>cis</em> ORFs, 15 host markers). Three zero-new-byte offline queries showed active <em>Rhodanobacter</em> host expression in sludge (<code>dnaK log2FC = +2.56, p = 6.78e-5</code>), while tracked phage methyltransferases and <em>cis</em> ORFs stayed dormant in DNA (<code>log2FC -2.47</code> to <code>-4.87</code>).</p>
+
+    <div class="callout-amber">
+        <h3>Key Limitations &amp; Confounds</h3>
+        <ul>
+            <li><strong>Host Dcm background mask:</strong> Endogenous bacterial <code>CCWGG</code> methylation inflates background <code>Phred &lt;= 15</code> calls at <code>CCAGG</code> (<code>0.610</code>), hiding genuine <code>CCAG</code> phage methylation in bulk sludge.</li>
+            <li><strong>Rare out-of-sample alleles &amp; HiFi silence:</strong> Position 3 arginine (<code>Arg-&gt;C</code>) had only two out-of-sample multi-repeat molecules outside sludge, and circular consensus HiFi libraries erase nanopore base-error signal (<code>88.0%</code> below 1% uncertain bases).</li>
+            <li><strong>Dormant bulk state:</strong> Bulk wastewater metatranscriptomes show low phage methyltransferase RNA relative to DNA, meaning heterologous expression or phage induction is required for purified enzyme kinetics.</li>
+        </ul>
+    </div>
+
+    <p>Bulk phage dormancy justifies a lean two-gate bench plan instead of a blind $195k–$310k shotgun PacBio, fosmid, and alanine-scan campaign. Gate 1 ($12k–$20k) expresses a matched two-repeat versus four-repeat enzyme pair plus engineered <code>N-1</code> swaps inside methyltransferase-free <em>E. coli</em> for direct PacBio polymerase kinetics, completely avoiding host <code>Dcm</code>. Only if those cassette swaps flip methylation in vitro does Gate 2 ($20k–$32k) solve a DNA-bound co-crystal and assay BREX defense escape in native <em>Rhodanobacter</em>, cutting validation spending by roughly 83% ($32k–$52k).</p>
+
+    <figure class="figure-container">
+        <img src="images/c6_fig4_focaloop_and_triage.png" alt="Focaloop v0.5.7 metatranscriptome RNA vs DNA log2 fold changes and Naive vs 2-Gate Targeted wet-lab triage costs.">
+        <figcaption><strong>Figure 4. Dormant phage methyltransferase DNA in bulk sludge guides an ~83% leaner bench validation plan.</strong> <em>Panel A</em> plots <code>Focaloop v0.5.7</code> sludge RNA-vs-DNA <code>log2FC</code> across active host markers and dormant phage methyltransferases/<em>cis</em> ORFs (<code>ERR1352903/11/20/35/44/62</code>, <code>SRR12480632</code>, <code>SRR35971480</code>, <code>SRR6959051</code>, <code>SRR12197308</code>). <em>Panel B</em> contrasts blind shotgun screening (<code>$195k–$310k</code>) against our gated chimeric-clone plan (<code>$32k–$52k</code>).</figcaption>
+    </figure>
+
+    <h2>Reference &amp; Sample Ledger</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cohort / Analysis Track</th>
+                    <th>Accessions &amp; Resources</th>
+                    <th>Method &amp; Scale</th>
+                    <th>Primary Observation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Sludge native ONT</td>
+                    <td><code>SRR38976556</code>, <code>SRR38976561</code>, <code>SRR38976579</code>, <code>SRR38976589</code>, <code>SRR38976599</code></td>
+                    <td>Custom OpenMP C <code>Phred &lt;= 15</code> &amp; 7-mer caller (7.82M reads, 47.01 Gb, 1,237 strict mols)</td>
+                    <td><code>N-1 = 1.69x</code> (<code>95% CI 1.59–1.80</code>, <code>p = 0.0005</code>); <code>N-1</code> ctrl <code>1.01x</code>; <code>0/1,237</code> end dups; <code>GGAG = 2.01x</code> vs <code>0.72x</code> RC</td>
+                </tr>
+                <tr>
+                    <td>WWTP &amp; lake native ONT (out-of-sample)</td>
+                    <td><code>SRR25230088</code>, <code>SRR32608975/87/9001</code>, <code>ERR14822387/393/396/404/420/421/423</code></td>
+                    <td>Same scanner + quality-matched 4–16% filter (51.75M reads, 233.20 Gb, 295 strict mols)</td>
+                    <td><code>N-1 = 1.76x</code> (<code>p = 0.0080</code>); 7/8 single-residue rules replicate (<code>1.38–1.91x</code>); <code>Arg-&gt;C</code> weak (<code>1.17x</code>, <code>n=2</code>)</td>
+                </tr>
+                <tr>
+                    <td>PCR-amplified river ONT</td>
+                    <td><code>PRJNA1454989</code> (<code>SRR38169707/38/39</code>), <code>PRJNA1126728</code> (<code>SRR29492074/79</code>)</td>
+                    <td>Same scanner &amp; 2,000x label shuffle (51.55M reads, 150.01 Gb, 136 strict mols)</td>
+                    <td>Signal collapses: <code>N-1 = 0.83x</code> (<code>p = 0.333</code>); <code>6/136</code> exact 15-bp end duplicates</td>
+                </tr>
+                <tr>
+                    <td>PacBio HiFi CCS metagenomes</td>
+                    <td><code>ERR14064712–15</code>, <code>SRR40028249/51/53/55/61</code></td>
+                    <td>Same scanner across CCS reads (22.92M reads, 181.17 Gb, 17,593 strict mols)</td>
+                    <td><code>88.0%</code> (<code>15,485/17,593</code>) below 1% uncertain calls; <code>N-1 = 1.13x</code> without raw IPD kinetics</td>
+                </tr>
+                <tr>
+                    <td>Close-relative swaps &amp; Follow-up #2</td>
+                    <td>Sludge strict molecules + <code>GAA0260457</code>, <code>WOH94956</code>, <code>EIU48433</code>, <code>AGC72750</code>, <code>QSM01922</code>, <code>WP_343883347</code> (GTDB R232 <code>GCF_039523575.1</code>)</td>
+                    <td><code>SQUINT v0.2.4</code> + exact 5-aa / 11-mer matching (35,057 pairs; 6,708 closest)</td>
+                    <td>Closest swaps win <code>78.2%</code> (<code>1.64x</code> vs <code>1.12x</code>); 3-cassette deletion shifts <code>N-1</code> <code>GCAC &rarr; CGAG</code></td>
+                </tr>
+                <tr>
+                    <td>3D folding &amp; evolutionary dynamics</td>
+                    <td><code>dam_3rep</code> (32 seqs, 397 codons), <code>dam_2rep</code> (45 seqs, 354 codons), <code>dam_1vsMulti</code> (50 seqs, 408 codons)</td>
+                    <td><code>OmegaFold</code> (10 folds) + <code>WALRUS</code> + <code>BUSHWHACKER</code> + <code>HyPhy 3</code> (<code>FEL</code>, <code>S-PRIME</code>, <code>GARD</code>, <code>RELAX</code>)</td>
+                    <td><code>N-1</code> loop pLDDT <code>19.7–28.5</code> vs <code>N</code> hinge <code>22.3–49.6</code>; <code>S-PRIME 62.5%</code> / <code>50.0%</code> at code sites; <code>GARD &Delta;AICc +373.2 / +925.2</code></td>
+                </tr>
+                <tr>
+                    <td>Metatranscriptomics archive</td>
+                    <td><code>ERR1352903/11/35</code> (DNA), <code>ERR1352920/44/62</code>, <code>SRR12480632</code>, <code>SRR35971480</code>, <code>SRR6959051</code>, <code>SRR12197308</code> (RNA)</td>
+                    <td><code>Focaloop v0.5.7</code> (66.26M PE reads, 48.09 GB, 50% cap, 78 genes; <code>zstd -tv</code> OK) + 3 offline queries</td>
+                    <td>Host <code>dnaK log2FC = +2.56</code> (<code>p = 6.78e-5</code>); phage MTases dormant in DNA (<code>log2FC -2.47 to -4.87</code>)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to All Conjecture Scorecards</a>
+        <a href="https://conjectures.claude.com/genome-gazing/6" target="_blank" rel="noopener" class="link-pill">Original Conjecture #6 &#8599;</a>
+    </div>
+</main>
+
+<footer class="blog-footer">
+    <div class="container-narrow">
+        <p style="margin-bottom:0.4rem;">&copy; 2026 Sergei L. Kosakovsky Pond &middot; Temple University &middot; Pure In-House Evolutionary Genomics Stack</p>
+        <p style="margin-bottom:0;"><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Return to All Conjecture Scorecards</a></p>
+    </div>
+</footer>
+</body>
+</html>
