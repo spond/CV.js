@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do CRISPR-Like Arrays Capture Whole Foreign Genes? Testing Conjecture #7 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do CRISPR-Like Arrays Capture Whole Foreign Genes? (#7)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-26-crispr-arrays-whole-gene-capture-conjecture-7.html">
+    <meta name="twitter:description" content="Across 264,495 PacBio reads, 3,252 GTDB R232 genomes, 25 gut and soil metagenomes, and 31.4M M. smithii RNA reads, kilobase arrays hold up physically while splitting cleanly across two mechanisms.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_7_card.png">
+
+    <meta property="og:title" content="Do CRISPR-Like Arrays Capture Whole Foreign Genes? Testing Conjecture #7">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-26-crispr-arrays-whole-gene-capture-conjecture-7.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_7_card.png">
+    <meta property="og:description" content="Pure in-house comparative review of Claude Conjecture #7 using SQUINT v0.2.4, BUSHWHACKER, HyPhy 3, Focaloop v0.5.7, PacBio HiFi reads, and GTDB R232.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; }
+        .container-narrow { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; overflow-wrap: anywhere; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.25rem 0 1.75rem; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .container-narrow { padding: 0 16px; }
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.05rem; overflow-wrap: break-word; }
+            p, li { overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+
+<body>
+<header class="blog-header">
+    <div class="container-narrow">
+        <div class="header-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <div class="post-meta">December 26, 2026 &middot; Claude Conjecture #7 (Problem #110) &middot; Microbial Genomics &amp; CRISPR Evolution &middot; 5 min read</div>
+    <h1 class="post-title">Do CRISPR-Like Arrays Capture Whole Foreign Genes?</h1>
+    <p class="lead">
+        Classical CRISPR immunity works with short, disposable snippets: the Cas1&ndash;Cas2 integrase complex acts like a 30-to-40-base molecular ruler that stamps viral fragments between identical repeats. <a href="https://conjectures.claude.com/genome-gazing/7" target="_blank" rel="noopener">Claude Conjecture #7</a> proposes that certain bacterial and archaeal arrays toss out that ruler altogether, capturing multi-kilobase DNA segments carrying intact foreign genes. Re-testing raw PacBio reads, 3,252 reference genomes, 25 gut and soil metagenomes, and 31.4 million archaeal RNA reads confirms the physical arrays and active cargo, while splitting the underlying mechanism cleanly in two.
+    </p>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Report Card Hub</a>
+        <a href="https://conjectures.claude.com/genome-gazing/7" target="_blank" rel="noopener" class="link-pill">Original Conjecture #7 &#8599;</a>
+        <a href="2026-12-25-omnitrophales-rsephir-metabolic-linkers-conjecture-65.html" class="link-pill">Related: #65 (Small Bacteria)</a>
+        <a href="2026-12-19-fanzor-enzyme-fusions-conjecture-283.html" class="link-pill">Related: #283 (Transposon Enzymes)</a>
+        <a href="2026-12-13-squint.html" class="link-pill">SQUINT Search</a>
+        <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+        <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+    </div>
+
+    <div class="callout-box">
+        <div class="callout-title">Key Takeaways (Plain Language)</div>
+        <ul style="margin-bottom: 0;">
+            <li><strong>Scope note:</strong> Every result below comes from re-analyzing public decaying-wood PacBio reads, GTDB R232 bacterial and archaeal assemblies, primate gut and soil metagenomes, and cultured <em>Methanocatella smithii</em> RNA libraries using our pure in-house stack; no new wet-lab experiments were performed here.</li>
+            <li><strong>Physical continuity holds without assembly error:</strong> Across 264,495 raw PacBio reads, 25 to 37 exact reads cross every repeat junction of the decaying-wood <em>Patescibacteria</em> array with zero off-diagonal joins, and Segment 1 matches a co-occurring bacterium's 23.6-kb mobile island at all 2,180 nucleotides with zero single-nucleotide polymorphisms.</li>
+            <li><strong>Two distinct biological systems split apart:</strong> Methanogen arrays beside <code>cas1</code> and <code>cas2</code> display classic leader-end growth polarity (20 distal-mutated vs 7 proximal-mutated arrays, <code>p = 0.019</code>) and tight <code>Cas1</code>&ndash;repeat co-divergence (<code>r = 0.81</code>), whereas <em>Phycocordibacterales</em> arrays show zero co-divergence (<code>r = -0.13</code>), identical repeats, and 80% absence of canonical <code>cas2</code>.</li>
+            <li><strong>Whole-gene capture matches random genomic windows:</strong> Tracing 232 unique long inserts across 21 gut metagenomes yields whole genes in 38.8% of inserts overall and 63.3% above one kilobase&mdash;statistically indistinguishable from 1,000 length-matched random windows (38.5% and 64.6%, <code>p = 0.49&ndash;0.69</code>), while 99.9% of gut array contigs lack <code>cas1</code>.</li>
+            <li><strong>Transcribed cargo runs on an internal promoter and cuts lab cost ~83%:</strong> In cultured <em>Methanocatella smithii</em>, an oxidoreductase inside Array 1 transcribes at 151.2&times; raw coverage under purifying selection (<code>dN/dS = 0.016</code>) without repeat read-through while <code>cas1</code> sits quiet, trimming bench validation from $185k&ndash;$290k down to $28k&ndash;$46k.</li>
+        </ul>
+    </div>
+
+    <div class="evometer-strip">
+        <div class="evometer-head">
+            <div>
+                <strong style="font-size:0.95rem;">EvoMeter Score &mdash; &#9680; Mixed / Split: Genuine Arrays &amp; Active Cargo, Divided Mechanism</strong>
+                <div style="font-size:0.83rem;color:var(--text-muted);">Formula: <code>8H + 5&middot;min(I, H+1) + 4N + 2T + D</code> &middot; Independent cap at <code>min(I, H+1) = 4</code></div>
+            </div>
+            <div class="evometer-score">72 / 100</div>
+        </div>
+        <div class="evometer-axes">
+            <div class="evo-axis"><strong>H = 3 / 5</strong><br>HiFi &amp; meth. polarity hold; gut whole-gene null breaks</div>
+            <div class="evo-axis"><strong>I = 4 / 5</strong><br>PacBio, SQUINT, HyPhy 3 &amp; Focaloop converge</div>
+            <div class="evo-axis"><strong>N = 4 / 5</strong><br>Kilobase arrays &amp; purified internal cargo</div>
+            <div class="evo-axis"><strong>T = 4 / 5</strong><br>Clean 2-gate Cas1 capture &amp; promoter tests</div>
+            <div class="evo-axis"><strong>D = 4 / 5</strong><br>3,252 genomes, 25 metagenomes &amp; 31.4M RNA reads</div>
+        </div>
+    </div>
+
+    <h2>1. The Puzzle: Kilobase Repeats and Assembly Traps</h2>
+    <p>
+        Identical 36-base repeats spaced up to 10.9 kilobases apart immediately trigger skepticism among genome assemblers. When short or even long reads hit repeated sequence, an assembly graph can collapse unrelated neighborhoods together into a false mosaic. Worse, tandem surface-protein repeats or nested transposons can masquerade as CRISPR arrays if nobody checks what actually separates the repeats.
+    </p>
+    <p>
+        I started by rebuilding the decaying-wood <em>Patescibacteria</em> chromosome from scratch and scanning all 264,495 raw PacBio reads with a custom OpenMP C matcher. The single-bin and co-assembled contigs are identical nucleotide for nucleotide once rotated across their 960.3-kilobase circle. On that chromosome, the unusual locus spans six identical 36-base repeats beside an intact minus-strand <code>cas1</code> gene and a putative <code>cas2</code>, completely separate from an ordinary short-spacer CRISPR locus elsewhere on the same contig.
+    </p>
+    <p>
+        Single-molecule reads settle any doubt about chimerism. Across all six repeat junctions, 25 to 37 exact 84-base anchor reads support the assembled order, while all 30 swapped pairings, six repeatless deletions, and 15 segment-skipping loops register zero reads. Full-length molecules also span every single segment end to end, from 9 exact reads across the 10.93-kilobase second segment up to 29 reads across the fourth.
+    </p>
+    <p>
+        Segment 1 is the real shock. That 2,180-base stretch sits at the distal end relative to <code>cas1</code>, yet matches an uninterrupted stretch inside a 4.00-megabase co-occurring bacterium with zero polymorphisms across either raw read pool. Our 15-mer depth pileup reveals why: the shared segment sits inside a 23.6-kilobase mobile island whose read depth plunges to 8&ndash;31&times; against 64&ndash;210&times; chromosomal flanks, spanned cleanly by seven close-relative reads carrying the empty pre-insertion site.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c7_fig1_continuity_and_element.png" alt="Decaying-wood Patescibacteria array synteny, raw PacBio junction counts, and mobile island depth drop">
+        <figcaption class="figure-caption"><strong>Figure 1 | Single-molecule continuity and the 23.6-kb mobile island trap.</strong> (A) The decaying-wood <em>Patescibacteria</em> array (<code>JBBCGK010000001.1</code>) carries five kilobase segments between six identical 36-bp repeats beside minus-strand <code>cas1</code>; Segment 1 matches 2,180/2,180 bp of a co-occurring bacterium mobile island (<code>JBBCBH010010880.1</code>) whose interrupted border ORFs continue cleanly in a <em>Bacteroidota</em> relative (<code>GCA_040384965.1</code>). (B) Raw PacBio reads (<code>SRR28211700</code>, n = 264,495) support every canonical junction (25–37 exact, 32–43 error-tolerant) with 0/30 off-diagonal joins and 9–29 end-to-end segment spans. (C) Collinear 15-mer depth across <code>JBBCBH010010880.1</code> drops inside the 23.6-kb island (seven empty-site relative reads) and peaks at 43&times; where both species' 2,180-bp copies sum.</figcaption>
+    </figure>
+
+    <h2>2. Two Systems Split: Polarized Methanogens vs. Recombining Patescibacteria</h2>
+    <p>
+        If Cas1&ndash;Cas2 truly inserts kilobase cargo at the leader end, older repeats at the far end of an array should accumulate more mutations than fresh leader-adjacent repeats. Repeating that search across 3,252 downloaded GTDB R232 genomes&mdash;including all 2,382 <em>Phycocordibacterales</em> representatives, 300 diverse <em>Patescibacteria</em>, 220 <em>Methanocatella</em> archaea, and 350 outgroup family representatives&mdash;recovers 91 <code>cas1</code>-adjacent variable long-spacer arrays after filtering out uniform tandem protein repeats.
+    </p>
+    <p>
+        Those two biological worlds behave like strangers. Across multi-repeat arrays beside <code>cas1</code>, <em>Methanocatella</em> and bacterial outgroups show clear leader-end growth polarity: 20 arrays carry more mutated repeats in the distal half versus only 7 reversed (binomial <code>p = 0.019</code>). <code>SQUINT v0.2.4</code> protein alignments also reveal tight co-divergence between <em>Methanocatella</em> Cas1 sequences and their repeat sequences across 299 pairwise comparisons (Pearson <code>r = 0.81</code>), even though every single locus lacks nearby CRISPR effector genes.
+    </p>
+    <p>
+        Yet caution bites hard even in methanogens. Nearly half of <em>Methanocatella</em> long-spacer arrays (41.5%, or 27 of 65) sit within 10 kilobases of a tyrosine integrase, and 53.1% of four-plus-repeat arrays carry a disrupted <code>cas1</code> or missing/truncated <code>cas2</code>. Meanwhile, <em>Phycocordibacterales</em> breaks the Cas1&ndash;Cas2 adaptation pattern outright: four of five multi-repeat arrays show zero repeat decay polarity (identical repeats, 0 expected vs 1 reversed), Cas1&ndash;repeat co-divergence vanishes (<code>r = -0.13</code>), and 80% lack a canonical <code>cas2</code> gene altogether.
+    </p>
+    <p>
+        Could Cas1 in these small bacteria simply be decaying into a pseudogene? <code>HyPhy 3</code> rules that out decisively. Both clades keep all four catalytic tetrad residues intact (100% conservation at ungapped alignment columns), and <code>RELAX</code> detects zero relaxation of selective constraint between <em>Phycocordibacterales</em> and <em>Methanocatella</em> <code>cas1</code> (<code>K = 0.984</code>, <code>p = 0.784</code>, 498 purifying sites overall).
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c7_fig2_two_systems_polarity.png" alt="Leader polarity repeat decay, Cas1-repeat co-divergence scatter, and machinery intactness">
+        <figcaption class="figure-caption"><strong>Figure 2 | Leader polarity and Cas1–repeat co-divergence separate methanogen arrays from <em>Phycocordibacterales</em>.</strong> (A) Among &ge;5-repeat <code>cas1</code>-adjacent arrays excluding ties, <em>Methanocatella</em> (14 vs 5) and outgroups (6 vs 2) show significant distal repeat decay (<code>p = 0.019</code>), whereas <em>Phycocordibacterales</em> shows 0/5 expected polarity. (B) Pairwise <code>Cas1</code> protein divergence tracks repeat edit distance strongly across 299 <em>Methanocatella</em> pairs (<code>r = 0.81</code>) but collapses in <em>Phycocordibacterales</em> (<code>r = -0.13</code>, n = 21). (C) Both clades lack CRISPR effectors (0%) and keep <code>Cas1</code> under intense purifying selection (<code>HyPhy 3 RELAX K = 0.984</code>), yet 80% of <em>Phycocordibacterales</em> loci lack canonical <code>cas2</code> and 42% of <em>Methanocatella</em> loci abut a tyrosine integrase.</figcaption>
+    </figure>
+
+    <h2>3. Database Asymmetry and the Whole-Gene Capture Null</h2>
+    <p>
+        Finding segment genes whose nearest database hit lies outside <em>Patescibacteria</em> sounds like smoking-gun proof of horizontal import, until you inspect the denominator. In GTDB R232, non-<em>Patescibacteria</em> representatives outnumber <em>Patescibacteria</em> by 17.3-fold while packing 3.6 times more open reading frames per genome&mdash;a roughly 62-fold search-space advantage. Across five <em>Phycocordibacterales</em> long-segment arrays, 73% of segment proteins (63 of 86) are uncharacterized ORFans with no match anywhere in our 3,000-genome panel, and equalizing total proteome size shifts outside-phylum hits to 3 of 11 (27%) versus 1 of 73 conserved flanking genes.
+    </p>
+    <p>
+        A sharper reality check hits when we test whole-gene enrichment directly in gut metagenomes. Scanning 21 primate gut assemblies yielded 853 non-tandem long-insert arrays, of which only one of 819 contigs (0.1%) encodes an adjacent <code>cas1</code>. Tracing 232 unique inserts cleanly onto non-array source contigs across those metagenomes shows that 90 of 232 (38.8%) enclose at least one intact gene.
+    </p>
+    <p>
+        Does 38.8% beat chance? Not by a hair. Drawing 1,000 length-matched random windows across the exact same source contigs captures whole genes 38.5% of the time (<code>p = 0.486</code>). That null result holds identically across every size cutoff from 400 base pairs (49.7% vs 49.5%, <code>p = 0.508</code>) up to one kilobase and beyond (63.3% vs 64.6%, <code>p = 0.694</code>), proving that long inserts hold whole genes simply because prokaryotic DNA is gene-dense.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c7_fig3_foreign_and_wholegene_null.png" alt="GTDB R232 sampling-depth control and gut long-insert whole-gene enrichment null">
+        <figcaption class="figure-caption"><strong>Figure 3 | Balanced database controls narrow foreign-hit signals and gut whole-gene capture matches random windows.</strong> (A) Across five <em>Phycocordibacterales</em> arrays (86 segment vs 116 flanking ORFs), 63–75 segment proteins are ORFans; equalizing total search space (817k vs 817k ORFs) yields 3/11 outside-phylum segment hits vs 1/73 flanking hits. (B) Across 21 <code>PRJNA1158499</code> gut metagenomes, 232 traced non-tandem inserts enclose whole genes at the exact background rate of 1,000 length-matched random windows across every length threshold (<code>p = 0.49&ndash;0.69</code>), while only 1/819 gut array contigs carries <code>cas1</code>.</figcaption>
+    </figure>
+
+    <h2>4. Internal Promoters Drive Purified Array Cargo in Living Archaea</h2>
+    <p>
+        Even if capture happens infrequently or via mixed recombination routes, do microbes actually use the genes parked inside these arrays? To test expression without downloading terabytes of raw archives, I built a compact <code>Focaloop v0.5.7</code> archive spanning 30 Logan unitig runs across 24 cultured <em>Methanocatella smithii</em> RNA libraries and 6 gut DNA controls (75.2-fold wire reduction), then verified the hit directly against 31.4 million raw RNA reads from the type strain.
+    </p>
+    <p>
+        The type strain's Array 1 tells an unexpectedly crisp mechanistic story. Inside its 2,214-base spacer sits a short-chain oxidoreductase gene transcribed at 3.21 times the chromosomal median in <code>Focaloop</code> (<code>log2FC = +8.85</code> vs other strains, <code>padj = 1.8e-18</code>) and 151.2&times; raw read coverage&mdash;peaking at 968 reads&mdash;while flanking <code>cas1</code> and <code>cas2</code> barely whisper at 0.55&times; and 0.59&times;. Only one to two reads cross the flanking repeat junctions, proving that this cargo gene fires from its own internal promoter rather than piggybacking on CRISPR leader transcription.
+    </p>
+    <p>
+        <code>HyPhy 3</code> selection scans confirm that transcription separates functional cargo from silent passengers. The transcribed archaeal oxidoreductase evolves under intense purifying selection across 85 homologs (288 of 508 sites purified, global <code>dN/dS = 0.0161</code>), matching the strong constraint we see on the decaying-wood Patescibacteria Segment 1 purine enzyme across 122 homologs (299 of 340 sites purified, <code>dN/dS = 0.0102</code>). By contrast, a silent neighbor sitting inside the adjacent 475-base spacer of the same archaeal array drifts near neutrality at <code>dN/dS = 0.5570</code> with zero episodic selection (<code>BUSTED p = 0.372</code>).
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c7_fig4_expression_and_selection.png" alt="M. smithii ATCC 35061 Array 1 raw RNA transcription and HyPhy 3 selection across cargo and Cas1">
+        <figcaption class="figure-caption"><strong>Figure 4 | Transcribed array cargo uses an internal promoter and stays under strong purifying selection.</strong> (A) Across 31.4M raw RNA reads (<code>SRP004631</code>) and <code>Focaloop v0.5.7</code> (30 runs, 75.2&times; wire reduction), <em>M. smithii</em> Array 1's oxidoreductase (<code>MSM_RS00100</code>) reaches 151.2&times; coverage (3.21&times; chromosomal median) with only 1–2 repeat-junction reads, while adjacent <code>cas1</code> and <code>cas2</code> remain basal (0.55–0.59&times;). (B) <code>HyPhy 3 FEL</code> detects intense purifying selection on active cargo (<code>MSM_RS00100</code> <code>dN/dS = 0.0161</code>; <code>MEJ0053611.1</code> <code>dN/dS = 0.0102</code>) and <code>Cas1</code>, contrasting with relaxed drift in silent <code>MSM_RS00095</code> (<code>dN/dS = 0.5570</code>).</figcaption>
+    </figure>
+
+    <h2>5. Pre-Lab Comparative Triage &amp; What a Lab Should Do Next</h2>
+    <p>
+        Trying to culture uncultivated decaying-wood <em>Patescibacteria</em>, cloning random <code>cas1</code>-negative gut metagenomic arrays, and chasing leader-promoter read-through across silent spacers would burn $185,000 to $290,000 before proving a single integration event. Retire environmental <em>Patescibacteria</em> culturing and gut metagenomic cloning immediately. A focused two-gate heterologous assay tests both genuine Cas1 integration and internal cargo expression for $28,000 to $46,000 (~83% saved).
+    </p>
+    <ul>
+        <li><strong>Retire immediately:</strong> Blind enrichment culturing of decaying-wood <em>Phycocordibacterales</em>, whole-gene capture screens built from <code>cas1</code>-deficient gut contigs, and CRISPR-leader read-through reporters targeting silent cargo like <code>MSM_RS00095</code>.</li>
+        <li><strong>Run Gate 1 ($16k&ndash;$26k):</strong> Co-express intact <em>Methanocatella</em> <code>cas1</code>&ndash;<code>cas2</code> (and separately the <em>Phycocordibacterales</em> <code>cas1</code> plus putative <code>cas2</code>) in a genetically tractable host alongside a minimal repeat-leader plasmid and barcoded 0.4&ndash;2.5-kb donor substrates, scoring leader-specific integration by junction PCR and single-molecule sequencing.</li>
+        <li><strong>Run Gate 2 ($12k&ndash;$20k):</strong> In cultured <em>M. smithii</em> ATCC 35061 (or a clean archaeal shuttle vector), delete the upstream spacer motif of <code>MSM_RS00100</code> while mutating the flanking repeat to verify autonomous internal-promoter rescue and oxidoreductase fitness under metabolic stress.</li>
+    </ul>
+
+    <div class="callout-amber">
+        <div class="callout-title">What Remains Open</div>
+        Single-molecule sequencing confirms physical array continuity, and RNA plus selection profiles verify that specific captured enzymes remain active and constrained. Without an in-vitro or heterologous integration assay, sequence data still cannot prove whether <code>Cas1&ndash;Cas2</code> itself inserts kilobase DNA or whether neighboring tyrosine integrases and homologous recombination deposit segments that <code>Cas1</code> later stabilizes.
+    </div>
+
+    <h2>Reference &amp; Sample Ledger</h2>
+    <div class="table-wrap">
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Probe / Cohort</th>
+                    <th>Primary Accessions &amp; Anchors</th>
+                    <th>In-House Stack Check</th>
+                    <th>Key Quantitative Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Decaying-wood <em>Patescibacteria</em> &amp; PacBio HiFi</td>
+                    <td><code>GCA_037200965.1</code> (<code>JBBCGK010000001.1</code>), <code>GCA_037975565.1</code> (<code>JBBCBH010010897.1</code>, <code>JBBCBH010010880.1</code>), <code>GCA_040384965.1</code>, <code>SRR28211700</code></td>
+                    <td>Custom OpenMP C 84-bp junction scanner, 15-mer depth pileup, DP SNV caller</td>
+                    <td>25&ndash;37 exact (32&ndash;43 fuzzy) reads at all 6 junctions; 0/30 swapped, 0/6 repeatless, 0/15 skips; 9&ndash;29 full-segment spans; 2,180/2,180 bp match (0 SNVs); 7 reads span 23.6-kb empty site on <code>10880</code></td>
+                </tr>
+                <tr>
+                    <td>GTDB R232 comparative array &amp; Cas1 scan</td>
+                    <td>199,923 GTDB R232 reps; 3,252 downloaded genomes (2,382 <em>Phycocordibacterales</em>, 300 other <em>Patescibacteria</em>, 220 <em>Methanocatella</em>, 350 outgroup families)</td>
+                    <td>OpenMP 18-mer array finder, <code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code> (<code>FEL</code>, <code>RELAX</code>, <code>BUSTED</code>)</td>
+                    <td>91 <code>cas1</code>-adjacent variable arrays (65 meth, 10 phyco, 15 outgroup); polarity 20 vs 7 (<code>p=0.019</code>) in meth/outgroup vs 0/5 in phyco; co-divergence <code>r=0.81</code> vs <code>r=-0.13</code>; <code>Cas1 RELAX K=0.984</code> (<code>p=0.784</code>); 41.5% meth near Tyr-Int; 53.1% disrupted <code>cas1/2</code></td>
+                </tr>
+                <tr>
+                    <td>Foreign-origin control &amp; metagenome nulls</td>
+                    <td><code>PRJNA1158499</code> (21 gut runs incl. <code>SRR31068200</code>), <code>ERP194922</code> (4 deep soil runs: <code>ERR17627256</code>, <code>ERR17627271</code>, <code>ERR17627275</code>, <code>ERR17627287</code>)</td>
+                    <td><code>SQUINT v0.2.4</code> balanced proteome search, C zstd streamer, 1,000-perm length-matched window null</td>
+                    <td>73% of 86 segment ORFs are ORFans; equal-ORF hits 3/11 outside vs 1/73 flanking; 853 gut arrays (1/819 beside <code>cas1</code>); 232 traced gut inserts match random null (38.8% vs 38.5%, <code>p=0.486</code>; 63.3% vs 64.6% &ge;1 kb); 4,381 soil hits (48 &ge;5 kb)</td>
+                </tr>
+                <tr>
+                    <td>Cultured <em>M. smithii</em> RNA &amp; cargo selection</td>
+                    <td><code>GCF_000016525.1</code> (ATCC 35061), <code>SRP004631</code> (24 RNA Logan runs + raw <code>SRR073611</code>, <code>SRR073614</code>, <code>SRR073674</code>), 6 gut DNA controls</td>
+                    <td><code>Focaloop v0.5.7</code> (<code>c7.focaloop.tar.zst</code>, 3.44 MB, <code>zstd -tv</code> ok, 3 offline 0-byte queries) + 31.4M raw read 21-mer scan + <code>HyPhy 3</code></td>
+                    <td>75.2&times; wire reduction; <code>MSM_RS00100</code> at 3.21&times; median (<code>log2FC=+8.85</code>, <code>padj=1.8e-18</code>) and 151.2&times; raw RNA vs 0.55&times; <code>cas1</code> &amp; 1&ndash;2 junction reads; <code>MSM_RS00100 dN/dS=0.0161</code> &amp; <code>MEJ0053611.1 dN/dS=0.0102</code> vs silent <code>MSM_RS00095 dN/dS=0.5570</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+        <a href="https://conjectures.claude.com/genome-gazing/7" target="_blank" rel="noopener" class="link-pill">Original Conjecture #7 &#8599;</a>
+        <a href="2026-12-25-omnitrophales-rsephir-metabolic-linkers-conjecture-65.html" class="link-pill">Conjecture #65 Report Card</a>
+        <a href="2026-12-19-fanzor-enzyme-fusions-conjecture-283.html" class="link-pill">Conjecture #283 Report Card</a>
+    </div>
+</main>
+
+<footer class="blog-footer">
+    <div class="container-narrow">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+            <span>&copy; 2026 Sergei L. Kosakovsky Pond &middot; Pure In-House Stack Verification (<code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3 v3.0.0</code>, <code>Focaloop v0.5.7</code>)</span>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
