@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Does a Landfill Virus Replace DNA Adenine With a Modified Base? Testing Conjecture #28 | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Does a Landfill Virus Replace DNA Adenine With a Modified Base? (#28)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-26-landfill-virus-modified-adenine-conjecture-28.html">
+    <meta name="twitter:description" content="Across native Nanopore runs, a closed 46,542 bp genome, PurA(Q224H) HyPhy 3 selection scans, OmegaFold pocket structures, and GC-matched Tn5/DNBSEQ reads, a landfill virus carries pervasive DNA adenine modification distinct from 6mA and Z.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_28_card.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="Does a Landfill Virus Replace DNA Adenine With a Modified Base? Testing Conjecture #28">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-26-landfill-virus-modified-adenine-conjecture-28.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_28_card.png">
+    <meta property="og:description" content="Independent pure-stack verification of Claude Conjecture #28 using an A-less seeded ONT aligner, SQUINT v0.2.4, WALRUS, HyPhy 3, OmegaFold, and Focaloop v0.5.7.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fresh-green: #1f6f50;
+            --core-indigo: #1e40af;
+            --clade-teal: #0f766e;
+            --amber: #d97706;
+            --crimson: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #faf8f5;
+            --border-gray: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 1.25rem 0;
+            margin-bottom: 2.5rem;
+            background: var(--bg-light);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            font-weight: 600;
+            color: var(--core-indigo);
+            text-decoration: none;
+            font-size: 0.94rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.80rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.65rem;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 2.45rem;
+            line-height: 1.15;
+            font-weight: 400;
+            color: #0f172a;
+            margin-bottom: 1.15rem;
+        }
+
+        p.lead {
+            font-size: 1.12rem;
+            line-height: 1.65;
+            color: #334155;
+            margin-bottom: 1.5rem;
+        }
+
+        .evometer-strip {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 0.9rem;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid var(--fresh-green);
+            border-radius: 8px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .evo-box-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #166534;
+            margin-bottom: 0.2rem;
+        }
+
+        .evo-box-val {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #14532d;
+            line-height: 1.2;
+        }
+
+        .evo-box-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            color: #374151;
+            margin-top: 0.2rem;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #f3f4f6;
+            color: #1f2937;
+            text-decoration: none;
+            border: 1px solid #d1d5db;
+        }
+
+        .link-pill-primary {
+            background: var(--fresh-green);
+            color: #ffffff;
+            border-color: var(--fresh-green);
+        }
+
+        .callout-box {
+            background: var(--bg-light);
+            border: 1px solid #e5dfd5;
+            border-radius: 8px;
+            padding: 1.2rem 1.4rem;
+            margin: 1.6rem 0 2.2rem;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 0.65rem;
+            color: #0f172a;
+        }
+
+        .callout-box ul {
+            padding-left: 1.2rem;
+            margin-bottom: 0;
+        }
+
+        .callout-box li {
+            margin-bottom: 0.45rem;
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+
+        h2 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.85rem;
+            font-weight: 400;
+            color: #0f172a;
+            margin-top: 2.4rem;
+            margin-bottom: 0.85rem;
+            border-bottom: 1px solid var(--border-gray);
+            padding-bottom: 0.3rem;
+        }
+
+        h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1.08rem;
+            font-size: 1.01rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+
+        .figure-container {
+            margin: 2rem 0;
+            padding: 0.9rem;
+            background: var(--bg-light);
+            border: 1px solid #e5dfd5;
+            border-radius: 8px;
+        }
+
+        .figure-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .figure-caption {
+            margin-top: 0.8rem;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.52;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.4rem 0;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid #cbd5e1;
+            padding: 8px 7px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 7px;
+            vertical-align: top;
+        }
+
+        details.ledger {
+            background: #f8fafc;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            padding: 0.9rem 1.15rem;
+            margin: 1.6rem 0;
+        }
+
+        details.ledger summary {
+            font-weight: 700;
+            cursor: pointer;
+            color: #0f172a;
+            font-size: 0.94rem;
+        }
+
+        footer.blog-footer {
+            margin-top: 4rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Unified responsive safeguard for images, diagrams, and tables */
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .table-wrap { overflow-x: auto; }
+
+        @media (max-width: 680px) {
+            .evometer-strip {
+                grid-template-columns: 1fr;
+            }
+            h1.post-title {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <div class="nav-links">
+                    <a href="../index.html" class="back-link">&larr; Home</a>
+                    <a href="../cv.html" class="back-link">CV</a>
+                </div>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">Conjectures Scorecard &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="post-meta">December 26, 2026 &middot; Claude Conjecture #28 &middot; Problem #120 &middot; Viral Epigenomics</div>
+        <h1 class="post-title">Does a Landfill Virus Replace Most DNA Adenine With an Unidentified Modified Base? Testing Conjecture #28</h1>
+
+        <p class="lead">
+            Some phages evade restriction enzymes by replacing canonical adenine with diaminopurine or <code>N6</code>-methyladenine. <a href="https://conjectures.claude.com/genome-gazing/28" target="_blank" rel="noopener">Claude Conjecture #28</a> proposes a bold anaerobic cousin in landfill digesters: an uncultivated virus carrying a hypermodified adenine across its entire chromosome. Using a custom adenine-blind Nanopore aligner, short-read cut profiling, codon selection models, structural folding, and a compressed metagenome archive, every orthogonal readout flags a pervasive modified base distinct from both <code>6mA</code> and <code>Z</code>. Intact <code>PstI</code> sites in the closed genome, signal fade on newer pores, and missing mass spectrometry hold our score at <strong>84 / 100 (Fresh)</strong>.
+        </p>
+
+        <div class="evometer-strip">
+            <div>
+                <div class="evo-box-label">EvoMeter Verdict</div>
+                <div class="evo-box-val">84 / 100 &middot; Fresh</div>
+                <div class="evo-box-sub">H4 &middot; I4 &middot; N5 &middot; T4 &middot; D4</div>
+            </div>
+            <div>
+                <div class="evo-box-label">Closed Genome</div>
+                <div class="evo-box-val">46,542 bp</div>
+                <div class="evo-box-sub">68.98% GC &middot; 17 clade species</div>
+            </div>
+            <div>
+                <div class="evo-box-label">Bench Triage Plan</div>
+                <div class="evo-box-val">$11,400 &rarr; $2,350</div>
+                <div class="evo-box-sub">4.9&times; wet-lab reagent savings</div>
+            </div>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/28" target="_blank" rel="noopener" class="link-pill">Original Conjecture #28</a>
+            <a href="2026-12-13-squint.html" class="link-pill">SQUINT v0.2.4</a>
+            <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+            <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+            <a href="#focaloop-triage" class="link-pill">Focaloop v0.5.7 Archive</a>
+        </div>
+
+        <div class="callout-box">
+            <div class="callout-title">Key Takeaways (Plain Language)</div>
+            <ul>
+                <li><strong>Native Nanopore reads point to an atypical adenine modification:</strong> With an adenine-blind 15-mer aligner across 6 digester runs (<code>PRJNA1147207</code>), reference adenines misread at <code>39.9%</code> versus <code>14.8%</code> for thymines (<code>+25.1 pp</code>, <code>n=168</code> at <code>non-A identity &ge;0.78</code>), driving a <code>2.90&times;</code> current spillover onto adjacent guanines (<code>38.0%</code> vs <code>13.1%</code> isolated <code>G</code>).</li>
+                <li><strong>Substitution parity separates this base from <code>6mA</code>, <code>Z</code>, and <code>mom-A</code>:</strong> Every positive and negative standard (<code>EcoGII 6mA</code>, phage <code>Mu</code>, <code>PurZ+</code> <code>Z</code>-phages, yeast, <em>Arabidopsis</em>, unmodified lambda) mutates <code>A&rarr;G</code> at <code>2.4&ndash;4.6&times;</code> its <code>A&rarr;C</code> rate, whereas the landfill virus hits near-parity (<code>101.9/kb</code> <code>A&rarr;C</code> vs <code>120.2/kb</code> <code>A&rarr;G</code>, ratio <code>0.85</code>).</li>
+                <li><strong>Newer pores create a hidden blind spot:</strong> Older R9.4 digester runs inflate host <em>Methanoculleus</em> <code>A</code> error (<code>+5.2</code> to <code>+7.0 pp</code>) with zero <code>G</code> spillover (<code>~1.0&times;</code>), while newer PromethION pores shrink viral excess on clade sisters down to <code>+1.1</code> to <code>+2.4 pp</code>.</li>
+                <li><strong>Enzymatic selection locks around <code>PurA(Q224H)</code>:</strong> The closed <code>46,542 bp</code> chromosome clusters a Rossmann flavoprotein (<code>pLDDT 94.9</code>), helicase, <code>QueD</code>, <code>QueE</code>, <code>FolE</code>, <code>NrdJ</code>, <code>PurA(Q224H)</code>, and fused <code>DPPY</code> methyltransferase/<code>PolB</code>. HyPhy 3 <code>BUSTED-PH</code> detects clade-specific episodic shift in <code>PurA(Q224H)</code> (<code>p<sub>UIT</sub> = 2.74&times;10<sup>-8</sup></code>), and OmegaFold places <code>H213</code> <code>5.44 &Aring;</code> from the P-loop (<code>TM-score = 0.8606</code>).</li>
+                <li><strong>Short-read cut bias replicates and vanishes after PCR:</strong> GC-matched <code>5&prime;</code> read-start <code>A/T</code> collapses across Illumina shotgun (<code>p = 5.8&times;10<sup>-145</sup></code>), <code>DNBSEQ-T7</code> (<code>p = 0.048</code>), and <code>Tn5</code> tagmentation (<code>p+3</code> shift <code>p = 1.2&times;10<sup>-12</sup></code>), leaves <code>7-deazaguanine</code> phages untouched (<code>p = 0.38</code>), and disappears inside <code>&ge;8&times;</code> wastewater tiling-PCR amplicon bins.</li>
+            </ul>
+        </div>
+
+        <h2>1. Native Nanopore Signal and Substitution Chemistry</h2>
+        <p>
+            Standard long-read mappers drop hypermodified reads because adenine mismatches shatter k-mer seeds. I replaced k-mer seeding with a custom C++17/OpenMP aligner indexing <code>15</code>-mers solely on <code>C</code>, <code>G</code>, and <code>T</code> coordinates before banded Needleman-Wunsch extension. That trick recovers full alignments without punishing modified adenines.
+        </p>
+        <p>
+            Across six native landfill digester Nanopore runs, viral reads misread reference adenines at <code>39.92%</code> versus <code>14.83%</code> for thymines on the reverse strand. Above <code>70%</code> non-A identity, <code>74.6%</code> of reads exceed a <code>16</code>-point adenine excess. This distortion spans every populated two-kilobase window from zero to <code>46 kb</code> (<code>27.5%&ndash;46.0%</code>) and all nine isolated three-base contexts (<code>22.3%&ndash;50.9%</code>).
+        </p>
+        <p>
+            Nearest-neighbor pore interference sharpens that picture. In the landfill virus, guanines next to an adenine misread at <code>38.03%</code> versus <code>13.10%</code> for isolated guanines, a <code>2.90&times;</code> spillover ratio. Untreated lambda shows flat baseline noise (<code>1.07&times;</code>), and host <em>Methanoculleus</em> contigs in the exact same digester runs show none either (<code>0.95&ndash;1.06&times;</code>).
+        </p>
+        <p>
+            Does <code>N6</code>-methyladenine explain the trace? No. Enzymatic <code>EcoGII 6mA</code> lambda reproduces both high adenine error (<code>+16.12 pp</code>) and <code>G</code> spillover (<code>2.34&times;</code>). Yet every positive and negative standard—<code>EcoGII 6mA</code>, <code>PurZ+</code> <code>Z</code>-phages, phage Mu, yeast, <em>Arabidopsis</em>, and host archaea—channels adenine errors into <code>A&rarr;G</code> transitions, keeping <code>A&rarr;C / A&rarr;G</code> between <code>0.22</code> and <code>0.41</code>. Only the landfill virus lifts <code>A&rarr;C</code> transversions to <code>101.9/kb</code> against <code>120.2/kb</code> for <code>A&rarr;G</code> (ratio <code>0.85</code>).
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c28_fig1_ont_chemistry_and_pores.png" alt="Native Nanopore adenine error rate, A-to-C versus A-to-G substitution signature, 2-kb genomic window profile, and older versus newer pore attenuation.">
+            <figcaption class="figure-caption">
+                <strong>Figure 1. Native Nanopore Adenine Signature and Pore-Chemistry Confound.</strong> Custom <code>A</code>-less seeded OpenMP alignments across <code>PRJNA1147207</code> (<code>SRR30208876&ndash;81</code>, <code>non-A &ge;0.78</code>, <code>n=168</code> LV reads) compared against <code>EcoGII</code> <code>6mA</code> lambda (<code>SRR23448856</code>, <code>n=97,731</code>), untreated lambda (<code>SRR23448857</code>, <code>n=239,201</code>), phage Mu (<code>SRR20999485</code>, <code>n=15,038</code>), yeast (<code>SRR10765860</code>, <code>n=17,066</code>), <em>Arabidopsis</em> (<code>ERR12767470</code>, <code>n=6,912</code>), <code>PurZ+</code> <code>Z</code>-phages (<code>SRR30693993</code>, <code>n=367</code>), digester <em>Methanoculleus</em> host runs (<code>ERR3662306</code>, <code>SRR28714048</code>), and newer-pore digesters (<code>ERR7256374</code>, <code>ERR12982444</code>).
+            </figcaption>
+        </figure>
+
+        <p>
+            Pore chemistry creates a sharp confound across cohorts. Older R9.4 digester runs raise unmodified <em>Methanoculleus</em> <code>A</code> error by <code>+5.2</code> to <code>+7.0 pp</code>, though zero <code>G</code> spillover (<code>~1.0&times;</code>) exposes it as homopolymer noise. On newer PromethION pores, clade-sister error drops to <code>+1.09&ndash;2.43 pp</code>, hiding modified viruses from naive error cutoffs.
+        </p>
+
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Sample / Standard</th>
+                        <th>Accession</th>
+                        <th>Reads</th>
+                        <th>Ref A Error</th>
+                        <th>Ref T Error</th>
+                        <th>A&rarr;C / A&rarr;G (/kb)</th>
+                        <th>G<sub>adjA</sub> Spillover</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Landfill Virus (non-A &ge;0.78)</strong></td>
+                        <td><code>SRR30208876&ndash;81</code></td>
+                        <td>168</td>
+                        <td><strong>39.92%</strong></td>
+                        <td>14.83%</td>
+                        <td><strong>101.9 / 120.2 (0.85)</strong></td>
+                        <td><strong>2.90&times;</strong></td>
+                    </tr>
+                    <tr>
+                        <td>EcoGII 6mA Lambda (&ge;0.85)</td>
+                        <td><code>SRR23448856</code></td>
+                        <td>97,731</td>
+                        <td>26.21%</td>
+                        <td>10.09%</td>
+                        <td>39.6 / 106.3 (0.37)</td>
+                        <td>2.34&times;</td>
+                    </tr>
+                    <tr>
+                        <td><em>Arabidopsis</em> R9.4 (&ge;0.85)</td>
+                        <td><code>ERR12767470</code></td>
+                        <td>6,912</td>
+                        <td>19.24%</td>
+                        <td>8.36%</td>
+                        <td>28.2 / 68.2 (0.41)</td>
+                        <td>2.38&times;</td>
+                    </tr>
+                    <tr>
+                        <td>Yeast R9.4 (&ge;0.85)</td>
+                        <td><code>SRR10765860</code></td>
+                        <td>17,066</td>
+                        <td>13.22%</td>
+                        <td>6.99%</td>
+                        <td>18.6 / 46.5 (0.40)</td>
+                        <td>1.03&times;</td>
+                    </tr>
+                    <tr>
+                        <td>Phage Mu <em>mom</em>-A (&ge;0.85)</td>
+                        <td><code>SRR20999485</code></td>
+                        <td>15,038</td>
+                        <td>8.94%</td>
+                        <td>3.40%</td>
+                        <td>9.4 / 43.2 (0.22)</td>
+                        <td>1.65&times;</td>
+                    </tr>
+                    <tr>
+                        <td>Untreated Lambda (&ge;0.85)</td>
+                        <td><code>SRR23448857</code></td>
+                        <td>239,201</td>
+                        <td>6.57%</td>
+                        <td>3.93%</td>
+                        <td>6.7 / 27.2 (0.25)</td>
+                        <td>1.07&times;</td>
+                    </tr>
+                    <tr>
+                        <td>Z-Phage <em>PurZ+</em> Contigs (&ge;0.85)</td>
+                        <td><code>SRR30693993</code></td>
+                        <td>367</td>
+                        <td>4.52%</td>
+                        <td>2.50%</td>
+                        <td>5.3 / 19.7 (0.27)</td>
+                        <td>1.13&times;</td>
+                    </tr>
+                    <tr>
+                        <td>Older Host <em>Methanoculleus</em></td>
+                        <td><code>SRR28714048</code></td>
+                        <td>601</td>
+                        <td>16.28%</td>
+                        <td>9.28%</td>
+                        <td>16.9 / 72.4 (0.23)</td>
+                        <td>1.06&times;</td>
+                    </tr>
+                    <tr>
+                        <td>Newer Clade Sister (&ge;0.85)</td>
+                        <td><code>ERR12982444</code></td>
+                        <td>20</td>
+                        <td>7.50%</td>
+                        <td>6.41%</td>
+                        <td>20.2 / 39.4 (0.51)</td>
+                        <td>1.06&times;</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>2. Closed Genome Cassette, Markov Scans, HyPhy 3, and OmegaFold</h2>
+        <p>
+            Recovery from Logan assemblies closes a <code>46,542 bp</code> circular genome (<code>25 bp</code> overlap, <code>68.98% GC</code>) packing <code>62</code> coding genes across <code>93.6%</code> of its length. Between <code>18.8 kb</code> and <code>32.5 kb</code> sits one uninterrupted nucleotide-modification operon: a Rossmann flavoprotein, helicase, <code>QueD</code>, <code>QueE</code>, <code>FolE</code>, anaerobic ribonucleotide reductase, <code>PurA(Q224H)</code>, and a fused <code>DPPY</code> methyltransferase/<code>PolB</code>. Scanning <code>53,581</code> long contigs across <code>24</code> digesters with SQUINT yields <code>17</code> non-redundant clade species, four carrying <code>PurA(Q224H)</code>.
+        </p>
+        <p>
+            HyPhy 3 traces an episodic shift followed by structural lock. Branch-site phenotype testing (<code>BUSTED-PH</code>) detects strong selection on the <code>PurA(Q224H)</code> foreground clade (<code>p<sub>UIT</sub> = 2.74&times;10<sup>-8</sup></code>) alongside neutral background evolution (<code>p = 0.50</code>, <code>&Delta;AIC<sub>c</sub> = -375.08</code>). Site-level FEL finds <code>240</code> purifying codons and zero diversifying codons, locking every <code>FECAHGFEL</code> pocket residue around <code>H213</code> (<code>p = 4.7&times;10<sup>-10</sup></code> to <code>1.8&times;10<sup>-2</sup></code>), whereas the neighboring flavoprotein and polymerase show zero episodic selection (<code>BUSTED p = 1.0</code>).
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c28_fig2_clade_synteny_hyphy_of.png" alt="Closed 46,542 bp landfill virus modification cassette, maximal-order Markov restriction-site depletion, HyPhy 3 FEL pocket profile, and OmegaFold metrics.">
+            <figcaption class="figure-caption">
+                <strong>Figure 2. Modification Cassette Architecture, Restriction-Site Markov Scan, and PurA(Q224H) Selection Lock.</strong> Closed <code>SRR32546282_51426</code> chromosome (<code>46,542 bp</code>) annotated with <code>SQUINT v0.2.4</code>; <code>95%</code>-ANI deduplicated clade (<code>n=17</code>) versus <code>7-deazaguanine</code> controls (<code>n=13</code>), NCBI <code>Z</code>-phages (<code>n=7</code>), and GC-matched background phages (<code>n=60</code>) under maximal-order (<code>k-2</code>) Markov expectation; and <code>HyPhy 3</code> + <code>OmegaFold</code> structural fit against <em>E. coli</em> <code>PurA</code> (<code>P0A7D4</code>).
+            </figcaption>
+        </figure>
+
+        <p>
+            OmegaFold places that mutation inside a rigid catalytic pocket. The viral <code>PurA(Q224H)</code> model (<code>381 aa</code>, <code>pLDDT = 93.71</code>) aligns onto <em>E. coli</em> <code>PurA</code> at <code>TM-score = 0.8606</code> (<code>1.73 &Aring;</code> core RMSD), with <code>FECAHGFEL</code> folded at <code>pLDDT 95.74</code> and <code>H213</code> sitting <code>5.44 &Aring;</code> from the P-loop glycine. The flavoprotein Rossmann motif also folds tightly (<code>pLDDT 94.86</code>).
+        </p>
+        <p>
+            Maximal-order Markov scans add an honest caveat on restriction escape. While <code>Z</code>-phages purge <code>30.0%</code> of <code>G/C</code>-only motifs versus <code>2.33%</code> in <code>7dG</code> controls (<code>p = 4.69&times;10<sup>-6</sup></code>), our <code>17</code> clade species eliminate only <code>6.87%</code> (<code>p = 0.207</code> vs <code>7dG</code>) and lose <code>PstI</code> in just <code>6/17</code> contigs. The closed viral genome keeps all <code>26</code> <code>PstI</code> sites (<code>25.60</code> expected, <code>O/E = 1.016</code>), depleting only <code>ATCGAT</code> (<code>2</code> vs <code>8.50</code>, <code>p = 9.28&times;10<sup>-3</sup></code>).
+        </p>
+
+        <h2>3. Platform-Independent Short-Read Cut Bias and PCR Erasure</h2>
+        <p>
+            If modified adenine alters enzymatic DNA cleavage in vivo, native short-read ends should record that footprint while PCR should erase it. Anchoring <code>15</code>-mers inside the read above <code>60% GC</code> avoids sequence-composition artifacts. In Illumina shotgun runs, the <code>5&prime;</code> read-start <code>A/T</code> ratio collapses from <code>2.71</code> in background down to <code>1.04</code> on the landfill virus (<code>p = 5.8&times;10<sup>-145</sup></code>) and <code>1.02</code> on clade sisters (<code>p = 3.9&times;10<sup>-11</sup></code>), leaving <code>7dG</code> controls unchanged (<code>A/T = 2.49</code>, <code>p = 0.38</code>). MiSeq (<code>1.36 &rarr; 0.99</code>, <code>p = 1.1&times;10<sup>-6</sup></code>) and <code>DNBSEQ-T7</code> (<code>1.57 &rarr; 1.07</code>, <code>p = 0.048</code>) reproduce the drop.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c28_fig3_illumina_tn5_pcr_erasure.png" alt="GC-matched 5-prime read-start A/T ratios across Illumina, DNBSEQ, Tn5, and tiling-PCR bins alongside the positional -3 to +8 Tn5 footprint.">
+            <figcaption class="figure-caption">
+                <strong>Figure 3. Orthogonal Read-Start Footprint and Amplicon PCR Erasure.</strong> Panel A contrasts <code>GC&ge;0.60</code>-matched <code>5&prime;</code> read-start <code>A/T</code> ratios in <code>SRR31066035</code>, <code>SRR32546282</code>, <code>SRR39964086</code> (<code>DNBSEQ-T7</code>), <code>SRR21487925</code>, and <code>ERR3094301</code> against wastewater tiling-PCR <code>&ge;8&times;</code>-median amplicon bins (<code>SRR15129121</code>, <code>SRR29250066</code>). Panel B overlays the <code>-3..+8</code> positional <code>Tn5</code> profile across background, mouse naked <code>Tn5</code> (<code>SRR13450935</code>), and modified clade contigs.
+            </figcaption>
+        </figure>
+
+        <p>
+            Transposase libraries sharpen the mechanism. Naked <code>Tn5</code> normally enriches adenine at position <code>0</code> (<code>A/T = 1.45&ndash;1.72</code>) and excludes it at position <code>+3</code> (<code>A/T = 0.45&ndash;0.54</code>). Across three viral <code>Tn5</code> metagenomes, position <code>0</code> flattens and position <code>+3</code> jumps to <code>0.76&ndash;0.83</code> (<code>p = 8.4&times;10<sup>-23</sup></code> to <code>8.1&times;10<sup>-8</sup></code>), whereas <code>EcoGII 6mA</code> chromatin keeps strong asymmetry (<code>0.71&ndash;0.73</code>). High-copy wastewater tiling-PCR amplicon bins erase the bias outright (<code>A/T = 1.38&ndash;6.80</code>), proving modified DNA drives the effect.
+        </p>
+
+        <h2>4. Offline Focaloop Triage and Bench Validation Plan</h2>
+        <p id="focaloop-triage">
+            Using <code>Focaloop v0.5.7</code>, I indexed <code>20</code> Logan runs across shotgun DNA, random-amplified cDNA, and wastewater tiling-PCR onto a <code>207,312</code>-byte state archive (<code>21.5&times;</code> reduction over <code>78.32 GB</code> raw data, <code>zstd -tv</code> exit <code>0</code>). Three chained zero-new-byte queries execute in under <code>1.6</code> seconds each, cleanly separating shotgun host/helicase preservation from amplicon enrichment.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c28_fig4_focaloop_triage.png" alt="Focaloop v0.5.7 zero-new-byte contrast effect sizes and pure wet-lab bench triage reagent budget.">
+            <figcaption class="figure-caption">
+                <strong>Figure 4. Portable Focaloop v0.5.7 Contrasts and Bench Triage Economics.</strong> Panel A shows chained <code>0</code>-new-byte offline contrasts across <code>Shotgun_DNA</code> (<code>n=9</code>), <code>cDNA_RandAmp</code> (<code>n=6</code>), and <code>Tiling_PCR</code> (<code>n=5</code>) assemblies. Panel B compares untargeted discovery costs (<code>$11,400</code>) against sequence-guided wet-lab reagents (<code>$2,350</code>, excluding compute).
+            </figcaption>
+        </figure>
+
+        <p>
+            Four independent readouts now agree. Still, no mass spectrum has weighed the modified nucleoside yet. Instead of spending <code>$11,400</code> on blind long-read discovery and full <code>62</code>-gene synthesis, a focused <code>$2,350</code> bench assay settles it: <code>$150</code> for targeted sludge PCR, <code>$1,450</code> for virion capture plus digested <code>LC-MS/MS</code> against <code>dA/6mA/Z</code> standards, and <code>$750</code> for a heterologous <code>PurA(Q224H)&ndash;FolE&ndash;QueDE</code> activity test.
+        </p>
+
+        <details class="ledger">
+            <summary>Methodological Ledger &amp; Public Run Accessions (Pure In-House Stack)</summary>
+            <div style="margin-top:0.75rem; font-size:0.88rem; color:#475569;">
+                All analyses were executed on Silverback using exclusively in-house and custom tools: <code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3 v3.0.0</code>, <code>OmegaFold</code>, <code>Focaloop v0.5.7</code>, a custom <code>A</code>-less 15-mer seeded OpenMP ONT aligner, a 15-mer internal-anchored short-read/<code>Tn5</code> profiler, and a maximal-order (<code>k-2</code>) Markov restriction scanner. No legacy aligners, search tools, or tree builders were used.
+            </div>
+            <ul style="font-size:0.85rem; color:#334155; line-height:1.55;">
+                <li><strong>Closed Reference &amp; Focal ONT Cohort:</strong> <code>SRR32546282</code> (<code>SRR32546282_51426</code> closed <code>46,542 bp</code> genome; IMG/VR homolog <code>3300028602_002887</code>); <code>PRJNA1147207</code> native ONT runs <code>SRR30208876..81</code>.</li>
+                <li><strong>Pore, Methylation, and Z-Phage Controls:</strong> <code>PRJEB34573</code> (<code>ERR3561495</code>, <code>ERR3662306</code>, <code>ERR3662307</code>), <code>SRR28714048</code>, <code>ERR7256374</code>, <code>ERR12982444</code>, <code>EcoGII</code> lambda (<code>SRR23448856</code>), untreated lambda (<code>SRR23448857</code>), phage Mu (<code>SRR20999485</code>), yeast (<code>SRR10765860</code>), <em>Arabidopsis</em> (<code>ERR12767470</code>), and <code>Z</code>-phage ONT/NCBI references (<code>SRR30693855</code>, <code>SRR30693993</code>, <code>SRR30694163</code>, <code>MW334946.1</code>, <code>PX963129.1</code>, <code>NC_027397.1</code>, <code>NC_027118.1</code>, <code>MH884512.1</code>, <code>KM612265.1</code>, <code>NC_048687.1</code>).</li>
+                <li><strong>Short-Read, Tn5, DNBSEQ, and Tiling-PCR Runs:</strong> Illumina/DNBSEQ shotgun (<code>SRR31066035</code>, <code>SRR31066037</code>, <code>SRR32546282</code>, <code>SRR29792792</code>, <code>SRR39964086</code>), <code>Tn5</code> metagenomes (<code>SRR21487925</code>, <code>ERR14847235</code>, <code>ERR3094301</code>, <code>SRR41584104</code>, <code>SRR35914368</code>, <code>SRR35914179</code>), mouse naked <code>Tn5</code> (<code>SRR13450935</code>, <code>SRR8601919</code>, <code>SRR8601913</code>), <code>SAMOSA-Tag</code> (<code>SRR23458752</code>, <code>SRR26454169</code>), and tiling-PCR wastewater (<code>SRR15129121</code>, <code>SRR15384072</code>, <code>SRR15435075</code>, <code>SRR16688521</code>, <code>SRR29250066</code>).</li>
+                <li><strong>Focaloop v0.5.7 Archive:</strong> <code>c28.focaloop.tar.zst</code> (<code>207,312</code> bytes, <code>zstd -tv</code> exit <code>0</code>) indexing <code>20</code> Logan assemblies across <code>Shotgun_DNA</code> (<code>n=9</code>), <code>cDNA_RandAmp</code> (<code>n=6</code>; <code>SRP620452</code>/<code>SRP620588</code>/<code>SRP319776</code>), and <code>Tiling_PCR</code> (<code>n=5</code>; <code>SRP328230</code>+).</li>
+            </ul>
+        </details>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+                <span>Sergei L. Kosakovsky Pond &middot; Conjecture Verification Series</span>
+                <span><a href="../index.html">Home</a> &middot; <a href="../cv.html">CV</a> &middot; <a href="2026-12-18-claude-conjectures-scorecard.html">Scorecard</a></span>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
