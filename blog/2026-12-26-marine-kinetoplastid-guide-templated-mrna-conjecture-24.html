@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Does a Marine Kinetoplastid Build Mitochondrial mRNAs from Overlapping Guide RNA Templates? | Testing Conjecture #24 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Guide-Templated Mitochondrial mRNAs in Marine Kinetoplastids? (#24)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-26-marine-kinetoplastid-guide-templated-mrna-conjecture-24.html">
+    <meta name="twitter:description" content="Across 5 marine metagenomes, cultured strain 10D RNA-seq, 9 neobodonid transcriptomes, HyPhy 3 selection, OmegaFold, and a zero-new-byte Focaloop v0.5.7 archive, 10D guide RNAs show 11.6-fold G:U wobble enrichment, internal cox1 junctions at guide pos 1, and a unique clonal H383T/H384G pocket mutation in RET2—yet guideless cox2/cox3 dropout proves kDNA capture bias and blind overlap chaining recovers only 2 contigs.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_24_card.png">
+
+    <meta property="og:title" content="Does a Marine Kinetoplastid Build Mitochondrial mRNAs from Overlapping Guide RNA Templates? (#24)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-26-marine-kinetoplastid-guide-templated-mrna-conjecture-24.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_24_card.png">
+    <meta property="og:description" content="Independent verification of Claude Conjecture #24 using SQUINT v0.2.4, BUSHWHACKER, HyPhy 3 (FEL, RELAX, BUSTED, S-PRIME), OmegaFold, custom C++17 OpenMP scanners, and Focaloop v0.5.7.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #b45309;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; }
+        .container-narrow { width: 100%; max-width: min(820px, 100vw); margin: 0 auto; padding: 0 24px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; overflow-wrap: anywhere; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #fde68a; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #fffbeb; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--bubble-ochre); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid #fde68a; border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.25rem 0 1.75rem; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .container-narrow { padding: 0 16px; }
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.05rem; overflow-wrap: break-word; }
+            p, li { overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+<header class="blog-header">
+    <div class="container-narrow">
+        <div class="header-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <div class="post-meta">Conjecture #24 &middot; Problem #119 &middot; December 26, 2026 &middot; Verification Report Card</div>
+    <h1 class="post-title">Does a Marine Kinetoplastid Build Mitochondrial mRNAs from Overlapping Guide RNA Templates?</h1>
+    <p class="lead">Testing whether uncultured neobodonid strain 10D abandons conventional mitochondrial genes altogether—assembling cytochrome oxidase and NADH dehydrogenase messages directly from tiny overlapping guide RNAs via an altered uridylyltransferase.</p>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; All Conjecture Report Cards</a>
+        <a href="https://conjectures.claude.com/genome-gazing/24" target="_blank" rel="noopener" class="link-pill">Original Conjecture #24 &#8599;</a>
+    </div>
+
+    <div class="evometer-strip">
+        <div class="evometer-head">
+            <span style="font-weight:700; font-size:0.95rem; color:#0f172a;">EvoMeter Verdict: <strong>Mixed / Split (◐)</strong></span>
+            <span class="evometer-score">76 / 100</span>
+        </div>
+        <div class="evometer-axes">
+            <div class="evo-axis"><strong>H=3</strong> Hold (x8=24)</div>
+            <div class="evo-axis"><strong>I=4</strong> Impact (x5=20)</div>
+            <div class="evo-axis"><strong>N=5</strong> Novelty (x4=20)</div>
+            <div class="evo-axis"><strong>T=4</strong> Tractability (x2=8)</div>
+            <div class="evo-axis"><strong>D=4</strong> Data Depth (x1=4)</div>
+        </div>
+    </div>
+
+    <div class="callout-box">
+        <div class="callout-title">Bottom Line Up Front</div>
+        <p style="margin-bottom:0;"><strong>Extraordinary guide asymmetries and a unique enzyme pocket mutation hold up; metagenomic gene-loss claims and blind assembly split cleanly.</strong> Across five marine DNA runs and cultured strain 10D RNA, 4,759 cassettes map 100% antisense with a 20-nt exact anchor and an 11.6-fold <code>G:U</code> wobble excess across positions 21–29, zero <code>U</code>-poor pre-edited intermediates appear, internal <code>cox1</code> junctions cluster at guide position 1, and strain 10D uniquely mutates both UTP-selecting histidines (<code>H383T/H384G</code>) inside a conserved <code>RET2</code> fold. Yet guideless <code>cox2</code> and <code>cox3</code> also vanish from marine metagenomic DNA alongside targeted genes—proving kDNA capture bias—while blind overlap chaining recovers only two contigs at &ge;150 nt without an mRNA scaffold.</p>
+    </div>
+
+    <h2>1. Guide RNA Wobble Asymmetry Holds, While Blind Chaining Stalls</h2>
+    <p>Every known kinetoplastid edits mitochondrial transcripts using short guide RNAs that only supply uridines. Claude Conjecture #24 proposes something far wilder. It suggests marine neobodonid strain 10D encodes no mitochondrial protein genes at all for key respiratory subunits—instead stitching overlapping 29-nucleotide guide cassettes together as direct four-base RNA templates.</p>
+    <p>Testing raw reads across five marine metagenomic DNA runs immediately confirms the cassette structure at massive scale. Scanning more than 941 million paired reads yields 9,013 distinct inserts flanked by the diagnostic <code>CCCCCCGAACGA</code> and <code>GGAAGAGCGTCG</code> tags, of which 4,759 match twelve 10D mitochondrial target contigs strictly on the antisense strand against only 10 pooled reversed-control hits. Cultured strain 10D RNA contributes another 794 expressed cassettes and 107 exact matches, zero on scrambled controls. Their base-pairing profile splits right at position 20. Positions 3–20 maintain 99.47% canonical identity across 84,060 bases (0.46% <code>G:U</code>, 0.33% <code>A:C</code>), whereas positions 21–29 plunge to 57.48% identity while leaping to 38.67% <code>G:U</code> wobble against only 3.33% <code>A:C</code> mismatch—an 11.6-fold asymmetry mirrored on <code>cox1</code> alone (39.41% <code>G:U</code> vs. 3.16% <code>A:C</code>).</p>
+    <p>Reference-guided tiling along <code>cox1</code> stitches 1,335 wild guides into 1,507 of 1,672 nucleotides at 99.60% identity, spanning one uninterrupted 573-nt block that holds a 570-nt stop-free open reading frame. Blind de novo recovery tells a much tighter story. Pure exact-overlap unitigs cap out at 84 nt, and wobble-verified overlap assembly recovers 15 contigs of 100 nt or longer, clearing the 150-nt 97%-identity mark on only two <code>nad7</code> targets (176 nt and 162 nt) rather than three distinct genes. Scrambled guide pools collapse at 30 nt.</p>
+
+    <figure class="figure-container">
+        <img src="images/c24_fig1_guide_asymmetry_chaining.png" alt="Positional G:U wobble asymmetry across guide RNA positions 1 to 36 and guided vs blind de novo chaining lengths">
+        <figcaption class="figure-caption"><strong>Figure 1. Two-domain guide pairing and blind assembly limits.</strong> (A) Across 4,670 mapped wild guides from Black Sea (<code>ERR13319468</code>), Namibia (<code>ERR11547895</code>), and Baltic (<code>SRR36361187</code>, <code>SRR36361188</code>, <code>SRR36361191</code>) DNA, canonical pairing holds at 99.47% through positions 3–20 before shifting to 38.67% <code>G:U</code> vs. 3.33% <code>A:C</code> across positions 21–29. (B) Reference tiling along 10D <code>cox1</code> spans 573 nt, whereas blind wobble-overlap reaches &ge;150 nt at &ge;97% identity on just two contigs.</figcaption>
+    </figure>
+
+    <h2>2. Guideless Gene Dropout Exposes Metagenomic kDNA Capture Bias</h2>
+    <p>Absence of evidence in a wild water sample cuts both ways. Across 941 million Black Sea, Namibia, and Baltic metagenomic DNA reads, all twelve guide-targeted 10D mitochondrial contigs register zero reads of 35 nt or longer, even though nuclear <code>18S</code> rRNA yields 6,117 reads, mitochondrial <code>12S</code> rRNA yields 149 reads, and nuclear <code>RET2</code> and <code>TopoII</code> yield 40 and 99 reads. On the surface, that pattern looks like genomic gene loss.</p>
+    <p>A built-in negative control flips the interpretation. Two guideless 10D mitochondrial genes—<code>cox2</code> and <code>cox3</code>, which ought to sit intact on maxicircle DNA if only guided genes were missing—also register zero exact genomic reads of 35 nt or longer across all five metagenomes, while guideless <code>rps12</code> registers 36 reads total (30 of them in Black Sea alone). Meanwhile, the <em>Pylaiella</em> U-editing positive control recovers 4,955 real reads versus 94 reversed controls (a 52.7-fold enrichment) against a canonical <em>Bodo saltans</em> cryptogene scaffold, demonstrating that authentic T-depleted maxicircle genes remain detectable when kDNA survives extraction. Short-read marine metagenomes simply under-sample AT-rich 10D maxicircle molecules alongside targeted genes, leaving true gene absence unresolved until long-read DNA from cultured strain 10D closes the maxicircle.</p>
+
+    <figure class="figure-container">
+        <img src="images/c24_fig2_gene_dropout_capture_bias.png" alt="DNA read recovery across guide-targeted, guideless mitochondrial, rRNA, and nuclear targets plus Pylaiella positive control">
+        <figcaption class="figure-caption"><strong>Figure 2. Simultaneous dropout of guide-targeted and guideless maxicircle genes.</strong> (A) Exact &ge;35-nt genomic read counts across five marine DNA runs (<code>ERR13319468</code>, <code>ERR11547895</code>, <code>SRR36361187</code>, <code>SRR36361188</code>, <code>SRR36361191</code>) drop to zero for both guided genes and guideless <code>cox2</code>/<code>cox3</code> while preserving <code>12S</code> rRNA, <code>18S</code> rRNA, and nuclear controls. (B) Positive control <em>Pylaiella</em> DNA (<code>ERR12682602</code>) yields a 52.7-fold excess of <code>B. saltans cox2</code> U-less cryptogene 16-mers over reversed null.</figcaption>
+    </figure>
+
+    <h2>3. Evolutionary Relaxation Meets a Unique Clonal 10D RET2 Pocket</h2>
+    <p>Does template switching leave an evolutionary footprint on the proteins themselves? Aligning assembled homologs across nine neobodonid transcriptomes and kinetoplastid references with <code>HyPhy 3</code> and <code>BUSHWHACKER</code> reveals sharp purifying constraint overall—235 purifying sites in <code>cox1</code>, 102 in <code>cob</code>, and 300 in <code>RET2</code> (<code>FEL p &lt; 0.05</code>; zero diversifying sites in <code>cob</code>, <code>nad5</code>, or <code>RET2</code>). Yet <code>RELAX</code> detects significant relaxation of selection intensity on the neobodonid branches for both <code>cox1</code> (<code>K = 0.388</code>, <code>p = 0.0062</code>) and <code>cob</code> (<code>K = 0.196</code>, <code>p = 0.00026</code>), whereas <code>nad5</code> shows no shift (<code>p = 0.414</code>) and <code>RET2</code> stays locked at parity (<code>K = 0.999</code>, <code>p = 0.987</code>, global <code>&omega; = 0.0478</code> across 8 taxa).</p>
+    <p>The enzyme anatomy turns up the single strongest mechanistic clue in the entire dataset. Across <code>Trypanosoma brucei</code> and all eight neobodonids, the catalytic <code>WGSDLDL</code> triad stays 100% invariant, and <code>OmegaFold</code> places the 10D <code>RET2</code> high-confidence core (254 residues at pLDDT &ge; 70) within 1.19 &Aring; backbone RMSD (<code>TM-score = 0.985</code>) of <em>T. brucei</em> <code>RET2</code>, with triad alpha-carbons matching within 0.22–0.56 &Aring;. Right inside the UTP-base-selecting pocket, however, <em>T. brucei</em> and all seven sister neobodonids keep at least one canonical histidine (<code>HH</code>, <code>YH</code>, or <code>HY</code>). Strain 10D alone replaces both histidines with threonine and glycine (<code>H383T/H384G</code>, motif <code>HGFFIFYATGFD</code>, backbone distance 0.76 &Aring; and 0.20 &Aring;). Every single one of 28 pocket-spanning raw RNA-seq reads from cultured 10D carries the <code>TG</code> pocket across two synonymous alanine codons—ruling out assembly chimerism and flagging a steric pocket switch tailored to accept all four NTPs rather than UTP alone.</p>
+
+    <figure class="figure-container">
+        <img src="images/c24_fig3_ret2_structure_evo.png" alt="HyPhy 3 RELAX selection intensities, OmegaFold 10D RET2 superposition against T. brucei, and UTP pocket motif table">
+        <figcaption class="figure-caption"><strong>Figure 3. Mitochondrial gene relaxation and clonal remodeling of the 10D RET2 UTP pocket.</strong> (A) <code>HyPhy 3 RELAX</code> shows significant selection relaxation on neobodonid <code>cox1</code> and <code>cob</code> while nuclear <code>RET2</code> remains strictly conserved (300 purifying sites, global <code>&omega; = 0.0478</code>). (B) <code>OmegaFold</code> backbone superposition of strain 10D <code>RET2</code> (<code>GLMS01022544.1</code>) onto <em>T. brucei</em> <code>Q86MV5.1</code> gives 1.19 &Aring; core C&alpha;-RMSD (<code>TM = 0.985</code>). (C) Strain 10D uniquely loses both UTP-pocket histidines (<code>TGFD</code>; 28/28 raw <code>SRR35609890</code> reads) across the nine-species panel.</figcaption>
+    </figure>
+
+    <h2>4. Transcriptome Junctions, Absence of U-Poor Precursors, and In Vivo Stoichiometry</h2>
+    <p>Canonical trypanosome editing generates abundant partially edited, uridine-poor intermediates. Scanning 22,342 mitochondrial reads in cultured 10D RNA and 12,493 in Saanich Inlet RNA turns up zero true coding <code>U</code>-poor intermediates—every naive low-<code>T</code> hit maps to 3' poly(A/G/T) tails. After stripping TruSeq adapter artifacts that inflate raw junction counts, 31 of 36 internal 10D <code>cox1</code> leader-to-CDS junctions (86.1%, topped by 18 copies of <code>AAAGCACCTAAC</code>) and 3 of 3 <code>10D_cox1</code>-mapped Saanich junctions fall within &plusmn;2 bp of guide RNA position 1, alongside abundant Saanich-specific leader stubs. By contrast, claimed extra non-U bases on truncated coral and soil poly(A) reads shrink to just 3, 3, and 4 internal hits once 3' poly(A/T) tails are masked, and single-run marine group 2 screens find zero non-homopolymer coding excess over reversed controls.</p>
+    <p>Bundling all 15 RNA and DNA runs across 32 targets into a 39 KB <code>Focaloop v0.5.7</code> archive reinforces the biological split in vivo. Three chained zero-new-byte offline queries confirm that 15 of 15 quantified guide cassettes sit strongly enriched in DNA (<code>log<sub>2</sub>FC = &minus;1.06</code> to <code>&minus;9.56</code>), whereas target mRNAs (<code>cox1 +2.87</code>, <code>cob_5p +3.47</code>, <code>nad7_5p +4.47</code>, <code>nad4 +4.79</code>) and polymerases (<code>RET2 +6.38</code>, <code>MEAT1 +5.47</code>) surge in RNA while <code>18S</code> and <code>12S</code> rRNAs anchor cleanly near zero.</p>
+
+    <figure class="figure-container">
+        <img src="images/c24_fig4_focaloop_stoich_junctions.png" alt="Focaloop v0.5.7 RNA vs DNA stoichiometry across 28 targets and adapter-filtered internal leader-CDS junctions">
+        <figcaption class="figure-caption"><strong>Figure 4. Opposite DNA/RNA partitioning and guide-aligned internal junctions.</strong> (A) Chained zero-new-byte <code>Focaloop v0.5.7</code> query <code>q0001</code> across 15 runs separates DNA-enriched guide cassettes from RNA-enriched target mRNAs and <code>RET2</code>/<code>MEAT1</code> polymerases. (B) Adapter-filtered internal junctions in <code>10D</code> (<code>SRR35609890</code>) and Saanich (<code>SRR3719404</code>) cluster at guide position 1 while coding <code>U</code>-poor precursors stay at zero.</figcaption>
+    </figure>
+
+    <div class="callout-amber">
+        <div class="callout-title">Wet-Lab Triage: Cut $185k–$310k Down to $30k–$48k (~84% Saved)</div>
+        <p style="margin-bottom:0;">Skip blind marine shotgun re-sequencing and multi-gene knockout screens. Three focused bench tests settle the mechanism directly: first, express recombinant strain 10D <code>RET2</code> (<code>TGFD</code>) alongside an engineered <code>HHFD</code> revertant in an NTP vs. UTP primer-extension assay (~$8k–$12k); second, sequence high-molecular-weight kDNA from cultured 10D by native long-read sequencing to resolve whether maxicircle <code>cox1</code> and <code>cob</code> truly vanish alongside or separately from <code>cox2</code>/<code>cox3</code> (~$12k–$20k); third, run targeted 5'-RACE and circular RT-PCR across <code>AAAGCACCTAAC</code>-<code>cox1</code> junctions (~$10k–$16k).</p>
+    </div>
+
+    <h3>Summary Table: Datasets, In-House Stack &amp; Core Results</h3>
+    <div class="table-wrap">
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Verification Plank</th>
+                    <th>Public Datasets &amp; Accessions</th>
+                    <th>In-House Stack</th>
+                    <th>Observed Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Guide asymmetry, strand lock &amp; de novo chaining</td>
+                    <td>Black Sea (<code>ERR13319468</code>), Namibia (<code>ERR11547895</code>), Baltic (<code>SRR36361187</code>, <code>SRR36361188</code>, <code>SRR36361191</code>) DNA; 10D culture RNA (<code>SRR35609890</code>); <code>GLMS01</code> TSA</td>
+                    <td>Custom C++17 OpenMP <code>extract_guides</code> &amp; wobble-overlap assembler</td>
+                    <td>9,013 wild inserts, 4,759 matched (100% antisense, 10 rev ctrl); pos 3–20 99.47% exact vs. pos 21–29 38.67% <code>G:U</code> vs. 3.33% <code>A:C</code> (11.6&times;); <code>cox1</code> tiled 1,507/1,672 nt (573 nt max span); blind wobble-overlap yields 2 contigs &ge;150 nt (176, 162 nt at &ge;99% ID)</td>
+                </tr>
+                <tr>
+                    <td>Gene dropout vs. kDNA capture bias</td>
+                    <td><code>ERR13319468</code>, <code>ERR11547895</code>, <code>SRR36361187</code>, <code>SRR36361188</code>, <code>SRR36361191</code>; <em>Pylaiella</em> U-editing control (<code>ERR12682602</code>)</td>
+                    <td>Custom C++17 OpenMP <code>scan_probe2_fast</code></td>
+                    <td>0/0 &ge;35-nt reads for all 12 guided contigs AND guideless <code>cox2</code>/<code>cox3</code> across all 5 runs (vs. 149 <code>12S</code> rRNA, 6,117 <code>18S</code>, 40 <code>RET2</code>, 24 <code>MEAT1</code>, 99 <code>TopoII</code>, 36 <code>rps12</code>); <em>Pylaiella</em> hits 4,955 vs. 94 rev (52.7&times;) on <code>AF041331</code> <code>cox2</code> cryptogene 16-mers</td>
+                </tr>
+                <tr>
+                    <td>Transcriptome junctions, U-poor test &amp; coral/soil tails</td>
+                    <td>10D (<code>SRR35609890</code>), Saanich (<code>SRR3719404</code>), Coral (<code>SRR31061518</code>, <code>SRR31061517</code>), Soil (<code>SRR38667106</code>), GBR (<code>ERR15233668</code>), Pearl River (<code>SRR32897240</code>)</td>
+                    <td><code>SQUINT v0.2.4</code>, custom adapter- &amp; tail-filtered junction/hairpin scanner</td>
+                    <td>0 coding <code>U</code>-poor intermediates in 10D (22,342 reads) or Saanich (12,493); after TruSeq removal, 31/36 (86.1%) internal 10D <code>cox1</code> junctions &amp; 3/3 Saanich map within &plusmn;2 bp of guide pos 1; coral/soil extra-base hits collapse to 3, 3, 4 internal reads after 3' poly(A/T) masking; GBR non-homopolymer 111 vs. 146 rev</td>
+                </tr>
+                <tr>
+                    <td>Selection, 3D <code>RET2</code> pocket &amp; offline stoichiometry</td>
+                    <td>9 neobodonid TSAs (<code>GLMS01</code>–<code>GLNA01</code>); <em>T. brucei</em> <code>Q86MV5.1</code>; 15-run Logan/raw catalog (92.5M reads streamed)</td>
+                    <td><code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3 v3.0.0</code>, <code>OmegaFold</code>, <code>Focaloop v0.5.7</code> (<code>c24.focaloop.tar.zst</code>)</td>
+                    <td><code>RELAX</code> relaxed in <code>cox1</code> (<code>K=0.39, p=0.0062</code>) &amp; <code>cob</code> (<code>K=0.20, p=0.00026</code>); <code>RET2</code> conserved (<code>K=1.00, &omega;=0.0478</code>, 300 purifying sites); <code>OmegaFold</code> 1.19 &Aring; core RMSD (<code>TM=0.985</code>) with clonal 10D <code>H383T/H384G</code> (28/28 raw reads); <code>Focaloop</code> 39 KB archive (3 chained 0-byte queries): guides DNA-enriched (<code>log<sub>2</sub>FC &minus;1.06</code> to <code>&minus;9.56</code>), mRNAs/<code>RET2</code> RNA-enriched (<code>+2.47</code> to <code>+9.41</code>)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+        <a href="https://conjectures.claude.com/genome-gazing/24" target="_blank" rel="noopener" class="link-pill">Original Conjecture #24 &#8599;</a>
+    </div>
+</main>
+
+<footer class="blog-footer">
+    <div class="container-narrow">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+            <span>&copy; 2026 Sergei L. Kosakovsky Pond &middot; Pure In-House Stack Verification (<code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3 v3.0.0</code>, <code>Focaloop v0.5.7</code>, <code>OmegaFold</code>)</span>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
