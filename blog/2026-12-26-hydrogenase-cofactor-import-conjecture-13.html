@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #13 Verification: Do Bacteria Import the [FeFe]-Hydrogenase Cofactor?</title>
+  <meta name="description" content="Independent computational verification of Claude Conjecture #13 across 8,685 GTDB R232 bacterial genomes, decoy-filtered raw reads, HyPhy 3, BUSHWHACKER, OmegaFold, and Focaloop.">
+  <meta property="og:title" content="Conjecture #13: Bacterial [FeFe]-Hydrogenase Cofactor Import">
+  <meta property="og:description" content="33.1% of bacterial HydA+ genomes lack HydE/F/G maturases and show 5.9x enrichment for NMT1-like transporters, yet selection and pocket chemistry leave import unproved.">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_13_card.png">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_13_card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #4b5563;
+      --faint: #6b7280;
+      --rule: #e5e7eb;
+      --bg: #ffffff;
+      --panel: #f9fafb;
+      --accent: #b91c1c;
+      --teal: #0f766e;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+    }
+    * { box-sizing: border-box; }
+    img, svg { max-width: 100%; height: auto; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topnav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+    .topnav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .topnav a:hover { text-decoration: underline; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 1.04rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    blockquote.claim {
+      margin: 0 0 24px;
+      padding: 16px 20px;
+      background: var(--panel);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      font-style: italic;
+      color: var(--ink);
+    }
+    blockquote.claim cite {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--faint);
+    }
+    blockquote.claim a { color: var(--accent); }
+    .verdict-card {
+      border: 1px solid var(--amber-bd);
+      background: var(--amber-bg);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .verdict-badge {
+      display: inline-block;
+      background: var(--amber);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin: 18px 0 26px;
+    }
+    .evo-box {
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .evo-box .lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--faint);
+      font-weight: 700;
+    }
+    .evo-box .val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .evo-box.score {
+      background: #fffbeb;
+      border-color: var(--amber-bd);
+    }
+    .evo-box.score .val { color: var(--amber); }
+    h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      margin: 34px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      letter-spacing: -0.01em;
+    }
+    .evo-box .val, .verdict-badge, td:nth-child(4) {
+      font-family: "JetBrains Mono", monospace;
+    }
+    p {
+      margin: 0 0 16px;
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 26px 0;
+      padding: 12px;
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .triage-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 24px 0;
+      font-size: 0.94rem;
+    }
+    .triage-box strong { color: var(--teal); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 28px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    th {
+      background: var(--panel);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .footnav {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .footnav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footnav a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.6rem; }
+      main { padding: 18px 14px 48px; }
+      .evometer-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="topnav">
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+      <a href="../index.html">Home</a>
+      <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Conjectures Scorecard</a>
+    </div>
+    <span style="color:var(--faint);">Conjecture #13 · Problem #114 · Dec 26, 2026</span>
+  </header>
+
+  <div class="eyebrow">Independent Verification Report</div>
+  <h1>Do Some Bacteria Import Their [FeFe]-Hydrogenase Cofactor Instead of Building It?</h1>
+  <p class="subtitle">Testing maturase absence, transporter hitchhiking, protein selection, 3D binding pockets, and gut co-culture expression across thousands of bacterial genomes and transcriptomes.</p>
+
+  <blockquote class="claim">
+    "Some bacteria may import the di-iron cofactor of their [FeFe]-hydrogenase instead of building it"
+    <cite>Claude Conjecture #13 (Problem #114) · <a href="https://conjectures.claude.com/genome-gazing/13" target="_blank" rel="noopener">Original Claim</a></cite>
+  </blockquote>
+
+  <div class="verdict-card">
+    <div class="verdict-badge">VERDICT: MIXED / PARTIALLY SUPPORTED</div>
+    <p style="margin-bottom:0;">Maturase absence is real and massive, and enrichment for an uncharacterized ABC substrate-binding protein holds across sister pairs and unlinked loci. Yet three biochemical planks split: maturase-less enzymes lacking that transporter show modest relaxed selection, most transporter pockets lack iron-coordinating cysteines or histidines, and cross-feeding remains undemonstrated in culture.</p>
+  </div>
+
+  <div class="evometer-grid" aria-label="EvoMeter rubric breakdown">
+    <div class="evo-box score"><div class="lbl">EvoMeter</div><div class="val">76 / 100</div></div>
+    <div class="evo-box"><div class="lbl">Hold (H)</div><div class="val">3 / 5</div></div>
+    <div class="evo-box"><div class="lbl">Impact (I)</div><div class="val">5 / 5</div></div>
+    <div class="evo-box"><div class="lbl">Novelty (N)</div><div class="val">5 / 5</div></div>
+    <div class="evo-box"><div class="lbl">Test (T)</div><div class="val">4 / 5</div></div>
+    <div class="evo-box"><div class="lbl">Depth (D)</div><div class="val">4 / 5</div></div>
+  </div>
+
+  <h2>Why textbook hydrogenase biology looks broken</h2>
+  <p>Biology has a clean rule for making hydrogen gas. An enzyme called [FeFe]-hydrogenase carries an organometallic core, the H-cluster, whose di-iron subcluster must be forged inside the cell by three dedicated maturases: HydE, HydF, and HydG.</p>
+  <p>Drop any one of those three helper genes in the lab, and the enzyme comes off the ribosome dead. So the textbook says every bacterium that keeps an intact catalytic HydA subunit must also keep HydE, HydF, and HydG.</p>
+  <p>That rule breaks spectacularly in gut microbes. Common anaerobes like <em>Faecalibacterium prausnitzii</em> and <em>Roseburia inulinivorans</em> carry crisp, full-length catalytic hydrogenase genes while seemingly missing the entire assembly kit.</p>
+  <p>Claude Conjecture #13 proposes a daring fix. Instead of synthesizing the toxic di-iron cofactor at home, maturase-less bacteria scavenge it from neighbors through an NMT1-like ABC transporter. I tested every plank of that claim from scratch using our pure open-source stack.</p>
+
+  <h2>Maturase loss is real, not missing data</h2>
+  <p>First, I checked whether missing maturases are just genome assembly holes or divergent sequences missed by standard annotation tools. Using a custom six-frame bacterial codon translation and Smith-Waterman scanner across 8,685 high-quality GTDB R232 representative genomes, I found 752 bacteria encoding catalytic HydA with all three H-cluster binding motifs intact.</p>
+  <p>Exactly 249 of those 752 genomes, or 33.1%, lack all three maturases. That beats an independent three-gene assembly-gap expectation of 0.9 genomes by nearly three hundredfold, and beats even the worst-case assumption that all three maturases sit in one deletable contig gap (25.0 expected, binomial <em>p</em> = 2.8 &times; 10<sup>&minus;170</sup>).</p>
+  <p>Restricting to near-complete assemblies (&ge;99% complete) still leaves 27.8% (67 of 241) maturase-less. Single-contig closed chromosomes still reach 25.5% (12 of 47).</p>
+  <p>To test whether extreme sequence divergence hides real maturases in odd phyla, I ran a leave-one-phylum-out holdout experiment. Stripping every reference seed belonging to a given phylum before scanning positive controls across six major phyla still recalled 100.0% (50 of 50) of true HydE, HydF, and HydG proteins, whereas maturase-less genomes never cleared even one-third of the domain score threshold.</p>
+
+  <figure>
+    <img src="images/conjecture_13_fig1_maturase_loss.png" alt="Three-panel chart showing maturase-less HydA genomes across GTDB R232 vs gap nulls, 100% leave-one-phylum-out recall, and decoy-filtered raw WGS reads.">
+    <figcaption><strong>Figure 1. Maturase absence survives assembly-gap nulls, phylum holdouts, and raw sequencing reads.</strong> (A) Observed maturase-less fractions across 8,685 GTDB R232 genomes vastly exceed empirical 3-gene and single-locus completeness nulls and persist in closed single-contig chromosomes. (B) Holding out all reference seeds per phylum maintains 50/50 recall on positive controls. (C) Competitive raw-read screening with 400 radical-SAM and GTPase decoys recovers 22,516 strict HydA reads vs. only 1 HydG and 2 HydE across seven maturase-less isolates.</figcaption>
+  </figure>
+
+  <p>Raw sequencing reads settle the last assembly doubt, though with an unexpected trap. Without competitive decoys, short conserved motifs inside radical-SAM enzymes and generic GTPases fool naive read aligners into flagging thousands of bogus maturase hits.</p>
+  <p>Adding 400 bacterial radical-SAM and GTPase decoys clears that fog completely. Across seven maturase-less whole-genome sequencing runs, 22,516 strict reads matched HydA and 5,145 matched NMT1, versus just 1 HydG and 2 HydE reads when positive-control ratios predicted over 14,800.</p>
+  <p>Within one genus, <em>Roseburia inulinivorans</em> and <em>Roseburia intestinalis</em> form a clean mirror image. Both carry thousands of HydA DNA reads, yet one shows zero maturases and 483 NMT1 reads while its sister carries zero NMT1 and 2,216 maturase reads. Short 36-base reads from <em>Spirochaeta africana</em> match HydA and NMT1 at ~0.85 reads per base.</p>
+
+  <h2>An unlinked transporter tracks maturase loss</h2>
+  <p>Next I tested whether NMT1-like substrate-binding proteins associate specifically with maturase-less HydA rather than ancestry, genome size, or local hitchhiking. In the 8,685-genome census, NMT1 appeared in 40.6% of maturase-less HydA+ bacteria versus 10.3% of maturase-encoding peers (odds ratio 5.93, <em>p</em> = 6.7 &times; 10<sup>&minus;20</sup>) and 1.5% of HydA-negative bacteria.</p>
+  <p>Adding 3,194 targeted genomes from mixed families yielded 48 genus and 37 family sister pairs matched on size and ATPase repertoire. Family pairs stayed balanced on size and ATPases, yet discordant pairs broke 13 to 2 toward NMT1 in the maturase-less partner (McNemar <em>p</em> = 0.0074).</p>
+
+  <figure>
+    <img src="images/conjecture_13_fig2_nmt1_controls.png" alt="Three-panel figure comparing NMT1 prevalence across cohorts and sister pairs, odds ratios across held-out families and negative control families, and operon genomic distances.">
+    <figcaption><strong>Figure 2. NMT1 enrichment holds across sister pairs, unseen taxonomic families, and unlinked chromosomal loci.</strong> (A) NMT1 prevalence in maturase-less vs. maturase-encoding HydA+ genomes across census, merged, genus-pair, and family-pair comparisons. (B) Odds ratios across fixed and 1,000 random 50/50 family holdouts, unlinked loci, and negative control families (TonB, [NiFe]-hydrogenase, NifH). (C) Over half (53.4%) of maturase-less NMT1+ loci lie unlinked (&gt;20 kb away or on separate contigs) from <em>hydA</em>.</figcaption>
+  </figure>
+
+  <p>Phylogenetic generalization also passed cleanly. Across 1,000 random 50/50 splits of 264 HydA+ families, unseen test halves produced a median odds ratio of 4.85, with 93.3% exceeding 2.0 at <em>p</em> &lt; 0.01.</p>
+  <p>Nor is the link a byproduct of local operon hitchhiking. Over half (53.4%, or 213 of 399) of maturase-less NMT1 genes sit more than 20 kilobases away from <em>hydA</em> or on separate contigs, and restricting strictly to unlinked loci still yields a twofold enrichment (<em>p</em> = 9.6 &times; 10<sup>&minus;11</sup>).</p>
+  <p>Negative control families rule out generic transporter expansion. TonB shows zero enrichment, and both [NiFe]-hydrogenases and NifH nitrogenases are significantly depleted in maturase-less bacteria rather than compensating for a dead enzyme.</p>
+
+  <h2>Where the import model splits and stalls</h2>
+  <p>Once I moved from genome presence to molecular evolution and 3D structure, the tidy story fractured. Using SQUINT codon alignments, BUSHWHACKER trees, and HyPhy 3 across 85 family-diverse HydA sequences (526 codons), I compared maturase-less genomes with NMT1, maturase-less genomes without NMT1, and maturase-encoding controls.</p>
+  <p>The original claim argued that HydA without an importer showed zero relaxation of selection. My HyPhy 3 RELAX triangle caught a clear discrepancy: HydA with NMT1 indeed matched controls (<em>K</em> = 1.02, <em>p</em> = 0.385), whereas maturase-less HydA lacking NMT1 showed modest but reproducible relaxation against both controls (<em>K</em> = 0.917, <em>p</em> = 0.0035) and NMT1 carriers (<em>K</em> = 0.927, <em>p</em> = 0.025).</p>
+  <p>Even so, those importer-less genes are not pseudogenes. FEL finds 93.9% of HydA codons under purifying selection with zero positively selected sites, S-PRIME detects conserved hydrophobicity and volume across the core, and all three H-cluster motifs stay intact.</p>
+
+  <figure>
+    <img src="images/conjecture_13_fig3_hyphy_omegafold.png" alt="Three-panel figure showing HyPhy 3 RELAX selection intensity K across HydA subgroups, S-PRIME biophysical constraint counts plus BUSHWHACKER co-phylogeny metrics, and OmegaFold TM-scores vs PDB 3HN0 with 7A cleft chemistry.">
+    <figcaption><strong>Figure 3. Selection nuance, loose co-phylogeny, and non-thiolate cleft chemistry.</strong> (A) HyPhy 3 RELAX reveals intact selection intensity in NMT1 carriers (<em>K</em> = 1.02) alongside mild relaxation in importer-less HydA (<em>K</em> = 0.92). (B) S-PRIME highlights strong hydrophobicity and volume conservation across HydA while BUSHWHACKER trees show low split concordance (RF = 0.928) but significant patristic Mantel correlation (<em>r</em> = 0.535). (C) OmegaFold models match the 3HN0 fold tightly (TM 0.68&ndash;0.79), yet four core maturase-less pockets lack Cys and His.</figcaption>
+  </figure>
+
+  <p>Co-phylogeny across 45 shared taxa tells a mobile story rather than strict co-speciation. HydA and NMT1 BUSHWHACKER trees share only 3 of 80 splits (normalized Robinson-Foulds distance 0.928), yet patristic distances correlate moderately (Mantel <em>r</em> = 0.535, <em>p</em> = 0.001) alongside episodic diversification inside NMT1 (BUSTED <em>p</em> = 3.4 &times; 10<sup>&minus;9</sup>).</p>
+  <p>Structural modeling exposed the deepest biochemical gap. All seven bacterial NMT1 proteins folded tightly onto the <em>Parabacteroides</em> crystal template in OmegaFold (TM-score 0.68 to 0.79, core RMSD 1.29 to 1.65 &Aring;), clearly outscoring unrelated sulfate and thiamin binding controls.</p>
+  <p>Yet inspecting every residue within 7 &Aring; of the bound ligand cavity revealed zero cysteines and zero histidines in <em>Atopobium parvulum</em>, <em>Roseburia inulinivorans</em>, <em>Faecalibacterium prausnitzii</em>, and <em>Spirochaeta africana</em>. Acidic and aromatic residues line those pockets just like classic pyrimidine or thiamin-precursor binders, leaving open how such a cavity could cradle a naked, water-sensitive di-iron organometallic cluster without protective thiolate ligands.</p>
+
+  <h2>Expression and the monoculture hydrogen paradox</h2>
+  <p>A handful of maturase-less bacteria still present an authentic physiological puzzle. Neither <em>Spirochaeta africana</em>, <em>Defluviitoga tunisiensis</em>, nor the high-hydrogen isolate <em>Gemmiger</em> strain CC00311 encodes HydE, HydF, HydG, or compensating [NiFe]-hydrogenases or nitrogenases, yet all three place NMT1 directly beside or near HydA.</p>
+  <p>To check whether these genes actually switch on together, I built a 77-kilobyte Focaloop expression archive across 28 RNA-seq and human gut metatranscriptome libraries (20.6-fold wire reduction), followed by three offline zero-byte queries.</p>
+
+  <figure>
+    <img src="images/conjecture_13_fig4_focaloop_expression.png" alt="Two-panel Focaloop expression chart showing co-culture vs monoculture and human gut metatranscriptome log2 fold changes alongside streamed monoculture read depths for F. prausnitzii, Gemmiger CC00311, and O. umbonata.">
+    <figcaption><strong>Figure 4. Maturase-less <em>hydA</em> and <em>nmt1</em> transcribe constitutively in monoculture, co-culture, and the human gut.</strong> (A) Offline Focaloop queries show both <em>hydA</em> and <em>nmt1_sbp</em> expressed in <em>F. prausnitzii</em> monoculture without selective co-culture induction, alongside strong in vivo gut metatranscriptome expression in <em>R. inulinivorans</em>. (B) Both high-hydrogen <em>Gemmiger</em> CC00311 and trace-hydrogen <em>Olsenella umbonata</em> transcribe <em>hydA</em> and <em>nmt1_sbp</em> heavily in pure culture.</figcaption>
+  </figure>
+
+  <p>Contrary to a simple partner-induced switch, <em>Faecalibacterium prausnitzii</em> transcribes both <em>hydA</em> and its NMT1 binding protein at thousands of counts in pure monoculture, with no selective boost in three-species co-culture. Even more tellingly, trace-hydrogen <em>Olsenella umbonata</em> and vigorous hydrogen producer <em>Gemmiger</em> CC00311 both transcribe <em>hydA</em> and <em>nmt1</em> heavily in pure culture, meaning monoculture quiescence is post-transcriptional rather than promoter silence.</p>
+  <p>What remains missing is direct chemical proof. Nearly all Patescibacteriota (34 of 35 HydA+ genomes) and <em>Mesotoga prima</em> lack both maturases and NMT1, while maturase-competent <em>Thermotoga maritima</em> keeps an NMT1 homolog next to hydrogenase, so alternative cluster assembly, dual-use thiamin uptake, or cross-feeding still needs wet-lab tests.</p>
+
+  <div class="triage-box">
+    <strong>Wet-Lab Triage ($82k &rarr; $19k, 77% saved):</strong> Skip broad multi-strain hydrogen screens and metagenomic fishing. Put one targeted spent-medium complementation and isotopic di-iron MS assay directly on <em>Roseburia inulinivorans</em> vs. <em>Roseburia intestinalis</em> (plus a clean <em>nmt1</em> knockout in <em>Gemmiger</em> CC00311 and <em>Olsenella umbonata</em>).
+  </div>
+
+  <h2>Evidence Ledger</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Probe / Dataset</th>
+          <th>Method / Source</th>
+          <th>Sample / Scope</th>
+          <th>Key Observed Metric</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>GTDB R232 assembly-gap &amp; closed genome check</td>
+          <td>6-frame Table-11 + OpenMP BLOSUM62 SW</td>
+          <td>8,685 HQ reps (&ge;90% CheckM2); 752 intact HydA+</td>
+          <td>249/752 (33.1%) ML vs. 0.93 indep. / 25.0 single-locus null (<em>p</em> = 2.8e-170); 27.8% (&ge;99%); 25.5% (1-ctg)</td>
+          <td>Confirmed</td>
+        </tr>
+        <tr>
+          <td>Leave-one-phylum-out seed sensitivity</td>
+          <td>Holdout HydE/F/G seed sets across 6 phyla</td>
+          <td>50 Mat+ controls + 30 ML genomes</td>
+          <td>100.0% (50/50) recall on HydE, HydF, HydG; ML max SW: HydG = 0, HydE &le; 149 (cutoff 450)</td>
+          <td>Confirmed</td>
+        </tr>
+        <tr>
+          <td>Decoy-competitive raw sequencing reads</td>
+          <td>400 rSAM/GTPase decoys + 24-mer DNA check</td>
+          <td>16 SRA/ENA runs (ERR11817414, SRR24651191, SRR24651198, SRR1518546, ERR433496, SRR10092497, SRR3926971, SRR3923931 vs. 6 controls)</td>
+          <td>7 ML WGS: 22,516 HydA, 5,145 NMT1, 5,979 RecA vs. 1 HydG &amp; 2 HydE (14,866 expected); SRR3923931 ~0.85 reads/bp on HydA &amp; NMT1</td>
+          <td>Confirmed</td>
+        </tr>
+        <tr>
+          <td>NMT1 enrichment &amp; matched sister pairs</td>
+          <td>GTDB R232 + 3,194 pair reps; CheckM2 &amp; ABC_ATPase matched</td>
+          <td>8,685 census; 11,879 merged; 48 genus &amp; 37 family pairs</td>
+          <td>Census OR = 5.93 (<em>p</em> = 6.7e-20); Family pairs 51.4% vs. 21.6%, discordant 13:2 (McNemar <em>p</em> = 0.0074; size <em>p</em> = 0.26, ABC <em>p</em> = 0.37)</td>
+          <td>Confirmed</td>
+        </tr>
+        <tr>
+          <td>Held-out families, unlinked loci &amp; control families</td>
+          <td>1,000x 50/50 family CV; contig distance; TonB/NiFe/NifH</td>
+          <td>264 HydA+ families; 2,192 ML/Mat+ genomes</td>
+          <td>Median held-out OR = 4.85 (93.3% OR&gt;2 &amp; <em>p</em>&lt;0.01); 53.4% ML+NMT1+ unlinked (&gt;20kb/sep, OR = 2.03, <em>p</em> = 9.6e-11); TonB p = 0.68, NiFe OR = 0.29</td>
+          <td>Confirmed</td>
+        </tr>
+        <tr>
+          <td>Post-Sep-2025 replication panel</td>
+          <td>6-frame SW scan on GenBank releases &ge;2025-09-04</td>
+          <td>650 genomes (533 HydA+: 9 ML, 515 Mat+)</td>
+          <td>0/9 new ML assemblies regained maturases (<em>Faecousia</em>, <em>Parabacteroides</em>, <em>Blautia</em>); 5/9 carry NMT1 (Mat+ skewed by 378 <em>C. perfringens</em>)</td>
+          <td>Nuanced</td>
+        </tr>
+        <tr>
+          <td>HydA selection, co-phylogeny &amp; biophysical constraints</td>
+          <td>SQUINT v0.2.4, BUSHWHACKER, HyPhy 3 v3.0.0</td>
+          <td>85 HydA families (526 codons); 45 shared HydA+NMT1</td>
+          <td>RELAX ML_Imp vs Mat+ <em>K</em> = 1.02 (<em>p</em> = 0.385); ML_NoImp vs Mat+ <em>K</em> = 0.917 (<em>p</em> = 0.0035); FEL 93.9% purifying; RF = 0.928, Mantel <em>r</em> = 0.535 (<em>p</em> = 0.001)</td>
+          <td>Split</td>
+        </tr>
+        <tr>
+          <td>NMT1 3D fold &amp; ligand cleft chemistry</td>
+          <td>OmegaFold aligned to PDB 3HN0 (chain A)</td>
+          <td>10 models (7 bacterial NMT1 + 3HN0 + SsuA/ThiY)</td>
+          <td>TM 0.677&ndash;0.788, RMSD 1.29&ndash;1.65 &Aring;; 4/7 ML clefts (<em>A. parvulum</em>, <em>R. inulinivorans</em>, <em>F. prausnitzii</em>, <em>S. africana</em>) have Cys=0, His=0 within 7 &Aring;</td>
+          <td>Gap</td>
+        </tr>
+        <tr>
+          <td>Monoculture, co-culture &amp; gut expression</td>
+          <td>Focaloop v0.5.7 over 28 Logan libraries (PRJNA445229, PRJEB70412, SRR8030284, PRJNA1401538)</td>
+          <td>41-gene panel; 77 KB archive; 3 offline 0-byte queries</td>
+          <td>20.6x wire reduction; <em>F. prausnitzii</em> hydA (9,494) &amp; nmt1 (4,654) constitutive in mono; <em>O. umbonata</em> transcribes both (83.7k / 91.4k reads) despite trace H2</td>
+          <td>Mixed</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="footnav">
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="../index.html">Home</a>
+      <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Conjectures Scorecard</a>
+    </div>
+    <a href="https://conjectures.claude.com/genome-gazing/13" target="_blank" rel="noopener">Original Conjecture #13 &rarr;</a>
+  </nav>
+</main>
+</body>
+</html>
