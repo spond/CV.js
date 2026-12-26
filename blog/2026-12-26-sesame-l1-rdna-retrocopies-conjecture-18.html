@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #18: Sesame L1 Retrotransposons Copy Host mRNAs into 18S Ribosomal DNA</title>
+  <meta name="description" content="Independent genome-scale verification of Claude Conjecture #18 across 468 sequencing runs, 194 Gb of long reads, HyPhy 3 selection tests, OmegaFold endonuclease folding, and Focaloop expression contrasts.">
+  <meta property="og:title" content="Conjecture #18: Sesame L1 Retrotransposons Copy Host mRNAs into 18S Ribosomal DNA">
+  <meta property="og:description" content="PacBio/ONT long reads, 15–19 bp target-site duplications, meristem L1 transcription, and SbfI-screened mutant lines corroborate 18S-targeted host retrocopying in sesame.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_18_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_18_card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #14171a;
+      --muted: #55606e;
+      --border: #e3e1d8;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header.top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+      font-size: 0.92rem;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 4.4vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 14px;
+      color: #0d1117;
+    }
+    .dek {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+      line-height: 1.55;
+    }
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin: 24px 0 32px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .verdict-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .verdict-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .evometer-score {
+      font-family: var(--serif);
+      font-size: 2.05rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .axes-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .axis-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .axis-box .ax-lbl {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .axis-box .ax-val {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+    .takeaways {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 26px 0 34px;
+    }
+    .tk-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .tk-cell .tk-num {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tk-cell h3 {
+      margin: 6px 0 6px;
+      font-size: 1.02rem;
+      line-height: 1.3;
+    }
+    .tk-cell .tk-body {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 400;
+      margin: 38px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    p {
+      margin: 0 0 16px;
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 26px 0 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    figure img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #f4f2eb;
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--mono); font-size: 0.86em; }
+    .note-box {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 22px 0;
+      font-size: 0.94rem;
+    }
+    footer.bottom-nav {
+      margin-top: 46px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    @media (max-width: 680px) {
+      .axes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .takeaways { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top-nav">
+      <div class="nav-links">
+        <a class="link-pill" href="../index.html">&larr; Back to blog</a>
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Conjectures Scorecard</a>
+      </div>
+      <div class="nav-links">
+        <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/18" target="_blank" rel="noopener">Original Conjecture #18 &nearr;</a>
+        <span class="mono" style="color: var(--muted);">Problem #115 &middot; 2026-12-26</span>
+      </div>
+    </header>
+
+    <div class="kicker">Genome Gazing &middot; Independent Verification &middot; Plant Retrotransposition</div>
+    <h1>Sesame L1 Retrotransposons Copy Host mRNAs into 18S Ribosomal DNA</h1>
+    <p class="dek">Long-read sequencing, target-site duplication mapping, protein folding, and meristem expression contrasts confirm that a sesame L1 element retrocopies dozens of spliced host transcripts directly into ribosomal DNA, while separating true germline mobilization from sequencing and outcrossing confounds.</p>
+
+    <section class="verdict-card" aria-label="Verdict and EvoMeter Score">
+      <div class="verdict-head">
+        <div style="flex: 1 1 420px;">
+          <span class="verdict-badge">&starf; CERTIFIED FRESH &middot; CORROBORATED</span>
+          <div style="margin-top: 8px; font-size: 0.94rem; color: var(--muted);">
+            Core mechanism verified across 468 genomic runs, 194.27 Gb PacBio/ONT reads, and 16 RNA/DNA libraries; two secondary baseline claims require qualification.
+          </div>
+        </div>
+        <div style="text-align: right; flex-shrink: 0;">
+          <div style="font-family: var(--mono); font-size: 0.72rem; color: var(--muted);">EVOMETER SCORE</div>
+          <div class="evometer-score">86 / 100</div>
+        </div>
+      </div>
+      <div class="axes-grid">
+        <div class="axis-box"><div class="ax-lbl">H &middot; Hold</div><div class="ax-val">4 / 5</div></div>
+        <div class="axis-box"><div class="ax-lbl">I &middot; Impact</div><div class="ax-val">4 / 5</div></div>
+        <div class="axis-box"><div class="ax-lbl">N &middot; Novelty</div><div class="ax-val">5 / 5</div></div>
+        <div class="axis-box"><div class="ax-lbl">T &middot; Tractability</div><div class="ax-val">5 / 5</div></div>
+        <div class="axis-box"><div class="ax-lbl">D &middot; Data Depth</div><div class="ax-val">4 / 5</div></div>
+      </div>
+    </section>
+
+    <div class="takeaways">
+      <div class="tk-cell">
+        <div class="tk-num">01 &middot; Long-Read Proof</div>
+        <h3>Direct Spliced Chimeras inside 18S</h3>
+        <div class="tk-body">PacBio and ONT molecules (194.27 Gb) carry 816 exon&ndash;exon junctions from 36 host genes covalently linked to intact 18S rDNA, alongside 38 short-read genes (15/32 carriers vs 0/32 non-carriers).</div>
+      </div>
+      <div class="tk-cell">
+        <div class="tk-num">02 &middot; Shared 15&ndash;19 bp TSDs</div>
+        <h3>One Nicking Pocket Drives Both</h3>
+        <div class="tk-body">Extending 5&prime; junction scanning to 10&ndash;25 bp target-site duplications boosts mRNA capture 54-fold and reveals a matching 15&ndash;19 bp duplication peak for both L1 and host mRNA insertions.</div>
+      </div>
+      <div class="tk-cell">
+        <div class="tk-num">03 &middot; Meristem Expression</div>
+        <h3>Bulk mRNA Abundance Fails to Explain Capture</h3>
+        <div class="tk-body">Focaloop shows L1 RNA peaking in shoot-tip meristems (&gt;26x random genomic windows), whereas copied host genes average only 1.78x expression and avoid top-500 housekeeping genes (3/72 vs 33.1 expected).</div>
+      </div>
+      <div class="tk-cell">
+        <div class="tk-num">04 &middot; Clean EMS Activity</div>
+        <h3>Clonal Private Jumps Survive Outcross Filtering</h3>
+        <div class="tk-body">Excluding 32 outcrossed mutant runs cuts unfiltered private 18S junctions from 62 to 42, yet all 42 clonal insertions remain below 0.70x fixed depth (4 host mRNAs vs 1 off-site L1), saving 63% in bench triage.</div>
+      </div>
+    </div>
+
+    <h2>Claim and Why It Matters</h2>
+    <p>Ribosomal DNA arrays are supposed to be repetitive factories for ribosome assembly, not dumping grounds for random protein-coding genes. Claude Conjecture #18 proposed something bolder for sesame: an active L1 retrotransposon that targets position 606 of the 18S ribosomal RNA gene also captures spliced host messenger RNAs in trans at roughly 4.6% to 5.5% of its 18S insertions, rivaling or exceeding human L1 retrocopying rates.</p>
+    <p>Testing this required peeling away several subtle traps. Short-read reference assemblies often collapse near-identical rDNA repeats and miss young insertions, while cultivar differences in intron presence, tissue culture contamination, and hidden outcrosses inside mutagenized populations can all mimic new retrotransposition.</p>
+
+    <h2>Specificity, Target-Site Duplications, and Outgroup Baselines</h2>
+    <p>Across 468 merged genomic and long-read sequencing runs, spliced host genes genuinely land inside the 18S position-606 hotspot. Four long-read datasets totaling 194.27 gigabases contain 816 exon&ndash;exon junction hits across 36 distinct host genes sitting directly on intact 18S reads, proving physical linkage without reference-mapping assumptions. Short-read assemblies of three PacBio cultivars independently revealed 89 genes with intron-loss polymorphisms relative to the reference cultivar; every single one of those 89 genes appears on non-18S long reads, establishing a clean filter so cultivar intron variants are never miscounted as novel 18S retrocopies.</p>
+    <p>Short-read scanning also exposed an algorithmic blind spot that explains why previous pipelines undercounted 5&prime; retrocopy junctions. Because L1 endonuclease nicks the bottom strand downstream of the left 18S boundary, target-site duplications routinely span 15 to 19 base pairs rather than 0 to 8 base pairs. Updating our custom C++ scanner to capture 10 to 25 base-pair duplications increased 5&prime; host-mRNA detection 54-fold across 50 deeply sequenced sesame lines, bringing the 5&prime; mRNA share to 3.46% of junction observations alongside 3.97% at 3&prime; poly(A) ends and 7.13% on long reads.</p>
+    <p>Both sesame L1 elements and host mRNAs peak sharply at 15 to 19 base-pair duplications, with 70.6% of host 5&prime; events landing at exactly 15 base pairs. Matched exon&ndash;exon checks confirm specificity: 15 of 32 rare 18S-mRNA carrier accessions carry internal spliced junctions absent from 0 of 32 matched non-carriers, and wild relatives share both 18S L1 insertions and an ancestral copied gene. Outgroup controls paint a slightly sharper, more nuanced contrast than the original conjecture stated. Across 20 poplar runs (1.40 billion reads) and 36 carrot runs (1.86 billion reads), we observed 0.00% polyadenylated 3&prime; host retrocopies and zero validated spliced 18S chimeras in poplar. However, poplar showed zero position-606 L1 insertions altogether, and carrot showed only three unverified 5&prime;-only gene candidates lacking exon-junction confirmation, meaning our independent pipeline did not reproduce the specific 0.08% and 0.18% outgroup retrocopy ratios cited by the conjecture.</p>
+
+    <figure>
+      <img src="images/c18_fig1_18s_specificity_tsd.png" alt="Shared 15-19 bp target-site duplications for sesame L1 and host mRNA 5' junctions and host mRNA share across sesame, poplar, carrot, and human baselines">
+      <figcaption><strong>Figure 1. Target-site duplication symmetry and host mRNA capture across species.</strong> (A) Across 50 sesame runs scanned with 10&ndash;25 bp TSD capture (<span class="mono">PRJNA626474_v2</span> and <span class="mono">EMS_v2</span>), 1,900 L1 and 68 host mRNA 5&prime; junctions share a 15&ndash;19 bp peak. (B) Host mRNA fraction at 18S position 606 across sesame short 5&prime; (3.46%), short 3&prime; (3.97%; 38 unique genes), and PacBio/ONT long reads (7.13%; 816 spliced hits across 36 genes) versus 0.00% 3&prime; poly(A) retrocopies in poplar (<span class="mono">poplar_v2</span>, 20 runs) and carrot (<span class="mono">carrot_v2</span>, 36 runs) and human L1 literature range (1.4&ndash;4.0%).</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Evidence Stream</th><th>Scope Screened</th><th>18S L1 / Repeat Signal</th><th>Host mRNA 18S Retrocopies</th><th>Key Diagnostic</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>PacBio / ONT Long Reads</td><td class="mono">4 runs (194.27 Gb; 150,134 intact 18S)</td><td>5,914 junctions</td><td>454 junctions; 816 spliced hits (36 genes)</td><td>7.13% mRNA share directly on 18S reads</td></tr>
+          <tr><td>Sesame Short Reads (v2 5&prime;)</td><td class="mono">50 runs (PRJNA626474_v2 + EMS_v2)</td><td>1,900 junctions (339 distinct)</td><td>68 junctions (21 distinct; 3.46%)</td><td>54x sensitivity gain from 10&ndash;25 bp TSDs</td></tr>
+          <tr><td>Sesame Short Reads (3&prime;)</td><td class="mono">412 sesame runs merged</td><td>1,501 junctions (119 distinct)</td><td>62 junctions (38 genes total; 3.97%)</td><td>15/32 carriers vs 0/32 non-carriers EJ+</td></tr>
+          <tr><td>Poplar Control (v2)</td><td class="mono">20 runs (1.40B reads; 633,702 intact 18S)</td><td>0 non-artifact 18S repeat hits</td><td>0 poly(A) 3&prime;; 0 spliced; 0 5&prime; TSD&ge;10</td><td>No active pos-606 L1 detected in P. trichocarpa</td></tr>
+          <tr><td>Carrot Control (v2)</td><td class="mono">36 runs (1.86B reads; 495,609 intact 18S)</td><td>15 repeat hits (11 clusters)</td><td>0 poly(A) 3&prime;; 0 validated spliced (3 5&prime;-only)</td><td>Confirms extreme rarity vs sesame</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Intact L1 Machinery, Relaxed Selection, and Endonuclease Folding</h2>
+    <p>Short-read reference assemblies miss that engine completely. The standard reference sesame genome holds 32 degraded L1 fragments and zero intact open reading frames. Scanning three long-read PacBio sesame cultivars with SQUINT and custom ORF extraction uncovered 225 L1 copies in total, including 26 full-length ORF2 sequences and 16 intact two-ORF elements. Exactly 80% of young elements above 97.5% nucleotide identity reside inside rDNA arrays, while one intact off-rDNA locus retains full coding capacity and matches the 5&prime; promoter region of rDNA daughter insertions.</p>
+    <p>Comparing 21 sesame ORF2 copies against 20 homologous plant L1 sequences discovered by SQUINT in tomato, rice, carrot, and poplar reveals a clean two-regime evolutionary signature. Across the 41-sequence tree, HyPhy 3 WALRUS detects episodic diversifying selection alongside 474 purifying codon sites under FEL, while PRIME highlights 27 property-informed sites concentrated in the reverse-transcriptase core. Partitioning sesame branches against the plant L1 backbone in HyPhy 3 RELAX confirms strongly relaxed purifying selection on sesame daughter copies (K = 0.156, LRT = 18.31, p = 1.88e-5), shifting selection intensity from a tight plant backbone omega of 0.115 to 0.631 as short-lived rDNA copies accumulate neutral drift.</p>
+    <p>Structural modeling supports catalytic competence of the master enzyme. OmegaFold folded the 255-residue endonuclease domain with a mean pLDDT confidence of 93.20, placing 84.3% of residues above 90 and positioning all four apurinic-apyrimidinic catalytic motifs inside a compact pocket with an 8.68-angstrom aspartate-to-histidine span. On the target side, the 72-nucleotide stretch centered on position 606 is 100% identical between human and sesame, and its 17-nucleotide nicking core is preserved in 98.8% of 83 plant species and 94.2% of 381 animal species.</p>
+
+    <figure>
+      <img src="images/c18_fig2_l1_phylo_omegafold.png" alt="Sesame L1 ORF intactness across four assemblies, HyPhy 3 RELAX selection results, and OmegaFold endonuclease confidence profile">
+      <figcaption><strong>Figure 2. Active sesame L1 pool, evolutionary relaxation, and folded nicking pocket.</strong> (A) PacBio assemblies (<span class="mono">GCA_026168435.1</span> Baizhima, <span class="mono">GCA_001692995.2</span> Yuzhi11, <span class="mono">GCA_027475695.1</span> Xiaohei) recover 26 intact <span class="mono">ORF2</span> and 16 intact <span class="mono">ORF1+ORF2</span> copies missed by Illumina <span class="mono">GCF_000512975.1</span> Zhongzhi13; HyPhy 3 <span class="mono">RELAX</span> shows <span class="mono">K=0.156</span> (<span class="mono">p=1.88e-5</span>) across <span class="mono">N=41</span> plant <span class="mono">ORF2</span> sequences. (B) OmegaFold <span class="mono">pLDDT</span> across the 255-aa <span class="mono">CM090912.1</span> endonuclease domain (<span class="mono">mean=93.20</span>) resolves <span class="mono">CRVLID</span>, <span class="mono">GDFNTV</span>, <span class="mono">TDSWMD</span>, and <span class="mono">SDHRGLL</span> at <span class="mono">91.5&ndash;98.7 pLDDT</span> alongside broad 18S target conservation.</figcaption>
+    </figure>
+
+    <h2>Meristem Transcription and the Expression Paradox</h2>
+    <p>To test why sesame retrocopies do not simply mirror the most abundant cellular messages, we built a locked Focaloop expression archive over 12 sesame RNA-seq libraries spanning four tissues alongside four paired genomic DNA controls. Two chained zero-new-byte offline contrasts establish clear transcriptional activity for the intact L1 element. Normalized RNA-to-DNA expression of L1 exceeds the 75th percentile of 100 random non-genic genomic windows by 26.2-fold overall, far surpassing a five-fold activity threshold.</p>
+    <p>Tissue resolution sharpens that picture. Shoot-tip meristems transcribe L1 at 22.76 transcripts per million, roughly three times higher than ovule or capsule tissues and fifteen times higher than seed coat. Yet across 72 validated 18S-copied host genes, bulk RNA expression averages just 1.78-fold above genomic background, and copied genes are actually slightly depleted in shoot tips at 0.87-fold while rising modestly to 1.83-fold in ovules and 2.10-fold in capsules. Only 3 of 72 copied genes sit among the top 500 expressed transcripts, compared with 33.1 expected under mass-action copying from bulk RNA, and neither transcript length, GC content, nor internal adenosine tracts differ meaningfully from background genes.</p>
+    <p>One statistical nuance deserves explicit correction. Across 99 accessions spanning low-depth and high-depth cohorts, raw per-accession 18S-L1 counts correlate strongly with 18S host-mRNA counts, whereas off-site L1 counts correlate weakly. Inside the 50 uniformly deep v2 lines, however, controlling for intact 18S read depth via Poisson regression eliminates that correlation, showing that cross-cohort scaling tracks rDNA sequencing depth rather than within-species L1 dosage.</p>
+
+    <figure>
+      <img src="images/c18_fig3_focaloop_expression_confounds.png" alt="Focaloop L1 tissue transcription relative to 100 random genomic windows and copied host genes observed vs expected in top-500">
+      <figcaption><strong>Figure 3. Shoot-tip L1 activity versus flat bulk mRNA abundance bias.</strong> (A) Offline <span class="mono">Focaloop v0.5.7</span> archive (<span class="mono">c18.focaloop.tar.zst</span>, <span class="mono">q0001</span>/<span class="mono">q0002</span>) shows <span class="mono">SESAME_L1_CM090912</span> RNA/DNA TPM peaking in shoot-tip meristems (<span class="mono">0.097</span>; 22.8 TPM) and exceeding the 75th percentile of 100 <span class="mono">RANDWIN</span> controls (<span class="mono">0.0017</span>) by 26.2-fold overall. (B) Across 72 validated copied genes, only 3 rank in the Top-500 expressed genes vs 33.1 expected under proportional bulk capture.</figcaption>
+    </figure>
+
+    <h2>Mutagenized Lines, Outcrossing Confounds, and Wet-Lab Triage</h2>
+    <p>Testing whether retrotransposition remains active in modern breeding lines requires separating new insertions from hidden seed contamination or outcrossing. Screening rare restriction-site markers across 97 chemically mutagenized sesame lines exposed 32 genetically divergent runs carrying 6 to 57 high-confidence singleton markers. Excluding those 32 outcrossed runs drops raw private 18S calls by a third, from 62 down to 42.</p>
+    <p>That filter held up. Even inside the 65 strictly clonal mutant lines, the remaining 42 insertions cannot be dismissed as pre-existing ancestral alleles. Every single clonal private 18S junction sits below 0.70-fold of fixed 18S depth, ranging from 0.08-fold to 0.60-fold as expected for recent heterozygous or mosaic copies inside multi-copy rDNA arrays. Four of those clonal private events capture host mRNAs directly, compared with only one private off-site L1 3&prime; junction across the same panel, while an independent recombinant inbred panel adds two more low-depth clonal 18S events. Even in transgenic screening libraries, per-run exon-junction checks flagged one severely cDNA-contaminated sample containing 2,376 spliced genes. Removing it prevented thousands of false genome-wide retrocopy calls.</p>
+
+    <div class="note-box">
+      <strong>Verification &amp; Wet-Lab Triage Impact:</strong> Focusing bench confirmation on <span class="mono">SbfI</span>-verified clonal EMS lines (<span class="mono">DRR806703</span>, <span class="mono">DRR806756</span>, <span class="mono">DRR806827</span>, <span class="mono">DRR806699</span>, <span class="mono">DRR806831</span>), shoot-tip meristem RNA, and 2 targeted PacBio HiFi SMRT cells rather than an unfiltered 24-line screen cuts pure wet-lab sequencing and cloning expenditure from <strong>$19,800</strong> to <strong>$7,400</strong> (<strong>$12,400 saved, 62.6%</strong>).
+    </div>
+
+    <figure>
+      <img src="images/c18_fig4_ems_sbfl_triage.png" alt="EMS SbfI singleton outcross filtering vs low-depth clonal private 18S insertions and wet-lab comparative cost triage">
+      <figcaption><strong>Figure 4. Clonal mutant filtering and bench cost triage.</strong> (A) Across 97 <span class="mono">PRJDB38170</span> EMS lines, excluding 32 <span class="mono">SbfI</span>-divergent lines (&gt;5 singleton markers at &ge;4 reads) removes 20 spurious calls while preserving 42 low-depth (&le;0.70x) clonal private 18S insertions, including 4 host mRNAs (<span class="mono">LOC110012437</span>, <span class="mono">LOC105161983</span>, <span class="mono">LOC105174626</span>, <span class="mono">LOC105160890</span>). (B) Pure wet-lab verification budget drops from $19,800 to $7,400 by skipping outcrossed lines and low-yield tissues.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cohort / Dataset</th><th>Accessions</th><th>Key Verification Outcome</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cultivated Diversity &amp; Long Reads</td><td class="mono">PRJNA626474, PRJEB8078, SRR21601246, SRR17288591, SRR18161444, DRR640278</td><td>38 short-read genes &amp; 36 PacBio/ONT spliced genes (<span class="mono">LOC105177491</span>, <span class="mono">LOC110012304</span>, <span class="mono">LOC105179898</span>); Poisson GLM <span class="mono">p=0.362</span> after rDNA depth control</td></tr>
+          <tr><td>EMS &amp; F10 Breeding Lines</td><td class="mono">PRJDB38170 (97), PRJNA934094 (70), PRJDB38168 (14), PRJDB38171 (21)</td><td>65 clonal EMS lines retain 42 low-depth (&le;0.70x) private 18S hits vs 1 off-site L1; <span class="mono">DRR806967</span> flagged &amp; excluded for cDNA contamination</td></tr>
+          <tr><td>Tissue Expression Archive</td><td class="mono">PRJNA924550, PRJNA862748, PRJNA1052446, PRJNA924803</td><td>Shoot-tip L1 <span class="mono">22.76 TPM</span>; 72 copied genes show 1.78x bulk excess and 3/72 in Top-500 (length 1,486 vs 1,605 bp, GC 43.8% vs 43.4%)</td></tr>
+          <tr><td>Plant Outgroups &amp; Wild Sesame</td><td class="mono">SRP450529 (Poplar), SRP389955 (Carrot), SRR17288580, SRR21022191&ndash;93</td><td>0% 3&prime; poly(A) host retrocopies in poplar &amp; carrot; wild sesame retains active 18S L1 &amp; shared <span class="mono">LOC105167241</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="bottom-nav">
+      <div class="nav-links">
+        <a class="link-pill" href="../index.html">&larr; Back to blog</a>
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Conjectures Scorecard</a>
+        <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/18" target="_blank" rel="noopener">Original Conjecture #18 &nearr;</a>
+      </div>
+      <div class="mono">Pure Open Stack: SQUINT &middot; HyPhy 3 &middot; OmegaFold &middot; Focaloop v0.5.7</div>
+    </footer>
+  </div>
+</body>
+</html>
