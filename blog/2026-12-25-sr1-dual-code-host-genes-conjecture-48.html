@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do SR1 Bacteria Outsource UGA-Free Genes to Standard-Code Hosts? | Testing Conjecture #48 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do SR1 Bacteria Outsource UGA-Free Genes to Standard-Code Hosts? (#48)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-25-sr1-dual-code-host-genes-conjecture-48.html">
+    <meta name="twitter:description" content="Across 284 Table-25 SR1 genomes, 872 bacterial outgroups, closed chromosomes, and 7 metatranscriptomes, UGA-free nucleotide-biosynthesis genes preserve standard-code CGA/CGG arginine codons under strong purifying selection while cultured epibiont hosts clash with the Bacteroidota hypothesis.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_48_card.png">
+
+    <meta property="og:title" content="Do SR1 Bacteria Outsource UGA-Free Genes to Standard-Code Hosts? (#48)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-25-sr1-dual-code-host-genes-conjecture-48.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_48_card.png">
+    <meta property="og:description" content="Independent primary-data verification of Claude Conjecture #48 using SQUINT v0.2.4, BUSHWHACKER, HyPhy 3, Focaloop v0.5.7, and raw stranded RNA-seq reads.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; }
+        .container-narrow { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 20px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; overflow-wrap: break-word; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; max-width: 100%; white-space: normal; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; overflow-wrap: anywhere; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        .table-wrap { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.25rem 0 1.75rem; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.15rem; }
+            p, li { overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+<header class="blog-header">
+    <div class="container-narrow">
+        <div class="header-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <div class="post-meta">December 25, 2026 &middot; Claude Conjecture #48 (Problem #96) &middot; Microbial Genetic Codes &middot; 4 min read</div>
+    <h1 class="post-title">Do SR1 Bacteria Outsource UGA-Free Genes to Standard-Code Hosts?</h1>
+    <p class="lead">
+        Most genomes obey one genetic code from end to end. Yet tiny episymbiotic SR1 bacteria read stop codon <code>UGA</code> as glycine and appear to read <code>CGA</code> and <code>CGG</code> as tryptophan. <a href="https://conjectures.claude.com/genome-gazing/48" target="_blank" rel="noopener">Claude Conjecture #48</a> proposes that SR1 chromosomes embed rare <code>UGA</code>-free genes using standard arginine codons so host bacteria can translate them. Re-testing 284 Table-25 SR1 genomes, 872 bacterial outgroups, seven closed chromosomes, and seven metatranscriptomes confirms strong purifying selection on standard-code nucleotide-biosynthesis genes while exposing chimeric secretion hits and a sharp host mismatch.
+    </p>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Report Card Hub</a>
+        <a href="https://conjectures.claude.com/genome-gazing/48" target="_blank" rel="noopener" class="link-pill">Original Conjecture #48 &#8599;</a>
+        <a href="2026-12-25-ciliate-bacterial-organelle-targeting-tag-conjecture-181.html" class="link-pill">#181 Ciliate–Opitutales Tags</a>
+        <a href="2026-12-25-soil-virus-five-base-trna-conjecture-72.html" class="link-pill">#72 Viral 5-Base tRNA</a>
+        <a href="2026-12-13-squint.html" class="link-pill">SQUINT Search</a>
+        <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+        <a href="2026-11-14-bushwhacker-science.html" class="link-pill">BUSHWHACKER</a>
+        <a href="https://github.com/nekrut/focaloop" target="_blank" rel="noopener" class="link-pill">Focaloop v0.5.7 &#8599;</a>
+    </div>
+
+    <div class="callout-box">
+        <div class="callout-title">Key Takeaways (Plain Language)</div>
+        <ul style="margin-bottom: 0;">
+            <li><strong>Scope note:</strong> All findings below derive from re-analyzing 287 public SR1 assemblies, 872 bacterial outgroup genomes, five metagenomic long-read unitig sets, and seven public metatranscriptomes using custom Table-25 ORF callers, <code>SQUINT v0.2.4</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, and <code>Focaloop v0.5.7</code>; no new wet-lab experiments were performed here.</li>
+            <li><strong>The standard-code arginine reversal holds cleanly:</strong> Across 117 filtered SR1 families, <code>CGA</code> and <code>CGG</code> match arginine 551 times versus tryptophan 14 times (97.5%), reversing UGA-using controls (10.7% arginine), and closed single-contig chromosomes retain a 33:4 family ratio alongside strong purifying selection (median <code>dN/dS</code> = 0.141).</li>
+            <li><strong>An unexpected metabolic core emerges:</strong> Nearly every annotated top arginine-preferring family encodes a <em>de novo</em> purine, pyrimidine, or fatty-acid synthesis enzyme (<code>purB</code>, <code>purC</code>, <code>purH</code>, <code>purM</code>, <code>purN</code>, <code>guaB</code>, <code>pyrE</code>, <code>pyrF</code>, <code>fabH</code>) placed on genuine Table-25 contigs and enriched for <em>Bacteroidota</em> homology.</li>
+            <li><strong>Type IX secretion hits and host identity raise red flags:</strong> Zero SR1 genomes encode the <code>SprA</code> translocon, the strongest sorting-signal hits come from a 4.23 Mb chimeric bin, and all three cultured SR1 epibionts infect <em>Gammaproteobacteria</em> rather than <em>Bacteroidota</em> while lacking closed-chromosome arginine families.</li>
+            <li><strong>Pre-lab budget triage:</strong> Retiring uncultured host isolation and Type IX engineering in favor of a two-gate heterologous reporter and plaque mass-spectrometry screen reduces bench spend from $165k&ndash;$285k to $26k&ndash;$44k (~84% saved).</li>
+        </ul>
+    </div>
+
+    <div class="evometer-strip">
+        <div class="evometer-head">
+            <span class="evometer-score">EvoMeter: 79 / 100 &middot; &#9679; Fresh &middot; Corroborated Codon Signal; Host Route Open</span>
+            <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Strong dual-code selection &amp; sense RNA; Bacteroidota host route unconfirmed</span>
+        </div>
+        <div class="evometer-axes">
+            <div class="evo-axis">Hold (H): 4 / 5</div>
+            <div class="evo-axis">Impact (I): 4 / 5</div>
+            <div class="evo-axis">Novelty (N): 4 / 5</div>
+            <div class="evo-axis">Testability (T): 3 / 5</div>
+            <div class="evo-axis">Trap Diff. (D): 5 / 5</div>
+        </div>
+    </div>
+
+    <h2>1. The Genetic-Code Trap Inside Metagenome Bins</h2>
+    <p>
+        Bacteria in the candidate order Absconditabacterales, better known as SR1, pack stripped-down chromosomes around one megabase long. They translate the standard stop codon <code>UGA</code> as glycine and appear to reassign two arginine codons, <code>CGA</code> and <code>CGG</code>, to tryptophan. A bacterium with a standard code should choke on every <code>UGA</code> inside an SR1 messenger RNA and misread both <code>CGA</code> and <code>CGG</code>.
+    </p>
+    <p>
+        Draft metagenome bins invite two nasty traps. Contaminating standard-code contigs slip into unfiltered assemblies, and freshly transferred horizontal genes carry standard codons briefly without ever serving an external host. Before trusting any dual-code candidate, I screened 287 deduplicated SR1 assemblies with a custom Table-25 gene caller. That check flagged and removed three low-<code>UGA</code> assemblies—including one impostor using <code>UGA</code> for just 1.8% of glycines—leaving 284 genuine SR1 genomes.
+    </p>
+    <p>
+        Next, I masked every <code>UGA</code>, <code>CGA</code>, and <code>CGG</code> codon to blind tokens before clustering. Indexing 324,806 SR1 proteins and 2.96 million outgroup proteins across 872 bacterial genomes in <code>SQUINT v0.2.4</code>, followed by OpenMP pairwise alignment verification, yielded 346 multi-species <code>UGA</code>-free families overall and 117 across 142 quality-filtered GTDB representatives.
+    </p>
+
+    <h2>2. Arginine Reversal Holds Under Strict Controls and Selection</h2>
+    <p>
+        Do those <code>UGA</code>-free families actually preserve arginine at <code>CGA</code> and <code>CGG</code>? The reversal is dramatic. Across the 117 filtered GTDB families, <code>CGA</code> and <code>CGG</code> align with arginine 551 times and tryptophan only 14 times (97.5% arginine), whereas 400 matched <code>UGA</code>-using control families match tryptophan 3,385 times against 404 arginine hits (10.7% arginine). Expanding to all 284 SR1 genomes and requiring a strict majority yields 653 arginine matches versus 24 tryptophan matches (96.5%), while excluding every mobile-element annotation and partially <code>UGA</code>-containing family leaves 1,094 versus 32 (97.2%).
+    </p>
+    <p>
+        Outgroup homology and substitution paths confirm the same split. Against 872 bacterial outgroups, 3,643 informative <code>UGA</code>-free genes align <code>CGA</code> and <code>CGG</code> to arginine 2,396 times versus 521 tryptophan hits (82.1%), compared with 18.5% in <code>UGA</code>-using controls. Three-species comparisons show substitutions from <code>AGA</code> or <code>AGG</code> into <code>CGA</code> or <code>CGG</code> rising over threefold relative to safe synonymous <code>CGU</code>/<code>CGC</code> paths (odds ratio 3.38, Fisher p = 7.0&times;10<sup>-23</sup>), holding equally well for singletons flanked by <code>UGA</code>-using neighbors.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c48_fig1_codon_reversal.png" alt="CGA and CGG arginine preference across SR1 cohorts, bacterial outgroups, closed chromosomes, and cultured epibionts">
+        <figcaption class="figure-caption"><strong>Figure 1 | Standard-code arginine congruence at <code>CGA</code> and <code>CGG</code> across SR1 cohorts and closed genomes.</strong> (A) Informative <code>UGA</code>-free families match arginine at 82.1%&ndash;97.5% across filtered GTDB (117 families), full 284-genome strict-majority (346 families), non-mobile 100% <code>UGA</code>-free (317 families), 872-outgroup alignments, and closed chromosomes, inverting <code>UGA</code>-using controls (3.9%&ndash;18.5%). (B) Per-chromosome tallies confirm family arginine dominance on closed single-contig chromosomes (33:4 pooled) while exposing a 2:7 outgroup reversal in <code>GCA_001007975.1</code> (Aalborg-AAW-1) and zero closed-chromosome arginine families in the three cultured <em>Gammaproteobacteria</em> epibionts (<code>GCF_021057185.1</code>, <code>GCA_055692665.1</code>, <code>GCF_018420025.1</code>).</figcaption>
+    </figure>
+
+    <p>
+        Closed chromosomes settle the assembly objection. Across six single-contig chromosomes plus one four-gap scaffold bin, pooled family alignments yield 33 arginine matches against four tryptophan hits, led by RAAC1 (17:2) and two JAGOPC01 assemblies (5:0 and 2:0). Across the full cohort, only 47.4% of interior <code>UGA</code>-free genes sit between two <code>UGA</code>-using neighbors versus 74.6% of <code>UGA</code>-using controls because 1,617 multi-gene <code>UGA</code>-free islands stretch up to 27 genes long. Even so, Logan unitig 31-mers independently confirm flanking <code>UGA</code>-using junctions on both sides of representative arginine-preferring loci across unrelated metagenomes.
+    </p>
+    <p>
+        Are these genes decaying pseudogenes? <code>HyPhy 3</code> codon models reject decay cleanly across all 30 top arginine-preferring families. Median gene-wide <code>dN/dS</code> equals 0.141 with 34.4% purifying sites in <code>FEL</code>, matching native <code>UGA</code>-using SR1 families (median 0.159, 34.3% purifying).
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c48_fig2_selection_concordance.png" alt="HyPhy 3 purifying selection and BUSHWHACKER quartet concordance across 30 UGA-free arginine-preferring SR1 families">
+        <figcaption class="figure-caption"><strong>Figure 2 | Strong purifying selection alongside split vertical and horizontal gene histories.</strong> (A) <code>HyPhy 3</code> MG94 <code>dN/dS</code> versus <code>FEL</code> purifying-site fractions overlap closely between 30 arginine-preferring <code>UGA</code>-free families (median &omega; = 0.141) and 16 <code>UGA</code>-using SR1 controls (median &omega; = 0.159). (B) <code>BUSHWHACKER</code> quartet concordance against the pruned GTDB r232 SR1 species tree (144 taxa) separates deeply vertical retainers (<code>guaB</code>, <code>pyrF</code>, RAAC1 locus 1556; Q = 0.63&ndash;1.00) from discordant or reticulate shunt-rich families (including <code>hemolysin</code> and two families carrying 3&ndash;5 certified shunts).</figcaption>
+    </figure>
+
+    <p>
+        Unexpectedly, inspecting the best-annotated arginine-preferring families exposed a coherent biochemical theme: nearly every named metabolic enzyme belongs to <em>de novo</em> purine, pyrimidine, or fatty-acid synthesis (<code>purB</code>, <code>purC</code>, <code>purH</code>, <code>purM</code>, <code>purN</code>, <code>guaB</code>, <code>pyrE</code>, <code>pyrF</code>, <code>fabH</code>)—pathways SR1 genomes are famous for lacking. Across the top 12 families, 260 of 263 gene copies sit directly on <code>UGA</code>-using SR1 contigs. <code>BUSHWHACKER</code> tree comparisons against the GTDB SR1 species tree reveal both long-term vertical retainers like <code>guaB</code> and <code>pyrF</code> (quartet concordance 0.63&ndash;0.78) and shunt-bearing horizontal cassettes (11 certified shunts across 30 families), pointing to repeated metabolic capture alongside vertical persistence.
+    </p>
+
+    <h2>3. The Host Paradox and Sense-Strand Transcription</h2>
+    <p>
+        Even if SR1 retains functional standard-code metabolic genes, which partner would translate them? Two clues in the conjecture point toward <em>Bacteroidota</em>: an adenine-rich motif 12 bases before the start codon and <em>Bacteroidota</em> Type IX secretion sorting signals. Both clues turn out far messier on inspection.
+    </p>
+    <p>
+        Every SR1 genome—284 out of 284—lacks the core Type IX outer-membrane translocon <code>SprA</code>. Worse, searching 324,806 SR1 proteins against canonical <em>Flavobacterium</em> and <em>Porphyromonas</em> secretion machinery reveals that the strongest apparent <code>PorP</code>/<code>SprF</code> and C-terminal sorting hits belong to an unfiltered 4.23-megabase, 7,224-gene chimeric assembly, sitting on short contigs carrying zero <code>UGA</code> codons. Stripping away zero-<code>UGA</code> contigs leaves only five genuine Table-25 contigs with divergent sorting-domain matches and zero complete translocation apparatus.
+    </p>
+    <p>
+        The upstream <code>-12 A</code> motif, by contrast, is real and strikingly specific. Adenine appears at position <code>-12</code> in 78.3% of top arginine-preferring <code>UGA</code>-free genes versus just 28.8% of tryptophan-preferring <code>UGA</code>-free genes and 35.0% of <code>UGA</code>-using controls (p = 2.3&times;10<sup>-185</sup>), a jump far steeper than the modest shift in upstream AT richness. Yet comparing full 20-base leader profiles across 554 bacterial classes shows SR1 <code>UGA</code>-free leaders matching nine Patescibacteria classes first (Ranks 1&ndash;9) before <em>Bacteroidia</em> at Rank 10, while <em>Gammaproteobacteria</em> sits far away at Rank 345.
+    </p>
+
+    <figure class="figure-container">
+        <img src="images/c48_fig3_host_paradox_rna.png" alt="Upstream minus-12 adenine enrichment across SR1 gene classes alongside Focaloop metatranscriptome expression and raw stranded RNA polarity">
+        <figcaption class="figure-caption"><strong>Figure 3 | Upstream leader specificity, host contradiction, and sense-strand RNA expression.</strong> (A) Position <code>-12 A</code> peaks sharply at 78.3% in top arginine-preferring <code>UGA</code>-free genes (versus 28.8% in tryptophan-preferring <code>UGA</code>-free genes and 35.0% in <code>UGA</code>-using controls), yet <em>SprA</em> is absent (0/284) and all three cultured SR1 epibionts grow on <em>Gammaproteobacteria</em>. (B) Across 16 DNA-carryover-gated genome-run pairs in <code>Focaloop v0.5.7</code> (1.28 MB compressed archive, <code>zstd -t</code> verified), <code>uga_free_arg</code> genes average 69.6 effective counts versus 2.26 for AT-rich intergenic DNA, and raw stranded reads align 21/21 (100%) on the sense strand.</figcaption>
+    </figure>
+
+    <p>
+        Meanwhile, the host biology clashes head-on. All three cultured SR1 epibionts—<em>Absconditicoccus praedator</em>, <em>Strigamonas methylophilicida</em>, and <em>Vampirococcus lugosii</em>—grow on <em>Gammaproteobacteria</em> hosts. Those three epibionts use <code>UGA</code> for 69.7%&ndash;78.8% of glycines and carry zero of the 27 closed-chromosome arginine-preferring family members. Outgroup alignments still enrich <em>Bacteroidota</em> more than twofold among <code>UGA</code>-free SR1 genes (37.2% vs 21.9%, p = 5.4&times;10<sup>-57</sup>). Either uncultured SR1 clades partner with <em>Bacteroidota</em> hosts, or SR1 retains horizontal <em>Bacteroidota</em> metabolic islands under strong purifying selection.
+    </p>
+    <p>
+        Do SR1 cells actually transcribe these loci into sense RNA? Quantifying 10.97 gigabytes of dental plaque, saliva, and rumen metatranscriptome unitigs in <code>Focaloop v0.5.7</code> initially hit a ribosomal RNA trap. Unannotated high-GC rRNAs landed inside intergenic windows and exploded past 3,300 counts. Separating true AT-rich intergenic DNA leaves 16 clean genome-run pairs passing strict DNA-carryover gates, where arginine-preferring <code>UGA</code>-free genes average 69.6 counts versus 2.26 for intergenic DNA (30.8-fold enrichment). Better still, raw stranded Illumina reads align 21 of 21 (100%) on the sense strand, matching <code>UGA</code>-using controls (95.5%&ndash;99.2%) rather than unstranded DNA.
+    </p>
+
+    <h2>4. Pre-Lab Comparative Triage &amp; What a Lab Should Do Next</h2>
+    <p>
+        Attempting to isolate environmental SR1–<em>Bacteroidota</em> consortia blindly, engineer Type IX secretion mutants based on chimeric bins, or run whole-community Ribo-seq would consume $165,000 to $285,000 before settling whether any host ribosome ever touches an SR1 transcript. Retire Type IX translocation engineering and <em>Gammaproteobacteria</em> epibiont culturing for this question immediately. A gated two-stage bench plan resolves host translation versus autonomous horizontal persistence for $26,000 to $44,000 (~84% saved).
+    </p>
+    <ul>
+        <li><strong>Retire immediately:</strong> Type IX <code>SprA</code> secretion assays (zero <code>SprA</code> genes across 284 SR1 genomes), screens in cultured <em>Gammaproteobacteria</em> epibionts (zero closed-chromosome arginine-preferring families), and unvalidated chimeric bin targets.</li>
+        <li><strong>Run Gate 1 ($14k&ndash;$24k): Heterologous <code>-12 A</code> / <code>CGA/CGG</code> dual-code reporter &amp; targeted LC-MS/MS:</strong> Express two sense-transcribed dental-plaque arginine-preferring cassettes (such as <code>purB</code> or <code>guaB</code>) with native <code>-12 A</code> leaders and matched <code>-12 G</code> mutant controls in <em>Bacteroides thetaiotaomicron</em> or <em>Flavobacterium johnsoniae</em> versus <em>Escherichia coli</em>; measure intact protein synthesis and verify arginine versus tryptophan incorporation at <code>CGA</code>/<code>CGG</code> directly by targeted mass spectrometry.</li>
+        <li><strong>Run Gate 2 ($12k&ndash;$20k): Targeted plaque biofilm PRM proteomics &amp; FISH:</strong> Only if Gate 1 proves <em>Bacteroidota</em>-preferential <code>-12 A</code> translation, enrich dental plaque biofilms for SR1–<em>Bacteroidota</em> microcolonies and run parallel reaction monitoring mass spectrometry targeting diagnostic <code>CGA</code>/<code>CGG</code> arginine peptides alongside native <code>UGA</code>-glycine SR1 peptides.</li>
+    </ul>
+
+    <div class="callout-amber">
+        <div class="callout-title">What Remains Open</div>
+        Genomic synteny on closed chromosomes, purifying selection, sense-strand RNA transcription, and <code>-12 A</code> enrichment in arginine-preferring families are firmly established, whereas active <em>in vivo</em> host translation remains unproven. Sequence data alone cannot tell whether an uncultured <em>Bacteroidota</em> partner imports and translates SR1 mRNAs, whether standard-code <code>CGA</code>/<code>CGG</code> codons inside <code>pur</code>/<code>pyr</code>/<code>fabH</code> islands simply reflect slow codon-reassignment lag after horizontal acquisition from <em>Bacteroidota</em>, or whether SR1’s own <code>tRNA(CCG)</code>/candidate <code>CGA</code> decoding leaves <code>CGA</code> weakly read as arginine inside SR1 itself.
+    </div>
+
+    <h2>Reference &amp; Sample Ledger</h2>
+    <div class="table-wrap">
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Cohort / Dataset</th>
+                    <th>Primary Accessions / Anchors</th>
+                    <th>In-House Stack Check</th>
+                    <th>Key Quantitative Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>SR1 &amp; bacterial outgroup genomes (1,159 total)</td>
+                    <td>287 deduplicated SR1 (GTDB r232 199 / 143 reps + NCBI <code>taxid 221235</code>); 872 outgroup reps across 554 classes (incl. 205 <em>Bacteroidia</em>, 110 <em>Gammaproteobacteria</em>)</td>
+                    <td>Custom C Table-25/11 ORF caller + <code>SQUINT v0.2.4</code> + OpenMP Needleman-Wunsch clustering</td>
+                    <td>284 SR1 pass <code>p_uga &ge; 0.12</code> (<code>GCA_014377045.1</code> dropped at 1.81%); 117 GTDB filtered fams <code>551:14</code> Arg:Trp (97.5%); 346 all-SR1 fams <code>653:24</code> strict maj. (96.5%); outgroups <code>2,396:521</code> (82.1%)</td>
+                </tr>
+                <tr>
+                    <td>Closed SR1 chromosomes &amp; cultured epibionts</td>
+                    <td><code>GCA_000503875.1</code> (RAAC1), <code>GCA_001007975.1</code> (Aalborg-AAW-1), <code>GCF_021057185.1</code> (<em>A. praedator</em>), <code>GCA_023898485.1</code>, <code>GCA_030429145.1</code>, <code>GCA_965231145.1</code>, <code>GCA_057283355.1</code>, <code>GCA_055692665.1</code> (<em>Strigamonas</em>), <code>GCF_018420025.1</code> (<em>Vampirococcus</em>)</td>
+                    <td>Single-contig neighborhood synteny + <code>kmer31_verify</code> across <code>ERR10905741</code>, <code>ERR14064718</code>, <code>ERR12529602</code>, <code>SRR26424858</code>, <code>SRR26425194</code></td>
+                    <td>Closed chromosomes: 33:4 family Arg:Trp (27 Arg-pref genes, 26 non-mobile); Aalborg outgroup test 2:7 Trp; 3/3 cultured epibionts have <code>p_uga</code> 69.7%&ndash;78.8% &amp; 0/27 closed Arg fams; 1,617 tandem UGA-free islands; <code>locus 5</code> &amp; <code>locus 105</code> junctions confirmed</td>
+                </tr>
+                <tr>
+                    <td>Selection &amp; vertical vs HGT phylogenies</td>
+                    <td>30 Arg-preferring <code>UGA</code>-free families (incl. <code>purB</code>, <code>purH</code>, <code>guaB</code>, <code>pyrE</code>, <code>pyrF</code>, <code>hemolysin</code>) + 16 <code>UGA</code>-using controls vs GTDB r232 species tree</td>
+                    <td><code>HyPhy 3</code> (<code>FEL --ohmic</code>, <code>MEME</code>, <code>BUSTED</code>, <code>tree</code>) + <code>BUSHWHACKER</code> MDL/shunt graphs</td>
+                    <td><code>UGA</code>-free median &omega; = 0.141 (<code>FEL</code> 34.4% purifying) vs controls &omega; = 0.159 (34.3% purifying); <code>BUSHWHACKER</code> quartet Q = 0.566 (11 shunts across 30 fams, splitting vertical 0.63&ndash;1.00 retainers from 0.00&ndash;0.44 shunt cassettes)</td>
+                </tr>
+                <tr>
+                    <td>Type IX secretion &amp; <code>-12 A</code> upstream screen</td>
+                    <td><code>GCF_000016645.1</code> (<em>F. johnsoniae</em>), <code>GCF_000007585.1</code> (<em>P. gingivalis</em>) T9SS machinery vs 284 SR1 &amp; 205 <em>Bacteroidia</em>; chimeric <code>GCA_035900815.1</code></td>
+                    <td><code>SQUINT v0.2.4</code> protein/CTD search + <code>-30..-1</code> leader profiling</td>
+                    <td>0/284 SR1 encode <code>SprA</code>; strongest T9SS/CTD hits trace to 4.23 Mb chimera <code>GCA_035900815.1</code> (7,224 genes, 0-UGA contigs); <code>-12 A</code> 78.3% in <code>uga_free_arg_best</code> vs 28.8% in <code>trp_pref</code> &amp; 35.0% in <code>uga_using</code></td>
+                </tr>
+                <tr>
+                    <td>Metatranscriptomics &amp; raw strand polarity</td>
+                    <td>Dental plaque <code>PRJEB60856</code> (<code>ERR12687112</code>, <code>ERR12687114</code>, <code>ERR12687122</code>, <code>ERR12687133</code>, <code>ERR12687171</code>), saliva <code>SRR15242183</code>, rumen <code>SRR7633086</code></td>
+                    <td><code>Focaloop v0.5.7</code> (<code>c48.focaloop.tar.zst</code>, 1,280,696 B, <code>zstd -t</code> pass, 2 offline 0-byte queries) + custom <code>strand31</code> on raw FASTQ slices</td>
+                    <td>10.97 GB Logan unitigs streamed (23.2&times; wire reduction); across 16 clean gated pairs, <code>uga_free_arg</code> mean 69.6 counts vs 2.26 AT-rich intergenic (30.8&times;; high-GC rRNA separated at 3,302); raw stranded FASTQ 21/21 (100%) sense</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+        <a href="https://conjectures.claude.com/genome-gazing/48" target="_blank" rel="noopener" class="link-pill">Original Conjecture #48 &#8599;</a>
+        <a href="2026-12-25-ciliate-bacterial-organelle-targeting-tag-conjecture-181.html" class="link-pill">#181 Ciliate–Opitutales Tags</a>
+        <a href="2026-12-25-soil-virus-five-base-trna-conjecture-72.html" class="link-pill">#72 Viral 5-Base tRNA</a>
+    </div>
+</main>
+
+<footer class="blog-footer">
+    <div class="container-narrow">
+        <div>Part of the <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Report Card</a> &middot; Pure In-House Evolutionary Genomics Stack (<code>SQUINT</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>Focaloop</code>).</div>
+    </div>
+</footer>
+</body>
+</html>
