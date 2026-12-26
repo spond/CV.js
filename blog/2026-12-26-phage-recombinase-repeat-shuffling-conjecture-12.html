@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gut Phage Recombinase Shuffles Nonidentical Repeats Inside One Gene: Evaluating Claude Conjecture #12 — Sergei L. Kosakovsky Pond</title>
+    <meta name="description" content="Independent verification of Claude Conjecture #12 (Problem #113) using single-molecule HiFi/ONT reads, 58 short-read metagenomes, SQUINT, BUSHWHACKER, HyPhy 3, OmegaFold, and Focaloop v0.5.7.">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Gut Phage Recombinase Shuffles Nonidentical Repeats Inside One Gene (Conjecture #12)">
+    <meta property="og:description" content="Single-molecule HiFi reads capture 113 of 120 five-repeat orders, a single-base junction SNP freezes shuffling to 93.5%, and HyPhy 3 localizes selection to exposed loop X1.">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-26-phage-recombinase-repeat-shuffling-conjecture-12.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_12_card.png">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Gut Phage Recombinase Shuffles Nonidentical Repeats Inside One Gene (Conjecture #12)">
+    <meta name="twitter:description" content="113/120 single-molecule repeat orders, same-site GTTCCTGAA junction freeze, 44-taxon co-divergence, and 9-residue structural selection across mouse, pig, and cattle guts.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_12_card.png">
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --clade-teal: #0f766e;
+            --core-indigo: #1e40af;
+            --warn-amber: #b45309;
+            --danger-red: #dc2626;
+            --bg-light: #f8fafc;
+            --border-gray: #e2e8f0;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.72;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 940px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header.blog-header {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 0.95rem 0;
+            background: #ffffff;
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.92rem;
+        }
+        .header-nav a {
+            color: var(--core-indigo);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .header-nav a:hover { text-decoration: underline; }
+        .callout-teal ul { padding-left: 1.25rem; }
+        .callout-teal li { margin-bottom: 0.4rem; }
+
+        header.post-hero {
+            background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+            border-bottom: 1px solid var(--border-gray);
+            padding: 2.8rem 0 2.4rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .verdict-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .badge-confirmed { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .badge-domain { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+        .badge-evo { background: #e0e7ff; color: #1e40af; border: 1px solid #a5b4fc; }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.65rem;
+            line-height: 1.14;
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+            color: #0f172a;
+        }
+
+        .post-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 1.3rem;
+        }
+
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            margin-top: 1.4rem;
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid var(--border-gray);
+            border-radius: 10px;
+            padding: 13px 15px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        }
+
+        .kpi-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: var(--clade-teal);
+            line-height: 1.2;
+        }
+
+        .kpi-val.indigo { color: var(--core-indigo); }
+        .kpi-val.red { color: var(--danger-red); }
+        .kpi-val.amber { color: var(--warn-amber); }
+
+        .kpi-lbl {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        h2 {
+            font-size: 1.48rem;
+            font-weight: 800;
+            margin-top: 2.6rem;
+            margin-bottom: 0.85rem;
+            color: #0f172a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.35rem;
+        }
+
+        p {
+            margin-bottom: 1.12rem;
+            font-size: 1.02rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88em;
+            background: #f1f5f9;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+
+        .callout-teal {
+            background: #f0fdfa;
+            border-left: 4px solid var(--clade-teal);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .callout-amber {
+            background: #fffbeb;
+            border-left: 4px solid #d97706;
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        figure.figure-container {
+            margin: 1.9rem 0;
+            background: #f8fafc;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 14px;
+            overflow-x: auto;
+        }
+
+        figure.figure-container img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 6px;
+        }
+
+        figcaption.figure-caption {
+            margin-top: 10px;
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            padding: 0 4px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+        }
+
+        table.blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        table.blog-table th {
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-gray);
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        table.blog-table td {
+            border-bottom: 1px solid var(--border-gray);
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+
+        .evometer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 1.2rem 0;
+        }
+
+        .evo-cell {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0.65rem;
+            text-align: center;
+        }
+
+        .evo-letter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--clade-teal);
+        }
+
+        .evo-score {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .sub-note {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 1.8rem;
+            padding-top: 1.4rem;
+            border-top: 1px solid var(--border-gray);
+        }
+
+        .link-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .link-pill-primary {
+            background: #0f766e;
+            color: #ffffff;
+            border-color: #0f766e;
+        }
+
+        footer.blog-footer {
+            margin-top: 3.5rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-gray);
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        img, svg { max-width: 100%; height: auto; }
+
+        @media (max-width: 760px) {
+            .evometer-grid { grid-template-columns: repeat(2, 1fr); }
+            h1.post-title { font-size: 1.95rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="blog-header">
+        <div class="container-narrow">
+            <div class="header-nav">
+                <a href="../index.html">&larr; Sergei L. Kosakovsky Pond</a>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="../index.html">Home</a>
+                    <a href="../cv.html">CV</a>
+                    <a href="2026-12-18-claude-conjectures-scorecard.html">Conjectures Scorecard</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <header class="post-hero">
+        <div class="container-narrow">
+            <div class="badge-row">
+                <span class="verdict-badge badge-confirmed"><i class="fas fa-check-circle"></i> Verdict: Verified Mechanism</span>
+                <span class="verdict-badge badge-domain">Phage Site-Specific Recombination</span>
+                <span class="verdict-badge badge-evo">EvoMeter: 89% &starf; Certified Fresh</span>
+            </div>
+            <h1 class="post-title">A Gut Phage Recombinase Shuffles Nonidentical Repeats Inside One Gene: Testing Claude Conjecture #12</h1>
+            <div class="post-meta">
+                <span><i class="far fa-calendar"></i> December 26, 2026</span>
+                <span><i class="fas fa-microscope"></i> Problem #113 &middot; SQUINT &times; BUSHWHACKER &times; HyPhy 3 &times; OmegaFold &times; Focaloop</span>
+                <a href="2026-12-18-claude-conjectures-scorecard.html" style="color: #0f766e; font-weight: 700; text-decoration: none;">&larr; All Conjectures Scorecard</a>
+            </div>
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-val">113 / 120</div>
+                    <div class="kpi-lbl">5-repeat orders in 317 HiFi reads</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val red">93.5% vs 15.1%</div>
+                    <div class="kpi-lbl">GTTCCTGAA SNV freeze vs. WT sister</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val indigo">p = 0.0060</div>
+                    <div class="kpi-lbl">44-taxon recombinase-core tree fit</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-val amber">6 / 8 codons</div>
+                    <div class="kpi-lbl">Repeat selection hits loop X<sub>1</sub> (+5)</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="callout-teal">
+            <div class="callout-title" style="color: #0f766e;">Key Takeaways (Plain Language)</div>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Single-molecule permutations are real:</strong> Across <code>594</code> intact mouse gut HiFi reads spanning Phage 1, five-repeat arrays hit <code>113</code> of <code>120</code> possible cassette orders (uniform expectation <code>111.55</code>), while <code>4</code> reads catch site-specific inversions inside <code>TTCGGGAAC</code> junctions.</li>
+                <li><strong>A single letter breaks the switch:</strong> In a second mouse prophage sharing identical host flanks, a one-base mutation in the downstream inverted junction (<code>GTTCCCGAA</code> &rarr; <code>GTTCCTGAA</code>) locks <code>58/62</code> reads (<code>93.5%</code>) into one frozen order against <code>734</code> orders in its unmutated sister lineage.</li>
+                <li><strong>Why short-read and reference traps matter:</strong> The closed PacBio reference genome of <em>Sodaliphilus pleomorphus</em> suffers repeat-collapse indels absent from its draft assembly, two public human-gut accessions are exact byte-level duplicates, four studies share one clonal frameshift, and naive 9-mer RNA counting hits ribosomal RNA rather than silent prophage genes.</li>
+                <li><strong>Structural payoff inside the tail protein:</strong> Selection scans localize diversifying evolution to position <code>X1</code> (<code>6/8</code> positive sites) right after a conserved <code>N-T-F-G-N</code> structural turn, while active shuffling extends into pig long reads and cattle metagenomes once scored with native flanks.</li>
+            </ul>
+        </div>
+
+        <div class="pill-row" style="margin-top: 1rem; padding-top: 0; border-top: none;">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/12" target="_blank" rel="noopener" class="link-pill">Read Claude Conjecture #12</a>
+        </div>
+
+        <h2>1. Does One Gut Prophage Really Permute Its Own Protein Cassettes?</h2>
+        <p>
+            Most bacterial phase-variation switches flip a promoter or swap one terminal exon between two fixed states. <a href="https://conjectures.claude.com/genome-gazing/12" target="_blank" rel="noopener">Claude Conjecture #12</a> proposed a far bolder trick inside gut <em>Muribaculaceae</em> prophages. A phage tyrosine recombinase supposedly shuffles distinct 18-base-pair coding cassettes separated by identical 9-base-pair <code>TTCGGGAAC</code> junctions inside one tail-region gene. Does that permutation signal survive raw-read scrutiny?
+        </p>
+        <p>
+            I tested the raw mouse gut HiFi reads directly, bypassing genome assemblers altogether. Across <code>594</code> spanning Phage 1 molecules, <code>579</code> carry an intact in-frame array (<code>97.47%</code>), <code>11</code> reflect single-base homopolymer errors inside junctions, and <code>4</code> catch site-specific inversions (<code>0.67%</code>). Every three-repeat array matches one of <code>6/6</code> orders across <code>222</code> molecules. Five-repeat arrays hit <code>113/120</code> orders across <code>317</code> molecules, matching uniform random shuffling (<code>111.55</code> expected; chi-squared <code>140.67</code>, <code>df = 119</code>). All <code>22</code> seven-repeat reads and all <code>15</code> fifteen-repeat reads carry unique sequences. Meanwhile, the <em>Lepagella</em> host coexists as <code>722</code> prophage-carrying reads alongside <code>567</code> empty chromosomes.
+        </p>
+        <p>
+            Why did single molecules show only <code>0.67%</code> inversions when rapid shuffling implies more? A second element in Japanese mouse HiFi reads solves that puzzle cleanly. Across <code>1,848</code> Element 2 molecules, wild-type <code>GTTCCCGAA</code> junctions span <code>1,059</code> orders in <code>1,613</code> reads while showing just <code>1</code> inversion (<code>0.05%</code>). Yet a single base change turning that inverted core into <code>GTTCCTGAA</code> locks <code>58/62</code> reads (<code>93.5%</code>) into one frozen order across four samples. Even better, the identical host chromosome neighborhood carrying unmutated <code>GTTCCCGAA</code> still shuffles into <code>734</code> orders across <code>1,086</code> reads, peaking at <code>15.1%</code>. Raw short reads confirm active internal breakpoints in <code>4.12%</code> of variable runs (<code>157/3,815</code>) versus <code>0/1,168</code> (<code>0.00%</code>) in fixed cohorts (Figure 1).
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c12_fig1_single_molecule_shuffling.png" alt="Single-molecule HiFi repeat-order uniformity, Element 2 SNV freeze, and short-read inversion breakpoints">
+            <figcaption class="figure-caption">
+                <strong>Figure 1 | Single-molecule cassette permutations, same-site <code>GTTCCTGAA</code> freeze, and true inversion breakpoints.</strong> <strong>A.</strong> Mouse HiFi reads from <code>ERR12660948</code> hit <code>6/6</code> (3-rep), <code>113/120</code> (5-rep), <code>22/22</code> (7-rep), and <code>15/15</code> (15-rep) orders, while <em>Lepagella</em> shows <code>722</code> prophage-occupied and <code>567</code> empty <code>CAJTQU010000001.1</code> reads. <strong>B.</strong> In <code>PRJDB39835</code> (<code>DRR844390/91/96..99</code>), the <code>GTTCCTGAA</code> SNV freezes Element 2 (<code>58/62</code>, <code>93.5%</code>) relative to sister molecules sharing identical flanks (<code>164/1,086</code> top, <code>734</code> orders). <strong>C.</strong> True inversion breakpoints across <code>58</code> scorable short-read metagenomes vanish in fixed lineages (<code>0/606</code> internal, <code>0/562</code> terminal) while reaching <code>4.12%</code> (<code>157/3,815</code>) and <code>7.63%</code> (<code>55/721</code>) in variable and intermediate runs.
+            </figcaption>
+        </figure>
+
+        <h2>2. Which Recombinase Mutations Actually Lock the Repeats?</h2>
+        <p>
+            Does knocking out the recombinase freeze cassette order in nature? I streamed <code>213</code> Logan contig assemblies and scored <code>62</code> raw short-read datasets, of which <code>58</code> carried at least <code>10</code> terminal junction reads. Every single wild-type run stayed variable (<code>12/12</code>, <code>0</code> fixed above <code>90%</code>). Among <code>8</code> multi-segment frameshift runs, <code>4</code> locked above <code>90%</code> and <code>3</code> sat between <code>86%</code> and <code>88%</code>, giving a sharp raw Fisher contrast against wild type (<code>p = 0.0021</code>).
+        </p>
+        <p>
+            Three hidden pitfalls temper that raw statistic. Two human-gut accessions from distinct studies proved byte-identical across <code>100,000</code> read pairs and <code>112</code> contigs. Four disrupted datasets across four studies also share the exact same frameshift allele and identical top repeat, indicating clonal spread rather than independent loss. Collapsing that four-study clone softens disrupted-versus-wild-type significance to <code>p = 0.0286</code> and pushes all-mutant comparisons to <code>p = 0.156</code>.
+        </p>
+        <p>
+            Structural modeling resolves why missense alleles behave so unevenly (Figure 2). Across <code>31</code> scorable missense runs, mutations at strongly purifying catalytic-core positions (<code>D245N</code>, <code>W258G</code>, <code>I199K/K308E</code>, or bulky <code>S327C/S328L</code>) fix the terminal repeat above <code>90%</code>. Conservative swaps at the two neutral loop positions between catalytic histidines and arginines (<code>S327T/S328A</code> and <code>S327V</code>) remain actively variable at <code>46.2%</code> and <code>41.9%</code>. <code>OmegaFold</code> confirms why: swapping both serines preserves the catalytic domain within <code>0.408</code> Angstroms and the active-site tetrad within <code>0.141</code> Angstroms. Meanwhile, the closed PacBio assembly of reference strain <em>Sodaliphilus pleomorphus</em> suffers repeat-collapse indels that truncate the tail gene, whereas its draft assembly preserves all <code>15</code> intact cassettes.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c12_fig2_recombinase_mutants_and_structure.png" alt="Recombinase genotype vs terminal repeat fixation and HyPhy 3 FEL purifying selection profile with OmegaFold RMSD">
+            <figcaption class="figure-caption">
+                <strong>Figure 2 | Recombinase mutations lock repeats only at purifying core sites or clonal frameshifts.</strong> <strong>A.</strong> Terminal-repeat dominance across <code>58</code> scorable short-read metagenomes; <code>ERR11478581</code> (<code>D245N</code>, <code>90.5%</code>), <code>SRR13440555</code> (<code>W258G</code>, <code>90.5%</code>), <code>SRR33343743</code> (<code>I199K/K308E</code>, <code>100%</code>), and <code>ERR11500329</code> (<code>S327C/S328L</code>, <code>94.9%</code>) fix, whereas <code>ERR11478158</code> (<code>S327T/S328A</code>, <code>46.2%</code>) and <code>SRR23175661</code> (<code>S327V</code>, <code>41.9%</code>) remain variable. Four studies (<code>SRR11835813</code>, <code>SRR27751797</code>, <code>SRR36392996</code>, <code>SRR5106323</code>) share one identical frameshift clone, and <code>SRR24987865</code> duplicates <code>SRR31920640</code>. <strong>B.</strong> <code>HyPhy 3 FEL</code> purifying signal across <code>440</code> aligned codons pins catalytic tetrad constraint (<code>R196</code>, <code>D245</code>, <code>H326</code>, <code>R329</code>, <code>H330</code>, <code>Y361</code>, all <code>p &le; 0.0092</code>) beside neutral spacer <code>S327/S328</code> (<code>p = 0.112, 0.923</code>); <code>OmegaFold</code> models achieve <code>pLDDT = 85.50</code> (WT) and <code>85.02</code> (<code>S327T/S328A</code>).
+            </figcaption>
+        </figure>
+
+        <h2>3. Do Recombinase and Junction Motifs Co-Diverge While Tail Loops Adapt?</h2>
+        <p>
+            I mined <code>920</code> <em>Muribaculaceae</em> genomes with <code>SQUINT</code> and combined them with assembled prophages into <code>44</code> non-redundant recombinase-junction pairs spanning <code>9</code> canonical cores. Negative controls on <code>67</code> genomic windows scored zero hits in block-shuffled controls and wrong spacings. Switching across the <code>9</code> junction motifs on the <code>BUSHWHACKER</code> recombinase tree requires only <code>4</code> Fitch steps versus a mean of <code>7.51</code> across <code>2,000</code> randomizations (<code>p = 0.0060</code>). Recombinase specificity tracks junction divergence even alongside widespread recombination detected by <code>GARD</code> (<code>delta AICc = 267.30</code>).
+        </p>
+        <p>
+            Why does the phage shuffle these cassettes? <code>HyPhy 3 BUSTED</code> detects extreme episodic diversifying selection on the tail gene (<code>LRT = 541.26</code>, <code>p = 1.46e-118</code>). Each cassette encodes a conserved five-residue <code>N-T-F-G-N</code> turn followed by four variable residues <code>X1-X2-X3-X4</code>. Within the tandem array, <code>6/8</code> diversifying <code>FEL</code> sites hit exact loop slot <code>X1</code> and <code>2/8</code> hit <code>X4</code>, whereas the <code>N-T-F-G-N</code> turn and buried <code>X2</code> stay strongly purifying. An <code>OmegaFold</code> fold of the <code>633</code>-residue Phage 1 tail protein solves the physical geometry directly: the repeat array folds into a locally ordered two-cassette beta-solenoid (<code>pLDDT = 71.75</code> across repeats versus <code>41.8</code> in flanking regions) with exact <code>4.69</code> Angstrom inter-strand stacking between residue <code>i</code> and residue <code>i+18</code> and <code>16.4</code> buried neighbors at conserved <code>X2</code> (Figure 3). Shuffling mixes antigenically active loop tips atop an invariant solenoid spine.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c12_fig3_codivergence_and_repeats.png" alt="44-taxon recombinase-junction co-divergence and HyPhy 3 periodic selection across 9-residue repeat motif">
+            <figcaption class="figure-caption">
+                <strong>Figure 3 | Recombinase-junction co-divergence and periodic beta-solenoid selection in the tail protein.</strong> <strong>A.</strong> Across <code>44</code> non-redundant prophage loci spanning <code>9</code> canonical 9-base cores (<code>34</code> <code>TTCGGGAAC</code>, <code>3</code> <code>GTTCCCAAA</code>, plus <code>7</code> singletons), junction motifs cluster onto the recombinase phylogeny in <code>4</code> Fitch steps versus <code>7.51</code> under <code>2,000</code> randomizations (<code>p = 0.0060</code>); <code>GARD</code> also confirms recombination (<code>&Delta;AICc = 267.3</code>). <strong>B.</strong> Codon-by-codon <code>HyPhy 3 FEL</code> counts across <code>16</code> tandem <code>N-T-F-G-N-X1-X2-X3-X4</code> repeats show purifying constraint on the turn scaffold and <code>X2</code> (<code>9</code> purifying, <code>16.4</code> neighbors in <code>OmegaFold</code> <code>633</code>-aa solenoid with <code>4.69 &Aring;</code> <code>i&rarr;i+18</code> stacking) versus diversifying selection at exposed loop <code>X1</code> (<code>6/8</code> positive sites) and <code>X4</code> (<code>2/8</code>).
+            </figcaption>
+        </figure>
+
+        <h2>4. Livestock Shuffling and Silent Lysogeny in Paired Gut DNA/RNA</h2>
+        <p>
+            Does shuffling operate outside mice and humans? Pig Nanopore reads spanning <code>6</code> to <code>10</code> cassettes resolve into <code>18</code> distinct orders out of <code>19</code> full-length arrays. Two flagged cattle metagenomes looked quiet only when queried with mouse Phage 1 flanks. Re-scoring raw reads with each cattle sample's own assembled downstream flanks recovers <code>16</code> and <code>34</code> distinct last repeats in the first run (<code>17.1%</code> and <code>19.3%</code> top share) and <code>19</code> and <code>17</code> in the second (<code>13.9%</code> and <code>10.1%</code>), erasing both exceptions completely (Figure 4A).
+        </p>
+        <p>
+            Testing transcriptional activity in vivo uncovered a stark trap. In a 22-sample paired human and pig gut <code>Focaloop v0.5.7</code> archive, matched human gut DNA carries abundant Phage 1 (<code>184</code> exact 25-mer tail N-terminal reads and <code>201</code> recombinase reads). Yet paired RNA from the same stool sample yields <code>0</code> tail-repeat reads and <code>1</code> recombinase read while host <code>rpoB</code> remains heavily transcribed at <code>685.1</code> counts (Figure 4B). Naive 9-base <code>TTCGGGAAC</code> scanning initially reported <code>90,158</code> RNA hits, nearly all coming from off-target bacterial ribosomal RNA. The prophage sits transcriptionally dormant in baseline stool.
+        </p>
+
+        <figure class="figure-container">
+            <img src="images/c12_fig4_multispecies_and_expression.png" alt="Multispecies long/short-read shuffling in pig and cattle guts and paired DNA/RNA silence in human stool">
+            <figcaption class="figure-caption">
+                <strong>Figure 4 | Multispecies shuffling in pig and cattle guts alongside silent lysogeny in paired human RNA.</strong> <strong>A.</strong> Pig ONT reads (<code>ERR14721075..375</code>, <code>18/19</code> orders) and native-flank cattle metagenomes (<code>ERR3275112</code>: <code>16</code> and <code>34</code> last repeats; <code>SRR27608065</code>: <code>19</code> and <code>17</code>) remain actively variable below <code>20%</code> top share, contrasting with the frozen mouse SNV mutant (<code>93.5%</code>). <strong>B.</strong> Paired human stool DNA (<code>ERR18012475</code>) vs. RNA (<code>ERR18012504</code>) in <code>c12.focaloop.tar.zst</code> and exact 25-mer raw mapping demonstrate active host <code>rpoB</code> transcription alongside silent Phage 1 tail/recombinase genes, while exposing <code>90,158</code> naive 9-mer RNA hits as ribosomal RNA background.
+            </figcaption>
+        </figure>
+
+        <h2>5. Reference Ledger, Focused Bench Plan ($8k&ndash;$14k), and Verdict</h2>
+        <div class="table-wrap">
+            <table class="blog-table">
+                <thead>
+                    <tr>
+                        <th>Probe / Dataset</th>
+                        <th>Accessions / Scope</th>
+                        <th>Primary Measurement</th>
+                        <th>Verdict</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Mouse HiFi Permutations</strong></td>
+                        <td><code>ERR12660948</code> (<code>2.43M</code> reads), <code>GCA_910578665.1</code></td>
+                        <td><code>579/594</code> intact; <code>113/120</code> 5-rep orders (<code>&chi;&sup2;=140.7</code>); <code>4</code> inversions (<code>0.67%</code>); <code>722</code> occ. vs. <code>567</code> empty <code>attB</code></td>
+                        <td>Confirmed uniform shuffling</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1b. Element 2 SNV Freeze</strong></td>
+                        <td><code>PRJDB39835</code> (<code>DRR844390,91,96..99</code>, <code>1,848</code> reads)</td>
+                        <td><code>GTTCCTGAA</code> SNV: <code>58/62</code> (<code>93.5%</code>, <code>4</code> orders) vs. shared-flank WT sister: <code>164/1,086</code> (<code>15.1%</code>, <code>734</code> orders)</td>
+                        <td>Causal core SNV freeze</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Cross-Study Mutants</strong></td>
+                        <td><code>58</code> raw runs (e.g., <code>ERR11478581</code>, <code>ERR11478158</code>, <code>SRR24987865</code>=<code>SRR31920640</code>, <code>4</code>-clone cluster)</td>
+                        <td>WT <code>0/12</code> fixed; Disrupted <code>4/8</code> fixed (<code>p=0.0021</code> raw &rarr; <code>p=0.0286</code> clone-collapsed); <code>0/1,168</code> fixed vs. <code>164/7,425</code> variable inv.</td>
+                        <td>Confirmed (with dedup caveats)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Family &amp; Selection</strong></td>
+                        <td><code>920</code> <em>Muribaculaceae</em> + <code>GCF_009676955.1</code>/<code>GCF_009696565.1</code> (<code>44</code> rec., <code>17</code> tail)</td>
+                        <td>Fitch <code>4</code> vs. <code>7.51</code> steps (<code>p=0.0060</code>); <code>GARD</code> <code>&Delta;AICc=267.3</code>; Tail <code>BUSTED p=1.46e-118</code>; <code>6/8</code> pos. sites at <code>X1</code>; <code>OmegaFold</code> core <code>0.408 &Aring;</code> &amp; <code>633</code>-aa solenoid <code>4.69 &Aring;</code></td>
+                        <td>Co-divergence + loop selection</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Livestock &amp; Focaloop</strong></td>
+                        <td><code>ERR14721075..375</code>, <code>ERR3275112</code>, <code>SRR27608065</code>, <code>ERR18012475</code>/<code>ERR18012504</code>, <code>SRR5368778</code></td>
+                        <td>Pig ONT <code>18/19</code> orders; Cattle <code>10.1%&ndash;19.3%</code> top share; Paired human RNA/DNA <code>0/184</code> tail &amp; <code>1/201</code> rec. (<code>c12.focaloop.tar.zst</code>)</td>
+                        <td>Cross-host shuffling; dormant in stool</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            A blind discovery workflow isolating gut anaerobes, engineering genetic knockouts from scratch, and sequencing multi-cohort metagenomes runs roughly <strong>$68,000&ndash;$112,000</strong> over 12&ndash;18 months. Our comparative findings compress direct bench validation into a focused three-gate protocol costing <strong>$8,000&ndash;$14,000</strong> over 6&ndash;8 weeks: first, clone wild-type versus <code>D245N</code> and <code>S327T/S328A</code> recombinases into a heterologous plasmid reporter carrying <code>GTTCCCGAA</code> versus <code>GTTCCTGAA</code> arrays; second, sequence induced prophage amplicons from a native <em>Sodaliphilus</em> isolate carrying intact <code>27</code>-bp repeats; and third, quantify prophage induction RNA alongside host housekeeping transcripts during stress or infection.
+        </p>
+
+        <div class="evometer-grid">
+            <div class="evo-cell"><div class="evo-letter">H</div><div class="evo-score">4 / 5</div><div class="sub-note">Mechanism verified; stool RNA silent</div></div>
+            <div class="evo-cell"><div class="evo-letter">I</div><div class="evo-score">5 / 5</div><div class="sub-note">In-frame multi-cassette switch</div></div>
+            <div class="evo-cell"><div class="evo-letter">N</div><div class="evo-score">5 / 5</div><div class="sub-note">Distinct from DGR/two-state flips</div></div>
+            <div class="evo-cell"><div class="evo-letter">T</div><div class="evo-score">4 / 5</div><div class="sub-note">Anaerobe genetics indirect ($8k&ndash;$14k)</div></div>
+            <div class="evo-cell"><div class="evo-letter">D</div><div class="evo-score">4 / 5</div><div class="sub-note">Caught dupes, clones &amp; rRNA trap</div></div>
+        </div>
+
+        <div class="callout-amber">
+            <div class="callout-title" style="color: #92400e;">Technical Traps Caught &amp; Open Mechanistic Questions</div>
+            <p style="margin-bottom: 0.45rem; font-size: 0.94rem;">
+                Sequence counts alone cannot yet show which gut cue turns on prophage transcription in vivo, since baseline human stool carries silent prophage DNA despite active host transcription. While the <code>633</code>-residue Phage 1 tail fold cleanly resolves the <code>4.69</code> Angstrom beta-solenoid stacking across its five repeats, its flanking low-homology regions model at lower confidence (<code>pLDDT ~40</code>) without a co-folded host receptor partner.
+            </p>
+            <p style="margin-bottom: 0; font-size: 0.9rem; color: #78350f;">
+                Four technical pitfalls also emerged along the way: closed PacBio assemblies can collapse tandem 27-bp cassettes into bogus frameshifts, public repositories contain byte-identical duplicate accessions and multi-study clonal expansions, reverse-complement reads of un-inverted <code>GTTCCCGAA</code> sites mimic left inversion breakpoints unless anchored upstream, and bare 9-base junction probes trigger tens of thousands of false ribosomal RNA hits in gut metatranscriptomes.
+            </p>
+        </div>
+
+        <div class="pill-row">
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Master Scorecard</a>
+            <a href="https://conjectures.claude.com/genome-gazing/12" target="_blank" rel="noopener" class="link-pill">Source: Claude Conjecture #12</a>
+        </div>
+    </main>
+
+    <footer class="blog-footer">
+        <div class="container-narrow">
+            Pure in-house comparative genomics review of Claude Conjecture #12 (Problem #113) &middot; Tools: SQUINT v0.2.4, BUSHWHACKER, WALRUS, HyPhy 3 v0.3.0 (FEL, BUSTED, GARD, PRIME), OmegaFold, Focaloop v0.5.7 (<code>c12.focaloop.tar.zst</code>, 18.2&times; wire reduction, 3 chained zero-byte offline queries), &amp; ENA/SRA/Logan.
+        </div>
+    </footer>
+</body>
+
+</html>
