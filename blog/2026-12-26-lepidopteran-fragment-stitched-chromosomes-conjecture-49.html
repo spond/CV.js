@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Are Moth and Butterfly Chromosomes Stitched from Broken Nucleosome Ladders? | Testing Conjecture #49 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Are Moth Chromosomes Stitched from Nucleosome Ladders? (#49)">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-26-lepidopteran-fragment-stitched-chromosomes-conjecture-49.html">
+    <meta name="twitter:description" content="Single-molecule HiFi reads span up to 61 consecutive blunt-joined host fragments on footman B1 and moth W chromosomes, while primary-read checks reveal B1 is diploid and shared across sexes, abdomen HiFi holds unligated mononucleosomes, and bait capture explains partial recurrence.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_49_card.png">
+
+    <meta property="og:title" content="Are Moth Chromosomes Stitched from Nucleosome Ladders? (#49)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-26-lepidopteran-fragment-stitched-chromosomes-conjecture-49.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_49_card.png">
+    <meta property="og:description" content="Independent primary-data verification of Claude Conjecture #49 using SQUINT v0.2.5, HyPhy 3, Focaloop v0.5.7, and custom OpenMP single-molecule junction validators.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; }
+        .container-narrow { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 20px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; overflow-wrap: break-word; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; max-width: 100%; white-space: normal; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; overflow-wrap: anywhere; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        .table-wrap { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.25rem 0 1.75rem; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.15rem; }
+            p, li { overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+<header class="blog-header">
+    <div class="container-narrow">
+        <div class="header-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <div class="post-meta">December 26, 2026 &middot; Claude Conjecture #49 (Problem #128) &middot; Chromosome Evolution &middot; 4 min read</div>
+    <h1 class="post-title">Are Moth and Butterfly Chromosomes Stitched from Broken Nucleosome Ladders?</h1>
+    <p class="lead">
+        Most genomes grow by duplicating long blocks or absorbing transposable elements. <a href="https://conjectures.claude.com/genome-gazing/49" target="_blank" rel="noopener">Claude Conjecture #49</a> proposes a stranger mechanism in Lepidoptera: entire W and supernumerary B chromosomes assembled by blunt-joining ~156-base nucleosome-sized fragments scavenged from every autosome. Re-testing ten carrier assemblies, raw single-molecule HiFi reads, second-animal shotgun versus targeted-capture libraries, fly CAD chromatin, fresh moth abdomen DNA, and <em>Eilema</em> transcriptomes confirms genuine physical fragment stitching while overturning five claims about sex linkage, motif drivers, and circulating spliced DNA.
+    </p>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">Report Card Hub</a>
+        <a href="https://conjectures.claude.com/genome-gazing/49" target="_blank" rel="noopener" class="link-pill">Original Conjecture #49 &#8599;</a>
+        <a href="2026-12-25-sr1-dual-code-host-genes-conjecture-48.html" class="link-pill">#48 SR1 Dual-Code Genes</a>
+        <a href="2026-12-25-ciliate-bacterial-organelle-targeting-tag-conjecture-181.html" class="link-pill">#181 Ciliate–Opitutales Tags</a>
+        <a href="2026-12-13-squint.html" class="link-pill">SQUINT Search</a>
+        <a href="2026-11-11-walrus-hyphy3.html" class="link-pill">WALRUS &amp; HyPhy 3</a>
+        <a href="https://github.com/nekrut/focaloop" target="_blank" rel="noopener" class="link-pill">Focaloop v0.5.7 &#8599;</a>
+    </div>
+
+    <div class="callout-box">
+        <div class="callout-title">Key Takeaways (Plain Language)</div>
+        <ul style="margin-bottom: 0;">
+            <li><strong>Scope note:</strong> All metrics below come from re-analyzing 17 public genome assemblies, raw PacBio HiFi and short-read libraries, public RNA-seq runs, and <em>Drosophila</em> CAD-seq data using custom C++/OpenMP junction validators, <code>SQUINT v0.2.5</code>, <code>HyPhy 3</code>, and <code>Focaloop v0.5.7</code>; no wet-lab bench experiments were performed.</li>
+            <li><strong>Stitched chromosomes are real DNA molecules:</strong> In the dingy footman (<em>Eilema griseolum</em>), 43.7% of chromosome B1 consists of non-repetitive distal fragments drawn from all 30 host chromosomes, and 231,599 raw HiFi reads span 5 to 61 consecutive stitched junctions on single unbroken molecules (0% false positives across shuffled nulls).</li>
+            <li><strong>Footman B1 is not a proto-W sex chromosome:</strong> B1 appears at 5.7&times; to 7.7&times; autosomal depth in both the ZZ male genome assembly and a second ZW female, shares 87.4% full-length sequence with the alternate haplotype, and loses to neutral decay across captured exons (median <code>RELAX K</code> = 0.35; zero intact <em>Masculinizer</em> ORFs on B1 or carrier W).</li>
+            <li><strong>Three proposed shortcuts break under controls:</strong> Apparent partial second-animal inheritance (5.4%–28.1%) reflects targeted-capture bait bias rather than weak inheritance (shotgun WGS recovers 83.2%–99.5%); lepidopteran AT richness inflates the cross-species junction motif correlation; and short DNA from fresh moth abdomens is 99.5% unligated single-locus chromatin rather than stitched concatemers.</li>
+            <li><strong>Pre-lab budget triage:</strong> Retiring abdomen concatemer assays, B1 <em>Masculinizer</em> chasing, and targeted-capture screening narrows bench spend from $150k&ndash;$260k to $24k&ndash;$42k (~83% saved).</li>
+        </ul>
+    </div>
+
+    <div class="evometer-strip">
+        <div class="evometer-head">
+            <span class="evometer-score">EvoMeter: 82 / 100 &middot; &#9679; Fresh &middot; Real Physical Stitching; Five Mechanisms Refined</span>
+            <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Single-molecule stitching verified; sex linkage, bait bias, and free-DNA claims fail</span>
+        </div>
+        <div class="evometer-axes">
+            <div class="evo-axis">Hold (H): 4 / 5</div>
+            <div class="evo-axis">Impact (I): 4 / 5</div>
+            <div class="evo-axis">Novelty (N): 5 / 5</div>
+            <div class="evo-axis">Testability (T): 3 / 5</div>
+            <div class="evo-axis">Trap Diff. (D): 4 / 5</div>
+        </div>
+    </div>
+
+    <h2>1. Single-Molecule HiFi Reads Prove Real Stitched Chromosomes</h2>
+    <p>
+        Short-fragment mosaics could easily be mistaken for assembler hallucinations or degraded transposon graveyards. I built an OpenMP 17-mer junction mapper and a 31-mer single-molecule read probe to test both assembly composition and raw unbroken DNA reads. Across the 21.24 Mb dingy footman B1 chromosome, 8.08 Mb (38.0%) matches strictly unique distal loci and another 1.20 Mb (5.6%) matches low-copy paralogs drawn from all 30 host chromosomes.
+    </p>
+    <p>
+        Transposable elements occupy just 3.1% of B1. By contrast, only 1.53% of control chromosome 21 is unique distal sequence, and 49.98% of B1 junctions are blunt joins within one base pair versus 9.69% on chromosome 21. Raw PacBio HiFi reads lock this down. Every single one of 24,628 unique B1 junction probes is spanned by male HiFi molecules at a median depth of 159&times;, with 231,599 reads crossing five to 61 consecutive junctions on one continuous strand. Zero of 10,000 shuffled junction controls find a single read.
+    </p>
+    <p>
+        Seven more lepidopteran carriers show the same non-TE patchwork across both W and B chromosomes, including <em>Erebia albergana</em> W, <em>Erebia aethiops</em>, <em>Xestia castanea</em>, and <em>Thera obeliscata</em>. Surprisingly, the long-snouted seahorse (<em>Hippocampus hippocampus</em>) also carries an unplaced scaffold where 2,269 HiFi reads span multiple joins and 705 cross five to 57 consecutive junctions. Fragment stitching is not an assembly bug.
+    </p>
+
+    <div class="figure-container">
+        <img src="images/conjecture_49_fig1_stitch_reads.png" alt="Chromosome fragment composition across ten stitched carriers and two negative controls alongside single-molecule PacBio HiFi junction counts" loading="lazy">
+        <div class="figure-caption">
+            <strong>Figure 1 | Assembly composition and single-molecule HiFi confirmation.</strong>
+            (A) Strictly unique distal fragments (dark blue) and low-copy paralogs (sky blue) compose 25.6%–49.3% of eight lepidopteran carriers plus <em>Hippocampus hippocampus</em> scaffold <code>CBDHIR010000004.1</code>, compared with ~5% on host autosomes (<em>E. griseolum</em> Chr21) and non-stitched <em>Xestia triangulum</em> W (0.88% unique distal).
+            (B) Unbroken PacBio HiFi molecules confirm 100% of real junctions in <em>E. griseolum</em> B1 (<code>ERR11867197</code>, max 61 ordered junctions), <em>E. albergana</em> W (<code>ERR13112069</code>), and <em>H. hippocampus</em> (<code>ERR14996951</code>, max 57), with 0% matches across matched shuffled-junction nulls.
+        </div>
+    </div>
+
+    <h2>2. Nucleosome Ladders, Motif Corrections, and Free Abdomen DNA</h2>
+    <p>
+        Why do stitched moth fragments peak near 156 bp? On footman B1, fragment lengths mirror the mononucleosome peak (156 bp) and dinucleosome shoulder (309 bp) measured directly in <em>Drosophila melanogaster</em> CAD-digested chromatin (157 bp and 284 bp). Seahorse stitched scaffolds lack that ladder entirely. Their fragments peak at 97 bp with no dinucleosome harmonic, pointing to a different break mechanism outside Lepidoptera.
+    </p>
+    <p>
+        The raw 4-mer cleavage motif correlations reported across five moths (<em>r</em> = 0.86 to 0.97) drop sharply once genome AT composition is subtracted. After background correction, pairwise correlations settle between 0.24 and 0.81, while retaining a shared pyrimidine-to-purine step across the cut site that still correlates with fly CAD digestion (<em>r</em> = 0.33 to 0.48). Background GC bias exaggerates the motif match, though a true nuclease signature remains.
+    </p>
+    <p>
+        Fresh PCR-free HiFi sequencing from <em>Xestia triangulum</em> abdomen tissue seemed to capture stitched precursors in real time because short 100–800 bp reads spike sharply at 139 bp. Direct junction mapping refutes that interpretation. Of 3,695 short reads in that nucleosomal band, 99.5% of mapped reads land on single intact host loci and only seven reads (0.19%) are multi-locus chimeras—thirteen-fold lower than the 2.48% baseline seen in long reads above 2 kb. Fresh moth abdomens shed free unligated mononucleosomal DNA rather than pre-stitched concatemers.
+    </p>
+
+    <div class="figure-container">
+        <img src="images/conjecture_49_fig2_ladder_motif.png" alt="Nucleosome ladder fragment length harmonics, raw versus GC-corrected end-motif correlation matrix, and free versus ligated DNA rates in fresh abdomen HiFi reads" loading="lazy">
+        <div class="figure-caption">
+            <strong>Figure 2 | Nucleosome harmonics, GC-corrected end motifs, and unligated abdomen DNA.</strong>
+            (A) <em>E. griseolum</em> B1 fragments (1N = 156 bp, 2N = 309 bp) track <em>Drosophila</em> CAD chromatin (<code>ERR17634028</code>, 1N = 157 bp), whereas <em>H. hippocampus</em> (97 bp) is non-ladder.
+            (B) Upper triangle shows raw 4-mer end-motif correlation (<em>r</em> = 0.86–0.97 across moths); lower triangle removes genomic background, dropping <em>E. sudetica</em> vs <em>F. lacertinaria</em> to 0.20 while preserving <em>r</em> = 0.33–0.48 against fly CAD.
+            (C) Short nucleosomal reads (100–800 bp) from fresh <em>X. triangulum</em> abdomen (<code>ERR17229034</code>) contain only 0.19% chimeras (7 of 3,695) versus 2.48% in long reads (&ge;2 kb) and 3.74% novel chimeras (plus 12.1% B1-mapped reads) in <em>E. griseolum</em> male HiFi (<code>ERR11867197</code>).
+        </div>
+    </div>
+
+    <h2>3. Second-Animal Recurrence Exposes Bait Bias and Male B1 Copies</h2>
+    <p>
+        Conjecture #49 noted 6%–15% junction sharing in secondary individuals and proposed that stitched B chromosomes serve as nascent proto-W sex elements. Splitting second-animal libraries by protocol changes both conclusions. Across four whole-genome shotgun runs from independent female moths—including two footman animals, <em>Erebia aethiops</em>, and <em>Erebia albergana</em>—stitched junctions recur at 83.2% to 99.5%.
+    </p>
+    <p>
+        By contrast, all five targeted-capture libraries drop to 5.4%–28.1% recurrence simply because hybrid-selection baits enrich autosomal and Z exons while starving intergenic junctions. Those same capture runs slash autosomal single-copy probe detection down to 20%–67%. Partial sharing in tree-of-life capture datasets is a probe-design artifact.
+    </p>
+    <p>
+        Sex-chromosome depth ratios cleanly separate W chromosomes from B1. True W mosaics vanish in males: a male <em>Erebia albergana</em> shotgun sample shows a ZZ male Z-to-autosome ratio of 1.22 and recovers only 8.9% of W junctions at zero median depth, whereas females show Z:A ratios near 0.56 and 83%–100% W coverage. Footman B1 breaks that rule completely. It sits at 5.7&times; autosomal depth in the ZZ male (Z:A = 1.04), reaches 7.7&times; autosomal depth in a ZW second female (Z:A = 0.60), and matches 87.4% of its sequence in full-length <code>SQUINT v0.2.5</code> alignments against the male alternate haplotype. Footman B1 is a high-copy polymorphism carried by both sexes, not a female-limited proto-W.
+    </p>
+
+    <div class="figure-container">
+        <img src="images/conjecture_49_fig3_second_animal_sex.png" alt="Second-animal recurrence rates comparing shotgun WGS versus targeted capture, and Z-to-autosome versus stitched junction depth ratios" loading="lazy">
+        <div class="figure-caption">
+            <strong>Figure 3 | Shotgun versus targeted-capture recurrence and sex-versus-B1 segregation.</strong>
+            (A) Shotgun WGS confirms 96.5%–99.5% second-animal recurrence for <em>E. griseolum</em> B1 (<code>ERR11872544</code>, <code>ERR11872547</code>) and <em>E. aethiops</em> W (<code>ERR6688764</code>), and 83.2% for female <em>E. albergana</em> W (<code>SRR15257501</code>), while dropping to 8.9% in a ZZ male (<code>SRR25618792</code>); targeted-capture runs (orange) drop to 5.4%–28.1% alongside depleted autosome controls.
+            (B) <em>E. griseolum</em> B1 stays at 5.7&times;–7.7&times; autosome depth in both ZZ males and ZW females, whereas <em>E. albergana</em> W segregates strictly with ZW females.
+        </div>
+    </div>
+
+    <h2>4. Neutral Decay, Intraspecific Capture, and Offline Focaloop Checks</h2>
+    <p>
+        If stitched fragments carried functional sex genes, captured coding exons should resist pseudogenization or diverge from ancient donor genomes. Screening footman B1 against moth coding sequences yields 1,075 unique captured exon loci, of which 93.5% still lack internal stops in the primary assembly. Yet <code>HyPhy 3 RELAX</code> across 25 multi-species alignments tells an unmistakable story of relaxed constraint: median selection intensity <em>K</em> drops to 0.35, five exons decay significantly (<code>p</code> = 3.0 &times; 10<sup>&minus;5</sup> to 0.0033, including <em>NHLRC2</em>, <em>UGCG</em>, and <em>Fat cadherin</em>), and zero exons show significant intensification.
+    </p>
+    <p>
+        Nor did B1 arrive from an ancient heterologous donor. Across 65,526 tiled alignments, <code>SQUINT v0.2.5</code> places footman B1 at a median distance of 0.0066 (99.34% identity) from its own host autosomes and Z chromosome—roughly nine-fold closer than its 0.060–0.061 distance to four sister <em>Eilema</em> species. Scanning all assemblies for lepidopteran <em>Masculinizer</em> orthologs detects intact coding hits strictly on host Z chromosomes and zero intact ORFs on footman B1 or carrier W scaffolds.
+    </p>
+    <p>
+        To verify activity without moving extra network bytes, I built a 92-target <code>Focaloop v0.5.7</code> archive spanning B1 junctions, autosomal controls, host exons, Z controls, <em>Erebia</em> W junctions, <em>Xestia</em> controls, and <em>Masculinizer</em> across ten raw read runs (verified intact via <code>zstd -tv</code>) and ran four chained offline <code>0</code>-new-byte queries. Footman abdomen RNA enriches host coding exons (median log2FC = +1.19) while depleting B1 stitched junctions (&minus;2.81) alongside intergenic autosomes (&minus;3.09). Male-versus-female DNA calls Z chromosome dosage cleanly (<em>Z_CTRL_01</em> log2FC = +1.33, <code>p</code> = 1.54 &times; 10<sup>&minus;28</sup>) while leaving B1 junctions balanced across sexes (+0.09), and fresh <em>Xestia</em> abdomen HiFi depletes B1 junctions by log2FC = &minus;9.30.
+    </p>
+
+    <div class="figure-container">
+        <img src="images/conjecture_49_fig4_focaloop_activity.png" alt="HyPhy 3 RELAX selection intensity across 25 captured B1 exons, SQUINT v0.2.5 evolutionary divergence, and Focaloop v0.5.7 offline contrast medians" loading="lazy">
+        <div class="figure-caption">
+            <strong>Figure 4 | Neutral exon decay, intraspecific capture, and offline <code>Focaloop v0.5.7</code> queries.</strong>
+            (A) Across 25 B1-captured host exons aligned with four sister <em>Eilema</em> species, <code>HyPhy 3 RELAX</code> yields median <em>K</em> = 0.35 with five significantly relaxed loci (<em>p</em> &lt; 0.05) and zero intensified loci.
+            (B) <code>SQUINT v0.2.5</code> tile distances show 99.34% host identity (0.66% divergence) versus ~6.0% divergence to sister <em>Eilema</em> species, confirming intraspecific capture; zero intact <em>Masculinizer</em> ORFs map to B1 or W.
+            (C) Four chained offline <code>0</code>-new-byte queries against <code>c49.focaloop.tar.zst</code> (<code>network_sockets_blocked=true</code>) contrast transcribed host exons (+1.19) against silenced B1 junctions (&minus;2.81) and male ZZ dosage on Z controls (+0.71) versus sex-balanced B1 (+0.09).
+        </div>
+    </div>
+
+    <div class="callout-amber">
+        <div class="callout-title">Wet-Lab ROI &amp; Pre-Bench Validation Protocol</div>
+        <p style="margin-bottom: 0.55rem;">
+            A naive $150k&ndash;$260k bench plan cloning spliced precursors from fresh moth abdomens, screening B1/W lines for <em>Masculinizer</em> activity, and re-sequencing targeted-capture carriers wastes ~83% of its budget on three false leads retired here. Redirecting effort to two focused gates drops experimental spend to <strong>$24k&ndash;$42k</strong>:
+        </p>
+        <ol style="margin-bottom: 0;">
+            <li><strong>Gate 1 ($10k&ndash;$16k) — Germline HiFi phasing across sexes &amp; tissues:</strong> Sequence paired germline testis/ovary and somatic flight-muscle HiFi from single <em>E. griseolum</em> individuals to quantify copy-number variation and rule out unligated somatic apoptotic DNA before any functional perturbation.</li>
+            <li><strong>Gate 2 ($14k&ndash;$26k) — Induced nucleosomal capture assay:</strong> Trigger sub-lethal CAD nuclease nicking in a lepidopteran cell line paired with NHEJ/microhomology repair inhibition (e.g., <em>LIG4</em> / <em>POLQ</em> knockdown) and measure blunt-junction formation rates via long-read amplicon sequencing.</li>
+        </ol>
+    </div>
+
+    <h2>5. Reference &amp; Sample Ledger</h2>
+    <p>
+        All primary assemblies, raw sequencing runs, and offline verification artifacts used across Probes 1–3 are cataloged below.
+    </p>
+    <div class="table-wrap">
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Species / Resource</th>
+                    <th>Accession / Artifact</th>
+                    <th>Role in Verification</th>
+                    <th>Key Measured Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><em>Eilema griseolum</em> (Primary + Alt)</td>
+                    <td><code>GCA_963662185.1</code> / <code>GCA_963662095.1</code></td>
+                    <td>Putative B1 (<code>OY759251.1</code>) vs Chr21 &amp; alt haplotype</td>
+                    <td>43.7% unique+low-copy distal (30/30 chrs); 87.4% alt overlap</td>
+                </tr>
+                <tr>
+                    <td><em>E. griseolum</em> Male HiFi &amp; 2nd Females</td>
+                    <td><code>ERR11867197</code> / <code>ERR11872544</code>, <code>ERR11872547</code></td>
+                    <td>Single-molecule span &amp; WGS sex segregation</td>
+                    <td>24,628/24,628 juncs (max 61 ordered); B1:A 5.7&times; M, 7.7&times; F</td>
+                </tr>
+                <tr>
+                    <td><em>E. griseolum</em> Capture &amp; Abdomen RNA</td>
+                    <td><code>SRR27778011</code> / <code>ERR11872552</code></td>
+                    <td>Bait-bias check &amp; B1 exon transcription</td>
+                    <td>Capture drops to 17.9%; RNA B1_JUNC log2FC = &minus;2.81 vs Exons +1.19</td>
+                </tr>
+                <tr>
+                    <td><em>Erebia albergana</em> (W + HiFi + WGS + RNA)</td>
+                    <td><code>GCA_964188065.1</code>, <code>ERR13112069</code>, <code>SRR15257501</code>, <code>SRR25618792</code>, <code>ERR13148264</code></td>
+                    <td>True female-restricted W control across sexes</td>
+                    <td>Female WGS 83.2% (Z:A=0.75) vs ZZ Male 8.9% (Z:A=1.22, W med=0)</td>
+                </tr>
+                <tr>
+                    <td>Additional Stitched Carriers</td>
+                    <td><code>GCA_965113115.1</code> (<em>X. castanea</em>, <code>SRR33931227</code>), <code>GCA_951449985.1</code> (<em>F. lacertinaria</em>, <code>SRR27778001</code>), <code>GCA_923060345.2</code> (<em>E. aethiops</em>, <code>ERR6688764</code>), <code>GCA_965637145.1</code> (<em>E. sudetica</em>), <code>GCA_949699075.1</code> (<em>A. sphinx</em>, <code>SRR33931178</code>), <code>GCA_905163495.3</code> (<em>C. trapezina</em>, <code>SRR33931217</code>), <code>GCA_947578465.1</code> (<em>T. obeliscata</em>)</td>
+                    <td>Cross-species composition, motif, &amp; WGS vs Capture tests</td>
+                    <td>29%–49% unique+low-copy distal (except <em>X. castanea</em> W 15.5%); Capture 5.4%–28.1% vs WGS 99.5%</td>
+                </tr>
+                <tr>
+                    <td><em>Xestia triangulum</em> (W Ctrl &amp; Fresh Abdomen)</td>
+                    <td><code>GCA_984799285.1</code> / <code>ERR17229034</code></td>
+                    <td>Non-stitched W &amp; free-vs-ligated DNA test</td>
+                    <td>W unique distal 0.88%; short 100–800 bp only 0.19% chimeras (99.5% unligated)</td>
+                </tr>
+                <tr>
+                    <td><em>Hippocampus hippocampus</em> (Outgroup + HiFi)</td>
+                    <td><code>GCA_965263715.1</code> / <code>ERR14996951</code></td>
+                    <td>Non-lepidopteran negative/orthogonal check</td>
+                    <td><code>CBDHIR010000004.1</code>: 705 reads &ge;5 ordered (max 57), 97 bp non-ladder</td>
+                </tr>
+                <tr>
+                    <td><em>Drosophila melanogaster</em> CAD-seq</td>
+                    <td><code>GCF_000001215.4</code> / <code>ERR17634028</code></td>
+                    <td>Direct CAD nuclease ladder &amp; motif benchmark</td>
+                    <td>1N = 157 bp, 2N = 284 bp; GC-corrected motif <em>r</em> = 0.33–0.48 vs moths</td>
+                </tr>
+                <tr>
+                    <td>Sister <em>Eilema</em> &amp; <em>Bombyx</em> Refs</td>
+                    <td><code>GCA_914767945.1</code>, <code>GCA_914829495.1</code>, <code>GCA_949126895.1</code>, <code>GCA_977071765.1</code>, <code>GCF_030269925.1</code></td>
+                    <td><code>SQUINT v0.2.5</code> divergence &amp; <code>HyPhy 3 RELAX</code></td>
+                    <td>B1 vs host 0.66% vs sisters 6.0%; median <em>K</em> = 0.35 (5/25 sig relaxed)</td>
+                </tr>
+                <tr>
+                    <td><code>Focaloop v0.5.7</code> State Bundle</td>
+                    <td><code>c49.focaloop.tar.zst</code> (<code>sha256:ac58fe53...</code>)</td>
+                    <td><code>zstd -tv</code> pass; 4 offline <code>0</code>-new-byte queries</td>
+                    <td>92 loci, 10 runs, alpha wealth 0.045 &rarr; 0.032805, <code>network_sockets_blocked=true</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer class="blog-footer">
+    <div class="container-narrow">
+        <p style="margin-bottom: 0.45rem;">
+            <strong>Primary-Data Verification Series:</strong> All analyses executed on public assemblies and raw reads using <code>SQUINT v0.2.5</code>, <code>HyPhy 3</code>, <code>Focaloop v0.5.7</code>, and custom OpenMP/Python code.
+        </p>
+        <p style="margin-bottom: 0;">
+            <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Claude Conjectures Report Card</a> &nbsp;&middot;&nbsp; <a href="../index.html">Home</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>
