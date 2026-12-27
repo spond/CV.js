@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utah mink H5N1: reconciling year-only SRA reads, consensus artifacts, and three months of local persistence</title>
+
+  <!-- Twitter Card metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sergeilkp">
+  <meta name="twitter:creator" content="@sergeilkp">
+  <meta name="twitter:title" content="Utah mink H5N1: reconciling year-only SRA reads, consensus artifacts, and three months of local persistence">
+  <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-27-h5n1-utah-mink-sra.html">
+  <meta name="twitter:description" content="A neutral read-level audit of all 20 USDA-NVSL Utah mink H5N1 SRA runs (Aug and Nov 2026): why three standard pipeline defaults produce June–July dates on mixed nasal swabs and drop one lung sample, and what the full dataset shows biologically.">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/utah_mink_fig2_raw_read_mixtures_and_pa_dvg.png">
+
+  <!-- Open Graph metadata -->
+  <meta property="og:title" content="Utah mink H5N1: reconciling year-only SRA reads, consensus artifacts, and three months of local persistence">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-27-h5n1-utah-mink-sra.html">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/utah_mink_fig2_raw_read_mixtures_and_pa_dvg.png">
+  <meta property="og:description" content="Reconciling raw SRA reads, consensus sequences, and inferred dates across all 20 Utah mink H5N1 genomes from August and November 2026.">
+  <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --accent: #2b6cb0;
+      --accent-light: #ebf8ff;
+      --border: #e2e8f0;
+      --code-bg: #f7fafc;
+      --callout-bg: #f8fafc;
+      --warn-bg: #fffaf0;
+      --warn-border: #dd6b20;
+      --success-bg: #f0fff4;
+      --success-border: #38a169;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+      padding: 12px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 44px 24px 88px;
+    }
+    header {
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+    }
+    .kicker {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Inter', sans-serif;
+      font-size: 33px;
+      line-height: 1.22;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 14px 0;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 18px 0;
+      font-weight: 400;
+    }
+    .meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 44px 0 14px;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 28px 0 10px;
+    }
+    p { margin: 0 0 20px; }
+    a { color: var(--accent); }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .callout {
+      background: var(--callout-bg);
+      border-left: 4px solid var(--accent);
+      padding: 18px 22px;
+      margin: 26px 0;
+      border-radius: 0 8px 8px 0;
+      font-size: 17px;
+    }
+    .callout.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+    }
+    .callout.success {
+      background: var(--success-bg);
+      border-left-color: var(--success-border);
+    }
+    .callout-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    .takeaway-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 26px 0;
+      font-family: 'Inter', sans-serif;
+    }
+    .takeaway-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fafafa;
+    }
+    .takeaway-card .num {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .takeaway-card .desc {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 24px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    tr.highlight-swab {
+      background: #fffaf0;
+    }
+    tr.highlight-drop {
+      background: #fdf2f8;
+    }
+    figure {
+      margin: 30px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #ffffff;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    figcaption {
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    ul, ol {
+      margin: 0 0 20px 0;
+      padding-left: 24px;
+    }
+    li { margin-bottom: 8px; }
+    footer {
+      margin-top: 56px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div><a href="../index.html">&larr; Back to Sergei Pond's CV &amp; Blog</a></div>
+  <div>
+    <a href="2026-12-27-h5n1-utah-mink-sra-slides.html" style="font-weight:700; margin-right: 12px;">View 4-Slide Executive Summary &rarr;</a>
+    <a href="https://max.datamonkey.org/precomputed/surveillance/h5n1/" style="font-weight:600; margin-right: 12px;">Datamonkey H5N1 Workbench &rarr;</a>
+    <span>Dec 27, 2026 &middot; H5N1 Utah Mink SRA Audit</span>
+  </div>
+</div>
+
+<main class="container">
+  <header>
+    <div class="kicker">Plain-English Genomic Surveillance Note &middot; USDA-NVSL BioProject PRJNA1207547</div>
+    <h1>Utah mink H5N1: reconciling year-only SRA reads, consensus artifacts, and three months of local persistence</h1>
+    <p class="subtitle">In late November 2026, USDA-NVSL released 10 additional H5N1 mink sequencing runs (<code>26G15942</code>) with year-only collection dates. Standard consensus and molecular-clock pipelines placed two of them in late June and early July and excluded a tenth. Comparing the underlying read-level variant tables directly to the consensus genomes explains those three placements mechanically—and clarifies what the full 20-genome Utah mink dataset shows about persistence and evolution.</p>
+    <div class="meta">By <strong>Sergei L. Kosakovsky Pond</strong> &middot; December 27, 2026</div>
+  </header>
+
+  <p>On <strong>November 30, 2026</strong>, USDA-NVSL deposited 10 raw sequencing runs from a single case prefix (<code>26G15942</code>, <code>SRR42053466</code> and <code>SRR42053468</code>–<code>SRR42053476</code>) under NCBI BioProject <code>PRJNA1207547</code> with <code>host="MINK"</code>, <code>geo_loc_name="USA"</code>, and <code>collection_date="2026"</code>. When those consensus assemblies were incorporated into the December 21, 2026 <a href="https://nextstrain.org/avian-flu/h5n1-cattle-outbreak/genome">Nextstrain cattle-outbreak build</a> alongside 10 earlier Utah mink sequences from August 7, 2026 (<code>26G11429</code>), <strong>9 of the 10</strong> appeared on the tree. The clock model estimated two of them to have been collected in late June (<code>2026-06-25</code>) and early July (<code>2026-07-08</code>)—roughly five to six weeks before the August 7 batch.</p>
+
+  <p>When we trace each Nextstrain tip back to its NCBI SRA accession, tissue type, and read-level variant table, a straightforward technical explanation emerges for both the early inferred dates and the omitted tenth sequence. Just as important, placing all 20 Utah mink genomes together gives a clear biological picture of what happened between August and early November.</p>
+
+  <div class="takeaway-grid">
+    <div class="takeaway-card">
+      <div class="num">Nov 1–4 Batch</div>
+      <div class="desc"><strong>Early summer dates reflect mixture masking, not summer sampling:</strong> Flanking dated NVSL accessions bracket <code>26G15942</code> to <strong>November 1–4, 2026</strong>. Two nasal swabs (<code>-071</code>, <code>-068</code>) carry <strong>16 and 21 IUPAC ambiguities</strong> across all 8 segments, removing autumn substitutions from the consensus alignment.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="num">10th Sample Intact</div>
+      <div class="desc"><strong><code>26G15942-019</code> is a complete genome:</strong> It was excluded solely because a <strong>47.6%</strong> 17-nt deletion at <code>PA:95</code> left non-deleted reads (52.4%) below the 75% consensus cutoff, writing 17 consecutive <code>N</code>s at <code>PA:96–112</code>.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="num">~3 Months in Mink</div>
+      <div class="desc"><strong>One spillover, four surviving sub-lineages:</strong> All 20 mink runs (10 Aug 7 + 10 Nov) form one monophyletic clade descending from Spring 2026 Idaho B3.13 cattle. Four sub-lineages co-persisted through early November, accumulating <strong>4–21 post-founder SNPs</strong>.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="num">NA:E432K &amp; 0/20</div>
+      <div class="desc"><strong>Active <code>NA</code> reversion; quiet guardrails:</strong> Cattle <code>NA:K432E</code> is reverting to <code>432K</code> in the diverged <code>-028</code>/<code>-069</code> branch (<strong>62.0%</strong> in lung <code>-028</code>). Canonical α2–6 <code>HA</code> switches and <code>PB2:E627K/D701N/T271A</code> remain <strong>0 / 20</strong> down to 5% read frequency.</div>
+    </div>
+  </div>
+
+  <h2>1. Tying Nextstrain's 9 tips (and 1 missing genome) back to SRA and NVSL chronology</h2>
+
+  <p>Each consensus sequence in the December 21 Nextstrain build maps one-to-one to a single Illumina NextSeq 2000 run in <code>PRJNA1207547</code> processed with a standard <code>iVar</code> threshold of <code>0.75</code> (<code>threshold_0.75_quality_20</code>; recorded as <code>data_source: sra-via-andersen-lab</code>). Every run belongs to the same NVSL case prefix, <code>26G15942</code>, and carries a year-only collection date (<code>2026</code>), which requires the phylogenetic clock model (<code>TreeTime</code>) to infer tip dates solely from branch lengths and divergence.</p>
+
+  <p>Independently of viral sequence evolution, NVSL <code>26G</code> diagnostic case numbers track roughly monotonically across calendar year 2026. Among <strong>318 dated 2026 cases</strong> in our Datamonkey metadata cohort, batch <code>26G11429</code> (the first Utah mink farm case) is dated <code>2026-08-07</code>, flanked by <code>26G11372</code> (<code>Aug 7–8</code>) and <code>26G11373</code> (<code>Aug 11</code>). Around <code>26G15942</code>, seven unredacted GISAID submissions bracket the case number directly to <strong>November 1–4, 2026</strong>: <code>26G15700</code> (<code>Nov 1</code>), <code>26G15712</code>, <code>26G15715</code>, <code>26G15727</code>, and <code>26G15917</code> (all <code>Nov 2</code>), <code>26G15864</code> (<code>Nov 4</code>), and <code>26G15944</code> (<code>Nov 4</code>, two case numbers after <code>26G15942</code>).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Isolate</th>
+          <th>SRA Run</th>
+          <th>Tissue Source</th>
+          <th class="num">Median DP*</th>
+          <th class="num"><code>N</code></th>
+          <th class="num">IUPAC Amb.</th>
+          <th class="num">Post-Founder SNPs (75% &rarr; 50%)</th>
+          <th>Nextstrain Date (95% CI)</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>26G15942-001</code></td>
+          <td><code>SRR42053476</code></td>
+          <td>lung</td>
+          <td class="num">4,019</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">12 &rarr; 12</td>
+          <td>2026-09-15 (Aug 5–Dec 21)</td>
+          <td>Clade 2a</td>
+        </tr>
+        <tr class="highlight-drop">
+          <td><code>26G15942-019</code></td>
+          <td><code>SRR42053475</code></td>
+          <td>lung</td>
+          <td class="num">3,123</td>
+          <td class="num">17</td>
+          <td class="num">2</td>
+          <td class="num">17 &rarr; 17</td>
+          <td><em>omitted</em></td>
+          <td>Clade 1a; <code>PA:96–112</code> = 17 <code>N</code>s</td>
+        </tr>
+        <tr>
+          <td><code>26G15942-028</code></td>
+          <td><code>SRR42053474</code></td>
+          <td>lung</td>
+          <td class="num">1,925</td>
+          <td class="num">0</td>
+          <td class="num">3</td>
+          <td class="num">20 &rarr; 21</td>
+          <td>2026-11-04 (Sep 19–Dec 21)</td>
+          <td>Clade 1a; 62.0% <code>NA:432K</code></td>
+        </tr>
+        <tr>
+          <td><code>26G15942-040</code></td>
+          <td><code>SRR42053473</code></td>
+          <td>lung</td>
+          <td class="num">1,278</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">10 &rarr; 10</td>
+          <td>2026-09-23 (Aug 2–Dec 21)</td>
+          <td>Clade 1b</td>
+        </tr>
+        <tr>
+          <td><code>26G15942-052</code></td>
+          <td><code>SRR42053472</code></td>
+          <td>lung</td>
+          <td class="num">1,601</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">13 &rarr; 13</td>
+          <td>2026-10-08 (Aug 4–Nov 13)</td>
+          <td>Clade 2b</td>
+        </tr>
+        <tr>
+          <td><code>26G15942-058</code></td>
+          <td><code>SRR42053471</code></td>
+          <td>lung</td>
+          <td class="num">1,009</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="num">15 &rarr; 15</td>
+          <td>2026-10-23 (Aug 14–Dec 20)</td>
+          <td>Clade 2b</td>
+        </tr>
+        <tr>
+          <td><code>26G15942-061</code></td>
+          <td><code>SRR42053470</code></td>
+          <td>lung</td>
+          <td class="num">1,843</td>
+          <td class="num">5</td>
+          <td class="num">0</td>
+          <td class="num">4 &rarr; 4</td>
+          <td>2026-08-03 (Jul 8–Sep 10)</td>
+          <td>Clade 1b; ~15–20% minor 2a</td>
+        </tr>
+        <tr class="highlight-swab">
+          <td><code>26G15942-068</code></td>
+          <td><code>SRR42053469</code></td>
+          <td>SWAB, NASAL</td>
+          <td class="num">2,474</td>
+          <td class="num">0</td>
+          <td class="num">21</td>
+          <td class="num">2 &rarr; 8</td>
+          <td><strong>2026-07-08</strong> (May 26–Nov 9)</td>
+          <td>3-lineage nasal mixture</td>
+        </tr>
+        <tr class="highlight-swab">
+          <td><code>26G15942-069</code></td>
+          <td><code>SRR42053468</code></td>
+          <td>SWAB, NASAL</td>
+          <td class="num">2,744</td>
+          <td class="num">5</td>
+          <td class="num">7</td>
+          <td class="num">15 &rarr; 18</td>
+          <td>2026-10-16 (Sep 13–Nov 20)</td>
+          <td>1a (-028/-019 mix); 42.5% <code>NA:432K</code></td>
+        </tr>
+        <tr class="highlight-swab">
+          <td><code>26G15942-071</code></td>
+          <td><code>SRR42053466</code></td>
+          <td>SWAB, NASAL</td>
+          <td class="num">4,974</td>
+          <td class="num">0</td>
+          <td class="num">16</td>
+          <td class="num">1 &rarr; 15</td>
+          <td><strong>2026-06-25</strong> (May 28–Jul 25)</td>
+          <td>3-lineage nasal mixture</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-family: 'Inter', sans-serif; font-size: 13px; color: #4a5568; margin-top: -14px;">*Median <code>TOTAL_DP</code> across PASS SNV rows in the 8 per-segment <code>iVar</code> variant tables. The 10 August 7 runs (<code>26G11429</code>: <code>SRR40350171</code>–<code>40350179</code> and <code>SRR40350181</code> for <code>-001</code>) carry 0–1 IUPAC ambiguities each and 2–7 post-founder SNPs. Note that <code>SRR40350180</code> and <code>SRR42053467</code> are unrelated avian runs and are excluded.</p>
+
+  <figure>
+    <img src="images/utah_mink_fig1_serial_clock_and_threshold.png" alt="Two-panel figure comparing NVSL 26G case accession chronology against Nextstrain inferred dates for 26G15942, and showing post-founder SNP counts under iVar 75% versus raw-read majority 50%.">
+    <figcaption><strong>Figure 1. NVSL accession chronology and the effect of a 75% consensus cutoff on inferred tip divergence.</strong> <strong>(A)</strong> Empirical collection dates for 318 dated 2026 NVSL <code>26G</code> cases (grey dots; <code>26G11429</code> = Aug 7 in green; flanking Nov 1–4 cases <code>26G15700</code>–<code>26G15944</code> as black diamonds inside the shaded window) compared with Nextstrain build <code>2026-12-21</code> inferred dates (&plusmn;95% CI) for the 9 included <code>26G15942</code> samples (blue circles = lung, orange triangles = nasal swab). The two earliest estimates are the two nasal swabs with 16 and 21 IUPAC ambiguities. <strong>(B)</strong> Unambiguous substitutions beyond the Utah mink founder sequence (<code>NODE_0003114</code>) under the <code>iVar</code> 75% consensus (open circles) versus resolving IUPAC ambiguities strictly to the higher-count allele (&ge;50% majority rule from <code>variants.tsv</code>; filled circles). The 7 lung samples show 4–21 post-founder SNPs (unchanged except <code>-028</code>'s <code>NA:E432K</code> site), whereas <code>-071</code> increases from 1 to 15 SNPs and <code>-068</code> increases from 2 to 8 SNPs. The green band marks the empirical August 7 <code>26G11429</code> range (2–7 SNPs).</figcaption>
+  </figure>
+
+  <p>A secondary detail worth noting is sample <code>26G15942-061</code> (lung, 0 IUPAC ambiguities, Nextstrain date <code>2026-08-03</code>). Unlike <code>-071</code> and <code>-068</code>, its early date estimate is not driven by IUPAC masking: its consensus genuinely carries only <strong>4 post-founder SNPs</strong> (compared with 10–21 in the other 6 lungs), reflecting natural rate variation over a three-month interval (plus low-level 9%–20% Sub-clade 2a minor reads). By contrast, <code>-071</code> has a Nextstrain root-to-tip divergence of <code>0.00847</code>—slightly <em>lower</em> than the dated August 7 sample <code>26G11429-004</code> (<code>0.00855</code>)—solely because its derived mutations sit below 75%.</p>
+
+  <h2>2. How three standard pipeline defaults interact on mixed swabs</h2>
+
+  <p>Nothing anomalous happened inside either the variant caller or the tree builder. Each component behaved exactly as designed when given a standard single-strain isolate. The early date estimates and the omitted tenth sequence arise from the interaction of three routine defaults:</p>
+
+  <ol>
+    <li><strong>Year-only collection metadata (<code>2026</code>):</strong> With no month or day attached, the clock model places every sample using genetic divergence alone, so any loss of derived substitutions shifts the estimated collection date backward.</li>
+    <li><strong>Strict <code>75%</code> consensus calling (<code>iVar -t 0.75</code>):</strong> At positions where two viral sub-lineages coexist between 25% and 74% read frequency, the consensus emits an IUPAC ambiguity code (<code>R</code>, <code>Y</code>, <code>K</code>, <code>M</code>) rather than the majority base. Similarly, when a sub-consensus deletion exceeds 25%, neither deleted nor intact reads clear 75%, emitting <code>N</code>s across the deletion footprint.</li>
+    <li><strong>Standard phylogenetic ambiguity scoring:</strong> Maximum-likelihood tree inference and molecular-clock dating treat an IUPAC symbol such as <code>R</code> (<code>A</code> or <code>G</code>) as compatible with either state. Against an ancestral <code>G</code>, <code>R</code> incurs zero substitution distance (<code>d(G, R) = 0</code>), leaving a mixed November genome near the ancestral node where its constituent sub-lineages diverged.</li>
+  </ol>
+
+  <figure>
+    <img src="images/utah_mink_fig2_raw_read_mixtures_and_pa_dvg.png" alt="Three-panel figure showing NS:263 read counts in 26G15942-071, an 8-segment raw-read allele frequency matrix across all 10 November 26G15942 samples, and PA:95-112 deletion read proportions in 26G15942-019.">
+    <figcaption><strong>Figure 2. Direct read-level evidence behind the IUPAC masking and the omitted tenth sample.</strong> <strong>(A)</strong> Single-site example in nasal swab <code>26G15942-071</code> at <code>NS:263</code> (<code>NS1:R88H</code>, <code>TOTAL_DP = 77,100</code>): 52,606 reads (68.2%) carry derived <code>A</code> and 24,480 reads (31.8%) carry ancestral <code>G</code> (14 other reads). Neither clears the dashed 75% cutoff, so the consensus writes <code>R</code>, which scores zero divergence against ancestral <code>G</code>. <strong>(B)</strong> Raw-read allele frequencies (%) across 28 diagnostic post-founder SNPs spanning all 8 viral segments for all 10 <code>26G15942</code> samples (solid orange borders highlight cells inside the 25%–74% IUPAC masking zone). Nasal swab <code>-071</code> carries all 14 Sub-clade 1a SNPs across all 8 segments at 62%–71%, mixed with ~15%–18% Sub-clade 1b and ~12%–18% Branch 2b. Nasal swab <code>-068</code> is a three-way composite of Branch 2a (~38%–62%), Branch 2b (~18%–25%), and Sub-clade 1a (~14%–33%). Swab <code>-069</code> is fixed for Sub-clade 1a (97%–100%) and mixes the <code>-028</code> and <code>-019</code> sub-branches inside it. <strong>(C)</strong> Deletion locus <code>PA:95</code> (<code>-AAACAAATTTGCCGCAA</code>, <code>TOTAL_DP = 24,586</code>) in omitted lung sample <code>26G15942-019</code>: 11,710 reads (47.6%) carry the 17-nt deletion and 12,876 (52.4%) are non-deleted. Because neither clears 75%, <code>iVar</code> outputs 17 consecutive <code>N</code>s (<code>PA:96–112</code>), tripping sequence-QC exclusion.</figcaption>
+  </figure>
+
+  <p>Looking at the 8-segment allele-frequency matrix in <strong>Figure 2B</strong> makes the contrast between tissue types clear:</p>
+
+  <ul>
+    <li><strong>The 7 lung samples are nearly clonal (0–3 IUPAC ambiguities):</strong> Each deep lung assembly matches a single sub-lineage cleanly across all 8 segments, with one partial polymorphism of biological interest (<code>NA:E432K</code> at 62.0% in <code>-028</code>) and low-level minor reads in <code>-061</code>.</li>
+    <li><strong>All 3 nasal swabs capture multi-lineage mixtures (7, 16, and 21 ambiguities):</strong>
+      <ul>
+        <li><code>26G15942-071</code> (16 ambiguities) combines <strong>~68% Sub-clade 1a</strong> (62%–71% across all 14 diagnostic SNPs on all 8 segments), <strong>~17% Sub-clade 1b</strong> (<code>HA:s381</code> 18%, <code>NA:s166</code> 17%, <code>M1:s129</code> 15%), and <strong>~15% Branch 2b</strong> (12%–18% across <code>PB2</code>, <code>PB1</code>, <code>PA</code>, <code>NA</code>, <code>MP</code>, <code>NS</code>). Because 62%–71% falls just below 75%, 14 autumn mutations were masked into ambiguities.</li>
+        <li><code>26G15942-068</code> (21 ambiguities) combines <strong>~45%–62% Branch 2a</strong> (<code>-001</code>), <strong>~18%–25% Branch 2b</strong> (<code>-052</code>/<code>-058</code>), and <strong>~14%–33% Sub-clade 1a</strong>—bringing shared Clade 2 trunk mutations (<code>PB2:I399T</code>, <code>NS1:T60A</code>) to 71%–85% while masking branch-defining SNPs across all 8 segments.</li>
+        <li><code>26G15942-069</code> (7 ambiguities) is fixed (97%–100%) for Sub-clade 1a, so it dates cleanly to <code>2026-10-16</code>, yet mixes <strong>~53%–55% <code>-028</code></strong> (including <code>PB2:E282D</code> 53%, <code>PB2:I411V</code> 55%, <code>NA:E432K</code> 42%) with <strong>~38%–46% <code>-019</code></strong> (<code>PB2:s648</code> 46%, <code>M1:s184</code> 38%, <code>NA:s13</code> 39%).</li>
+      </ul>
+    </li>
+    <li><strong>Why <code>26G15942-019</code> was omitted (Figure 2C):</strong> Excluding the 17 masked positions at <code>PA:96–112</code>, <code>-019</code> has length <code>13,136</code> nt, zero frameshifts, median depth <code>3,123x</code>, and <strong>0 strict ACGT mismatches</strong> relative to <code>26G15942-069</code> (5 differences after 50% majority resolution of <code>-069</code>'s 7 ambiguities). The 17-nt deletion at <code>PA:95</code> sits at 47.6% (11,710 / 24,586 reads), leaving 52.4% non-deleted reads—zero SNVs are called inside <code>PA:96–112</code>.</li>
+  </ul>
+
+  <h2>3. What all 20 Utah mink genomes show biologically</h2>
+
+  <p>Once we combine all 20 Utah mink runs—the 10 August 7 <code>26G11429</code> samples (using <code>SRR40350181</code> for <code>-001</code>) and all 10 November <code>26G15942</code> samples—and resolve IUPAC ambiguities to their majority base (&ge;50% read depth), the dataset gives a coherent picture of viral evolution over roughly three months. Running <strong>BUSHWHACKER</strong> (8-segment MDL phylogeny, 25 taxa &times; 13,136 nt, 0 certified shunts, 0.048 s) recovers <strong>9/22 MDL-certified splits</strong> (up from 7/22 on the 75% consensus), places rescued <code>-019</code> cleanly inside Sub-clade 1a, and pulls <code>-071</code> into Sub-clade 1a and <code>-068</code> alongside <code>-001</code> (both with MDL support <code>1.00</code>).</p>
+
+  <figure>
+    <img src="images/utah_mink_fig3_bushwhacker_tree_and_adaptation.png" alt="Two-panel figure showing the rooted 8-segment BUSHWHACKER MDL tree of all 20 Utah mink runs plus Idaho cattle outgroups, and a horizontal bar chart of functional loci and surveillance guardrails.">
+    <figcaption><strong>Figure 3. Reconstructed phylogeny and functional profile of all 20 Utah mink H5N1 genomes.</strong> <strong>(A)</strong> Rooted 8-segment <code>BUSHWHACKER</code> MDL tree constructed from the &ge;50% majority-rule alignment (<code>N = 25</code> taxa &times; 13,136 nt, 0 certified shunts; scale bar = 0.0002 substitutions/site, ~2.6 SNPs). All 20 mink samples descend from a single 7-nucleotide stem branching off May 2026 Idaho Wave-6 cattle (<code>SRR38788407</code>, <code>SRR38788409</code>). Numbers on internal nodes indicate MDL support (&ge;0.95). Dashed curved arrows denote secondary minor-lineage parents observed in nasal swabs <code>-071</code> (~17% 1b, ~15% 2b) and <code>-068</code> (~25% 2b, ~20% 1a). <strong>(B)</strong> Count of Utah mink runs (out of 20) carrying key retained bovine substitutions, mink-specific substitutions, active reversions, and canonical mammalian-adaptation guardrails. Amber extensions indicate sub-consensus minor reads (5%–49% AF). All canonical human α2–6 <code>HA</code> switches and classic <code>PB2</code> polymerase markers are 0 / 20 at &ge;5% AF.</figcaption>
+  </figure>
+
+  <p>Five empirical findings stand out from the combined 20-genome dataset:</p>
+
+  <ol>
+    <li><strong>One introduction, roughly three months of sustained persistence:</strong> All 20 mink samples share the exact same 7-nucleotide founder stem (including 5 amino-acid changes: <code>PB2:Q13R</code>, <code>PB1:K388R</code>, <code>PA:I129T</code>, <code>M2:G58D</code>, and <code>M2:S64F</code>) descending from the May 2026 Idaho Wave-6 / <code>NA:K432E</code> cattle cluster. Rather than a new spillover from dairy cattle, the November batch reflects ongoing local circulation from the same August lineage.</li>
+    <li><strong>Four sub-lineages co-persisting and mixing:</strong> Both early branches already diverging on August 7 survived to early November:
+      <ul>
+        <li><strong>Sub-clade 1 (bovine <code>NS1:60T</code> retained):</strong> Represented in August by <code>-004</code> and <code>-008</code>, and in November by <strong>Branch 1a</strong> (<code>-019</code>, <code>-028</code>, <code>-069</code>, plus major component of <code>-071</code>; 15 shared post-founder SNPs including <code>PB2:I292V</code>, <code>HA:D391N</code>, <code>NP:V456M</code>, <code>NS1:R88H</code>, and <code>NEP:K78R</code>) and <strong>Branch 1b</strong> (<code>-040</code>, <code>-061</code>; linked directly to August <code>-004</code>).</li>
+        <li><strong>Sub-clade 2 (<code>NS1:T60A</code> reversion + <code>PB2:I399T</code>):</strong> Represented by 8 of 10 August samples (<code>-001</code>–<code>-003</code>, <code>-006</code>–<code>-007</code>, <code>-010</code>, <code>-012</code>–<code>-013</code>), and in November by <strong>Branch 2a</strong> (<code>-001</code>, plus major component of <code>-068</code>; adds <code>NA:E77G</code> and <code>M1:S207N</code>) and <strong>Branch 2b</strong> (<code>-052</code>, <code>-058</code>; adds <code>PB1:P587S</code>, <code>NA:T9I</code>, <code>NA:V163M</code>, and <code>NA:G249E</code>).</li>
+      </ul>
+      Every one of the three November nasal swabs carried reads from more than one branch simultaneously—consistent with substantial local co-circulation, nasal exposure across animals, or persistent co-infection.
+    </li>
+    <li><strong>Active reversion of cattle <code>NA:K432E</code> back toward <code>432K</code>:</strong> All 20 mink inherited the bovine <code>NA</code> 430-loop pair <code>K432E + N434S</code>. By November, the two most diverged Sub-clade 1a samples show active reversion at position 432 (<code>nt1294 G&rarr;A</code>): in lung <code>-028</code>, <code>432K</code> is now the <strong>majority allele at 62.0%</strong> (986 <code>A</code> vs. 605 <code>G</code>, <code>DP = 1,592</code>; masked as <code>R</code> at the 75% cutoff), and in nasal swab <code>-069</code> it reaches <strong>42.5%</strong> (1,672 <code>A</code> vs. 2,261 <code>G</code>, <code>DP = 3,935</code>). Separate mink branches also picked up distinct <code>NA</code> substitutions (<code>T435A</code> in Aug <code>-008</code>, <code>V163M + G249E + T9I</code> in Branch 2b, and <code>E77G</code> in Branch 2a), while retaining bovine <code>N434S</code> (20/20). That pattern is consistent with ongoing <code>HA</code>–<code>NA</code> balance or 2SBS retuning after the shift out of cattle, though functional assays would be needed to confirm the phenotype.</li>
+    <li><strong>Refinement on <code>NS1</code>:</strong> Early GISAID data (5 August sequences) suggested <code>NS1:T60A</code> might be fixed across the outbreak. Across all 20 runs, all 20 retain bovine <code>NS1:Q25R</code>, <code>I54L</code>, <code>E70A</code>, and <code>M124T</code>, while position 60 actually splits the two surviving clades: Sub-clade 1 retains bovine <code>60T</code> (and Branch 1a adds <code>NS1:R88H</code>), whereas Sub-clade 2 carries the <code>T60A</code> reversion paired with <code>PB2:I399T</code>.</li>
+    <li><strong>Mammalian-adaptation guardrails remain quiet:</strong> Even after roughly three months of mink replication and nasal shedding, canonical human α2–6 receptor-binding mutations in <code>HA</code> (H3 numbering <code>E190D</code>, <code>Q226L</code>, <code>G228S</code>, and glycosite change <code>A172T</code>/<code>T160A</code>) remain <strong>0 / 20</strong> down to 5% read frequency. Similarly, classic mammalian polymerase markers <code>PB2:E627K</code>, <code>PB2:D701N</code>, and <code>PB2:T271A</code> remain <strong>0 / 20</strong> down to 5% AF. The lineage continues replicating on the bovine <code>PB2:M631L</code> backbone (20/20) plus mink-associated substitutions (<code>PB2:Q13R</code> in 20/20, <code>PB2:I399T</code> in Sub-clade 2, and <code>PB2:E282D + I292V + I411V</code> in <code>-028</code>/<code>-069</code>; August singleton <code>PB2:A661T</code> in <code>-013</code> was not seen in November).</li>
+  </ol>
+
+  <div class="callout">
+    <div class="callout-title">Practical Surveillance Takeaways</div>
+    <ul style="margin-bottom: 0;">
+      <li><strong>Metadata granularity matters most on mixed samples:</strong> Providing at least collection month (or case-week) prevents clock models from turning IUPAC-masked nasal mixtures into apparent early-season samples when outbreaks contain co-circulating branches.</li>
+      <li><strong>Separate consensus calling from mixture and deletion reporting:</strong> Standardizing a 75% ambiguity cutoff is useful for flagging mixed sites, but feeding masked consensus FASTAs directly into divergence-based trees drops derived SNPs and filters out otherwise complete genomes with sub-consensus deletions. Raw-read callers that report both major-allele haplotypes and sub-consensus mixtures/deletions (such as our open-source Rust tool <a href="https://github.com/stevenweaver/bircon">bircon</a>) preserve both layers without losing the genome.</li>
+      <li><strong>BioProject coverage gap in Datamonkey:</strong> Our own nightly Datamonkey H5N1 workbench currently ingests livestock BioProject <code>PRJNA1102327</code> (5,159 SRA runs) plus GISAID/GenBank, which means all 20 Utah mink raw-read runs under wildlife BioProject <code>PRJNA1207547</code> are not yet included in our live raw-read layer (only the 5 August GISAID consensuses appear there). Adding <code>PRJNA1207547</code> to our nightly ingest will close that gap.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p><strong>Data &amp; Provenance:</strong> All analyses use public USDA-NVSL sequencing runs under NCBI BioProject <code>PRJNA1207547</code> (<code>26G11429</code>: <code>SRR40350171</code>–<code>40350179</code>, <code>SRR40350181</code>; <code>26G15942</code>: <code>SRR42053466</code>, <code>SRR42053468</code>–<code>42053476</code>), consensus/variant tables from <code>andersen-lab/avian-influenza</code>, Nextstrain build <code>2026-12-21</code> (<code>/avian-flu/h5n1-cattle-outbreak/genome</code>), and dated 2026 NVSL serial metadata from <a href="https://max.datamonkey.org/precomputed/surveillance/h5n1/">max.datamonkey.org</a>. Companion summary: <a href="2026-12-27-h5n1-utah-mink-sra-slides.html">4-Slide Executive Summary</a>.</p>
+  </footer>
+</main>
+
+</body>
+</html>
