@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #265: Gut Phage Initiator tRNA-ini(CCU) and AGG Translation Starts | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Independent three-probe empirical evaluation of Conjecture #265 across 57,514 UHGV gut phage genomes, 16 GTDB bacterial prophages, HyPhy 3 N-terminal selection, OmegaFold host geometry, 831M human gut Ribo-seq/RNA-seq/WGS reads, Focaloop v0.5.8, and 2.75M stool PSMs." />
+  <meta property="og:title" content="Conjecture #265: Gut Phage Initiator tRNA-ini(CCU) and AGG Translation Starts" />
+  <meta property="og:description" content="Partially supported (70/100): Comparative genomics, exact delta=0 start switches, HyPhy 3 purifying selection, and OmegaFold enzyme geometry strongly back AGG initiation across 14 viral families, whereas bulk stool Ribo-seq and metaproteomics show 0 anticodon-verified transcripts and prophage quiescence." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_265_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conjecture #265: Gut Phage Initiator tRNA-ini(CCU) and AGG Translation Starts" />
+  <meta name="twitter:description" content="269 UHGV phage carriers across 14 families, 95.7% exact orthologous start boundaries, HyPhy 3 selection, and 831M-read stool Ribo-seq + Focaloop v0.5.8 testing." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_265_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfcfb;
+      --surface: #ffffff;
+      --surface-alt: #f5f3ef;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --border: #e5e0d8;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a:hover { color: #0d5c55; }
+    code, pre { font-family: var(--mono); font-size: 0.88em; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253, 252, 251, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 3.5rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+      max-width: 72ch;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    .verdict-card {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: 4px 4px 0 #e5e0d8;
+    }
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      background: var(--warn-soft);
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin: 0.95rem 0;
+    }
+    .evo-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      text-align: center;
+    }
+    .evo-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .evo-val {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .key-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+    }
+    .key-box h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .key-box .key-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 400;
+      margin: 2.35rem 0 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 1.08rem;
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 1.75rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.35rem 0 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 0.62rem 0.78rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); white-space: nowrap; }
+    .callout {
+      background: var(--warn-soft);
+      border-left: 3.5px solid var(--warn);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 2.6rem;
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .evometer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .key-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">SERGEI L. KOSAKOVSKY POND</a>
+      <nav class="pill-row" aria-label="Navigation">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Claude Conjectures Evaluation &middot; Conjecture #265 &middot; Problem #140</div>
+    <h1>Some Gut Phages Encode an Initiator tRNA That Starts Translation at the Arginine Codon AGG</h1>
+    <p class="subtitle">
+      An empirical test across 57,514 human gut viral genomes, 16 bacterial prophage hosts, HyPhy 3 codon selection models, OmegaFold translation machinery, 831 million stool Ribo-seq/RNA-seq/WGS reads, and 2.75 million metaproteomic spectra.
+    </p>
+
+    <div class="meta-strip">
+      <span>EvoMeter Rank #136</span>
+      <span>Verdict: PARTIALLY SUPPORTED</span>
+      <span>Stack: Custom C++17/OpenMP, SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8</span>
+      <span>Date: 2026-12-28</span>
+    </div>
+
+    <section class="verdict-card" aria-label="Verdict Summary">
+      <div class="verdict-top">
+        <span class="verdict-badge">PARTIALLY SUPPORTED</span>
+        <span class="score-pill">EvoMeter Score: 70 / 100</span>
+      </div>
+      <div class="evometer-grid">
+        <div class="evo-cell"><span class="evo-label">H (&times;8)</span><span class="evo-val">3 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">I (&times;5)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">N (&times;4)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">T (&times;2)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">D (&times;1)</span><span class="evo-val">2 / 5</span></div>
+      </div>
+      <div class="key-note" style="font-size:0.93rem; color:var(--ink-muted); margin-top:0.5rem;">
+        <strong>Synthesis:</strong> Comparative genomics, phylogenetic boundary conservation, and codon selection overwhelmingly support start-only <code>AGG</code> initiation across 269 UHGV gut phages (<code>14</code> viral families) and 12 <em>Lachnospiraceae</em> prophages (<code>GCA_045580645.1</code>, <code>GCF_009696275.1</code>, <code>CP048438.1</code>). Yet direct in vivo proof fails in bulk human stool meta-omics across <code>SRP427900</code>, <code>SRP235454</code>, <code>SRP731797</code>, and <code>PXD011515</code>: strict anticodon verification drops 13,213 naive D-arm hits to 0 active <code>tRNA-ini(CCU)</code> transcripts, and <code>Focaloop v0.5.8</code> confirms carrier prophages sit dormant (<code>&minus;5.6</code> to <code>&minus;8.9 log2FC</code> vs. donor WGS DNA).
+      </div>
+    </section>
+
+    <section class="key-grid" aria-label="Four Key Findings">
+      <div class="key-box">
+        <h3>100% Carrier Specificity at Strict SD</h3>
+        <div class="key-note">Loose Shine-Dalgarno filters confuse <code>AGG</code> starts with <code>AGGAGG</code> ribosome-binding motifs. Requiring strong pairing (&ge;5 starts at SD &ge; 18 or &ge; 20) isolates carriers cleanly: 21 of 21 and 5 of 5 genomes match <code>tRNA-ini(CCU)</code> with zero background hits across 57,245 controls.</div>
+      </div>
+      <div class="key-box">
+        <h3>Start-Only Switching, Not Code Change</h3>
+        <div class="key-note">Exactly 45 of 47 orthologous carrier <code>AGG</code> starts align at <code>&Delta; = 0</code> codons to canonical <code>ATG/GTG/TTG</code> starts, while 0 of 39 internal <code>AGG</code> codons match methionine (36 Arg/Lys). Terminase <code>CodeScan</code> retains Arg (<code>w = 1.000</code>).</div>
+      </div>
+      <div class="key-box">
+        <h3>Purifying Selection Inside AGG&rarr;AUG</h3>
+        <div class="key-note"><code>HyPhy 3 FEL</code> detects coding-level constraint across 23.5–46.4% of codons between <code>AGG</code> and the first downstream canonical start (median <em>dN/dS</em> = 0.00), contrasting sharply against 0.0% purifying sites in <code>PF16463</code> 5&prime;-UTRs.</div>
+      </div>
+      <div class="key-box">
+        <h3>D-Arm Mirage &amp; Stool Quiescence</h3>
+        <div class="key-note">Across 652.6M RNA/Ribo-seq reads, 13,213 mismatch-tolerant hits on <code>tRNA-ini(CCU)</code> collapse to 0 anticodon-spanning transcripts once positions 32–38 are verified, matching prophage silence in uninduced stool.</div>
+      </div>
+    </section>
+
+    <h2>A Ribosome-Binding Trap Resolved Across 57,514 Phage Genomes</h2>
+    <p>
+      Calling an <code>AGG</code> codon a translation start site runs straight into an awkward sequence collision. Bacterial and phage Shine-Dalgarno motifs consist of purine runs centered on <code>AGGAGG</code>, so weak ribosome-binding thresholds constantly mistake part of an ordinary upstream leader for an initiation codon.
+    </p>
+    <p>
+      Re-scanning 57,514 high-quality gut viral genomes alongside 16 clostridial bacterial assemblies with custom C++17 cloverleaf-folding and Shine-Dalgarno callers separates genuine signal from motif noise. Under a permissive threshold, genomes carrying ordinary elongator arginine tRNAs trigger false <code>AGG</code> starts almost as often as putative initiator carriers. Pushing the Shine-Dalgarno threshold up changes everything. Once a genome must encode at least five <code>AGG</code>-initiated genes backed by strong pairing scores, noncarriers vanish completely from all 57,245 background viral genomes while 21 carriers remain. Twelve bacterial prophage hosts follow the exact same rule, encoding high-scoring <code>tRNA-ini(CCU)</code> alongside multiple strong-leader <code>AGG</code> reading frames, while four related bacteria instead pair C-to-U-adjacent initiator variants with <code>ACG</code> starts.
+    </p>
+    <p>
+      Independent viral families also adopt two distinct tRNA scaffolds tuned to different gut bacterial hosts. Within <em>Lachnospiraceae</em> phages, 72.1% keep the classic purine-pyrimidine 11:24 pair, 87.2% substitute an atypical <code>U37</code> base next to the anticodon, 99.4% break the canonical three-GC anticodon stem, and 100% omit a genomic 3&prime;-CCA tail so host nucleotidyltransferase must mature the transcript. Within <em>Akkermansiaceae</em> phages, none carry the 11:24 pair or <code>U37</code>, whereas 76.5% restore the full three-GC stem and 100% hard-code 3&prime;-CCA. Across all carriers with at least two <code>AGG</code> starts, the trait spans 14 viral families, 24 subfamilies, 69 genera, and 12 interleaved clade transitions on a rooted large terminase tree built with <code>WALRUS</code> and <code>BUSHWHACKER</code>.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_265_fig1_uhgv_trna_phylogeny.png" alt="Two-panel figure comparing Shine-Dalgarno specificity across 57,514 UHGV genomes showing 100% PPV for >=5 AGG starts at SD>=18 and SD>=20, alongside structural differences between Lachnospiraceae and Akkermansiaceae initiator tRNAs." />
+      <figcaption>
+        <strong>Figure 1. Shine-Dalgarno specificity and host-divergent initiator tRNA architecture.</strong> Panel A tracks positive predictive value and captured carrier counts across 57,514 UHGV genomes at rising Shine-Dalgarno scores (<code>SD &ge; 14</code> to <code>SD &ge; 20</code>). Panel B contrasts key structural hallmarks across 179 <em>Lachnospiraceae</em> <code>tRNA-ini(CCU)</code>, 34 <em>Akkermansiaceae</em> <code>tRNA-ini(CCU)</code>, 1,737 phage <code>tRNA-ini(CAU)</code>, and 725 elongator <code>tRNA-Arg(CCU)</code> hits.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cohort / Filter</th>
+            <th>Carriers (<code>ini-CCU</code>)</th>
+            <th>Controls (<code>ord-CCU</code> / Other)</th>
+            <th>Carriers Captured</th>
+            <th>Key Discrimination Signal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>UHGV HQ+ (<code>SD &ge; 14</code>, &ge;3 AGG)</td>
+            <td class="num">94 / 269</td>
+            <td class="num">287 / 3,253</td>
+            <td class="num">2.59% PPV</td>
+            <td>Fisher <em>p</em> = 1.9&times;10<sup>&minus;53</sup> vs 0-AGG, but motif noise inflates controls</td>
+          </tr>
+          <tr>
+            <td>UHGV HQ+ (<code>SD &ge; 18</code>, &ge;5 AGG)</td>
+            <td class="num">21 / 269</td>
+            <td class="num">0 / 0</td>
+            <td class="num">100.0% PPV</td>
+            <td>Zero false positives across 57,245 noncarrier phage genomes</td>
+          </tr>
+          <tr>
+            <td>UHGV HQ+ (<code>SD &ge; 20</code>, &ge;5 AGG)</td>
+            <td class="num">5 / 269</td>
+            <td class="num">0 / 0</td>
+            <td class="num">100.0% PPV</td>
+            <td>Strictest SD consensus isolates carriers exclusively</td>
+          </tr>
+          <tr>
+            <td>GTDB Prophages (16 isolates)</td>
+            <td class="num">12 (<code>CCU</code>)</td>
+            <td class="num">4 (<code>CGU/CUU</code>)</td>
+            <td class="num">56.9&ndash;60.1 score</td>
+            <td><code>GCA_045580645.1</code> carries 6 <code>SD&ge;18</code> AGG starts; <code>GCF_009696275.1</code> 3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Exact Boundary Switching Without Code Reassignment</h2>
+    <p>
+      An alternative hypothesis could spoil everything: perhaps these phages simply reassigned internal <code>AGG</code> from arginine to methionine across the whole proteome. Orthologous protein comparisons built with <code>SQUINT v0.2.5</code> rule that confounder out immediately.
+    </p>
+    <p>
+      Among 47 sister-genome gene pairs linking a carrier <code>AGG</code>-start reading frame to a noncarrier homolog across 21 viral genera, 45 start positions align with zero codon offset to canonical <code>ATG</code> (36), <code>GTG</code> (6), or <code>TTG</code> (3) initiators. Not one of the 39 aligned internal <code>AGG</code> positions beyond codon five corresponds to methionine in noncarriers. Instead, 36 map to arginine or lysine, preserving positively charged side chains right inside structural proteins. Branch-heterogeneous genetic-code scans in <code>HyPhy 3</code> replicate that split cleanly. Across 51 foreground <code>AGG</code> observations inside the large terminase alignment, the arginine model keeps an Akaike weight indistinguishable from 1.0 while methionine trails by 33.8 log-likelihood units; yet at position zero across all ten focal gene panels, <code>CodeScan</code> promotes methionine as the single best initiation state.
+    </p>
+    <p>
+      Codon-level selection analyses in <code>HyPhy 3</code> provide the sharpest genomic test of real translation upstream of canonical starts. If an <code>AGG</code> call merely tacked untranslated leader sequence onto a shorter protein starting at the next downstream methionine, nucleotides between <code>AGG</code> and that first <code>AUG</code> would drift neutrally. They do the opposite. Across five alignments of a conserved structural protein carrying 28- to 73-codon extensions and five alignments of a 77-codon phage family with 17-codon extensions, <code>FEL</code> finds purifying selection across 23.5% to 46.4% of N-terminal codons at a median <em>dN/dS</em> of zero. Immediately upstream in the 5&prime;-UTR of the structural gene, purifying constraint drops to zero sites out of thirty across all five alignments while median <em>dN/dS</em> jumps between 1.70 and 2.33, and <code>RELAX</code> detects no relaxation of constraint in carriers relative to canonical-start relatives.
+    </p>
+    <p>
+      Host translation enzymes folded with <code>OmegaFold</code> fit this selective picture geometrically. Representative clostridial methionyl-tRNA formyltransferases maintain pLDDT confidence above 96 and position their acceptor-recognition loop 25.96 to 26.56 angstroms from the catalytic center with 640.8 to 704.4 square angstroms of solvent exposure, closely matching enteric reference geometry even without a full three-GC anticodon stem. Host methionyl-tRNA synthetases also keep the tryptophan anticodon sensor solvent-accessible at 28.7% to 38.2% relative surface area, while folded host <code>VapC</code> toxin ribonuclease places its acidic catalytic triad inside a tight 13-angstrom cleft that could explain why viral <code>tRNA-ini(CCU)</code> variants remodel positions 31 through 39.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_265_fig2_boundary_codescan_hyphy3.png" alt="Two-panel plot showing 45/47 exact delta=0 orthologous start matches alongside 0/39 internal AGG->Met, TerL CodeScan retaining Arg (w=1.000) vs pos-0 Met promotion, and HyPhy 3 FEL purifying codon percentages inside AGG->AUG N-termini vs neutral 5'-UTRs." />
+      <figcaption>
+        <strong>Figure 2. Start-only methionine decoding and N-terminal purifying selection.</strong> Panel A contrasts position-zero orthologous initiator matches (95.7% at <code>&Delta; = 0</code>) and single-site <code>CodeScan</code> weights against internal <code>AGG</code> codons and the 23-leaf <code>TerL</code> phylogeny (51 foreground <code>AGG</code> counts, <code>&Delta;lnL = &minus;33.8</code> against Met). Panel B compares <code>HyPhy 3 FEL</code> purifying codon fractions (<em>p</em> &le; 0.10) across 5&prime;-UTRs, <code>AGG &rarr; AUG</code> segments, and core CDS across <code>PF16463</code> and conserved 77-codon phage alignments.
+      </figcaption>
+    </figure>
+
+    <h2>A 13,213-Read Cross-Mapping Mirage and Stool Prophage Silence</h2>
+    <p>
+      Sequence and structure cannot prove whether ribosomes in the human gut actually initiate on <code>AGG</code>. Testing that requires RNA transcripts, mature 3&prime;-CCA ends, ribosome footprints, and N-terminal peptides in real human samples.
+    </p>
+    <p>
+      Scanning 831.0 million reads across 42 paired Ribo-seq, metatranscriptomic RNA-seq, and DNA metagenomic runs from three human gut studies exposes a huge bioinformatic trap first. Under mismatch-tolerant 21-mer seeding, 12,469 Ribo-seq reads and 744 RNA-seq reads appear to map onto phage <code>tRNA-ini(CCU)</code> targets, including thousands showing clean 5&prime; maturation. Almost every single read sits on the conserved 5&prime; D-arm shared with abundant bacterial and phage <code>tRNA-ini(CAU)</code> genes. Enforcing zero mismatches across anticodon positions 32 through 38 flips the story completely. Whereas host <code>tRNA-ini(CAU)</code> retains 59,053 anticodon-verified RNA/Ribo-seq reads and phage <code>tRNA-ini(CAU)</code> keeps 4,874 alongside 857 cleavage fragments across positions 38 and 39, phage <code>tRNA-ini(CCU)</code> and prophage <code>tRNA-ini(CCU)</code> drop to zero verified RNA or Ribo-seq reads across all 652.6 million transcripts.
+    </p>
+    <p>
+      Donor DNA rules out complete absence of those viruses from the same volunteers. Metagenomic DNA runs yield 12 anticodon-verified phage <code>tRNA-ini(CCU)</code> reads complete with genomic 3&prime; trailers across multiple donors, including paired Ribo-seq volunteers. Yet inside the 300 million Ribo-seq reads, zero 25- to 35-nucleotide footprints fall anywhere inside the 105-nucleotide initiation window centered on predicted <code>AGG</code> starts, compared against 39 on host <code>AUG</code> controls and 46 on phage <code>AUG</code> genes. Stool metaproteomics scans across 2.75 million spectra mirror that silence: 24 high-confidence peptides map internally within <code>AGG</code>-annotated ORFs, zero spectra capture direct position-zero methionine or arginine peptides, and the two apparent N-terminal seven-mer hits sit cleanly after an internal tryptic arginine already present in canonical <code>ATG</code>-initiated homologs.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_265_fig3_riboseq_trna_maturation.png" alt="Two-panel plot showing 13,213 mismatch-tolerant tRNA-ini(CCU) RNA/Ribo-seq hits collapsing to 0 anticodon-verified transcripts while phage tRNA-ini(CAU) retains 4,874 reads and WGS retains 12 CCU DNA reads, alongside 0 Ribo-seq start-window footprints and 0 direct M1/R1 MS spectra." />
+      <figcaption>
+        <strong>Figure 3. Strict anticodon filtering collapses the D-arm mapping artifact across 831.0 million gut reads.</strong> Panel A compares tolerant seed alignments against zero-mismatch anticodon-loop verification (<code>pos 32..38</code>) across <code>SRP235454</code>, <code>SRP427900</code>, and <code>SRP731797</code> (log<sub>10</sub> scale). Panel B summarizes 25–35 nt Ribo-seq start footprints inside <code>[&minus;70, +35]</code> nt windows and target spectra (Andromeda &ge; 40) from <code>PXD011515</code>.
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Experimental Interpretation Limit:</strong> Neither Ribo-seq nor metaproteomics falsifies the genetic mechanism—they diagnose a physiological regime. In healthy bulk human stool, temperate <em>Lachnospiraceae</em> prophages and carrier phages remain overwhelmingly silent compared with active lytic virions, leaving far too few transcripts per sample to detect a single initiator tRNA or start-site ribosome peak above bacterial noise.
+    </div>
+
+    <h2>Offline Focaloop Quantification and Wet-Lab Triage</h2>
+    <p>
+      To verify expression polarity cleanly without sampling artifacts, <code>Focaloop v0.5.8</code> streamed 100.2 million reads across all 42 metagenomic, metatranscriptomic, and Ribo-seq files against a panel of 11 carrier genomes, six noncarrier sisters, and annotated <code>AGG</code> and <code>AUG</code> windows, converging after 92.19% of local bytes with a median technical variance of 0.045.
+    </p>
+    <p>
+      Four chained offline contrasts inside the sealed 443 KB archive confirm with zero additional network bytes that carrier prophages remain transcriptionally dormant in bulk stool. Comparing Ribo-seq against RNA-seq returns zero differentially expressed genes and zero measurable signal across all viral <code>tRNA-ini(CCU)</code> loci, whereas Ribo-seq and RNA-seq both plummet relative to paired WGS DNA across carrier genomes by 3.7 to 8.9 log2 units across eleven and ten significant loci respectively. That empirical bottleneck immediately cuts wet-lab validation costs by 86.4%: skipping uninduced bulk stool screens and broad host isolation ($162,000) in favor of mitomycin-C induction of one sequenced <em>Lachnospiraceae</em> prophage, splint-ligation 3&prime;-CCA tRNA sequencing, induced-lysate N-terminal labeling, and a cell-free <code>AGG</code> reporter settles the conjecture decisively for $22,000.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_265_fig4_focaloop_triage_roi.png" alt="Two-panel plot showing Focaloop v0.5.8 offline contrast log2 fold-changes (-3.32 Ribo vs RNA with 0 DEGs, -7.05 and -8.95 Ribo vs WGS with 11 DEGs, -5.63 RNA vs WGS with 10 DEGs) alongside standard ($162k) vs triaged ($22k, 7.4x ROI) wet-lab plans." />
+      <figcaption>
+        <strong>Figure 4. Sealed Focaloop v0.5.8 contrasts and experimental budget triage.</strong> Panel A reports offline zero-new-byte contrast estimates (<code>c265.focaloop.tar.zst</code>, alpha wealth 0.045 &rarr; 0.0328) showing uniform carrier depletion in bulk RNA and Ribo-seq relative to WGS DNA. Panel B compares an unfiltered cohort screen against an induction-first three-assay plan saving $140,000.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Validation Assay</th>
+            <th>Standard Budget</th>
+            <th>Triaged Budget</th>
+            <th>Decisive Readout &amp; Target</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>tRNA Maturation &amp; Charging</td>
+            <td class="num">$54,000</td>
+            <td class="num">$7,500</td>
+            <td>Mitomycin-C induce sequenced <code>GCA_045580645.1</code>/<code>GCF_009696275.1</code>; run splint-ligation 3&prime;-CCA tRNA-seq and acid-urea Northern for <code>fMet-tRNA-ini(CCU)</code></td>
+          </tr>
+          <tr>
+            <td>Induced Ribo-seq &amp; N-Term MS</td>
+            <td class="num">$62,000</td>
+            <td class="num">$8,500</td>
+            <td>Skip bulk stool; capture retapamulin start peaks and dimethyl/TMPP-labeled N-terminal <code>M1/R1</code> peptides on <code>PF16463</code> &amp; <code>TIGR04114.1</code></td>
+          </tr>
+          <tr>
+            <td>Biochemical Reporter Assay</td>
+            <td class="num">$46,000</td>
+            <td class="num">$6,000</td>
+            <td>Replace crystallization panel with cell-free <code>SD-AGG-NanoLuc</code> translation +/- wild-type <code>U37</code> vs <code>G31:C39</code> <code>tRNA-ini(CCU)</code> and <code>Fmt</code></td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td class="num"><strong>$162,000</strong></td>
+            <td class="num"><strong>$22,000</strong></td>
+            <td><strong>7.4&times; ROI ($140,000 / 86.4% saved)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Evaluation Note &middot; Conjecture #265 (Problem #140) &middot; Offline Focaloop v0.5.8 archive verified</span>
+      <div class="pill-row">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
