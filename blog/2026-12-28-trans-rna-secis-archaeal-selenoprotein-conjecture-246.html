@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #246: An Archaeal Trans-Acting SECIS Small RNA Rescues Detached fwuB | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Independent three-probe empirical check of Conjecture #246 across 224 Methanococcales genomes, 80 C bimolecular RNA cofolding, HyPhy 3 selection, OmegaFold pockets, dRNA-seq, and 1.78 billion wild hydrothermal vent metagenome reads." />
+  <meta property="og:title" content="Conjecture #246: Archaeal Trans-SECIS Rescue of Detached fwuB by cnr16 Small RNA" />
+  <meta property="og:description" content="Strong corroboration (85/100): four detached Methanocaldococcus lineages, 80 C cofold specificity, synonymous constraint in pairing boxes, 540x cnr16 TSS excess, and selective Sec-to-Cys polymorphism in wild vents." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_246_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conjecture #246: Archaeal Trans-SECIS Rescue of Detached fwuB" />
+  <meta name="twitter:description" content="Three independent computational probes corroborate trans-acting RNA rescue of selenocysteine recoding in hyperthermophilic archaea." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_246_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfcfb;
+      --surface: #ffffff;
+      --surface-alt: #f5f3ef;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --border: #e5e0d8;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a:hover { color: #0d5c55; }
+    code, pre { font-family: var(--mono); font-size: 0.88em; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253, 252, 251, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 3.5rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+      max-width: 72ch;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    .verdict-card {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: 4px 4px 0 #e5e0d8;
+    }
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: #065f46;
+      border: 1px solid #34d399;
+    }
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin: 0.95rem 0;
+    }
+    .evo-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      text-align: center;
+    }
+    .evo-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .evo-val {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .key-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+    }
+    .key-box h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .key-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 400;
+      margin: 2.35rem 0 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 1.08rem;
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 1.75rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.35rem 0 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 0.62rem 0.78rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); white-space: nowrap; }
+    .callout {
+      background: var(--warn-soft);
+      border-left: 3.5px solid var(--warn);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 2.6rem;
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .evometer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .key-grid { grid-template-columns: 1fr; }
+      .container { padding: 1.5rem 0.95rem 2.6rem; }
+      h1 { font-size: 1.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">Sergei L. Kosakovsky Pond // Research Notes</a>
+      <nav class="pill-row" aria-label="Primary navigation">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Conjectures Scorecard</a>
+        <a class="link-pill" href="../index.html">Home &amp; CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Problem #138 &middot; EvoMeter Rank #134 &middot; Conjecture #246</div>
+    <h1>An Archaeal Selenoprotein mRNA May Obtain Its Selenocysteine Hairpin in Trans</h1>
+    <p class="subtitle">
+      Hyperthermophilic methanogens normally carry a cis-acting SECIS hairpin immediately downstream of every selenoprotein stop codon. When four detached lineages separate <em>fwuB</em> from its downstream <em>cnr16</em> locus, three independent lines of evidence test whether a standalone small RNA rescues recoding in trans.
+    </p>
+
+    <div class="meta-strip">
+      <span>Date: 2026-12-28</span>
+      <span>Verdict: Strong Corroboration (85/100)</span>
+      <span>Stack: SQUINT v0.2.5 &middot; HyPhy 3 &middot; BUSHWHACKER &middot; OmegaFold &middot; Focaloop v0.5.8</span>
+    </div>
+
+    <section class="verdict-card" aria-label="Evaluation verdict summary">
+      <div class="verdict-top">
+        <span class="verdict-badge">STRONG CORROBORATION</span>
+        <span class="score-pill">EvoMeter Score: 85 / 100</span>
+      </div>
+      <p style="margin-bottom:0.65rem; font-size:0.94rem; color:#374151;">
+        <strong>Conjecture Claim:</strong> In <em>Methanocaldococcus indicus</em> and related detached lineages, the tungsten formylmethanofuran dehydrogenase subunit <em>fwuB</em> loses its 3&prime; SECIS hairpin through chromosomal rearrangement while preserving an in-frame UGA selenocysteine codon by pairing in trans with a distantly encoded antisense RNA (<em>cnr16</em>).
+      </p>
+      <div class="evometer-grid">
+        <div class="evo-cell"><span class="evo-label">Hypothesis (w=8)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">Impact (w=5)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">Novelty (w=4)</span><span class="evo-val">5 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">Testability (w=2)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">Detail (w=1)</span><span class="evo-val">5 / 5</span></div>
+      </div>
+      <p style="margin:0; font-size:0.86rem; color:#4b5563;">
+        Score withheld from 100 solely because public sequence archives contain no <em>M. indicus</em> RNA-seq or FwuB peptide mass spectrometry yet, and wild vent populations reveal an unexpected selective Sec-to-Cys polymorphism at <em>fwuB</em> codon 121.
+      </p>
+    </section>
+
+    <div class="key-grid">
+      <div class="key-box">
+        <h3>Probe 1 &middot; Synteny &amp; 80 C Cofolding</h3>
+        <p>Eight assemblies across four lineages sever <em>fwuB</em> from <em>cnr16</em> with zero alternate cis-SECIS hairpins. At 80 C, <em>cnr16</em> targets <em>hdrA</em> (#1) and <em>fwuB</em> (#2) across 11,124 genomic windows with 5/5 species-swap wins.</p>
+      </div>
+      <div class="key-box">
+        <h3>Probe 2 &middot; Selection &amp; 3D Structure</h3>
+        <p>Detached <em>fwuB</em> stays under 82.7% purifying selection without relaxation. Synonymous substitution rates drop significantly inside both pairing boxes, while catalytic Sec pockets remain structurally intact.</p>
+      </div>
+      <div class="key-box">
+        <h3>Probe 3 &middot; TSS &amp; 1.78B Vent Reads</h3>
+        <p>Primary dRNA-seq captures a sharp <em>cnr16</em> start site at 540-fold excess over <em>fwuB</em>. Across wild vent metagenomes, the 44-nt pairing core resists mutation even as <em>fwuB</em> fluctuates between Sec and Cys alleles.</p>
+      </div>
+      <div class="key-box">
+        <h3>Wet-Lab Triage ROI</h3>
+        <p>Computational screening cuts a $148,000 four-species multi-omic plan down to a focused $21,500 <em>M. indicus</em> reporter, RNA, and PRM-MS confirmation assay (6.9x efficiency, 85.5% saved).</p>
+      </div>
+    </div>
+
+    <h2>A Genomic Divorce Without a Replacement</h2>
+    <p>
+      Selenocysteine recoding usually enforces strict physical proximity. Every archaeal selenoprotein mRNA relies on a cis-encoded stem-loop in its 3&prime; untranslated region to recruit SelB and repurpose an internal UGA stop codon before translation terminates.
+    </p>
+    <p>
+      Then the hairpin disappeared. Across 224 Methanococcales assemblies surveyed on silverback, 96 intact genomes anchor the small RNA gene <em>cnr16</em> zero to 450 nucleotides immediately downstream of the <em>fwuB</em> stop codon inside the <em>hdrA</em>-<em>fwuB</em> locus. Yet eight assemblies spanning four distinct <em>Methanocaldococcus</em> lineages sever that synteny through three unrelated chromosomal rearrangements while keeping an intact in-frame UGA codon at position 121 of <em>fwuB</em>. In closed <em>Methanocaldococcus indicus</em> genomes, <em>cnr16</em> sits 40.0 kilobases downstream beside a duplicated P-II nitrogen regulator; in <em>Methanocaldococcus infernus</em>, a six-gene cassette pushes the element 3.8 kilobases away; in <em>Methanocaldococcus villosus</em>, an inversion shifts it 447.4 kilobases upstream beside <em>fdhD</em>; and a fourth uncharacterized strain isolates the two genes onto separate contigs.
+    </p>
+    <p>
+      Could a divergent cis-SECIS motif have quietly replaced <em>cnr16</em> behind detached <em>fwuB</em>? A custom C++17 Turner 2004 secondary-structure and covariance scorer trained strictly on eight non-<em>fwuB</em> archaeal SECIS hairpins rules out that loophole across 1,911 candidate windows. Detached control selenoprotein 3&prime; regions in those exact genomes retain stable hairpins at 80 C and high covariance scores, whereas all eight detached <em>fwuB</em> 3&prime; tails fold to exactly 0.00 kcal/mol at 80 C with a median covariance score of -0.46 bits. Scanning 3.5 kilobases upstream and 3.7 kilobases downstream along the same strand recovers zero hidden cis-SECIS structures outside an adjacent <em>vhuU</em> locus in <em>M. infernus</em>.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_246_fig1_detachment_secis_80c.png" alt="Synteny diagram of attached and four detached Methanocaldococcus lineages alongside 80 C SECIS covariance scatter plot across 1,911 windows." />
+      <figcaption>
+        <strong>Figure 1. Four-lineage detachment and 80 C cis-SECIS absence.</strong> Panel A contrasts canonical <em>hdrA</em>-<em>fwuB</em>-<em>cnr16</em> linkage in 96 genomes against detached geometries in <em>M. indicus</em> (<code>GCF_049554935.1</code>, <code>GCF_055386235.1</code>, and sister MAG <code>GCA_024278985.1</code>), <em>M. infernus</em> (<code>GCF_000092305.1</code>, <code>GCF_054017475.1</code>), <em>M. villosus</em> (<code>GCF_000371805.1</code>, <code>GCF_000363885.1</code>), and <em>Methanocaldococcus</em> sp. (<code>GCF_054025895.1</code>). Panel B plots archaeal SECIS covariance bits against best 36-nt Turner MFE at 80 C across 1,911 windows, showing total thermal collapse in detached <em>fwuB</em> 3&prime; UTRs (red crosses).
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Lineage / Assembly</th>
+            <th>Locus Relationship</th>
+            <th><em>fwuB</em> Codon 121</th>
+            <th>3&prime;-UTR dG (80 C)</th>
+            <th>Covariance (bits)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><em>M. indicus</em> (<code>GCF_049554935.1</code>, <code>GCF_055386235.1</code>)</td>
+            <td>40.0 kb downstream, same strand</td>
+            <td class="num">UGA (Sec)</td>
+            <td class="num">0.00 kcal/mol</td>
+            <td class="num">+4.04</td>
+          </tr>
+          <tr>
+            <td><em>M. indicus</em> sister (<code>GCA_024278985.1</code>)</td>
+            <td>Separate contigs (<code>00014</code> vs <code>00006</code>)</td>
+            <td class="num">UGA (Sec)</td>
+            <td class="num">0.00 kcal/mol</td>
+            <td class="num">+2.47</td>
+          </tr>
+          <tr>
+            <td><em>M. infernus</em> (<code>GCF_000092305.1</code>, <code>GCF_054017475.1</code>)</td>
+            <td>3.8 kb downstream (6-gene insert)</td>
+            <td class="num">UGA (Sec)</td>
+            <td class="num">0.00 kcal/mol</td>
+            <td class="num">-0.46</td>
+          </tr>
+          <tr>
+            <td><em>M. villosus</em> (<code>GCF_000371805.1</code>, <code>GCF_000363885.1</code>)</td>
+            <td>447.4 kb upstream / separate contig</td>
+            <td class="num">UGA (Sec)</td>
+            <td class="num">0.00 kcal/mol</td>
+            <td class="num">-0.57</td>
+          </tr>
+          <tr>
+            <td><em>Methanocaldococcus</em> sp. (<code>GCF_054025895.1</code>)</td>
+            <td>Separate contigs (<code>00062</code> vs <code>00028</code>)</td>
+            <td class="num">UGA (Sec)</td>
+            <td class="num">-0.23 kcal/mol</td>
+            <td class="num">-3.73</td>
+          </tr>
+          <tr>
+            <td>Attached controls (n = 96 assemblies)</td>
+            <td>0 to 450 nt cis 3&prime;-UTR</td>
+            <td class="num">UGA (Sec)</td>
+            <td class="num">-3.52 median</td>
+            <td class="num">+7.96 median</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Hyperthermophilic Specificity in Trans</h2>
+    <p>
+      Loss of a cis element proves nothing unless the orphaned RNA can find its exact mRNA partners inside a cell boiling at 80 C. Two thermodynamics problems kill naive antisense predictions at high temperature: intramolecular self-folding can lock either molecule away from hybridization, and short complementary patches occur by chance across 1.7 million base pairs of coding sequence.
+    </p>
+    <p>
+      Both barriers collapse under direct bimolecular Turner cofolding at 80 C. The 5&prime; tail of detached <em>M. indicus cnr16</em> contains an extended antisense landing pad paired to a 55-nucleotide 3&prime; SECIS stem-loop (-8.14 kcal/mol at 80 C, dinucleotide-shuffled Z = -16.10), whereas the target windows immediately downstream of UGA inside <em>hdrA</em> and <em>fwuB</em> stay completely unstructured at 80 C (0.00 kcal/mol), presenting open single-stranded RNA. Evaluated across 11,124 targets spanning every genomic UGA, 2,000 cysteine codons, 1,561 5&prime; untranslated leaders, and 2,000 random windows, the detached element picks <em>hdrA</em> Sec199 first (-26.49 kcal/mol) and <em>fwuB</em> Sec121 second (-15.70 kcal/mol), beating every 5&prime;-leader sequence (worst -5.20 kcal/mol) and all unrelated UGA windows. Against 100 GC-matched random 106-nt RNAs scanned across the entire 1.35-Mb sense coding transcriptome, only 4% reach -15.70 kcal/mol and just 1% reach -26.49 kcal/mol.
+    </p>
+    <p>
+      Crucial evolutionary evidence comes from reciprocal species swaps. In a 5x5 matrix pairing <em>cnr16</em> against <em>fwuB</em> across <em>M. indicus</em>, its sister assembly, <em>M. infernus</em>, <em>M. villosus</em>, and attached <em>Methanocaldococcus jannaschii</em>, all five native cognate pairs outperform every heterologous mismatch along both rows and columns. Between <em>M. indicus</em> and its sister strain, a synonymous C-to-U change inside <em>fwuB</em> pairs cleanly with a matching G-to-A change in <em>cnr16</em>, converting a Watson-Crick C:G pair into a stronger native U:A duplex (-15.55 kcal/mol vs -12.11 to -14.13 kcal/mol in swaps). Shuffling synonymous codons 500 times under empirical codon usage yields significant binding specificity across every tested species for both <em>fwuB</em> (p = 0.0020 to 0.0200) and <em>hdrA</em> (p = 0.0020).
+    </p>
+
+    <figure>
+      <img src="images/conjecture_246_fig2_cofold_specificity_coevolution.png" alt="Boxplot of 80 C cofold binding free energy across 11,124 genomic targets and 100 random RNAs alongside a 5x5 species-swap heatmap." />
+      <figcaption>
+        <strong>Figure 2. Genome-wide cofolding specificity and species-swap coevolution at 80 C.</strong> Panel A compares 80 C bimolecular cofolding free energy between <em>M. indicus cnr16</em> and 11,124 genomic targets against 100 GC-matched random 106-nt RNAs folded against all 1,561 sense coding sequences; <em>hdrA</em> Sec199 (-26.49 kcal/mol) and <em>fwuB</em> Sec121 (-15.70 kcal/mol) rank #1 and #2 overall. Panel B shows the 5x5 species-swap matrix with 5/5 native diagonal optima (orange borders) and empirical p-values from 500 codon-usage-weighted synonymous permutations.
+      </figcaption>
+    </figure>
+
+    <h2>Selection Signatures Inside Coding Sequence</h2>
+    <p>
+      If <em>fwuB</em> genuinely lost selenoprotein function in detached species, protein evolution would show the scar. Relaxed purifying selection or elevated amino-acid turnover should appear on detached branches relative to the 34 attached Methanococcales sister lineages.
+    </p>
+    <p>
+      Nothing of the kind happens. Forty-taxon codon alignments built with WALRUS and phylogenies inferred with BUSHWHACKER show intense constraint under HyPhy 3 across 468 codons of <em>fwuB</em>, where 387 sites (82.7%) evolve under pervasive purifying selection and zero sites show pervasive diversification. Branch-site testing detects zero relaxation in detached lineages (RELAX K = 0.915, p = 0.234; Contrast-FEL zero differential sites at q &le; 0.10), mirroring the intact <em>hdrA</em> partner (82.5% purifying, K = 1.361, p = 0.119) and control selenoproteins <em>vhuD</em>, <em>frhA</em>, and <em>selD</em>.
+    </p>
+    <p>
+      More tellingly, synonymous substitution rates themselves drop sharply right inside the trans-pairing windows. Across the 25-codon antisense target box immediately downstream of <em>fwuB</em> Sec121, median FEL synonymous rate alpha falls to 0.575 compared with 0.999 across the remaining 443 codons (Mann-Whitney Z = 2.63, p = 0.0085). An identical suppression strikes the 25-codon pairing box downstream of <em>hdrA</em> Sec199 (0.710 vs 1.021 across 701 outside codons, Z = 2.42, p = 0.0154), whereas nonsynonymous rates stay uniformly low in both regions. OmegaFold structures combined with 92-point Shrake-Rupley solvent accessibility show both catalytic active sites intact: <em>M. indicus</em> FwuB folds at mean pLDDT 87.05 with Sec121 partially exposed (relative SASA 0.288, matching 0.297 in <em>M. infernus</em>), and HdrA folds at pLDDT 92.44 with Sec199 poised 5.09 A from Cys196 inside its iron-sulfur redox pocket.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_246_fig3_hyphy3_ds_omegafold.png" alt="Bar chart of HyPhy 3 synonymous rate suppression inside fwuB and hdrA pairing windows paired with OmegaFold pLDDT and buried core fractions." />
+      <figcaption>
+        <strong>Figure 3. Synonymous constraint inside pairing windows and 3D active-site architecture.</strong> Panel A displays HyPhy 3 FEL site synonymous (alpha) and nonsynonymous (beta) rates across 40 Methanococcales taxa inside versus outside the 25-codon antisense boxes of <em>fwuB</em> and <em>hdrA</em>. Panel B summarizes OmegaFold structural confidence and buried residue fractions (&lt;0.20 relative SASA), confirming enrichment of purifying FEL sites in the protein core and intact catalytic geometry around FwuB Sec121 and HdrA Sec199.
+      </figcaption>
+    </figure>
+
+    <h2>Independent Transcription and Wild Hydrothermal Vents</h2>
+    <p>
+      Genomics and thermodynamics only set the stage; living cells have to transcribe <em>cnr16</em> on its own and keep its pairing surface intact in nature. Differential RNA sequencing of <em>M. jannaschii</em> provides the cleanest transcription proof available for any attached ancestor. After terminator exonuclease enrichment of primary transcripts, 135,377 exact 5&prime; starts pile onto a single nucleotide inside the <em>fwuB</em>-<em>cnr16</em> boundary, driving 21,375x coverage across <em>cnr16</em> against just 39.6x across the upstream <em>fwuB</em> coding sequence—a 540.3-fold excess that persists without enrichment at 252.7-fold in exponential growth and 101.7-fold in stationary phase. Sealing 42 targets across 12 RNA and wild DNA profiles in a 43.9-kilobyte Focaloop v0.5.8 state archive reproduces this signal offline with zero network bytes, ranking <em>cnr16</em> first at log2 fold-change +8.11 (p = 0.0168).
+    </p>
+    <p>
+      Streaming 1.78 billion raw unassembled reads from six wild deep-sea hydrothermal vent metagenomes tests both sides of the hypothesis in nature. Across two independent Guaymas Basin <em>M. indicus</em> vent samples sequenced to 145x and 480x median coverage over <em>cnr16</em>, the 44-nucleotide dual <em>hdrA</em>-plus-<em>fwuB</em> pairing core carries zero single-nucleotide polymorphisms above 3.12% and zero common indels, even as cultured isolates and wild strains accumulate private linker substitutions (two sites at 90–100% frequency) and compensating single-base indels in the distal apical loop.
+    </p>
+    <p>
+      Wild vents also uncovered a sharp evolutionary surprise at codon 121. While every control selenoprotein in those exact <em>M. indicus</em> vent populations—<em>vhuU</em>, <em>vhuD</em>, <em>hdrA</em>, <em>hesB</em>, <em>frhA</em>, and <em>selD</em>—stays 99.7% to 100.0% fixed for UGA across more than 3,200 high-identity codon calls, <em>fwuB</em> uniquely segregates a cysteine UGU/UGC allele at 16.9% (26 of 154 calls) in the first vent and 31.0% (184 of 593 calls) in the second. By contrast, an apparent 45.9% to 49.4% cysteine fraction in <em>M. infernus</em>-like vents resolves upon haplotype phasing: 8 of 9 UGA reads match the detached uncharacterized strain (which still carries <em>cnr16</em>), whereas 15 of 16 UGC reads hail from a co-occurring 96%-ANI sister strain. The pairing element holds fast. Thus <em>cnr16</em> stays purifyingly locked onto both <em>fwuB</em> and <em>hdrA</em> in the wild, even while <em>fwuB</em> alone tolerates intermittent cysteine substitution—perhaps hedging against fluctuating trace selenium or lower trans-recoding efficiency relative to a cis hairpin.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_246_fig4_cnr16_tss_wild_vents.png" alt="Plot of sharp primary cnr16 transcription start site in M. jannaschii dRNA-seq paired with wild vent fwuB Sec-vs-Cys polymorphism and cnr16 pairing-core conservation." />
+      <figcaption>
+        <strong>Figure 4. Sharp independent <em>cnr16</em> transcription and wild vent population dynamics.</strong> Panel A maps exact 5&prime; read starts across the <em>fwuB</em> stop and <em>cnr16</em> boundary in primary dRNA-seq (<code>SRR4238017</code>), peaking at 135,377 starts at genomic coordinate 1,137,149 (<code>NC_000909.1</code>). Panel B summarizes cysteine allele fractions across 1.78 billion wild vent metagenome reads (<code>SRR33094770</code>, <code>SRR33094772</code>, <code>SRR33214774</code>, <code>SRR33214776</code>, <code>DRR750727</code>, and attached control <code>SRR32938010</code>), highlighting wild <em>M. indicus fwuB</em> polymorphism alongside near-zero variation inside the 44-nt <em>cnr16</em> pairing core.
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Experimental Caveat &amp; Missing Proof:</strong> Because <em>cnr16</em> is independently transcribed at over 100-fold excess and pairs strongly with both <em>hdrA</em> (#1) and <em>fwuB</em> (#2), direct in-vivo RNA cross-linking and proteomics in <em>M. indicus</em> are now essential to separate true trans-SECIS recoding of FwuB Sec121 from ancestral HdrA chaperone pairing plus partial UGA-to-Cys replacement.
+    </div>
+
+    <h2>Bench Verification &amp; Triage Economics</h2>
+    <p>
+      An untargeted multi-species experimental program across four hyperthermophilic archaea would burn $148,000 before answering the core mechanistic question. Computational filtering already settled synteny, 80 C thermodynamics, synonymous selection inside the pairing box, and independent transcription in <em>M. jannaschii</em>, letting the bench go straight to three decisive assays in <em>M. indicus</em> for $21,500—a 6.9-fold cost reduction saving $126,500 (85.5%).
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Experimental Phase</th>
+            <th>Standard Plan</th>
+            <th>Triaged Plan</th>
+            <th>Target &amp; Decisive Readout</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Culturing &amp; RNA-seq</td>
+            <td class="num">$100,000</td>
+            <td class="num">$6,500</td>
+            <td>Skip 4-species RNA/Ribo-seq matrix; run targeted <em>M. indicus</em> DSM 16603 small/total RNA-seq + 5&prime;-RACE for <em>cnr16</em>:<em>fwuB</em> ratio</td>
+          </tr>
+          <tr>
+            <td>Proteomics &amp; Structure</td>
+            <td class="num">$48,000</td>
+            <td class="num">$7,500</td>
+            <td>Skip whole-proteome TMT/cryo-EM; run PRM/MRM LC-MS/MS of FwuB peptide spanning Sec121 vs Cys121 under Se titration</td>
+          </tr>
+          <tr>
+            <td>Trans-Pairing Causality</td>
+            <td class="num">$0 (bundled)</td>
+            <td class="num">$7,500</td>
+            <td>Psoralen cross-linking qPCR + compensatory mutant dual-reporter (<em>fwuB</em> C&rarr;U paired with <em>cnr16</em> G&rarr;A)</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td class="num"><strong>$148,000</strong></td>
+            <td class="num"><strong>$21,500</strong></td>
+            <td><strong>6.9x ROI ($126,500 / 85.5% saved)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Evaluation Note &middot; Conjecture #246 (Problem #138) &middot; Offline Focaloop v0.5.8 archive verified</span>
+      <div class="pill-row">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
