@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Phage-Encoded tRNAs Reassign Sense Codons Across Inovirus, Soil, Freshwater, and T4 Lineages? Conjecture #191 | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do Phage-Encoded tRNAs Reassign Sense Codons Across Phage Lineages? Conjecture #191">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-28-inovirus-phages-trna-sense-codon-reassignment-conjecture-191.html">
+    <meta name="twitter:description" content="Across 663 metagenomes, 100 Vicinamibacteria genomes, 4 HyPhy 3 panels, 5 OmegaFold folds, and 81M RNA/DNA reads, inovirus UCG->Gly and soil CUG->Pro hold cleanly while T4 CGN splits ~50:50 across UAG+/- genes and bulk RNA-seq detects zero mature phage tRNAs.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_191_card.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="Do Phage-Encoded tRNAs Reassign Sense Codons Across Phage Lineages? Conjecture #191">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-28-inovirus-phages-trna-sense-codon-reassignment-conjecture-191.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_191_card.png">
+    <meta property="og:description" content="Independent evaluation of Claude Conjecture #191 (Problem #134) using custom C++17 scanners, SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, and Focaloop v0.5.8.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111827;
+            --muted: #4b5563;
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: #e2e8f0;
+            --blue: #0072b2;
+            --green: #009e73;
+            --orange: #d97706;
+            --verm: #c2410c;
+            --navy: #0f172a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--ink);
+            background: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            margin-bottom: 34px;
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .topbar a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+        }
+
+        .topbar a:hover { text-decoration: underline; }
+
+        .meta-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.80rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.75rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin: 0 0 14px 0;
+            color: var(--navy);
+        }
+
+        .subtitle {
+            font-size: 1.12rem;
+            color: var(--muted);
+            margin: 0 0 20px 0;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .link-pill {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .link-pill:hover {
+            background: #eef6fb;
+            border-color: var(--blue);
+        }
+
+        .evometer-strip {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 18px;
+            align-items: center;
+            background: var(--navy);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 26px;
+        }
+
+        .evometer-score {
+            text-align: center;
+            padding-right: 18px;
+            border-right: 1px solid #334155;
+        }
+
+        .evometer-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.15rem;
+            font-weight: 700;
+            color: #7ce8c8;
+            line-height: 1.05;
+        }
+
+        .evometer-lbl {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .evometer-verdict {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #7ce8c8;
+            margin-bottom: 4px;
+        }
+
+        .evometer-sub {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+
+        .takeaways-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .takeaway-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--blue);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .takeaway-card.green { border-top-color: var(--green); }
+        .takeaway-card.orange { border-top-color: var(--orange); }
+        .takeaway-card.verm { border-top-color: var(--verm); }
+
+        .takeaway-title {
+            font-weight: 700;
+            font-size: 0.94rem;
+            margin-bottom: 6px;
+            color: var(--navy);
+        }
+
+        .takeaway-body {
+            font-size: 0.90rem;
+            color: var(--muted);
+            line-height: 1.52;
+        }
+
+        .callout-amber {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-left: 5px solid var(--orange);
+            border-radius: 8px;
+            padding: 15px 18px;
+            margin: 22px 0;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.85rem;
+            font-weight: 400;
+            color: var(--navy);
+            margin: 34px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        p {
+            margin: 0 0 16px 0;
+            font-size: 1.02rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.87em;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+
+        figure.fig-card {
+            margin: 26px 0;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+
+        figure.fig-card img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+        }
+
+        figure.fig-card figcaption {
+            margin-top: 10px;
+            font-size: 0.89rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0 26px 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.89rem;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--surface);
+            font-weight: 700;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 20px 0 26px 0;
+        }
+
+        .roi-box {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            background: var(--surface);
+        }
+
+        .roi-box.triaged {
+            background: #f0fdfa;
+            border-color: #99f6e4;
+        }
+
+        .roi-cost {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .roi-box.triaged .roi-cost { color: #0f766e; }
+
+        footer {
+            margin-top: 46px;
+            padding: 24px 0 42px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.90rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 720px) {
+            h1.post-title { font-size: 2.1rem; }
+            .evometer-strip { grid-template-columns: 1fr; }
+            .evometer-score {
+                border-right: none;
+                border-bottom: 1px solid #334155;
+                padding-right: 0;
+                padding-bottom: 12px;
+            }
+            .takeaways-grid, .roi-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container-narrow topbar-inner">
+            <a href="../index.html">&larr; Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard &rarr;</a>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="meta-kicker">Genome Gazing · Conjecture #191 (Problem #134) · December 28, 2026</div>
+        <h1 class="post-title">Do Phage-Encoded tRNAs Reassign Sense Codons Across Inovirus, Soil, Freshwater, and T4 Lineages?</h1>
+        <p class="subtitle">An independent computational test across 663 metagenomes, 100 <em>Vicinamibacteria</em> host genomes, four <code>HyPhy 3</code> selection panels, five <code>OmegaFold</code> 3D models, and 81 million DNA/RNA reads.</p>
+
+        <div class="pill-row">
+            <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/191" target="_blank" rel="noopener">Original Conjecture #191</a>
+            <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">All Conjecture Evaluations</a>
+        </div>
+
+        <section class="evometer-strip" aria-label="EvoMeter verdict">
+            <div class="evometer-score">
+                <div class="evometer-num">72 / 100</div>
+                <div class="evometer-lbl">EvoMeter Score</div>
+            </div>
+            <div>
+                <div class="evometer-verdict">VERDICT: INOVIRUS UCG&rarr;GLY &amp; SOIL CUG&rarr;PRO HOLD; T4 CGN SPLIT &amp; MATURE tRNA PROCESSING UNPROVEN</div>
+                <div class="evometer-sub"><strong>Formula:</strong> <code>8H + 5min(I, H+1) + 4N + 2T + D</code> with <code>H=4, I=3, N=4, T=3, D=3</code>. Inovirus coat <code>UCG&rarr;Gly</code> (39:0), forest-soil phage <code>CUG&rarr;Pro</code> (78:4), and 9/9 <code>S-PRIME</code> constraints replicate sharply; mixed inovirus non-coat <code>UCG</code> (13:16), ~50% <code>CGN&rarr;Ala</code> in both <code>UAG+</code> and <code>UAG&minus;</code> T4 genes, and zero mature phage tRNAs in bulk RNA-seq leave <em>in vivo</em> decoding unconfirmed.</div>
+            </div>
+        </section>
+
+        <section class="takeaways-grid" aria-label="Key Takeaways">
+            <div class="takeaway-card">
+                <div class="takeaway-title">Inovirus Coat UCG Reads 39:0 Gly</div>
+                <div class="takeaway-body">Across 26 carrier inovirus contigs encoding <code>tRNA(CGA)</code> with glycyl <code>G1:C72</code> + <code>U73</code>, major coat <code>UCG</code> codons match Gly 39:0 versus 9:120 on other Ser codons (<em>p</em> = 6.7 &times; 10<sup>&minus;30</sup>) and 22:154 in non-carriers, yet non-coat carrier ORFs split 13:16.</div>
+            </div>
+            <div class="takeaway-card green">
+                <div class="takeaway-title">Forest-Soil Phage CUG Reads 78:4 Pro</div>
+                <div class="takeaway-body">Two focal soil phage contigs paired with a 74-nt <code>tRNA(CAG)</code> bearing prolyl <code>C1:G72</code> + <code>A73</code> align <code>CUG</code> with Pro 78:4 (vs. 5:632 for other Leu codons, <em>p</em> = 2.0 &times; 10<sup>&minus;111</sup>), reversing cleanly to 0:13 in a distant relative.</div>
+            </div>
+            <div class="takeaway-card orange">
+                <div class="takeaway-title">9/9 Coat UCG Sites Lock in S-PRIME</div>
+                <div class="takeaway-body"><code>HyPhy 3 S-PRIME</code> flags every single carrier <code>UCG</code> coat column (9/9, omnibus <em>p</em> &le; 0.017) as biophysically constrained, and <code>OmegaFold</code> places <code>UCG&rarr;Gly</code> 42% more buried (mean relSASA 0.295 vs. 0.417 for <code>UCG&rarr;Ser</code>).</div>
+            </div>
+            <div class="takeaway-card verm">
+                <div class="takeaway-title">0 Mature Phage tRNAs in 81M Reads</div>
+                <div class="takeaway-body"><code>Focaloop v0.5.8</code> recovers strong sense phage transcription (16.3:1 strand polarity in reactor RNA, adjusted <em>p</em> = 0.025), yet both C++17 and <code>Focaloop</code> find zero mature 73&ndash;76 nt phage tRNAs in bulk short-read RNA-seq.</div>
+            </div>
+        </section>
+
+        <div class="callout-amber">
+            <strong>Claim under test:</strong> <em>&ldquo;Some inovirus-like phages may use their own tRNA to read a serine codon as glycine&rdquo;</em>&mdash;extended across four phage sense-codon systems: livestock inovirus <code>tRNA(CGA)</code> (<code>UCG&rarr;Gly</code>), forest-soil phage <code>tRNA(CAG)</code> (<code>CUG&rarr;Pro</code>), freshwater/reactor phage <code>tRNA(UCU)</code> (<code>AGA&rarr;Ala</code>) excluding <em>Vicinamibacteria</em> hosts, and T4-like <code>UAG&rarr;Glu</code> plus <code>tRNA(CGN)</code> (<code>CGN&rarr;Ala</code>).
+        </div>
+
+        <h2>Inovirus Coat Switching Holds at 39:0 While Non-Coat ORFs Stay Mixed</h2>
+        <p>
+            Sense-codon reassignment inside a standard bacterial host sounds suicidal. Yet filamentous inoviruses replicate as compact genomes dominated by a tiny major coat protein that must pack tightly across the virion shell. Walking 663 animal, soil, and freshwater metagenomes with a custom C++17 cloverleaf scanner and <code>SQUINT v0.2.5</code> recovered 2,414,459 candidate cloverleaf folds, including 59 high-confidence <code>tRNA(CGA)</code> loci carrying canonical glycyl acceptor-stem determinants (<code>G1:C72</code> and discriminator <code>U73</code>). Alongside those 26 coat-bearing carrier contigs sit 11,350 unique non-carrier inovirus coat relatives for head-to-head comparison.
+        </p>
+        <p>
+            On carrier coat proteins, every single informative <code>UCG</code> codon maps to glycine rather than serine. Masked-codon alignment against standard-code homologs scores 39 glycine matches and zero serine matches across 61 aligned <code>UCG</code> columns, whereas the five remaining serine codons on those exact same coat genes align 9 glycine to 120 serine (two-sided Fisher <em>p</em> = 6.7 &times; 10<sup>&minus;30</sup>). Non-carrier inovirus coats behave like normal genes: their <code>UCG</code> codons align 22 glycine to 154 serine (<em>p</em> = 1.9 &times; 10<sup>&minus;27</sup> against carriers). Both composition and codon-shuffle controls rule out mutational drift. Carrier and non-carrier coats share nearly identical AT-rich nucleotide composition (41.06% vs. 42.87% GC; 35.14% vs. 32.17% GC3), and permuting serine codon labels 5,000 times across the pool (mean 8.11, max 17) or 10,000 times strictly within each gene (mean 12.87) never once reaches 39 (<em>p</em> &lt; 0.0001).
+        </p>
+        <p>
+            Non-coat ORFs on the carrier contigs tell a subtler story than a clean zero. Across 191 non-coat ORFs sitting on the 26 confirmed inovirus contigs, <code>UCG</code> codons align 13 glycine to 16 serine (44.8% glycine), compared with 65 glycine to 620 serine on the five other serine codons. Several carriers span 12&ndash;29 kb prophage-integrated host islands, yet even on compact 4.5&ndash;6.6 kb episomal contigs both states appear (for example, one non-coat ORF aligning <code>UCG</code> to Gly and another to Ser). Rather than an all-or-nothing wall between coat and non-coat genes, the reassignment appears sharply concentrated on major coat positions while allowing mixed decoding elsewhere.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_191_fig1_trna_codon_reassignment.png" alt="Inovirus UCG to Gly alignment specificity, synonymous codon shuffle nulls, and GC composition plus Vicinamibacteria host exclusion">
+            <figcaption><strong>Figure 1.</strong> Inovirus <code>UCG&rarr;Gly</code> specificity, permutation controls, and host-genome exclusion. <strong>A.</strong> Carrier major coat <code>UCG</code> matches Gly 39:0 vs. 9:120 on other Ser codons (<em>p</em> = 6.7 &times; 10<sup>&minus;30</sup>) and 22:154 in non-carrier coats, whereas confirmed-inovirus non-coat ORFs split 13:16. <strong>B.</strong> Neither 5,000&times; pool-wide Ser shuffling (mean 8.1, max 17) nor 10,000&times; within-ORF shuffling (mean 12.9) ever reaches 39 (<em>p</em> &lt; 10<sup>&minus;4</sup>). <strong>C.</strong> Carrier coats remain AT-rich (41.1% GC, 35.1% GC3), while 100 high-GC <em>Vicinamibacteria</em> host genomes (67.7% GC, 17,757 tRNA folds) carry zero high-confidence <code>tRNA(UCU)-Ala</code> candidates.</figcaption>
+        </figure>
+
+        <h2>Forest-Soil CUG&rarr;Pro Replicates Cleanly; Lake AGA and T4 CGN Show Split Signals</h2>
+        <p>
+            The second candidate system in temperate forest soil clears every sequence-level check cleanly. Graph assembly and unitig scanning recovered a canonical 74-nt <code>tRNA(CAG)</code> bearing prolyl identity elements (<code>C1:G72</code>, <code>A73</code>, <code>U33</code>, <code>A37</code>, score 45.8) alongside two focal phage contigs (32.4 kb and 44.3 kb) plus a 46.5 kb distant relative. Masked alignments from those two focal contigs against soil homologs place <code>CUG</code> opposite proline 78 times versus 4 leucines (95.1% proline, 99 vs. 7 homolog votes), whereas the five other leucine codons align 5 prolines to 632 leucines (two-sided Fisher <em>p</em> = 2.0 &times; 10<sup>&minus;111</sup>; 5,000&times; Leu shuffle mean 11.96, max 27, <em>p</em> &lt; 0.0002). Across all contigs of at least 15 kb in that soil sample, <code>CUG</code> still favors proline strongly at 215:538 (odds ratio 13.79, <em>p</em> = 1.4 &times; 10<sup>&minus;120</sup>). Reversing the query direction using the distant relative against the focal contigs flips <code>CUG</code> back to standard leucine decoding (0 proline to 13 leucine vs. 1:362 for other leucine codons).
+        </p>
+        <p>
+            Freshwater and wastewater phages carrying <code>tRNA(UCU)</code> with alanyl <code>G3:U70</code> and <code>A73</code> show genuine enrichment paired with host exclusion, yet arginine still dominates overall. Across 100 <em>Vicinamibacteria</em> reference genomes spanning 549.6 Mb (67.71% GC) and 17,757 cloverleaf folds, zero high-confidence <code>tRNA(UCU)-Ala</code> candidates appear alongside 110 standard <code>tRNA(UCU)-Arg</code> loci. Inside the phage homolog pool, <code>AGA</code> aligns with alanine 8 times versus 63 arginines (11.3% alanine; 2:4 on the focal contig) compared with just 8 alanines to 8,227 arginines on <code>CGN</code> codons&mdash;a 131-fold odds ratio (<em>p</em> = 2.3 &times; 10<sup>&minus;13</sup>; 10,000&times; within-ORF permutation <em>p</em> = 0.0033). That signal is real, yet standard arginine decoding outnumbers alanine roughly 8-to-1 across bulk <code>AGA</code> positions, consistent with competition or late-gene restriction.
+        </p>
+        <p>
+            The dual T4-like phage contig shows strong stop suppression and strong <code>CGN&rarr;Ala</code> bias, yet breaks down on the claimed <code>UAG+</code> vs. <code>UAG&minus;</code> boundary. On the focal 14.1 kb T4 contig encoding adjacent <code>tRNA(CGN)</code> (<code>G3:U70</code>, <code>A73</code>, score 45.4) and suppressor <code>tRNA(CUA)</code> (score 46.9), internal <code>UAG</code> codons favor glutamate over glutamine across homolog votes (253 Glu vs. 99 Gln on the focal contig; 17,734 Glu vs. 9,753 Gln across all 5,035 aligned T4 <code>TAG</code> sites). Meanwhile, <code>CGN</code> codons align roughly half-and-half to alanine and arginine in <code>UAG+</code> ORFs (348 Ala : 318 Arg, 52.3%, vs. 34:3,314 on <code>AGR</code>, <em>p</em> = 4.9 &times; 10<sup>&minus;267</sup>; within-ORF permutation <em>p</em> &lt; 0.0001). Critically, however, <code>UAG&minus;</code> ORFs on the same T4 contigs split almost identically at 94 Ala : 97 Arg (49.2% Ala, <em>p</em> = 0.45 vs. <code>UAG+</code>), failing to reproduce a clean standard-code split outside <code>UAG</code>-bearing genes.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_191_fig2_soil_t4_controls.png" alt="Forest-soil CUG to Pro reassignment, freshwater lake AGA vs CGN enrichment, and T4 UAG+ vs UAG- CGN breakdown">
+            <figcaption><strong>Figure 2.</strong> Extended reassignment tests across forest soil, freshwater/reactor, and T4-like phages. <strong>A.</strong> Focal forest-soil contigs align <code>CUG</code> with Pro 78:4 vs. 5:632 on other Leu codons (<em>p</em> = 2.0 &times; 10<sup>&minus;111</sup>), dropping to 0:13 in the reverse pairwise direction. <strong>B.</strong> Lake phage homologs enrich <code>AGA</code> for Ala 131-fold over <code>CGN</code> (8:63 vs. 8:8,227, <em>p</em> = 2.3 &times; 10<sup>&minus;13</sup>), though Arg remains 8:1 ahead overall. <strong>C.</strong> T4 <code>CGN</code> splits ~50:50 Ala:Arg in both <code>UAG+</code> (348:318) and <code>UAG&minus;</code> ORFs (94:97; OR = 1.13, <em>p</em> = 0.45).</figcaption>
+        </figure>
+
+        <h2>Biophysical Selection &amp; 3D Packing Validate Core Steric Constraints</h2>
+        <p>
+            If carrier phages truly translate <code>UCG</code> as tiny glycine rather than bulkier serine, evolutionary selection at those sites should conserve volume and hydrophobicity inside tightly packed virion cores. Codon-aware alignments built with <code>WALRUS</code> and <code>BUSHWHACKER</code> across 35 inovirus coat sequences (86 codons, mean column posterior 0.9777, global &omega; = 0.0666) confirm pervasive purifying selection across 79 of 86 codons in <code>HyPhy 3 FEL</code> (<em>p</em> &le; 0.10), including 9 of 9 carrier <code>UCG</code> columns (median &beta;/&alpha; = 0.1131). <code>RELAX</code> yields selection intensity <em>K</em> = 1.296 (<em>p</em> = 0.069) on coat genes and <em>K</em> = 9.692 (<em>p</em> = 0.031) on <code>Rep</code> genes, showing zero relaxation of coding constraint in carriers.
+        </p>
+        <p>
+            <code>HyPhy 3 S-PRIME</code> sharpens that coat result site by site. Every single carrier <code>UCG</code> position (9 of 9, omnibus <em>p</em> &le; 0.0163, <em>q</em> &le; 0.0341) rejects neutral biophysical evolution, driven by positive constraint &lambda; on hydrophobicity (+0.68 to +3.03 across all 9 sites) and molecular volume (+1.38 to +2.92 at sites 14, 22, 26, and 69). Folding the representative 80-aa inovirus coat in <code>OmegaFold</code> with <code>UCG</code> decoded as glycine (mean pLDDT 70.81) and measuring 92-point Shrake-Rupley solvent accessibility places its four <code>UCG</code> positions at a mean relative SASA of 0.2945, including a deeply buried core site at 0.1006. Folding the identical nucleotide sequence under standard serine decoding shifts those same four sites 42% higher in solvent exposure (mean relSASA 0.4171) with zero buried positions below 0.20, reflecting the +28.9 &Aring;<sup>3</sup> steric penalty of squeezing a hydroxymethyl side chain into a glycine pocket. Larger 400-aa lake and 450-aa soil phage <code>OmegaFold</code> models recover buried focal sites as well (1 of 6 <code>AGA</code> at relSASA 0.0304; 2 of 13 <code>CUG</code> at 0.0000 and 0.0055), while <code>S-PRIME</code> flags negative &alpha;-helix propensity &lambda; across 13 of 14 aligned soil <code>CUG</code> columns consistent with proline helix-breaking roles, though 4-taxon panels stay underpowered (<code>RELAX</code> <em>p</em> &ge; 0.64).
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_191_fig3_probe2_hyphy3_omegafold.png" alt="HyPhy 3 S-PRIME biophysical lambda heatmap on inovirus coat UCG sites, RELAX intensity across 4 panels, and OmegaFold 92-pt relative SASA">
+            <figcaption><strong>Figure 3.</strong> Evolutionary constraint and 3D structural packing across four <code>HyPhy 3</code> panels and five <code>OmegaFold</code> folds. <strong>A.</strong> <code>HyPhy 3 S-PRIME</code> flags 9 of 9 carrier inovirus coat <code>UCG</code> columns (omnibus <em>p</em> &le; 0.017) with strong positive hydrophobicity and volume conservation. <strong>B.</strong> <code>RELAX</code> shows intact or intensified constraint across carrier coat (<em>K</em> = 1.30), Rep (<em>K</em> = 9.69, <em>p</em> = 0.031), soil (<em>K</em> = 1.23), and lake (<em>K</em> = 1.01) alignments. <strong>C.</strong> In <code>OmegaFold</code> 92-pt SASA models, <code>UCG&rarr;Gly</code> packs tighter (mean relSASA 0.295, 1 buried core at 0.101) than counterfactual <code>UCG&rarr;Ser</code> (0.417, 0 buried), while soil and lake structural proteins also harbor buried focal sites (relSASA 0.000&ndash;0.030).</figcaption>
+        </figure>
+
+        <h2>Active Phage mRNA Transcription Meets Zero Mature Phage tRNAs in Bulk RNA-Seq</h2>
+        <p>
+            Sequence homology and 3D folds establish coding history, yet live translation requires phage tRNA expression and processing inside the host. To test whether those phage tRNAs appear as mature transcripts in environmental RNA, a custom C++17 streaming boundary scanner screened 81,000,000 paired reads across 27 DNA-seq and RNA-seq libraries against an 826-target catalog containing focal phage tRNAs with &plusmn;80-nt flanks, inovirus coat and Rep genes, lake structural and early ORFs, and <em>Vicinamibacteria</em> housekeeping controls. Alongside it, <code>Focaloop v0.5.8 expressionloop</code> streamed 32,409,199 reads into a sealed 283.4 KB state archive and ran four chained offline zero-new-byte differential queries with network sockets blocked.
+        </p>
+        <p>
+            Phage structural mRNAs transcribe vigorously with sharp strand polarity. In wastewater reactor RNA-seq, <code>Focaloop</code> records 8,329.23 effective counts on reactor phage contigs with 8,178 unique sense reads against 503 antisense reads (16.3:1 sense bias, compared with 622:485 in matching DNA), reaching genome-wide significance across all RNA vs. DNA libraries (top contig log<sub>2</sub>FC = +5.90, selection-adjusted <em>p</em> = 0.0254). Lake sediment RNA likewise shows 771 sense vs. 133 antisense counts, and livestock RNA recovers 576 effective counts on animal virome contigs plus 5 on inovirus coat ORFs.
+        </p>
+        <p>
+            Phage reassigned tRNAs vanish at the maturity step in standard bulk RNA-seq. Whereas livestock DNA-seq yields 19 C++17 hits (16 <code>Focaloop</code> effective counts) on inovirus <code>tRNA(CGA)</code> loci, all 16 RNA-seq runs together return zero mature 73&ndash;76 nt phage tRNA reads across C++17 scanning, zero counts on forest-soil <code>tRNA(CAG)</code> and lake <code>tRNA(UCU)</code> in <code>Focaloop</code>, and just 4 low-level reads (1 antisense, 0 sense unique) on livestock <code>tRNA(CGA)</code>. Standard ribodepleted short-read metatranscriptomics notoriously under-captures heavily modified, tightly folded 74-nt tRNAs due to reverse-transcriptase stalls and fragment-size cutoffs. Still, active <em>in vivo</em> tRNA processing and aminoacylation remain experimentally unverified until targeted small-RNA sequencing or Northern blots test the live molecule.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_191_fig4_probe3_focaloop_rna.png" alt="Focaloop v0.5.8 sense-biased phage mRNA counts, zero mature 73-76 nt phage tRNAs in RNA-seq, and chained offline alpha-wealth trajectory">
+            <figcaption><strong>Figure 4.</strong> Multi-biome transcription and offline <code>Focaloop v0.5.8</code> state evaluation across 81M scanned reads. <strong>A.</strong> Phage contigs transcribe strongly in reactor and lake RNA with 16.3:1 sense polarity (log<sub>2</sub>FC = +5.90, selection-adjusted <em>p</em> = 0.0254) vs. balanced DNA counts. <strong>B.</strong> Both the 81M-read C++17 boundary scanner and <code>Focaloop</code> detect zero mature 73&ndash;76 nt phage reassigned tRNAs across RNA-seq runs despite 19/16 DNA-seq hits on inovirus <code>tRNA(CGA)</code>. <strong>C.</strong> Four chained offline zero-new-byte queries maintain strict alpha-wealth control (0.050 &rarr; 0.0328) with network sockets blocked.</figcaption>
+        </figure>
+
+        <h2>Probe Provenance &amp; Quantitative Summary</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Probe / Evidence Stream</th>
+                        <th>Sample / Reference Scope</th>
+                        <th>Primary Quantitative Result</th>
+                        <th>Key Caveat / Control Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1a. Inovirus UCG&rarr;Gly</strong></td>
+                        <td>663 Logan runs (incl. <code>ERR11658766</code>, <code>SRR34397656</code>, <code>SRR34397663</code>, <code>SRR35864562</code>, <code>SRR35890851</code>); 26 carrier coat contigs vs. 800 sampled / 11,350 non-carrier coats</td>
+                        <td>Carrier coat <code>UCG</code> 39 Gly : 0 Ser vs. 9:120 other Ser (<em>p</em> = 6.7 &times; 10<sup>&minus;30</sup>); non-carrier 22:154 (<em>p</em> = 1.9 &times; 10<sup>&minus;27</sup>); 10,000&times; within-ORF shuffle <em>p</em> &lt; 10<sup>&minus;4</sup></td>
+                        <td>191 non-coat ORFs on confirmed carrier contigs split 13 Gly : 16 Ser (44.8% Gly); GC 41.1% / GC3 35.1% rules out GC bias</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1b. Soil CUG&rarr;Pro</strong></td>
+                        <td><code>SRR35107111</code> (unitig <code>5674030</code> 74-nt <code>tRNA(CAG)</code>, contigs <code>25591</code>/<code>3497</code>), <code>SRR28756941</code>, distant <code>SRR7097862</code> (<code>1132299</code>)</td>
+                        <td>Focal contigs <code>CUG</code> 78 Pro : 4 Leu vs. 5:632 other Leu (<em>p</em> = 2.0 &times; 10<sup>&minus;111</sup>); all &ge;15 kb contigs 215:538 (OR = 13.79); reverse relative 0:13</td>
+                        <td>5,000&times; Leu shuffle mean 11.96, max 27 (<em>p</em> &lt; 0.0002); canonical <code>C1:G72+A73</code> cloverleaf score 45.8</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1c. Lake AGA &amp; Host Exclusion</strong></td>
+                        <td><code>SRR8894381_39507</code> (<code>tRNA(UCU)</code> score 47.3), 1,500 lake homologs, 100 <em>Vicinamibacteria</em> genomes (549.6 Mb, 67.71% GC)</td>
+                        <td>100 hosts carry 0 high-conf <code>UCU_ALA_ID</code> in 17,757 folds; lake homologs <code>AGA</code> 8 Ala : 63 Arg vs. <code>CGN</code> 8:8,227 (OR = 130.6, <em>p</em> = 2.3 &times; 10<sup>&minus;13</sup>; perm <em>p</em> = 0.0033)</td>
+                        <td>Arg still outnumbers Ala ~8:1 at <code>AGA</code> (8:63; 2:4 focal), pointing to partial/late-stage switching</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1d. T4 Dual UAG + CGN</strong></td>
+                        <td><code>ERR13340324_24679</code> (14.1 kb, <code>tRNA(CGN)</code> + <code>tRNA(CUA)</code>), <code>ERR13340322</code>, 4,683 SQUINT-filtered T4 refs</td>
+                        <td><code>UAG</code> homolog votes 17,734 Glu vs. 9,753 Gln (253:99 on focal); <code>UAG+</code> <code>CGN</code> 348 Ala : 318 Arg (52.3% vs. 1.0% on <code>AGR</code>, <em>p</em> = 4.9 &times; 10<sup>&minus;267</sup>)</td>
+                        <td><code>UAG&minus;</code> ORFs also split 94 Ala : 97 Arg (49.2%, <em>p</em> = 0.45 vs. <code>UAG+</code>), refuting clean <code>UAG+</code>-only <code>CGN</code> specificity</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. HyPhy 3 &amp; OmegaFold</strong></td>
+                        <td><code>ino_coat</code> (35&times;86), <code>ino_rep</code> (6&times;294), <code>lake_aga</code> (4&times;545), <code>soil_cug</code> (4&times;886); 5 <code>OmegaFold</code> PDBs (92-pt SASA)</td>
+                        <td>Inovirus coat: 9/9 <code>UCG</code> purifying in <code>FEL</code> &amp; significant in <code>S-PRIME</code> (<em>p</em> &le; 0.017), <code>RELAX</code> <em>K</em> = 1.30 (Rep <em>K</em> = 9.69, <em>p</em> = 0.031); <code>UCG&rarr;Gly</code> relSASA 0.295 (1 buried at 0.101) vs. <code>Ser</code> 0.417 (0 buried)</td>
+                        <td>Soil &amp; lake <code>OmegaFold</code> models show buried focal sites (relSASA 0.000&ndash;0.030), though 4-taxon <code>HyPhy 3</code> panels are underpowered</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Transcriptomes &amp; Focaloop</strong></td>
+                        <td>81.0M reads (27 runs: <code>PRJNA1148784</code>, <code>PRJNA1139886</code>, <code>PRJNA1480336</code>, <code>PRJNA1344860</code>, <code>SRR8894381</code>, etc.); 32.41M reads in <code>Focaloop v0.5.8</code> (283 KB zstd)</td>
+                        <td>Reactor RNA phage mRNAs hit 8,329.2 eff. counts (8,178 sense : 503 anti = 16.3:1, log<sub>2</sub>FC = +5.90, adj. <em>p</em> = 0.0254); 4 offline 0-byte queries</td>
+                        <td>0 mature 73&ndash;76 nt phage tRNAs across all 16 RNA-seq runs (vs. 19/16 DNA-seq hits on inovirus <code>tRNA(CGA)</code>)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Wet-Lab Triage ROI: Testing Decoding Without Native Culturing</h2>
+        <p>
+            Because these carrier phages inhabit uncultured rumen, forest-soil, and freshwater consortia while bulk short-read RNA-seq drops mature 74-nt tRNAs, shotgun metaproteomics and host isolation burn budget before establishing whether the phage tRNA is charged and translated. Synthetic dual-luciferase codon reporters paired with size-selected TGIRT-seq cut experimental cost by 8.3&times;.
+        </p>
+
+        <div class="roi-grid">
+            <div class="roi-box">
+                <div class="roi-cost">$126,000 Standard Plan</div>
+                <p style="font-size:0.90rem; color:var(--muted); margin:0;">
+                    <strong>Range $92k&ndash;$160k:</strong> Anaerobic and environmental enrichment culturing of uncultured inovirus, soil, and <em>Vicinamibacteria</em> hosts ($34k), community shotgun metaproteomics across gut, soil, and lake pellets ($42k), multi-enzyme GlyRS/ProRS/AlaRS/GluRS aminoacylation kinetics ($28k), and untargeted Ribo-seq plus tRNA-seq across biomes ($22k).
+                </p>
+            </div>
+            <div class="roi-box triaged">
+                <div class="roi-cost">$15,200 Triaged Plan (8.3&times; Lower)</div>
+                <p style="font-size:0.90rem; color:#134e4a; margin:0;">
+                    <strong>Savings $110,800 (87.9%):</strong> Skip native host isolation, community proteomics, and synthetase kinetics; assay 3 synthetic codon reporters (inovirus <code>UCG&rarr;Gly</code>, soil <code>CUG&rarr;Pro</code>, lake <code>AGA&rarr;Ala</code>) with wild-type vs. identity-mutated phage tRNAs in cell-free/<em>E. coli</em> extracts ($6.2k), run TGIRT-seq or Northern blots on &lt;120 nt rumen/reactor RNA to confirm mature charged 74-nt tRNAs ($5.5k), and test 1 dual T4 <code>UAG/CGN</code> reporter ($3.5k).
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container-narrow">
+        <div><a href="../index.html">&larr; Back to Blog Home</a> &middot; <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard</a></div>
+        <div>Conjecture #191 Evaluation &middot; Pure In-House Stack (SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8)</div>
+    </footer>
+</body>
+
+</html>
