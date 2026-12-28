@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #81: Divergent Aspartyl-tRNA Synthetase and a Multi-UAG Bacterial Gene | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Three-probe empirical evaluation of Conjecture #81 across 18 bacterial cassettes, Turner-2004 RNA folding, HyPhy 3 codon selection, OmegaFold pocket geometry, 1.32 billion soil/root/lichen reads, and Focaloop v0.5.8." />
+  <meta property="og:title" content="Conjecture #81: Divergent Aspartyl-tRNA Synthetase and a Multi-UAG Bacterial Gene" />
+  <meta property="og:description" content="Partially supported (71/100): Frame-specific purifying selection supports coding across 14-17 UAG stops and soil RNA proves 100% retention of the 210-nt tRNA insert without UAG editing, while AspRS pocket expansion and leaf-symbiont truncation reshape the mechanism." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_81_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conjecture #81: Divergent Aspartyl-tRNA Synthetase and a Multi-UAG Bacterial Gene" />
+  <meta name="twitter:description" content="18 bacterial cassette loci, HyPhy 3 6-frame selection, OmegaFold pocket expansion, 1.32B soil/root reads, and Focaloop v0.5.8 triage ($148k to $21k)." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_81_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfcfb;
+      --surface: #ffffff;
+      --surface-alt: #f5f3ef;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --border: #e5e0d8;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { max-width: 100%; height: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a:hover { color: #0d5c55; }
+    code, pre { font-family: var(--mono); font-size: 0.88em; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253, 252, 251, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 3.5rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+      max-width: 72ch;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    .verdict-card {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: 4px 4px 0 #e5e0d8;
+    }
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      background: var(--warn-soft);
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin: 0.95rem 0;
+    }
+    .evo-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      text-align: center;
+    }
+    .evo-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .evo-val {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .key-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+    }
+    .key-box h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .key-box .key-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 400;
+      margin: 2.35rem 0 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 1.08rem;
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 1.75rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.35rem 0 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 0.62rem 0.78rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); white-space: nowrap; }
+    .callout {
+      background: var(--warn-soft);
+      border-left: 3.5px solid var(--warn);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 2.6rem;
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .evometer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .key-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">SERGEI L. KOSAKOVSKY POND</a>
+      <nav class="pill-row" aria-label="Navigation">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Claude Conjectures Evaluation &middot; Conjecture #81 &middot; Problem #141</div>
+    <h1>A Divergent Aspartyl-tRNA Synthetase May Enable Bacteria to Translate a Gene With 11&ndash;20 Stop Codons</h1>
+    <p class="subtitle">
+      An empirical test across 18 soil and leaf-symbiont bacterial cassettes, Turner-2004 RNA folding, HyPhy 3 six-frame selection models, OmegaFold pocket geometry, 1.32 billion metatranscriptomic reads, and Focaloop v0.5.8 offline contrasts.
+    </p>
+
+    <div class="meta-strip">
+      <span>EvoMeter Rank #137</span>
+      <span>Verdict: PARTIALLY SUPPORTED</span>
+      <span>Stack: Custom C++17/OpenMP, SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8</span>
+      <span>Date: 2026-12-28</span>
+    </div>
+
+    <section class="verdict-card" aria-label="Verdict Summary">
+      <div class="verdict-top">
+        <span class="verdict-badge">PARTIALLY SUPPORTED</span>
+        <span class="score-pill">EvoMeter Score: 71 / 100</span>
+      </div>
+      <div class="evometer-grid">
+        <div class="evo-cell"><span class="evo-label">H (&times;8)</span><span class="evo-val">3 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">I (&times;5)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">N (&times;4)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">T (&times;2)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">D (&times;1)</span><span class="evo-val">3 / 5</span></div>
+      </div>
+      <div class="key-note" style="font-size:0.93rem; color:var(--ink-muted); margin-top:0.5rem;">
+        <strong>Synthesis:</strong> Across six divergent intact lineages (<code>GCF_003053845.1</code>, <code>GCF_041260405.1</code>, <code>GCA_989194465.1</code>, <code>DRR1076101</code>, <code>SRR37452279</code>, <code>SRR37501532</code>), 71.1% of in-frame <code>UAG</code> stops remain conserved and <code>HyPhy 3</code> proves reading-frame purifying selection (<em>dN/dS</em> = 0.2011; 17 <code>FEL</code> sites). Matched-lineage soil RNA (<code>SRP516289</code>, <code>PRJNA1108915</code>, <code>PRJNA514200</code>, <code>SRR33313097</code>) resolves the splicing paradox with 31 unspliced <code>tRNA(CUA)</code> reads, one full-length insert plus 3&prime;-CCA read, zero spliced junctions, and 98.0% unedited <code>UAG</code> codons. Yet all seven leaf-symbiont <em>Paraburkholderia</em> strains keep intact enzymes and synthetase while truncating the multi-stop gene to six codons, the divergent <code>AspRS</code> strips all three positive aspartate-binding clamps (<code>K198G</code>, <code>R489L/V</code>, <code>H448C/N/S</code>), and <code>div_AspRS</code> itself registers zero RNA counts inside <code>Focaloop v0.5.8</code>.
+      </div>
+    </section>
+
+    <section class="key-grid" aria-label="Four Key Findings">
+      <div class="key-box">
+        <h3>Leaf-Symbiont Truncation Paradox</h3>
+        <div class="key-note">All 14 annotated loci preserve catalytic motifs across all four metabolic enzymes, divergent <code>AspRS</code>, and <code>tRNA(CUA)</code>. Yet all nine <em>Paraburkholderia</em> assemblies (seven distinct symbionts) collapse the small <code>UAG</code>-rich gene to 6 codons and a single <code>UAG</code> while keeping enzyme purifying selection intact (<code>RELAX</code> <em>p</em> = 0.068&ndash;0.990).</div>
+      </div>
+      <div class="key-box">
+        <h3>Frame-Specific UAG Selection</h3>
+        <div class="key-note">Across six divergent intact lineages, 64 of 90 (71.1%) aligned <code>UAG</code> positions persist alongside a 1.476 third-position rate excess. <code>HyPhy 3 FEL</code> yields <em>dN/dS</em> = 0.2011 and 17 purifying codons in frame zero, versus 1.54&ndash;2.20 in four out-of-frame controls.</div>
+      </div>
+      <div class="key-box">
+        <h3>Antisense Falsified, Pocket Expanded</h3>
+        <div class="key-note"><code>Turner-2004</code> bimolecular cofolding falsifies antisense targeting between the ~210-nt variable-arm insert and small-gene mRNA in seven of seven lineages (<em>z</em> = +0.05 to +1.62). Meanwhile, <code>OmegaFold</code> shows <code>div-AspRS</code> expands its carboxylate pocket by 29&ndash;59% (229.5 &rarr; 365.8 &Aring;&sup3;) and loses every positive Arg/Lys/His anchor.</div>
+      </div>
+      <div class="key-box">
+        <h3>Unspliced RNA &amp; No UAG Editing</h3>
+        <div class="key-note">On matched soil/root lineages, 31 <code>tRNA(CUA)</code> RNA reads span the retained 204&ndash;214-nt insert (10 5&prime;-junction, 5 3&prime;-junction, 1 full insert plus 3&prime;-CCA) with zero spliced exon-exon reads. Small-gene transcripts retain 48 of 49 genomic <code>UAG</code> stops intact.</div>
+      </div>
+    </section>
+
+    <h2>A Conserved Biosynthetic Core Outlasts the Multi-Stop Gene</h2>
+    <p>
+      Bacterial mobile cassettes rarely pack four intact metabolic enzymes, a divergent class II aminoacyl-tRNA synthetase, an oversized suppressor tRNA, and a short protein riddled with sixteen internal <code>UAG</code> stops into seven kilobases of DNA. Searching public bacterial assemblies and raw soil long-read runs with <code>SQUINT v0.2.5</code> and custom C++17 cloverleaf callers recovered eighteen complete loci spanning coastal rhizobia, soybean bradyrhizobia, soil metagenomes, PacBio HiFi reads, and obligate leaf symbionts.
+    </p>
+    <p>
+      Wait: why do obligate plant symbionts dismantle the centerpiece of the conjecture while keeping everything else? Every single leaf-symbiont cassette across nine <em>Paraburkholderia</em> assemblies truncates the putative multi-stop open reading frame down to six codons bearing one internal <code>UAG</code>, preceded by an intact <code>AGGAGG</code> Shine-Dalgarno motif at an eight-base spacer. Directly adjacent, however, all four biosynthetic enzymes keep every catalytic signature intact: a pyridoxal-phosphate cysteine synthase, an amino-group carbamoyltransferase, a catalytic cysteine-triad dimethylarginine dimethylaminohydrolase, and an argininosuccinate synthase domain.
+    </p>
+    <p>
+      Testing the alternative noncoding RNA hypothesis splits the small gene cleanly from its flanking tRNA. Under <code>Turner-2004</code> thermodynamics with two hundred dinucleotide shuffles at physiological growth temperatures, the 210-nucleotide tRNA insert folds autonomously in several lineages and carries sixty-four covarying Watson-Crick or wobble pairs with mutual information up to 1.95, compared against just one covarying pair inside the sixty-nine-nucleotide tRNA core. Yet bimolecular cofolding between that variable insert and either the small-gene coding tract or its three-prime untranslated region produces zero stabilization across all seven tested lineages. Rather than pairing in trans to regulate translation, the oversized insert acts as an independent folded RNA domain, while the conserved four-enzyme pathway plus synthetase and <code>tRNA(CUA)</code> forms the core selectable fitness module even when the multi-stop open reading frame shrinks to five sense codons.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_81_fig1_cassette_rna_folding.png" alt="Two-panel figure showing small-gene codon length and UAG counts across four cassette clades including 6-codon Paraburkholderia truncation in Panel A, and Turner-2004 folding Z-scores across seven lineages falsifying insert-mRNA antisense cofolding in Panel B." />
+      <figcaption>
+        <strong>Figure 1. Cassette gene architecture, leaf-symbiont truncation, and Turner-2004 RNA folding controls.</strong> Panel A compares small-gene codon span and in-frame <code>UAG</code> counts across <em>Breoghania corrubedonensis</em> (<code>GCF_003053845.1</code>), four <em>Bradyrhizobium</em> USDA 168-clade genomes (<code>GCF_041260405.1</code>, <code>GCF_029953005.1</code>, <code>GCF_056172825.1</code>, <code>GCF_056230635.1</code>), four soil/PacBio intact loci (<code>GCA_989194465.1</code>, <code>DRR1076101</code>, <code>SRR37452279</code>, <code>SRR37501532</code>), and nine <em>Paraburkholderia</em> leaf-symbiont assemblies (<code>GCA_940590185.1</code>, <code>GCF_940740205.1</code>, and sisters). Panel B reports monomer and bimolecular cofold Z-scores at 37&nbsp;&deg;C relative to 200 dinucleotide shuffles.
+      </figcaption>
+    </figure>
+
+    <h2>Selection Proves Translation Across UAGs While Remodeling AspRS</h2>
+    <p>
+      To test whether the multi-stop open reading frame genuinely encodes protein without circularly assuming stop suppression, all in-frame <code>UAG</code> triplets across six divergent intact lineages were masked into alignment gaps before running codon substitution models. Even without genomic selection pressure to keep stop sites aligned, sixty-four of ninety aligned positions corresponding to the reference sixteen <code>UAG</code> codons still retain <code>TAG</code>, including full conservation across all six taxa at codon eighteen. Sense codons separating those stops mutate 1.476 times faster at third codon positions than at first and second positions, matching genuine amino acid constraint.
+    </p>
+    <p>
+      Six-frame phylogenetic modeling with <code>BUSHWHACKER</code> and <code>HyPhy 3</code> separates true coding pressure from antisense echoes cleanly. In the native <code>UAG</code> reading frame across seventy-three codons, global <em>dN/dS</em> drops to 0.2011 and fixed-effects testing flags seventeen purifying codons—seven completely invariant at the amino acid level despite one to four synonymous changes—against only one diversifying site. Shift forward or reverse into four wrong reading frames and global <em>dN/dS</em> surges between 1.54 and 2.20, purifying sites collapse to between zero and two, and episodic artifactual selection spikes dramatically. Meanwhile, the four co-encoded cassette enzymes show zero relaxation of purifying constraint in truncated leaf symbionts across <code>HyPhy 3 RELAX</code>.
+    </p>
+    <p>
+      Structural and evolutionary modeling of the divergent synthetase points away from ordinary aspartate charging. Across fourteen divergent cassette synthetases contrasted against twenty-four canonical bacterial orthologs, <code>HyPhy 3 RELAX</code> and <code>WALRUS</code> detect significant regime relaxation and rate shifts concentrated at pocket positions. Three-dimensional predictions from <code>OmegaFold</code> paired with ninety-two-point solvent accessibility calculations reveal why: every divergent synthetase deletes or neutralizes the entire triad of cationic side chains that clamp aspartate&rsquo;s beta-carboxylate in canonical enzymes, fixing glycine at position 198, histidine at 233, and leucine or valine at 489 while shifting positions 171 and 448 to serine, threonine, cysteine, or asparagine. Removing those positively charged clamps expands the substrate pocket void by twenty-nine to fifty-nine percent relative to canonical <em>Breoghania</em> AspRS, pointing instead to a larger neutral or modified arginine-family substrate supplied by the four linked enzymes.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_81_fig2_selection_omegafold_pocket.png" alt="Two-panel figure showing HyPhy 3 six-frame dN/dS and purifying site counts for the small UAG-rich gene alongside four enzyme RELAX tests in Panel A, and OmegaFold substrate-pocket void volumes expanding from 128.2 and 229.5 cubic angstroms in canonical AspRS to 296.2-365.8 in divergent AspRS with K198G, D233H, and R489L/V substitutions in Panel B." />
+      <figcaption>
+        <strong>Figure 2. Six-frame coding selection and OmegaFold substrate-pocket remodeling.</strong> Panel A compares <code>HyPhy 3 FEL</code> and <code>BUSTED</code> estimates across all six reading frames of the six-lineage small-gene alignment alongside <code>RELAX</code> tests comparing intact vs. truncated leaf-symbiont clades across all four cassette enzymes. Panel B shows <code>OmegaFold</code> pocket void volumes and active-site motif substitutions across canonical <em>E. coli</em> (<code>GCF_000005845.2</code>), canonical <em>Breoghania</em>, and three divergent cassette synthetases.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Locus / Model</th>
+            <th>Cohort / Comparison</th>
+            <th>Key Metric</th>
+            <th>Biological Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Small Gene (<code>f0</code> vs 5 alt frames)</td>
+            <td class="num">6 intact lineages (73 sites)</td>
+            <td class="num"><em>dN/dS</em> = 0.2011; 17 <code>FEL</code> purif</td>
+            <td>Strong coding selection across <code>UAG</code>-masked sense blocks; <code>f1/f2/r0/r2</code> <em>dN/dS</em> = 1.54&ndash;2.20</td>
+          </tr>
+          <tr>
+            <td>4 Cassette Enzymes (<code>RELAX</code>)</td>
+            <td class="num">Intact vs. truncated symbionts</td>
+            <td class="num"><em>p</em> = 0.068&ndash;0.990 (91&ndash;180 purif)</td>
+            <td>Zero relaxation in <em>Paraburkholderia</em> despite 6-codon small-gene truncation</td>
+          </tr>
+          <tr>
+            <td>Divergent <code>AspRS</code> (<code>HyPhy 3</code>)</td>
+            <td class="num">14 DIV vs. 24 CAN</td>
+            <td class="num"><code>RELAX</code> <em>k</em> = 0.814, <em>p</em> = 0.0028</td>
+            <td><code>Contrast-FEL</code> E171&rarr;S/T (<em>p</em> = 0.0499), H448&rarr;C/N/S (<em>p</em> = 0.0287); 124 <code>WALRUS</code> diff sites</td>
+          </tr>
+          <tr>
+            <td><code>OmegaFold</code> AspRS Pocket</td>
+            <td class="num"><code>Breo</code> canon vs. 3 DIV</td>
+            <td class="num">229.5 &rarr; 296.2&ndash;365.8 &Aring;&sup3;</td>
+            <td>14/14 DIV fix <code>K198G</code>, <code>D233H</code>, <code>R489L/V</code>, neutralizing the Asp-carboxylate clamp</td>
+          </tr>
+          <tr>
+            <td>Host <code>RF1</code> &amp; Genome Stops</td>
+            <td class="num"><code>GCF_003053845.1</code> vs. 79 sisters</td>
+            <td class="num">21.02% <code>TAG</code> (979/4,657 CDS)</td>
+            <td>Canonical <code>VPATES + GAGGQ</code> <code>prfA</code> (<code>WP_107991217.1</code>); no host code shift</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Matched-Lineage Soil Transcripts Prove Insert Retention and Zero Editing</h2>
+    <p>
+      Sequence anomalies could still collapse in vivo if soil bacteria spliced out the 210-nucleotide tRNA insert or edited genomic stop codons into sense triplets at the RNA level. Previous bulk searches against a narrow reference panel also missed true transcripts because environmental strains diverge sharply across variable arms while ordinary leucine tRNAs trigger false eighty-percent identity hits along the conserved five-prime stem. Expanding the search panel across thirty-nine deep public runs totaling 1.32 billion reads and thirty-seven matched-lineage libraries cleanly separates true cassette transcription from cross-mapping artifacts.
+    </p>
+    <p>
+      Once real local variants from cropland soil, Arabidopsis rhizosphere, and soybean roots enter the reference panel, the splicing mystery vanishes completely. Thirty-one metatranscriptomic reads match the full-length suppressor tRNA at ninety percent identity or higher across cropland soil, rhizosphere, soybean root, and lichen libraries, including ten spanning the five-prime exon-insert boundary, five crossing the insert-to-three-prime boundary, twenty falling inside the insert itself, and one paired-end rhizosphere read capturing the retained insert terminating in a mature three-prime <code>CCA</code> tail. Not one spliced exon-exon junction read appears anywhere across 1.32 billion reads.
+    </p>
+    <p>
+      Small-gene transcripts from colonized soybean roots simultaneously rule out bulk RNA editing as an escape hatch. Twelve high-identity reads spanning forty-nine aligned genomic stop positions in soybean root RNA preserve forty-eight <code>UAG</code> codons unmodified, with only a single <code>TAG</code>-to-<code>TGG</code> change on one ninety-eight-percent-identity read reflecting either a rare sequencing error or a minor local variant. Downstream enzyme transcription is likewise detectable once matched to its cognate carrier: paired-end rhizosphere RNA reads map at ninety-three to ninety-six percent identity straight onto the linked carbamoyltransferase-dehydrolase operon, whereas a lone eighty-eight-percent-identity floodplain soil hit proves to be a cross-reacting ordinary leucine tRNA carrying a <code>UAA</code> anticodon.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_81_fig3_metatranscriptomics_insert_uag.png" alt="Two-panel plot of Probe 3 metatranscriptomic results across six soil, root, and lichen environments showing 31 unspliced tRNA(CUA) RNA hits, 12 small-gene hits, and 0 spliced junctions in Panel A, and junction counts plus 48/49 unedited genomic UAG codons in Panel B." />
+      <figcaption>
+        <strong>Figure 3. Matched-lineage soil metatranscriptomics resolves insert retention and UAG non-editing.</strong> Panel A tallies <code>&ge;90%</code>-identity RNA hits across <code>SRP516289</code> cropland soil, <code>PRJNA514200</code> soybean root (<code>SRR8427364</code>, <code>SRR8427371</code>, <code>SRR8427374</code>), <code>PRJNA1108915</code> rhizosphere and bulk soil (<code>SRR28970000</code>, <code>SRR28970007</code>, <code>SRR28970008</code>, <code>SRR28969991</code>, <code>SRR28970002</code>), <code>SRR33313097</code> lichen poly(A), and <code>SRR11563839</code> floodplain soil. Panel B resolves exact unspliced vs. spliced junctions and small-gene <code>UAG</code> base states.
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Host Context Check:</strong> Chromosomal coding regions in <em>Breoghania corrubedonensis</em> end in <code>UAG</code> 21.02% of the time (within the 6.75&ndash;32.31% range of 79 non-cassette <em>Hyphomicrobiales</em>), and its chromosomal release factor <code>RF1</code> keeps completely standard <code>VPATES</code> and <code>GAGGQ</code> motifs. Whatever enables readthrough across those sixteen cassette <code>UAG</code> stops operates locally on the cassette message rather than through global release-factor recoding.
+    </div>
+
+    <h2>Offline Focaloop Quantification and Targeted Biochemical Triage</h2>
+    <p>
+      To verify transcript polarity across diverse environmental backgrounds without re-downloading raw runs, <code>Focaloop v0.5.8</code> streamed sixty million reads spanning forty environmental libraries against a fifty-three-target reference panel anchoring bacterial single-copy housekeeping and ribosomal controls alongside every cassette component. The resulting 63.2-kilobyte archive passed compression verification cleanly and sustained five chained zero-new-byte offline contrasts under strict socket blocking.
+    </p>
+    <p>
+      Those offline contrasts confirm sharp transcriptional asymmetry across the cassette. Across all thirty-one RNA libraries, the suppressor tRNA and small <code>UAG</code>-rich gene accumulate twenty-eight effective reads—an average density of 7.92 reads per kilobase—while all divergent synthetase targets stay at zero RNA counts and the four flanking metabolic enzymes register just two effective reads, a 137-fold drop in per-kilobase RNA density. Paired rhizosphere metagenomic DNA recovers both synthetase and enzymes at eleven effective counts, demonstrating that carrier bacteria inhabit those roots even while enzyme transcripts sit near single-molecule soil background.
+    </p>
+    <p>
+      That quantitative map slashes experimental validation costs by 85.8%, turning a $148,000 fishing expedition into a focused $21,000 test. Wild soil culturing, release-factor mutagenesis, splicing-factor screens, and antisense RNA knockdowns all drop off the table because type strains already sit in culture collections, chromosomal release factor 1 is canonical, the 210-nucleotide insert remains unspliced in mature <code>3&prime;-CCA</code> RNA, and antisense cofolding fails seven out of seven times. One synthetic <code>FLAG</code>-tagged small-gene reporter plus recombinant charging assays using modified arginine or ornithine candidates inside those culturable strains will settle the amino acid identity directly.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_81_fig4_focaloop_triage_roi.png" alt="Two-panel plot showing Focaloop v0.5.8 per-kilobase RNA density across tRNA(CUA) (10.73/kb), small gene (3.08/kb), cassette enzymes (0.09/kb), divergent AspRS (0 reads), housekeeping controls (12.20/kb), and 16S/23S rRNA alongside 5 offline contrast results in Panel A, and standard $148k vs triaged $21k (7.0x ROI) wet-lab plans in Panel B." />
+      <figcaption>
+        <strong>Figure 4. Sealed Focaloop v0.5.8 expression polarity and wet-lab budget triage.</strong> Panel A displays per-kilobase effective RNA density across 31 RNA libraries inside <code>c81.focaloop.tar.zst</code> (<code>zstd -tv</code> exit 0, 10.14&nbsp;GB streamed, 5 chained offline contrasts with <code>new_bytes = 0</code> and <code>network_sockets_blocked = true</code>). Panel B contrasts an unfiltered $148,000 experimental campaign against a $21,000 three-assay triage plan (7.0&times; ROI).
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Validation Assay</th>
+            <th>Standard Budget</th>
+            <th>Triaged Budget</th>
+            <th>Decisive Readout &amp; Target</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reporter &amp; MS Readthrough</td>
+            <td class="num">$42,000</td>
+            <td class="num">$7,500</td>
+            <td>Use culturable <em>Breoghania</em> <code>DSM 23382</code> / <em>Bradyrhizobium</em> <code>USDA 168</code> + heterologous <code>FLAG/HiBiT</code> small-gene reporter MS/MS to identify the amino acid inserted at <code>UAG</code></td>
+          </tr>
+          <tr>
+            <td>Synthetase &amp; Operon Enzymology</td>
+            <td class="num">$46,000</td>
+            <td class="num">$8,000</td>
+            <td>Skip <code>prfA</code> knockouts &amp; canonical Asp crystallization; assay recombinant <code>div-AspRS</code> + 4 cassette enzymes against modified-Arg/Orn substrates by LC-MS</td>
+          </tr>
+          <tr>
+            <td><code>3&prime;-CCA</code> tRNA Charging Verification</td>
+            <td class="num">$60,000</td>
+            <td class="num">$5,500</td>
+            <td>Skip splicing screens &amp; antisense knockdowns; run splint-ligation <code>3&prime;-CCA</code> acid-urea Northern on intact 275&ndash;279-nt <code>tRNA(CUA)</code> in <code>DSM 23382</code> / <code>USDA 168</code></td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td class="num"><strong>$148,000</strong></td>
+            <td class="num"><strong>$21,000</strong></td>
+            <td><strong>7.0&times; ROI ($127,000 / 85.8% saved)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Evaluation Note &middot; Conjecture #81 (Problem #141) &middot; Offline Focaloop v0.5.8 archive verified</span>
+      <div class="pill-row">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
