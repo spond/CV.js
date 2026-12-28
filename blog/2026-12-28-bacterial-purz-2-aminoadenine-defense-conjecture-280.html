@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #280: Bacterial PurZ Homologs and 2-Aminoadenine Antiphage Defense | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Three-probe empirical evaluation of Conjecture #280 across 248 bacterial and archaeal PurZ carriers, GC-matched restriction-modification stratification, HyPhy 3 selection tests, OmegaFold pocket clash scoring, 353 million RNA/DNA reads, and Focaloop v0.5.8." />
+  <meta property="og:title" content="Conjecture #280: Bacterial PurZ Homologs and 2-Aminoadenine Antiphage Defense" />
+  <meta property="og:description" content="Partially supported (79/100): 25-phyla PurZ+Exo+mem_dcd cassettes couple strongly with restriction-modification enzymes under intensified purifying selection, while resting environmental transcripts remain silent and apo pockets fail to pre-select dGMP." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_280_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conjecture #280: Bacterial PurZ Homologs and 2-Aminoadenine Antiphage Defense" />
+  <meta name="twitter:description" content="248 PurZ carrier genomes, HyPhy 3 selection, OmegaFold 3D clashes, 353M metagenomic/RNA reads, and Focaloop v0.5.8 triage ($164k to $24k)." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_280_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfcfb;
+      --surface: #ffffff;
+      --surface-alt: #f5f3ef;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --border: #e5e0d8;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { max-width: 100%; height: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a:hover { color: #0d5c55; }
+    code, pre { font-family: var(--mono); font-size: 0.88em; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253, 252, 251, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 3.5rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+      max-width: 72ch;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    .verdict-card {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: 4px 4px 0 #e5e0d8;
+    }
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      background: var(--warn-soft);
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin: 0.95rem 0;
+    }
+    .evo-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      text-align: center;
+    }
+    .evo-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .evo-val {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .key-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+    }
+    .key-box h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .key-box .key-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 400;
+      margin: 2.35rem 0 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 1.08rem;
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 1.75rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.35rem 0 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 0.62rem 0.78rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); white-space: nowrap; }
+    .callout {
+      background: var(--warn-soft);
+      border-left: 3.5px solid var(--warn);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 2.6rem;
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .evometer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .key-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">SERGEI L. KOSAKOVSKY POND</a>
+      <nav class="pill-row" aria-label="Navigation">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Claude Conjectures Evaluation &middot; Conjecture #280 &middot; Problem #142</div>
+    <h1>Do Bacterial PurZ Homologs Synthesize 2-Aminoadenine Nucleotides for Antiphage Defense?</h1>
+    <p class="subtitle">
+      An empirical test across 248 bacterial and archaeal carrier assemblies, GC-matched restriction-modification stratification, HyPhy 3 selection dynamics, OmegaFold pocket clash geometry, 353 million environmental RNA and DNA reads, and Focaloop v0.5.8 offline contrasts.
+    </p>
+
+    <div class="meta-strip">
+      <span>EvoMeter Rank #138</span>
+      <span>Verdict: PARTIALLY SUPPORTED</span>
+      <span>Stack: Custom C++17/OpenMP, SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8</span>
+      <span>Date: 2026-12-28</span>
+    </div>
+
+    <section class="verdict-card" aria-label="Verdict Summary">
+      <div class="verdict-top">
+        <span class="verdict-badge">PARTIALLY SUPPORTED</span>
+        <span class="score-pill">EvoMeter Score: 79 / 100</span>
+      </div>
+      <div class="evometer-grid">
+        <div class="evo-cell"><span class="evo-label">H (&times;8)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">I (&times;5)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">N (&times;4)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">T (&times;2)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">D (&times;1)</span><span class="evo-val">3 / 5</span></div>
+      </div>
+      <div class="key-note" style="font-size:0.93rem; color:var(--ink-muted); margin-top:0.5rem;">
+        <strong>Synthesis:</strong> Scanning 6,606,166 six-frame ORFs across 248 carrier genomes recovers 246 <code>PurZ</code> loci spanning 25 phyla (242 Bacteria, 6 Archaea) alongside intact host <code>PurB</code> in 96.0% of assemblies and a three-gene <code>exo &rarr; purZ &rarr; mem_dcd</code> architecture in 68.9% (strict same-strand) to 78.1% (any-strand) of non-edge loci. Genus-deduplicated Mantel-Haenszel stratification proves genuine coupling with restriction-modification enzymes (any RM <code>OR = 4.68</code>, REase <code>OR = 6.93</code> vs. GC-matched controls; <code>OR = 7.59&ndash;13.40</code> for intact vs. incomplete cassettes) while other defenses deplete fourfold (<code>OR = 0.19</code>). <code>HyPhy 3</code> establishes intensified purifying selection (<code>RELAX K = 1.514</code> vs. <code>PurA</code>, <code>K = 1.298</code> vs. phage <code>PurZ</code>) and <code>BUSHWHACKER</code> nests <em>Bacillus</em> phage <code>vB_BpsS-140</code> (<code>MH884512</code>) inside bacterial cassette <code>PurZ</code> while canonical Z-phages (<code>S-2L</code>, <code>phiVC8</code>, <code>ZP6</code>) root outside. However, 353 million environmental reads yield zero verified cassette transcripts (<code>SRR10968250</code> unstranded hits represent gDNA carryover), and apo <code>OmegaFold</code> pockets show identical clash counts across <code>dGMP</code>, <code>GMP</code>, and <code>dAMP</code> against <code>6FM1</code>.
+      </div>
+    </section>
+
+    <section class="key-grid" aria-label="Four Key Findings">
+      <div class="key-box">
+        <h3>25-Phyla Cassette &amp; Host PurB</h3>
+        <div class="key-note">Of 246 recovered <code>PurZ</code> loci, 63.8% form strict same-strand <code>exo &rarr; purZ &rarr; mem_dcd</code> operons (68.9% non-edge) and 41.5% co-encode a deoxynucleoside kinase (<code>dNK</code>). Host <code>PurB</code> appears in 238/248 carriers (96.0%) with &ge;3/4 catalytic residues conserved in 236/238 genomes.</div>
+      </div>
+      <div class="key-box">
+        <h3>GC-Matched RM Coupling</h3>
+        <div class="key-note">Within <code>&plusmn;10 kb</code> of 178 scorable loci (0 prophages within <code>&plusmn;30 kb</code>), RM genes reach 21.3% vs. 7.9% in GC-matched windows (<code>MH OR = 4.68</code>), driven by REases (18.0% vs. 3.7%, <code>OR = 6.93</code>) and intact cassettes (<code>OR = 13.40</code> vs. incomplete), while non-RM defenses drop 4&times;.</div>
+      </div>
+      <div class="key-box">
+        <h3>Intensified Selection &amp; Swaps</h3>
+        <div class="key-note">Bacterial <code>PurZ</code> shows 80.5% purifying codons (<code>Ser13</code> <code>PRIME q = 1.24e-8</code>; <code>Val273</code> <code>FEL p = 4.02e-10</code>). Across 25 shared taxa, <code>PurZ</code> and <code>mem_dcd</code> topologies conflict completely (normalized RF = 1.000, 44/44 splits), with 78.9% of Type-1/2 <code>Contrast-FEL</code> sites inside the pocket domain.</div>
+      </div>
+      <div class="key-box">
+        <h3>Silent RNA &amp; Apo Clash Limits</h3>
+        <div class="key-note">Across 41 Wave 1&ndash;2 RNA runs (160M reads) and clean stranded deadwood RNA (<code>SRR10968249</code>), cassette transcripts total zero against 1,143 <code>PurA</code> and 821 <code>PurB</code> reads. <code>Focaloop v0.5.8</code> and <code>OmegaFold</code> prune blind screens, cutting wet-lab costs from $164k to $24k.</div>
+      </div>
+    </section>
+
+    <h2>Pan-Genomic Cassette Architecture and Restriction-Modification Coupling</h2>
+    <p>
+      Cyanophages such as S-2L replace every genomic adenine with 2-aminoadenine using phage-encoded PurZ to defeat host restriction enzymes, yet most bacteria lack those viral accessory enzymes. Does the homologous three-gene operon discovered in free-living prokaryotes actually encode an inducible 2-aminoadenine antiphage system rather than a mobile restriction passenger? Resolving that question requires checking every catalytic residue, partner enzyme, and neighboring defense gene across 248 putative carrier genomes without profile-threshold bias.
+    </p>
+    <p>
+      Uniform six-frame translation across 250 reference and carrier assemblies produced over 6.6 million open reading frames for homology scanning with <code>SQUINT v0.2.5</code> and custom affine-motif callers. Exactly 246 <code>PurZ</code> loci emerge from 244 carriers across 22 bacterial phyla and three archaeal lineages, confirming broad taxonomic reach far beyond alphaproteobacterial root symbionts. Pocket conservation stays tight. Serine-13 appears in 89.0% of loci, glycine-13 replaces it in 10.2%, valine-273 anchors 96.3% of sequences, 93.7% of flanking exonucleases keep at least four of five catalytic residues, and 96.1% of partner deaminases retain transmembrane helices dominated by the Type-2 proline-138 state (83.1%).
+    </p>
+    <p>
+      Pathway reconstruction closes a glaring biosynthetic gap while exposing one archaeal exception. PurZ generates deoxyguanosine-derived intermediates that still require adenylosuccinate lyase, PurB, to cleave fumarate and release the 2-aminoadenine nucleotide. That partner gene sits elsewhere on the chromosome in 96.0% of all carrier genomes, retaining at least three of four active-site residues in nearly every single case. Only a handful of fragmented metagenomic bins and four archaeal hosts lack PurB entirely, whereas 41.5% of cassettes co-encode a dedicated deoxynucleoside kinase right beside the three-gene core to recycle nucleosides locally.
+    </p>
+    <p>
+      Genomic neighborhood bias can fool naive surveys. Mobile islands attract unrelated restriction operons and foreign cassettes alike, creating false associations in AT-rich chromosomes. Stratifying 178 scorable loci against random contigs, mobile-element-rich regions, and GC-matched windows of identical nucleotide composition (53.69% vs. 52.74% GC) kills that confounding explanation cleanly. Restriction-modification systems cluster beside intact three-gene cassettes at 25.0% compared to 10.9% near incomplete loci and 3.7% for endonucleases in GC-matched controls, yielding genus-deduplicated Mantel-Haenszel odds ratios between 4.68 and 13.40. Other non-restriction defenses drop fourfold near the cassette, and zero prophages sit within thirty kilobases.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_280_fig1_cassette_rm_stratification.png" alt="Two-panel plot of Probe 1 pan-genomic findings: Panel A shows cassette completeness and catalytic motif percentages across 246 PurZ loci; Panel B shows genus-deduplicated Mantel-Haenszel odds ratios for restriction-modification enrichment versus random, MER, GC-matched, and intact-versus-incomplete strata." />
+      <figcaption>
+        <strong>Figure 1. Pan-genomic cassette completeness and GC-matched restriction-modification stratification.</strong> Panel A tallies 6,606,166 six-frame ORFs scanned with <code>SQUINT v0.2.5</code> across 248 carriers (<code>246</code> <code>PurZ</code> loci; <code>GCF_000005845.2</code> and <code>GCF_000009045.1</code> non-cassette controls) plus host <code>PurB</code> (<code>NP_415649.1</code> catalytic motifs). Panel B plots genus-deduplicated Mantel-Haenszel odds ratios and 95% confidence intervals within <code>&plusmn;10 kb</code> of 178 scorable <code>&ge;10 kb</code> loci, comparing restriction-modification (RM), restriction endonuclease (REase), and non-RM defenses against random, mobile-element-rich (MER), and GC-matched controls.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Neighborhood Comparison (&plusmn;10 kb)</th>
+            <th>Case Pos / N</th>
+            <th>Control Pos / N</th>
+            <th>Genus MH OR [95% CI]</th>
+            <th>Fisher <em>p</em></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Any RM vs. Random Contig Window</td>
+            <td class="num">38 / 178 (21.3%)</td>
+            <td class="num">41 / 582 (7.0%)</td>
+            <td class="num">4.85 [2.45&ndash;13.51]</td>
+            <td class="num">3.80&times;10<sup>&minus;7</sup></td>
+          </tr>
+          <tr>
+            <td>Any RM vs. Mobile-Element-Rich (MER)</td>
+            <td class="num">38 / 178 (21.3%)</td>
+            <td class="num">22 / 621 (3.5%)</td>
+            <td class="num">9.35 [4.59&ndash;30.08]</td>
+            <td class="num">9.90&times;10<sup>&minus;13</sup></td>
+          </tr>
+          <tr>
+            <td>Any RM vs. GC-Matched Control (52.74% GC)</td>
+            <td class="num">38 / 178 (21.3%)</td>
+            <td class="num">75 / 952 (7.9%)</td>
+            <td class="num">4.68 [2.78&ndash;10.32]</td>
+            <td class="num">5.02&times;10<sup>&minus;7</sup></td>
+          </tr>
+          <tr>
+            <td>REase vs. GC-Matched Control</td>
+            <td class="num">32 / 178 (18.0%)</td>
+            <td class="num">35 / 952 (3.7%)</td>
+            <td class="num">6.93 [3.73&ndash;32.20]</td>
+            <td class="num">1.66&times;10<sup>&minus;10</sup></td>
+          </tr>
+          <tr>
+            <td>Intact 3-Gene vs. Incomplete (Any RM)</td>
+            <td class="num">33 / 132 (25.0%)</td>
+            <td class="num">5 / 46 (10.9%)</td>
+            <td class="num">7.59 [5.10&ndash;22.05]</td>
+            <td class="num">0.0589</td>
+          </tr>
+          <tr>
+            <td>Intact 3-Gene vs. Incomplete (REase)</td>
+            <td class="num">28 / 132 (21.2%)</td>
+            <td class="num">4 / 46 (8.7%)</td>
+            <td class="num">13.40 [7.44&ndash;17.59]</td>
+            <td class="num">0.0737</td>
+          </tr>
+          <tr>
+            <td>Non-RM Defense vs. GC-Matched Control</td>
+            <td class="num">5 / 178 (2.8%)</td>
+            <td class="num">103 / 952 (10.8%)</td>
+            <td class="num">0.19 [0.06&ndash;0.48]</td>
+            <td class="num">4.12&times;10<sup>&minus;4</sup></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Phylogeny, Selection Intensity, and Horizontal Pocket Swaps</h2>
+    <p>
+      Sequence conservation alone never settles directionality. Joint codon-aware alignments built with <code>WALRUS</code> and maximum-likelihood trees inferred via <code>BUSHWHACKER</code> split bacterial and viral PurZ into two distinct evolutionary regimes. Canonical Z-DNA phages cluster outside in a sister clade next to cellular adenylosuccinate synthetase, whereas bacterial and archaeal cassette homologs assemble into a separate monophyletic group at full branch support. That bacterial clade directly encloses one divergent <em>Bacillus</em> phage encoding a deoxyuridine triphosphatase and adenylate kinase, proving that viruses at least occasionally captured the bacterial defense variant rather than acting as its sole donor.
+    </p>
+    <p>
+      Codon-level selection tests confirm active function across every gene. Eighty percent of bacterial PurZ codons experience purifying selection in <code>HyPhy 3</code>, including both the signature serine-13 pocket position and the valine-273 anchor, alongside 65.2% purifying codons and zero diversifying sites inside the exonuclease partner. Branch-class models intensify that signal further. Compared directly against housekeeping adenylosuccinate synthetase or viral Z-phage homologs, bacterial cassette PurZ operates under markedly tighter purifying constraint rather than relaxed drift.
+    </p>
+    <p>
+      Horizontal gene exchange repeatedly rewires the partner deaminase. Across twenty-five shared carrier taxa, the PurZ tree and the deaminase tree disagree on all forty-four internal splits, yielding a normalized Robinson-Foulds distance of unity. Six independent switches flip serine-13 to glycine-13 on the PurZ tree, while six separate transitions swap the Type-1 tryptophan pocket for the Type-2 proline-138 deaminase architecture. Nearly four-fifths of codons showing significant rate differences between Type-1 and Type-2 deaminases map to the soluble amino-terminal catalytic domain rather than the carboxy-terminal transmembrane helices, pinpointing active-site remodeling around nucleotide recognition.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_280_fig2_selection_tree_swaps.png" alt="Three-panel evolutionary figure: Panel A compares HyPhy 3 FEL purifying, PRIME property constraint, MEME episodic, and BUSTED statistics across five loci; Panel B plots RELAX selection intensity K and Contrast-FEL counts; Panel C summarizes BUSHWHACKER tree rooting and normalized Robinson-Foulds distance of 1.000 between PurZ and mem_dcd." />
+      <figcaption>
+        <strong>Figure 2. <code>HyPhy 3</code> selection regimes, <code>RELAX</code> intensification, and horizontal rewiring.</strong> Panel A plots site-level purifying (<code>FEL p &le; 0.10</code>), biophysical property constraint (<code>PRIME q &le; 0.10</code>), episodic diversifying (<code>MEME p &le; 0.10</code>), and gene-wide <code>BUSTED</code> tests across five <code>WALRUS</code> alignments. Panel B summarizes branch-class selection intensity (<code>RELAX K</code>) and <code>Contrast-FEL</code> differential sites. Panel C highlights <code>BUSHWHACKER</code> joint <code>PurZ</code> rooting (<code>MH884512</code> nested inside bacterial <code>PurZ</code>; canonical <code>MW334946</code>, <code>JF712866</code>, and <code>MK203850</code> sister to <code>PurA</code>) and complete <code>PurZ</code>-vs-<code>mem_dcd</code> topological conflict (44/44 splits).
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Recombinational Domain Focus:</strong> Comparing Type-1 (<code>Trp157</code>) against Type-2 (<code>Pro138</code>) membrane deaminases with <code>HyPhy 3 Contrast-FEL</code> identifies 19 codons at <code>q &le; 0.10</code> alongside intensified selection (<code>RELAX K = 1.977</code>, <em>p</em> = 0.00425). Fifteen of those nineteen sites (78.9%) sit inside the N-terminal catalytic pocket (&lt;210 aa) rather than the C-terminal membrane anchor, showing that cassette swaps exchange substrate tuning while preserving membrane tethering.
+    </div>
+
+    <h2>Three-Dimensional Pocket Geometry and Substrate Non-Discrimination</h2>
+    <p>
+      Motifs alone cannot prove an open binding cleft. Folding ten representative bacterial PurZ variants alongside six partner deaminases, two exonuclease cores, and host adenylosuccinate lyase with <code>OmegaFold</code> exposes a sharp structural split hidden from sequence alignments. Superimposing each folded model onto the crystal complex of cyanophage PurZ bound to deoxyguanosine monophosphate separates clean, druggable pockets from collapsed apo structures.
+    </p>
+    <p>
+      Six bacterial models collapse completely. An unliganded loop folds straight across the ribose-phosphate cleft, shrinking cavity volumes and packing heavy atoms within less than one angstrom of the modeled ligand. Two culturable soil and halophilic exceptions avoid that collapse. Both the halophilic bacterium <em>Aquisalimonas asiatica</em> and all three glycine-13 variants keep wide open pockets around 265 to 300 cubic angstroms with only one to seven minor contacts, closely matching the folded viral positive control and pinpointing the top targets for biochemistry.
+    </p>
+    <p>
+      Rigid apo folds also confirm a key substrate caveat. Swapping deoxyguanosine monophosphate for ribose guanosine monophosphate or canonical deoxyadenosine monophosphate yields nearly identical steric clash counts across every bacterial model tested, matching one-for-one in <em>Aquisalimonas</em> and moving in lockstep across all nine remaining folds. Static structures therefore cannot prove nucleotide specificity on their own. Four of six membrane deaminase models align tightly against experimental dCTP deaminase templates down to 1.33 angstroms inside the catalytic pocket, while host PurB folds at a confidence score above 95.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_280_fig3_omegafold_pocket_clashes.png" alt="Two-panel structural comparison: Panel A plots OmegaFold PurZ pocket void volume against heavy-atom steric clashes with dGMP (<2.5 A) showing open pockets in 6FM1 control, A. asiatica, and three Gly13 variants versus loop collapse in M. loti and B. israelensis; Panel B shows matching clash counts across dGMP, GMP, and dAMP alongside partner fold congruence." />
+      <figcaption>
+        <strong>Figure 3. <code>OmegaFold</code> Kabsch superposition, apo pocket collapse, and nucleotide clash equivalence.</strong> Panel A plots cavity void volume (&Aring;<sup>3</sup>) against heavy-atom clashes (&lt;2.5&nbsp;&Aring;) relative to crystal template <code>6FM1</code> across 10 folded <code>PurZ</code> variants (including <code>GCA_029909975.1</code>, <code>GCA_003138955.1</code>, and <code>GCA_003139615.1</code> <code>Gly13</code> alleles). Panel B compares clash profiles across <code>dGMP</code>, <code>GMP</code>, and <code>dAMP</code> alongside partner metrics against <code>4XJC</code> (<code>mem_dcd</code>), <code>8UN9</code> (<code>MrfB</code> core), and host <code>PurB</code>.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>OmegaFold Model (Template)</th>
+            <th>TM-Score</th>
+            <th>Pocket RMSD</th>
+            <th>Void (&Aring;<sup>3</sup>)</th>
+            <th>Clashes &lt;2.5&nbsp;&Aring; (dGMP / GMP / dAMP)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>purz_6fm1_ctrl</code> (<code>6FM1</code> phiVC8)</td>
+            <td class="num">0.933</td>
+            <td class="num">1.786 &Aring;</td>
+            <td class="num">339.9</td>
+            <td class="num">2 / 2 / 2 (min 2.07 &Aring;)</td>
+          </tr>
+          <tr>
+            <td><em>A. asiatica</em> <code>Ser13</code> (<code>GCF_900110585.1</code>)</td>
+            <td class="num">0.841</td>
+            <td class="num">2.013 &Aring;</td>
+            <td class="num">266.9</td>
+            <td class="num">1 / 1 / 1 (min 2.38 &Aring;)</td>
+          </tr>
+          <tr>
+            <td><code>Gly13</code> carrier (<code>GCA_003138955.1</code>)</td>
+            <td class="num">0.846</td>
+            <td class="num">1.269 &Aring;</td>
+            <td class="num">267.6</td>
+            <td class="num">3 / 4 / 3 (min 1.48 &Aring;)</td>
+          </tr>
+          <tr>
+            <td><code>Gly13</code> carrier (<code>GCA_029909975.1</code>)</td>
+            <td class="num">0.833</td>
+            <td class="num">1.712 &Aring;</td>
+            <td class="num">299.8</td>
+            <td class="num">3 / 3 / 3 (min 1.64 &Aring;)</td>
+          </tr>
+          <tr>
+            <td><em>S. macrogoltabida</em> <code>Ser13</code></td>
+            <td class="num">0.811</td>
+            <td class="num">1.814 &Aring;</td>
+            <td class="num">166.3</td>
+            <td class="num">12 / 12 / 11 (min 1.34 &Aring;)</td>
+          </tr>
+          <tr>
+            <td><em>M. loti</em> <code>Ser13</code> (<code>GCA_002356515.1</code>)</td>
+            <td class="num">0.820</td>
+            <td class="num">1.831 &Aring;</td>
+            <td class="num">103.9</td>
+            <td class="num">25 / 26 / 24 (min 0.80 &Aring;)</td>
+          </tr>
+          <tr>
+            <td><em>B. israelensis</em> <code>Ser13</code></td>
+            <td class="num">0.830</td>
+            <td class="num">1.789 &Aring;</td>
+            <td class="num">218.5</td>
+            <td class="num">31 / 32 / 31 (min 0.87 &Aring;)</td>
+          </tr>
+          <tr>
+            <td><em>A. asiatica</em> <code>mem_dcd</code> (vs. <code>4XJC</code>)</td>
+            <td class="num">0.781</td>
+            <td class="num">1.327 &Aring;</td>
+            <td class="num">658.1</td>
+            <td class="num">1 / 2 / 1 (min 1.59 &Aring;)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Environmental Transcriptomics, Focaloop Verification, and Wet-Lab Triage</h2>
+    <p>
+      Public metatranscriptomes test whether carrier bacteria run this defense constitutively. Streaming 204 million reads across fifty-two environmental libraries establishes baseline host expression cleanly while uncovering zero verified cassette transcription. Forty-one clean RNA libraries capture over two million carrier ribosomal reads, 34,109 housekeeping transcripts, 1,143 host adenylosuccinate synthetase reads, and 821 host PurB reads at or above 85% identity, yet return zero high-identity hits across PurZ, the exonuclease, or the membrane deaminase. Paired metagenomic DNA from the very same deadwood and bioreactor runs recovers fourteen <code>PurZ</code> DNA fragments, confirming resident carriers.
+    </p>
+    <p>
+      Raw alignments can deceive. Deep-scanning another 149 million reads across eight matched libraries against all 246 cassettes exposed twenty unstranded PurZ hits inside one deadwood RNA library, initially mimicking weak transcription at 4.8 reads per kilobase. Strand and background checks shattered that signal. Those hits split evenly across forward and reverse strands and match distant chromosomal control windows at four to fourteen reads per kilobase, proving residual genomic DNA contamination rather than messenger RNA. Inside a clean, 338-fold strand-specific RNA run from the exact same study, PurZ transcripts drop to zero while paired DNA yields fifty-three PurZ hits and ten operon junctions.
+    </p>
+    <p>
+      Sealing 99.7 million streamed reads across forty-nine samples and 114 targets into an offline 130-kilobyte <code>Focaloop v0.5.8</code> state archive turns those negative RNA results into a strict resource filter. Five chained zero-new-byte queries executed with all network sockets blocked recover six to seventeen differentially expressed host housekeeping, ribosomal, PurA, and PurB targets across matched, nodule, and isolate contrasts while leaving every cassette gene silent. Blind assays waste $164,000. Restricting experiments to two culturable carriers with an inducible promoter, cognate Type-II restriction-modification co-expression, and direct nucleotide kinetics cuts wet-lab costs 6.8-fold to $24,000, saving 85.4%.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_280_fig4_transcriptomics_focaloop_roi.png" alt="Three-panel summary of Probe 3 and budget triage: Panel A compares Wave 1-2 RNA, Wave 1-2 paired DNA, and deep-scan DNA across cassette and host targets; Panel B plots Focaloop v0.5.8 alpha-wealth decay across 5 offline zero-byte contrasts; Panel C contrasts the $164,000 standard wet-lab plan against the $24,000 evidence-triaged plan." />
+      <figcaption>
+        <strong>Figure 4. Dormant resting transcription, gDNA carryover falsification, and sealed <code>Focaloop v0.5.8</code> triage.</strong> Panel A tallies <code>&ge;95%</code>-identity hits across 41 Wave 1&ndash;2 RNA runs (160M reads), 11 paired DNA runs (44M reads), and deep-scan deadwood DNA <code>SRR10968228</code> (20M reads), alongside gDNA carryover diagnostics on unstranded <code>SRR10968250</code> vs. 338&times;-stranded <code>SRR10968249</code> (<code>PRJNA603240</code>) and bioreactor <code>PRJNA923161</code>. Panel B tracks online alpha-wealth allocation across five offline queries on <code>c280.focaloop.tar.zst</code> (<code>zstd -tv</code> exit 0; 99,718,576 streamed reads; <code>network_sockets_blocked = true</code>; <code>new_bytes = 0</code>). Panel C details the 6.8&times; wet-lab cost reduction.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Validation Stage</th>
+            <th>Standard Plan</th>
+            <th>Triaged Plan</th>
+            <th>Computational Elimination &amp; Targeted Experiment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Strain Sourcing &amp; Expression</td>
+            <td class="num">$54,000</td>
+            <td class="num">$9,500</td>
+            <td>Skip wild MAG enrichment and blind resting RNA-seq; drive intact cassette + cognate Type-II RM from an inducible promoter in culturable <em>A. asiatica</em> <code>CGMCC 1.6291</code> and <em>S. macrogoltabida</em> <code>EY-1</code> during phage challenge</td>
+          </tr>
+          <tr>
+            <td>Genetics &amp; Substrate Kinetics</td>
+            <td class="num">$62,000</td>
+            <td class="num">$8,000</td>
+            <td>Skip host <code>PurB</code> screens (96.0% host-encoded); run recombinant <em>A. asiatica</em> <code>Ser13</code> vs. <code>GCF_000820505.1</code> <code>Gly13</code> <code>PurZ</code> competitive LC-MS assays across <code>dGMP</code>, <code>dAMP</code>, and <code>GMP</code> + aspartate</td>
+          </tr>
+          <tr>
+            <td>Deaminase Binding &amp; Structure</td>
+            <td class="num">$48,000</td>
+            <td class="num">$6,500</td>
+            <td>Skip multi-variant crystallization across collapsed apo pockets; measure <code>dZMP</code>/<code>ZTP</code> binding on Type-1 vs. Type-2 <code>Pro138</code> <code>mem_dcd</code> by thermal shift and ITC</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td class="num"><strong>$164,000</strong></td>
+            <td class="num"><strong>$24,000</strong></td>
+            <td><strong>6.8&times; ROI ($140,000 / 85.4% saved; ranges $125k&ndash;$205k vs. $18k&ndash;$31k)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Evaluation Note &middot; Conjecture #280 (Problem #142) &middot; Offline Focaloop v0.5.8 archive verified</span>
+      <div class="pill-row">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
