@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Bacterial Mobile Elements With a Nearly Guanine-Free Strand Acquire Modified Guanine From Phages? Conjecture #221 | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do G-Poor Bacterial Mobile Rings Acquire Modified Guanine From Phages? Conjecture #221">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-28-g-poor-mobile-elements-phage-modified-guanine-conjecture-221.html">
+    <meta name="twitter:description" content="Across 108 mobile rings, raw Illumina and PacBio CCS reads, Hi-C links, 21 unamplified Nanopore runs, HyPhy 3 selection tests, 5 OmegaFold structures, and Focaloop v0.5.8 metatranscriptome contrasts, 15-AA TV-Pol conservation and Arctic brine G-miscalling hold, while estuary rings diverge and phage transfer remains unlinked.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_221_card.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="Do G-Poor Bacterial Mobile Rings Acquire Modified Guanine From Phages? Conjecture #221">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-28-g-poor-mobile-elements-phage-modified-guanine-conjecture-221.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_221_card.png">
+    <meta property="og:description" content="Independent evaluation of Claude Conjecture #221 (Problem #137) using custom C++17 scanners, SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, and Focaloop v0.5.8.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111827;
+            --muted: #4b5563;
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: #e2e8f0;
+            --blue: #0072b2;
+            --green: #009e73;
+            --orange: #d97706;
+            --verm: #c2410c;
+            --navy: #0f172a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--ink);
+            background: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            margin-bottom: 34px;
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .topbar a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+        }
+
+        .topbar a:hover { text-decoration: underline; }
+
+        .meta-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.80rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.72rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin: 0 0 14px 0;
+            color: var(--navy);
+        }
+
+        .subtitle {
+            font-size: 1.12rem;
+            color: var(--muted);
+            margin: 0 0 20px 0;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .link-pill {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .link-pill:hover {
+            background: #eef6fb;
+            border-color: var(--blue);
+        }
+
+        .evometer-strip {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 18px;
+            align-items: center;
+            background: var(--navy);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 26px;
+        }
+
+        .evometer-score {
+            text-align: center;
+            padding-right: 18px;
+            border-right: 1px solid #334155;
+        }
+
+        .evometer-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.15rem;
+            font-weight: 700;
+            color: #7ce8c8;
+            line-height: 1.05;
+        }
+
+        .evometer-lbl {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .evometer-verdict {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #7ce8c8;
+            margin-bottom: 4px;
+        }
+
+        .evometer-sub {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+
+        .takeaways-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .takeaway-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--blue);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .takeaway-card.green { border-top-color: var(--green); }
+        .takeaway-card.orange { border-top-color: var(--orange); }
+        .takeaway-card.verm { border-top-color: var(--verm); }
+
+        .takeaway-title {
+            font-weight: 700;
+            font-size: 0.94rem;
+            margin-bottom: 6px;
+            color: var(--navy);
+        }
+
+        .takeaway-body {
+            font-size: 0.90rem;
+            color: var(--muted);
+            line-height: 1.52;
+        }
+
+        .callout-amber {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-left: 5px solid var(--orange);
+            border-radius: 8px;
+            padding: 15px 18px;
+            margin: 22px 0;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.85rem;
+            font-weight: 400;
+            color: var(--navy);
+            margin: 34px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        p {
+            margin: 0 0 16px 0;
+            font-size: 1.02rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.87em;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+
+        figure.fig-card {
+            margin: 26px 0;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+
+        figure.fig-card img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+        }
+
+        figure.fig-card figcaption {
+            margin-top: 10px;
+            font-size: 0.89rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0 26px 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.89rem;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--surface);
+            font-weight: 700;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 20px 0 26px 0;
+        }
+
+        .roi-box {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            background: var(--surface);
+        }
+
+        .roi-box.triaged {
+            background: #f0fdfa;
+            border-color: #99f6e4;
+        }
+
+        .roi-cost {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .roi-box.triaged .roi-cost { color: #0f766e; }
+
+        footer {
+            margin-top: 46px;
+            padding: 24px 0 42px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.90rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 720px) {
+            h1.post-title { font-size: 2.1rem; }
+            .evometer-strip { grid-template-columns: 1fr; }
+            .evometer-score {
+                border-right: none;
+                border-bottom: 1px solid #334155;
+                padding-right: 0;
+                padding-bottom: 12px;
+            }
+            .takeaways-grid, .roi-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container-narrow topbar-inner">
+            <a href="../index.html">&larr; Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard &rarr;</a>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="meta-kicker">December 28, 2026 &middot; Claude Conjecture #221 &middot; Problem #137 &middot; Rank #133</div>
+        <h1 class="post-title">Do G-Poor Bacterial Mobile Rings Acquire Modified Guanine From Phages?</h1>
+        <p class="subtitle">
+            An independent three-probe computational check across 108 mobile rings, 120 <em>Flavobacteriales</em> references, 155 7-deazaguanine phages, raw Illumina and PacBio CCS reads, marine Hi-C contacts, 21 unamplified Nanopore datasets, <code>HyPhy 3</code> selection panels, five <code>OmegaFold</code> structures, and <code>Focaloop v0.5.8</code> metatranscriptome contrasts.
+        </p>
+
+        <div class="pill-row">
+            <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/221" target="_blank" rel="noopener">Original Conjecture #221 &nearr;</a>
+            <a class="link-pill" href="../index.html">All Blog Posts</a>
+        </div>
+
+        <section class="evometer-strip" aria-label="EvoMeter Verification Summary">
+            <div class="evometer-score">
+                <div class="evometer-num">71 / 100</div>
+                <div class="evometer-lbl">H3 &middot; I4 &middot; N4 &middot; T3 &middot; D5</div>
+            </div>
+            <div>
+                <div class="evometer-verdict">PARTIAL CORROBORATION: 15-AA TV-POL CONSERVATION &amp; BRINE ONT G-ERRORS HOLD; PHAGE LINK DIVERGES</div>
+                <div class="evometer-sub">
+                    Raw unassembled Illumina reads confirm genuine cytosine-free three-base coding in 15-amino-acid <code>TV-Pol</code> replicases, while <code>HyPhy 3</code> and <code>OmegaFold</code> establish purifying constraint around a buried catalytic carboxylate pocket at 6.16 &Aring;. Unamplified Arctic brine Nanopore circular reads misread 59.6% of guanines (peak 69.1% at <code>CGG</code>), yet San Francisco Estuary free rings show 0/32 G-misreading reads, marine Hi-C detects zero ring&ndash;phage contacts, and directional ssDNA ligation remains an open caveat in North Sea metatranscriptomes.
+                </div>
+            </div>
+        </section>
+
+        <div class="takeaways-grid">
+            <div class="takeaway-card">
+                <div class="takeaway-title">1. Extreme Strand Bias &amp; Raw-Read Verification</div>
+                <div class="takeaway-body">
+                    Fifty-nine G-poor mobile rings (22 extreme cytosine-free) maintain 6.59% median template-strand guanine versus 18.50% on the coding strand, while 17 opposite-strand ORFs retain 12.75% cytosine. Raw unassembled Illumina reads map at 0.00&ndash;0.10% cytosine across balanced strands, and Hi-C links rings directly to <em>Formosa</em> and <em>Polaribacter</em> hosts.
+                </div>
+            </div>
+            <div class="takeaway-card verm">
+                <div class="takeaway-title">2. Brine vs. Estuary Nanopore G-Error Split</div>
+                <div class="takeaway-body">
+                    Arctic brine unamplified Nanopore reads spanning circular ring end-joins misread 59.65% of guanines (4/4 reads; 59.6% <code>G&rarr;A</code>, 69.1% in <code>CGG</code>), versus 9.22% in integrated flanks and 8.85% in co-occurring 7-deazaguanine phages. Yet San Francisco Estuary circular end-join reads show 0/32 G-misreading molecules (7.9&ndash;10.9% error at 94.8&ndash;96.3% <code>ACT</code> accuracy).
+                </div>
+            </div>
+            <div class="takeaway-card orange">
+                <div class="takeaway-title">3. <code>HyPhy 3</code> &amp; <code>OmegaFold</code> Under 15-AA Compression</div>
+                <div class="takeaway-body">
+                    Fifteen-amino-acid <code>TV-Pol</code> sequences retain purifying selection in <code>HyPhy 3</code> (144 <code>FEL</code> purifying sites vs. 0 diversifying; <code>RELAX</code> <em>K</em> = 1.074, <em>p</em> = 0.582) and in-frame <code>{A,G,T}</code> <code>pN/pS</code> = 0.290 versus 1.21&ndash;1.35 out-of-frame. <code>OmegaFold</code> scores 2.6-fold above a shuffled 15-AA control (63.66 vs. 24.30 pLDDT) and buries invariant <code>D296</code>/<code>D495</code> at 6.16 &Aring;.
+                </div>
+            </div>
+            <div class="takeaway-card green">
+                <div class="takeaway-title">4. Sense-Biased RNA &amp; Sealed <code>Focaloop</code> Lineage</div>
+                <div class="takeaway-body">
+                    North Sea metatranscriptome reads on cytosine-free <code>TV-Pol</code> show 94.9% sense-strand polarity (56/59 reads at 0.48% cytosine), reversing the 1:1 split in paired metagenomic DNA (46.7%/53.3%). Four offline <code>Focaloop v0.5.8</code> contrasts on a 45.4-KB archive spend alpha-wealth cleanly (0.045 &rarr; 0.033) with zero new bytes, though unidirectional ssDNA mimicry stays unresolved.
+                </div>
+            </div>
+        </div>
+
+        <div class="callout-amber">
+            <strong>Core Mechanistic Gap:</strong> Three-base replicase coding, purifying protein evolution, and Arctic brine Nanopore guanine-miscalling on free circular molecules are authentic biological signals rather than assembly artifacts. What remains unproved is the conjectured phage supply line: co-occurring 7-deazaguanine phages in brine show baseline guanine accuracy (8.85%), marine Hi-C yields zero ring&ndash;phage cross-links, and estuarine free rings lack the Nanopore error burst altogether.
+        </div>
+
+        <h2>Mobile Ring Strand Bias, Raw-Read Cytosine Absence, &amp; Hi-C Host Linkage</h2>
+        <p>
+            Custom C++17 ring scanning across marine metagenomic assemblies, marine single-cell catalogs, and 120 <em>Flavobacteriales</em> reference genomes recovers 108 unique mobile ring contigs, of which 59 drop below 8.5% template-strand guanine and 22 represent extreme cytosine-free elements. Median template-strand guanine falls to 6.59% (range 0.27&ndash;8.46%) against 18.50% on the primary coding strand. Rather than collapsing into uniform AT composition, 169 forward-strand ORFs maintain 5.56% median coding cytosine and 19.72% guanine, whereas 17 opposite-strand ORFs retain host-like nucleotide balance at 12.75% coding cytosine and 8.15% guanine.
+        </p>
+        <p>
+            Polarized three-taxon alignments inside cytosine-free <code>TV-Pol</code> and flanking serine recombinase groups rule out simple cytosine-to-thymine deamination. At third codon positions, the focal G-poor clade exhibits a cytosine-to-guanine gain ratio of 0.137 (13 cytosine gains vs. 95 guanine gains across five trios, paired with 56 guanine losses), fourfold below background controls at 0.564. Intergenic spacers on extreme rings average 18.13% guanine instead of the 34.54% expected if ancestral cytosines had converted directly into guanines in <em>Polaribacter</em> donors. Cross-referencing 15 canonical 20-amino-acid homologs shows why the five excluded residues (alanine, proline, threonine, histidine, and glutamine) cannot tolerate cytosine-free coding without massive recoding: continuous <code>GCN/CCN/ACN/CAY/CAR</code>-free runs top out at a median of 111 codons and never exceed 183 codons.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_221_fig1_ring_asymmetry_hic_rawc.png" alt="Mobile ring strand asymmetry, polarized substitution ratios, raw Illumina and PacBio CCS cytosine percentages, and marine Hi-C 27-mer linkage counts">
+            <figcaption><strong>Figure 1.</strong> Mobile ring composition, raw-read verification, and Hi-C linkage. <strong>A.</strong> Template versus coding strand guanine (6.59% vs. 18.50%), opposite-strand ORF cytosine retention (12.75% vs. 5.56%), polarized third-position substitution bias (0.137 vs. 0.564), and raw unassembled Illumina/PacBio read cytosine composition (0.00&ndash;0.10% at cytosine-free <code>TV-Pol</code> loci vs. 19.2&ndash;19.6% host controls). <strong>B.</strong> Paired 27-mer Hi-C contacts across six million read pairs link rings internally (225 pairs) and to <em>Formosa</em> (6 pairs) and <em>Polaribacter</em> (3 pairs), with zero contacts to 155 7-deazaguanine phages.</figcaption>
+        </figure>
+
+        <p>
+            Streaming raw unassembled reads directly against target loci removes all assembler polishing artifacts. Across 14.6 million Baltic metagenomic reads, 57 forward and reverse Illumina fragments (28 forward, 29 reverse; 8,604 aligned bases) map at 0.60% total mismatch rate to a 528-amino-acid cytosine-free <code>TV-Pol</code> locus with just 0.10% cytosine (9 bases out of 8,604), while three sister ocean metagenomes yield 0.00% cytosine across 1,054, 904, and 404 mapped bases respectively. Flanking host DNA in the same libraries averages 19.20% cytosine, and single-molecule PacBio HiFi reads span a complete cytosine-poor <code>TV-Pol</code> locus at 2.40% cytosine and 0.76% mismatch rate. Scanning six million marine Hi-C read pairs via exact 27-mer matching records 225 intra-ring cross-links, six links to <em>Formosa</em>, three links to <em>Polaribacter</em>, and zero links between rings and any of 155 7-deazaguanine phages identified with <code>SQUINT v0.2.5</code>.
+        </p>
+
+        <h2>Arctic Brine vs. Estuary Nanopore G-Miscalling Divergence</h2>
+        <p>
+            Unamplified Nanopore profiling across 21 runs reveals a stark geographic split masked by eukaryotic viral repeat artifacts. Naive alignment against RefSeq viral controls initially flags spurious guanine errors on GC-rich repeats from eukaryotic herpesviruses and baculoviruses. Excluding non-prokaryotic viruses and enforcing at least 88% accuracy across adenine, cytosine, and thymine positions isolates clean phage and ring baselines across every cohort.
+        </p>
+        <p>
+            Within Arctic sea-ice brine unamplified Nanopore libraries, circular ring reads spanning physical end-joins show severe, selective guanine basecalling breakdown: four of four end-joining reads exceed 35% per-read guanine error, averaging 59.65% guanine error across 1,638 reference guanines while preserving 90.98% <code>ACT</code> accuracy. Internal circular ring segments drop to 22.11% guanine error (10 of 94 reads above 35%), integrated host-flanked ring reads fall to 9.22% (0 of 1), and host-only reads average 14.48% (4 of 1,098). Brine ring guanine errors peak sharply at <code>CGN</code> trinucleotides&mdash;reaching 69.1% at <code>CGG</code> and 53.4% at <code>CGT</code>&mdash;and manifest predominantly as <code>G&rarr;A</code> transitions (59.6% of all guanine errors).
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_221_fig2_ont_g_error_paradox.png" alt="Nanopore reference-guanine error rates across Arctic brine, San Francisco Estuary, Station ALOHA, and external phage cohorts alongside brine trinucleotide error context and substitution spectrum">
+            <figcaption><strong>Figure 2.</strong> Nanopore guanine-miscalling divergence and context bias. <strong>A.</strong> At <code>ACT</code> accuracy &ge;88%, Arctic brine circular end-joining reads average 59.65% guanine error (4/4 &ge;35%), whereas integrated flanks (9.22%), co-occurring 7-deazaguanine phages (8.85%), San Francisco Estuary circular end-joins (0/32 &ge;35%; 7.92&ndash;10.87%), and external control phages (0/99; 10.13%) remain near baseline. <strong>B.</strong> Guanine errors on brine circular rings concentrate at <code>CGN</code> trimers (43.7&ndash;69.1%) with a 59.6% <code>G&rarr;A</code> substitution spectrum.</figcaption>
+        </figure>
+
+        <p>
+            External Nanopore cohorts break the universal phage-modification prediction. Co-occurring 7-deazaguanine phages inside the same Arctic brine libraries average just 8.85% guanine error (0 of 5 reads above 35%), while external phage controls stay at 10.13% (0 of 99). San Francisco Estuary libraries completely diverge from Arctic brine. Thirty-two circular ring end-joining reads pass strict length and <code>ACT</code> accuracy filters (94.8&ndash;96.3% accuracy), yet zero of 32 exceed 35% guanine error. They average 7.92% error in the newer run and 10.87% in the earlier cohort. Station ALOHA adds one circular end-join read at 12.64% error plus 124 ring-or-phage concatemers containing seven guanine-dominant strand disagreements.
+        </p>
+
+        <h2>Fifteen-Amino-Acid <code>TV-Pol</code> Selection &amp; 3D Folding Under <code>HyPhy 3</code> and <code>OmegaFold</code></h2>
+        <p>
+            Extreme amino-acid depletion does not reduce <code>TV-Pol</code> to neutral pseudogene drift. Joint <code>WALRUS</code> divergent codon alignments and <code>BUSHWHACKER</code> trees across 14 cytosine-free <code>TV-Pol</code> loci (560 codons) establish intense purifying selection in <code>HyPhy 3</code>: <code>FEL</code> identifies 144 purifying sites at <em>p</em> &le; 0.10 (37 at <em>q</em> &le; 0.10) against zero diversifying sites, with median synonymous rate 0.705 versus nonsynonymous rate 0.116. Adding a canonical 20-amino-acid outgroup (13 taxa, 565 codons) yields 158 purifying sites (41 at <em>q</em> &le; 0.10), zero <code>Contrast-FEL</code> differences, and no selection shift in <code>RELAX</code> (<em>K</em> = 1.074, <em>p</em> = 0.582). Out-of-frame triplet controls restricted strictly to <code>{A,G,T}</code> codons confirm open-reading-frame integrity, jumping from a median in-frame <code>pN/pS</code> of 0.290 (pooled 0.374 across 23 pairs) to 1.214 in frame +1 and 1.354 in frame +2.
+        </p>
+        <p>
+            Single-sequence <code>OmegaFold</code> predictions paired with 92-point Shrake-Rupley solvent accessibility quantify both the structural feasibility and the biophysical penalty of a 15-amino-acid alphabet. Canonical 20-amino-acid <code>TV-Pol</code> (519 aa) and phage <code>immuto_2-6A</code> <code>DpdA</code> (264 aa) fold cleanly at 80.95 and 81.20 mean pLDDT with 53.2% and 47.3% buried core residues. Native 15-amino-acid <code>TV-Pol</code> loses confidence globally&mdash;scoring 46.43 pLDDT (25.0% buried) on the integrated <em>Flavobacteriales</em> ring and 63.66 pLDDT (44.8% &ge;70, 35.9% buried) on an ocean metagenomic variant&mdash;yet still reaches 2.6-fold higher foldability than a sequence-shuffled 15-amino-acid control (24.30 pLDDT, 0.0% &ge;70, 2.1% buried).
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_221_fig3_hyphy3_omegafold.png" alt="HyPhy 3 FEL purifying site fractions, out-of-frame pN/pS controls, OmegaFold mean pLDDT, and 92-point Shrake-Rupley buried residue percentages across five constructs">
+            <figcaption><strong>Figure 3.</strong> Evolutionary constraint and 3D structural folding under 15-amino-acid depletion. <strong>A.</strong> Across <code>HyPhy 3</code> alignments, <code>FEL</code> purifying constraint spans <code>TV-Pol</code> and flanking serine recombinases (6.6&ndash;47.1% at <em>q</em> &le; 0.10) with unchanged selection intensity (<code>RELAX</code> <em>K</em> = 1.074, <em>p</em> = 0.582), while <code>{A,G,T}</code>-only <code>pN/pS</code> rises from 0.290 in-frame to 1.214&ndash;1.354 out-of-frame. <strong>B.</strong> <code>OmegaFold</code> separates real 15-AA <code>TV-Pol</code> variants (46.4&ndash;63.7 pLDDT) from a shuffled 15-AA control (24.3 pLDDT) and places 100%-invariant catalytic aspartates <code>D296</code> and <code>D495</code> 6.16 &Aring; apart inside the buried core.</figcaption>
+        </figure>
+
+        <p>
+            Projecting <code>HyPhy 3</code> site-level rates onto the 527-amino-acid <code>OmegaFold</code> polymerase structure shows biological coherence inside the active core. Purifying residues (142 mapped <code>FEL</code> sites) bury more frequently than non-purifying residues (39.4% vs. 34.5%; mean relative SASA 0.287 vs. 0.328; mean pLDDT 67.52 vs. 62.23). Most strikingly, only three aspartate positions remain 100% invariant across aligned cytosine-free orthologs, and the two C-terminal polymerase-domain aspartates (<code>D296</code> at pLDDT 91.47, relative SASA 0.085; and <code>D495</code> at pLDDT 88.02, relative SASA 0.175) sit buried inside the hydrophobic core separated by just 6.16 &Aring; between C-alpha atoms, matching canonical two-metal carboxylate geometry.
+        </p>
+
+        <h2>Metatranscriptome Sense Polarity, Sealed <code>Focaloop</code> Contrasts, &amp; the ssDNA Caveat</h2>
+        <p>
+            Custom C++17 streaming strand-polarity calls across 2.5 million reads per library in paired North Sea metagenomes and metatranscriptomes resolve sequencing noise while sharpening one residual molecular caveat. Metagenomic DNA from the North Sea maps evenly across both strands for cytosine-poor <code>TV-Pol</code> (46.7% forward, 53.3% reverse; 88 reads at 2.06% cytosine) and host housekeeping markers (51.5% vs. 48.5%), confirming double-stranded DNA templates.
+        </p>
+        <p>
+            In matched North Sea metatranscriptome libraries, however, strand polarity shifts sharply to 94.9% sense orientation on cytosine-free <code>TV-Pol</code> (56 of 59 reads matching coding sense; 0.48% cytosine) and 87.0% sense orientation on cytosine-poor <code>TV-Pol</code> (180 of 207 reads; 1.40% cytosine), tracking the 66.7% forward polarity of host housekeeping mRNAs in the same libraries. Meanwhile, Pacific Ocean dUTP reverse-stranded metatranscriptomes capture host housekeeping genes at 99.0% reverse orientation (97 of 98 reads) alongside two matching reverse-strand cytosine-poor <code>TV-Pol</code> reads.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_221_fig4_rna_polarity_focaloop.png" alt="Metatranscriptome versus metagenomic DNA read orientation polarity and Focaloop v0.5.8 offline chained query alpha-wealth trajectory">
+            <figcaption><strong>Figure 4.</strong> Strand-polarized metatranscriptome recovery and offline differential analysis. <strong>A.</strong> North Sea metatranscriptome reads align 94.9% (cytosine-free) and 87.0% (cytosine-poor) on the coding sense strand versus a 46.7%/53.3% duplex DNA baseline, while Pacific Ocean dUTP RNA runs align 99.0% reverse-stranded. <strong>B.</strong> Four chained offline <code>Focaloop v0.5.8</code> contrasts against a sealed 45.4-KB archive spend alpha-wealth sequentially (0.0500 &rarr; 0.0328) with zero new bytes and blocked network sockets, recovering two North Sea phage DEGs.</figcaption>
+        </figure>
+
+        <p>
+            Sealing 12 deep RNA and DNA profiles into a 45,397-byte <code>Focaloop v0.5.8</code> state archive allows four chained offline contrasts with blocked sockets and zero new bytes downloaded, maintaining strict online alpha-wealth control (0.0500 &rarr; 0.0450 &rarr; 0.0405 &rarr; 0.0365 &rarr; 0.0328). North Sea RNA versus DNA yields two significant differentially expressed phage targets led by a 7-deazaguanine phage locus (log<sub>2</sub>FC = +5.34, adjusted <em>p</em> = 0.042), whereas <code>TV-Pol</code> remains below genome-wide differential power. Even with 94.9% sense polarity matching cellular mRNAs, strand-specific RNA-library ligation onto abundant single-stranded plus-strand rolling-circle DNA intermediates cannot be discounted by sequence alignment alone without nuclease treatment.
+        </p>
+
+        <h2>Provenance &amp; Quantitative Summary</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Evidence Stream</th>
+                        <th>Sample / Reference Scope</th>
+                        <th>Primary Quantitative Result</th>
+                        <th>Key Caveat / Control Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1a. Ring Bias &amp; Deaza Phages</strong></td>
+                        <td>108 unique rings (Logan, ENA <code>ERZ10646134..634</code>, ALOHA <code>PRJNA855972</code>/<code>PRJNA529454</code>); hosts <code>GCA_963925945.1</code>, <code>GCA_022239325.1</code>, <code>GCA_943846595.1</code>, <code>GCF_001735715.1</code>; 120 <em>Flavobacteriales</em>; 155 phages &ge;25 kb (<code>NC_055915</code>)</td>
+                        <td>59 rings &le;8.5% G (median templ. 6.59% vs. cod. 18.50%), 22 &le;5% C; 169 fwd ORFs (5.56% C) vs. 17 opp. ORFs (12.75% C); 3rd-pos <code>C_gain/G_gain</code> 0.137 vs. 0.564 ctrl; <code>NC_055915</code> encodes full <code>QueC/D/E/FolE/DpdA</code></td>
+                        <td>Extreme ring intergenic %G averages 18.13% vs. 34.54% predicted under simple C&rarr;G replacement from <em>Polaribacter</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>1b. Raw-Read %C &amp; Hi-C</strong></td>
+                        <td>7 Illumina runs (<code>SRR27602035</code> 14.6M; <code>ERR11733768</code>, <code>ERR4674071</code>, <code>ERR3589588</code>, <code>ERR13319378</code>, <code>SRR32407451</code> 8M each), 5 PacBio runs (<code>ERR14749951</code>, <code>ERR9769285</code>, <code>ERR9769277</code>, <code>SRR32280801/04</code>), Hi-C <code>SRR13002036</code> (6M pairs)</td>
+                        <td><code>ERR13319378_274307</code> (528aa): 57 Illumina reads (28+/29&minus;, 8,604 bp) at 0.10% C; 0.00% C in <code>ERR11733768</code>/<code>ERR4674071</code>/<code>ERR3589588</code>; 8 CCS reads on <code>NODE_595</code> at 2.40% C; Hi-C 225 intra-ring, 6 <em>Formosa</em>, 3 <em>Polaribacter</em> links</td>
+                        <td>Hi-C detects 128 singleton 7-deazaguanine phage hits in <code>SRR13002036</code> with 0 cross-links to mobile rings</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1c. Nanopore G-Error</strong></td>
+                        <td>21 unamplified ONT runs: Arctic brine <code>PRJNA1227241</code> (<code>ERR2762146</code>, <code>SRR32460390..95</code>), SF Estuary <code>PRJNA998863</code>/<code>PRJNA1435553</code>, ALOHA <code>PRJNA855972</code>/<code>PRJNA529454</code> (<code>SRR20299301/03/05</code>, <code>SRR8811960</code>, <code>SRR10881655</code>), ext. <code>PRJEB96019</code>, <code>PRJNA751542</code>, <code>PRJNA1347440</code>, <code>PRJNA1256200</code></td>
+                        <td>Brine <code>END_JOIN</code>: 4/4 &ge;35% G-err (59.65% G-err at 90.98% <code>ACT</code>; 59.6% <code>G&rarr;A</code>; <code>CGG</code> 69.1%) vs. 10/94 internal (22.11%), 0/1 flank (9.22%), 0/5 deaza phages (8.85%); ext. phage ctrl 0/99 (10.13%)</td>
+                        <td>SF Estuary circular <code>END_JOIN</code> shows 0/32 reads &ge;35% G-err (7.92&ndash;10.87% G-err at 94.8&ndash;96.3% <code>ACT</code>); ALOHA 0/1 (12.64%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. <code>HyPhy 3</code> &amp; <code>OmegaFold</code></strong></td>
+                        <td><code>WALRUS</code> + <code>BUSHWHACKER</code> + <code>HyPhy 3</code>: <code>tvpol_cfree</code> (14 taxa, 560 cod), <code>tvpol_joint</code> (13 taxa, 565 cod), <code>recomb_223</code> (16 taxa, 240 cod); 5 <code>OmegaFold</code> PDBs + 92-pt Shrake-Rupley SASA</td>
+                        <td><code>FEL</code> purif <em>p</em> &le; 0.10: 144 (<code>tvpol_cfree</code>, 0 div), 158 (<code>joint</code>), 135 (<code>recomb_223</code>); <code>RELAX</code> <em>K</em> = 1.074 (<em>p</em> = 0.582); <code>{A,G,T}</code> <code>pN/pS</code> = 0.290 vs. 1.214/1.354 out-of-frame; <code>OmegaFold</code> 63.66 vs. 24.30 shuffled; buried <code>D296</code>/<code>D495</code> at 6.16 &Aring;</td>
+                        <td>Global 15-AA <code>OmegaFold</code> pLDDT drops (46.43&ndash;63.66) relative to canonical 20-AA homolog (80.95) and <code>DpdA</code> (81.20)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Metatranscriptome &amp; <code>Focaloop</code></strong></td>
+                        <td>18 deep runs (2.5M spots each): <code>PRJEB52999</code> RNA (<code>ERR9769234..62</code>) &amp; DNA (<code>ERR9769277/79</code>), <code>PRJNA816919</code> RNA (<code>ERR9769375..78</code>), <code>PRJNA1198199</code> RNA (<code>SRR18394724..43</code>); 45.4-KB <code>c221.focaloop.tar.zst</code></td>
+                        <td>North Sea RNA: <code>RING_TVPOL_CFREE</code> 94.9% sense (56/59, 0.48% C) &amp; <code>CPOOR</code> 87.0% (180/207) vs. paired DNA 46.7%/53.3%; <code>PRJNA816919</code> <code>FLAVO_HK</code> 99.0% rev; 4 offline <code>Focaloop</code> queries (0 B new, sockets blocked; top <code>YP_010114440.1</code> log<sub>2</sub>FC = +5.34, adj <em>p</em> = 0.042)</td>
+                        <td>Directional RNA-adapter ligation onto abundant <code>+</code>-strand rolling-circle ssDNA intermediates cannot be ruled out in silico</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Wet-Lab Triage ROI: Testing Biochemical Polymerase Activity Before Phage Co-Culture</h2>
+        <p>
+            Further comparative metagenomics will not demonstrate whether phage-supplied 7-deazaguanine enters mobile ring DNA or whether a 15-amino-acid primase-polymerase functions without canonical side chains. Replacing blind culturing of uncultivated marine hosts with direct enzyme biochemistry and brine nucleoside mass spectrometry trims estimated experimental spending nearly ninefold.
+        </p>
+
+        <div class="roi-grid">
+            <div class="roi-box">
+                <div class="roi-cost">$142,000 Standard Plan</div>
+                <p style="font-size:0.90rem; color:var(--muted); margin:0;">
+                    <strong>Illustrative Range $110k&ndash;$175k:</strong> Anaerobic co-isolation and phage cross-infection screens across uncultivated marine <em>Flavobacteriales</em> ($42k), multi-estuary long-read Nanopore re-sequencing and basecaller benchmarking ($36k), nuclease-split strand-resolved metatranscriptomics ($34k), and combinatorial 20-amino-acid reversion mutagenesis libraries ($30k).
+                </p>
+            </div>
+            <div class="roi-box triaged">
+                <div class="roi-cost">$16,500 Triaged Plan (8.6&times; Lower)</div>
+                <p style="font-size:0.90rem; color:#134e4a; margin:0;">
+                    <strong>Illustrative Savings $125,500 (88.4%):</strong> Skip estuary long-read re-sequencing (0/32 signal verified) and host-phage culturing. Express the cloned 527-amino-acid 15-AA <code>TV-Pol</code> construct (with <code>D296A/D495A</code> catalytic double-mutant control) for in-vitro primase-polymerase elongation using canonical dGTP versus 7-deaza-dGTP ($8.5k), paired with direct LC-MS/MS nucleoside digestion of size-selected Arctic brine circular DNA ($8.0k).
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container-narrow">
+        <div><a href="../index.html">&larr; Back to Blog Home</a> &middot; <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard</a></div>
+        <div>Conjecture #221 Evaluation &middot; Pure In-House Stack (SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8)</div>
+    </footer>
+</body>
+
+</html>
