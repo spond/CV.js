@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #56: Bacterial Tandem Repeats &amp; Three-Codon Phage Matching</title>
+  <meta name="description" content="Independent three-probe computational evaluation of Claude Conjecture #56 (Problem #132): 9-nt frame-0 periodicity and DUF17194 solenoid evolution hold, while synonymous recoding and 4-fold wobble controls refute silent-base DNA code specificity." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Conjecture #56: Bacterial Tandem Repeats &amp; Three-Codon Phage Matching" />
+  <meta property="og:description" content="EvoMeter 55/100 (Partial / Mixed): 9-nt periodicity &amp; DUF17194 30 Å slot divergence hold, while 4-fold wobble prediction (21.6–25.9%) sits at chance." />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_56_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_56_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #cbd5e1;
+      --blue: #0072B2;
+      --green: #009E73;
+      --orange: #E69F00;
+      --vermilion: #D55E00;
+      --purple: #CC79A7;
+      --amber-bg: #fffbeb;
+      --amber-border: #d97706;
+      --green-bg: #ecfdf5;
+      --green-border: #059669;
+      --radius: 10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    img, svg { max-width: 100%; height: auto; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; }
+    .topbar {
+      border-bottom: 2px solid var(--ink);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .topbar-inner a { color: #38bdf8; }
+    .topbar-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 34px 20px 64px;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.14;
+      margin: 0 0 14px;
+      letter-spacing: -0.015em;
+    }
+    .claim-quote {
+      border-left: 4px solid var(--ink);
+      background: var(--surface);
+      padding: 14px 18px;
+      margin: 18px 0 22px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.18rem;
+      font-style: italic;
+      color: #1e293b;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .evometer-strip {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: center;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #0f172a;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin: 22px 0 28px;
+    }
+    .score-box {
+      background: #92400e;
+      border: 2px solid #f59e0b;
+      border-radius: 8px;
+      padding: 10px 18px;
+      text-align: center;
+      min-width: 140px;
+    }
+    .score-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #fef3c7;
+      line-height: 1.05;
+    }
+    .score-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-top: 4px;
+    }
+    .evometer-meta h2 {
+      font-size: 1.05rem;
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .link-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .link-pill:hover { border-color: #38bdf8; color: #ffffff; text-decoration: none; }
+    .takeaways-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0 30px;
+    }
+    .takeaway-card {
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      background: var(--bg);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .takeaway-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 6px;
+    }
+    .takeaway-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.03rem;
+      line-height: 1.28;
+    }
+    .takeaway-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      line-height: 1.52;
+    }
+    h2.sec-head {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.65rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    p { margin: 0 0 15px; }
+    .callout-amber {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      border-left-width: 5px;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin: 22px 0;
+    }
+    .callout-amber strong.callout-title {
+      display: block;
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+    .callout-amber p { margin: 0; font-size: 0.96rem; color: #78350f; }
+    .fig-card {
+      margin: 26px 0 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: var(--surface);
+    }
+    .fig-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    .fig-card figcaption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .roi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0 30px;
+    }
+    .roi-card {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1.5px solid var(--border);
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .roi-std { background: #fff7ed; border-color: #fdba74; }
+    .roi-tri { background: var(--green-bg); border-color: var(--green-border); }
+    .roi-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 4px 0 8px;
+      line-height: 1.15;
+    }
+    .roi-card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 20px 0 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      text-align: left;
+    }
+    th {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 12px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: var(--surface); }
+    footer {
+      border-top: 2px solid var(--ink);
+      margin-top: 44px;
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 760px) {
+      .evometer-strip { grid-template-columns: 1fr; }
+      .takeaways-grid, .roi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span><a href="../index.html">Sergei L. Kosakovsky Pond</a> &middot; Computational Biology</span>
+    <div class="topbar-links">
+      <a href="../index.html">&larr; Main Index</a>
+      <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard</a>
+      <a href="https://conjectures.claude.com/genome-gazing/56" target="_blank" rel="noopener">Original Conjecture #56</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="eyebrow">Claude Conjecture #56 &middot; Problem #132 &middot; Genome Gazing Verification</div>
+  <h1>Bacterial Repeat Arrays Align Every Nine Bases, Yet Fail the Silent-Wobble Code Test</h1>
+
+  <blockquote class="claim-quote">
+    &ldquo;Some bacterial proteins may recognize phage genes using tandem repeats that each match three codons&rdquo;
+  </blockquote>
+
+  <section class="evometer-strip" aria-label="EvoMeter summary">
+    <div class="score-box">
+      <div class="score-num">55 / 100</div>
+      <div class="score-lbl">Partial / Mixed</div>
+    </div>
+    <div class="evometer-meta">
+      <h2>EvoMeter Verdict: Structural Pitch Holds in Planctomycetes; 4-Fold DNA Wobble Specificity Collapses</h2>
+      <div><code>8*H + 5*min(I, H+1) + 4*N + 2*T + D</code> with <code>H=2, I=3, N=3, T=4, D=4</code></div>
+      <div class="pill-row">
+        <a class="link-pill" href="#probe1">90 DUF17194 (79 families)</a>
+        <a class="link-pill" href="#probe1">880 HA PF03457 (596 families)</a>
+        <a class="link-pill" href="#ledger">12,348 phage targets</a>
+        <a class="link-pill" href="#probe2">5 OmegaFold models</a>
+        <a class="link-pill" href="#probe2">HyPhy 3 Selection Suite</a>
+        <a class="link-pill" href="#probe3">Focaloop v0.5.8 (13.04M reads)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="takeaways-grid" aria-label="Key takeaways">
+    <div class="takeaway-card">
+      <div class="takeaway-kicker" style="color: var(--vermilion);">1. Periodicity Holds</div>
+      <h3>Step-9, Frame-0 Beats Every Offset</h3>
+      <p>Held-out repeats peak sharply at 9-nucleotide steps in reading frame 0 (197/880 HA and 8/90 DUF17194 arrays &gt;4 nats) across both sense (167 HA, 4 DUF) and antisense (46 HA, 2 DUF) phage head hits.</p>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-kicker" style="color: var(--blue);">2. Wobble Code Fails</div>
+      <h3>Amino-Acid &amp; Codon Bias Confound Matches</h3>
+      <p>Synonymous recoding collapses natural-trained HA hits from 197 to 17, yet synonymously trained models mirror that drop (154 to 22). Four-fold degenerate wobble accuracy given amino acid sits at chance (25.95% HA; 21.63% DUF).</p>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-kicker" style="color: var(--green);">3. DUF vs. HA Split</div>
+      <h3>DUF17194 Exposes Slots; HA Buries Them</h3>
+      <p>OmegaFold predicts a ~30 Å DUF17194 solenoid with solvent-exposed slots evolving 3.6&times; faster than scaffolds (FEL p=6.5e-06). HA variable slots stay buried (46.1 vs 66.5 &Aring;&sup2;) with zero dN/dS elevation.</p>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-kicker" style="color: var(--purple);">4. Resident Operons</div>
+      <h3>Zero Domestication &amp; Silent RNA</h3>
+      <p>Planctomycete resident head operons show no selection relaxation against prophages (RELAX K=1.013, p=0.822). Focaloop streams 13.04M reads and finds zero DUF, methyltransferase, or phage capsid transcription.</p>
+    </div>
+  </section>
+
+  <h2 class="sec-head">Why Nine Nucleotides Are Not Automatic Proof of a DNA Code</h2>
+  <p>Spacing held. Codons failed. Phage head and portal proteins recur across viral families with rigid structural repetition, so a tandem bacterial array matching three codons at nine-nucleotide steps looks like a programmable DNA cipher at first glance. Yet repeating protein motifs carry conserved amino acids at regular intervals, while bacterial hosts and their resident phages share strong genus-level third-base GC bias that mimics nucleotide complementarity unless wobble bases are tested directly.</p>
+  <p>Three independent computational probes split that hypothesis in two. Using <code>SQUINT v0.2.5</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3</code>, <code>OmegaFold</code>, and <code>Focaloop v0.5.8</code> reveals an authentic structural dichotomy across bacterial repeat families. One architecture stands poised on the outside to contact macromolecular surfaces. The other is a false positive buried inside a hydrophobic core.</p>
+
+  <h2 class="sec-head" id="probe1">Probe 1: Spacing Locks at Nine Nucleotides While Silent Bases Read at Chance</h2>
+  <p>Nine-base alignment in reading frame zero beat every other offset cleanly. Independent hidden-Markov repeat codes trained from scratch under strict family-disjoint cross-validation lifted held-out helicase-associated phage hits above four nats to 197 out of 880 arrays at a nine-nucleotide stride, compared with just 7 to 20 hits across all eight alternative step and frame pairings. Bacterial housekeeping controls scored zero above four nats. Inter-array repeat swaps also dropped to zero. Even more intriguing, natural targets appeared on both DNA strands, splitting into 167 sense hits and 46 antisense hits for helicase-associated arrays alongside four sense and two antisense hits for DUF17194.</p>
+  <p>Then silent recoding erased the effect. When native phage head sequences were synonymously recoded to preserve identical amino acids while randomizing degenerate codons, natural-trained helicase-associated hits collapsed from 197 down to 17. Training the exact same solver directly on synonymously recoded phage heads produced the clean mirror image: 154 hits on recoded targets falling back to 22 on natural heads. Neither solver reads nucleotide sequence free of training-corpus codon usage.</p>
+
+  <div class="callout-amber">
+    <strong class="callout-title">Decisive Refutation on Four-Fold Degenerate Codons</strong>
+    <p>When hidden repeat prediction is evaluated strictly at four-fold degenerate wobble bases conditioned on fixed amino acids, leave-one-repeat-out accuracy hits random guessing (25.0% baseline): 25.95% for helicase-associated arrays (897/3,456 sites, Z = +1.30), 25.74% under synonymous training (844/3,279, Z = +0.98), and 21.63% for DUF17194 arrays (106/490, Z = &minus;1.72).</p>
+  </div>
+
+  <p>Taxonomic clustering compounds the bias inside Planctomycetota. Eighty-five of ninety DUF17194 arrays, including all eight methyltransferase-linked copies, sit inside two closely allied bacterial families: Gemmataceae and Isosphaeraceae. Across every domain architecture, those arrays match resident Planctomycete head operons higher than free prophage capsids on 88 of 90 pairs. Shared host codon bias lifts baseline alignment scores without needing real-time viral targeting.</p>
+
+  <figure class="fig-card">
+    <img src="images/conjecture_56_fig1_probe1_code_controls.png" alt="Probe 1 spacing, frame, synonymous-recoding mirror, 4-fold wobble control, and host-operon scatter" />
+    <figcaption><strong>Figure 1. Probe 1 cross-validated code controls.</strong> <em>A.</em> Held-out phage head hits above 4.0 nats across step lengths (8, 9, 10 nt) and reading frames (0, +1, +2) for HA (PF03457, n=880) and DUF17194 (PF42280, n=90). <em>B.</em> Symmetric drop when natural-trained models hit synonymously recoded phage heads (<code>Nat&rarr;Syn</code>) and when synonymously trained models hit natural heads (<code>Syn&rarr;Nat</code>), alongside four-fold degenerate wobble accuracy near 25%. <em>C.</em> DUF17194 arrays score systematically higher on resident Planctomycete head operons than on prophage capsids (88/90 pairs, Wilcoxon p = 4.0&times;10<sup>&minus;16</sup>).</figcaption>
+  </figure>
+
+  <h2 class="sec-head" id="probe2">Probe 2: Structure and Selection Separate DUF17194 from Helicase-Associated Repeats</h2>
+  <p>De novo folding cracked the two families apart immediately. Full-length <code>OmegaFold</code> predictions fold DUF17194 arrays into well-ordered beta-solenoids whose repeat centroids advance by 27.14 to 32.58 &Aring;, neatly bracketing the 30.6 &Aring; length of nine base pairs of canonical B-form DNA, while placing their twelve variable specificity slots outward at up to 73.3 &Aring;&sup2; of solvent-accessible surface area versus 62.0 &Aring;&sup2; for the scaffold. Helicase-associated repeats fail that geometry test. Their top ten variable positions sit buried inside the fold at 46.1 &Aring;&sup2; versus 66.5 &Aring;&sup2; on the surrounding scaffold.</p>
+
+  <figure class="fig-card">
+    <img src="images/conjecture_56_fig2_probe2_omegafold.png" alt="Probe 2 OmegaFold repeat step pitch, slot versus scaffold SASA, and residue pLDDT traces" />
+    <figcaption><strong>Figure 2. Probe 2 OmegaFold geometry and solvent exposure.</strong> <em>A.</em> Inter-repeat centroid step distances relative to a 9-bp B-DNA pitch (~30.6 &Aring;, amber band) across nuclease-fused (DUF NF-tail), methyltransferase-linked (DUF MT-tail), solo (A0A225D3W0), and HA (Methylobacter) arrays. <em>B.</em> Mean all-atom SASA and relative SASA contrasting exposed DUF17194 slots with buried HA variable positions. <em>C.</em> Per-residue pLDDT confidence profiles across all five modeled proteins.</figcaption>
+  </figure>
+
+  <p>Selection tests tell the exact same story. Across 72 aligned DUF17194 repeat units in <code>HyPhy 3</code>, episodic diversifying selection fires strongly overall, and the twelve exposed specificity slots accumulate nonsynonymous changes 3.6 times faster than the 62 scaffold codons alongside ten slots under significant biophysical property modulation. Helicase-associated slots show zero rate elevation and zero biophysical shifts. Meanwhile, resident Planctomycete head operons show no relaxation against active prophage capsids, preserving 399 strongly purifying codons out of 572. Resident operons remain intact protein machines rather than decaying decoys.</p>
+
+  <figure class="fig-card">
+    <img src="images/conjecture_56_fig3_probe2_hyphy3.png" alt="Probe 2 HyPhy 3 FEL slot vs scaffold dN/dS and RELAX selection intensity contrasts" />
+    <figcaption><strong>Figure 3. Probe 2 HyPhy 3 evolutionary tests.</strong> <em>A.</em> Sitewise FEL <code>beta/alpha</code> across DUF17194 slots (n=12, median 0.557) vs. scaffolds (n=62, median 0.155; Mann-Whitney p = 6.50&times;10<sup>&minus;06</sup>) and HA slots (n=10, 0.194) vs. scaffolds (n=53, 0.188). <em>B.</em> RELAX intensity parameters (K) comparing resident heads against prophages (K = 1.013, p = 0.822), nuclease-fused against MTase-linked DUF17194 (K = 0.943, p = 0.303), and translocase-linked against solo DUF17194 (K = 0.924, p = 0.100).</figcaption>
+  </figure>
+
+  <h2 class="sec-head" id="probe3">Probe 3: Offline Meta-Omics Finds Silent Transcripts and Unpaired Metagenomic Carriers</h2>
+  <p>Transcripts stayed silent. Streaming 13.04 million raw reads across eleven Planctomycete RNA-seq and environmental metagenome libraries into a sealed <code>Focaloop v0.5.8</code> state archive, followed by four chained offline queries with network sockets blocked and zero new bytes fetched, reveals 74,729 housekeeping marker counts in Planctomycete RNA-seq alongside zero reads across DUF17194 repeats, adjacent methyltransferases, or resident head operons. Long-read metagenomics picks up Planctomycete contigs plus low-copy methyltransferase-linked DUF17194 and adjacent methyltransferase loci, yet detects zero reads across all 220 target phage capsid, prophage head, and resident head genes. Targets vanished.</p>
+
+  <figure class="fig-card">
+    <img src="images/conjecture_56_fig4_probe3_focaloop.png" alt="Probe 3 Focaloop category abundance across RNA-seq and metagenomes plus sample read counts" />
+    <figcaption><strong>Figure 4. Probe 3 Focaloop v0.5.8 offline meta-omics.</strong> <em>A.</em> Condition-normalized abundance across 673 catalog targets spanning Planctomycete RNA-seq, PacBio HiFi soil/aquatic metagenomes, and Cotopaxi metagenomes, showing zero detected reads across all 220 capsid and resident-head loci. <em>B.</em> Effective mapped read counts across 11 streamed runs plus four chained offline queries with <code>network_sockets_blocked=True</code> and <code>new_bytes=0</code>.</figcaption>
+  </figure>
+
+  <h2 class="sec-head">Wet-Lab Triage ROI: Skip Mutagenesis of Buried Scaffolds</h2>
+  <section class="roi-grid" aria-label="Wet-lab triage ROI comparison">
+    <div class="roi-card roi-std">
+      <strong>Standard Untargeted Program</strong>
+      <div class="roi-price" style="color: #9a3412;">$135,000</div>
+      <div>Consumables range: $95,000 &ndash; $175,000</div>
+      <ul>
+        <li>Slow multi-strain Planctomycetota and <em>Streptomyces</em> phage culturing plus plaque panels ($42k).</li>
+        <li>Blind transposon/CRISPR mutagenesis across HA (PF03457) and DUF17194 arrays ($48k).</li>
+        <li>Shotgun culture RNA-seq and untargeted viral metagenomics ($28k).</li>
+        <li>Multi-complex cryo-EM across unverified translocases ($17k).</li>
+      </ul>
+    </div>
+    <div class="roi-card roi-tri">
+      <strong>Triaged Focused Bench Assay (6.4&times; Lower, 84% Saved)</strong>
+      <div class="roi-price" style="color: #065f46;">$21,000</div>
+      <div>Consumables range: $15,000 &ndash; $27,000</div>
+      <ul>
+        <li>Drop PF03457 DNA-code mutagenesis (buried slots, zero FEL shift) and resident-head knockouts.</li>
+        <li>Express purified <em>Gemmataceae</em> solo and MTase-linked DUF17194 repeats in cell-free lysate ($9k).</li>
+        <li>Run one 3-arm binding/EMSA panel: native phage dsDNA vs. synonymously recoded dsDNA vs. capsid peptide ($7k).</li>
+        <li>Pair with one adjacent methyltransferase footprinting check ($5k).</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2 class="sec-head" id="ledger">Evidence &amp; Public Data Ledger</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Probe / Dataset</th>
+          <th>Accessions &amp; Taxa</th>
+          <th>Scope &amp; Measured Counts</th>
+          <th>Decisive Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Probe 1: DUF17194 Repeat Corpus</td>
+          <td><code>PF42280</code>, <code>A0A225D3W0</code>, <code>A0A354GYH7</code>, <code>GCA_028288765.1</code> (<code>MDB5310849.1</code>), <code>GCA_054607535.1</code> (<code>MHB1422008.1</code>), <code>GCA_043744795.1</code>, <code>GCF_002197845.1</code></td>
+          <td>90 arrays (&ge;3 74-aa units; 79 families); 85/90 in Gemmataceae (71) &amp; Isosphaeraceae (14); 8 MTase-linked, 2 nuclease-fused, 76 solo, 4 other</td>
+          <td>6/90 phage hits &gt;4 nats (max 21.09, 4S/2A); <code>Nat&rarr;Syn</code> drops 8&rarr;1 (p=1.93e-16); 4-fold wobble = 21.63% (106/490, Z=&minus;1.72 NS); <code>res_head &gt; pro_head</code> 88/90</td>
+        </tr>
+        <tr>
+          <td>Probe 1: HA Repeat Corpus</td>
+          <td><code>PF03457</code>, <code>GCF_025583945.1</code> (<code>WP_262964355.1</code>), <code>S5V8G3</code>, <code>A0ABU8GTY9</code>; 5,671 Caudoviricetes phage genomes (18,985 head CDS)</td>
+          <td>880 arrays (596 families; 654 translocase, 218 solo, 8 NF); 12,348 natural &amp; recoded targets</td>
+          <td>213/880 &gt;4 nats (max 26.92, 167S/46A); step-9 f0 = 197 vs 7&ndash;20 others; symmetric mirror <code>Nat&rarr;Syn</code> (197&rarr;17) vs <code>Syn&rarr;Nat</code> (154&rarr;22); wobble = 25.95% (897/3,456, Z=+1.30 NS)</td>
+        </tr>
+        <tr>
+          <td>Probe 2: OmegaFold Geometry</td>
+          <td><code>A0A225D3W0</code> (523 aa), <code>DUF_NF</code> (520 aa), <code>DUF_MT</code> (520 aa), <code>A0A354GYH7</code> (237 aa), <code>HA_Methylobacter</code> (460 aa)</td>
+          <td>5 de novo folds; mean pLDDT 68.0&ndash;88.0; inter-repeat CA RMSD 1.05&ndash;4.67 &Aring;</td>
+          <td>DUF step 27.14&ndash;32.58 &Aring; (~30.6 &Aring; B-DNA); DUF slots exposed (73.3 vs 62.0 &Aring;&sup2; NF; 67.7 vs 60.0 &Aring;&sup2; MT); HA slots buried (46.1 vs 66.5 &Aring;&sup2;)</td>
+        </tr>
+        <tr>
+          <td>Probe 2: HyPhy 3 Selection</td>
+          <td>72 DUF17194 repeat units (74 codons); 9 HA units (64 codons); 30 Planctomycete capsids (15 resident vs 15 prophage, 572 codons)</td>
+          <td><code>WALRUS</code> + <code>BUSHWHACKER</code> + <code>HyPhy 3</code> (<code>FEL</code>, <code>MEME</code>, <code>BUSTED</code>, <code>S-PRIME</code>, <code>RELAX</code>)</td>
+          <td>DUF slots 3.6&times; higher FEL <code>beta/alpha</code> (0.557 vs 0.155, MWU p=6.50e-06; BUSTED p=3.88e-22); HA 0&times; shift (0.194 vs 0.188); Capsids RELAX K=1.013 (p=0.822), 399/572 purifying</td>
+        </tr>
+        <tr>
+          <td>Probe 3: Focaloop Meta-Omics</td>
+          <td>Plancto RNA: <code>ERR12373059/60</code>, <code>SRR40439253/54</code>, <code>SRR29376111/12</code>; HiFi MG: <code>SRR29483437</code>, <code>SRR30463405</code>; Cotopaxi MG: <code>SRR16971640</code>, <code>SRR14689422</code>, <code>SRR16971421</code></td>
+          <td>673 reference loci; 13,043,180 reads streamed (97.91%, 75,872 mapped); sealed <code>c56.focaloop.tar.zst</code> (1,382,400 B raw)</td>
+          <td>4 chained offline queries (<code>network_sockets_blocked=True</code>, <code>new_bytes=0</code>); Plancto RNA 74,729 HK reads, 0 DUF/MTase/capsid; HiFi MG DUF_MT (3,759 CPM) &amp; MTASE_ADJ (11,278 CPM), 0/220 capsid reads</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div>Verification dossier for <a href="https://conjectures.claude.com/genome-gazing/56" target="_blank" rel="noopener">Claude Conjecture #56 (Problem #132)</a>. Powered by SQUINT v0.2.5, BUSHWHACKER, WALRUS, HyPhy 3, OmegaFold, and Focaloop v0.5.8.</div>
+    <div><a href="../index.html">Back to Main Index</a> &middot; <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard</a></div>
+  </footer>
+</main>
+</body>
+</html>
