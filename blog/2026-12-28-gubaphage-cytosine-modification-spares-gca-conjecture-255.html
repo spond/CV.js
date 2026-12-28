@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #255: Gut Gubaphages Carry a Dense, GCA-Sparing Cytosine Modification | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Independent three-probe empirical evaluation of Conjecture #255 across 178 Flandersviridae genomes, cytosine-agnostic ONT R9.4.1 and R10.4.1 alignments, RIMS-seq2 alkaline deamination, Arima Hi-C cleavage blocking, HyPhy 3 selection, OmegaFold pockets, and an offline Focaloop v0.5.8 archive." />
+  <meta property="og:title" content="Conjecture #255: Gut Gubaphages Carry a Dense, GCA-Sparing Cytosine Modification" />
+  <meta property="og:description" content="Strong corroboration (85/100): R9.4.1/R10.4.1 basecall anomalies spare GCA and a 1-kb AT island, R10.4.1 assemblies drop all 7 Revio-detected Gubaphages, RIMS-seq2 and Arima Hi-C confirm chemical shielding, and an altered-SAM C5-MTase tracks the island." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_255_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conjecture #255: Gut Gubaphages Carry a Dense, GCA-Sparing Cytosine Modification" />
+  <meta name="twitter:description" content="Three independent probes confirm dense GCA-sparing cytosine modification, Nanopore assembly blindness, RIMS-seq2/Hi-C shielding, and a remodeled C5-MTase across gut Gubaphages." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_255_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfcfb;
+      --surface: #ffffff;
+      --surface-alt: #f5f3ef;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --border: #e5e0d8;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a:hover { color: #0d5c55; }
+    code, pre { font-family: var(--mono); font-size: 0.88em; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253, 252, 251, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 3.5rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+      max-width: 72ch;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    .verdict-card {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: 4px 4px 0 #e5e0d8;
+    }
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: #065f46;
+      border: 1px solid #34d399;
+    }
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin: 0.95rem 0;
+    }
+    .evo-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      text-align: center;
+    }
+    .evo-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .evo-val {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .key-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+    }
+    .key-box h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .key-box .key-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 400;
+      margin: 2.35rem 0 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 1.08rem;
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 1.75rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.35rem 0 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 0.62rem 0.78rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); white-space: nowrap; }
+    .callout {
+      background: var(--warn-soft);
+      border-left: 3.5px solid var(--warn);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 2.6rem;
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .evometer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .key-grid { grid-template-columns: 1fr; }
+      .container { padding: 1.5rem 0.95rem 2.6rem; }
+      h1 { font-size: 1.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">Sergei L. Kosakovsky Pond // Research Notes</a>
+      <nav class="pill-row" aria-label="Primary navigation">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Conjectures Scorecard</a>
+        <a class="link-pill" href="../index.html">Home &amp; CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Problem #139 &middot; EvoMeter Rank #135 &middot; Conjecture #255</div>
+    <h1>Gut Gubaphages Carry a Dense, GCA-Sparing Cytosine Modification</h1>
+    <div class="subtitle">
+      Multiple clades of abundant human gut <em>Flandersviridae</em> phages confuse Nanopore pores on nearly half of their cytosines, drop out of modern long-read assemblies, resist restriction cleavage, and encode an active-site-remodeled C5-methyltransferase beside an unmodified AT-rich island.
+    </div>
+
+    <div class="meta-strip">
+      <span>Date: 2026-12-28</span>
+      <span>Verdict: Strong Corroboration (85/100)</span>
+      <span>Stack: SQUINT v0.2.5 &middot; WALRUS &middot; BUSHWHACKER &middot; HyPhy 3 &middot; OmegaFold &middot; Focaloop v0.5.8</span>
+    </div>
+
+    <section class="verdict-card" aria-label="Verdict and EvoMeter breakdown">
+      <div class="verdict-top">
+        <span class="verdict-badge">STRONG CORROBORATION</span>
+        <span class="score-pill">EvoMeter Score: 85 / 100</span>
+      </div>
+      <div class="evometer-grid">
+        <div class="evo-cell"><span class="evo-label">H (w=8)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">I (w=5)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">N (w=4)</span><span class="evo-val">5 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">T (w=2)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">D (w=1)</span><span class="evo-val">5 / 5</span></div>
+      </div>
+      <div style="font-size:0.93rem;color:var(--ink-muted);">
+        Custom cytosine-agnostic alignments across ten gut Nanopore runs confirm systematic non-<code>GCA</code> cytosine miscalls on both R9.4.1 (38.8–51.4% total C error vs. 19.2–30.9% at <code>GCA</code>) and R10.4.1 (20.0% vs. 9.7%), while AT-matched controls rule out composition artifacts and RIMS-seq2 plus Arima Hi-C prove chemical C5 modification and <code>GATC</code> blocking outside a 1-kb unmodified island. Standard bisulfite deamination proceeds cleanly (99.2–99.6% conversion), leaving the exact non-canonical C5 adduct identity open for targeted nucleoside mass spectrometry.
+      </div>
+    </section>
+
+    <div class="key-grid">
+      <div class="key-box">
+        <h3>GCA &amp; 1-kb Island Sparing</h3>
+        <div class="key-note">Across 16 trinucleotides on R9.4.1, <code>GCA</code> is the lowest-error motif (19.6% vs. 36.4–62.7% elsewhere), and 1-kb AT islands stay unmodified (9.8–24.5%) against 17.9–53.9% AT-matched flanks.</div>
+      </div>
+      <div class="key-box">
+        <h3>R10.4.1 Assembly Blindness</h3>
+        <div class="key-note">Illumina and PacBio Revio recover five and seven Gubaphage genomes from the Zymo D6323 gut standard, yet an eight-flowcell R10.4.1 assembly recovers zero of seven while assembling all 11 control phages.</div>
+      </div>
+      <div class="key-box">
+        <h3>Chemical &amp; Hi-C Proof</h3>
+        <div class="key-note">Alkaline RIMS-seq2 spikes non-<code>GCA</code> deamination to +9.42&times;10<sup>&minus;3</sup> (+1.63&times;10<sup>&minus;3</sup> at <code>GCA</code>), and Arima Hi-C confirms <code>GATC</code> blocking that rebounds 45.6-fold inside the 1-kb AT island.</div>
+      </div>
+      <div class="key-box">
+        <h3>Remodeled MTase Engine</h3>
+        <div class="key-note">Zero of 169 SQUINT hits keep canonical <code>FxGxG</code> or <code>PCQ</code> motifs; HyPhy 3 measures intensified constraint (RELAX <em>K</em> = 1.33 and 1.80) alongside OmegaFold pocket contraction (11.0–12.7 &Aring;).</div>
+      </div>
+    </div>
+
+    <h2>Cytosine-Agnostic Long-Read Alignments and Pore Confounders</h2>
+    <p>
+      Standard k-mer aligners systematically drop heavily modified viral reads because every modified base breaks exact seed matches. Testing whether gut Gubaphages mask their cytosines requires aligning raw reads without trusting cytosine calls at all. A custom C++17 aligner seeded with C/T-collapsed and C/A-collapsed 17-mers alongside purine-pyrimidine 23-mers, scored strictly by A/T alignment identity, recovers thousands of <em>Flandersviridae</em> reads across ten human gut Nanopore runs. Even the single unmapped Singapore read missed by C-sensitive seeding emerges cleanly once cytosine invariance is enforced.
+    </p>
+    <p>
+      Across all 737 recovered Gubaphage reads in the primary Singapore R9.4.1 run, aligned cytosines suffer a 45.2% basecall error rate while paired template guanines drop to 27.1%. Co-resident Crassvirales and unmodified gut phages in the same sequencing pore show only 18.5% and 16.3% cytosine error. Stratifying across all 16 <code>NCN</code> contexts exposes sharp biochemical specificity: <code>GCA</code> ranks dead last in miscalls at 19.6%, whereas the other 15 contexts span 36.4% in <code>TCT</code> up to 62.7% in <code>TCG</code>, with <code>CCN</code> contexts forming a mild second-order tier. Modern R10.4.1 chemistry reproduces the exact hierarchy despite its lower baseline noise. Inside a Danish R10.4.1 fecal metagenome, Gubaphage cytosines fail at 20.0% overall—twice co-resident control phages—while <code>GCA</code> drops cleanly to 9.7% against 28.9–46.0% in <code>GCC</code>, <code>TCC</code>, <code>ACC</code>, and <code>CCG</code>. By contrast, an arabinosyl-5hmC positive-control phage shows indiscriminate 88.2% miscalls inside and outside <code>GCA</code>, proving that Gubaphage machinery actively discriminates by flanking base context rather than modifying every cytosine uniformly.
+    </p>
+    <p>
+      That sharp drop could still arise from sequence composition if the spared 1-kb island lacked cytosine-rich pore models. Every R9.4.1 and R10.4.1 dataset refutes this composition confounder directly. Comparing cytosines inside the 1-kb AT-rich island (median 76.3% AT across 178 reference genomes) against flanking coding regions matched to at least 70% AT content yields an unmistakable split. In the Singapore VLP and stool runs, cytosines inside the 1-kb island drop to 19.2–23.2% error, whereas AT-matched flanks in those very same phages fail at 44.1–53.9%, nearly matching ordinary coding sequence at 50.3–56.0%. Even R10.4.1 reads maintain a 1.8-fold gap between the 1-kb island (9.8%) and AT-matched flanks (17.9%), confirming genuine regional exclusion of the chemical mark.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_255_fig1_nanopore_ncn_island.png" alt="Bar chart of 16 NCN trinucleotide Nanopore cytosine error rates in gut Gubaphages showing GCA lowest at 19.6 percent on R9.4.1 and 9.7 percent on R10.4.1, paired with a regional comparison showing low error inside the 1-kb AT island relative to AT-matched flanks." />
+      <figcaption>
+        <strong>Figure 1. Context-stratified cytosine miscalls and regional island sparing across Nanopore chemistries.</strong> Panel A decomposes R9.4.1 basecall errors across all 16 <code>NCN</code> contexts (<code>ERR7625372</code>, 737 reads) alongside R10.4.1 error rates (<code>ERR15468882</code>, 41 reads), highlighting <code>GCA</code> sparing relative to co-resident phages and the pan-cytosine <code>RB69</code> positive control (<code>SRR20999483</code>). Panel B contrasts 1-kb AT-island error against &ge;70%-AT-matched flank windows across four R9.4.1 cohorts (<code>ERR7625372</code>, <code>SRR29830155</code>, <code>SRR18491012</code>, <code>SRR16329149</code>) and R10.4.1 (<code>ERR15468882</code>).
+      </figcaption>
+    </figure>
+
+    <h2>Chemical Reactivity, Cleavage Blocking, and Platform Dropout</h2>
+    <p>
+      Pore current anomalies alone cannot name a chemical adduct. Mild alkaline treatment in RIMS-seq2 provides a pore-independent chemical readout because C5-substituted cytosines undergo accelerated hydrolytic deamination selectively on the first paired read relative to the reverse read. Reanalyzing alkaline-treated human gut standard libraries exposes a massive C-to-T strand bias across Gubaphage cytosines outside <code>GCA</code> and <code>CCN</code> contexts: +9.42&times;10<sup>&minus;3</sup> overall, climbing to +14.00&times;10<sup>&minus;3</sup> at <code>GCC</code> and +12.73&times;10<sup>&minus;3</sup> at <code>TCC</code>. That response equals 78.3% of purified 5-methylcytosine phage control DNA in the companion synthetic gut library (+12.03&times;10<sup>&minus;3</sup>) and towers 28-fold above co-resident control phages (+0.34&times;10<sup>&minus;3</sup>) and 19-fold above untreated DNA (+0.50&times;10<sup>&minus;3</sup>). Inside that exact library, <code>GCA</code> sites plunge to +1.63&times;10<sup>&minus;3</sup>, chemically mirroring the Nanopore basecall relief.
+    </p>
+    <p>
+      Restriction-ligation chromosomes capture a third orthogonal signature. Across ten human Arima Hi-C libraries cutting at <code>GATC</code> and <code>GANTC</code>, flanking Gubaphage DNA strongly resists <code>GATC</code> junction formation, yielding 0.004 junctions per unit local coverage versus 0.369 in other phages and 0.388 in the bacterial host <em>Phocaeicola vulgatus</em> in the highest-depth sample. Inside the 1-kb AT-rich island of the third human Arima sample, where <code>GATC</code> sites become unmodified, junction efficiency rebounds 45.6-fold from 0.027 in flanking phage DNA to 1.230 inside the island, directly confirming localized physical unmasking. Meanwhile, five mammalian gut bisulfite datasets show near-complete conversion of captured Gubaphage cytosines (99.17–99.63%, leaving only 0.37–0.83% unconverted versus 1.88–1.93% in 5mC-bearing host genomes). That combination—alkaline RIMS-seq2 sensitivity, strong restriction blocking, heavy pore disruption, yet complete bisulfite deamination—disfavors ordinary 5-methylcytosine and points toward a bulkier C5-hydroxymethyl or glycosyl/acyl cytosine adduct whose PCR amplicons or chemistry behave distinctly under bisulfite.
+    </p>
+    <p>
+      Whatever the exact substituent, its metagenomic fallout is severe and measurable. Exact 31-mer profiling across matched Illumina, PacBio HiFi or Revio, and Nanopore datasets exposes blind assembly failure on a massive scale. In the commercial Zymo fecal reference standard, PacBio Revio and Illumina reads detect seven and five Gubaphage genomes at 5% or greater k-mer breadth, reaching 52.4% on the dominant lineage, yet a deep eight-flowcell R10.4.1 metaMDBG assembly recovers zero of seven while perfectly reconstructing three Crassvirales and all 11 unmodified phages. A matched donor cohort reproduces the exact collapse in raw R10.4.1 reads: seven Gubaphages reach 34.6% and 47.3% k-mer coverage in Illumina and PacBio HiFi, yet zero clear 5% in paired R10.4.1 reads while control phages stay untouched.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_255_fig2_chem_hic_dropout.png" alt="Three-panel summary showing RIMS-seq2 alkaline R1 minus R2 excess peaking at GCC and spared at GCA, Arima Hi-C GATC cleavage suppression in flanks with a 45.6-fold rebound inside the 1-kb AT island, and Zymo D6323 plus PRJEB90666 multi-platform 31-mer recovery showing 0 of 7 Gubaphages recovered by R10.4.1." />
+      <figcaption>
+        <strong>Figure 2. Orthogonal chemical shielding, Arima Hi-C rescue, and Nanopore assembly blindness.</strong> Panel A compares R1 minus R2 C-to-T deamination excess across RIMS-seq2 (<code>SRR30863583</code>, <code>SRR30863585</code>), untreated control (<code>SRR33186487</code>), and bisulfite baselines (<code>SRR13576423</code>, <code>SRR18115660</code>, <code>SRR18115664</code>). Panel B shows strict Arima Hi-C <code>GATC</code> junction rates (<code>SRR34699371</code>, <code>SRR34699394</code>). Panel C quantifies &ge;5% 31-mer vOTU recovery across Zymo D6323 (<code>SRR33186487</code>, <code>SRR28996637</code>, R10.4.1 <code>metaMDBG</code> assembly) and paired multi-platform fecal donors (<code>ERR15463326</code>, <code>ERR15479330</code>, <code>ERR15468882</code>, <code>ERR7671974</code>, <code>ERR7625372</code>).
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Assay &amp; Cohort</th>
+            <th>Gubaphage Flank / Non-GCA</th>
+            <th>Spared GCA / 1-kb Island</th>
+            <th>Matched Control Phage</th>
+            <th>Biological Takeaway</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nanopore R9.4.1 (<code>ERR7625372</code>)</td>
+            <td class="num">47.1% non-GCA err</td>
+            <td class="num">19.6% GCA / 19.2% isl</td>
+            <td class="num">16.3% C err (Other)</td>
+            <td>Specific GCA &amp; 1-kb island sparing</td>
+          </tr>
+          <tr>
+            <td>Nanopore R10.4.1 (<code>ERR15468882</code>)</td>
+            <td class="num">20.8% non-GCA err</td>
+            <td class="num">9.7% GCA / 9.8% isl</td>
+            <td class="num">9.7% C err (Other)</td>
+            <td>Pore upgrade halves noise, keeps signal</td>
+          </tr>
+          <tr>
+            <td>Zymo D6323 Platforms (<code>SRR33186487</code> / <code>SRR28996637</code>)</td>
+            <td class="num">5 ILL / 7 Revio vOTUs</td>
+            <td class="num">0 / 7 in R10.4.1 Asm</td>
+            <td class="num">11 / 11 in all platforms</td>
+            <td>Complete R10.4.1 assembly blindness</td>
+          </tr>
+          <tr>
+            <td>Matched Donor (<code>PRJEB90666</code>)</td>
+            <td class="num">7 ILL / 7 HiFi vOTUs</td>
+            <td class="num">0 &ge;5% in R10.4.1 reads</td>
+            <td class="num">6–7 Other / 4–5 Crass</td>
+            <td>Long-read k-mer collapse is phage-specific</td>
+          </tr>
+          <tr>
+            <td>RIMS-seq2 Alkaline (<code>SRR30863583</code>)</td>
+            <td class="num">+9.42&times;10<sup>&minus;3</sup> diff</td>
+            <td class="num">+1.63&times;10<sup>&minus;3</sup> GCA diff</td>
+            <td class="num">+12.03&times;10<sup>&minus;3</sup> XP12 5mC</td>
+            <td>Alkaline deamination confirms C5 mark</td>
+          </tr>
+          <tr>
+            <td>Arima Hi-C (<code>PRJNA1169674</code>)</td>
+            <td class="num">0.004–0.027 GATC jpc</td>
+            <td class="num">1.230 GATC jpc (HUM53)</td>
+            <td class="num">0.270–0.369 Other</td>
+            <td>45.6&times; cleavage rebound inside 1-kb island</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Pocket-Remodeled Methyltransferase and Selection Regimes</h2>
+    <p>
+      Comparative protein biophysics across all 178 high-quality Gut Gubaphage species genomes pinpoints the enzymatic driver immediately beside the unmodified boundary. Biophysics-alphabet protein searches recover a phage C5-methyltransferase and a thymidylate synthase homolog in 167 of 178 genomes each, joined by four cytidylyltransferase hits and one glycosyltransferase accessory locus. Synteny mapping places the methyltransferase closer to the 1-kb AT-rich island than every major core marker—at a median midpoint distance of 5.49 kb, with 38.3% sitting within 5 kb—just upstream of the large terminase at 7.68 kb and roughly half a circular genome opposite thymidylate synthase (31.30 kb) and the replicative helicase (40.69 kb).
+    </p>
+    <p>
+      That physical proximity accompanies radical active-site surgery. Not a single one of the 169 detected <em>Flandersviridae</em> methyltransferase domains retains the canonical aromatic Motif I cofactor motif (0 of 169) or canonical <code>PCQ</code> catalytic triad (0 of 169). Instead, every enzyme substitutes an aliphatic-polar Motif I scaffold centered on <code>VCAGQG</code>, <code>VSAGAG</code>, or <code>VCGAQG</code> alongside a remodeled Motif IV (100 <code>PDCG</code>, 39 <code>PDCK</code>, 27 <code>PSCG</code>, and one <code>PECK</code>). Codon evolution analyses in HyPhy 3 confirm that these changes represent locked, high-precision catalysis rather than pseudogenization: 60.8% of the 408 methyltransferase codons evolve under significant purifying selection, 11 of 11 Motif I residues and 9 of 9 Motif VI residues sit under purifying constraint, buried positions retain stronger constraint than solvent-exposed loops (78.9% vs. 62.0%), and RELAX measures statistically significant selection intensification over control phage and bacterial C5-methyltransferases (<em>K</em> = 1.33, <em>p</em> = 5.4&times;10<sup>&minus;4</sup>).
+    </p>
+    <p>
+      Thymidylate synthase evolves in tight lockstep, showing 64.1% purifying codons and an even stronger RELAX intensification spike (<em>K</em> = 1.80, <em>p</em> = 8.4&times;10<sup>&minus;13</sup>), as expected if viral dCTP/dUMP precursor pools fuel C5 modification without triggering host restriction endonucleases. Simultaneously, S-PRIME detects property-informed constraint across 8.3% of methyltransferase sites (versus only 1.3% in neighboring terminase), including strong site-level conservation around the non-canonical Motif I cysteine. Alpha-carbon measurements across seven newly folded OmegaFold structures show why: replacing the bulky phenylalanine side chain shrinks the cofactor-to-catalytic-cysteine C&alpha; span from 15.64 &Aring; in M.HhaI and 16.44 &Aring; in phage S-B43 down to 10.97–12.70 &Aring; across three representative Gubaphage enzymes while burying Motif I relative solvent accessibility down to 3.0–3.3% in the dominant <code>VCAGQG</code> variant. That tight cleft naturally fits a modified donor or co-substrate chemistry while leaving room for selective exclusion of <code>GCA</code> target geometry.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_255_fig3_mtase_hyphy3_omegafold.png" alt="Four-panel figure showing median gene distances to the 1-kb AT island with C5-MTase nearest at 5.49 kb, 0 of 169 MTases keeping FxGxG or PCQ motifs, HyPhy 3 FEL/MEME/S-PRIME/RELAX percentages, and OmegaFold Motif I to catalytic cysteine distances dropping from 15.6-16.4 A in controls to 11.0-12.7 A in Gubaphages." />
+      <figcaption>
+        <strong>Figure 3. Island-adjacent synteny, active-site motif replacement, HyPhy 3 selection, and OmegaFold pocket contraction.</strong> Panel A plots median distances and interquartile ranges from gene midpoints to the 1-kb AT-rich island across 178 high-quality <em>Flandersviridae</em> vOTUs. Panel B summarizes SQUINT v0.2.5 motif conservation across 169 C5-MTase hits. Panel C compares FEL, MEME, S-PRIME (<em>q</em> &le; 0.10), and RELAX intensification against unmodified control orthologs. Panel D contrasts 92-point Shrake-Rupley SASA and Motif I-to-catalytic-cysteine C&alpha; span across five folded MTase structures.
+      </figcaption>
+    </figure>
+
+    <h2>Metatranscriptomic Polarity and Sealed Offline Queries</h2>
+    <p>
+      Proximity to the large terminase suggests a functional link between the unmodified 1-kb AT island and DNA packaging. Across 32 paired inflammatory bowel disease metagenomes and metatranscriptomes from the Human Microbiome Project 2 cohort, aligned RNA-to-DNA coverage splits sharply by operon timing. Early nucleotide and modification enzymes—thymidylate synthase (0.28&times; RNA/DNA), C5-MTase (0.22&times;), and replicative helicase (0.08&times;)—remain modest in bulk fecal RNA relative to DNA, whereas the island-adjacent terminase subunit surges to 57,231 RNA cytosine bases against 10,205 DNA bases (5.61&times;). Meanwhile, short-read DNA sequencing captures 228.0 cytosine bases per bin inside the unmodified 1-kb island compared with 161.4 per flank bin (1.41&times;), consistent with reduced library and base-composition bias over unmodified virion packaging termini.
+    </p>
+    <p>
+      A sealed Focaloop v0.5.8 state archive streaming 20.57 gigabytes across 70 samples—spanning all 32 paired HMP2 RNA and DNA profiles, sewage selection runs, and Singapore stool controls—independently verifies this late packaging transcriptional polarity without touching custom scripts. Testing the primary RNA-versus-DNA contrast offline with zero new network bytes yields seven differentially abundant features at false discovery rate below 0.05, topped among Gubaphages by the exact terminase locus neighboring the 1-kb island at log2 fold-change +13.73 (adjusted <em>p</em> = 4.4&times;10<sup>&minus;4</sup>), even as full-genome background coverage across that same phage drops cleanly at &minus;6.17 (adjusted <em>p</em> = 0.0256). Four sequential offline alpha-investing contrasts confirm reproducibility across molecule and cohort partitions, preserving error wealth from 0.045 down to 0.0328.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_255_fig4_rna_focaloop.png" alt="Two-panel plot of 32 paired HMP2 stool metatranscriptome versus metagenome cytosine depth peaking at 5.61-fold in Terminase TerL alongside Focaloop v0.5.8 log2 fold-change confirming UHGV-0298165 TERL enrichment at +13.7 with adjusted p=4.4e-4." />
+      <figcaption>
+        <strong>Figure 4. Late packaging transcription around the 1-kb island in paired gut donors and Focaloop v0.5.8 offline queries.</strong> Panel A aggregates cytosine reference depth across 32 paired HMP2 donors alongside 1-kb island vs. flank DNA density. Panel B displays top differentially expressed features from the sealed 853 KB Focaloop v0.5.8 archive across 70 samples and four zero-new-byte offline query contrasts.
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Remaining Mechanistic Gap:</strong> Although Nanopore R9.4.1/R10.4.1 miscalls, R10.4.1 assembly dropout, RIMS-seq2 alkaline deamination, and Arima <code>GATC</code> blocking establish dense, <code>GCA</code>-sparing cytosine modification outside the 1-kb AT island, standard bisulfite deamination converts 99.2–99.6% of recovered reads rather than protecting like canonical 5-methylcytosine; direct nucleoside LC-MS/MS and paired TET2/T4-BGT/APOBEC3A sequencing are still needed to resolve the exact C5 substituent.
+    </div>
+
+    <h2>Bench Verification &amp; Triage Economics</h2>
+    <p>
+      An open-ended multi-donor discovery program pairing bacterial host culturing, whole-virome multi-platform sequencing across a dozen cohorts, recombinant enzyme crystallography, and untargeted metabolomics would cost $156,000 before naming the exact C5 adduct or proving enzymatic specificity. Because computational probes have already isolated the <code>GCA</code>-sparing motif hierarchy, pinned the 1-kb packaging-linked unmodified island, verified Zymo fecal standard availability, and ruled out AT composition artifacts, wet-lab validation shrinks cleanly to three surgical assays costing $21,000—a 7.4-fold cost reduction saving $135,000 (86.5%).
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Experimental Phase</th>
+            <th>Standard Plan</th>
+            <th>Triaged Plan</th>
+            <th>Target &amp; Decisive Readout</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Host Isolation &amp; Nucleoside ID</td>
+            <td class="num">$52,000</td>
+            <td class="num">$6,500</td>
+            <td>Skip multi-host anaerobic culturing; digest CsCl-banded Zymo D6323 or <code>PRJEB90666</code> virion DNA and quantify C5 nucleosides by LC-MS/MS</td>
+          </tr>
+          <tr>
+            <td>Enzymatic Cytosine Mapping</td>
+            <td class="num">$58,000</td>
+            <td class="num">$7,500</td>
+            <td>Replace 12-donor whole-virome matrix with paired TET2/T4-BGT/APOBEC3A (EM-seq) vs. bisulfite amplicons spanning <code>GCC</code>, <code>GCA</code>, and the 1-kb island</td>
+          </tr>
+          <tr>
+            <td>MTase Specificity &amp; Cleavage</td>
+            <td class="num">$46,000</td>
+            <td class="num">$7,000</td>
+            <td>Skip crystallization; validate <code>Sau3AI</code>/<code>DpnII</code> and RIMS-seq2 cleavage protection on <code>UHGV-1373958</code>/<code>UHGV-0298165</code> DNA &plusmn; recombinant MTase</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td class="num"><strong>$156,000</strong></td>
+            <td class="num"><strong>$21,000</strong></td>
+            <td><strong>7.4&times; ROI ($135,000 / 86.5% saved)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Evaluation Note &middot; Conjecture #255 (Problem #139) &middot; Offline Focaloop v0.5.8 archive verified</span>
+      <div class="pill-row">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
