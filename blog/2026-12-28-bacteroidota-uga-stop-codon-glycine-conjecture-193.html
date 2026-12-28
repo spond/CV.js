@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Some Bacteroidota Reassign UGA to Glycine? Conjecture #193 | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do Some Bacteroidota Reassign UGA to Glycine? Conjecture #193">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-28-bacteroidota-uga-stop-codon-glycine-conjecture-193.html">
+    <meta name="twitter:description" content="Across 870 GTDB genomes, 287 Absconditabacteria assemblies, 155 rumen metagenomes, 6 HyPhy 3 panels, 5 OmegaFold structures, and 51M reads, the long-arm tRNA(UCA) + RNase III-like cassette and in-family purifying selection hold, while standard-code homolog support and live RNA readthrough remain unproven.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_193_card.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="Do Some Bacteroidota Reassign UGA to Glycine? Conjecture #193">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-28-bacteroidota-uga-stop-codon-glycine-conjecture-193.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_193_card.png">
+    <meta property="og:description" content="Independent evaluation of Claude Conjecture #193 (Problem #135) using custom C++17 scanners, SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, and Focaloop v0.5.8.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111827;
+            --muted: #4b5563;
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: #e2e8f0;
+            --blue: #0072b2;
+            --green: #009e73;
+            --orange: #d97706;
+            --verm: #c2410c;
+            --navy: #0f172a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--ink);
+            background: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            margin-bottom: 34px;
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .topbar a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+        }
+
+        .topbar a:hover { text-decoration: underline; }
+
+        .meta-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.80rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.75rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin: 0 0 14px 0;
+            color: var(--navy);
+        }
+
+        .subtitle {
+            font-size: 1.12rem;
+            color: var(--muted);
+            margin: 0 0 20px 0;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .link-pill {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .link-pill:hover {
+            background: #eef6fb;
+            border-color: var(--blue);
+        }
+
+        .evometer-strip {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 18px;
+            align-items: center;
+            background: var(--navy);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 26px;
+        }
+
+        .evometer-score {
+            text-align: center;
+            padding-right: 18px;
+            border-right: 1px solid #334155;
+        }
+
+        .evometer-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.15rem;
+            font-weight: 700;
+            color: #7ce8c8;
+            line-height: 1.05;
+        }
+
+        .evometer-lbl {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .evometer-verdict {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #7ce8c8;
+            margin-bottom: 4px;
+        }
+
+        .evometer-sub {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+
+        .takeaways-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .takeaway-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--blue);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .takeaway-card.green { border-top-color: var(--green); }
+        .takeaway-card.orange { border-top-color: var(--orange); }
+        .takeaway-card.verm { border-top-color: var(--verm); }
+
+        .takeaway-title {
+            font-weight: 700;
+            font-size: 0.94rem;
+            margin-bottom: 6px;
+            color: var(--navy);
+        }
+
+        .takeaway-body {
+            font-size: 0.90rem;
+            color: var(--muted);
+            line-height: 1.52;
+        }
+
+        .callout-amber {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-left: 5px solid var(--orange);
+            border-radius: 8px;
+            padding: 15px 18px;
+            margin: 22px 0;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.85rem;
+            font-weight: 400;
+            color: var(--navy);
+            margin: 34px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        p {
+            margin: 0 0 16px 0;
+            font-size: 1.02rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.87em;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+
+        figure.fig-card {
+            margin: 26px 0;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+
+        figure.fig-card img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+        }
+
+        figure.fig-card figcaption {
+            margin-top: 10px;
+            font-size: 0.89rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0 26px 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.89rem;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--surface);
+            font-weight: 700;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 20px 0 26px 0;
+        }
+
+        .roi-box {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            background: var(--surface);
+        }
+
+        .roi-box.triaged {
+            background: #f0fdfa;
+            border-color: #99f6e4;
+        }
+
+        .roi-cost {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .roi-box.triaged .roi-cost { color: #0f766e; }
+
+        footer {
+            margin-top: 46px;
+            padding: 24px 0 42px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.90rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 720px) {
+            h1.post-title { font-size: 2.1rem; }
+            .evometer-strip { grid-template-columns: 1fr; }
+            .evometer-score {
+                border-right: none;
+                border-bottom: 1px solid #334155;
+                padding-right: 0;
+                padding-bottom: 12px;
+            }
+            .takeaways-grid, .roi-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container-narrow topbar-inner">
+            <a href="../index.html">&larr; Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard &rarr;</a>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="meta-kicker">December 28, 2026 &middot; Claude Conjecture #193 &middot; Problem #135 &middot; Rank #131</div>
+        <h1 class="post-title">Do Some Bacteroidota Use UGA to Encode Glycine?</h1>
+        <p class="subtitle">
+            An independent three-probe computational check across 1,322 microbial genomes and metagenomes, six evolutionary selection panels, five 3D protein models, and 51 million sequencing reads.
+        </p>
+
+        <div class="pill-row">
+            <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/193" target="_blank" rel="noopener">Original Conjecture #193 &nearr;</a>
+            <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html#c193">Scorecard Entry (69 / 100)</a>
+            <a class="link-pill" href="../index.html">All Blog Posts</a>
+        </div>
+
+        <section class="evometer-strip" aria-label="EvoMeter Verification Summary">
+            <div class="evometer-score">
+                <div class="evometer-num">69 / 100</div>
+                <div class="evometer-lbl">H3 &middot; I4 &middot; N4 &middot; T3 &middot; D3</div>
+            </div>
+            <div>
+                <div class="evometer-verdict">PARTIAL CORROBORATION: CHROMOSOMAL CASSETTE &amp; PURIFYING SELECTION HOLD; CROSS-SPECIES HOMOLOGY &amp; LIVE RNA UNPROVEN</div>
+                <div class="evometer-sub">
+                    Long-arm <code>tRNA(UCA)</code> + <code>RNase III-like</code> cassettes reside on closed circular Bacteroidota chromosomes, show 45.1% in-family <code>UGA&harr;GGN</code> switching (<em>p</em> = 6.78 &times; 10<sup>&minus;97</sup>), and preserve purifying selection across both UGA codons and the companion nuclease (<code>&omega;</code> = 0.092). Yet standard-code homolog support drops to 0/43 on closed chromosomes, <code>CGA&rarr;Trp</code> fails (0/46), and 42M public RNA reads capture zero carrier tRNA or nuclease transcripts.
+                </div>
+            </div>
+        </section>
+
+        <div class="takeaways-grid">
+            <div class="takeaway-card green">
+                <div class="takeaway-title">1. Chromosomal Cassette &amp; Long-Arm Split</div>
+                <div class="takeaway-body">
+                    All ten named carrier assemblies encode an 89&ndash;93 nt <code>tRNA(UCA)</code> with an extended 22&ndash;26 nt variable arm and canonical GlyRS identity (<code>U73</code>, <code>G1:C72</code>, <code>C2:G71</code>), cleanly separated from 4-nt variable-arm SR1 contaminants. Verified Bacteroidota flanks end in <code>UGA</code> at 12.5%, ruling out contamination on closed chromosomes, while 9/10 carriers keep an intact single-frame <code>prfB</code> lacking the premature-UGA frameshift.
+                </div>
+            </div>
+            <div class="takeaway-card">
+                <div class="takeaway-title">2. In-Family Switching vs. Standard-Code Misses</div>
+                <div class="takeaway-body">
+                    Across 25 strict non-overlapping UGA-rich ORFs, masked alignments against 451,462 standard-code Bacteroidota proteins recover only 11/65 consensus <code>UGA&rarr;Gly</code> (0/43 on closed chromosomes, permutation <em>p</em> = 1.0) and 0/46 <code>CGA&rarr;Trp</code>. Aligned within carriers, however, <code>UGA&harr;GGN</code> switching hits 45.1% (254/563 vs. 5.0% out-of-frame, <em>p</em> = 6.78 &times; 10<sup>&minus;97</sup>).
+                </div>
+            </div>
+            <div class="takeaway-card orange">
+                <div class="takeaway-title">3. Purifying Selection Resolved by HyPhy 3</div>
+                <div class="takeaway-body">
+                    Joint codon alignments overturn the original strain-comparison stalemate: Type IX secretion-like paralogs in <em>Prevotella</em> evolve under purifying selection (<code>&omega;</code> = 0.28&ndash;0.35; 133 FEL purifying sites vs. 2 diversifying, with 3 UGA columns at <em>&beta;</em> = 0). Companion <code>RNase III-like</code> orthologs fold cleanly (pLDDT 85.8) under intense constraint (<code>&omega;</code> = 0.092, 269 purifying sites).
+                </div>
+            </div>
+            <div class="takeaway-card verm">
+                <div class="takeaway-title">4. Silent Public RNA-Seq Leaves Live Translation Open</div>
+                <div class="takeaway-body">
+                    Across 51M reads (42M public RNA-seq across 14 rumen and isolate runs vs. 9M carrier rumen DNA-seq), host housekeeping genes return 413 RNA hits while <code>tRNA(UCA)</code> and <code>RNase III-like</code> yield zero RNA reads. Only 4 unstranded UGA-rich fragments appear in RNA (0 downstream of the last UGA), and four offline <code>Focaloop v0.5.8</code> contrasts yield zero DEGs (FDR &lt; 0.05).
+                </div>
+            </div>
+        </div>
+
+        <div class="callout-amber">
+            <strong>Core Biological Tension:</strong> Unlike textbook <em>Absconditabacteria</em> (SR1) global UGA&rarr;Gly recoding, these Bacteroidota cassettes restrict internal UGA codons to localized tandem genes adjacent to a specialized <code>RNase III-like</code> nuclease while maintaining standard translation across flanking housekeeping genes. Whether that specialized module actively translates full-length proteins or relies on uncultured carrier strains absent from public transcriptomes cannot be settled from DNA alone.
+        </div>
+
+        <h2>Probe 1: Cassette Architecture, Host Placement, &amp; the Homology Paradox</h2>
+        <p>
+            Custom C++17 cloverleaf folding recovers the exact <code>tRNA(UCA)</code> motif across all ten named assemblies and across ruminant GTDB Bacteroidales genomes and rumen metagenomes. A sharp structural boundary separates authentic Bacteroidota loci from <em>Absconditabacteria</em> (SR1) lookalikes. Carrier Bacteroidota encode 89&ndash;93 nt Type-II-like structures bearing 22&ndash;26 nt variable arms, canonical glycine acceptor-stem determinants (<code>G1:C72</code>, <code>C2:G71</code>, and <code>U73</code>), and frequent companion <code>tRNA(UCG)</code> or <code>tRNA(CCG)</code> genes within 600 bp across 19 of 29 loci. Short-arm <code>tRNA(UCA)</code> genes measuring 71&ndash;74 nt with 4-nt variable arms belong to genuine SR1 contamination carrying AT-rich <code>gatA</code> homologs (71.2% amino-acid identity to SR1).
+        </p>
+        <p>
+            Circularity-free host checks establish that the long-arm cassette sits inside authentic Bacteroidota chromosomes rather than misbinned SR1 contigs. Raw standard-code flanking ORFs within 20 kb terminate in <code>UGA</code> at 28.0% (141/504), matching the original observation. Restricting that count strictly to <code>SQUINT</code>-verified non-carrier Bacteroidota homologs lowers flanking <code>UGA</code> termination to 12.5% (10/80), still far above SR1 (0%) and accompanied by host-like third-position GC (0.427 flanking host vs. 0.512 in <code>RNase III-like</code> and 0.270 in SR1). In addition, 9 of 10 carrier genomes retain an intact single-frame peptide chain release factor 2 (<code>prfB</code>) gene with no premature internal <code>UGA</code> autoregulatory frameshift. That rules out <code>tRNA(UCA)</code> rescuing RF2 synthesis.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_193_fig1_trna_synteny_host.png" alt="Scatter of tRNA(UCA) total length versus variable-arm length across 29 loci and GC3 compartmentalization across host flanks, RNase III-like, UGA-rich ORFs, and Absconditabacteria">
+            <figcaption><strong>Figure 1.</strong> Cassette identity and chromosomal placement across 29 loci. <strong>A.</strong> Bacteroidota carriers form a tight cluster of 89&ndash;93 nt <code>tRNA(UCA)</code> genes with 22&ndash;26 nt variable arms, cleanly disjoint from 71&ndash;74 nt (4-nt variable arm) SR1/contaminant folds. <strong>B.</strong> Mean third-position GC separates carrier <code>RNase III-like</code> (0.512) and verified host flanks (0.427) from strict UGA-rich ORFs (0.352) and SR1 reference genes (0.270), alongside verified <code>UGA</code> stop-codon usage (12.5%) and intact single-frame <code>prfB</code> (90%).</figcaption>
+        </figure>
+
+        <p>
+            Local enrichment of multi-UGA reading frames near the tRNA cluster is real, though weaker outside tandem repeats. On the closed 2.73-Mb <em>Prevotella</em> chromosome, 8 strict non-overlapping UGA-rich ORFs lie within 6 kb of <code>tRNA(UCA)</code> versus 0.98 expected across 500 matched random windows. By contrast, the closed 2.26-Mb <em>Riemerella anatipestifer</em> chromosome houses only one within 6 kb (0.24 random baseline), and a complete <em>Capnocytophaga</em> genome carrying an orphan <code>tRNA(UCA)</code> without <code>RNase III-like</code> has zero nearby UGA-rich ORFs.
+        </p>
+        <p>
+            Cross-species alignments expose why the conjecture struggled on standard-code databases. Evaluated with <code>TGA</code> strictly masked as <code>X</code> against 451,462 non-carrier Bacteroidota reference proteins, the 25 non-overlapping UGA-rich ORFs yield only 11/65 consensus <code>UGA&rarr;Gly</code> matches overall (16.9%) and 0/43 on closed chromosomes (permutation <em>p</em> = 1.0), compared with 214/250 (85.6%) at control <code>GGN</code> glycine codons. Companion <code>CGA&rarr;Trp</code> recoding likewise collapses under strict non-overlapping filtering (0/46 aligned <code>CGA</code> sites matching tryptophan, Fisher <em>p</em> = 1.0). Yet when those same carrier genes are aligned pairwise to one another, internal <code>UGA</code> codons switch cleanly to <code>GGN</code> at 45.1% (254/563 vs. 73/1,470 = 5.0% out-of-frame, Fisher <em>p</em> = 6.78 &times; 10<sup>&minus;97</sup>), holding at 35.6% (31/87) even when <code>UGA</code> is masked prior to alignment and reaching 60% between <em>Prevotella</em> tandem paralogs.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_193_fig2_codon_alignment_paradox.png" alt="Standard-code Bacteroidota cross-alignment consensus rates versus within-carrier pairwise UGA to GGN switching rates">
+            <figcaption><strong>Figure 2.</strong> The cross-species versus within-carrier homology paradox. <strong>A.</strong> Aligned against 451,462 standard-code Bacteroidota proteins, <code>GGN</code> preserves glycine (85.6%) whereas <code>UGA</code> fails to enrich for glycine (16.9% all clean, 0/43 closed chromosomes, <em>p</em> = 1.0) and <code>CGA&rarr;Trp</code> registers 0/46. <strong>B.</strong> Pairwise alignments among carrier ORFs reverse that null: <code>UGA&harr;GGN</code> interchange reaches 45.1% (9.1&times; above out-of-frame background, <em>p</em> = 6.78 &times; 10<sup>&minus;97</sup>) and 35.6% with <code>UGA</code> masked before alignment.</figcaption>
+        </figure>
+
+        <h2>Probe 2: Resolving Purifying Selection &amp; Structural Burial</h2>
+        <p>
+            Co-estimated codon alignments and phylogenies via <code>WALRUS</code> and <code>BUSHWHACKER</code> resolve the missing evolutionary signature noted in the original report. Translating internal <code>UGA</code> as glycine across homologous Type IX secretion-like ORFs yields high alignment certainty (mean column posterior 0.994&ndash;0.995) and strong gene-wide purifying selection in <code>HyPhy 3</code>. The five-taxon <em>Prevotella</em> family runs at global <em>&omega;</em> = 0.354 with 133 <code>FEL</code> purifying sites against only 2 diversifying sites (<em>p</em> &le; 0.10). Directly at the 38 aligned <code>UGA</code> columns, three sites experience synonymous-over-nonsynonymous constraint (<em>&alpha;</em> = 3.00&ndash;3.43, <em>&beta;</em> = 0.0, <em>p</em> = 0.019&ndash;0.062), and median rates at <code>UGA</code> columns (<em>&alpha;</em> = 0.729, <em>&beta;</em> = 0.309) mirror flanking sense codons (<em>&alpha;</em> = 0.661, <em>&beta;</em> = 0.297). Masking those <code>UGA</code> columns leaves global <em>&omega;</em> = 0.333 virtually unchanged. The surrounding scaffold is genuinely constrained rather than pseudogenized.
+        </p>
+        <p>
+            Selection is even tighter on the companion machinery and on horizontally transferred SR1 genes retained in Bacteroidota hosts. Across 15 carrier <code>RNase III-like</code> orthologs, global <em>&omega;</em> drops to 0.092 with 269 purifying sites, zero diversifying sites, and 33 <code>S-PRIME</code> biophysical constraint hits (<em>p</em> &le; 0.10). In the F23-D06 metagenomic contig harboring an AT-rich SR1 horizontal gene transfer (third-position GC = 0.25) flanked by high-GC host genes, <code>RELAX</code> detects intensified rather than relaxed constraint relative to SR1 donors (host <code>MG94</code> <em>&omega;</em> = 0.036 vs. donor 0.056; <em>K</em> = 24.98, <em>p</em> = 0.045; 79 purifying sites).
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_193_fig3_selection_omegafold.png" alt="HyPhy 3 FEL synonymous versus nonsynonymous rates on Prevotella UGA-rich homologs and OmegaFold 92-point SASA comparison between Gly and Ser translations">
+            <figcaption><strong>Figure 3.</strong> <code>HyPhy 3</code> selection and <code>OmegaFold</code> structural context. <strong>A.</strong> <code>FEL</code> site rates across 609 codons of the five-taxon <em>Prevotella</em> family identify 133 purifying sites (including UGA columns <code>c336</code>, <code>c405</code>, and <code>c407</code> at <em>&beta;</em> = 0, <em>p</em> &le; 0.062) alongside strong conservation in <code>RNase III-like</code> (<em>&omega;</em> = 0.092). <strong>B.</strong> Site-by-site 92-point Shrake-Rupley relative SASA at the 23 internal <code>UGA</code> positions of the 587-aa <em>Prevotella</em> target under <code>UGA&rarr;Gly</code> (4 buried &lt;0.20, 1 clash) versus counterfactual <code>UGA&rarr;Ser</code> (2 buried, 3 clashes).</figcaption>
+        </figure>
+
+        <p>
+            Single-sequence <code>OmegaFold</code> structures reveal an illuminating split between the catalytic partner and the UGA-rich targets. The 326-aa <code>RNase III-like</code> endoribonuclease folds confidently (mean pLDDT 85.79, outperforming the host canonical <code>rnc</code> control at 75.52), anchoring its conserved <code>ERLE</code> active-site quartet at position 88 with local pLDDT 94.4&ndash;96.8 and complete core burial at Leu90. By contrast, both the 587-aa <em>Prevotella</em> repeat target (mean pLDDT 36.96) and the 323-aa <em>Riemerella</em> target (pLDDT 36.25, 0/9 buried UGAs) yield low global fold confidence without deep MSAs. Even so, the first internal <code>UGA</code> in both proteins falls at residue 2 or 3, meaning premature termination would erase 99.7% of the coding sequence, while substituting serine for glycine across the 23 <em>Prevotella</em> <code>UGA</code> sites halves buried core residues (4 to 2), reduces local packing (16.5 to 15.4 neighbors within 5 &Aring;), and triples heavy-atom clashes (1 to 3).
+        </p>
+
+        <h2>Probe 3: Transcriptomics &amp; Offline Focaloop Readthrough</h2>
+        <p>
+            To test whether these loci are actively transcribed across internal stop codons in vivo, a custom C++17 streaming scanner and <code>Focaloop v0.5.8</code> surveyed 51 million reads across 17 public runs: 14 RNA-seq runs (42 million reads spanning two rumen metatranscriptome studies, a <em>Prevotella</em> isolate, and a <em>Riemerella</em> isolate) paired against three verified carrier rumen DNA-seq runs (9 million reads). Carrier DNA-seq robustly recovers every piece of the cassette: 211 UGA-rich ORF hits (22 downstream of the final internal <code>UGA</code>), 173 <code>RNase III-like</code> hits, 44 <code>tRNA(UCA)</code> hits, and 32 <code>tRNA(UCG)</code> hits alongside 345 host housekeeping reads.
+        </p>
+        <p>
+            Public RNA-seq tells a starkly negative story. Host housekeeping targets generate 413 RNA reads across 13 of the 14 RNA runs, yet both <code>tRNA(UCA)</code> and <code>RNase III-like</code> register zero RNA reads across all 42 million fragments. Only four reads hit UGA-rich ORFs inside a single rumen metatranscriptome run, split evenly by strand (2 sense, 2 antisense) with zero fragments extending past the last internal <code>UGA</code>. Four chained offline <code>Focaloop v0.5.8</code> contrasts executed against a sealed 62.8-KB state archive with network sockets blocked detect zero differentially expressed genes (FDR &lt; 0.05; lowest raw <em>p</em> = 0.0176, selection-adjusted <em>p</em> = 0.474). Public RNA libraries therefore lack transcriptionally active carrier strains, leaving live-cell stop suppression empirically unverified.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_193_fig4_rna_focaloop.png" alt="Mapped DNA versus RNA read hits across host housekeeping, UGA-rich ORFs, RNase III-like, and tRNA targets alongside four offline Focaloop query contrasts">
+            <figcaption><strong>Figure 4.</strong> Multi-run transcriptomic survey and offline <code>Focaloop v0.5.8</code> evaluation across 51M reads. <strong>A.</strong> Carrier rumen DNA-seq recovers all cassette components cleanly, whereas 42M public RNA-seq reads capture 413 host housekeeping fragments, 4 unstranded UGA-rich fragments (0 post-last-UGA), and zero <code>tRNA(UCA)</code> or <code>RNase III-like</code> reads. <strong>B.</strong> Four chained offline zero-new-byte contrasts preserve online alpha-wealth control (0.0450 &rarr; 0.0328) with zero DEGs at FDR &lt; 0.05.</figcaption>
+        </figure>
+
+        <h2>Probe Provenance &amp; Quantitative Summary</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Probe / Evidence Stream</th>
+                        <th>Sample / Reference Scope</th>
+                        <th>Primary Quantitative Result</th>
+                        <th>Key Caveat / Control Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1a. Cassette &amp; Host Context</strong></td>
+                        <td>10 named (<code>GCF_019551475.1</code>, <code>CM134218</code>, <code>GCA_017534815.1</code>, <code>GCA_019163175.1</code>, <code>GCA_017439305.1</code>, <code>GCA_017443345.1</code>, <code>GCA_902788095.1</code>, <code>GCA_905233285.1</code>, <code>GCA_900315935.1</code>, <code>GCA_027019175.1</code>), 870 GTDB, 287 SR1, 155 Logan runs</td>
+                        <td>10/10 named 89&ndash;93 nt <code>tRNA(UCA)</code> (22&ndash;26 nt var arm, score 47.3); 19/29 with <code>tRNA(UCG)/(CCG)</code>; <code>RNase III-like</code> med 140 bp; verified Bact flank <code>UGA</code> stops 10/80 (12.5%); 9/10 carrier intact single-frame <code>prfB</code></td>
+                        <td>Short 4-nt variable-arm folds (e.g., <code>SRR35106197_266779</code>, <code>ERR3201402</code>, <code>ERR3224579</code>) represent SR1 contamination; orphan <code>GCA_029952425.1</code> has 0 nearby UGA ORFs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1b. Codon Alignment &amp; HGT</strong></td>
+                        <td>25 strict non-overlapping UGA-rich ORFs vs. 245,081 complete + 206,381 ruminant Bacteroidota &amp; 53,492 SR1 proteins</td>
+                        <td>Cross-alignment: <code>GGN&rarr;Gly</code> 214/250 (85.6%), <code>UGA&rarr;Gly</code> 11/65 (0/43 closed chrom, <em>p</em> = 1.0), <code>CGA&rarr;Trp</code> 0/46 (<em>p</em> = 1.0). Within-carrier: <code>UGA&harr;GGN</code> 254/563 (45.1% vs. 5.0% OOF, <em>p</em> = 6.78 &times; 10<sup>&minus;97</sup>)</td>
+                        <td>11/25 clean ORFs nearest to SR1 (<code>GCA_016282395.1</code> <code>JAEEKL010000245.1</code> HGT cassette at GC3 0.19&ndash;0.27 vs. 0.50&ndash;0.59 host flanks)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2a. HyPhy 3 Selection</strong></td>
+                        <td><code>fam1_prevotella_gly</code> (5&times;609), <code>fam1_core4_gly</code> (4&times;590), masked controls, <code>rnase3_like</code> (15&times;423), <code>sr1_hgt_f23d06_relax</code> (5&times;302)</td>
+                        <td><code>Fam1</code> global <em>&omega;</em> = 0.354 (<code>Core4</code> 0.279); 133 FEL purifying sites vs. 2 div; 3 UGA cols purifying (<em>&beta;</em> = 0, <em>p</em> &le; 0.062); <code>RNase III-like</code> <em>&omega;</em> = 0.092 (269 purifying, 33 <code>S-PRIME</code>); F23-D06 <code>RELAX</code> <em>K</em> = 24.98 (<em>p</em> = 0.045)</td>
+                        <td><code>S-PRIME</code> detects 0 omnibus hits on <code>Fam1</code>/<code>Core4</code> UGA cols due to 4&ndash;5 taxon depth; single-branch test limits <code>RELAX</code> parameter stability</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2b. OmegaFold &amp; 92-pt SASA</strong></td>
+                        <td>5 PDBs: <code>gcf_uga0_gly</code>, <code>gcf_uga0_ser</code> (587 aa), <code>cm134218_uga22_gly</code> (323 aa), <code>gcf_rnase3_like</code> (326 aa), <code>gcf_rnc_ctrl</code> (337 aa)</td>
+                        <td><code>RNase III-like</code> pLDDT 85.79 (<code>ERLE</code> 94.4&ndash;96.8, Leu90 relSASA 0.000); <code>UGA_0</code> Gly vs. Ser: buried UGAs 4 &rarr; 2, relSASA 0.407 &rarr; 0.434, clashes 1 &rarr; 3, first UGA at pos 3 (99.7% trunc loss)</td>
+                        <td><code>GCF UGA_0</code> (pLDDT 36.96) and <code>CM134218</code> (pLDDT 36.25, 0/9 buried) show low single-sequence foldability</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Transcriptomes &amp; Focaloop</strong></td>
+                        <td>51M reads: 14 RNA runs (<code>PRJEB105185</code>, <code>PRJNA1472982</code>, <code>SRR36743207</code>, <code>SRR28639075..78</code>) + 3 carrier DNA (<code>ERR3211471</code>, <code>ERR3224580</code>, <code>ERR3224589</code>)</td>
+                        <td>DNA: 211 UGA-rich (22 post-last-UGA), 173 <code>RNase III-like</code>, 44 <code>tRNA(UCA)</code>, 32 <code>tRNA(UCG)</code>. RNA: 413 <code>HOST_HK</code>, 4 UGA-rich (<code>ERR17584344</code>, 2+/2&minus;, 0 post-UGA), 0 tRNA/RNase3; 0 DEGs across 4 offline queries (0 B new)</td>
+                        <td>Public RNA BioProjects appear to lack matched high-abundance carrier strains, leaving live-cell decoding unproven</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Wet-Lab Triage ROI: Resolving Decoding Without Native Culturing</h2>
+        <p>
+            Fastidious rumen anaerobes resist routine genetics, and untargeted metaproteomics or metatranscriptomics burns funds when carrier strains sit below detection thresholds. Prioritizing one heterologous readthrough reporter alongside targeted small-RNA sequencing on DNA-verified rumen aliquots cuts experimental cost ninefold while testing every remaining mechanistic link directly.
+        </p>
+
+        <div class="roi-grid">
+            <div class="roi-box">
+                <div class="roi-cost">$138,000 Standard Plan</div>
+                <p style="font-size:0.90rem; color:var(--muted); margin:0;">
+                    <strong>Range $102k&ndash;$174k:</strong> Anaerobic enrichment culturing and genetic knockouts across fastidious ruminant Bacteroidales donors ($38k), community-wide rumen metaproteomics for UGA-spanning peptides ($46k), untargeted rumen and avian metatranscriptomics plus Ribo-seq ($32k), and parallel aminoacylation kinetics covering <code>tRNA(UCA)</code>, <code>tRNA(UCG)</code>, and putative <code>CGA&rarr;Trp</code> decoding ($22k).
+                </p>
+            </div>
+            <div class="roi-box triaged">
+                <div class="roi-cost">$15,400 Triaged Plan (9.0&times; Lower)</div>
+                <p style="font-size:0.90rem; color:#134e4a; margin:0;">
+                    <strong>Savings $122,600 (88.8%):</strong> Skip anaerobic donor isolation, skip <code>CGA&rarr;Trp</code> assays (0/46 supported), skip <code>prfB</code> frameshift screens (90% carriers lack internal UGA), and skip broad metaproteomics. Express one synthetic <em>Prevotella</em> N-terminal UGA-rich dual-luciferase/MS reporter with <code>tRNA(UCA)</code> in <em>E. coli</em> or <em>Bacteroides</em> ($7.8k), screen DNA-confirmed rumen samples by targeted &lt;120-nt TGIRT-seq/qRT-PCR ($4.6k), and test one wild-type versus <code>ERLE</code> catalytic-dead <code>RNase III-like</code> construct ($3.0k).
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container-narrow">
+        <div><a href="../index.html">&larr; Back to Blog Home</a> &middot; <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard</a></div>
+        <div>Conjecture #193 Evaluation &middot; Pure In-House Stack (SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8)</div>
+    </footer>
+</body>
+
+</html>
