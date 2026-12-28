@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Viral and Actinomyces tRNA(UAU) Genes Conserve a Second Isoleucine Anticodon on an Extra Hairpin? Conjecture #200 | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do Viral and Actinomyces tRNA(UAU) Genes Conserve a Second Isoleucine Anticodon? Conjecture #200">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-28-viral-trnas-extra-hairpin-isoleucine-anticodon-conjecture-200.html">
+    <meta name="twitter:description" content="Across 594 bacterial genomes, viral/marine metagenomes, 14 Xanthomonas Tn-seq libraries, 5 HyPhy 3 selection panels, 5 OmegaFold folds, and 383.7M tRNA-seq reads, stem covariation, mature unencoded 3'-CCA, demethylase-sensitive RT signatures, and tilS dispensability hold, while tree-aware conservation weakens and synthetase causation remains open.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_200_card.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="Do Viral and Actinomyces tRNA(UAU) Genes Conserve a Second Isoleucine Anticodon? Conjecture #200">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-28-viral-trnas-extra-hairpin-isoleucine-anticodon-conjecture-200.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_200_card.png">
+    <meta property="og:description" content="Independent evaluation of Claude Conjecture #200 (Problem #136) using custom C++17 scanners, SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, and Focaloop v0.5.8.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111827;
+            --muted: #4b5563;
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: #e2e8f0;
+            --blue: #0072b2;
+            --green: #009e73;
+            --orange: #d97706;
+            --verm: #c2410c;
+            --navy: #0f172a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--ink);
+            background: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            margin-bottom: 34px;
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .topbar a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+        }
+
+        .topbar a:hover { text-decoration: underline; }
+
+        .meta-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.80rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.75rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin: 0 0 14px 0;
+            color: var(--navy);
+        }
+
+        .subtitle {
+            font-size: 1.12rem;
+            color: var(--muted);
+            margin: 0 0 20px 0;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .link-pill {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .link-pill:hover {
+            background: #eef6fb;
+            border-color: var(--blue);
+        }
+
+        .evometer-strip {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 18px;
+            align-items: center;
+            background: var(--navy);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 26px;
+        }
+
+        .evometer-score {
+            text-align: center;
+            padding-right: 18px;
+            border-right: 1px solid #334155;
+        }
+
+        .evometer-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.15rem;
+            font-weight: 700;
+            color: #7ce8c8;
+            line-height: 1.05;
+        }
+
+        .evometer-lbl {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .evometer-verdict {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #7ce8c8;
+            margin-bottom: 4px;
+        }
+
+        .evometer-sub {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+
+        .takeaways-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .takeaway-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--blue);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .takeaway-card.green { border-top-color: var(--green); }
+        .takeaway-card.orange { border-top-color: var(--orange); }
+        .takeaway-card.verm { border-top-color: var(--verm); }
+
+        .takeaway-title {
+            font-weight: 700;
+            font-size: 0.94rem;
+            margin-bottom: 6px;
+            color: var(--navy);
+        }
+
+        .takeaway-body {
+            font-size: 0.90rem;
+            color: var(--muted);
+            line-height: 1.52;
+        }
+
+        .callout-amber {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-left: 5px solid var(--orange);
+            border-radius: 8px;
+            padding: 15px 18px;
+            margin: 22px 0;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.85rem;
+            font-weight: 400;
+            color: var(--navy);
+            margin: 34px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        p {
+            margin: 0 0 16px 0;
+            font-size: 1.02rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.87em;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+
+        figure.fig-card {
+            margin: 26px 0;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+
+        figure.fig-card img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+        }
+
+        figure.fig-card figcaption {
+            margin-top: 10px;
+            font-size: 0.89rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0 26px 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.89rem;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--surface);
+            font-weight: 700;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 20px 0 26px 0;
+        }
+
+        .roi-box {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            background: var(--surface);
+        }
+
+        .roi-box.triaged {
+            background: #f0fdfa;
+            border-color: #99f6e4;
+        }
+
+        .roi-cost {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .roi-box.triaged .roi-cost { color: #0f766e; }
+
+        footer {
+            margin-top: 46px;
+            padding: 24px 0 42px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.90rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 720px) {
+            h1.post-title { font-size: 2.1rem; }
+            .evometer-strip { grid-template-columns: 1fr; }
+            .evometer-score {
+                border-right: none;
+                border-bottom: 1px solid #334155;
+                padding-right: 0;
+                padding-bottom: 12px;
+            }
+            .takeaways-grid, .roi-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container-narrow topbar-inner">
+            <a href="../index.html">&larr; Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard &rarr;</a>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="meta-kicker">December 28, 2026 &middot; Claude Conjecture #200 &middot; Problem #136 &middot; Rank #132</div>
+        <h1 class="post-title">Do Viral and <em>Actinomyces</em> <code>tRNA(UAU)</code> Genes Conserve a Second Isoleucine Anticodon?</h1>
+        <p class="subtitle">
+            An independent three-probe computational check across viral and marine metagenomes, 594 bacterial genomes, 14 <em>Xanthomonas</em> Tn-seq libraries, five <code>HyPhy 3</code> selection panels, five <code>OmegaFold</code> structures, and 383.7 million <code>tRNA-seq</code> reads.
+        </p>
+
+        <div class="pill-row">
+            <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/200" target="_blank" rel="noopener">Original Conjecture #200 &nearr;</a>
+            <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html#c200">Scorecard Entry (76 / 100)</a>
+            <a class="link-pill" href="../index.html">All Blog Posts</a>
+        </div>
+
+        <section class="evometer-strip" aria-label="EvoMeter Verification Summary">
+            <div class="evometer-score">
+                <div class="evometer-num">76 / 100</div>
+                <div class="evometer-lbl">H4 &middot; I4 &middot; N4 &middot; T4 &middot; D3</div>
+            </div>
+            <div>
+                <div class="evometer-verdict">PARTIAL CORROBORATION: COVARIATION, MATURE MODIFIED EXPRESSION, &amp; <code>tilS</code> DISPENSABILITY HOLD; SYNTHETASE CAUSATION OPEN</div>
+                <div class="evometer-sub">
+                    Viral five-stem <code>tRNA(UAU)</code> genes enrich 33-fold for extra-hairpin <code>GAU</code> (64.7% vs. 2.0%, <em>p</em> = 8.13 &times; 10<sup>&minus;25</sup>), rank all four inner stem pairs at the top of 136 mutual-information pairs, and show live expression with 99.7% unencoded <code>3&prime;-CCA</code> plus demethylase-sensitive anticodon-loop modifications across 383.7M <code>tRNA-seq</code> reads. Yet unequal-spacer and tree-aware <code>BUSHWHACKER</code> parsimony soften <code>GAU</code> conservation from 0.364 to 0.741, and <em>X. hortorum</em> tolerates <code>tilS</code> disruption even with a 3/5-bp shifted-<code>GAU</code> hairpin.
+                </div>
+            </div>
+        </section>
+
+        <div class="takeaways-grid">
+            <div class="takeaway-card green">
+                <div class="takeaway-title">1. Extra-Hairpin <code>GAU</code> &amp; Stem Covariation</div>
+                <div class="takeaway-body">
+                    Among distinct viral five-stem tRNAs closing &ge;4/5 base pairs, 22 of 34 <code>UAU</code> genes carry central <code>GAU</code> versus 15 of 767 controls (<em>p</em> = 8.13 &times; 10<sup>&minus;25</sup>). Native flanks pair at 4.35/5 bp versus 3.04/5 swapped, and all four inner stem pairs capture ranks #1&ndash;#4 in mutual information across 136 position pairs.
+                </div>
+            </div>
+            <div class="takeaway-card">
+                <div class="takeaway-title">2. Clade-Wide <code>tilS</code> Loss &amp; <em>Xanthomonas</em> Tn-Seq</div>
+                <div class="takeaway-body">
+                    Six-frame <code>SQUINT v0.2.5</code> scans detect <code>tilS</code> in 0 of 58 <em>Actinomyces</em> species (57 carry five-stem <code>tRNA(UAU)+GAU</code>) versus 99 of 100 relatives. In <em>X. hortorum</em> Tn-seq, the <code>tRNA(UAU)</code>-bearing strain tolerates 12/15 <code>tilS</code> and 2/4 <code>tRNA-Ile2</code> TA insertions despite carrying a weakened 3/5-bp shifted-<code>GAU</code> variant.
+                </div>
+            </div>
+            <div class="takeaway-card orange">
+                <div class="takeaway-title">3. Ancestry Inflation &amp; Synthetase Selection</div>
+                <div class="takeaway-body">
+                    Equal-spacer viral pairs give a 0.364 triplet substitution ratio, which rises to 0.754 in unequal-spacer pairs and 0.741 under <code>BUSHWHACKER</code> Fitch parsimony. In 36-taxon <code>ileS</code> alignments, <em>Actinomyces</em> shows intensified full-gene selection over <code>tilS+</code> relatives (<code>RELAX</code> <em>K</em> = 1.27, <em>p</em> = 0.0055), yet hairpin-less <em>Bifidobacterium</em> shows tighter constraint than <em>Actinomyces</em> (<em>K</em> = 0.33).
+                </div>
+            </div>
+            <div class="takeaway-card verm">
+                <div class="takeaway-title">4. Live <code>3&prime;-CCA</code> Maturation &amp; AlkB Rescue</div>
+                <div class="takeaway-body">
+                    Across 40 public <code>tRNA-seq</code> runs (383.7M reads), tongue samples yield 212 hairpin-spanning <em>Actinomyces</em> <code>UAU+GAU</code> reads (99.7% unencoded <code>3&prime;-CCA</code>), while seawater yields 21 marine hairpin-spanning reads. AlkB demethylation boosts <em>Actinomyces</em> <code>UAU+GAU</code> read counts 4.7-fold and drops <code>C32&ndash;U36</code> reverse-transcription mismatches from 8.6&ndash;13.5% to 0.0&ndash;4.6%.
+                </div>
+            </div>
+        </div>
+
+        <div class="callout-amber">
+            <strong>Core Mechanistic Gap:</strong> Everything required for an active, folded, post-transcriptionally matured, and enzymatically modified <code>tRNA(UAU)</code> with a covariation-supported extra <code>GAU</code> hairpin holds in vivo. What comparative genomics cannot settle is whether host IleRS actually binds that second hairpin as an aminoacylation cue, or whether <code>UAU</code> alone suffices once modified, as seen in hairpin-less <em>Bifidobacterium</em> and in the 3/5-bp <em>Xanthomonas</em> carrier.
+        </div>
+
+        <h2>Viral Extra-Hairpin Specificity, Stem Covariation, &amp; Ancestry Inflation</h2>
+        <p>
+            Custom C++17 cloverleaf scanning across phage genomes and 40 marine metagenomic assemblies recovers 1,093 distinct five-stem viral tRNA architectures, including 801 structures closing at least four of five extra-stem base pairs. Among those strict &ge;4/5-bp structures, <code>GAU</code> occupies the center of the seven-nucleotide extra loop in 22 of 34 <code>UAU</code> genes (64.7%) compared with 15 of 767 non-<code>UAU</code> controls (2.0%; Fisher <em>p</em> = 8.13 &times; 10<sup>&minus;25</sup>). Including 3/5-bp candidates preserves the same 30-fold enrichment (26 of 40 vs. 23 of 1,053, <em>p</em> = 5.43 &times; 10<sup>&minus;29</sup>). Every viral <code>UAU+GAU</code> gene retains <code>A37</code> (26 of 26 vs. 858 of 1,067 controls), matching standard isoleucine anticodon-loop chemistry.
+        </p>
+        <p>
+            Structural covariation rules out neutral spacer insertions, while sequence divergence refutes recent anticodon self-duplication. Native flanking stems pair at a mean of 4.35 of 5 bp (84.6% &ge;4 bp), whereas random cross-gene flank swaps drop to 3.04 bp (31.2% &ge;4 bp). Across all 136 position pairs of the 17-nt extra hairpin in 40 distinct viral <code>UAU</code> genes, ranks #1 (1.517 bits, positions 3:13), #2 (1.123 bits, 4:12), #3 (1.104 bits, 1:15), and #4 (1.078 bits, 2:14) belong strictly to the four inner stem base pairs. Sequence identity between the anticodon arm and the extra hairpin averages just 0.305, indistinguishable from non-<code>UAU</code> controls at 0.299.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_200_fig1_specificity_covariation.png" alt="Viral extra-hairpin GAU specificity, native versus swapped flank pairing, ancestry-controlled versus tree-aware substitution rate ratios, and mutual-information covariation ranks across 136 position pairs">
+            <figcaption><strong>Figure 1.</strong> Viral specificity, covariation, and ancestry sensitivity. <strong>A.</strong> Extra-hairpin <code>GAU</code> enrichment (64.7% vs. 2.0%, <em>p</em> = 8.13 &times; 10<sup>&minus;25</sup>), 100% <code>A37</code> conservation, and native stem pairing (84.6% vs. 31.2% swapped) hold cleanly, while the equal-spacer substitution ratio (0.36) weakens to 0.75 in unequal-spacer pairs and 0.74 under <code>BUSHWHACKER</code> Fitch parsimony. <strong>B.</strong> Mutual information across 136 pairs of positions in 40 viral <code>UAU</code> extra hairpins ranks all four inner Watson-Crick stem base pairs at #1&ndash;#4 (1.08&ndash;1.52 bits).</figcaption>
+        </figure>
+
+        <p>
+            Phylogenetic controls validate the original conjecture&rsquo;s caution regarding shared ancestry. Nearest-neighbor viral <code>UAU</code> pairs sharing identical spacer lengths (<em>n</em> = 21) mutate the central triplet at 3 of 63 positions versus 11 of 84 flanking loop bases, a rate ratio of 0.364 (<em>p</em> = 0.154). However, unequal-spacer pairs (<em>n</em> = 14) yield 13 of 42 triplet changes versus 23 of 56 flanking changes (ratio 0.754), and an explicit 40-taxon <code>BUSHWHACKER</code> tree with Fitch parsimony counts five triplet changes (1.67 per site) against nine flanking changes (2.25 per site), giving a tree-aware ratio of 0.741 (<em>p</em> = 0.783).
+        </p>
+
+        <h2>Clade-Wide <code>tilS</code> Loss, Hairpin-Less Bifidobacteria, &amp; <em>Xanthomonas</em> Tn-Seq</h2>
+        <p>
+            Two-pass <code>SQUINT v0.2.5</code> protein and six-frame searches across 594 bacterial genomes confirm an unbroken evolutionary tradeoff across <em>Actinomycetaceae</em>. None of the 20 named <em>Actinomyces</em> assemblies or 38 GTDB <em>Actinomyces</em> species carry <code>tilS</code>, yet 20 of 20 named and 37 of 38 GTDB species encode the five-stem <code>tRNA(UAU)+GAU</code> gene while maintaining 0.91&ndash;0.94 <code>AUA</code> codons per 1,000 codons. Across 100 neighboring <em>Actinomycetaceae</em> species, 99 retain <code>tilS</code> (2.58 <code>AUA</code> per 1,000 codons) and zero carry the five-stem tRNA. Conversely, 150 <em>Bifidobacterium</em> genomes split cleanly: 129 retain <code>tilS</code> with zero <code>UAU</code> tRNAs, while 21 lack <code>tilS</code> and rely entirely on hairpin-less four-stem <code>tRNA(UAU)</code> genes (18 of 21 detected; zero five-stem).
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_200_fig2_tils_aua_tnseq.png" alt="Bacterial tilS presence, 5-stem versus 4-stem tRNA(UAU) distribution, AUA codon frequency across 594 genomes, and Xanthomonas hortorum Tn-seq transposon insertion tolerance">
+            <figcaption><strong>Figure 2.</strong> Comparative bacterial <code>tilS</code> loss and <em>Xanthomonas</em> transposon genetics. <strong>A.</strong> Across 594 genomes scanned with <code>SQUINT v0.2.5</code>, <em>Actinomyces</em> pairs complete <code>tilS</code> absence (0/58) with five-stem <code>tRNA(UAU)+GAU</code> (57/58) and halved <code>AUA</code> usage (0.91&ndash;0.94 vs. 2.58/1k in <code>tilS+</code> relatives), whereas <code>tilS&minus;</code> bifidobacteria carry only four-stem <code>tRNA(UAU)</code>. <strong>B.</strong> Across 14 <em>X. hortorum</em> Tn-seq libraries, strain CFBP8641 tolerates 12/15 <code>tilS</code> and 2/4 <code>tRNA-Ile2(CAU)</code> insertions alongside 3/5 insertions in its 3/5-bp <code>tRNA(UAU)</code> locus, while sister strains lacking <code>tRNA(UAU)</code> show 0/4 insertions in <code>tRNA-Ile2</code>.</figcaption>
+        </figure>
+
+        <p>
+            Public transposon sequencing across 14 <em>Xanthomonas hortorum</em> libraries confirms functional redundancy between <code>tRNA(UAU)</code> and the <code>TilS</code>/<code>tRNA-Ile2</code> axis, with an unexpected structural twist. In strain CFBP8641, pooled insertions cover 12 of 15 TA sites in <code>tilS</code> (530 reads) and 2 of 4 TA sites in <code>tRNA-Ile2(CAU)</code> (140 reads), while essential controls <code>ileS</code> (0 of 41), <code>rpoB</code> (0 of 57), and both <code>tRNA-Ile1(GAU)</code> copies (0 of 5 each) remain empty. Sister strains CFBP8638 and CFBP8642 lack <code>tRNA(UAU)</code> and allow zero insertions in <code>tRNA-Ile2</code> (0 of 4) and at most one site in <code>tilS</code>. Surprisingly, CFBP8641 maps 333 reads across 3 of 5 TA sites specifically to the 3/5-bp <em>pv. vitians</em> allele rather than the 5/5-bp <em>pv. gardneri</em> allele (0 reads). Its seven-nucleotide loop carries <code>CCAGAUA</code>, shifting <code>GAU</code> by one position on a weakened three-pair stem yet still rescuing <code>tilS</code> loss.
+        </p>
+
+        <h2>Synthetase Domain Selection &amp; 3D Structure in <code>HyPhy 3</code> and <code>OmegaFold</code></h2>
+        <p>
+            Joint <code>WALRUS</code> codon alignments, <code>BUSHWHACKER</code> trees, and <code>HyPhy 3</code> tests across 36 <em>Actinomycetales</em> and <em>Bifidobacterium</em> <code>ileS</code> orthologs reveal no adaptive relaxation specific to the five-stem architecture. Full-length <code>ileS</code> evolves under slightly intensified selection in five-stem <em>Actinomyces</em> relative to <code>tilS+</code> relatives (<code>RELAX</code> <em>K</em> = 1.27, <em>p</em> = 0.0055). Separating the N-terminal Rossmann catalytic half (745 codons, &omega; = 0.087) from the C-terminal zinc-binding and anticodon-binding domains (458 codons, &omega; = 0.138) yields 50 <code>S-PRIME</code> biophysical constraint sites (<em>q</em> &le; 0.10) and 29 <code>MEME</code> episodic sites, yet <code>RELAX</code> detects zero shift against <code>tilS+</code> relatives in the C-terminal domain (<em>K</em> = 13.36, <em>p</em> = 0.248).
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_200_fig3_hyphy3_omegafold.png" alt="HyPhy 3 domain-split dN/dS, S-PRIME biophysical constraint percentages, RELAX comparisons, and OmegaFold pLDDT plus 92-point Shrake-Rupley core burial across 5 structures">
+            <figcaption><strong>Figure 3.</strong> Synthetase evolutionary rates and structural stability. <strong>A.</strong> Across 36 <em>Actinomycetales</em> and <em>Bifidobacterium</em> <code>ileS</code> sequences, global &omega; rises from 0.087 in the Rossmann core to 0.138 in the C-terminal ABD+ZBD (10.9% <code>S-PRIME</code> sites, <em>q</em> &le; 0.10), while hairpin-less <em>Bifidobacterium</em> shows stronger constraint than <em>Actinomyces</em> (<code>RELAX</code> <em>K</em> = 0.33, <em>p</em> = 1.5 &times; 10<sup>&minus;4</sup>). In 20 <em>Xanthomonas</em> orthologs, <code>tilS</code> evolves faster (&omega; = 0.231) than <code>ileS</code> (&omega; = 0.130) without relaxation in <code>tRNA(UAU)</code> carriers. <strong>B.</strong> Single-sequence <code>OmegaFold</code> folds achieve 88.1&ndash;90.8 mean pLDDT and 40.7&ndash;42.2% core burial across all five C-terminal IleRS and full TilS structures.</figcaption>
+        </figure>
+
+        <p>
+            Contrasting <em>Actinomyces</em> directly against <code>tilS&minus;</code> hairpin-less <em>Bifidobacterium</em> flips the expectation: <em>Bifidobacterium</em> exhibits significantly stronger purifying stringency across both the C-terminal ABD+ZBD (<em>K</em> = 0.328, <em>p</em> = 1.53 &times; 10<sup>&minus;4</sup>) and the Rossmann core (<em>K</em> = 0.591, <em>p</em> = 4.31 &times; 10<sup>&minus;12</sup>), though 45% amino-acid divergence introduces localized alignment caveats across 12 taxa. In 20 <em>Xanthomonas</em> strains, neither <code>ileS</code> (<em>K</em> = 1.06, <em>p</em> = 0.369) nor <code>tilS</code> (<em>K</em> = 1.47, <em>p</em> = 0.060) relaxes in <code>tRNA(UAU)</code> carriers, and <code>Contrast-FEL</code> calls zero sites at <em>q</em> &le; 0.10 across all five panels. Single-sequence <code>OmegaFold</code> structures confirm intact folding across all lineages (mean pLDDT 88.1&ndash;90.8; 40.7&ndash;42.2% buried residues by 92-point Shrake-Rupley SASA), including a tightly buried <code>SGGxDS</code> catalytic loop in <em>X. hortorum</em> TilS (pLDDT 92.8&ndash;96.4).
+        </p>
+
+        <h2>Live Transcription, Unencoded <code>3&prime;-CCA</code>, &amp; Demethylase RT Signatures</h2>
+        <p>
+            Streaming 383.7 million reads across 40 public <code>tRNA-seq</code> libraries (16 human tongue runs and 24 surface seawater runs) verifies live, processed transcription in both ecosystems. In tongue scrapings, <em>Actinomyces</em> <code>tRNA(UAU)+GAU</code> generates 2,123 mapped reads, including 212 molecules spanning the entire extra hairpin, 151 full-length molecules, and 2,019 reads terminating in <code>3&prime;-CCA</code>, of which 2,013 (99.7%) lack genomically encoded <code>CCA</code>. An uncultured tongue <em>Actinomyces</em> species contributes 193 hairpin-spanning reads alone. In seawater, the marine five-stem <code>tRNA(UAU)+GAU</code> family yields 180 mapped reads with 21 full hairpin-spanning, <code>3&prime;-CCA</code>-tailed molecules and zero detection in tongue.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_200_fig4_trnaseq_focaloop.png" alt="Multi-ecosystem tRNA-seq read counts, 3'-CCA tailing, hairpin-spanning counts across 383.7M reads, and AlkB demethylase-sensitive reverse-transcription mismatch profiles across positions C32 to A37">
+            <figcaption><strong>Figure 4.</strong> In-vivo <code>tRNA-seq</code> maturation and modification across 383.7M reads. <strong>A.</strong> Hairpin-spanning <code>ACT_UAU_GAU</code> molecules appear exclusively in tongue (212 reads; 99.7% unencoded <code>3&prime;-CCA</code>), whereas marine <code>MAR_UAU_GAU</code> spans the hairpin exclusively in ocean samples (21 reads). Offline <code>Focaloop v0.5.8</code> contrasts preserve alpha-wealth control (0.045 &rarr; 0.033) with zero new bytes. <strong>B.</strong> AlkB demethylase treatment collapses reverse-transcription mismatches on <code>ACT_UAU_GAU</code> across anticodon-loop bases <code>C32&ndash;U36</code> (from 8.6&ndash;13.5% untreated down to 0.0&ndash;4.6% treated).</figcaption>
+        </figure>
+
+        <p>
+            Comparing AlkB demethylase-treated against untreated tongue libraries uncovers direct enzymatic modification on the expressed <em>Actinomyces</em> <code>UAU</code> anticodon loop. Demethylation increases total <code>ACT_UAU_GAU</code> read recovery 4.7-fold (1,753 vs. 370 reads) and suppresses reverse-transcription misincorporation across <code>C32</code> (11.8% &rarr; 0.0%), <code>U33</code> (13.4% &rarr; 2.2%), wobble <code>U34</code> (13.4% &rarr; 2.2%), and <code>U36</code> (8.7% &rarr; 0.0%), while <code>A37</code> remains low (3.5&ndash;4.6%). Four chained offline <code>Focaloop v0.5.8</code> contrasts executed against a sealed 54.5-KB archive (zero new bytes, network sockets blocked) confirm 11&ndash;12 ecosystem differentially expressed tRNAs between tongue and ocean and two AlkB-boosted <em>Actinomyces</em> leucine tRNA DEGs.
+        </p>
+
+        <h2>Provenance &amp; Quantitative Summary</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Evidence Stream</th>
+                        <th>Sample / Reference Scope</th>
+                        <th>Primary Quantitative Result</th>
+                        <th>Key Caveat / Control Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1a. Viral Specificity &amp; MI</strong></td>
+                        <td>Phages, RefSeq viral, <code>OL539447.1</code>, &amp; 40 Logan marine runs (<code>SRR31805818..SRR31951251</code>) + reversed controls</td>
+                        <td>&ge;4/5 bp: 22/34 <code>UAU+GAU</code> (64.7%) vs. 15/767 ctrl (2.0%, <em>p</em> = 8.13 &times; 10<sup>&minus;25</sup>); <code>A37</code> 26/26 (100%); native stem 4.35/5 vs. 3.04/5 swapped; MI ranks #1&ndash;#4 all inner stem bps (1.08&ndash;1.52 bits)</td>
+                        <td>Reversed controls yield 140 hits at score &ge;86; equal-spacer sub. ratio (0.364, <em>n</em> = 21) weakens to 0.754 (unequal, <em>n</em> = 14) and 0.741 (40-taxon <code>BUSHWHACKER</code> Fitch)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1b. Bacterial <code>tilS</code> &amp; <code>AUA</code></strong></td>
+                        <td>594 genomes: 20 named <em>Actinomyces</em> (<code>GCF_001553565.1..GCF_900637975.1</code>), 38 GTDB <em>Actinomyces</em>, 100 relatives, 150 <em>Bifidobacterium</em>, 286 <em>Xanthomonadaceae</em></td>
+                        <td><em>Actinomyces</em>: 0/58 <code>tilS+</code>, 57/58 5-stem <code>UAU+GAU</code>, <code>AUA</code> 0.91&ndash;0.94/1k; relatives: 99/100 <code>tilS+</code>, 0/100 5-stem, <code>AUA</code> 2.58/1k; <em>Bifidobacterium</em> <code>tilS&minus;</code>: 18/21 4-stem, 0/21 5-stem</td>
+                        <td><code>GCF_00010425.1</code> and 20 sister <code>tilS&minus;</code> bifidobacteria decode <code>AUA</code> without any extra hairpin</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1c. <em>X. hortorum</em> Tn-seq</strong></td>
+                        <td>14 <code>SRP604151</code> libraries (<code>SRR34747056..SRR34747069</code>): <code>CFBP8641</code>, <code>CFBP8638</code>, <code>CFBP8642</code></td>
+                        <td><code>CFBP8641</code>: <code>tilS</code> 12/15 TA sites (530r), <code>tRNA-Ile2</code> 2/4 (140r), <code>LM16388</code> <code>UAU</code> 3/5 (333r); sisters: <code>tRNA-Ile2</code> 0/4, <code>tilS</code> &le;1/15; controls <code>ileS</code> 0/41, <code>rpoB</code> 0/57</td>
+                        <td><code>CFBP8641</code> carries 3/5-bp <em>pv. vitians</em> allele (<code>GCF_012922175.1</code>, loop <code>CCAGAUA</code>) rather than 5/5-bp <em>pv. gardneri</em> (<code>GCF_001009295.1</code>, 0r)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. <code>HyPhy 3</code> &amp; <code>OmegaFold</code></strong></td>
+                        <td>36-taxon <em>Actinomycetales</em>/<em>Bifidobacterium</em> <code>ileS</code> (full 1,203, Rossmann 745, ABD 458) + 20 <em>Xanthomonas</em> (<code>ileS</code> 976, <code>tilS</code> 487); 5 <code>OmegaFold</code> PDBs</td>
+                        <td>Full <code>ileS</code> <code>RELAX</code> vs. <code>tilS+</code>: <em>K</em> = 1.27 (<em>p</em> = 0.0055); ABD &omega; = 0.138 (50 <code>S-PRIME</code> <em>q</em> &le; 0.10) vs. Rossmann 0.087; <code>OmegaFold</code> mean pLDDT 88.1&ndash;90.8, core burial 40.7&ndash;42.2%</td>
+                        <td><em>Bifidobacterium</em> shows tighter constraint than <em>Actinomyces</em> (ABD <em>K</em> = 0.328, <em>p</em> = 1.53 &times; 10<sup>&minus;4</sup>); <em>Xanthomonas</em> <code>ileS</code>/<code>tilS</code> show no relaxation; <code>Contrast-FEL</code> <em>q</em> &le; 0.10 = 0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. <code>tRNA-seq</code> &amp; <code>Focaloop</code></strong></td>
+                        <td>40 runs (383,677,876 reads): 16 tongue <code>GSE304916</code> (<code>PRJNA1303440</code>) + 24 ocean <code>PRJNA1201851</code>; sealed 54.5-KB <code>c200.focaloop.tar.zst</code></td>
+                        <td>Tongue <code>ACT_UAU_GAU</code>: 2,123r, 212 span hp (193 on <code>GCA_915063485.1</code>), 2,013/2,019 (99.7%) unencoded <code>3&prime;-CCA</code>; AlkB boosts 4.7&times; &amp; cuts <code>C32&ndash;U36</code> RT errors 8.6&ndash;13.5% &rarr; 0.0&ndash;4.6%; ocean <code>MAR_UAU_GAU</code> 21 span hp</td>
+                        <td>4 offline <code>Focaloop</code> queries (0 B new, sockets blocked) detect 11&ndash;12 ecosystem DEGs and 2 AlkB-boosted <code>ACT_LEU</code> DEGs (<code>ACT_UAU_GAU</code> remains below per-gene DESeq2 power)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Wet-Lab Triage ROI: Resolving Synthetase Recognition Without Whole-Phage Screens</h2>
+        <p>
+            Further metagenomic mining cannot prove whether the extra <code>GAU</code> hairpin directly recruits isoleucyl-tRNA synthetase. Because <em>Actinomyces</em> grows slowly and marine hosts remain largely uncultured, routing straight to a single purified biochemical aminoacylation experiment cuts validation cost by ninefold.
+        </p>
+
+        <div class="roi-grid">
+            <div class="roi-box">
+                <div class="roi-cost">$118,000 Standard Plan</div>
+                <p style="font-size:0.90rem; color:var(--muted); margin:0;">
+                    <strong>Range $90k&ndash;$148k:</strong> Multi-strain anaerobic genetic knockouts in <em>Actinomyces</em> plus <em>X. hortorum</em> allelic replacements across <code>tilS</code> and <code>tRNA(UAU)</code> ($44k), whole-proteome shotgun MS/MS for <code>AUA</code>-decoding mistranslation ($32k), broad heterologous suppressor-phage library screens ($24k), and full-panel tRNA crystallization ($18k).
+                </p>
+            </div>
+            <div class="roi-box triaged">
+                <div class="roi-cost">$12,800 Triaged Plan (9.2&times; Lower)</div>
+                <p style="font-size:0.90rem; color:#134e4a; margin:0;">
+                    <strong>Savings $105,200 (89.2%):</strong> Skip uncultured marine host isolation, skip broad proteomics, and skip multi-species <code>tilS</code> annotation checks (0/58 already verified). Run one purified recombinant <em>Actinomyces</em> and <em>Xanthomonas</em> IleRS in-vitro aminoacylation titration comparing wild-type five-stem <code>tRNA(UAU)+GAU</code>, a <code>GAU&rarr;AAA/CAU</code> loop-swap mutant, a stem-disrupted mutant, and the natural 3/5-bp <em>X. hortorum</em> <code>CCAGAUA</code> allele ($7.8k), paired with targeted LC-MS/MS of <code>U34/C32</code> modifications ($5.0k).
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container-narrow">
+        <div><a href="../index.html">&larr; Back to Blog Home</a> &middot; <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard</a></div>
+        <div>Conjecture #200 Evaluation &middot; Pure In-House Stack (SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8)</div>
+    </footer>
+</body>
+
+</html>
