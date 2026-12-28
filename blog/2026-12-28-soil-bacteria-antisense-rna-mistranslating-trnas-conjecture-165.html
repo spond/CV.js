@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Soil Bacteria Silence Mistranslating tRNAs With Antisense RNAs? Conjecture #165 | Sergei L. Kosakovsky Pond</title>
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Do Soil Bacteria Silence Mistranslating tRNAs With Antisense RNAs? Conjecture #165">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-28-soil-bacteria-antisense-rna-mistranslating-trnas-conjecture-165.html">
+    <meta name="twitter:description" content="Across 1,880 genomes, 4 aaRS selection panels, and 31.38M soil RNA reads, promoter-anchored antisense RNAs paired with G3:U70-conflicting tRNAs hold cleanly—while 3'-tail immaturity leaves in vivo silencing unproven.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_165_card.png">
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="Do Soil Bacteria Silence Mistranslating tRNAs With Antisense RNAs? Conjecture #165">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-28-soil-bacteria-antisense-rna-mistranslating-trnas-conjecture-165.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_165_card.png">
+    <meta property="og:description" content="Independent evaluation of Claude Conjecture #165 (Problem #133) using custom C++17 scanners, SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, and Focaloop v0.5.8.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111827;
+            --muted: #4b5563;
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: #e2e8f0;
+            --blue: #0072b2;
+            --green: #009e73;
+            --orange: #d97706;
+            --verm: #c2410c;
+            --navy: #0f172a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            color: var(--ink);
+            background: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-narrow {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            margin-bottom: 34px;
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .topbar a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+        }
+
+        .topbar a:hover { text-decoration: underline; }
+
+        .meta-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.80rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        h1.post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.75rem;
+            line-height: 1.12;
+            font-weight: 400;
+            margin: 0 0 14px 0;
+            color: var(--navy);
+        }
+
+        .subtitle {
+            font-size: 1.12rem;
+            color: var(--muted);
+            margin: 0 0 20px 0;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .link-pill {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .link-pill:hover {
+            background: #eef6fb;
+            border-color: var(--blue);
+        }
+
+        .evometer-strip {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 18px;
+            align-items: center;
+            background: var(--navy);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 26px;
+        }
+
+        .evometer-score {
+            text-align: center;
+            padding-right: 18px;
+            border-right: 1px solid #334155;
+        }
+
+        .evometer-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.15rem;
+            font-weight: 700;
+            color: #7ce8c8;
+            line-height: 1.05;
+        }
+
+        .evometer-lbl {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .evometer-verdict {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #7ce8c8;
+            margin-bottom: 4px;
+        }
+
+        .evometer-sub {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+
+        .takeaways-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .takeaway-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--blue);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .takeaway-card.green { border-top-color: var(--green); }
+        .takeaway-card.orange { border-top-color: var(--orange); }
+        .takeaway-card.verm { border-top-color: var(--verm); }
+
+        .takeaway-title {
+            font-weight: 700;
+            font-size: 0.94rem;
+            margin-bottom: 6px;
+            color: var(--navy);
+        }
+
+        .takeaway-body {
+            font-size: 0.90rem;
+            color: var(--muted);
+            line-height: 1.52;
+        }
+
+        .callout-amber {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-left: 5px solid var(--orange);
+            border-radius: 8px;
+            padding: 15px 18px;
+            margin: 22px 0;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.85rem;
+            font-weight: 400;
+            color: var(--navy);
+            margin: 34px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        p {
+            margin: 0 0 16px 0;
+            font-size: 1.02rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.87em;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+
+        figure.fig-card {
+            margin: 26px 0;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+
+        figure.fig-card img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+        }
+
+        figure.fig-card figcaption {
+            margin-top: 10px;
+            font-size: 0.89rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0 26px 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.89rem;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--surface);
+            font-weight: 700;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 20px 0 26px 0;
+        }
+
+        .roi-box {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            background: var(--surface);
+        }
+
+        .roi-box.triaged {
+            background: #f0fdfa;
+            border-color: #99f6e4;
+        }
+
+        .roi-cost {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .roi-box.triaged .roi-cost { color: #0f766e; }
+
+        footer {
+            margin-top: 46px;
+            padding: 24px 0 42px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.90rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 720px) {
+            h1.post-title { font-size: 2.1rem; }
+            .evometer-strip { grid-template-columns: 1fr; }
+            .evometer-score {
+                border-right: none;
+                border-bottom: 1px solid #334155;
+                padding-right: 0;
+                padding-bottom: 12px;
+            }
+            .takeaways-grid, .roi-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container-narrow topbar-inner">
+            <a href="../index.html">&larr; Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard &rarr;</a>
+        </div>
+    </header>
+
+    <main class="container-narrow">
+        <div class="meta-kicker">Genome Gazing · Conjecture #165 (Problem #133) · December 28, 2026</div>
+        <h1 class="post-title">Do Soil Bacteria Silence Mistranslating tRNAs With Downstream Antisense RNAs?</h1>
+        <p class="subtitle">An independent computational test across 1,880 bacterial genomes, four synthetase selection panels, five 3D structural models, and 31.38 million soil RNA reads.</p>
+
+        <div class="pill-row">
+            <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/165" target="_blank" rel="noopener">Original Conjecture #165</a>
+            <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">All Conjecture Evaluations</a>
+        </div>
+
+        <section class="evometer-strip" aria-label="EvoMeter verdict">
+            <div class="evometer-score">
+                <div class="evometer-num">77 / 100</div>
+                <div class="evometer-lbl">EvoMeter Score</div>
+            </div>
+            <div>
+                <div class="evometer-verdict">VERDICT: SUPPORTED ARCHITECTURE &amp; +7 TSS TRANSCRIPTION; IN VIVO SILENCING UNPROVEN</div>
+                <div class="evometer-sub"><strong>Formula:</strong> <code>8H + 5min(I, H+1) + 4N + 2T + D</code> with <code>H=4, I=4, N=4, T=3, D=3</code>. Genomic pairing, promoter purifying selection, and promoter-anchored ONT initiation replicate cleanly; unstranded ds-cDNA and 60% unprocessed 3&prime; tRNA-like tails keep live cellular silencing open.</div>
+            </div>
+        </section>
+
+        <section class="takeaways-grid" aria-label="Key Takeaways">
+            <div class="takeaway-card verm">
+                <div class="takeaway-title">613 Complete Loci &amp; 99.6% Conflict</div>
+                <div class="takeaway-body">A custom C++17 cloverleaf scanner found 613 complete loci across 1,880 genomes (609 Acidobacteriota), with 492 of 494 determinant-assigned loci (100% in 2025+ assemblies) pairing Ala <code>G3:U70</code> or Ser/Leu bodies with mismatched anticodons.</div>
+            </div>
+            <div class="takeaway-card green">
+                <div class="takeaway-title">Promoters Conserved at 0.224&times; Flank Rate</div>
+                <div class="takeaway-body">Across 16 homologous clusters, sigma-70 <code>-35/-10</code> boxes diverge at 0.047 vs. 0.182 in intergenic flanks. Solitary antisense excess hits +494 in <em>Sulfotelmatobacter</em> yet reverses to &minus;29 in <em>Actinomycetota</em>.</div>
+            </div>
+            <div class="takeaway-card orange">
+                <div class="takeaway-title">Host Synthetases Lock Down (K = 19–47)</div>
+                <div class="takeaway-body"><code>HyPhy 3 RELAX</code> finds intensified purifying selection—not active-pocket drift—across carrier AlaRS, ArgRS, SerRS, and LeuRS. <code>OmegaFold</code> shows buried cores twice as constrained as exposed surfaces.</div>
+            </div>
+            <div class="takeaway-card">
+                <div class="takeaway-title">73/98 ONT Starts Peak at +7 TSS</div>
+                <div class="takeaway-body">In soil nanopore cDNA, 73 of 98 antisense reads start within &plusmn;3 nt of the predicted +7 TSS (mode &minus;1 nt, 0 in five shifted controls), while 60.0% of sense tRNA-like reads keep &gt;10 nt 3&prime; tails.</div>
+            </div>
+        </section>
+
+        <div class="callout-amber">
+            <strong>Claim under test:</strong> <em>&ldquo;Some soil bacteria may encode antisense RNAs that silence their own mistranslating tRNAs.&rdquo;</em> The conjecture traces <em>Acidobacteriota</em> tRNA-like elements whose identity determinants clash with their anticodons, paired with a downstream antisense stem driven by an independent sigma-70 promoter and rho-independent terminator.
+        </div>
+
+        <h2>De Novo Cloverleaf &amp; Determinant Architecture Across 1,880 Genomes</h2>
+        <p>
+            Weird genetic switches demand hard numbers. To test Conjecture #165 without relying on legacy tRNA finders, a fresh C++17 and OpenMP scanner walked 1,880 bacterial genomes looking directly for paired acceptor, D, anticodon, and T stems coupled to a downstream antisense motif matching positions 33&ndash;37. Out of 174,347 candidate cloverleaf structures, 613 carry the full downstream antisense cassette, a sigma-70 promoter, and a rho-independent terminator. Nearly all sit in <em>Acidobacteriota</em>. Specifically, 609 come from <em>Acidobacteriota</em>—led by 558 in <em>Sulfotelmatobacter</em>—alongside just four stray cases in <em>Chloroflexota</em>, while every single one of those 613 loci retains at least 11 of 12 canonical acceptor and T-stem base pairs.
+        </p>
+        <p>
+            Sufficient identity determinants expose the core biochemical paradox cleanly. When an alanyl-tRNA synthetase sees a <code>G3:U70</code> base pair in the acceptor stem, it charges alanine regardless of the anticodon sitting thirty bases away. Across all 494 complete loci assignable by strict sufficient body rules (alanyl <code>G3:U70</code>, histidyl <code>G-1+C73</code>, seryl long variable arm plus <code>G73</code>, or leucyl long variable arm plus <code>A73</code>), 492 conflict with their own anticodon, reaching 100.0% conflict across 98 loci discovered inside newly deposited late-2025 <em>Acidobacteriota</em> genomes. Ordinary host tRNAs bearing Ala, Leu, or Ser anticodons conflict just 2.1% of the time. Even arginine-anticodon loci follow suit: ordinary Arg tRNAs keep determinant <code>A20</code> at 97.4% frequency, whereas tRNA-like Arg-anticodon elements drop to 32.5%.
+        </p>
+        <p>
+            Shuffled and swapped controls confirm the pairing is real. Swapping anticodon arms across 25 unrelated loci yielded only 18 complete cassettes in 4.33 million pairs, an ~850-fold drop below native downstream pairing, while T-arm controls fell 204-fold and dinucleotide-shuffled downstream flanks produced zero complete hits across 20,820 trials. Just as important, 97.1% of complete antisense seeds avoid any 11-nucleotide match to ordinary housekeeping tRNAs inside the same genome. They stay away from essential translation.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_165_fig1_probe1_loci_controls.png" alt="Probe 1 de novo cloverleaf body-anticodon conflict and specificity controls across 1,880 genomes">
+            <figcaption><strong>Figure 1.</strong> <em>De novo</em> C++17 cloverleaf and antisense scan across 1,880 bacterial genomes. <strong>A.</strong> Sufficient body-anticodon conflict reaches 99.6% (492/494) overall and 100.0% (98/98) in 2025+ <em>Acidobacteriota</em>, versus 2.1% in ordinary Ala/Leu/Ser tRNAs; tRNA-like Arg-anticodon loci also lose determinant <code>A20</code> (67.5% absent vs. 2.6% in ordinary Arg). <strong>B.</strong> Native pos 33&ndash;37 pairing outperforms arm-swaps (~850&times;), T-arm controls (204&times;), and dinucleotide shuffles (0 complete hits), while 97.1% avoid host ordinary tRNAs.</figcaption>
+        </figure>
+
+        <h2>Solitary Antisense Excess, Mobile Neighborhoods &amp; Promoter Constraint</h2>
+        <p>
+            Does the antisense arm ever live without a sense partner? Counting solitary <code>pos 33&ndash;37</code> antisense promoters against matched GC-preserving decoys reveals a stark phylum split. In <em>Sulfotelmatobacter</em>, real solitary antisense hits exceed decoys by 494 across 433 genomes (+1.14 per genome), whereas <em>Actinomycetota</em> flip negative to &minus;29 across 300 genomes (&minus;0.097 per genome). Meanwhile, <code>SQUINT v0.2.5</code> searches within &plusmn;4 kb of complete cassettes detect adjacent toxin-antitoxin or mobile-element proteins at 21.1% of loci, more than double the 8.9% baseline near ordinary tRNAs (Fisher exact <em>p</em> = 0.0017), suggesting phage- or plasmid-borne dissemination rather than solitary decay.
+        </p>
+        <p>
+            Sequence divergence across homologous loci clinches the promoter case. Across 16 homologous <em>Acidobacteriota</em> clusters comprising 208 pairwise comparisons, predicted <code>-35/-10</code> promoter hexamers accumulate only 0.047 substitutions per site compared with 0.182 across the intervening neutral gap, yielding a bootstrap ratio of 0.224&times; (95% CI 0.139&ndash;0.313) well under the 0.50&times; purifying selection threshold.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_165_fig2_probe1_solitary_promoter.png" alt="Solitary antisense excess by phylum, SQUINT TA/mobile linkage, and homologous promoter Jukes-Cantor divergence">
+            <figcaption><strong>Figure 2.</strong> Lineage distribution, genomic neighborhoods, and promoter conservation. <strong>A.</strong> Mean solitary antisense excess (observed minus decoy) per genome (&plusmn;95% CI) peaks in <em>Sulfotelmatobacter</em> (+1.14/genome) and reverses in <em>Actinomycetota</em> (&minus;0.097/genome); inset shows <code>SQUINT v0.2.5</code> &plusmn;4 kb toxin-antitoxin/mobile enrichment around complete cassettes (<em>p</em> = 0.0017). <strong>B.</strong> Pairwise Jukes-Cantor divergence across 16 homologous clusters (208 pairs) places <code>-35/-10</code> boxes at 0.224&times; the neutral flank rate.</figcaption>
+        </figure>
+
+        <h2>Host Synthetases Tighten Purifying Lock-In Rather Than Drifting</h2>
+        <p>
+            If mistranslating tRNA-like bodies leak into translation, host aminoacyl-tRNA synthetases could respond in two opposite ways: either evolve surface mutations to reject the rogue cloverleaf, or rely on strict purifying stasis while antisense RNA shuts the rogue down. Comparing 25 carrier <em>Acidobacteriota</em> against 25 non-carrier relatives using <code>WALRUS</code>, <code>BUSHWHACKER</code>, and <code>HyPhy 3</code> gives a decisive answer. All four synthetases—AlaRS, ArgRS, SerRS, and LeuRS—experience massive purifying intensification in carriers, with <code>RELAX</code> intensity parameters spanning <em>K</em> = 19.4 to 46.5 (all <em>p</em> &le; 4.5 &times; 10<sup>&minus;32</sup>). While <code>BUSTED</code> detects minor episodic rate bursts on small solvent-exposed subsets (4.1% of AlaRS codons at &omega; = 3.59), <code>OmegaFold</code> structural models confirm catalytic cores and editing pockets remain tightly conserved, with buried residues showing less than half the <code>FEL &beta;/&alpha;</code> ratio of exposed surfaces (0.047 vs. 0.106 in AlaRS, <em>p</em> = 1.7 &times; 10<sup>&minus;10</sup>). Directly beside the focal <em>Sulfotelmatobacter</em> locus, <code>SQUINT v0.2.5</code> and <code>OmegaFold</code> identify a well-folded class I SAM-dependent methyltransferase (pLDDT 93.3) and a UvrD-family helicase alongside a disordered 113-aa ORF (pLDDT 31.0).
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_165_fig3_probe2_hyphy3_omegafold.png" alt="HyPhy 3 RELAX selection intensification and OmegaFold AlaRS/ArgRS/SerRS SASA conservation">
+            <figcaption><strong>Figure 3.</strong> Synthetase evolution and 3D structural constraint in carrier <em>Acidobacteriota</em>. <strong>A.</strong> <code>HyPhy 3 RELAX</code> selection intensity <em>K</em> across 50-taxon carrier vs. non-carrier alignments shows strong purifying intensification (<em>K</em> = 19.4&ndash;46.5, all <em>p</em> &le; 4.5 &times; 10<sup>&minus;32</sup>). <strong>B.</strong> Spatial <code>OmegaFold</code> pLDDT and <code>FEL &beta;/&alpha;</code> profile along carrier AlaRS (720 aa). <strong>C.</strong> Buried active-site cores (relative SASA &lt; 0.20) carry less than half the replacement rate of exposed surfaces across AlaRS, ArgRS, and SerRS.</figcaption>
+        </figure>
+
+        <h2>Single-Molecule TSS Precision, Unprocessed 3&prime; Tails &amp; Offline Focaloop Tests</h2>
+        <p>
+            Transcriptomes settle half the mechanism while exposing its sharpest missing link. Across 31.38 million soil RNA reads spanning 52 runs and eight studies, a custom C++17 read scanner and a sealed <code>Focaloop v0.5.8</code> expression archive (22.58 million reads streamed; four offline zero-new-byte queries with network sockets blocked) quantify exact 5&prime; and 3&prime; boundaries. In soil nanopore cDNA, 98 reads cross complete antisense modules: all 98 are separate antisense transcripts with zero read-through, and 73 initiate within &plusmn;3 nt of the predicted +7 TSS (mode &minus;1 nt, 60 reads) versus zero reads across five shifted negative-control windows (&minus;40, &minus;30, &minus;20, +15, and +25 nt). That +7 spike aligns directly with a 31-nt 5&prime; soft-clip median matching the nanopore template-switching oligonucleotide boundary rather than random cDNA breakage.
+        </p>
+        <p>
+            Two caveats temper full functional confirmation. First, nanopore double-stranded cDNA yields symmetrical strand counts (52 plus, 46 minus), leaving single-molecule strand polarity unverified without native 5&prime;-monophosphate or direct-RNA sequencing. Second, 60.0% of sense tRNA-like reads retain unprocessed 3&prime; extensions beyond 10 nt (median +21 nt, often stopping ~48.5 nt upstream of the antisense TSS), compared with 0.76% among 21,503 ordinary tRNAs. Short-read soil and small-RNA cohorts recover only 0&ndash;3 locus reads apiece amid 98.8% ribosomal RNA background, explaining why offline <code>Focaloop</code> differential contrasts stayed unconfirmed at the holdout split gate. Whether antisense transcription actively cleaves a mature mistranslating tRNA—or whether the tRNA-like transcripts mostly stall as unprocessed precursors—now needs targeted wet-lab verification.
+        </p>
+
+        <figure class="fig-card">
+            <img src="images/conjecture_165_fig4_probe3_focaloop_tss.png" alt="ONT SRP493328 +7 TSS initiation peak, 3'-extension comparison, and multi-study/Focaloop breakdown">
+            <figcaption><strong>Figure 4.</strong> Single-molecule transcription and 3&prime;-end processing across 31.38M soil RNA reads and sealed <code>Focaloop v0.5.8</code> state. <strong>A.</strong> Nanopore soil cDNA antisense 5&prime; starts spike sharply at the predicted +7 TSS (73/98 within &plusmn;3 nt, mode &minus;1 nt, 5&prime; TSO clip median 31 nt) versus zero across five shifted windows. <strong>B.</strong> 60.0% (39/65) of tRNA-like reads retain &gt;10 nt 3&prime; tails versus 0.76% (164/21,503) of ordinary tRNAs. <strong>C.</strong> Antisense reads outnumber tRNA-like sense reads in deep nanopore soil data (98 vs. 65), while short-read studies stay sparse (0&ndash;3 reads).</figcaption>
+        </figure>
+
+        <h2>Probe Provenance &amp; Quantitative Summary</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Probe / Evidence Stream</th>
+                        <th>Sample / Reference Scope</th>
+                        <th>Primary Quantitative Result</th>
+                        <th>Key Caveat / Control Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Cloverleaf + AS Scanner</strong></td>
+                        <td>1,880 genomes (incl. <code>GCA_963715875.1</code>, <code>GCF_000014005.1</code>, <code>GCF_001006305.1</code>, <code>GCF_000199675.1</code>, <code>GCA_963695305.1</code>)</td>
+                        <td>613 complete loci (609 <em>Acidobacteriota</em>); 492/494 (99.6%) sufficient body-anticodon conflict; 98/98 in 2025+ MAGs</td>
+                        <td>~850&times; over arm-swap (18/4.33M), 204&times; over T-arm (3), 0/20,820 dinuc shuffle; 97.1% host-tRNA safe</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1b. Solitary &amp; Promoters</strong></td>
+                        <td>1,880 genomes; 16 clusters (208 pairs); <code>SQUINT v0.2.5</code> &plusmn;4 kb ORFs</td>
+                        <td>Solitary net +494 in <em>Sulfotelmatobacter</em> vs. &minus;29 in <em>Actinomycetota</em>; promoter JC 0.224&times; flank (95% CI 0.139&ndash;0.313)</td>
+                        <td>Complete loci enrich near TA/mobile ORFs (21.1% vs. 8.9%, <em>p</em> = 0.0017); solitary loci do not (5.6%, <em>p</em> = 0.31)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Synthetase Selection &amp; Fold</strong></td>
+                        <td>25 carrier vs. 25 non-carrier <em>Acidobacteriota</em> (<code>alaS</code>, <code>argS</code>, <code>serS</code>, <code>leuS</code>); 5 <code>OmegaFold</code> PDBs</td>
+                        <td><code>RELAX</code> <em>K</em> = 19.45 (<code>argS</code>), 24.25 (<code>leuS</code>), 27.53 (<code>alaS</code>), 46.53 (<code>serS</code>); buried <code>&beta;/&alpha;</code> &le; 0.5&times; exposed (<em>p</em> &le; 1.8 &times; 10<sup>&minus;4</sup>)</td>
+                        <td>No active-pocket drift toward escaping rogue tRNAs; flanking <code>OY970281.1</code> SAM-MTase (pLDDT 93.3) &amp; 113-aa IDR (31.0)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Soil Transcriptomes</strong></td>
+                        <td>31.38M reads (52 runs: <code>SRP493328</code> ONT, <code>SRP512263</code>, <code>SRP058431</code>, <code>SRP622030</code>, <code>ERP136567</code>, <code>SRP508967</code>, <code>SRP505385</code>); sealed <code>Focaloop v0.5.8</code> (935 KB zstd)</td>
+                        <td>73/98 ONT reads at +7 TSS (&plusmn;3 nt) vs. 0/0/0/0/0 in controls; 98 separate AS vs. 65 tRNA-like; 4 offline 0-byte queries</td>
+                        <td>Unstranded ds-cDNA (52+/46&minus;); 60.0% tRNA-like reads 3&prime;-extended (&gt;10 nt); offline DE queries unconfirmed on holdout split</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Wet-Lab Triage ROI: Testing Silencing Without Native Culturing</h2>
+        <p>
+            Because host <em>Sulfotelmatobacter</em> carriers are mostly uncultured soil metagenomes with hyper-purified native synthetases, blind whole-proteome screens and synthetase mutagenesis waste budget. Synthesizing wild-type and <code>-10</code>-knockout cassettes inside a heterologous reporter paired with 5&prime;-monophosphate dRNA-seq cuts consumables spend by 8.1&times;.
+        </p>
+
+        <div class="roi-grid">
+            <div class="roi-box">
+                <div class="roi-cost">$118,000 Standard Plan</div>
+                <p style="font-size:0.90rem; color:var(--muted); margin:0;">
+                    <strong>Range $85k&ndash;$150k:</strong> Enrichment culturing of slow-growing <em>Sulfotelmatobacter</em> isolates ($28k), untargeted soil dual/small-RNA/Ribo-seq ($38k), full AlaRS/ArgRS/SerRS/LeuRS aminoacylation kinetics ($32k), and whole-proteome mistranslation mass spectrometry ($20k).
+                </p>
+            </div>
+            <div class="roi-box triaged">
+                <div class="roi-cost">$14,500 Triaged Plan (8.1&times; Lower)</div>
+                <p style="font-size:0.90rem; color:#134e4a; margin:0;">
+                    <strong>Savings $103,500 (87.7%):</strong> Skip native culturing and aaRS kinetics; test 2 synthetic <code>G3:U70</code>-conflicting cassettes (wild-type vs. <code>-10</code> box knockout vs. seed-scrambled antisense) in heterologous translation reporters ($5.5k), run 5&prime;-monophosphate dRNA-seq/Northern on soil RNA ($6k), and assay <em>in vitro</em> AlaRS charging on mature vs. +62-nt 3&prime;-extended tRNA-like substrates ($3k).
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container-narrow">
+        <div><a href="../index.html">&larr; Back to Blog Home</a> &middot; <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Scorecard</a></div>
+        <div>Conjecture #165 Evaluation &middot; Pure In-House Stack (SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8)</div>
+    </footer>
+</body>
+
+</html>
