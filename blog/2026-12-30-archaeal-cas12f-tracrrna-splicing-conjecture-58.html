@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #58: Archaeal Cas12f tracrRNA-crRNA Splicing via EndA and RtcB | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Three-probe empirical evaluation of Conjecture #58 across 1,189 archaeal genome bins, Turner-2004 BHB cofolding nulls, HyPhy 3 selection tests, OmegaFold Kabsch geometry, 370 million environmental RNA and DNA reads, and Focaloop v0.5.8." />
+  <meta property="og:title" content="Conjecture #58: Archaeal Cas12f tracrRNA-crRNA Splicing via EndA and RtcB" />
+  <meta property="og:description" content="Partially supported (79/100): 226 exact RNA-only tracrRNA-crRNA junctions against zero in DNA and 1.28e-7 hairpin RT-skipping, alongside EndA BHB compatibility (1.53 A RMSD), tempered by DPANN RNase III confounding and non-enriched BHB null geometry." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_58_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conjecture #58: Archaeal Cas12f tracrRNA-crRNA Splicing via EndA and RtcB" />
+  <meta name="twitter:description" content="1,189 archaeal bins, Turner-2004 BHB nulls, HyPhy 3 selection, OmegaFold Kabsch/SASA, 370M reads, and Focaloop v0.5.8 wet-lab triage ($148k to $22.5k)." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_58_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfcfb;
+      --surface: #ffffff;
+      --surface-alt: #f5f3ef;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --border: #e5e0d8;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { max-width: 100%; height: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a:hover { color: #0d5c55; }
+    code, pre { font-family: var(--mono); font-size: 0.88em; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253, 252, 251, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 3.5rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+      max-width: 72ch;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    .verdict-card {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: 4px 4px 0 #e5e0d8;
+    }
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      background: var(--warn-soft);
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin: 0.95rem 0;
+    }
+    .evo-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      text-align: center;
+    }
+    .evo-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .evo-val {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .key-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+    }
+    .key-box h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .key-box .key-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 400;
+      margin: 2.35rem 0 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 1.08rem;
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 1.75rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.35rem 0 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 0.62rem 0.78rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); white-space: nowrap; }
+    .callout {
+      background: var(--warn-soft);
+      border-left: 3.5px solid var(--warn);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 2.6rem;
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .evometer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .key-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">SERGEI L. KOSAKOVSKY POND</a>
+      <nav class="pill-row" aria-label="Navigation">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Claude Conjectures Evaluation &middot; Conjecture #58</div>
+    <h1>Do Archaea Splice Cas12f tracrRNA to crRNA Like Split tRNA Exons?</h1>
+    <p class="subtitle">
+      An empirical test across 1,189 archaeal genome bins, Turner-2004 bulge-helix-bulge cofolding nulls, HyPhy 3 selection regimes, OmegaFold structural geometry, 370 million groundwater and hot-spring RNA/DNA reads, and Focaloop v0.5.8 offline contrasts.
+    </p>
+
+    <div class="meta-strip">
+      <span>Verdict: PARTIALLY SUPPORTED</span>
+      <span>EvoMeter Score: 79 / 100</span>
+      <span>Stack: Custom C++17/OpenMP, SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8</span>
+      <span>Date: 2026-12-30</span>
+    </div>
+
+    <section class="verdict-card" aria-label="Verdict Summary">
+      <div class="verdict-top">
+        <span class="verdict-badge">PARTIALLY SUPPORTED</span>
+        <span class="score-pill">EvoMeter Score: 79 / 100</span>
+      </div>
+      <div class="evometer-grid">
+        <div class="evo-cell"><span class="evo-label">H (&times;8)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">I (&times;5)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">N (&times;4)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">T (&times;2)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">D (&times;1)</span><span class="evo-val">3 / 5</span></div>
+      </div>
+      <div class="key-note" style="font-size:0.93rem; color:var(--ink-muted); margin-top:0.5rem;">
+        <strong>Synthesis:</strong> Across 370,000,000 streamed environmental reads, metatranscriptomes recover 226 exact <code>tracrRNA&ndash;crRNA</code> splice junctions (221 hot-spring <code>HS_L25_Cas14b</code> and 5 groundwater <code>Mi1Cas12f2</code>) against zero joined reads in 80M metagenomic DNA reads (0/329 uncut Cas12f repeat fragments), zero cross-locus chimeras, and only 13 hairpin RT-skips across 101,876,249 crossings (<code>1.28&times;10<sup>&minus;7</sup></code>). <code>OmegaFold</code> shows host <code>EndA</code> fits the <code>2GJW</code> BHB-RNA complex at <code>1.533 &Aring;</code> channel RMSD with 9 clashes (vs. 15 in <em>A. fulgidus</em>), and <code>HyPhy 3</code> detects intensified selection on <code>Cas12f_b</code> over <code>Un1Cas12f1</code> (<code>RELAX K = 1.572</code>, <em>p</em> = <code>2.08&times;10<sup>&minus;10</sup></code>). Yet apparent <code>RNase III</code> absence tracks DPANN taxonomy (<code>0/971</code> DPANN vs. <code>30/218</code> non-DPANN, <em>p</em> = <code>1.47&times;10<sup>&minus;13</sup></code>; <code>2/11</code> non-DPANN <code>Cas12f+</code> carry <code>RNase III</code>), while 3-nt bulge geometry is not enriched over dinucleotide shuffles (<code>58.2%</code> null rate).
+      </div>
+    </section>
+
+    <section class="key-grid" aria-label="Four Key Findings">
+      <div class="key-box">
+        <h3>DPANN Lineage Confounding</h3>
+        <div class="key-note">Scanning 1,189 archaeal bins yields 55 <code>Cas12f+</code> carriers (78.2% <code>EndA</code>, 96.4% <code>RtcB</code>; 80.4% and 95.7% in 46 high-quality bins). All DPANN lack <code>RNase III</code> (0/971), whereas 2/11 non-DPANN <code>Cas12f+</code> bins retain it.</div>
+      </div>
+      <div class="key-box">
+        <h3>Stability Without Bulge Excess</h3>
+        <div class="key-note">Across 28 <code>Cas12f+CRISPR</code> loci, observed duplex MFE averages <code>&minus;29.76</code> vs. <code>&minus;13.32</code> kcal/mol in 1,000&times; dinucleotide shuffles (26/28 at <em>p</em> &le; 0.05), but 3-nt partial (26/28) and full <code>hBHBh</code> (16/28) motifs never beat shuffles (0/28 at <em>p</em> &le; 0.05).</div>
+      </div>
+      <div class="key-box">
+        <h3>Selection &amp; EndA Geometry</h3>
+        <div class="key-note"><code>Cas12f_b</code> RuvC codons remain heavily purified (72.7%) while N-terminal WED/REC lobes diverge structurally (<code>TM 0.302</code> vs. <code>0.553</code>). Host <code>EndA</code> and <code>RtcB</code> show unchanged selection (<code>RELAX K = 1.017</code> and <code>0.993</code>) and clean BHB docking.</div>
+      </div>
+      <div class="key-box">
+        <h3>RNA-Only Joins &amp; $22.5k Triage</h3>
+        <div class="key-note">Hot-spring RNA yields 221 <code>HS_L25</code> junctions (<code>Focaloop log2FC = +7.80</code> vs. groundwater) and 1,452 positive-control spliced tRNAs, while 27/29 predicted loci stay silent. Offline <code>Focaloop</code> triage cuts wet-lab costs 6.6&times; from $148,000 to $22,500.</div>
+      </div>
+    </section>
+
+    <h2>DPANN RNase III Absence and Non-Enriched Bulge-Helix-Bulge Nulls</h2>
+    <p>
+      Bacterial Cas9 pairs tracrRNA and crRNA for cleavage by host RNase III, leaving two separate RNAs inside the ribonucleoprotein complex. Archaea carrying miniature Cas12f nucleases often lack RNase III while retaining the tRNA-splicing endonuclease EndA and ligase RtcB, prompting the proposal that host splicing enzymes join tracrRNA directly to crRNA at a bulge-helix-bulge fold. Separating genuine enzymatic recruitment from genome-bin incompleteness and background RNA secondary structure requires testing enzyme co-occurrence across phylogenetic strata alongside thermodynamic null models.
+    </p>
+    <p>
+      Uniform six-frame translation and homology scanning with <code>SQUINT v0.2.5</code> across 1,189 archaeal genome bins recover 55 Cas12f carriers and six archaeal Cas9 carriers alongside two bacterial positive controls that both return RNase III. EndA appears in 78.2% of Cas12f carriers and 80.4% of high-completeness bins encoding at least four universal housekeeping markers, while RtcB reaches 96.4% overall and 95.7% in high-quality carriers. Missing EndA calls track lower assembly completeness at 84.62% versus 87.69%, and baseline rates in non-Cas12f archaea match at 85.4% for EndA and 91.9% for RtcB. More tellingly, RNase III depletion follows superphylum boundaries rather than CRISPR carriage. Zero of 971 DPANN archaea encode RNase III compared with 30 of 218 non-DPANN archaea, including two halophilic and methanogenic Cas12f carriers that retain RNase III alongside EndA and RtcB.
+    </p>
+    <p>
+      Cofolding 28 Cas12f repeat and candidate anti-repeat pairs under Turner-2004 nearest-neighbor energies confirms deep duplex stability without proving bulge-specific selection. Observed duplex minimum free energies average minus 29.76 kilocalories per mole against minus 13.32 in one thousand dinucleotide-preserving shuffles, clearing statistical significance in 26 of 28 loci. Repeat centers also preserve more sequence information than flanks across the two largest repeat families, reaching 1.001 versus 0.734 bits and 1.364 versus 1.199 bits. Yet structural motifs tell a sobering null story. A 3-nucleotide partial bulge forms in 26 of 28 loci and a closed full bulge-helix-bulge in 16 of 28, but dinucleotide-shuffled controls produce the exact same geometries at 58.2% and 25.0% per locus, leaving zero of 28 loci enriched over chance. Alternative one-to-five nucleotide bulges appear at similar rates between 57% and 71%, and scanning 119,516 flanking windows yields 30.9% partial-bulge and 11.1% full-fold false positives against 30.0% and 9.5% shuffled backgrounds.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_58_fig1_bins_bhb_nulls.png" alt="Two-panel genomic and structural null figure: Panel A plots EndA, RtcB, and RNase III detection percentages across 1,189 archaeal bins by phylum and CRISPR status; Panel B compares observed Turner-2004 MFE against 1,000x dinucleotide-shuffled controls across 28 Cas12f loci with an inset comparing observed and shuffled BHB motif frequencies." />
+      <figcaption>
+        <strong>Figure 1. Completeness-controlled archaeal enzyme stratification and Turner-2004 BHB null distributions.</strong> Panel A tallies <code>SQUINT v0.2.5</code> calls across 1,189 archaeal bins (<code>Micrarchaeota</code> <em>n</em> = 544, <code>Nanobdellota</code> <em>n</em> = 291, <code>Non-DPANN</code> <em>n</em> = 202, <code>Cas12f+</code> <em>n</em> = 55, high-quality <code>Cas12f+ HQ</code> <em>n</em> = 46, archaeal <code>Cas9+</code> <em>n</em> = 6) and 2 bacterial controls (<code>GCF_000005845.2</code>, <code>GCF_000009045.1</code>). Two non-DPANN <code>Cas12f+</code> bins (<code>GCF_017873415.1</code> and <code>GCA_964500045.1</code>) encode strict <code>RNase III</code>. Panel B plots observed vs. 1,000&times; Altschul-Erickson shuffled MFE across 28 <code>Cas12f+CRISPR</code> loci; the inset compares observed vs. shuffled rates for partial 3-nt bulges, full 3-bp <code>hBHBh</code>, alternative 1&ndash;5 nt bulges, and 119,516 wider-locus windows.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cohort / Thermodynamic Metric</th>
+            <th>Observed</th>
+            <th>Comparator / Shuffle Null</th>
+            <th>Statistical Contrast</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>DPANN vs. Non-DPANN <code>RNase III</code></td>
+            <td class="num">0 / 971 (0.0%)</td>
+            <td class="num">30 / 218 (13.8%)</td>
+            <td class="num">Fisher <em>p</em> = 1.47&times;10<sup>&minus;13</sup></td>
+          </tr>
+          <tr>
+            <td><code>Cas12f+</code> HQ Bins (<code>&ge;80%</code>, <code>&ge;4</code> HK)</td>
+            <td class="num">37/46 EndA, 44/46 RtcB</td>
+            <td class="num">2/46 <code>RNase III</code> (non-DPANN)</td>
+            <td class="num"><code>EndA+</code> comp 87.7% vs. 84.6%</td>
+          </tr>
+          <tr>
+            <td>Turner-2004 Duplex MFE (28 loci)</td>
+            <td class="num">Mean &minus;29.76 kcal/mol</td>
+            <td class="num">Shuffled &minus;13.32 kcal/mol</td>
+            <td class="num">26 / 28 loci at <em>p</em> &le; 0.05</td>
+          </tr>
+          <tr>
+            <td>Partial 3-nt Bulge (28 loci)</td>
+            <td class="num">26 / 28 (92.9%)</td>
+            <td class="num">58.2% mean shuffled rate</td>
+            <td class="num">0 / 28 loci at <em>p</em> &le; 0.05</td>
+          </tr>
+          <tr>
+            <td>Full <code>hBHBh</code> 3-bp (28 loci)</td>
+            <td class="num">16 / 28 (57.1%)</td>
+            <td class="num">25.0% mean shuffled rate</td>
+            <td class="num">0 / 28 loci at <em>p</em> &le; 0.05</td>
+          </tr>
+          <tr>
+            <td>Wider-Locus Scan (119,516 windows)</td>
+            <td class="num">30.93% partial / 11.06% full</td>
+            <td class="num">30.01% / 9.52% (50&times; shuf)</td>
+            <td class="num">High background FDR</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Clade-Specific Cas12f Selection Intensification and EndA Channel Fit</h2>
+    <p>
+      Codon alignments constructed with <code>WALRUS</code> and maximum-likelihood trees built with <code>BUSHWHACKER</code> test whether spliced-repeat Cas12f nucleases or host tRNA-splicing enzymes evolve under specialized selective regimes. Comparing the broader Cas12f_b clade against canonical Un1Cas12f1 relatives in <code>HyPhy 3</code> exposes sharply intensified selection across the Cas12f_b lineage alongside strong gene-wide episodic diversification. Within the Cas12f_b alignment itself, Micrarchaeota enzymes carrying validated spliced repeats experience slightly relaxed selection relative to sister homologs, while domain partitioning clarifies where functional constraint resides. The carboxy-terminal RuvC nuclease domain keeps up to 72.7% purifying codons, whereas the amino-terminal wedge and recognition lobe tolerates broader sequence remodeling. Host EndA and RtcB show no evolutionary shift between Cas12f carriers and non-carriers, confirming that CRISPR co-option does not reshape the core tRNA-splicing machinery.
+    </p>
+    <p>
+      Three-dimensional modeling with <code>OmegaFold</code> and Kabsch superposition explains both native splicing competence and heterologous activity in bacterial lysate. Folded Micrarchaeota host EndA aligns onto the bulge-helix-bulge crystal structure at 1.533 angstroms channel root-mean-square deviation across 24 of 26 RNA-contact residues with only nine steric clashes, outperforming the folded <em>Archaeoglobus fulgidus</em> self-control at fifteen clashes. Meanwhile, folded Mi1Cas12f2 recapitulates the RuvC catalytic lobe closely while its amino-terminal recognition lobe diverges structurally around the RNA-binding cleft. Because cloned Mi1Cas12f2 supplies abundant paired transcripts inside <em>Escherichia coli</em> lysate—an organism encoding bacterial RNase III while its duplex forms only a partial 3-nucleotide bulge rather than an obligate closed fold—uncovalently joined duplexes or RNase III-trimmed intermediates readily occupy the homodimer channel without archaeal EndA.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_58_fig2_selection_domains.png" alt="Three-panel evolutionary selection figure: Panel A compares HyPhy 3 FEL purifying, PRIME property, and MEME episodic percentages across five WALRUS alignments; Panel B plots RELAX selection intensity K; Panel C compares WED/REC versus RuvC/TNB domain purifying and PRIME rates in Mi1Cas12f2." />
+      <figcaption>
+        <strong>Figure 2. <code>WALRUS</code>, <code>BUSHWHACKER</code>, and <code>HyPhy 3</code> selection across CRISPR nucleases and host tRNA-splicing genes.</strong> Panel A reports site-level purifying (<code>FEL p &le; 0.10</code>), biophysical property constraint (<code>PRIME p &le; 0.10</code>), and episodic diversifying (<code>MEME p &le; 0.10</code>) fractions across <code>cas12f_joint</code> (23 taxa, 933 codons; <code>BUSTED p = 2.48&times;10<sup>&minus;7</sup></code>), <code>cas12f_b_clade</code> (20 taxa, 860 codons; <code>BUSTED p = 2.80&times;10<sup>&minus;4</sup></code>), <code>enda_host</code> (28 taxa, 424 codons; <code>BUSTED p = 0.152</code>), <code>rtcb_host</code> (28 taxa, 1,081 codons; <code>BUSTED p = 1.43&times;10<sup>&minus;3</sup></code>), and archaeal <code>cas9_arch</code> (5 taxa, 1,070 codons; <code>BUSTED p = 0.198</code>). Panel B shows <code>RELAX K</code> values for clade contrasts. Panel C partitions <code>Mi1Cas12f2</code> residues into N-lobe <code>WED/REC</code> (1&ndash;295 aa) vs. C-lobe <code>RuvC/TNB</code> (296&ndash;544 aa).
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/conjecture_58_fig3_omegafold_kabsch.png" alt="Two-panel OmegaFold structural congruence figure: Panel A compares full-length and domain-split TM-scores and RNA-channel RMSDs against 7C7L chain A across Cas12f models; Panel B plots heavy-atom BHB RNA clashes and channel C-alpha RMSD for archaeal EndA models against crystal 2GJW." />
+      <figcaption>
+        <strong>Figure 3. <code>OmegaFold</code> Kabsch/TM-align geometry and 92-point Shrake-Rupley SASA channel congruence.</strong> Panel A compares full-length and domain-sliced (N-lobe <code>WED/REC</code> vs. C-lobe <code>RuvC/TNB</code>) models of <code>Mi1Cas12f2</code>, trimmed <code>Un1Cas12f1</code>, <code>Cas12f_c1</code> (<code>GCA_002778455.1</code>), and <code>Micr_b11</code> (<code>GCA_041650255.1</code>) against <code>7C7L</code> chain A and sgRNA chain C. Panel B compares <code>Mi1</code> host <code>EndA</code> (392 aa; <code>chan_sasa92 = 1,603.5 &Aring;<sup>2</sup></code>), <em>N. equitans</em> <code>EndA</code> (<code>GCF_000008085.1</code>), and <em>A. fulgidus</em> self-control (<code>GCF_000008665.1</code>) against the BHB-bound <code>2GJW</code> crystal complex.
+      </figcaption>
+    </figure>
+
+    <h2>RNA-Only Environmental Junctions, Artifact Controls, and Wet-Lab Triage</h2>
+    <p>
+      Streaming 370 million raw reads across fifteen metatranscriptomes and four metagenomic DNA libraries establishes strict RNA specificity while exposing tight locus restriction. Four Yunnan hot-spring metatranscriptomes produce 221 exact joined tracrRNA-crRNA molecules from the hot-spring Cas14b locus alongside 340 cognate spacer reads and zero uncut repeats. Three Crystal Geyser groundwater metatranscriptomes contribute five exact Mi1Cas12f2 splice junctions, all oriented on the reverse strand, matching the precise genomic coordinates predicted from DNA folding. Across all four paired metagenomic DNA runs, zero joined reads appear against 329 uncut Cas12f repeat fragments and 251 spacer DNA reads, ruling out a genomic single-guide fusion in sampled strains.
+    </p>
+    <p>
+      Artifact controls narrow non-enzymatic explanations without replacing bench biochemistry. Cross-locus chimeras between heterologous tracrRNA and repeat halves stay strictly at zero across all 370 million reads. Across more than 350 stability-matched expressed RNA hairpins crossed over 101.8 million times, putative reverse-transcriptase template skips occur only thirteen times total, a per-crossing rate of 1.28 per ten million reads that sits orders of magnitude below the 98 joined reads observed inside a single hot-spring library. Positive-control archaeal tRNA exon junctions register 1,452 times across RNA libraries, confirming active EndA and RtcB splicing in the sampled communities. Yet 27 of 29 predicted Cas12f loci yield zero joined reads and circularized excised ends remain absent, underscoring sparse penetrance across predicted bulge motifs. Sealing sixteen mapped samples and 74 panel genes into a 48.3-kilobyte offline <code>Focaloop v0.5.8</code> archive verifies a 223-fold hot-spring RNA enrichment for the Cas14b junction and triages follow-up experiments down 6.6-fold from $148,000 to $22,500.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_58_fig4_rna_dna_focaloop_roi.png" alt="Three-panel transcriptomic and ROI figure: Panel A compares exact read counts across RNA and DNA for joined Cas12f junctions, uncut repeats, spacers, cross-locus chimeras, hairpin RT-skips, and tRNA splice controls; Panel B plots Focaloop v0.5.8 alpha-wealth decay across four offline zero-byte queries; Panel C contrasts the $148,000 standard plan against the $22,500 triaged plan." />
+      <figcaption>
+        <strong>Figure 4. 370M-read RNA-vs.-DNA specificity, offline <code>Focaloop v0.5.8</code> contrasts, and wet-lab ROI triage.</strong> Panel A aggregates exact junction and control counts across 15 RNA runs (290M reads: groundwater <code>SRR11558425</code>, <code>SRR11558439</code>, <code>SRR11558543</code>, <code>SRR6261448</code>, <code>SRR1916828</code>, <code>SRR1916833</code>, <code>SRR5855231</code>, <code>SRR5855232</code>, <code>SRR2178079</code>; hot springs <code>SRR38308558</code>, <code>SRR38308559</code>, <code>SRR38308561</code>, <code>SRR38308562</code>, <code>SRR40870571</code>, <code>SRR40870592</code>) and 4 DNA runs (80M reads: <code>SRR6240789</code>, <code>SRR5487654</code>, <code>SRR27730043</code>, <code>SRR27730021</code>). Panel B tracks online alpha-wealth across 4 offline chained queries on <code>c58.focaloop.tar.zst</code> (<code>zstd -tv</code> exit 0; 16 mapped samples; <code>network_sockets_blocked = true</code>; <code>new_bytes = 0</code>), highlighting <code>JUNC_HS_L25_Cas14b</code> enrichment in hot-spring vs. groundwater RNA (<code>log2FC = +7.80</code>, <em>p</em> = 0.0154). Panel C breaks down the 6.6&times; cost reduction.
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Microhomology and Library-Ligation Caveat:</strong> At the <code>Mi1Cas12f2</code> (<code>L04</code>) locus, one nucleotide of junction microhomology causes the <code>(&minus;1, &minus;1)</code> offset probe to match the same five Crystal Geyser RNA reads, and zero circularized excised-end intermediates were recovered across the 19-run stream. While hairpin RT-skipping (<code>1.28&times;10<sup>&minus;7</sup></code>) and zero cross-locus chimeras argue strongly against generic RT jumping, environmental metatranscriptomes cannot exclude T4 RNA ligase joining during library construction without the triaged synthetic spike-in control.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Run / Locus Ledger</th>
+            <th>Cohort (Molecule)</th>
+            <th>Reads Streamed</th>
+            <th>Cas12f <code>JUNC</code> / <code>UNCUT</code> / <code>SPACER</code></th>
+            <th>Controls (<code>HP_SKIP</code> / <code>TRNA_SPL</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>SRR38308558</code>&ndash;<code>562</code> (4 runs)</td>
+            <td>Yunnan Hot Spring (RNA)</td>
+            <td class="num">96,000,000</td>
+            <td class="num">221 <code>HS_L25</code> / 0 / 340</td>
+            <td class="num">13 / 77.2M HP &middot; 216 tRNA</td>
+          </tr>
+          <tr>
+            <td><code>SRR11558425</code>, <code>439</code>, <code>543</code></td>
+            <td>Crystal Geyser (RNA)</td>
+            <td class="num">72,000,000</td>
+            <td class="num">5 <code>Mi1Cas12f2</code> / 0 / 0</td>
+            <td class="num">0 / 19.3M HP &middot; 22 tRNA</td>
+          </tr>
+          <tr>
+            <td><code>SRR6261448</code>, <code>SRR40870571/592</code></td>
+            <td>CG22 &amp; HS RNA-seq (RNA)</td>
+            <td class="num">72,000,000</td>
+            <td class="num">0 / 0 / 0</td>
+            <td class="num">0 / 4.7M HP &middot; 82 tRNA</td>
+          </tr>
+          <tr>
+            <td><code>SRP050083</code> &amp; <code>SRP062349</code> (5 runs)</td>
+            <td>Rifle Aquifer (RNA)</td>
+            <td class="num">50,000,000</td>
+            <td class="num">0 / 4 / 0</td>
+            <td class="num">0 / 0.59M HP &middot; 1,237 tRNA</td>
+          </tr>
+          <tr>
+            <td><code>SRR6240789</code>, <code>5487654</code>, <code>27730043/21</code></td>
+            <td>CG &amp; Hot Spring (DNA)</td>
+            <td class="num">80,000,000</td>
+            <td class="num">0 / 329 / 251</td>
+            <td class="num">0 / 38k HP &middot; 1,526 tRNA</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Validation Stage</th>
+            <th>Standard Plan</th>
+            <th>Triaged Plan</th>
+            <th>Computational Elimination &amp; Targeted Experiment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>MAG Enrichment &amp; RNA-Seq</td>
+            <td class="num">$56,000</td>
+            <td class="num">$0</td>
+            <td>Skip DPANN MAG enrichment and blind short-RNA sequencing across 27 silent predicted-bulge loci</td>
+          </tr>
+          <tr>
+            <td>Enzymatic Splicing &amp; RT Controls</td>
+            <td class="num">$52,000</td>
+            <td class="num">$17,000</td>
+            <td>Assay recombinant <code>Mi1</code> <code>EndA</code> + <code>RtcB</code> on synthetic WT vs. 3-nt bulge-mutant <code>Mi1Cas12f2</code> (<code>L04</code>) and <code>HS_L25</code> duplexes ($9,500), plus uncapped spike-in controls across TGIRT, SuperScript IV, and T4 RNA ligase ($7,500)</td>
+          </tr>
+          <tr>
+            <td>Structure &amp; Lysate Kinetics</td>
+            <td class="num">$40,000</td>
+            <td class="num">$5,500</td>
+            <td>Skip multi-complex cryo-EM; compare dual-RNA vs. spliced sgRNA dsDNA cleavage in <code>Mi1Cas12f2</code> +/- <em>E. coli</em> <code>RNase III</code></td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td class="num"><strong>$148,000</strong></td>
+            <td class="num"><strong>$22,500</strong></td>
+            <td><strong>6.6&times; ROI ($125,500 / 84.8% saved; ranges $115k&ndash;$185k vs. $17k&ndash;$29k)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Evaluation Note &middot; Conjecture #58 &middot; Offline Focaloop v0.5.8 archive verified</span>
+      <div class="pill-row">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
