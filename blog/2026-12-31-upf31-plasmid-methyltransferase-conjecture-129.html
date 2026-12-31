@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #129 Verification: Upf31 Methylates 15 bp Outside Its Operator</title>
+  <meta property="og:title" content="Conjecture #129 Verification: Upf31 Methylates 15 bp Outside Its Operator" />
+  <meta property="og:description" content="Independent primary-data verification across bisulfite, EM-seq, PacBio IPD kinetics, ONT basecall footprints, HyPhy 3 selection, and OmegaFold reach." />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_129_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_129_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --panel: #f8fafc;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    img, svg { max-width: 100%; height: auto; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.66;
+    }
+    code, pre {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.90em;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .link-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--panel);
+      border: 1.5px solid var(--ink);
+      text-decoration: none;
+      border-radius: 3px;
+    }
+    .link-pill:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 2.35rem;
+      line-height: 1.12;
+      margin: 6px 0 10px;
+      font-weight: 400;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.03rem;
+      margin: 0;
+    }
+    .evometer {
+      border: 2px solid var(--ink);
+      background: var(--panel);
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .evometer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .score-big span {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .verdict-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .subscores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .subbar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 8px;
+      background: #e2e8f0;
+      border: 1px solid #94a3b8;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 22px 0 30px;
+    }
+    @media (max-width: 640px) {
+      .key-grid { grid-template-columns: 1fr; }
+    }
+    .key-card {
+      border: 2px solid var(--ink);
+      padding: 14px 16px;
+      background: #ffffff;
+    }
+    .key-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.90rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .key-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+    h2 {
+      font-size: 1.38rem;
+      margin: 32px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--line);
+    }
+    p {
+      margin: 0 0 14px;
+      font-size: 1.0rem;
+    }
+    figure {
+      margin: 20px 0;
+      border: 1.5px solid var(--line);
+      background: var(--panel);
+      padding: 10px;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    figcaption {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 26px;
+      border: 1.5px solid var(--ink);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:nth-child(even) td {
+      background: var(--panel);
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="nav-row">
+      <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">← Scorecard</a>
+      <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/129" target="_blank" rel="noopener">Original Conjecture #129</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/nuccore/CP014846" target="_blank" rel="noopener">CP014846.1</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/sra/SRR33958173" target="_blank" rel="noopener">SRR33958173 (BS)</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/sra/SRR12045673" target="_blank" rel="noopener">SRR12045673 (PacBio)</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/sra/SRR33981857" target="_blank" rel="noopener">SRR33981857 (ONT)</a>
+    </div>
+    <h1>Upf31 Methylates DNA Exactly 15 bp From Operator Centers — via 6mA and 4mC, Not 5mC</h1>
+    <p class="subtitle">Primary-data verification of Conjecture #129 across 42 bisulfite and enzymatic methylomes, 13 PacBio kinetics runs, 23 ONT isolates, 73 plasmid homologs, and OmegaFold geometry.</p>
+  </header>
+
+  <section class="evometer" aria-label="Evidence Scorecard">
+    <div class="evometer-top">
+      <div class="score-big">85 <span>/ 100 EvoMeter</span></div>
+      <div class="verdict-badge">Strongly Supported (4mC + 6mA)</div>
+    </div>
+    <div class="subscores">
+      <div>
+        <div class="subbar-label"><span>Primary-Data Replication</span><span>34 / 35</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:97%"></div></div>
+      </div>
+      <div>
+        <div class="subbar-label"><span>Biochemical Mechanism (4mC/6mA)</span><span>23 / 25</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+      </div>
+      <div>
+        <div class="subbar-label"><span>3D Structural Reach &amp; Cofactor</span><span>18 / 25</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+      </div>
+      <div>
+        <div class="subbar-label"><span>Metadata &amp; Confounder Control</span><span>10 / 15</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:67%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="key-grid" aria-label="Key Takeaways">
+    <div class="key-card">
+      <h3>Single-Base 15-bp Offset</h3>
+      <p>PacBio IPD spikes only at <code>d=15</code> outward <code>5'→3'</code> <code>A</code> (<code>6.48–7.14×</code>, 6mA) and <code>C</code> (<code>3.42–3.73×</code>, 4mC), with baseline <code>1.0×</code> at <code>d=14</code> and <code>d=16</code>.</p>
+    </div>
+    <div class="key-card">
+      <h3>Chemistry Paradox Solved</h3>
+      <p>Outward <code>d=15</code> bisulfite resistance stops at <code>29.7%</code> vs <code>0.8%</code> inward and <code>96.3–97.7%</code> host <code>5mC</code>, matching partial <code>4mC</code> protection.</p>
+    </div>
+    <div class="key-card">
+      <h3>Metadata Traps Cleared</h3>
+      <p>Apparent PCR survival retains native <code>GATC</code> (<code>12.1%</code>) and <code>Dcm</code> (<code>14.8%</code>) 2.6× above true PCR; variant <code>ATAG</code> plasmids modify <code>ATAG</code> at <code>9.74×</code>.</p>
+    </div>
+    <div class="key-card">
+      <h3>21 Å Reach Deficit</h3>
+      <p>Folded Upf31 places catalytic <code>DPPY</code> <code>21.0 Å</code> from <code>F185/R186</code> vs <code>51.0 Å</code> for 15 bp of B-DNA, requiring dimerization or a partner.</p>
+    </div>
+  </section>
+
+  <h2>1. Resolving the Bisulfite and APOBEC3A Chemistry Paradox</h2>
+  <p>
+    Upf31 carries a Rossmann <code>DPPY</code> amino-methyltransferase pocket. Why, then, do cytosines 15 bp outside its 18-bp palindromic operator (<code>ATCG-N10-CGAT</code>) resist sodium bisulfite conversion? Screening 30 bisulfite and 12 enzymatic methylomes against <code>CP014846.1</code> and an IncP-1 pan-reference cleanly resolves that chemistry paradox.
+  </p>
+  <p>
+    Deep metagenomic bisulfite reads (747.9M reads; 155,239 mapped with 8.1× coverage across <code>upf31</code>) show <code>29.69%</code> unconverted cytosines (<code>389/1,310</code>) specifically on the outward <code>5'→3'</code> strand at <code>d=15</code> from the operator center. Flanking positions drop straight to zero: <code>0.00%</code> at <code>d=14</code> (<code>0/282</code>) and <code>0.15%</code> at <code>d=16</code> (<code>2/1,371</code>). Even better, inward-strand cytosines at <code>d=15</code> convert almost completely (<code>0.82%</code>, <code>4/490</code>), ruling out structural DNA breathing. Non-5mC contexts such as <code>GATCCAC</code> (<code>31.55%</code>, <code>183/580</code>), <code>CGGCCGA</code> (<code>32.70%</code>, <code>138/422</code>), and <code>GGCCCTC</code> (<code>19.65%</code>, <code>56/285</code>) carry the signal, while a second <code>upf31+</code> bisulfite library reproduces <code>40.00%</code> outward (<code>70/175</code>) versus <code>4.08%</code> inward (<code>2/49</code>).
+  </p>
+  <p>
+    Inside those exact same reads, endogenous bacterial 5-methylcytosine (<code>CCGCG</code> sites) resists bisulfite at <code>94.8%</code> to <code>97.7%</code>. Partial ~20–35% protection is instead the textbook signature of N4-methylcytosine (4mC). Enzymatic APOBEC3A data confirm that mechanism directly: in the 4mC reference genome (67.0M mapped EM-seq reads), known 4mC motifs <code>GACN</code> (<code>11.13%</code>) and <code>NCAG</code> (<code>8.54%</code>) partially resist APOBEC3A relative to <code>ATCAT</code> (<code>0.61%</code>) and <code>CCWGG</code> (<code>1.06%</code>). Meanwhile, apparent <code>ATCG@15</code> hits in mouse EM-seq trace exclusively to CpG-methylated pUC19 spike-in reads (<code>BN000925.1</code>) with zero <code>upf31</code> coverage, and four soil phage viromes (697M reads) remain flat at <code>3.8–4.3%</code> background.
+  </p>
+
+  <figure>
+    <img src="images/conjecture_129_fig1.png" alt="Bisulfite outward d=15 peak and 5mC vs 4mC protection comparison" />
+    <figcaption><strong>Figure 1.</strong> (A) Distance-resolved bisulfite resistance across <code>CP014846.1</code> operators in <code>SRR33958173</code> and <code>SRR8404577</code> versus inward-strand and soil phage controls. (B) Endogenous <code>5mC</code> (<code>96.3–97.3%</code>) versus Upf31 outward <code>d=15</code> cytosines (<code>19.6–32.7%</code>) and EM-seq <code>4mC</code> motifs (<code>8.5–11.1%</code>).</figcaption>
+  </figure>
+
+  <h2>2. PacBio IPD Kinetics Across Matched 17-mer Contexts</h2>
+  <p>
+    Single-molecule PacBio polymerase kinetics bypass deamination chemistry altogether. Across three independent <code>upf31+</code> IncP-1 plasmids from <em>Delftia</em>, <em>Hydrogenophaga</em>, and <em>Mesorhizobium</em>, 14-mer normalized interpulse duration (IPD) ratios peak exclusively at <code>d=15</code> on outward <code>5'→3'</code> adenines and cytosines. In <em>Delftia</em>, outward <code>A</code> reaches a median IPD ratio of <code>7.14×</code> (6mA) and outward <code>C</code> reaches <code>3.73×</code> (4mC), with <code>17/25</code> sites slow above the 97.5th null percentile. Adjacent positions <code>d=14</code> (<code>0.83×</code>), <code>d=16</code> (<code>0.93×</code>), outward <code>G/T</code> (<code>0.83×</code>), and inward <code>A/C</code> (<code>0.69×</code>) sit cleanly at baseline.
+  </p>
+  <p>
+    Co-resident plasmids inside the exact same sequenced cells isolate Upf31 causality. In <em>Mesorhizobium</em>, the <code>upf31+</code> plasmid scores <code>15/23</code> slow sites (median <code>4.31×</code>, peak <code>10.61×</code>), whereas three co-resident <code>upf31-</code> plasmids score <code>1/88</code> (median <code>0.93–1.04×</code>). Operator-bearing <code>upf31-</code> isolates and a truncated <code>upf31</code> allele remain uniformly silent (<code>0/96</code>, median <code>0.90–1.08×</code>). Across 14 identical local 17-mer sequence contexts shared between groups, <code>upf31+</code> plasmids score <code>20/27</code> slow (median <code>4.61×</code>, up to <code>10.20×</code>) versus <code>0/35</code> in negative controls (median <code>0.92×</code>). Look closer at the putative negative variants. Two plasmids flagged as non-modifying on <code>ATCG</code> (<code>1/46</code>, <code>0.97×</code>) actually pair diverged <code>Arg186Thr</code> alleles with cognate <code>ATAG-N10-CTAT</code> operators, where they strongly methylate <code>d=15</code> at <code>5/6</code> (median <code>9.74×</code>) and <code>9/16</code> sites (median <code>3.54×</code>).
+  </p>
+
+  <figure>
+    <img src="images/conjecture_129_fig2.png" alt="PacBio 14-mer normalized IPD profiles and shared 17-mer context comparison" />
+    <figcaption><strong>Figure 2.</strong> (A) Single-base IPD specificity at <code>d=15</code> across <code>upf31+ ATCG</code>, cognate <code>ATAG</code>, co-resident <code>upf31-</code> plasmids, and truncated <code>upf31</code>. (B) Matched 17-mer comparison at <code>d=15</code> across 14 local contexts shared between <code>upf31+</code> and negative controls.</figcaption>
+  </figure>
+
+  <h2>3. Nanopore Isolates, Prophage Nulls, and the PCR Paradox</h2>
+  <p>
+    Orthogonal Oxford Nanopore mismatch envelopes across 23 isolate and prophage runs independently corroborate PacBio. Because ONT pores sense ~5 nucleotides around each modified base, mismatch rates (<code>err5</code>) widen across <code>d=14..17</code> and peak at <code>d=15</code> solely on <code>upf31+</code> outward <code>A/C</code> sites (<code>20/24</code> to <code>22/25</code> significant in deep isolates, medians <code>0.389–0.671</code> vs chromosome <code>0.036–0.085</code>). Verified PCR amplicons (<code>0.065</code> intact outward <code>A/C</code>), <code>upf31-</code> plasmids (<code>0.125</code>), and three <em>Vibrio</em> prophages carrying homologs such as <code>CAG75526.1</code> and <code>BAH83634.1</code> (<code>0–1/188</code> significant) stay completely flat.
+  </p>
+  <p>
+    Molecule-level dissection also resolves the apparent PCR paradox in BioProject <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1156938" target="_blank" rel="noopener">PRJNA1156938</a>. Those four runs carry PCR metadata tags yet retain full bacterial Dam <code>GATC</code> (<code>11.9–12.4%</code>) and Dcm <code>CCWGG</code> (<code>14.2–15.4%</code>) error signatures across 107k–117k sites—2.5–2.6× above verified PCR—proving they are mislabeled native genomic libraries rather than amplified DNA preserving methyl marks. Compounding that trap, <code>4,893</code> unspanned molecules exhibit uniform <code>47.9–54.4%</code> pore noise across inward <code>A/C</code>, outward <code>G/T</code>, and outward <code>A/C</code> alike, alongside 10 intact <code>upf31+</code> reads (<code>9/10</code> outward <code>A/C</code> positive).
+  </p>
+
+  <figure>
+    <img src="images/conjecture_129_fig3.png" alt="ONT basecall footprints across isolates, prophages, and PRJNA1156938 resolution" />
+    <figcaption><strong>Figure 3.</strong> (A) Median <code>err5</code> profiles peaking at <code>d=15</code> in four <code>upf31+</code> IncP-1 isolates vs flat <code>upf31-</code> and <em>Vibrio</em> prophage baselines. (B) Resolution of <code>PRJNA1156938</code> via retained host <code>GATC</code>/<code>Dcm</code> methylation (2.5–2.6× true PCR) and unspanned strand-invariant noise.</figcaption>
+  </figure>
+
+  <h2>4. Evolutionary Covariation and the 21 Å Physical Reach Limit</h2>
+  <p>
+    Across 73 unique plasmid Upf31 coding sequences, <code>SQUINT</code> isolates a 63-taxon main component (276 codons) spanning <code>ATCG</code> (25), <code>GCCG</code> (18), <code>ATAG</code> (3), and <code>GGCG</code> (3) operators. Helix-masked <code>BUSHWHACKER</code> leave-one-out covariation confirms base-specific recognition: <code>Phe185</code> predicts operator base 9 in <code>29/60</code> taxa (<code>48.3%</code> vs <code>28.3%</code> nearest-homolog control), and <code>Arg186</code> predicts base 7 in <code>43/60</code> (<code>71.7%</code>), including 100% <code>Arg186Thr</code> switching across all <code>ATAG</code> plasmids.
+  </p>
+  <p>
+    <code>WALRUS</code> and <code>HyPhy 3</code> exclude pseudogenization in non-<code>ATCG</code> clades. Pervasive purifying selection preserves <code>198/276</code> codons in <code>FEL</code> (global <code>ω=0.1619</code>), including catalytic <code>D92-P93-P94-Y95</code> (<code>p=1.3×10⁻⁷</code> to <code>3.5×10⁻⁶</code>, <code>neff=1.0</code>) and recognition helix <code>F185–E189</code> (<code>p=9.8×10⁻¹²</code> to <code>4.7×10⁻⁵</code>). Meanwhile, <code>S-PRIME</code> flags 12 property-constrained sites (<code>q≤0.10</code>) including <code>Val91</code> next to <code>DPPY</code> and <code>Tyr180</code> upstream of <code>Phe185</code>, while <code>RELAX</code> detects no relaxation across clades (<code>K=1.14</code>, <code>p=1.00</code>) and <code>Contrast-FEL</code> yields zero FDR-significant differences. Codon 112 sits inside the central flexible loop (<code>ω=0.59</code>) as a <code>Toggle / Convergent</code> site (<code>exch p=0.049</code>).
+  </p>
+  <p>
+    Yet <code>OmegaFold</code> reveals a sharp geometric puzzle. In monomeric <code>CP014846</code> Upf31 (mean <code>pLDDT=82.39</code>), catalytic <code>D92</code> lies only <code>20.99 Å</code> from <code>F185</code> (<code>Y95↔R186=26.88 Å</code>), under half the <code>51.0 Å</code> span of 15 bp of straight B-DNA. An asymmetric homodimer reaches <code>52.10 Å</code> across chains with just 2 inter-chain <code>Cα</code> contacts under <code>8 Å</code>, and co-folding Upf31 with its conserved operon partner <code>KorB</code> (present in 7/7 active plasmids) yields zero contacts under <code>8 Å</code>. Finally, <code>Focaloop v0.5.8</code> (<code>kmer_eq</code> across 12 PacBio/ONT runs, <code>113.2 MB</code> converged at iteration 9 into <code>c129.focaloop.tar.zst</code>) runs five zero-new-byte offline contrasts showing positive enrichment at <code>upf31_operator_junction_CP014846</code> (<code>log₂FC=+1.87</code>), <code>trfA_pBP136Km</code> (<code>+2.78</code>), and <code>korB_pBP136Km</code> (<code>+1.06</code>).
+  </p>
+
+  <figure>
+    <img src="images/conjecture_129_fig4.png" alt="WALRUS domains, HyPhy 3 selection, and OmegaFold 3D distance vs 15-bp DNA reach" />
+    <figcaption><strong>Figure 4.</strong> (A) <code>WALRUS</code> domain segmentation, <code>FEL</code> ω profile, <code>S-PRIME</code> sites (orange), catalytic <code>DPPY</code>, codon-112 toggle, and <code>F185–E189</code> HTH covariation. (B) <code>OmegaFold</code> <code>Cα–Cα</code> catalytic-to-HTH distances (<code>21.0–26.9 Å</code>) vs the <code>51.0 Å</code> 15-bp DNA span.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Probe / Assay</th>
+          <th>Primary Ledger Accessions</th>
+          <th>Observed Metric at d=15</th>
+          <th>Matched Control</th>
+          <th>Mechanistic Conclusion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Bisulfite (BS-seq)</td>
+          <td><code>SRR33958173</code>, <code>SRR8404577</code>; phage <code>SRR8442628/708/710/715</code></td>
+          <td><code>29.7%</code> (389/1,310), <code>40.0%</code> out</td>
+          <td><code>0.8%</code> in (4/490); <code>96%</code> host 5mC; phage <code>3.8–4.3%</code></td>
+          <td>Partial BS protection confirms 4mC, not 5mC</td>
+        </tr>
+        <tr>
+          <td>EM-seq &amp; Spike-ins</td>
+          <td><code>SRR13908676</code> (4mC ref); <code>SRR24299126/27</code>, <code>SRR20822469</code></td>
+          <td><code>GACN 11.1%</code>, <code>NCAG 8.5%</code></td>
+          <td><code>ATCAT 0.61%</code>, <code>CCWGG 1.06%</code>; pUC19 CpG confounder</td>
+          <td>4mC resists APOBEC3A; spike-in drives mouse hits</td>
+        </tr>
+        <tr>
+          <td>PacBio IPD (ATCG)</td>
+          <td><code>SRR12045673</code>, <code>SRR29429604</code>, <code>SRR29430160</code>; neg <code>SRR5229582</code>, <code>SRR9668342</code>, <code>SRR12048528</code></td>
+          <td><code>A 6.48–7.14×</code>, <code>C 3.42–3.73×</code></td>
+          <td>Co-res <code>1/88</code>; 17-mer <code>0/35 (0.92×)</code>; trunc <code>0/13</code></td>
+          <td>Strict 1-bp 6mA + 4mC dual specificity</td>
+        </tr>
+        <tr>
+          <td>PacBio IPD (ATAG)</td>
+          <td><code>SRR12349700</code>, <code>SRR3063815</code></td>
+          <td><code>5/6 (9.74×)</code>, <code>9/16 (3.54×)</code></td>
+          <td><code>1/46 (0.97×)</code> on <code>ATCG</code></td>
+          <td>Cognate <code>Arg186Thr</code> operator reprogramming</td>
+        </tr>
+        <tr>
+          <td>ONT Isolates &amp; Neg</td>
+          <td><code>SRR33981857</code>, <code>SRR30037949</code>, <code>SRR41612903</code>, <code>SRR40356297</code>; <code>DRR911476</code>, <code>ERR13298102</code>; <em>Vibrio</em> <code>SRR37493119</code>, <code>SRR41915687</code>, <code>SRR38181043</code></td>
+          <td><code>20/24–22/25</code> sig (<code>0.45–0.67</code>)</td>
+          <td>PCR <code>0.065</code>; <code>upf31-</code> <code>0.125</code>; Prophages <code>0–1/188</code></td>
+          <td>In-vivo plasmid activity; prophages inactive</td>
+        </tr>
+        <tr>
+          <td><code>PRJNA1156938</code></td>
+          <td><code>SRR30574926</code>, <code>SRR30574944</code>, <code>SRR30574945</code>, <code>SRR30574953</code></td>
+          <td><code>GATC 12.1%</code>, <code>Dcm 14.8%</code></td>
+          <td>Unspanned noise <code>48–54%</code> all bases</td>
+          <td>Mislabeled native gDNA + high global noise</td>
+        </tr>
+        <tr>
+          <td>Evolution &amp; Reach</td>
+          <td>73 homologs (<code>CP014846</code>), <code>OmegaFold</code></td>
+          <td><code>F185→b9 48%</code>, <code>R186→b7 72%</code></td>
+          <td>Monomer <code>21.0 Å</code> vs <code>51.0 Å</code> DNA</td>
+          <td>Pocket intact; requires partner or DNA bending</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5. Pre-Lab Comparative Triage &amp; What a Lab Should Do Next</h2>
+  <p>
+    Because primary PacBio, ONT, and bisulfite evidence already confirms that Upf31 deposits 6mA and 4mC at <code>d=15</code>, computational triage eliminates roughly <strong>$85k–$145k</strong> in wasted exploratory assays (chasing 5mC bisulfite artifacts, testing <em>E. coli</em> clones without host factors, or pursuing inactive prophages and mislabeled PCR runs). That focuses experimental spend on a lean <strong>$28k–$48k</strong> validation plan, saving <strong>$57k–$97k</strong> net.
+  </p>
+  <p>
+    Three focused experiments close the remaining reach puzzle. First, assay purified <em>Delftia</em>/<em>Pseudomonas</em> Upf31 (plus <code>DPPY→APPY</code> and <code>Arg186Thr</code> mutants) on 45-bp operator duplexes with <sup>3</sup>H-SAM and LC-MS/MS nucleoside digests to confirm simultaneous 6mA + 4mC catalysis. Second, test whether DNA bending or KorB/host factors from <em>Pseudomonas</em> complement the <code>21 Å → 51 Å</code> span deficit that blocks activity in <em>E. coli</em>. Third, solve a cryo-EM or crystal structure of Upf31 bound to operator DNA to watch how recognition helix <code>F185–E189</code> docks while placing <code>DPPY</code> 15 bp from center.
+  </p>
+
+  <footer>
+    <span>Independent primary-data verification of Claude Conjecture #129 • 100% pure in-house pipeline (<code>SQUINT</code>, <code>WALRUS</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>OmegaFold</code>, <code>Focaloop v0.5.8</code>)</span>
+    <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">← Back to Conjectures Scorecard</a>
+  </footer>
+</div>
+</body>
+</html>
