@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What 99.87% Similarity Actually Means: MERS-CoV Comparative Phylogenetics Atlas</title>
+  <meta name="description" content="Calibrating the December 2026 WHO Urumqi MERS-CoV report against all 1,840 public NCBI GenBank txid1335626 records using SQUINT, BUSHWHACKER, RhizAeon, ChronAeon, WALRUS/HyPhy 3, and HyphAeon." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@sergeilkp" />
+  <meta name="twitter:creator" content="@sergeilkp" />
+  <meta name="twitter:title" content="What 99.87% Similarity Actually Means (MERS-CoV Atlas)" />
+  <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-31-mers-phylogenetic-atlas.html" />
+  <meta name="twitter:description" content="Auditing 1,840 public GenBank MERS-CoV records reveals 4 blank-host bat CoVs, a crossover inside Kazakhstan camel PZ439299.1, and ~2.9 branch-years of evolution behind 99.87% identity." />
+
+  <meta property="og:title" content="What 99.87% Similarity Actually Means: Calibrating the December 2026 MERS-CoV Report" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-31-mers-phylogenetic-atlas.html" />
+  <meta property="og:site_name" content="Sergei L. Kosakovsky Pond" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #ffffff;
+  --text: #333333;
+  --text-muted: #505954;
+  --title-bg: #f3f9f5;
+  --surface-soft: #f7faf8;
+  --accent: #2e996a;
+  --accent-hover: #8fc8a9;
+  --accent-bg: #dbece2;
+  --green: #118659;
+  --green-dark: #0c6241;
+  --red: #d93a4b;
+  --red-bg: #fdf1f2;
+  --amber: #9a5404;
+  --amber-bg: #fef7ec;
+  --blue: #1d5bbf;
+  --blue-bg: #eff5ff;
+  --border: #d5e2da;
+  --border-strong: #b6ccc0;
+  --code-bg: #f4f7f5;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--green-dark);
+}
+
+code, pre, .mono {
+  font-family: var(--mono);
+}
+
+code {
+  font-size: 0.88em;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #1f2b24;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top utility bar */
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.topbar-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--green);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.nav-pill:hover {
+  border-color: var(--accent);
+  background: var(--title-bg);
+  color: var(--green-dark);
+}
+
+.nav-pill.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.nav-pill.primary:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: #ffffff;
+}
+
+/* Mint Title Band */
+.hero-band {
+  background: var(--title-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 20px 36px;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.wide-container {
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+.hero-kicker {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4.2vw, 40px);
+  line-height: 1.15;
+  font-weight: 700;
+  color: #19241e;
+  letter-spacing: -0.015em;
+}
+
+.hero-subtitle {
+  margin: 0 0 18px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.byline strong {
+  color: var(--text);
+}
+
+.block-takeaway {
+  background: var(--accent-bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin: 0;
+}
+
+.block-takeaway-label {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--green-dark);
+  margin-bottom: 6px;
+}
+
+.block-takeaway p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: #1d2a23;
+}
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.stat-val {
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--green-dark);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.stat-lbl {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* Main editorial article */
+main {
+  padding: 20px 20px 64px;
+}
+
+article section {
+  margin-top: 44px;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #19241e;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent-bg);
+}
+
+h3 {
+  margin: 24px 0 10px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #19241e;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+ul, ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 7px;
+}
+
+/* Inline SVG figure boxes */
+figure.diagram {
+  margin: 24px 0;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+figure.diagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Interactive widgets */
+.widget-box {
+  margin: 24px 0;
+  background: #ffffff;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 18px 20px 20px;
+  box-shadow: 0 2px 10px rgba(17, 134, 89, 0.05);
+}
+
+.widget-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.widget-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #19241e;
+}
+
+.widget-sub {
+  margin: 3px 0 0;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+.seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seg-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.seg-btn:hover {
+  border-color: var(--accent);
+  background: var(--title-bg);
+}
+
+.seg-btn.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.seg-btn.toggle-on {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.rung-summary {
+  background: var(--title-bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 7px 7px 0;
+  padding: 12px 15px;
+  margin: 14px 0 16px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #1d2a23;
+}
+
+.readout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.readout-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #ffffff;
+}
+
+.readout-card.bad {
+  border-left: 4px solid var(--red);
+  background: var(--red-bg);
+}
+
+.readout-card.good {
+  border-left: 4px solid var(--green);
+  background: var(--title-bg);
+}
+
+.readout-card.blue {
+  border-left: 4px solid var(--blue);
+  background: var(--blue-bg);
+}
+
+.readout-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.readout-label {
+  font-weight: 700;
+  font-size: 15px;
+  color: #19241e;
+}
+
+.readout-tag {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+
+.readout-tag.bad { background: #fbd9dd; color: #8f1c29; }
+.readout-tag.good { background: var(--accent-bg); color: var(--green-dark); }
+.readout-tag.blue { background: #dceaff; color: #164899; }
+
+.readout-num {
+  font-family: var(--mono);
+  font-size: 21px;
+  font-weight: 600;
+  margin: 6px 0 4px;
+  font-variant-numeric: tabular-nums;
+  color: #19241e;
+}
+
+.readout-note {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.gauge-panel {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.gauge-row {
+  display: grid;
+  grid-template-columns: 195px 1fr 82px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 14.5px;
+}
+
+.gauge-row:last-child {
+  margin-bottom: 0;
+}
+
+.gauge-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #e1ebe4;
+  overflow: hidden;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+  transition: width 0.25s ease;
+}
+
+.gauge-fill.warn { background: var(--red); }
+.gauge-fill.blue { background: var(--blue); }
+
+.gauge-val {
+  font-family: var(--mono);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.slider-bar label {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.slider-bar input[type="range"] {
+  flex: 1 1 200px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.slider-pill {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--accent-bg);
+  color: var(--green-dark);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+table.results {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  background: #ffffff;
+}
+
+table.results th {
+  background: var(--title-bg);
+  color: #19241e;
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border-strong);
+}
+
+table.results td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+table.results tr:last-child td { border-bottom: none; }
+table.results tr.highlight { background: #eef7f2; font-weight: 600; }
+
+.num-cell {
+  font-family: var(--mono);
+  font-size: 14.5px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Underlined tabs */
+.tp-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tp-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  margin-bottom: -2px;
+  border-bottom: 3px solid transparent;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.14s, border-color 0.14s;
+}
+
+.tp-tab:hover { color: #19241e; }
+.tp-tab.active { color: var(--green-dark); border-bottom-color: var(--green); }
+.tp-panel { display: none; }
+.tp-panel.active { display: block; }
+
+.code-box {
+  position: relative;
+  background: #f6f9f7;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.code-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.code-box-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.copy-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.copy-btn:hover { border-color: var(--green); color: var(--green-dark); }
+.copy-btn.copied { background: var(--green); border-color: var(--green); color: #ffffff; }
+
+pre.cmd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #1a2620;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.glossary-item {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.glossary-item dt {
+  font-weight: 700;
+  font-size: 15.5px;
+  color: #19241e;
+  margin-bottom: 4px;
+}
+
+.glossary-item dd {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.block-note {
+  background: var(--amber-bg);
+  border-left: 4px solid #d97706;
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+
+.block-note-label {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+
+details.trace {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+details.trace summary {
+  padding: 12px 16px;
+  background: var(--surface-soft);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  color: #19241e;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+details.trace summary::-webkit-details-marker { display: none; }
+
+details.trace summary::after {
+  content: "Expand +";
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+details.trace[open] summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--title-bg);
+}
+
+details.trace[open] summary::after { content: "Collapse −"; }
+
+.trace-body {
+  padding: 16px 18px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.math-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 11px 14px;
+  margin: 10px 0;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.55;
+  color: #1a2620;
+  overflow-x: auto;
+}
+
+/* Previous / Next Tutorial Pager */
+.pager-grid {
+  margin-top: 38px;
+  padding-top: 24px;
+  border-top: 2px solid var(--accent-bg);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pager-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.pager-card:hover {
+  border-color: var(--green);
+  background: var(--title-bg);
+  color: var(--text);
+}
+
+.pager-card.next {
+  text-align: right;
+}
+
+.pager-dir {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--green-dark);
+  text-transform: uppercase;
+}
+
+.pager-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: #19241e;
+}
+
+/* Showcase Visual Gallery Hub (docs/showcases.html) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.gallery-card {
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 10px rgba(17, 134, 89, 0.04);
+  transition: transform 0.14s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  box-shadow: 0 6px 20px rgba(17, 134, 89, 0.09);
+}
+
+.gallery-thumb {
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+  padding: 12px;
+}
+
+.gallery-thumb svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gallery-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.gallery-kicker {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--green-dark);
+  margin-bottom: 6px;
+}
+
+.gallery-card h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.gallery-card p {
+  margin: 0 0 16px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.gallery-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 13px;
+  border-radius: 7px;
+  background: var(--green);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-read:hover {
+  background: var(--green-dark);
+  color: #ffffff;
+}
+
+.btn-wb {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green-dark);
+  text-decoration: none;
+}
+
+.btn-wb:hover {
+  text-decoration: underline;
+}
+
+/* AA strips & split panels used in tutorial sandboxes */
+.aa-chips {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.aa-chip {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 5px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.aa-chip.diff { background: var(--blue-bg); border-color: #93b6f0; }
+.aa-chip.k296 { background: var(--amber-bg); border-color: #e4b56a; }
+.aa-pos { font-family: var(--mono); font-size: 11.5px; color: var(--text-muted); }
+.aa-res { font-family: var(--mono); font-size: 18px; font-weight: 700; color: #19241e; }
+.aa-tag { font-size: 11.5px; color: var(--text-muted); }
+
+.sb-stage {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.sb-svg-wrap {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sb-svg-wrap svg { width: 100%; height: auto; display: block; }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 20px 44px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-inner.wide-container {
+  max-width: 940px;
+}
+
+@media (min-width: 721px) {
+  .gallery-grid > .gallery-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 9px);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 720px) {
+  body { font-size: 16.5px; }
+  .stat-strip,
+  .readout-grid,
+  .glossary-grid,
+  .pager-grid,
+  .gallery-grid,
+  .sb-stage {
+    grid-template-columns: 1fr;
+  }
+  .aa-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gauge-row { grid-template-columns: 1fr; gap: 4px; }
+  .gauge-val { text-align: left; }
+  .topbar-inner { padding: 10px 14px; }
+  .hero-band { padding: 28px 16px 26px; }
+  main { padding: 14px 16px 48px; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="topbar-brand">
+        <span class="topbar-badge">EG</span>
+        <span>Evolutionary Genomics &middot; Field Notes</span>
+      </a>
+      <nav class="topbar-links" aria-label="Section navigation">
+        <a href="#repo-triage" class="nav-pill">1 &middot; Repo Triage</a>
+        <a href="#mosaic-reference" class="nav-pill">2 &middot; Mosaic Ref</a>
+        <a href="#clock-calibration" class="nav-pill">3 &middot; 39-nt Clock</a>
+        <a href="#selection" class="nav-pill">4 &middot; Selection</a>
+        <a href="./2026-12-31-mers-plain-english.html" class="nav-pill">Overview Brief</a>
+        <a href="https://spond.github.io/CV.js/" class="nav-pill primary">&larr; Sergei L. Kosakovsky Pond</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-band" id="top">
+    <div class="container">
+      <span class="hero-kicker">Comparative Phylogenetics &amp; Genomic Forensics &middot; December 31, 2026</span>
+      <h1 class="hero-title">What 99.87% Similarity Actually Means: Calibrating the December 2026 MERS-CoV Report Against All 1,840 Public Records</h1>
+      <p class="hero-subtitle">
+        WHO&rsquo;s December 31 Disease Outbreak News (<code>2026-DON639</code>) summarizes the single complete human genome from Urumqi, Xinjiang as 99.87% similar (~39 nucleotide differences across ~30,118 bp) to a December 2025 camel genome from Kazakhstan (<code>PZ439299.1</code>). None of the three Urumqi sequences are public yet&mdash;so I ran our open evolutionary analysis stack across every public MERS-CoV record to calibrate what that number actually tells us.
+      </p>
+      <div class="byline">
+        <span><strong>Dataset:</strong> <code>1,840</code> NCBI <code>nuccore</code> records (<code>txid1335626</code>) &rarr; <code>786</code> verified complete genomes (<code>2012&ndash;2025</code>)</span>
+        <span><strong>Stack:</strong> <code>SQUINT</code>, <code>BUSHWHACKER</code>, <code>RhizAeon</code>, <code>ChronAeon</code>, <code>WALRUS</code> / <code>HyPhy 3</code>, <code>HyphAeon</code></span>
+        <span><strong>Reading time:</strong> ~5 minutes &middot; Interactive</span>
+      </div>
+
+      <div class="block-takeaway">
+        <span class="block-takeaway-label">In Brief</span>
+        <p>
+          In a <code>30,118</code>-nucleotide genome evolving inside contemporary camelid lineages at <code>12.98&ndash;13.67</code> substitutions per genome per year (<code>ChronAeon AutoClock</code> Community C3, <code>R&sup2; = 0.954&ndash;0.981</code>), <strong>99.87% identity (~39 differences) represents 2.85&ndash;3.00 branch-years of evolution</strong> (heterochronous common ancestor around <strong>late 2024 to early 2025</strong>, 95% CI <code>2024.31&ndash;2025.47</code>). That rules out a direct single-step jump from <code>PZ439299.1</code>&mdash;which is itself a <code>5&prime;/3&prime;</code> recombinant across nucleotide <code>15,490</code>&mdash;and points to multi-year unsampled animal circulation. Along the way, automated divergence triage caught <code>103</code> leaked patent entries and <code>4</code> blank-host bat betacoronaviruses (<code>22.9&ndash;23.5%</code> divergent) that otherwise collapse the molecular clock (<code>R&sup2; = 0.000</code>) and inflate purifying selection counts up to <code>7.6&times;</code>.
+        </p>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-val">39 nt &asymp; 2.9 yr</div>
+          <div class="stat-lbl">Branch-years at C3 rate (13.0&ndash;13.7 subs/yr)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">nt 15,490</div>
+          <div class="stat-lbl">Crossover breakpoint in KZ camel PZ439299.1</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">R&sup2;: 0.00 &rarr; 0.98</div>
+          <div class="stat-lbl">Clock recovery after removing 4 unlabeled bats</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">0 sites (q&le;0.20)</div>
+          <div class="stat-lbl">Human-vs-camel sweeps (RELAX K = 0.27&ndash;0.47)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <article class="container">
+      <section id="repo-triage">
+        <h2>1. First, Clean the Yard: Hidden Outgroups and Leaked Patents</h2>
+        <p>
+          When people quote a percent similarity against GenBank, the reliability of that interpretation depends on the quality of the reference set behind it. Querying NCBI <code>nuccore</code> for <code>txid1335626[Organism:exp] NOT patent[FILT] NOT srcdb_refseq[PROP]</code> plus RefSeq <code>NC_019843.3</code> returned <strong>1,840 unique records</strong>. Before running a single tree or clock, automated quality screening caught two silent repository hazards:
+        </p>
+        <ul>
+          <li><strong>103 leaked patent sequences</strong> escaped NCBI&rsquo;s <code>NOT patent[FILT]</code> exclusion, including four full-length <code>30,119 bp</code> genomes (<code>PE093166.1</code>, <code>PG332753.1</code>, <code>QP156461.1</code>, <code>QW268250.1</code>).</li>
+          <li><strong>4 complete bat betacoronaviruses with blank <code>/host</code> fields</strong> (<code>MG021451.1</code>, <code>MG021452.1</code>, <code>MG987420.1</code>, <code>MG987421.1</code>; <code>22.9&ndash;23.5%</code> divergent from <code>NC_019843.3</code>, originally reported in south China bats by <a href="https://doi.org/10.1128/JVI.00116-18" target="_blank" rel="noopener noreferrer">Luo et al. 2018, <em>J. Virol.</em></a>) passed every metadata filter for &ldquo;non-bat MERS-CoV.&rdquo; Automated divergence screening in <code>ChronAeon triage</code> immediately flagged all four (<code>Z = +11.15</code> to <code>+11.52</code>).</li>
+        </ul>
+        <p>
+          Removing those four hidden bat viruses alongside <code>9</code> metadata-labeled bat/divergent genomes (<code>&ge;29 kb</code>), <code>9</code> high-ambiguity (<code>&gt;10% N</code>) genomes (including the 2025 French partial genome <code>PZ397813.1</code>, kept for focal-locus checks), and <code>1</code> truncated undated entry (<code>OK572989.1</code>, <code>29,154 bp</code>) left a clean <strong>786-genome complete MERS-CoV atlas</strong> anchored to exact <code>NC_019843.3</code> coordinates (<code>30,119 bp</code> via pairwise <code>SQUINT</code>; <code>435</code> camel, <code>344</code> human, <code>6</code> unknown, <code>1</code> <em>Lama glama</em>; <code>762</code> dated across <code>2012.29&ndash;2025.95</code>). Three quarters of those complete genomes (<code>591/786</code>, <code>75.2%</code>) come from Saudi Arabia (<code>410</code>) or the UAE (<code>181</code>).
+        </p>
+
+        <figure class="diagram" aria-label="Root-to-tip clock scatter before and after removing 4 unlabeled bat betacoronaviruses">
+          <svg viewBox="0 0 720 278" role="img" aria-labelledby="fig1-title">
+  <title id="fig1-title">Unfiltered GenBank metadata collapses the MERS-CoV molecular clock; ChronAeon triage restores R squared to 0.863</title>
+  <g font-family="Source Sans 3, sans-serif">
+    <!-- Left Card -->
+    <rect x="8" y="8" width="336" height="262" rx="10" fill="#ffffff" stroke="#d5e2da" stroke-width="1.5" />
+    <rect x="8" y="8" width="336" height="34" rx="10" fill="#fdf1f2" />
+    <text x="22" y="30" font-size="14" font-weight="700" fill="#8f1c29">Unfiltered &ldquo;Non-Bat&rdquo; Metadata (n = 764 dated)</text>
+    <!-- Axes -->
+    <line x1="50" y1="186" x2="324" y2="186" stroke="#8a968f" stroke-width="1" />
+    <line x1="50" y1="58" x2="50" y2="186" stroke="#8a968f" stroke-width="1" />
+    <text x="45" y="189" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">0.00</text>
+    <text x="45" y="126" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">0.16</text>
+    <text x="45" y="64" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">0.32</text>
+    <text x="50" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">2012</text>
+    <text x="187" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">2019</text>
+    <text x="316" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">2026</text>
+    <text x="187" y="54" text-anchor="middle" font-size="10.5" fill="#505954">JC69 distance vs. NC_019843.3 (subs/site)</text>
+    <circle cx="55.6" cy="185.0" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="71.1" cy="184.7" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="75.6" cy="184.7" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="76.4" cy="184.6" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="79.0" cy="184.7" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="85.2" cy="184.6" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="87.9" cy="184.5" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="91.7" cy="184.5" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="93.4" cy="184.6" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="93.6" cy="184.6" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="93.8" cy="184.7" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="94.8" cy="184.5" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="95.5" cy="184.6" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="96.8" cy="184.5" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="101.5" cy="184.6" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="103.1" cy="184.3" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="106.3" cy="184.4" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="106.3" cy="184.3" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="107.4" cy="184.1" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="107.9" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="109.0" cy="184.3" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="109.5" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="110.2" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.7" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.5" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.5" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.4" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.4" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.3" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.3" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.3" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.3" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.3" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.3" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="111.0" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="112.6" cy="184.3" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="112.6" cy="184.3" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="112.6" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="112.6" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="114.4" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="114.8" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="115.3" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="115.5" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="116.1" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="116.7" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="119.4" cy="184.1" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="119.7" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="120.6" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="122.0" cy="184.1" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="123.7" cy="184.1" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="127.9" cy="183.5" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="128.5" cy="183.4" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="129.9" cy="184.1" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="131.6" cy="184.1" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="133.2" cy="183.8" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="135.6" cy="184.2" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="139.1" cy="183.7" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="145.7" cy="183.5" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="146.8" cy="184.0" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="150.9" cy="183.5" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="152.3" cy="183.9" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="153.3" cy="183.9" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="153.9" cy="183.9" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="154.7" cy="183.7" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="157.4" cy="183.6" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="163.4" cy="183.9" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="172.7" cy="183.8" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="176.8" cy="183.8" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="185.3" cy="183.7" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="189.4" cy="183.0" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="200.1" cy="183.1" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="230.8" cy="182.6" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="276.3" cy="182.5" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="277.1" cy="182.7" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="277.9" cy="182.7" r="1.8" fill="#6b7a72" opacity="0.45" />
+<circle cx="278.8" cy="182.9" r="1.8" fill="#6b7a72" opacity="0.45" />
+    <line x1="50.0" y1="183.4" x2="316.4" y2="183.7" stroke="#d93a4b" stroke-width="2" stroke-dasharray="5,3" />
+    <circle cx="79.3" cy="76.6" r="4.0" fill="#d93a4b" stroke="#8f1c29" stroke-width="1" />
+<circle cx="94.7" cy="74.2" r="4.0" fill="#d93a4b" stroke="#8f1c29" stroke-width="1" />
+<circle cx="79.5" cy="73.1" r="4.0" fill="#d93a4b" stroke="#8f1c29" stroke-width="1" />
+<circle cx="94.7" cy="73.9" r="4.0" fill="#d93a4b" stroke="#8f1c29" stroke-width="1" />
+    <rect x="122" y="62" width="194" height="33" rx="5" fill="#fdf1f2" stroke="#ebb7bd" />
+    <text x="130" y="75" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8f1c29">4 blank-host bat CoVs (2013–14)</text>
+    <text x="130" y="88" font-family="JetBrains Mono, monospace" font-size="9" fill="#8f1c29">MG021451–2, MG987420–1 · Z=+11.2..+11.5</text>
+    <line x1="122" y1="74" x2="98.7" y2="74.0" stroke="#8f1c29" stroke-width="1" />
+    <rect x="22" y="210" width="308" height="49" rx="7" fill="#fdf1f2" stroke="#ebb7bd" />
+    <text x="32" y="228" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#8f1c29">OLS slope = −3.73×10⁻⁵/yr · R² = 0.000</text>
+    <text x="32" y="246" font-size="11.5" fill="#333333">Clock collapses; FEL purifying counts inflate 3.8–7.6×.</text>
+
+    <!-- Right Card -->
+    <rect x="376" y="8" width="336" height="262" rx="10" fill="#ffffff" stroke="#d5e2da" stroke-width="1.5" />
+    <rect x="376" y="8" width="336" height="34" rx="10" fill="#f3f9f5" />
+    <text x="390" y="30" font-size="14" font-weight="700" fill="#0c6241">Triage-Verified Pure Atlas (n = 760 dated)</text>
+    <!-- Axes -->
+    <line x1="418" y1="186" x2="692" y2="186" stroke="#8a968f" stroke-width="1" />
+    <line x1="418" y1="58" x2="418" y2="186" stroke="#8a968f" stroke-width="1" />
+    <text x="413" y="189" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">0.000</text>
+    <text x="413" y="126" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">0.005</text>
+    <text x="413" y="64" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">0.010</text>
+    <text x="418" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">2012</text>
+    <text x="555" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">2019</text>
+    <text x="684" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#505954">2026</text>
+    <text x="555" y="54" text-anchor="middle" font-size="10.5" fill="#505954">JC69 distance vs. NC_019843.3 (zoomed 31×)</text>
+    <circle cx="423.6" cy="155.9" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="439.1" cy="145.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="443.6" cy="143.7" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="444.4" cy="142.6" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="447.0" cy="145.1" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="453.2" cy="143.5" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="455.9" cy="139.2" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="459.7" cy="138.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="461.4" cy="142.1" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="461.6" cy="143.6" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="461.8" cy="144.0" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="462.8" cy="138.1" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="463.5" cy="142.2" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="464.8" cy="138.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="469.5" cy="140.7" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="471.1" cy="132.0" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="474.3" cy="136.3" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="474.3" cy="132.9" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="475.4" cy="125.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="475.9" cy="130.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="477.0" cy="132.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="477.5" cy="129.2" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="478.2" cy="130.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="143.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="140.4" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="137.6" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="135.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="135.1" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="134.2" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="133.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="133.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="132.9" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="132.5" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="131.3" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="479.0" cy="130.4" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="480.6" cy="133.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="480.6" cy="131.3" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="480.6" cy="129.5" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="480.6" cy="128.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="482.4" cy="129.2" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="482.8" cy="130.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="483.3" cy="129.2" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="483.5" cy="130.3" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="484.1" cy="130.3" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="484.7" cy="130.0" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="487.4" cy="127.0" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="487.7" cy="129.9" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="488.6" cy="129.2" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="490.0" cy="127.0" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="491.7" cy="127.5" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="495.9" cy="107.7" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="496.5" cy="104.3" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="497.9" cy="127.0" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="499.6" cy="125.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="501.2" cy="116.7" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="503.6" cy="129.4" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="507.1" cy="112.3" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="513.7" cy="107.6" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="514.8" cy="122.9" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="518.9" cy="108.2" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="520.3" cy="119.2" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="521.3" cy="118.6" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="521.9" cy="120.4" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="522.7" cy="113.5" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="525.4" cy="111.5" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="531.4" cy="119.1" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="540.7" cy="117.0" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="544.8" cy="115.7" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="553.3" cy="112.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="557.4" cy="93.0" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="568.1" cy="94.3" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="598.8" cy="79.5" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="644.3" cy="74.8" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="645.1" cy="83.7" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="645.9" cy="82.5" r="2.2" fill="#2e996a" opacity="0.52" />
+<circle cx="646.8" cy="87.5" r="2.2" fill="#2e996a" opacity="0.52" />
+    <line x1="418.0" y1="151.5" x2="684.4" y2="66.8" stroke="#0c6241" stroke-width="2.2" />
+    <circle cx="683.5" cy="73.7" r="4.2" fill="#1d5bbf" stroke="#0f2f66" stroke-width="1.2" />
+<circle cx="682.6" cy="71.4" r="4.2" fill="#1d5bbf" stroke="#0f2f66" stroke-width="1.2" />
+<circle cx="645.9" cy="90.6" r="4.2" fill="#1d5bbf" stroke="#0f2f66" stroke-width="1.2" />
+<circle cx="645.9" cy="88.7" r="4.2" fill="#1d5bbf" stroke="#0f2f66" stroke-width="1.2" />
+    <text x="676" y="76" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#1d5bbf">PZ439299 &amp; PX660034</text>
+    <text x="642" y="106" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#1d5bbf">PP952172–3 (Saudi '23)</text>
+    <rect x="390" y="210" width="308" height="49" rx="7" fill="#f3f9f5" stroke="#8fc8a9" />
+    <text x="400" y="228" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0c6241">OLS μ = 4.82×10⁻⁴/site/yr · R² = 0.863</text>
+    <text x="400" y="246" font-size="11.5" fill="#333333">AutoClock C3 (NR-mid): R² = 0.981 (13.67 subs/yr).</text>
+  </g>
+</svg>
+          <figcaption>
+            <strong>Figure 1. Four unlabeled bat coronaviruses collapse the molecular clock and distort selection tests.</strong> Each dot is an authentic JC69 whole-genome distance to <code>NC_019843.3</code> computed directly from the <code>SQUINT</code> alignment (every 10th clean genome plotted for visual clarity; exact OLS lines fit to all <code>764</code> vs. <code>760</code> dated genomes after excluding <code>MT675254.1</code> and <code>MT675263.1</code> for <code>&gt;10%</code> missing bases). <em>Left:</em> four blank-host 2013&ndash;2014 bat genomes flatten the slope to <code>&minus;3.73&times;10<sup>&minus;5</sup>/site/yr</code> (<code>R&sup2; = 0.000</code>), inject <code>6,773</code> spurious informative sites, and inflate <code>FEL</code> purifying counts <code>3.8&ndash;7.6&times;</code> (<code>ORF1b</code>: <code>197 &rarr; 1,112</code>; <code>S</code>: <code>122 &rarr; 601</code>). <em>Right:</em> removing them restores a linear clock (<code>R&sup2; = 0.863</code> global; <code>R&sup2; = 0.981</code> inside contemporary Community C3).
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="mosaic-reference">
+        <h2>2. Where the 2025&ndash;2026 Sequences Sit&mdash;and Why <code>PZ439299.1</code> Is a Mosaic</h2>
+        <p>
+          Before interpreting the unpublished Urumqi genomes, it helps to place all recent public releases onto the 786-genome backbone. Using <code>SQUINT search</code>, all <strong>22 non-trivial 2025&ndash;2026 partial accessions</strong> mapped cleanly in <code>2.86</code> seconds with zero internal stops or frameshifts (seven 39-mer PDB RNA chains were excluded). Two distinct late-2025 complete genomes anchor the recent wave:
+        </p>
+        <ul>
+          <li><strong><code>PZ439299.1</code></strong> (camel, Mangystau, Kazakhstan, <code>2025-12-15</code>; <a href="https://doi.org/10.3201/eid3211.260394" target="_blank" rel="noopener noreferrer">Kydyrmanov et al. 2026, <em>Emerg. Infect. Dis.</em></a>): closest complete relative is <code>PP952173.1</code> (camel, Saudi Arabia, <code>2023-12-23</code>) at <strong><code>76 / 29,901 nt</code> (<code>99.746%</code>)</strong>.</li>
+          <li><strong><code>PX660034.1</code></strong> (human, France, <code>2025-11-28</code>): closest complete relative is <code>PP952172.1</code> (camel, Saudi Arabia, <code>2023-12-23</code>) at <strong><code>66 / 29,962 nt</code> (<code>99.780%</code>)</strong>. The Kazakhstan and France genomes differ by <strong><code>133 / 29,980 nt</code> (<code>99.556%</code>)</strong>&mdash;separate descendants of late-2023 Saudi camel clades, reflecting the two-year sampling gap outside the Arabian Peninsula.</li>
+        </ul>
+        <p>
+          More importantly for anyone aligning a new genome directly to <code>PZ439299.1</code>, <strong><code>PZ439299.1</code> is itself a recombinant</strong>. On the pure 786-genome alignment (<code>2,242</code> informative sites), <code>RhizAeon</code> strongly rejected a single-tree history and verified <strong>5 recombination events</strong>, flagging <code>PZ439299.1</code> as a crossover (<code>p = 5.56&times;10<sup>&minus;10</sup></code>, <code>Z = 2.43</code>). Independently, <code>BUSHWHACKER</code> (<code>0.74 s</code>, <code>19</code> certified reticulate shunts) recovered the exact same link as <strong>Shunt #5</strong> (<code>PP952162.1 &harr; PZ439299.1</code>, <code>+18.49 nats</code>, <code>P = 100%</code>, <code>15</code> supporting sites). Raw split-genome counts confirm the parent switch: across nucleotides <code>1&ndash;15,490</code>, <code>PZ439299.1</code> sits <code>48 nt</code> from donor <code>PP952162.1</code> (versus <code>53 nt</code> from <code>PP952173.1</code>); past <code>15,490 bp</code>, it flips to <strong><code>23 nt</code> from <code>PP952173.1</code></strong> (<code>21 nt</code> from <code>PP952197.1</code>) versus <strong><code>75 nt</code> from <code>PP952162.1</code></strong> (<code>3.3&times;</code> higher divergence).
+        </p>
+
+        <figure class="diagram" aria-label="Genome architecture showing PZ439299.1 recombination breakpoint and mapped 2025-2026 partials">
+          <svg viewBox="0 0 720 264" role="img" aria-labelledby="fig2-title">
+  <title id="fig2-title">NC_019843.3 genome map with PZ439299.1 recombination breakpoint at nt 15,490 and 2025-2026 partial accessions</title>
+  <g font-family="Source Sans 3, sans-serif">
+    <text x="18" y="24" font-size="14.5" font-weight="700" fill="#19241e">MERS-CoV Genome Map (NC_019843.3, 30,119 bp): Mosaic Reference &amp; 2025–2026 Partials</text>
+
+    <!-- Upper parental mosaic track for PZ439299.1 -->
+    <text x="36" y="51" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#505954">PZ439299.1 (KZ camel, Dec 2025) split-genome nucleotide differences:</text>
+    <rect x="36.6" y="58" width="336.8" height="34" rx="5" fill="#fef7ec" stroke="#d97706" stroke-width="1.6" />
+    <text x="205.0" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#9a5404">5&prime; Donor Tract: PP952162.1</text>
+    <text x="205.0" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#9a5404">48 nt vs PP952162 · 53 nt vs PP952173</text>
+
+    <rect x="373.4" y="58" width="318.6" height="34" rx="5" fill="#eff5ff" stroke="#1d5bbf" stroke-width="1.6" />
+    <text x="532.7" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#164899">3&prime; Home Parent: PP952173.1</text>
+    <text x="532.7" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#164899">23 nt vs PP952173 · 75 nt vs PP952162 (3.3×)</text>
+
+    <!-- Breakpoint line -->
+    <line x1="373.4" y1="52" x2="373.4" y2="152" stroke="#d93a4b" stroke-width="2.2" stroke-dasharray="4,3" />
+    <rect x="307.4" y="94" width="132" height="17" rx="4" fill="#d93a4b" />
+    <text x="373.4" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="#ffffff">Breakpoint nt 15,490</text>
+
+    <!-- Genome backbone + ORFs -->
+    <line x1="36" y1="130" x2="692" y2="130" stroke="#9aa59e" stroke-width="2" />
+    <rect x="42.1" y="116" width="287.0" height="28" rx="4" fill="#dbece2" stroke="#118659" stroke-width="1.3" /><text x="185.5" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0c6241">ORF1a</text><rect x="328.6" y="116" width="176.0" height="28" rx="4" fill="#cbe3d5" stroke="#0c6241" stroke-width="1.3" /><text x="416.6" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0c6241">ORF1b</text><rect x="503.3" y="116" width="88.5" height="28" rx="4" fill="#dceaff" stroke="#1d5bbf" stroke-width="1.3" /><text x="547.5" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#164899">S</text><rect x="592.1" y="116" width="43.2" height="28" rx="4" fill="#fef7ec" stroke="#d97706" stroke-width="1.3" /><text x="613.7" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9a5404">3–5</text><rect x="636.9" y="116" width="20.1" height="28" rx="4" fill="#f1f4f2" stroke="#6e7772" stroke-width="1.3" /><text x="646.9" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#333333">E/M</text><rect x="658.2" y="116" width="27.1" height="28" rx="4" fill="#fbd9dd" stroke="#d93a4b" stroke-width="1.3" /><text x="671.7" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#8f1c29">N</text>
+
+    <!-- Coordinate ticks -->
+    <g font-family="JetBrains Mono, monospace" font-size="9" fill="#505954">
+      <text x="36.0" y="159" text-anchor="middle">0</text>
+      <text x="144.9" y="159" text-anchor="middle">5k</text>
+      <text x="253.8" y="159" text-anchor="middle">10k</text>
+      <text x="471.6" y="159" text-anchor="middle">20k</text>
+      <text x="580.5" y="159" text-anchor="middle">25k</text>
+      <text x="692.0" y="159" text-anchor="middle">30.1k</text>
+    </g>
+
+    <!-- Mapped 2025-2026 partial accessions -->
+    <text x="36" y="182" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#505954">Mapped 2025–2026 partial GenBank accessions (SQUINT search: 22/22 mapped, 0 stops/frameshifts):</text>
+
+    <!-- RdRp KZ -->
+    <rect x="368.3" y="191" width="16.0" height="10" rx="2" fill="#118659" />
+    <text x="367.1" y="200" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#0c6241">PZ019078–81 (KZ RdRp, 438–735 bp · 2–4 nt from PZ439299)</text>
+
+    <!-- Spike KZ -->
+    <rect x="503.3" y="210" width="84.7" height="10" rx="2" fill="#1d5bbf" />
+    <text x="501.9" y="219" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#164899">PZ450434–36 (KZ S, 3.87 kb · 5–6 nt, F450L rev.)</text>
+
+    <!-- Spike Nigeria -->
+    <rect x="537.6" y="229" width="18.4" height="10" rx="2" fill="#d97706" />
+    <text x="536.1" y="238" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#9a5404">PZ097490 (Nigeria S, 846 bp · 2 nt from Egypt '23)</text>
+
+    <!-- N Iran -->
+    <rect x="666.3" y="246" width="11.9" height="10" rx="2" fill="#d93a4b" />
+    <text x="664.8" y="255" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="#8f1c29">QB437777–81 (Iran N, 515–527 bp · 0 nt = 100% vs PZ439299)</text>
+  </g>
+</svg>
+          <figcaption>
+            <strong>Figure 2. Exact <code>NC_019843.3</code> genome map showing the <code>nt 15,490</code> crossover in <code>PZ439299.1</code> and all 2025&ndash;2026 partial accessions.</strong> Note that five 2025 Iranian camel nucleocapsid (<code>N</code>) fragments (<code>QB437777.1&ndash;QB437781.1</code>, submitted Dec 2, 2026) are <code>0 / 515&ndash;527 nt</code> identical to <code>PZ439299.1</code>, establishing close affinity only inside that short <code>527 bp</code> window&mdash;not across the entire 30 kb genome.
+          </figcaption>
+        </figure>
+
+        <div class="widget-box" id="placementWidget">
+          <div class="widget-header">
+            <div>
+              <h3 class="widget-title">Interactive 2025&ndash;2026 Public Sequence Placement Explorer</h3>
+              <p class="widget-sub">Switch regions to inspect exact pairwise nucleotide differences on core overlap alignments.</p>
+            </div>
+          </div>
+
+          <div class="seg-group" id="placementBtns" role="group" aria-label="Select regional sequence group">
+            <button type="button" class="seg-btn active" data-grp="kz">1 &middot; Kazakhstan Camels</button>
+            <button type="button" class="seg-btn" data-grp="ir">2 &middot; Iran 2025 Camels (N)</button>
+            <button type="button" class="seg-btn" data-grp="fr">3 &middot; France 2025 Humans</button>
+            <button type="button" class="seg-btn" data-grp="af">4 &middot; Nigeria &amp; Iraq (S)</button>
+          </div>
+
+          <div class="rung-summary" id="plSummary"></div>
+          <div class="readout-grid" id="plCards"></div>
+          <div class="table-wrap">
+            <table class="results" aria-label="Exact closest-relative nucleotide distances">
+              <thead>
+                <tr>
+                  <th>Accession(s)</th>
+                  <th>Region (bp)</th>
+                  <th>Closest Complete Genome</th>
+                  <th>Diff / Overlap (% id)</th>
+                  <th>vs. PZ439299.1</th>
+                  <th>vs. PX660034.1</th>
+                </tr>
+              </thead>
+              <tbody id="plTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="clock-calibration">
+        <h2>3. Calibrating &ldquo;99.87% (~39 Substitutions)&rdquo; into Calendar Time</h2>
+        <p>
+          In WHO&rsquo;s <code>2026-DON639</code> summary, the single complete Urumqi genome shares <code>99.87%</code> similarity with <code>PZ439299.1</code>&mdash;about <strong>39 nucleotide differences across 30,118 bp</strong>. Because MERS-CoV recombines, we estimated substitution rates both globally across the cleaned <code>760</code>-taxon dataset and locally inside <code>ChronAeon AutoClock</code> rate communities (run on whole genomes and on the non-recombinant <code>5,030&ndash;29,027 bp</code> segment).
+        </p>
+        <p>
+          <code>AutoClock</code> groups <code>PZ439299.1</code>, <code>PX660034.1</code>, <code>PP952173.1</code>, and <code>PP952172.1</code> inside the same contemporary lineage, <strong>Community C3</strong>: <code>4.311&times;10<sup>&minus;4</sup></code> subs/site/yr (<strong><code>12.98</code> subs/genome/yr</strong>, <code>R&sup2; = 0.954</code>, <code>n = 105</code>) on whole genomes and <code>4.540&times;10<sup>&minus;4</sup></code> subs/site/yr (<strong><code>13.67</code> subs/genome/yr</strong>, <strong><code>R&sup2; = 0.981</code></strong>, <code>n = 90</code>) on non-recombinant <code>5,030&ndash;29,027 bp</code>. At those rates, <strong>39 differences correspond to <code>2.85&ndash;3.00</code> total branch-years of evolution</strong> (Poisson 95% CI <code>2.03&ndash;4.11 yr</code>). Accounting for the ~1-year sampling offset between Mangystau (<code>2025-12-15</code>) and Urumqi (late 2026), the two genomes share an estimated common ancestor around <strong><code>2024.95&ndash;2025.03</code></strong> (combined rate + Poisson 95% CI <strong><code>2024.31&ndash;2025.47</code></strong>).
+        </p>
+
+        <div class="widget-box" id="clockWidget">
+          <div class="widget-header">
+            <div>
+              <h3 class="widget-title">Interactive Divergence-to-Time Calibrator</h3>
+              <p class="widget-sub">Slide nucleotide differences across 30,118 bp and toggle verified ChronAeon clock estimators.</p>
+            </div>
+          </div>
+
+          <div class="seg-group" id="clockModelBtns" role="group" aria-label="Choose ChronAeon clock model" style="margin-bottom:12px;">
+            <button type="button" class="seg-btn active" data-model="nr_c3">AutoClock NR-mid C3 (13.67/yr, R&sup2;=0.981)</button>
+            <button type="button" class="seg-btn" data-model="wg_c3">AutoClock WG C3 (12.98/yr, R&sup2;=0.954)</button>
+            <button type="button" class="seg-btn" data-model="wg_jc">Clean-760 JC69 RTT (14.52/yr, R&sup2;=0.863)</button>
+            <button type="button" class="seg-btn" data-model="wg_tn">Clean-760 WG TN93 (15.66/yr, R&sup2;=0.647)</button>
+          </div>
+
+          <div class="slider-bar">
+            <label for="ntSlider">Pairwise differences:</label>
+            <input type="range" id="ntSlider" min="0" max="90" value="39" step="1" />
+            <span class="slider-pill" id="ntPill">39 nt (99.871%)</span>
+          </div>
+
+          <div class="seg-group" id="ntPresets" style="margin-bottom:14px;">
+            <button type="button" class="seg-btn" data-nt="1">1 nt &middot; Direct link</button>
+            <button type="button" class="seg-btn" data-nt="10">10 nt &middot; France pair</button>
+            <button type="button" class="seg-btn toggle-on" data-nt="39">39 nt &middot; WHO Urumqi vs KZ (99.87%)</button>
+            <button type="button" class="seg-btn" data-nt="76">76 nt &middot; KZ '25 vs Saudi '23</button>
+          </div>
+
+          <div class="readout-grid" id="clockCards"></div>
+
+          <div class="gauge-panel" id="clockGauges"></div>
+        </div>
+
+        <div class="block-note">
+          <span class="block-note-label">Why the Unreleased Urumqi Sequences Matter</span>
+          <p style="margin:0 0 8px;">
+            As of December 31, 2026, zero 2026 Chinese human or animal MERS-CoV sequences appear in GenBank. Two concrete questions remain open strictly because the underlying sequences and pairwise SNP counts are not yet reported:
+          </p>
+          <ol style="margin:0;padding-left:20px;">
+            <li><strong>One local transmission chain vs. repeated spillovers:</strong> <code>2026-DON639</code> discloses pre-onset hospital stays for both Case 2 (Hospital A, <code>10 Oct&ndash;14 Nov</code>&mdash;the same hospital Case 1 entered on <code>21 Nov</code>) and Case 3 (Hospital C, <code>5&ndash;13 Nov</code>), with both developing symptoms on <code>15 Nov</code> <em>before</em> entering Hospital B, plus <code>1/12</code> neutralizing-antibody-positive asymptomatic household contacts of Case 1. Even the pairwise difference count across the overlapping regions of Case 3&rsquo;s complete genome and Cases 1&ndash;2&rsquo;s partial sequences would immediately distinguish a single chain (<code>0&ndash;1</code> SNPs) from separate introductions.</li>
+            <li><strong>Clock-like drift vs. a recombinant tract:</strong> Because <code>PZ439299.1</code> itself crosses parents at <code>nt 15,490</code>, seeing whether the ~39 differences sit evenly across <code>30,118 bp</code> (~<code>1.3</code> SNPs/kb) or cluster on one side of the genome determines whether <code>2024.95&ndash;2025.03</code> reflects steady mutation accumulation or another mosaic segment.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="selection">
+        <h2>4. Reservoir Maintenance vs. Human Spillover Across All 11 Coding Regions</h2>
+        <p>
+          To check whether recent camelid or human lineages show signs of host-specific adaptation, I ran per-ORF codon models across all 11 reading frames on the purged 786-genome set (<code>HyPhy 3</code> <code>FEL</code>, <code>MEME</code>, and <code>WALRUS</code>, plus <code>HyphAeon</code>) and tested human versus camelid terminal branches with <code>RELAX</code> and <code>Contrast-FEL</code> (<code>11/11</code> ORFs complete for both host tests).
+        </p>
+        <p>
+          The pattern is consistent across the genome: <strong>human branches show relaxed purifying constraint, not human-specific adaptive sweeps</strong>. <code>RELAX</code> detects significant relaxation (<code>K &lt; 1</code>) on human tips in <code>ORF1a</code> (<code>K = 0.475</code>, <code>p = 9.35&times;10<sup>&minus;5</sup></code>), <code>ORF1b</code> (<code>K = 0.344</code>, <code>p = 0.044</code>), and <code>N</code> (<code>K = 0.270</code>, <code>p = 0.037</code>), with matching non-significant trends in <code>S</code> (<code>K = 0.417</code>, <code>p = 0.101</code>) and <code>ORF4a</code> (<code>K = 0.098</code>, <code>p = 0.083</code>). Meanwhile, <strong><code>Contrast-FEL</code> finds zero host-differential sites at <code>q &le; 0.20</code> in all 11 ORFs</strong>. Short dead-end human spillover chains simply give purifying selection less time to purge mildly deleterious mutations.
+        </p>
+
+        <figure class="diagram" aria-label="RELAX host relaxation results and WALRUS Spike domain architecture">
+          <svg viewBox="0 0 720 272" role="img" aria-labelledby="fig3-title">
+  <title id="fig3-title">Human vs camel RELAX results and WALRUS Spike domain architecture</title>
+  <g font-family="Source Sans 3, sans-serif">
+    <!-- Left panel: RELAX -->
+    <rect x="8" y="8" width="356" height="256" rx="10" fill="#ffffff" stroke="#d5e2da" stroke-width="1.5" />
+    <rect x="8" y="8" width="356" height="34" rx="10" fill="#f3f9f5" />
+    <text x="20" y="30" font-size="13.5" font-weight="700" fill="#0c6241">A. Human vs. Camelid Branches (RELAX K)</text>
+    <text x="20" y="59" font-size="11" fill="#505954">Relaxed selection on human tips (K &lt; 1, log scale 0.05&ndash;1.0)</text>
+    <line x1="208.0" y1="68" x2="208.0" y2="216" stroke="#505954" stroke-dasharray="4,3" stroke-width="1.3" />
+    <text x="208.0" y="226" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#505954">K = 1.0</text>
+    <text x="74.0" y="226" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" fill="#505954">0.05</text>
+    <text x="136.0" y="226" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" fill="#505954">0.2</text>
+    <text x="16" y="86" font-size="11.2" font-weight="700" fill="#19241e">ORF1a</text><rect x="174.7" y="78" width="33.3" height="10" rx="2" fill="#118659" /><circle cx="174.7" cy="83" r="4.0" fill="#0c6241" /><text x="216.0" y="86" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="700" fill="#0c6241">K=0.474 (p=9.35e-5)</text><text x="16" y="115" font-size="11.2" font-weight="700" fill="#19241e">ORF1b</text><rect x="160.2" y="107" width="47.8" height="10" rx="2" fill="#118659" /><circle cx="160.2" cy="112" r="4.0" fill="#0c6241" /><text x="216.0" y="115" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="700" fill="#0c6241">K=0.344 (p=0.044)</text><text x="16" y="144" font-size="11.2" font-weight="700" fill="#19241e">N</text><rect x="149.4" y="136" width="58.6" height="10" rx="2" fill="#118659" /><circle cx="149.4" cy="141" r="4.0" fill="#0c6241" /><text x="216.0" y="144" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="700" fill="#0c6241">K=0.270 (p=0.037)</text><text x="16" y="173" font-size="11.2" font-weight="700" fill="#19241e">S (Spike)</text><rect x="168.8" y="165" width="39.2" height="10" rx="2" fill="#90a198" /><circle cx="168.8" cy="170" r="4.0" fill="#505954" /><text x="216.0" y="173" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="400" fill="#505954">K=0.417 (p=0.101 n.s.)</text><text x="16" y="202" font-size="11.2" font-weight="700" fill="#19241e">ORF4a</text><rect x="104.1" y="194" width="103.9" height="10" rx="2" fill="#90a198" /><circle cx="104.1" cy="199" r="4.0" fill="#505954" /><text x="216.0" y="202" font-family="JetBrains Mono, monospace" font-size="9.0" font-weight="400" fill="#505954">K=0.098 (p=0.083 n.s.)</text>
+    <rect x="18" y="233" width="236" height="22" rx="5" fill="#eff5ff" stroke="#93b6f0" />
+    <text x="27" y="248" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="#164899">Contrast-FEL: 0 / 11 ORFs at q &le; 0.20</text>
+
+    <!-- Right panel: Spike WALRUS -->
+    <rect x="376" y="8" width="336" height="256" rx="10" fill="#ffffff" stroke="#d5e2da" stroke-width="1.5" />
+    <rect x="376" y="8" width="336" height="34" rx="10" fill="#eff5ff" />
+    <text x="388" y="30" font-size="13.5" font-weight="700" fill="#164899">B. Spike (S, 1,353 codons) &middot; WALRUS &amp; HyphAeon</text>
+    <text x="388" y="60" font-size="11" fill="#505954">1D selection domains (pure non-bat 786, 410 unique S taxa)</text>
+
+    <!-- Domain bars -->
+    <rect x="392.0" y="114" width="112.1" height="24" rx="3" fill="#dbece2" stroke="#118659" stroke-width="1.2" />
+    <text x="448.1" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" fill="#0c6241">1&ndash;503 &middot; &omega;=0.49</text>
+
+    <rect x="504.4" y="106" width="11.0" height="40" rx="3" fill="#d93a4b" stroke="#8f1c29" stroke-width="1.3" />
+    <text x="507.9" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#8f1c29">504&ndash;536 DPP4 RBM</text>
+    <text x="507.9" y="101" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" fill="#8f1c29">Hypervariable &middot; &omega;=1.27</text>
+
+    <rect x="511.7" y="114" width="182.3" height="24" rx="3" fill="#dbece2" stroke="#118659" stroke-width="1.2" />
+    <text x="602.9" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#0c6241">537&ndash;1,353 &middot; &omega;=0.36</text>
+
+    <!-- S:26 marker -->
+    <circle cx="397.6" cy="114" r="4.5" fill="#1d5bbf" />
+    <line x1="397.6" y1="110" x2="397.6" y2="78" stroke="#1d5bbf" stroke-width="1.2" />
+    <text x="403.6" y="78" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#164899">S:26 (V26L, 18 NS/0 S)</text>
+
+    <!-- HyphAeon Sector 1: 97, 198, 527 -->
+    <path d="M 413.4 138 Q 424.7 166 436.0 138" fill="none" stroke="#9a5404" stroke-width="1.4" />
+    <path d="M 436.0 138 Q 472.7 180 509.5 146" fill="none" stroke="#9a5404" stroke-width="1.4" />
+    <circle cx="413.4" cy="138" r="3.4" fill="#d97706" />
+    <circle cx="436.0" cy="138" r="3.4" fill="#d97706" />
+    <circle cx="509.5" cy="146" r="3.4" fill="#d97706" />
+    <text x="530" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="600" fill="#9a5404">HyphAeon Sector 1 [97, 198, 527] &middot; p=0.049</text>
+
+    <!-- CpG / APOBEC alert box -->
+    <rect x="390" y="196" width="308" height="54" rx="7" fill="#fef7ec" stroke="#e4b56a" />
+    <text x="400" y="213" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="700" fill="#9a5404">WALRUS Mutational-Context Alert</text>
+    <text x="400" y="229" font-size="11.2" fill="#333333">5 / 13 selected sites (38%) sit at CpG or APOBEC</text>
+    <text x="400" y="243" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#9a5404">dinucleotides &middot; 5.98&times; enrichment (p = 8.26&times;10⁻⁴)</text>
+  </g>
+</svg>
+          <figcaption>
+            <strong>Figure 3. Host-branch selection tests and Spike domain scan on the pure 786-genome atlas.</strong> <em>Panel A:</em> <code>RELAX</code> detects significant relaxation (<code>K &lt; 1</code>, green) on human tips relative to camelids in <code>ORF1a</code>, <code>ORF1b</code>, and <code>N</code>; <code>Contrast-FEL</code> finds zero host-differential sites (<code>q &le; 0.20</code>) in any ORF. <em>Panel B:</em> <code>WALRUS</code> isolates Spike codons <code>504&ndash;536</code> (DPP4 receptor-binding motif) as the sole hypervariable segment (<code>mean &omega; = 1.269</code>), while flagging a <code>5.98&times;</code> CpG/APOBEC mutational-hotspot enrichment across selected sites (<code>5/13</code> sites, <code>p = 8.26&times;10<sup>&minus;4</sup></code>). The strongest Spike diversifying site is <code>S:26</code> (<code>V26L</code> in <code>PX660034.1</code>, <code>18</code> nonsynonymous / <code>0</code> synonymous, <code>FEL p = 3.78&times;10<sup>&minus;4</sup></code>), whereas <code>PZ439299.1</code>&rsquo;s four RBD changes vs. <code>NC_019843.3</code> (<code>L450F</code>, <code>H486Y</code>, <code>L495P</code>, <code>V527L</code>) are neutral or weakly purifying in <code>FEL</code>.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table class="results" aria-label="Per-ORF evolutionary summary on pure 786-genome MERS-CoV atlas">
+            <thead>
+              <tr>
+                <th>ORF</th>
+                <th class="num-cell">Taxa (786 / H+C)</th>
+                <th class="num-cell">Codons</th>
+                <th class="num-cell">FEL (+ / &minus;)</th>
+                <th class="num-cell">MEME (+)</th>
+                <th>WALRUS BUSTED-E <em>p</em></th>
+                <th class="num-cell">RELAX <em>K</em> (<em>p</em>)</th>
+                <th class="num-cell">cFEL q&le;0.2</th>
+                <th class="num-cell">HyphAeon (p&le;.1 / q&le;.1)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight"><td><strong><code>ORF1a</code></strong></td><td class="num-cell">532 / 525</td><td class="num-cell">4,391</td><td class="num-cell">40 / 274</td><td class="num-cell">50</td><td><em>running*</em></td><td class="num-cell">0.474 (9.35&times;10<sup>-5</sup>)</td><td class="num-cell">0</td><td class="num-cell">179 / 1</td></tr>
+<tr class="highlight"><td><strong><code>ORF1b</code></strong></td><td class="num-cell">417 / 410</td><td class="num-cell">2,693</td><td class="num-cell">9 / 197</td><td class="num-cell">11</td><td>0.949 <span class="num">(17 q&le;0.10)</span></td><td class="num-cell">0.344 (0.044)</td><td class="num-cell">0</td><td class="num-cell">39 / 0</td></tr>
+<tr class="highlight"><td><strong><code>S</code></strong></td><td class="num-cell">410 / 403</td><td class="num-cell">1,353</td><td class="num-cell">7 / 122</td><td class="num-cell">10</td><td>0.579 <span class="num">(12 q&le;0.10)</span> &middot; CpG alert</td><td class="num-cell">0.417 (0.101)</td><td class="num-cell">0</td><td class="num-cell">34 / 0</td></tr>
+<tr><td><strong><code>ORF3</code></strong></td><td class="num-cell">114 / 110</td><td class="num-cell">103</td><td class="num-cell">3 / 7</td><td class="num-cell">4</td><td>1.34&times;10<sup>-12</sup></td><td class="num-cell">0.362 (1.000)</td><td class="num-cell">0</td><td class="num-cell">6 / 0</td></tr>
+<tr><td><strong><code>ORF4a</code></strong></td><td class="num-cell">97 / 93</td><td class="num-cell">109</td><td class="num-cell">0 / 10</td><td class="num-cell">0</td><td>1.000</td><td class="num-cell">0.098 (0.083)</td><td class="num-cell">0</td><td class="num-cell">2 / 0</td></tr>
+<tr><td><strong><code>ORF4b</code></strong></td><td class="num-cell">158 / 152</td><td class="num-cell">246</td><td class="num-cell">1 / 19</td><td class="num-cell">1</td><td>0.007</td><td class="num-cell">0.839 (1.000)</td><td class="num-cell">0</td><td class="num-cell">5 / 1</td></tr>
+<tr><td><strong><code>ORF5</code></strong></td><td class="num-cell">135 / 130</td><td class="num-cell">224</td><td class="num-cell">0 / 11</td><td class="num-cell">0</td><td>0.299</td><td class="num-cell">1.703 (0.694)</td><td class="num-cell">0</td><td class="num-cell">11 / 0</td></tr>
+<tr><td><strong><code>E</code></strong></td><td class="num-cell">30 / 29</td><td class="num-cell">82</td><td class="num-cell">0 / 0</td><td class="num-cell">0</td><td>1.000</td><td class="num-cell">0.445 (0.411)</td><td class="num-cell">0</td><td class="num-cell">0 / 0</td></tr>
+<tr><td><strong><code>M</code></strong></td><td class="num-cell">102 / 97</td><td class="num-cell">219</td><td class="num-cell">2 / 14</td><td class="num-cell">2</td><td>0.946</td><td class="num-cell">50.000 (0.290)</td><td class="num-cell">0</td><td class="num-cell">1 / 0</td></tr>
+<tr class="highlight"><td><strong><code>N</code></strong></td><td class="num-cell">197 / 190</td><td class="num-cell">413</td><td class="num-cell">9 / 33</td><td class="num-cell">7</td><td>0.593</td><td class="num-cell">0.270 (0.037)</td><td class="num-cell">0</td><td class="num-cell">22 / 0</td></tr>
+<tr><td><strong><code>ORF8b</code></strong></td><td class="num-cell">72 / 69</td><td class="num-cell">112</td><td class="num-cell">2 / 1</td><td class="num-cell">2</td><td>3.28&times;10<sup>-17</sup></td><td class="num-cell">50.000 (0.144)</td><td class="num-cell">0</td><td class="num-cell">3 / 0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:14.5px;color:var(--text-muted);margin-top:-10px;">
+          *<code>11/11</code> <code>FEL</code>, <code>11/11</code> <code>MEME</code>, <code>11/11</code> <code>RELAX</code>, <code>11/11</code> <code>Contrast-FEL</code>, and <code>10/11</code> <code>WALRUS</code> jobs are complete and synced (<code>ORF1a.char</code> remained running on <code>silverback</code> node 11 with zero errors). <code>FEL</code> and <code>MEME</code> site counts are at nominal <code>p &le; 0.10</code>.
+        </p>
+
+        <details class="trace">
+          <summary>Technical Note: Overlapping Reading Frames (<code>ORF8b</code>) &amp; <code>Spike</code> Focal Sites</summary>
+          <div class="trace-body">
+            <p>
+              The extreme <code>WALRUS BUSTED-E</code> p-values in <code>ORF8b</code> (<code>p = 3.28&times;10<sup>&minus;17</sup></code>) and <code>ORF3</code> (<code>p = 1.34&times;10<sup>&minus;12</sup></code>) should be read cautiously: <code>ORF8b</code> sits entirely inside nucleocapsid <code>N</code> in an alternate reading frame (<code>NC_019843.3[28761:29100]</code>), violating single-frame codon model assumptions.
+            </p>
+            <p style="margin-bottom:0;">
+              In Spike, <code>PZ439299.1</code> differs from <code>PP952173.1</code> by two RBD residues (<code>L450F</code>, <code>H486Y</code>); <code>F450L</code> reverts in two co-sampled Kazakhstan camel Spike partials (<code>PZ450434.1</code>, <code>PZ450436.1</code>). Neither site shows positive selection in <code>FEL</code> (<code>450</code>: <code>p = 0.964</code>; <code>486</code>: purifying <code>p = 0.097</code>), while <code>495</code> (<code>p = 0.179</code>) and <code>527</code> (<code>p = 0.558</code>) are neutral; sites <code>[97, 198, 527]</code> form <code>HyphAeon</code> co-evolving Sector 1 (<code>coherence = 0.724</code>, <code>p = 0.0486</code>), differentiating <code>PZ439299.1</code> from <code>PX660034.1</code>.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section id="reproduce">
+        <h2>5. Reproducing the Analysis &amp; Primary Sources</h2>
+        <div class="widget-box">
+          <div class="tp-tabs" role="tablist" aria-label="Reproduction and sources">
+            <button type="button" class="tp-tab active" role="tab" aria-selected="true" data-tab="sources">Primary Sources</button>
+            <button type="button" class="tp-tab" role="tab" aria-selected="false" data-tab="cli">Open-Stack Commands</button>
+            <button type="button" class="tp-tab" role="tab" aria-selected="false" data-tab="caveats">Key Caveats</button>
+          </div>
+
+          <div class="tp-panel active" data-panel="sources" role="tabpanel">
+            <ul style="margin:0;">
+              <li><strong>WHO Disease Outbreak News <code>2026-DON639</code> (Dec 31, 2026):</strong> <a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON639" target="_blank" rel="noopener noreferrer">who.int/emergencies/disease-outbreak-news/item/2026-DON639</a></li>
+              <li><strong>WHO TAG-VE Statement (Dec 24, 2026):</strong> <a href="https://www.who.int/news/item/24-12-2026-statement-of-the-who-technical-advisory-group-on-virus-evolution-(tag-ve)-on-mers-coronavirus" target="_blank" rel="noopener noreferrer">Statement of the WHO TAG-VE on MERS-Coronavirus</a></li>
+              <li><strong>Kazakhstan Camel Study (<code>PZ439299.1</code>):</strong> Kydyrmanov et al. (2026), <em>Emerg. Infect. Dis.</em> 32(11):1907&ndash;1912 &middot; <a href="https://doi.org/10.3201/eid3211.260394" target="_blank" rel="noopener noreferrer">doi:10.3201/eid3211.260394</a></li>
+              <li><strong>South China Bat CoVs (<code>MG021451.1&ndash;52.1</code>):</strong> Luo et al. (2018), <em>J. Virol.</em> 92 &middot; <a href="https://doi.org/10.1128/JVI.00116-18" target="_blank" rel="noopener noreferrer">doi:10.1128/JVI.00116-18</a></li>
+              <li><strong>Reference Genome:</strong> NCBI RefSeq <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_019843.3" target="_blank" rel="noopener noreferrer"><code>NC_019843.3</code></a> (<code>30,119 bp</code>) &middot; Focal accessions: <code>PZ439299.1</code>, <code>PX660034.1</code>, <code>PP952173.1</code>, <code>PP952172.1</code>, <code>PP952162.1</code>, <code>QB437777.1&ndash;QB437781.1</code>.</li>
+            </ul>
+          </div>
+
+          <div class="tp-panel" data-panel="cli" role="tabpanel">
+            <div class="code-box">
+              <div class="code-box-head">
+                <span class="code-box-title">bash &middot; core open-stack pipeline</span>
+                <button type="button" class="copy-btn" data-copy-target="cliRepro">Copy</button>
+              </div>
+              <pre class="cmd" id="cliRepro"># 1. Map partial accessions &amp; build NC_019843.3-anchored alignment
+squint search NC_019843.3.fasta recent_partials.fasta -o mapped.tsv --mode dna
+python3 scripts/squint_ref_msa.py --input data/complete_nonbat.fasta   --ref-id NC_019843.3 --output alignments/complete_nonbat_wg.fasta --workers 64
+
+# 2. Recombination &amp; MDL phylogenetic network (pure 786 genomes)
+rhizaeon alignments/complete_nonbat786_wg.fasta -o phylo/clean786/rhizaeon_wg786.json
+bushwhacker alignments/complete_nonbat786_wg.fasta --out-json phylo/clean786/wg786.bushwhacker.json
+
+# 3. Divergence triage &amp; local-rate molecular clock
+chronaeon triage -s alignments/complete_nonbat_wg.fasta --dates data/complete_nonbat_dated.tsv
+chronaeon autoclock alignments/complete_nonbat786_wg.fasta --dates data/complete_clean760.tsv   --manifold tn93 --output-dir clock/ac_wg_clean760</pre>
+            </div>
+          </div>
+
+          <div class="tp-panel" data-panel="caveats" role="tabpanel">
+            <ul style="margin:0;">
+              <li><strong>Sampling concentration:</strong> <code>75.2%</code> (<code>591/786</code>) of complete genomes come from Saudi Arabia or the UAE; minimal Central Asian/Iranian genomic sampling leaves ~2-year gaps ahead of <code>PZ439299.1</code> and <code>PX660034.1</code>.</li>
+              <li><strong>Reference-anchored coordinates:</strong> Pairwise <code>SQUINT</code> projection keeps exact <code>NC_019843.3</code> positions (<code>30,119 bp</code>); rare insertions relative to the reference are recorded separately in <code>complete_nonbat_wg_ref.stats.json</code>.</li>
+              <li><strong>Short amplicon limits:</strong> Identical <code>515&ndash;527 bp</code> <code>N</code> sequences (Iran 2025 vs. <code>PZ439299.1</code>) cannot distinguish genome-wide linkage from recombination elsewhere in the 30 kb genome.</li>
+              <li><strong>Data-sharing policy:</strong> All outputs are strictly retrospective and descriptive over public GenBank records; zero synthetic data were introduced.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span><strong>Sergei L. Kosakovsky Pond</strong> &middot; Temple University iGEM / HyPhy Lab &middot; December 31, 2026</span>
+      <span>
+        <a href="https://spond.github.io/CV.js/">Home</a> &middot;
+        <a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON639" target="_blank" rel="noopener noreferrer">WHO 2026-DON639</a> &middot;
+        <a href="https://doi.org/10.3201/eid3211.260394" target="_blank" rel="noopener noreferrer">EID 2026</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  'use strict';
+
+  // Wire "Try It on Your Own Gene" tabbed panels
+  document.querySelectorAll('.tp-tabs').forEach(function (tabBar) {
+    var box = tabBar.closest('.widget-box');
+    if (!box) return;
+    tabBar.querySelectorAll('.tp-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        tabBar.querySelectorAll('.tp-tab').forEach(function (t) {
+          var isOn = t === btn;
+          t.classList.toggle('active', isOn);
+          t.setAttribute('aria-selected', isOn ? 'true' : 'false');
+        });
+        box.querySelectorAll('.tp-panel').forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-panel') === target);
+        });
+      });
+    });
+  });
+
+  // Wire copy-to-clipboard buttons
+  document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      var id = btn.getAttribute('data-copy-target');
+      var el = id ? document.getElementById(id) : null;
+      if (!el) return;
+      var txt = el.textContent.trim();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(txt);
+        }
+      } catch (_) {}
+      var orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(function () {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1400);
+    });
+  });
+})();
+
+  </script>
+  <script>
+    (function () {
+      // Widget 1: 2025-2026 Sequence Placement Explorer (exact JSON numbers)
+      var PLACEMENTS = {
+        kz: {
+          summary: 'Kazakhstan camel PZ439299.1 (Dec 2025) sits 76 nt from Saudi camel PP952173.1 (Dec 2023) and carries a crossover at nt 15,490. Co-sampled Spike partials differ by 5–6 nt (with F450L reverting in two animals).',
+          cards: [
+            { cls: 'good', lbl: 'Complete Genome Link', tag: 'Best match', val: '76 / 29,901 nt', note: 'PZ439299.1 vs Saudi camel PP952173.1 (99.746% identity; Dec 2023).' },
+            { cls: 'blue', lbl: 'Co-Sampled KZ Spike', tag: 'Dec 2025', val: '5–6 / 3,873 nt', note: 'PZ450434–36 vs PZ439299.1; F450L reverts in PZ450434 and PZ450436.' }
+          ],
+          rows: [
+            ['PZ439299.1 (KZ camel)', 'WG (29,901)', 'PP952173.1 (Saudi 2023)', '76 / 29,901 (99.746%)', '0 (self)', '133 / 29,980'],
+            ['PZ450434.1 (KZ camel)', 'S (3,871)', 'PZ439299.1 (KZ 2025)', '6 / 3,871 (99.845%)', '6 / 3,871', '27 / 3,871'],
+            ['PZ450435.1 (KZ camel)', 'S (3,873)', 'PZ439299.1 (KZ 2025)', '5 / 3,873 (99.871%)', '5 / 3,873', '28 / 3,873'],
+            ['PZ450436.1 (KZ camel)', 'S (3,873)', 'PZ439299.1 (KZ 2025)', '5 / 3,873 (99.871%)', '5 / 3,873', '26 / 3,873'],
+            ['PZ019078–79.1 (KZ camels)', 'RdRp (438–735)', 'PV239413.1 / MH822886.1', '2–4 nt (99.09–99.65%)', '4 nt', '5 / 438'],
+            ['PZ019080–81.1 (KZ camels)', 'RdRp (438)', 'MH822886.1 (UK 2018)', '2 / 438 (99.543%)', '2 / 438', '3 / 438']
+          ]
+        },
+        ir: {
+          summary: 'Five 2025 Iranian camel nucleocapsid (N) partials released December 2, 2026 are 100.000% identical to Kazakhstan camel PZ439299.1 across all 515–527 bp—versus 4 nt away from France human PX660034.1.',
+          cards: [
+            { cls: 'good', lbl: 'Exact N-Fragment Match', tag: '0 mismatches', val: '0 / 515–527 nt', note: 'All five Iran 2025 camel N sequences match PZ439299.1 identically.' },
+            { cls: 'bad', lbl: 'Resolution Limit', tag: '1.7% of genome', val: '527 / 30,119 bp', note: 'Cannot distinguish whole-genome linkage from recombination outside N.' }
+          ],
+          rows: [
+            ['QB437777.1 (Iran camel, 2025)', 'N (515)', 'PZ439299.1 (KZ 2025)', '0 / 515 (100.000%)', '0 / 515', '4 / 515'],
+            ['QB437778–80.1 (Iran camels, 2025)', 'N (522–527)', 'PZ439299.1 (KZ 2025)', '0 / 522–527 (100.000%)', '0 / 522–527', '4 / 522–527'],
+            ['QB437781.1 (Iran camel, 2025)', 'N (522)', 'PZ439299.1 (KZ 2025)', '0 / 522 (100.000%)', '0 / 522', '4 / 522']
+          ]
+        },
+        fr: {
+          summary: 'Two travel-associated human genomes from France (Nov–Dec 2025) form a tight pair (10 nt apart across 24,359 bp) descended from Saudi camel PP952172.1—distinct from Kazakhstan PZ439299.1 (133 nt apart).',
+          cards: [
+            { cls: 'blue', lbl: 'Within-France Pair', tag: '10 nt gap', val: '99.959% id', note: 'PZ397813.1 (5,527 N) vs PX660034.1 across 24,359 shared sites.' },
+            { cls: 'good', lbl: 'vs. Kazakhstan Camel', tag: 'Separate branch', val: '133 / 29,980 nt', note: 'PX660034.1 carries 0 RBD amino-acid changes vs NC_019843.3.' }
+          ],
+          rows: [
+            ['PX660034.1 (France human, Nov 25)', 'WG (29,962)', 'PP952172.1 (Saudi 2023)', '66 / 29,962 (99.780%)', '133 / 29,980', '0 (self)'],
+            ['PZ397813.1 (France human, Dec 25)', 'WG (24,359)', 'PX660034.1 (France 2025)', '10 / 24,359 (99.959%)', '115 / 24,358', '10 / 24,359']
+          ]
+        },
+        af: {
+          summary: 'Recent African and Iraqi camel Spike partials cluster tightly with Egyptian/regional camel lineages rather than the Kazakhstan/Saudi B5 branch (13–16 nt away across short Spike amplicons).',
+          cards: [
+            { cls: 'good', lbl: 'Nigeria 2022 Camel S', tag: '2 nt match', val: '99.764% id', note: 'PZ097490.1 (846 bp) is closest to Egypt 2023 camel PV239408.1.' },
+            { cls: 'blue', lbl: 'Iraq 2022 Camelid S', tag: '3–4 nt match', val: '99.29–99.53%', note: 'PV719792–3 & PV761112–3 sit closest to Egypt 2013 KJ477103.2.' }
+          ],
+          rows: [
+            ['PZ097490.1 (Nigeria camel, 2022)', 'S (846)', 'PV239408.1 (Egypt 2023)', '2 / 846 (99.764%)', '15 / 846', '16 / 846'],
+            ['PV719792–93.1 (Iraq, 2022)', 'S (518–636)', 'KJ477103.2 (Egypt 2013)', '3–4 / 518–636 (99.29–99.53%)', '13–14 nt', '9–10 nt'],
+            ['PV761112–13.1 (Iraq, 2022)', 'S (518–636)', 'KJ477103.2 (Egypt 2013)', '3–4 / 518–636 (99.29–99.53%)', '13–14 nt', '9–10 nt']
+          ]
+        }
+      };
+
+      function renderPlacement(key) {
+        var d = PLACEMENTS[key];
+        document.getElementById('plSummary').textContent = d.summary;
+        document.getElementById('plCards').innerHTML = d.cards.map(function (c) {
+          return '<div class="readout-card ' + c.cls + '">' +
+            '<div class="readout-head"><span class="readout-label">' + c.lbl + '</span><span class="readout-tag ' + c.cls + '">' + c.tag + '</span></div>' +
+            '<div class="readout-num">' + c.val + '</div>' +
+            '<p class="readout-note">' + c.note + '</p></div>';
+        }).join('');
+        document.getElementById('plTableBody').innerHTML = d.rows.map(function (r) {
+          return '<tr><td><strong><code>' + r[0] + '</code></strong></td><td>' + r[1] + '</td><td><code>' + r[2] + '</code></td><td class="num-cell">' + r[3] + '</td><td class="num-cell">' + r[4] + '</td><td class="num-cell">' + r[5] + '</td></tr>';
+        }).join('');
+      }
+      document.querySelectorAll('#placementBtns [data-grp]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#placementBtns [data-grp]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderPlacement(btn.getAttribute('data-grp'));
+        });
+      });
+      renderPlacement('kz');
+
+      // Widget 2: Interactive 39-nt Divergence-to-Time Calibrator
+      var CLOCKS = {
+        nr_c3: { label: 'AutoClock NR-mid C3 (n=90)', mu: 4.5405e-4, se: 6.689e-6, rate: 13.675, r2: '0.981' },
+        wg_c3: { label: 'AutoClock WG C3 (n=105)', mu: 4.3110e-4, se: 9.329e-6, rate: 12.984, r2: '0.954' },
+        wg_jc: { label: 'Clean-760 JC69 RTT', mu: 4.8222e-4, se: 6.990e-6, rate: 14.523, r2: '0.863' },
+        wg_tn: { label: 'Clean-760 WG TN93', mu: 5.1979e-4, se: 1.394e-5, rate: 15.655, r2: '0.647' }
+      };
+      var curModel = 'nr_c3';
+      var curNt = 39;
+      var L = 30118.0;
+      var tRef = 2025.955; // PZ439299.1 (2025-12-15)
+      var tNew = 2026.955; // ~1-year sampling gap
+
+      // Exact Poisson 95% confidence bounds via Wilson-Hilferty chi-square approximation (df = 2k, 2k+2)
+      function chi2Inv(df, z) {
+        if (df <= 0) return 0;
+        var a = 2 / (9 * df);
+        return df * Math.pow(Math.max(0, 1 - a + z * Math.sqrt(a)), 3);
+      }
+      function poisCI95(k) {
+        if (k === 0) return [0, 3.689];
+        var lo = 0.5 * chi2Inv(2 * k, -1.959964);
+        var hi = 0.5 * chi2Inv(2 * (k + 1), 1.959964);
+        return [lo, hi];
+      }
+
+      function renderClock() {
+        var m = CLOCKS[curModel];
+        var pct = (100 * (1 - curNt / L)).toFixed(3);
+        document.getElementById('ntPill').textContent = curNt + ' nt (' + pct + '%)';
+        document.getElementById('ntSlider').value = curNt;
+        document.querySelectorAll('#ntPresets [data-nt]').forEach(function (b) {
+          b.classList.toggle('toggle-on', parseInt(b.getAttribute('data-nt'), 10) === curNt);
+        });
+
+        var brYr = curNt / m.rate;
+        var ci = poisCI95(curNt);
+        var brLo = ci[0] / m.rate;
+        var brHi = ci[1] / m.rate;
+        var rateLo = (m.mu - 1.959964 * m.se) * L;
+        var rateHi = (m.mu + 1.959964 * m.se) * L;
+
+        // Heterochronous 1-yr gap TMRCA: t_mrca = (tRef + tNew - brYr) / 2
+        var tmrca = 0.5 * (tRef + tNew - brYr);
+        var tmrcaLo = 0.5 * (tRef + tNew - (ci[1] / rateLo));
+        var tmrcaHi = Math.min(tRef, 0.5 * (tRef + tNew - (ci[0] / rateHi)));
+        var interpCls = curNt <= 3 ? 'good' : (curNt <= 12 ? 'blue' : 'bad');
+        var interpTag = curNt <= 3 ? 'Direct chain possible' : (curNt <= 12 ? 'Recent shared lineage' : 'Multi-year gap');
+
+        document.getElementById('clockCards').innerHTML =
+          '<div class="readout-card ' + interpCls + '">' +
+            '<div class="readout-head"><span class="readout-label">Total Branch-Years</span><span class="readout-tag ' + interpCls + '">' + interpTag + '</span></div>' +
+            '<div class="readout-num">' + brYr.toFixed(2) + ' yr</div>' +
+            '<p class="readout-note">Poisson 95% CI: <code>' + brLo.toFixed(2) + '&ndash;' + brHi.toFixed(2) + ' yr</code> at ' + m.rate.toFixed(2) + ' subs/genome/yr (R&sup2;=' + m.r2 + ').</p>' +
+          '</div>' +
+          '<div class="readout-card blue">' +
+            '<div class="readout-head"><span class="readout-label">Est. Common Ancestor (1-yr Gap)</span><span class="readout-tag blue">2025.95 vs 2026.95</span></div>' +
+            '<div class="readout-num">' + (tmrca > tRef ? tRef.toFixed(2) : tmrca.toFixed(2)) + '</div>' +
+            '<p class="readout-note">Combined rate + Poisson 95% CI: <code>' + tmrcaLo.toFixed(2) + '&ndash;' + tmrcaHi.toFixed(2) + '</code> (symmetric 2-branch: ' + (brYr / 2).toFixed(2) + ' yr/lineage).</p>' +
+          '</div>';
+
+        var maxBr = 6.5;
+        var w1 = Math.min(100, (brYr / maxBr) * 100);
+        var wSym = Math.min(100, (brYr / 2 / maxBr) * 100);
+        var wDiv = Math.min(100, (curNt / 90) * 100);
+        document.getElementById('clockGauges').innerHTML =
+          '<div class="gauge-row"><span>1-branch elapsed time</span><div class="gauge-track"><div class="gauge-fill ' + (curNt > 20 ? 'warn' : '') + '" style="width:' + w1.toFixed(1) + '%"></div></div><span class="gauge-val">' + brYr.toFixed(2) + ' yr</span></div>' +
+          '<div class="gauge-row"><span>Symmetric per-lineage time</span><div class="gauge-track"><div class="gauge-fill blue" style="width:' + wSym.toFixed(1) + '%"></div></div><span class="gauge-val">' + (brYr / 2).toFixed(2) + ' yr</span></div>' +
+          '<div class="gauge-row"><span>Genome divergence (0&ndash;90 nt)</span><div class="gauge-track"><div class="gauge-fill" style="width:' + wDiv.toFixed(1) + '%"></div></div><span class="gauge-val">' + (100 - curNt / L * 100).toFixed(2) + '%</span></div>';
+      }
+
+      document.querySelectorAll('#clockModelBtns [data-model]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#clockModelBtns [data-model]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          curModel = btn.getAttribute('data-model');
+          renderClock();
+        });
+      });
+      document.getElementById('ntSlider').addEventListener('input', function (e) {
+        curNt = parseInt(e.target.value, 10);
+        renderClock();
+      });
+      document.querySelectorAll('#ntPresets [data-nt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          curNt = parseInt(btn.getAttribute('data-nt'), 10);
+          renderClock();
+        });
+      });
+      renderClock();
+    })();
+  </script>
+</body>
+</html>
