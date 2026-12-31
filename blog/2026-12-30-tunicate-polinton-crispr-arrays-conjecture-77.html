@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #77: Tunicate Polinton Viruses &amp; Antisense Repeat-Spacer Arrays | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Three-probe comparative evaluation of Conjecture #77 across Oikopleura assemblies, 23 Logan runs, 8 long-read individuals, 9,761 spacers, HyPhy 3 selection tests, OmegaFold 3D superposition, 2.48 billion RNA/Ribo/sRNA reads, and Focaloop v0.5.8." />
+  <meta property="og:title" content="Conjecture #77: Tunicate Polinton Viruses &amp; Antisense Repeat-Spacer Arrays" />
+  <meta property="og:description" content="Partially supported (84/100): Oikopleura Polintons encode antisense codon-phased fragments of spliced host silencing/kinase transcripts and actively transcribe noncoding array RNA, though Red Sea viral small RNAs are sparse." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_77_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conjecture #77: Tunicate Polinton Viruses &amp; Antisense Repeat-Spacer Arrays" />
+  <meta name="twitter:description" content="Oikopleura Polintons, 9,761 spacers, 67 spliced junctions, SAMHD1 3D fold (TM=0.79), 2.48B RNA/Ribo/sRNA reads, and Focaloop v0.5.8 ($148k to $22k)." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_77_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfcfb;
+      --surface: #ffffff;
+      --surface-alt: #f5f3ef;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --border: #e5e0d8;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      font-size: 16.5px;
+    }
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253, 252, 251, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+    .topbar a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .topbar a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+    .nav-links { display: flex; gap: 1.15rem; flex-wrap: wrap; }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 4rem;
+    }
+    .hero {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 1.6rem;
+      margin-bottom: 2.1rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+      line-height: 1.1;
+      margin: 0 0 0.85rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 1.07rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.2rem;
+      max-width: 78ch;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      align-items: center;
+    }
+    .pill {
+      padding: 0.28rem 0.62rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      color: var(--ink);
+    }
+    .pill.verdict {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: #78350f;
+      font-weight: 600;
+    }
+    .pill.evometer {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #134e4a;
+      font-weight: 600;
+    }
+    .pill a { color: inherit; text-decoration: none; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.8rem 0 2.3rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      padding: 0.95rem 1rem;
+      border-radius: 6px;
+    }
+    .kpi .k-label {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .kpi .k-val {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      line-height: 1.1;
+      margin: 0.25rem 0;
+      color: var(--ink);
+    }
+    .kpi .k-sub {
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.82rem;
+      font-weight: 400;
+      margin: 2.5rem 0 0.7rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+    h3 {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin: 1.55rem 0 0.45rem;
+      color: var(--ink);
+    }
+    p { margin: 0 0 1.05rem; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .callout {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      margin: 1.4rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: #fffbeb;
+    }
+    .callout-title {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .callout.warn .callout-title { color: var(--warn); }
+
+    figure {
+      margin: 1.9rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.4rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 0.62rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+
+    details {
+      margin: 1.2rem 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 0.65rem 1rem;
+    }
+    summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    details pre {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      overflow-x: auto;
+      margin: 0.7rem 0 0;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .roi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.4rem 0;
+    }
+    .roi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .roi-card.triaged {
+      border-color: var(--accent);
+      background: #f0fdfa;
+    }
+    .roi-card h4 {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 0.45rem;
+    }
+    .roi-price {
+      font-family: var(--serif);
+      font-size: 2rem;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      margin-top: 3.2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .kpi-grid, .roi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid, .roi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html">Sergei L. Kosakovsky Pond</a>
+      <div class="nav-links">
+        <a href="2026-12-18-claude-conjectures-scorecard.html">Conjectures Scorecard</a>
+        <a href="https://www.anthropic.com/research/claude-biology" target="_blank" rel="noopener">Original Conjecture #77</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Claude Conjecture #77 · Comparative Genomics &amp; Transcriptomics · Dec 30, 2026</div>
+      <h1>Tunicate Polintons Store Codon-Phased Antisense Fragments of Spliced Host Defense Genes</h1>
+      <p class="subtitle">
+        Independent verification across four tunicate assemblies, 23 Logan runs, eight long-read individuals, 162 expression runs totaling 2.48 billion reads, HyPhy 3 selection models, OmegaFold superposition, and Focaloop v0.5.8 offline queries.
+      </p>
+      <div class="meta-strip">
+        <span class="pill verdict">Verdict: PARTIALLY SUPPORTED</span>
+        <span class="pill evometer"><a href="2026-12-18-claude-conjectures-scorecard.html">EvoMeter 84/100 (H=4 I=5 N=4 T=4 D=3)</a></span>
+        <span class="pill">ROI: $148k → $22k (6.7×)</span>
+        <span class="pill"><a href="https://www.anthropic.com/research/claude-biology" target="_blank" rel="noopener">Source: Conjecture #77</a></span>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="k-label">Viral Array Share</div>
+        <div class="k-val">61.9%</div>
+        <div class="k-sub">Okinawa strict arrays (&ge;5 units) inside Polintons; 49.8% on single &ge;30 kb long reads.</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Antisense Frame 0</div>
+        <div class="k-val">7.90%</div>
+        <div class="k-sub">771/9,761 spacers vs 1.57% shuffled; 78.8% 2-fold wobble conservation &amp; 67 spliced hits.</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Okinawa RNA Burst</div>
+        <div class="k-val">64.1 RPM</div>
+        <div class="k-sub">7.1× above core Polinton genes; 12.7×–18.9× depleted from translating ribosomes.</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Red Sea sRNA Gap</div>
+        <div class="k-val">12 / 0</div>
+        <div class="k-sub">12 exact 5&prime; host/Logan 28–35 nt reads (0 viral) after stripping 255 tRNA-Gly false hits.</div>
+      </div>
+    </section>
+
+    <div class="callout">
+      <div class="callout-title">Bottom Line</div>
+      <div>
+        Conjecture #77 holds up far better than a genomic repeat artifact. Core-gene-verified <em>Oikopleura dioica</em> Polintons span 1.27%–1.84% of the Okinawan genome and capture antisense fragments of spliced host mRNAs—including <code>CBY11194</code> SAMHD1 (3D <code>TM_ref=0.792</code>), <code>RAD50</code>, <code>MRE11</code>, and viral kinases—under ongoing arms-race selection. Yet the final small-RNA arm splits: array RNA is abundant, bidirectional, 5&prime;-capped, and ribosome-excluded, while 33-nt viral small RNAs remain undetected in Red Sea plankton.
+      </div>
+    </div>
+
+    <h2>Claim Under Examination</h2>
+    <p>
+      In Anthropic's biology conjecture catalog, Conjecture #77 proposes that Polintons—large endogenous DNA viruses integrating across roughly 1% of the tunicate <em>Oikopleura dioica</em> genome—encode CRISPR-like repeat-spacer arrays built from AT-rich octamer repeats. Those arrays allegedly account for one-third to two-thirds of long genomic arrays, though an independent check in the Atlantic Bergen genome dropped to three of fifteen. According to the proposal, viral spacers capture reverse-transcribed antisense fragments of host silencing and viral kinase mRNAs aligned to codon boundaries, yielding processed small RNAs starting precisely at spacer base zero.
+    </p>
+
+    <h2>Probe 1: Array Specificity, Bergen Fragmentation &amp; Long-Read Linkage</h2>
+    <p>
+      An exhaustive custom C++17 scanner evaluated the focal <code>TAAAATGA</code> octamer against 45 composition-matched controls (five A, two T, one G, zero C) outside sliding-window low-complexity sequence. Motif specificity is unambiguous. Okinawa carries 195 non-low-complexity arrays of two or more units against a control mean of 20.2, and 21 arrays of five or more units versus a control mean of 0.29 (control maximum 4). Bergen shows the same enrichment, with 168 two-unit arrays and 13 five-unit arrays against a control maximum of 3.
+    </p>
+    <p>
+      Filtering inverted-repeat and target-site-duplication candidates with <code>SQUINT</code> Polinton core protein searches resolves both the one-percent genome share and the wide viral fraction. Requiring inverted repeats plus at least one or two core viral genes (DNA polymerase B, integrase, packaging ATPase, or Polinton core protein) yields 22 to 27 verified Polintons spanning 1.27% to 1.84% of Okinawa. Thirteen of 21 stringent five-unit arrays (61.9%) sit inside those verified Polintons, whereas permissive three-unit or loose repeat rules dilute the viral fraction to 26.0%–26.8%.
+    </p>
+    <p>
+      Assembly contiguity explains the sharp drop in Bergen. Inverted-repeat boundaries alone place only two of 13 stringent Bergen arrays inside Polintons, reproducing the low ratio reported by earlier checks. Adding <code>SQUINT</code> core gene proximity recovers five more viral arrays truncated by contig ends or assembly gaps, lifting Bergen's verified viral share to 53.8% (7 of 13). Across eight unassembled long-read individuals totaling 7.86 Gb, co-occurrence of stringent arrays with a Polinton core gene on single DNA molecules climbs steadily with read length from 27.3% overall to 49.8% above 30 kb, while loose arrays plateau below 10%. By contrast, <em>Oikopleura longicauda</em> carries 76 stringent long arrays with zero Polinton overlap.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_77_fig1_polinton_array_architecture.png" alt="Four-panel chart comparing TAAAATGA array counts against 45 composition controls, long-array enrichment, viral percentage split across strict and loose definitions plus Bergen SQUINT recovery, and monotonic long-read linkage scaling across 8 individuals." />
+      <figcaption>
+        <strong>Figure 1. Repeat specificity, viral localization, and single-molecule linkage.</strong> Non-low-complexity <code>TAAAATGA</code> counts exceed 45 nucleotide-composition controls in <code>GCA_907165135.1</code> (Okinawa), <code>GCA_000209535.1</code> (Bergen), <code>GCA_000209555.1</code> (Bergen allelic), and <code>GCA_004367895.1</code> (<em>O. longicauda</em>) (A–B). Core-gene confirmation rescues broken Bergen scaffolds from 15.4% to 53.8% (C), while pooling 8 long-read runs (<code>ERR10180429</code>–<code>ERR10180433</code>, <code>ERR15172616</code>, <code>ERR15381654</code>, <code>ERR4193018</code>) reveals 49.8% linkage above 30 kb (D).
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Assembly / Cohort</th>
+            <th class="num">Size / Depth</th>
+            <th class="num">Strict &ge;2</th>
+            <th class="num">Ctrl Mean (Max)</th>
+            <th class="num">Strict &ge;5</th>
+            <th class="num">Viral % (Strict &ge;5)</th>
+            <th>Core Mechanism</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Okinawa (<code>GCA_907165135.1</code>)</td>
+            <td class="num">64.27 Mb</td>
+            <td class="num">195</td>
+            <td class="num">20.2 (194)</td>
+            <td class="num">21</td>
+            <td class="num">61.9% (13/21)</td>
+            <td>1.27–1.84% verified Polintons; 26.0% loose</td>
+          </tr>
+          <tr>
+            <td>Bergen (<code>GCA_000209535.1</code>)</td>
+            <td class="num">70.47 Mb</td>
+            <td class="num">168</td>
+            <td class="num">24.2 (258)</td>
+            <td class="num">13</td>
+            <td class="num">53.8% (7/13)</td>
+            <td>2/13 ITR-only; +5 via SQUINT Polinton ORFs</td>
+          </tr>
+          <tr>
+            <td>Bergen Allele (<code>GCA_000209555.1</code>)</td>
+            <td class="num">45.14 Mb</td>
+            <td class="num">92</td>
+            <td class="num">13.8 (124)</td>
+            <td class="num">2</td>
+            <td class="num">50.0% (1/2)</td>
+            <td>Fragmented haplotig assembly (0.21% Polintons)</td>
+          </tr>
+          <tr>
+            <td><em>O. longicauda</em> (<code>GCA_004367895.1</code>)</td>
+            <td class="num">308.74 Mb</td>
+            <td class="num">1,054</td>
+            <td class="num">189.3 (1,949)</td>
+            <td class="num">76</td>
+            <td class="num">0.0% (0/76)</td>
+            <td>Somatic/non-viral expansion; 0 core Polintons</td>
+          </tr>
+          <tr>
+            <td>23 Logan Individuals</td>
+            <td class="num">23 runs</td>
+            <td class="num">3,115</td>
+            <td class="num">—</td>
+            <td class="num">261</td>
+            <td class="num">—</td>
+            <td>Median 11 strict &ge;5 per animal (max 25)</td>
+          </tr>
+          <tr>
+            <td>8 Long-Read Runs (&ge;2 kb / &ge;30 kb)</td>
+            <td class="num">7.86 Gb</td>
+            <td class="num">11,675</td>
+            <td class="num">—</td>
+            <td class="num">1,046 / 233</td>
+            <td class="num">27.3% / 49.8%</td>
+            <td>Up to 42.0% linked in 20.8 kb <code>ERR10180429</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Probe 2: Codon-Phased Spliced Capture, Ablations &amp; Arms-Race Selection</h2>
+    <p>
+      Scoring 9,761 <em>O. dioica</em> spacers across all six coding frames uncovers an extraordinary antisense boundary lock. Exactly 771 spacers (7.90%) align in antisense frame zero across at least 20 of 22 codon positions 1 and 2, compared with 0.96%–1.65% in shifted antisense frames and 1.57% for codon-shuffled controls. Raising the threshold to 21 matches widens that gap to 224 versus 8 shuffled controls—a 28-fold excess. Synthetic AT-anchored random spacers reproduce only a minor 1.74-fold scoring artifact and fail to preserve third-codon-position wobble bases.
+    </p>
+    <p>
+      Real antisense frame-zero matches retain 78.8% amino-acid identity at two-fold degenerate third codon positions versus 59.8% purine/pyrimidine conservation at four-fold sites within the exact same alignments. Across 719 polymorphic spacer clusters, sequence divergence concentrates sharply at genomic index zero modulo three—the partner of target wobble positions—with 686 variable sites versus 409 and 484 at coding positions one and two. Even stronger proof of RNA-mediated capture comes from exon boundaries: 67 antisense hits across 22 multi-exon genes cross verified genomic introns of at least 15 bp cleanly with zero tiny joins.
+    </p>
+    <p>
+      Gene-class partitioning rejects retrotransposon confounding while spotlighting an evolutionary arms race. Viral Polinton arrays enrich strongly for <code>CBY22418</code>-like kinases (134 viral-only vs 59 host-only targets; odds ratio 2.12) and DNA-sensing genes such as <code>SAMHD1</code> and <code>RAD50</code>, whereas RNase-H targets appear exclusively in host arrays. Excluding RNase-H leaves the viral kinase enrichment completely intact. On the protein level, <code>HyPhy 3</code> and <code>WALRUS</code> detect episodic diversifying selection across viral kinases, integrase, packaging ATPase, DNA polymerase B, and across tunicate orthologs of <code>SAMHD1</code>, <code>RAD50</code>, and <code>MRE11</code>. Meanwhile, eight polymorphic spacer alleles targeting one candidate gene show 77.2% purifying weight at zero nonsynonymous divergence.
+    </p>
+    <p>
+      AlphaFold-class modeling via OmegaFold confirms that the tunicate <code>SAMHD1</code> homolog preserves canonical dNTPase geometry. Superposing the predicted 647-residue structure against human <code>SAMHD1</code> aligns 397 alpha-carbons at 2.23 &Aring; root-mean-square deviation and a template-modeling score of 0.7915. Its catalytic histidine-aspartate triad sits within a quarter-angstrom of the solved human crystal coordinates, and the primary conserved spacer hit lands nine amino acids upstream on the adjacent active-site helix at 93.4 pLDDT confidence. By contrast, single-sequence folding of the rapidly evolving viral kinase yields low global confidence (47.7 mean pLDDT), consistent with extreme sequence turnover.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_77_fig2_codon_frame_and_splicing.png" alt="Four-panel figure detailing 7.90% antisense frame 0 dominance over shuffled and synthetic [AT] controls, 78.8% 2-fold wobble conservation vs 59.8% 4-fold control, viral vs host gene-class partitioning surviving RNase-H exclusion, and exon-exon splice-junction diagram." />
+      <figcaption>
+        <strong>Figure 2. Antisense frame bias, wobble proof, and target partitioning.</strong> Observed <code>AS_f0</code> enrichment (771/9,761, 7.90%) dwarfs shifted frames and 10,000 synthetic <code>[AT]</code>-anchored controls (1.08%) (A), while 2-fold amino-acid conservation (78.8%) outpaces 4-fold transition background (59.8%) and matches <code>chi2=78.00</code> codon-3 variation across 719 polymorphic families (B). Kinase enrichment in viral arrays survives RNase-H removal (Fisher <code>p=0.0012</code>) (C), and 67 hits cross verified introns such as the 47-bp <code>GT-AG</code> intron of <code>CBY22270.1</code> and 267-bp intron of <code>CBY11439.1</code> (D). Held-out validation across 145 exclusive families shows <code>9/145</code> <code>AS_f0</code> vs <code>4/145</code> shuffled.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/conjecture_77_fig3_selection_and_samhd1_3d.png" alt="Four-panel figure showing HyPhy 3 BUSTED and WALRUS selection significance across viral and host Tunicata genes, MEME and Contrast-FEL site counts plus RELAX K parameters, CBY11194 SAMHD1 OmegaFold pLDDT trace with spacer-targeted active helix, and 3D superposition summary against PDB 8GB1 chain D." />
+      <figcaption>
+        <strong>Figure 3. Arms-race selection across Tunicata and 3D <code>SAMHD1</code> superposition.</strong> <code>HyPhy 3</code> <code>BUSTED</code> and <code>WALRUS</code> confirm episodic selection across Polinton <code>PolB</code> (<code>p=8.97e-7</code>), <code>rveIN</code>, <code>ATPase</code>, viral <code>CBY22418</code> kinases (<code>WALRUS p=4.04e-6</code>), and host DNA-sensing genes <code>SAMHD1</code> (<code>CBY11194</code>), <code>RAD50</code> (<code>CAG5099782</code>), and <code>MRE11</code> (<code>CAG5090216</code>) across 10–11 tunicate orthologs (<code>GCF_018327825.1</code>, <code>GCF_009617815.1</code>, <code>GCF_051294905.1</code>, <code>GCF_964204865.1</code>, <code>GCF_965202585.1</code>, <code>GCF_965637545.1</code>, <code>GCF_947623445.1</code>) (A–B). OmegaFold <code>CBY11194</code> aligns to human <code>PDB 8GB1</code> chain <code>D</code> (<code>TM_ref=0.7915</code>, <code>RMSD=2.23 A</code>), placing spacer window <code>cds=471</code> 9 aa upstream of catalytic triad <code>H134/H177-D178/D310</code> (C–D).
+      </figcaption>
+    </figure>
+
+    <h2>Probe 3: Noncoding Bidirectional Transcription, Small RNAs &amp; Focaloop</h2>
+    <p>
+      Streaming 162 public transcriptomic, developmental, cap-analysis, ribosome-profiling, and small-RNA datasets totaling 2.48 billion reads confirms that repeat-spacer arrays produce abundant noncoding RNA. In Okinawan animals, viral array transcription reaches 64.11 reads per million—over seven times higher than all 51 core Polinton viral genes combined—with near-equal 54.6% plus and 45.4% minus strand polarity. By contrast, housekeeping and host silencing mRNAs in the exact same libraries remain over 99.3% sense-stranded. Cap-analysis reads confirm 5&prime;-capped array transcripts, and ribosome footprinting shows 18.85-fold depletion on host arrays and 12.66-fold depletion on viral arrays relative to matched total RNA, proving noncoding status.
+    </p>
+    <p>
+      Red Sea small-RNA libraries split the final processing claim. After trimming sequencing adapters from 141 million reads, an apparent 255-read peak at offset plus two turns out to be a glycine tRNA cross-match at 26–27 nucleotides. Among genuine 28–36 nucleotide reads matching unit sequences at zero decoy hits, twelve reads (ten distinct sequences) begin precisely at spacer base zero—supporting accurate five-prime processing—but all twelve originate from host or unplaced arrays and zero map to viral Polinton arrays. Geographic divergence between Red Sea and Pacific Polintons, or low viral activity in those planktonic samples, likely masks viral small-RNA production there.
+    </p>
+    <p>
+      To lock the differential claims against lookahead drift, <code>Focaloop v0.5.8</code> streamed 32 representative runs across Okinawa, Osaka juveniles, Osaka adults, ribosome footprints, and matched total RNA into a 149-kilobyte compressed state archive. Five chained offline contrasts executed with all network sockets blocked and zero newly fetched bytes replicate the Okinawan viral array surge (log2 fold change +8.78, adjusted p = 0.0343) alongside extreme induction of host double-strand-break sensors while conserving family-wise alpha wealth.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_77_fig4_transcriptomics_srna_focaloop.png" alt="Four-panel transcriptomic and Focaloop figure displaying RPM across Okinawa RNA, CAGE, Osaka developmental stages, matched Total RNA, and Ribo-seq RPF; strand fraction bars; Red Sea sRNA 5-prime start offset peaks with tRNA-Gly artifact highlighted; and 5 Focaloop offline queries plus wet-lab ROI." />
+      <figcaption>
+        <strong>Figure 4. 2.48-billion-read expression atlas, small-RNA 5&prime; precision, and Focaloop triage.</strong> Across 162 public runs (<code>PRJEB95807</code>, <code>PRJDB5668</code>, <code>PRJNA314019</code>, <code>PRJNA474431</code>), viral arrays surge in Okinawa (64.11 RPM) with bidirectional polarity and 12.7&times;–18.9&times; exclusion from Ribo-seq footprints (A–B). In Red Sea <code>SRP041860</code> (9 runs, 141.2M reads), 28–35 nt reads peak sharply at <code>rel_5p=0</code> (12 reads, 0 viral, 0 decoys) once 255 tRNA-Gly hits at <code>+2</code> are separated (C). Five offline <code>Focaloop v0.5.8</code> queries on <code>c77.focaloop.tar.zst</code> (149,149 bytes, <code>network_sockets_blocked=true</code>, <code>new_bytes=0</code>) validate <code>OKI_OU015568.1_15030576_15030920_n5</code> (<code>LFC=+8.78</code>) and triage wet-lab spend from $148k to $22k (D).
+      </figcaption>
+    </figure>
+
+    <div class="callout warn">
+      <div class="callout-title">Resolved Gaps &amp; Remaining Uncertainty</div>
+      <div>
+        Three boundary failures sharpen experimental next steps: (1) permissive repeat rules and fragmented Atlantic contigs dilute viral array ratios unless verified by <code>SQUINT</code> core genes or &ge;25 kb long reads; (2) held-out-only validation families yield 9/145 <code>AS_f0</code> (vs 4 shuffled), directionally positive yet modest at small sample size; and (3) Red Sea <code>SRP041860</code> yields zero viral <code>spacer[0]</code> small RNAs, meaning direct demonstration of viral 33-nt processing requires small-RNA sequencing inside active Okinawan <code>PRJEB95807</code> animals.
+      </div>
+    </div>
+
+    <h2>Wet-Lab Experimental Triage &amp; Economic ROI</h2>
+    <p>
+      These three probes convert an open-ended marine virology puzzle into two high-leverage bench assays. Instead of broad metagenomic re-sequencing or shotgun knockouts across Atlantic strains where viral arrays sit silent, effort focuses exclusively on Okinawan animals during active array transcription and recombinant protein biochemistry on the validated <code>SAMHD1</code> and kinase targets.
+    </p>
+
+    <div class="roi-grid">
+      <div class="roi-card">
+        <h4>Standard Blind Wet-Lab Plan</h4>
+        <div class="roi-price">$148,000 <span style="font-size:0.95rem;color:var(--ink-muted)">($115k–$185k)</span></div>
+        <p style="font-size:0.88rem;color:var(--ink-muted);margin:0">
+          Shotgun re-assembly and small-RNA screens across uncharacterized Mediterranean/Atlantic plankton ($54,000); broad transposon and RNase-H knockouts ($52,000); unprioritized structural crystallography ($42,000).
+        </p>
+      </div>
+      <div class="roi-card triaged">
+        <h4>Triaged Experimental Plan</h4>
+        <div class="roi-price">$22,000 <span style="font-size:0.95rem;color:var(--accent)">($16k–$28k · 6.7× saved)</span></div>
+        <p style="font-size:0.88rem;color:var(--ink-muted);margin:0">
+          Targeted 18–40 nt small-RNA and 5&prime;-RACE sequencing inside active Okinawan culture lines ($9,500), bypassing Red Sea/Osaka cohorts and RNase-H; biochemical dNTPase and antisense knockdown assays on recombinant <code>CBY11194</code> and <code>CBY22418</code> ($12,500).
+        </p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Reproducibility Ledger: Focaloop Archive, HyPhy 3 Table &amp; Probe Counts</summary>
+      <pre>Archive: silverback:/home/sergei/runs/c77_audit/out/c77.focaloop.tar.zst (149,149 bytes; zstd -tv exit 0; 32 samples, 445 targets)
+Queries (all network_sockets_blocked=true, new_bytes=0):
+  q1 condition:Okinawa_RNA:Osaka_Adult   -> 24 DEGs (FDR&lt;0.05), alpha_after=0.04500 (RAD50 +14.13, MRE11 +12.99, viral_arr +8.78)
+  q2 condition:Osaka_Juvenile:Osaka_Adult ->  7 DEGs, alpha_after=0.04050
+  q3 condition:RiboSeq_RPF:TotalRNA_Match ->  2 DEGs, alpha_after=0.03645
+  q4 condition:Okinawa_RNA:Osaka_Juvenile ->  6 DEGs, alpha_after=0.03281
+  q5 condition:Okinawa_RNA:TotalRNA_Match ->  1 DEG,  alpha_after=0.02952 (CBY11194 SAMHD1 LFC=-12.56)
+
+Pure In-House Stack:
+  C++17/OpenMP (array_scan_v2, polinton_scan, orf6_extract, lr_filter, spacer_match, rna_array_scan, srna_unit_align, kabsch_tm)
+  SQUINT v0.2.5 | WALRUS | BUSHWHACKER | HyPhy 3 v0.3.0 | OmegaFold | Focaloop v0.5.8</pre>
+    </details>
+
+    <footer>
+      <div>
+        <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Conjectures Scorecard</a>
+        &nbsp;·&nbsp;
+        <a href="../index.html">Home</a>
+      </div>
+      <div>EvoMeter 84/100 · Pure In-House Stack</div>
+    </footer>
+  </main>
+</body>
+</html>
