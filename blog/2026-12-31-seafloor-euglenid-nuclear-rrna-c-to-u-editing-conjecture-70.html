@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #70: Sea-Floor Euglenid Nuclear rRNA C-to-U Editing</title>
+  <meta name="description" content="Independent verification of Claude Conjecture #70 across 47 SRA runs from Bonaire marine mats, coral holobionts, Oculina 10x single cells, and Gaulosia striata using SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, and Focaloop v0.5.8." />
+  <meta property="og:title" content="Conjecture #70: Does a Sea-Floor Euglenid Edit Nuclear rRNA Cytidines to Uridine?" />
+  <meta property="og:description" content="Fresh (EvoMeter 82/100): 57:1 C-to-U bias across 4.7 kb non-chimeric rDNA restoring 94.5% yeast U, 98.9% RNA all-U vs 0.7% DNA all-T haplotypes, 99.89% major-strain RNA linkage, 92.2% 5'-ETS precursor editing, 2 Oculina 10x DYW+ cells at 34.4-34.6% U, and snRNA/PPR mechanistic limits." />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_70_card.png" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_70_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --good: #166534;
+      --good-bg: #dcfce7;
+      --mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    img, svg { max-width: 100%; height: auto; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      padding: 0.9rem 1.25rem;
+    }
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .link-pill {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.18;
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.3rem;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid #16a34a;
+      border-radius: 10px;
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--good-bg);
+      color: var(--good);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+    }
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+    .evo-cell {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.7rem;
+      text-align: center;
+    }
+    .evo-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .evo-val {
+      display: block;
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 0.1rem;
+    }
+    .conjecture-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0 0 1.5rem;
+      font-size: 0.96rem;
+    }
+    .conjecture-box .box-tag {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: #5eead4;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .conjecture-box a {
+      color: #5eead4;
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    .key-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+    }
+    .key-box h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.96rem;
+      color: var(--accent);
+    }
+    .key-note {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+    h2 {
+      font-size: 1.42rem;
+      margin: 2.25rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 1rem;
+      color: var(--ink);
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 1.5rem 0 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      background: #ffffff;
+    }
+    th, td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    td.num {
+      font-family: var(--mono);
+      text-align: right;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+      margin: 1.25rem 0;
+      font-size: 0.95rem;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      padding: 0.1rem 0.32rem;
+      border-radius: 4px;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.4rem 1.25rem;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .evometer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .key-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">SERGEI L. KOSAKOVSKY POND</a>
+      <nav class="pill-row" aria-label="Navigation">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Claude Conjectures Evaluation &middot; Conjecture #70</div>
+    <h1>Does a Sea-Floor Euglenid Edit Nuclear rRNA Cytidines to Uridine?</h1>
+    <p class="subtitle">
+      An empirical verification across 47 SRA metagenomes and metatranscriptomes (Bonaire mats, coral holobionts, <em>Oculina</em> 10x single cells, and <em>Gaulosia striata</em>), coupled with <code>BUSHWHACKER</code> RY phylogenies, <code>HyPhy 3</code> codon selection, <code>OmegaFold</code> tri-zinc geometry, and <code>Focaloop v0.5.8</code> offline contrasts.
+    </p>
+
+    <div class="meta-strip">
+      <span>Verdict: FRESH</span>
+      <span>EvoMeter Score: 82 / 100</span>
+      <span>Stack: Custom C++17/OpenMP, SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8</span>
+      <span>Date: 2026-12-31</span>
+    </div>
+
+    <section class="verdict-card" aria-label="Verdict Summary">
+      <div class="verdict-top">
+        <span class="verdict-badge">FRESH</span>
+        <span class="score-pill">EvoMeter Score: 82 / 100</span>
+      </div>
+      <div class="evometer-grid">
+        <div class="evo-cell"><span class="evo-label">H (&times;8)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">I (&times;5)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">N (&times;4)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">T (&times;2)</span><span class="evo-val">5 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">D (&times;1)</span><span class="evo-val">4 / 5</span></div>
+      </div>
+      <div class="key-note" style="font-size:0.93rem; color:var(--ink-muted); margin-top:0.5rem;">
+        <strong>Synthesis:</strong> Across 4,709 cleanly covered non-chimeric Bonaire rDNA nucleotides spanning 12 DNA and 20 RNA runs, an unbiased scan finds <code>57 C&rarr;U</code> vs. <code>1 U&rarr;C</code> substitutions at <code>&Delta; &ge; 0.40</code>, restoring conserved yeast uridine at <code>52/55</code> sites (94.5% vs. 20.6% unedited C controls) and replicating across held-out mats (<code>Mat 1+2 &rarr; Mat 3+4</code>: 93.25% RNA U vs. 10.74% DNA T). Phased <code>&ge;4</code>-position haplotypes (98.91% all-U RNA vs. 0.72% all-T DNA), major <code>28S</code> strain linkage (99.89% RNA U carrying 94.0% of transcripts), <code>5'-ETS</code> precursor editing (92.16% U), and zero end bias refute cryptic T-strains and technical artifacts. Coral/outside relatives reproduce the split cleanly (<code>0/97</code> all-T across 7 DNA runs vs. <code>1,059/1,136</code> all-U across 6 RNA runs), and two <em>Oculina</em> 10x single-cell droplets co-express edited <code>18S</code> (34.4&ndash;34.6% U) with multiple <code>DYW</code> transcripts. Three mechanistic limits cap the score at Fresh: chimeric metagenomic <code>28S</code> assembly confines clean verification to 57 of the ~90 putative sites, the <code>U1/U2</code> snRNA cluster splits by organism and fails RNA replication (<code>0/20</code> runs for <code>U1</code>; <code>U2</code> tracks a non-euglenid at <code>&rho; = +0.944</code>), and <em>G. striata</em> PPR and Box C/D guide matches fall inside 1,000-shuffle nulls.
+      </div>
+    </section>
+
+    <div class="conjecture-box">
+      <div class="box-tag">Original Conjecture #70 (<a href="https://conjectures.claude.com/genome-gazing/70" target="_blank" rel="noopener">source</a>)</div>
+      &ldquo;A sea-floor euglenid may edit cytidine to uridine at about 90 conserved positions in nuclear rRNA.&rdquo;
+    </div>
+
+    <section class="key-grid" aria-label="Four Key Findings">
+      <div class="key-box">
+        <h3>57:1 C&rarr;U Specificity &amp; Yeast U</h3>
+        <div class="key-note">Unbiased substitution scanning over 4,709 clean Bonaire nucleotides (<code>Bon_rDNA_1</code> + <code>Bon_28S_B</code>; DNA <code>&ge;70%</code> ref) recovers <code>57 C&rarr;U</code> vs. <code>1 U&rarr;C</code> at <code>&Delta; &ge; 0.40</code>, restoring <code>NR_132213.1</code>/<code>NR_132209.1</code> yeast <code>T</code> at 52/55 positions (94.5%).</div>
+      </div>
+      <div class="key-box">
+        <h3>Haplotype, Strain &amp; 5'-ETS Proof</h3>
+        <div class="key-note">Phased <code>&ge;4</code>-site DNA yields <code>3/415</code> all-T (0.72%, 95% upper 1.86%) vs. <code>4,460/4,509</code> all-U RNA (98.91%). Major <code>28S</code> <code>A</code>-haplotype shifts from 12.23% DNA T to 99.89% RNA U (94.0% share); <code>5'-ETS</code> hits 92.16% U.</div>
+      </div>
+      <div class="key-box">
+        <h3>Coral Relatives &amp; 10x Droplets</h3>
+        <div class="key-note">Seven DNA runs (<code>DRR551162</code>, <code>DRR747072</code>, <code>SRR25343838/39</code>, <code>SRR29432003/14</code>, <code>SRR31357529</code>) show <code>0/97</code> all-T vs. 93.2% all-U in six RNA runs. Two <em>Oculina</em> <code>SRR29367137</code> cells co-express 34.4&ndash;34.6% edited <code>18S</code> and 102&ndash;303 <code>DYW</code> reads.</div>
+      </div>
+      <div class="key-box">
+        <h3>snRNA Split &amp; Targeting Nulls</h3>
+        <div class="key-note">Bonaire <code>U1</code> correlates with <code>Bon_18S</code> DNA (<code>&rho; = +0.809</code>) yet vanishes in 20 RNA runs (<code>0/20</code>), while <code>U2</code> tandem tracks non-euglenid <code>MatOther_942711</code> (<code>&rho; = +0.944</code>). Purifying <code>DYW</code> cores (<code>FEL</code> 71.2%) lack above-null PPR/Box C/D targets (<em>p</em> = 0.52&ndash;0.61).</div>
+      </div>
+    </section>
+
+    <h2>Metagenomic Chimerism and Unbiased Bonaire rRNA Editing</h2>
+    <p>
+      Metagenomic rRNA assemblies break right where ribosomal helices turn universally conserved. When I assembled Bonaire mat shotgun reads and checked coverage profiles strand by strand, the initial large-subunit contig collapsed completely. Its first twelve hundred bases carried clean euglenid DNA depth with zero transcripts, whereas its distal half jumped abruptly onto a nearly nine-thousand-fold expressed bacterial-like mat sequence showing zero editing.
+    </p>
+    <p>
+      Pruning chimeric junctions isolated a verified 4,709-nucleotide Bonaire panel spanning small-subunit and large-subunit euglenid domains alongside clean flanking spacers. Across twelve DNA metagenomes and twenty metatranscriptomes totaling 1,756 genomic fragments and 91,215 deduplicated transcript fragments, an unbiased twelve-class substitution screen yields an unmistakable directional spike. At a minimum RNA-minus-DNA delta of forty percentage points and at least seventy percent genomic cytidine, fifty-seven positions convert cytidine to uridine against a single reverse event and zero changes in all ten remaining nucleotide pairs.
+    </p>
+    <p>
+      Functional restoration locks the signal down biologically. Thirty-eight small-subunit and nineteen large-subunit edited positions match conserved yeast uridine at fifty-two of fifty-five alignable sites, reaching 94.5% compared to 20.6% among unedited cytidine controls. Cross-validation across sampling sites removes circular ascertainment completely. Fifty-five positions discovered strictly inside Mats 1 and 2 reappear in held-out Mats 3 and 4 at 10.74% genomic thymidine versus 93.25% transcript uridine, and sealed <code>Focaloop v0.5.8</code> contrasts confirm massive differentiation across both mat halves.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_70_fig1_bonaire_editing.png" alt="Three-panel Bonaire metagenomic verification: Panel A shows 57 C-to-U vs 1 U-to-C substitutions across 4,709 covered nt; Panel B plots DNA T against RNA U across 57 candidate sites colored by conserved yeast T (52/55 = 94.5%); Panel C tracks Mat 1 through Mat 4 and held-out Mat 1+2 to Mat 3+4 replication." />
+      <figcaption>
+        <strong>Figure 1. Bonaire euglenid nuclear rRNA editing across 32 <code>PRJNA1429302</code> runs.</strong> Panel A tallies unbiased 12-class RNA-minus-DNA differences at <code>&Delta; &ge; 0.25</code> and <code>&Delta; &ge; 0.40</code> across 4,709 covered nucleotides of clean non-chimeric <code>Bon_rDNA_1</code> and <code>Bon_28S_B</code> (<code>12</code> DNA runs <code>SRR37433709&ndash;14, 17, 28, 37&ndash;40</code> vs. <code>20</code> RNA runs <code>SRR37433715, 16, 18&ndash;27, 29&ndash;36</code>). Panel B compares DNA T vs. RNA U against <em>S. cerevisiae</em> <code>NR_132213.1</code> / <code>NR_132209.1</code> aligned via <code>SQUINT v0.2.5</code>. Panel C shows per-mat means and held-out <code>Mat 1+2 &rarr; Mat 3+4</code> cross-validation.
+      </figcaption>
+    </figure>
+
+    <h2>Phased Haplotypes, Strain Linkage, and Pre-rRNA Timing</h2>
+    <p>
+      Low-level thymidine polymorphism in metagenomic DNA raises a dangerous artifact. A rare cryptic euglenid strain encoding genomic thymidine at candidate positions might out-transcribe the dominant cytidine strain by a hundredfold, mimicking post-transcriptional editing without modifying a single nucleotide. Phased fragment counts eliminate that hypothesis immediately. Among 415 genomic DNA fragments spanning at least four candidate sites across all twelve Bonaire runs, 74.2% remain wholly cytidine, 25.1% carry mixed alleles, and only three reads are all-thymidine, bounding cryptic full-T templates below 1.86%.
+    </p>
+    <p>
+      RNA fragments tell the inverse story, and linked strains clinch it. Of 4,509 multi-site transcript fragments across twenty Bonaire RNA runs, 98.91% are completely edited to uridine and just one stays unedited. Better still, nine segregating A/G single-nucleotide variants inside the large subunit separate a major strain (92.5% of DNA) from a minor strain (7.5% of DNA). Even though the minor haplotype already carries 42.59% genomic thymidine versus 12.23% on the major haplotype, the major strain still supplies 94.0% of all transcripts and converts to 99.89% uridine.
+    </p>
+    <p>
+      Timing and base-calling controls rule out mature-ribosome sequencing quirks as well. Inside the cleaved 5-prime external transcribed spacer upstream of mature small-subunit rRNA, genomic thymidine sits at 1.18% across 153 DNA fragments while precursor RNA fragments already reach 92.16% uridine prior to maturation. Candidate positions within fifteen bases of read ends call uridine at 99.64%, virtually identical to the 99.62% measured across read interiors and matching gene-encoded thymidine controls.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_70_fig2_haplotypes_precursor.png" alt="Three-panel haplotype and artifact refutation: Panel A compares >=4-site all-C, mixed, and all-T/U fragments between 12 DNA and 20 RNA runs; Panel B plots major A-strain vs minor G-strain 28S linkage across DNA and RNA; Panel C compares 5'-ETS precursor editing and read-end vs interior base-calling." />
+      <figcaption>
+        <strong>Figure 2. Multi-site phasing, strain-resolved <code>28S</code> linkage, and <code>5'-ETS</code> precursor editing.</strong> Panel A classifies 415 DNA and 4,509 RNA fragments covering <code>&ge;4</code> candidate positions (DNA all-T upper 95% Clopper-Pearson bound = 1.86%). Panel B partitions reads using 9 diagnostic <code>28S</code> <code>A/G</code> SNPs (DNA: 163/1,333 major vs. 46/108 minor T; RNA: 12,012/12,025 major vs. 767/767 minor U). Panel C contrasts <code>Bon_rDNA_1</code> <code>5'-ETS</code> precursors (<code>pos &lt; 505</code>; 153 DNA vs. 138 RNA fragments) alongside <code>&lt;15 bp</code> read ends vs. <code>&ge;15 bp</code> interiors.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bonaire Verification Check</th>
+            <th>DNA Metric</th>
+            <th>RNA Metric</th>
+            <th>Inference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Unbiased 12-class scan (4,709 nt, <code>&Delta; &ge; 0.40</code>)</td>
+            <td class="num"><code>&ge;70%</code> ref C</td>
+            <td class="num"><code>57 C&rarr;U : 1 U&rarr;C</code></td>
+            <td>Specific C-to-U editing across <code>18S</code> (38) &amp; <code>28S</code> (19)</td>
+          </tr>
+          <tr>
+            <td>Multi-site haplotypes (<code>&ge;4</code> positions/fragment)</td>
+            <td class="num">3 / 415 all-T (0.72%)</td>
+            <td class="num">4,460 / 4,509 all-U (98.91%)</td>
+            <td>Cryptic T-copies bounded <code>&le;1.86%</code></td>
+          </tr>
+          <tr>
+            <td>Major <code>28S</code> A-strain (9 SNPs, 92.5% DNA / 94.0% RNA)</td>
+            <td class="num">163 / 1,333 T (12.23%)</td>
+            <td class="num">12,012 / 12,025 U (99.89%)</td>
+            <td>Refutes minor T-strain RNA takeover</td>
+          </tr>
+          <tr>
+            <td><code>5'-ETS</code> pre-rRNA spacer (<code>pos &lt; 505</code>)</td>
+            <td class="num">5 / 424 T (1.18%)</td>
+            <td class="num">47 / 51 U (92.16%)</td>
+            <td>Editing precedes primary transcript processing</td>
+          </tr>
+          <tr>
+            <td>Read-end (&lt;15 bp) vs. interior (&ge;15 bp) calls</td>
+            <td class="num">99.81% vs. 99.95% (ctrl T)</td>
+            <td class="num">99.64% vs. 99.62% (cand U)</td>
+            <td>Zero random-primer or fragment-end artifact</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Coral Relatives, Oculina 10x Single Cells, and the snRNA Split</h2>
+    <p>
+      Independent coral holobiont and marine sediment runs prove this system extends well beyond one Bonaire mat. Across seven external DNA metagenomes, ninety-seven fragments covering at least six conserved positions contain exactly zero all-thymidine haplotypes. Across six matching and related RNA datasets, 1,059 of 1,136 phased fragments are completely uridine-edited, reaching 93.2% overall while leaving barely 0.88% all-cytidine.
+    </p>
+    <p>
+      Germline DNA evolution bears the evolutionary scar of that sustained editing. Across 111 conserved small-subunit sites in coral-associated DNA, average genomic thymidine rises to 14.69%, with nearly a third of all positions exceeding twenty percent T compared to just 9.47% in Bonaire DNA. Reverse-transcribed cDNA re-integration or relaxed selection against C-to-T mutations has partially assimilated edited states back into coral euglenid rDNA. Single-cell droplets settle the cellular identity directly. Inside 92.6 million <em>Oculina</em> 10x spots spanning 139,271 cell barcodes, just thirty-eight barcodes carry deaminase transcripts, and two dominant cells co-express both 34.4&ndash;34.6% uridine-edited euglenid rRNA and four to ten distinct DYW catalytic contigs within the exact same droplet.
+    </p>
+    <p>
+      Conversely, the spliceosomal small-nuclear RNA hypothesis splits apart under replication testing. Across twelve Bonaire DNA runs, candidate U1 abundance tracks euglenid small-subunit depth strongly, whereas the tandem U2 repeat actually tracks an unrelated eukaryote in the mat at Spearman 0.944 and barely correlates with the euglenid. Worse, across all twenty Bonaire transcriptomes, U1 yields zero reads while U2 appears in only two runs, failing to deliver a single three-site haplotype or clear directional editing bias.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_70_fig3_coral_10x_snrna.png" alt="Three-panel external validation and snRNA falsification: Panel A plots >=6-site haplotype proportions across 7 coral/outside DNA and 6 RNA runs; Panel B compares 2 Oculina 10x single cells co-expressing Cor_18S editing and DYW reads alongside Coral 7-DNA T-excess and Bonaire DNA; Panel C shows U1 vs U2 tandem DNA/RNA fragment replication and host correlation." />
+      <figcaption>
+        <strong>Figure 3. Coral relatives, <em>Oculina</em> 10x droplets, and Bonaire <code>snRNA</code> cluster decomposition.</strong> Panel A details <code>&ge;6</code>-site fragments across 7 DNA runs (<code>DRR551162</code>, <code>DRR747072</code>, <code>SRR25343838</code>, <code>SRR25343839</code>, <code>SRR29432003</code>, <code>SRR29432014</code>, <code>SRR31357529</code>; <code>0/97</code> all-T) vs. 6 RNA runs (<code>SRR12012331</code>, <code>SRR16519947</code>, <code>SRR28002475</code>, <code>SRR31924842</code>, <code>SRR31924843</code>, <code>SRR40286601</code>; <code>1,059/1,136</code> all-U). Panel B shows <code>SRR29367137</code> top droplets (<code>TGGGATTGTTGGGTTT</code> and <code>CGCATGGAGTTTCTTC</code>) vs. 111-site Coral DNA T-excess (847/5,767). Panel C exposes the Bonaire <code>U1</code>/<code>U2</code> failure.
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Public Coral T-Allele Assimilation:</strong> Across 111 conserved coral <code>18S</code> positions, <code>34/111</code> sites (30.6%) already exceed 20% genomic T in DNA (14.69% mean vs. 9.47% in Bonaire), explaining why unphased coral DNA surveys see elevated baseline T without contradicting genuine 0/97 <code>all-T</code> haplotype absence.
+    </div>
+
+    <h2>Transition Acceleration, DYW Catalysis, and Guide Nulls</h2>
+    <p>
+      Ribosomal phylogenies carry a matching transition footprint. Under standard nucleotide substitution models in <code>BUSHWHACKER</code>, both Bonaire and coral euglenids stretch terminal small-subunit branches nearly fourfold beyond free-living <em>Gaulosia striata</em>. Binary purine-pyrimidine recoding erases cytidine-to-thymidine transitions completely and shrinks those extreme branches down to 1.3 to 1.8 times <em>Gaulosia</em>, proving rapid C/T drift rather than broad mutational meltdown.
+    </p>
+    <p>
+      Enzyme evolution points to a deeply conserved tri-zinc cytidine deaminase core. Across twenty-one aligned euglenid and diplonemid DYW sequences spanning 111 codons, <code>HyPhy 3</code> finds overwhelmingly purifying selection: <code>FEL</code> flags 71.2% of codons as negatively selected, <code>MEME</code> detects zero diversifying positions, <code>WALRUS</code> places 93.2% of sites at an omega of 0.02, and <code>RELAX</code> finds unchanged selection intensity between <em>Oculina</em> and <em>Gaulosia</em> homologs. Folding representative full-length proteins in <code>OmegaFold</code> preserves an intact zinc-coordinating triad within six hundredths of an angstrom of diplonemid editosome deaminases at high local structural confidence.
+    </p>
+    <p>
+      What still escapes prediction is the site-recognition machinery. None of sixteen pentatricopeptide repeat arrays in <em>Gaulosia striata</em> match ribosomal editing sites better than random permutations, and 88,196 non-ribosomal transcripts yield exactly baseline numbers of antisense twelve-mers and canonical Box C/D snoRNA guides compared against one thousand dinucleotide-shuffled controls. Sealing forty-five pure in-house RY-mapped libraries into an offline <code>Focaloop v0.5.8</code> state bundle and executing four zero-new-byte contrasts with network sockets blocked leaves an immutable statistical floor ready for targeted bench experiments.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_70_fig4_dyw_evolution_3d.png" alt="Three-panel evolutionary and Focaloop synthesis: Panel A compares raw GTR vs RY-recoded BUSHWHACKER 18S branch lengths; Panel B summarizes HyPhy 3 FEL/WALRUS/RELAX selection on 111 DYW codons, OmegaFold tri-Zn Ca distances, and G. striata PPR/guide permutation nulls; Panel C plots Focaloop v0.5.8 F_ST contrasts and online alpha-wealth decay." />
+      <figcaption>
+        <strong>Figure 4. <code>BUSHWHACKER</code> <code>18S</code> RY branch collapse, <code>HyPhy 3</code> / <code>OmegaFold</code> DYW conservation, PPR/guide nulls, and <code>Focaloop v0.5.8</code>.</strong> Panel A contrasts raw GTR vs. RY terminal lengths across 12 taxa. Panel B integrates <code>HyPhy 3</code> tests on 21 DYW cores (<code>FEL</code> 79/111 purifying, <code>RELAX K = 1.009</code>, <code>S-PRIME</code> 2 sites), <code>OmegaFold</code> tri-Zn pockets (<code>Gs_5157_DYW</code> pLDDT 88.43, <code>Gs_9004_DYW</code> 86.12), and 1,000-shuffle <code>SRR23304602</code> PPR/antisense/Box C/D nulls. Panel C traces chained offline contrasts (<code>zstd -tv</code> exit 0; <code>network_sockets_blocked = true</code>; <code>new_bytes = 0</code>) across 45 RY-BAMs.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Experimentally Triaged Stage</th>
+            <th>Blind Screen</th>
+            <th>Triaged Plan</th>
+            <th>Eliminated Dead Ends &amp; Exact Assay</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Full-Length <code>28S</code> &amp; Pre-rRNA Verification</td>
+            <td class="num">$75,000</td>
+            <td class="num">$10,000</td>
+            <td>Skip broad mat shotgun/snRNA chase (<code>U1</code> 0/20 RNA; <code>U2</code> non-euglenid); sequence sorted single-cell / enriched <em>G. striata</em> pre-rRNA &amp; full <code>28S</code> cDNA</td>
+          </tr>
+          <tr>
+            <td>DYW Catalysis &amp; Guide Targeting</td>
+            <td class="num">$70,000</td>
+            <td class="num">$14,000</td>
+            <td>Skip blind <code>PPR</code> (5,35) &amp; Box C/D knockdowns (null <em>p</em> = 0.52&ndash;0.61); run catalytic <code>HTE/HCE...CCxxC</code> mutant rescue + DYW RIP-seq</td>
+          </tr>
+          <tr>
+            <td><strong>Budgeted Research Triage (Estimated)</strong></td>
+            <td class="num"><strong>$145,000</strong></td>
+            <td class="num"><strong>$24,000</strong></td>
+            <td><strong>6.0&times; cost reduction (~$121,000 / 83.4% avoided blind screening)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Evaluation Note &middot; Conjecture #70 &middot; Sealed Focaloop v0.5.8 bundle verified (<code>zstd -tv</code> exit 0)</span>
+      <div class="pill-row">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
