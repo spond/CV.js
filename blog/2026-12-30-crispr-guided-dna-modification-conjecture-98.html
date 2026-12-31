@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #98: Phages and Mobile Elements Co-opting Host CRISPR Guides to Modify DNA | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Three-probe empirical evaluation of Conjecture #98 across native-vs-PCR PacBio HiFi, strand-discordant Nanopore reads, HyPhy 3 selection, OmegaFold pocket clashes, 25 RNA/DNA runs, and Focaloop v0.5.8." />
+  <meta property="og:title" content="Conjecture #98: Phages and Mobile Elements Co-opting Host CRISPR Guides to Modify DNA" />
+  <meta property="og:description" content="Partially supported (89/100): Native-vs-PCR PacBio hotspots (27.9% to 0.0%), strand-discordant ONT PAM errors, catalytic pocket selection, and 97-98.5% sense co-transcription hold, while pig-gut metagenomes show 39.5% polyclonal mixing and direct adduct chemistry remains unmeasured." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_98_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conjecture #98: Phages and Mobile Elements Co-opting Host CRISPR Guides to Modify DNA" />
+  <meta name="twitter:description" content="Native-vs-PCR PacBio PAM insertions, strand-discordant ONT misreads, HyPhy 3 PRIME Volume conservation, OmegaFold 3D clashes, 25 RNA/DNA runs, and Focaloop v0.5.8 triage ($185k to $26k)." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_98_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfcfb;
+      --surface: #ffffff;
+      --surface-alt: #f5f3ef;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --border: #e5e0d8;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { max-width: 100%; height: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a:hover { color: #0d5c55; }
+    code, pre { font-family: var(--mono); font-size: 0.88em; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253, 252, 251, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 3.5rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+      max-width: 72ch;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    .verdict-card {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: 4px 4px 0 #e5e0d8;
+    }
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      background: var(--warn-soft);
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin: 0.95rem 0;
+    }
+    .evo-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      text-align: center;
+    }
+    .evo-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .evo-val {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .key-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+    }
+    .key-box h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .key-box .key-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 400;
+      margin: 2.35rem 0 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 1.08rem;
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 1.75rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.35rem 0 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 0.62rem 0.78rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); white-space: nowrap; }
+    .callout {
+      background: var(--warn-soft);
+      border-left: 3.5px solid var(--warn);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 2.6rem;
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .evometer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .key-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">SERGEI L. KOSAKOVSKY POND</a>
+      <nav class="pill-row" aria-label="Navigation">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Scorecard</a>
+        <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/98" target="_blank" rel="noopener">Original Claim #98</a>
+        <a class="link-pill" href="../index.html">CV &amp; Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Independent Verification &middot; Conjecture #98</div>
+    <h1>Phages and Mobile Elements Co-opting Host CRISPR Guides to Modify DNA</h1>
+    <p class="subtitle">
+      Raw Nanopore basecalls, native-versus-PCR PacBio HiFi kinetics, codon selection models, three-dimensional catalytic pockets, and twenty-five RNA/DNA sequencing runs test whether mobile <code>SNF2 + ibrAB</code> cassettes hijack host CRISPR complexes to mark protospacer-adjacent motifs rather than suffer cleavage.
+    </p>
+
+    <div class="meta-strip">
+      <span>Date: 2026-12-30</span>
+      <span>Stack: SQUINT v0.2.5 &middot; WALRUS &middot; BUSHWHACKER &middot; HyPhy 3 &middot; OmegaFold &middot; Focaloop v0.5.8</span>
+      <span>Verdict: Partially Supported (89 / 100)</span>
+    </div>
+
+    <section class="verdict-card" aria-label="Evaluation Summary">
+      <div class="verdict-top">
+        <span class="verdict-badge">VERDICT: PARTIALLY SUPPORTED</span>
+        <span class="score-pill">EvoMeter: 89 / 100 &middot; Wet-Lab ROI: 7.1&times; ($185k &rarr; $26k)</span>
+      </div>
+      <div class="evometer-grid">
+        <div class="evo-cell"><span class="evo-label">Hold (H &times;8)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">Impact (I &times;5)</span><span class="evo-val">5 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">Novelty (N &times;4)</span><span class="evo-val">5 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">Tractability (T &times;2)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">Trap Diff. (D &times;1)</span><span class="evo-val">4 / 5</span></div>
+      </div>
+      <p style="margin-bottom:0;">
+        Native-DNA sequencing anomalies at host CRISPR-targeted PAMs replicate cleanly in two bacterial isolates and across two independent native PacBio samplings of an anaerobic digester phage—where four target hotspots exhibit 27.4–27.9% extra PAM nucleotides in native DNA and drop to 0.0% after PCR amplification. Both the <code>IbrAB</code> catalytic motifs and <code>SNF2</code> ATPase pockets evolve under tight purifying selection, and native isolates actively co-transcribe the full six-gene operon alongside host <code>cas</code> arrays at up to 98.5% sense polarity. Yet pig-gut metagenomic comparisons suffer from 39.5% polyclonal strain mixing across the assembled contig, and no sequencing read identifies the physical chemistry of the modified base or DNA-damage intermediate.
+      </p>
+    </section>
+
+    <div class="key-grid">
+      <div class="key-box">
+        <h3>Native vs. PCR PacBio Signal</h3>
+        <p class="key-note">Digester Phage A shows 4.07% (January) and 3.39% (October) extra PAM bases vs. 0.79–0.83% unguided controls, collapsing 25-fold to 0.16% in August PCR DNA (27.9%/27.4% to 0.0% at top 4 hotspots).</p>
+      </div>
+      <div class="key-box">
+        <h3>Isolate ONT &amp; Linkage Proof</h3>
+        <p class="key-note"><em>Anaerocolumna</em> MinION reads score 17.19% exact at five Type I-C PAMs vs. 91.55% matched controls and 98.98% MiSeq, while <em>F. columnare</em> suppresses on-register PAMs to 0.133–0.293 vs. 1.009 controls.</p>
+      </div>
+      <div class="key-box">
+        <h3>Catalytic Pocket &amp; Selection</h3>
+        <p class="key-note"><code>IbrA</code> conserves P-loop volume at <code>S26</code> and <code>S165</code> inside invariant <code>SGGKDS</code>; <code>SNF2</code>-coupled <code>IbrA</code> pockets show 3–7 steric clashes vs. 18–20 in <code>SNF2</code>-free paralogs.</p>
+      </div>
+      <div class="key-box">
+        <h3>Metagenome Trap &amp; Expression</h3>
+        <p class="key-note">Pig-gut phage windows show 39.5% polyclonal variation, whereas culturable isolates co-transcribe the full cassette (765 junctions in <em>F. columnare</em>; 97–98.5% sense polarity in <em>C. scindens</em>).</p>
+      </div>
+    </div>
+
+    <h2>Bottom Line and Hypothesis Framing</h2>
+    <p>
+      Conjecture #98 proposes that mobile genetic elements and phages carrying an <code>SNF2</code> helicase-like motor, <code>IbrAB</code> candidate enzymes, and a putative adaptor repurpose host Type I or Type II CRISPR guides to chemically modify their own DNA rather than trigger cleavage. Direct verification across three independent computational probes separates genuine native-DNA signals from metagenomic artifacts. Pure sequence-based inference cannot observe a covalent nucleoside adduct directly, so single-molecule sequencing errors, evolutionary constraint on catalytic residues, and native transcription provide the decisive preclinical filter before bench chemistry.
+    </p>
+
+    <h2>Probe 1: PAM-Centered Native DNA Anomalies and Strain-Swapped Controls</h2>
+    <p>
+      Raw basecalls tell an unequivocal story on isolate genomes. Re-assembling the <em>Anaerocolumna aminovalerica</em> mobile element from raw MinION and MiSeq runs confirms both physical contiguity and strand-discordant sequencing suppression. Between 1,005 and 1,438 single MinION reads span each adjacent contig junction linking the <code>SNF2 + ibrAB + adaptor</code> locus across the five core Type I-C Cascade targets. Across those five guided <code>TTC</code> PAM windows, pooled Nanopore accuracy falls to 17.19% (214 of 1,245 reads; 6.52% to 13.76% across the four zero-to-four-mismatch targets and 48.00% at a six-mismatch site), while a distant six-mismatch locus stays normal at 95.53%. Matched unguided <code>TTC</code> controls average 91.55% accuracy (median 94.18% over 120 sites), and MiSeq reads confirm 98.98% sequence uniformity at the exact five targets. Error spectra disagree sharply between strands, sharing at most zero to two of the top thirty non-reference alleles per site and ruling out heterozygous variants.
+    </p>
+    <p>
+      In <em>Flavobacterium columnare</em> ATCC 49512 GridION mock-community reads, Type II-C Cas9 targeting suppresses exact 17-mer PAM-to-flank ratios only when guides sit in strict register beside the <code>NNNNNTAAA</code> motif. The six on-register targets drop to ratios between 0.1329 and 0.2928 (median 0.2088) with zero to two shared top-thirty strand error alleles, closely matching the native <code>GGCC</code> methylation baseline (median 0.0422 across 150 sites). By contrast, an off-register zero-mismatch spacer facing an <code>AAGTAAAAA</code> homopolymer stays at 0.7804, three mismatched targets read 0.9210 to 1.0375, and 220 unguided controls center cleanly at 1.0088. Low depth kills sensitivity. A separate low-coverage isolate run yields only zero to four reads per locus and fails statistical calibration.
+    </p>
+    <p>
+      Anaerobic digester PacBio HiFi metagenomes supply the strongest native-versus-amplified control across fifty-three Type II-A CRISPR targets on an <code>ibrAB + SNF2</code> phage genome (Phage A, 25.6 kilobases). January native reads exhibit 4.07% extra PAM nucleotides (163 of 4,005 reads) versus 0.83% across fifty-seven unguided controls (21 of 2,521), and October native reads replicate the signal at 3.39% (180 of 5,308) versus 0.79% in controls (24 of 3,023). August PCR-amplified DNA from the same digester retains 137-read phage depth yet collapses 25-fold to 0.16% extra PAM nucleotides (4 of 2,493 reads), matching the 0.24% control baseline. Across the four most strongly targeted native hotspots, extra PAM bases remain steady at 27.9% in January and 27.4% in October (peaking at 51.5% and 50.0% at position 19,050) before dropping to 0.0% (0 of 228 reads) after PCR amplification. A second digester phage locus lacks extra PAM insertions altogether (0.0% in 63 January reads).
+    </p>
+
+    <figure>
+      <img src="images/conjecture_98_fig1_pam_native_vs_pcr.png" alt="Four-panel summary of Probe 1 sequencing anomalies: Panel A shows Anaerocolumna aminovalerica ONT PAM accuracy drops at five guided sites versus MiSeq uniformity; Panel B shows Flavobacterium columnare GridION on-register PAM suppression relative to off-register, mismatched, unguided, and GGCC methylation controls; Panel C compares Madison digester Phage A extra PAM nucleotides in January and October native HiFi reads versus August PCR DNA; Panel D shows Pig-gut metagenome empirical majority 10-mer distributions with 39.5% of blind-scan windows falling below 85% due to polyclonal strain mixing." />
+      <figcaption>
+        <strong>Figure 1. Native-versus-PCR PacBio replication, isolate ONT strand discordance, and metagenomic polyclonal confounding.</strong> Panel A contrasts raw MinION (<code>SRR34988030</code>) and MiSeq (<code>SRR35295652</code>) 10-nt PAM accuracy across six Type I-C <code>TTC</code> targets and 120 matched controls in <em>A. aminovalerica</em> (<code>PRJNA1305322</code>). Panel B plots 17-mer PAM-to-flank match ratios in <em>F. columnare</em> ATCC 49512 (<code>GCF_000240075.2</code>, GridION <code>SRR23653020</code>) across 6 on-register targets, off-register <code>Sp2_mm0</code>, 3 mismatched targets, 220 unguided sites, and 150 <code>GGCC</code> baselines. Panel C compares extra PAM nucleotides on digester Phage A across Jan native (<code>SRR26424706</code>, <code>SRR26424702</code>), Oct native (<code>SRR35984728</code>, <code>SRR35984729</code>, <code>SRR35984694</code>, <code>SRR35984695</code>), and Aug PCR-amplified DNA (<code>SRR26424708</code>). Panel D summarizes empirical majority-allele accuracy across <code>Arr2B</code>, <code>Arr1A</code>, <code>Arr1B</code>, and blind-scan windows in pig-gut <code>ERR15939766</code>.
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Metagenomic Reproducibility Warning:</strong> Pig-gut Nanopore metagenomes yield weaker symmetry once consensus strain SNPs and polyclonal haplotypes are separated from basecall noise. On the reconstructed 76.5-kilobase gut-2 phage contig, 39.5% of all 4,245 genome-wide windows (&ge;15&times; depth) drop below 85% empirical majority-allele identity, driven largely by strand-concordant minor haplotypes shared identically on forward and reverse reads. At array-matched 10-nt PAM windows, empirical majority accuracy stays high (median 87.32% across 11 <code>Arr2B</code> targets in gut 2, including 100.0% at <code>Arr2B_11_mm0</code>, and 93.18% at <code>Arr1A</code> in gut 1), while a previously reported gut-1 failure at <code>Arr1B_6_mm1</code> reflects a consensus SNP relative to the gut-2 reference (91.38% empirical majority vs. 1.72% reference match). Twenty-four-mer anchored searches in the paired pig-gut Illumina run return zero phage coverage, showing that loose 12-mer screens inflate apparent metagenomic depth.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset / Platform</th>
+            <th>Locus Class</th>
+            <th>Guided Metric</th>
+            <th>Control Baseline</th>
+            <th>Diagnostic Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><em>A. aminovalerica</em> (MinION <code>SRR34988030</code> / MiSeq <code>SRR35295652</code>)</td>
+            <td>5 core Type I-C <code>TTC</code> + 120 matched ctrls</td>
+            <td class="num">17.19% ONT / 98.98% Ill</td>
+            <td class="num">91.55% ONT (med 94.18%)</td>
+            <td>Strand-discordant ONT misreads (0–2 shared top-30 errors); uniform MiSeq DNA</td>
+          </tr>
+          <tr>
+            <td><em>F. columnare</em> ATCC 49512 (GridION <code>SRR23653020</code>)</td>
+            <td>6 on-reg <code>NNNNNTAAA</code> vs. 220 unguided</td>
+            <td class="num">0.133–0.293 (med 0.209)</td>
+            <td class="num">1.009 ctrl / 0.042 GGCC</td>
+            <td>Strict PAM-register suppression; mismatched targets normal (0.921–1.038)</td>
+          </tr>
+          <tr>
+            <td>Digester Phage A (Jan/Oct Native vs. Aug PCR <code>SRR26424708</code>)</td>
+            <td>53 Type II-A targets (4 hotspots)</td>
+            <td class="num">4.07%/3.39% (hotspots 27.9%/27.4%)</td>
+            <td class="num">PCR 0.16% (hotspots 0.0%)</td>
+            <td>25-fold collapse upon PCR amplification confirms native-DNA feature</td>
+          </tr>
+          <tr>
+            <td>Pig-Gut (<code>ERR15939764</code>, <code>ERR15939766</code>, <code>SRR37206287</code>)</td>
+            <td><code>Arr1A/1B</code> vs. <code>Arr2B</code> + 110 ctrls</td>
+            <td class="num">87.3% maj (Arr2B G2)</td>
+            <td class="num">93.0–94.0% ctrl; 39.5% &lt;85%</td>
+            <td>Heavy polyclonal mixing confounds metagenome; zero 24-mer Illumina depth</td>
+          </tr>
+          <tr>
+            <td>Specificity Cohort (<em>Sodaliphilus</em>, GBS fs, <em>S. uberis</em>, <em>P. aeruginosa</em>)</td>
+            <td>Read-ends &amp; PacBio C-runs</td>
+            <td class="num">11.5–29.4% ends / 0–11.1% C-run</td>
+            <td class="num">10.7–16.5% ends / 3.9% C-run</td>
+            <td>Weak or absent signal without intact <code>SNF2 + IbrAB</code> in <em>P. aeruginosa</em> and frameshift GBS</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Probe 2: Enzymatic Selection and Three-Dimensional Pocket Integrity</h2>
+    <p>
+      Homology searches with <code>SQUINT v0.2.5</code> across bacterial and phage genomes recover linked <code>IbrA</code>, <code>IbrB</code>, <code>SNF2</code>, and putative adaptor coding sequences whose codon alignments and trees resolve distinct evolutionary constraints. Across twenty-one <code>IbrA</code> homologs (496 aligned codons), <code>HyPhy 3</code> detects 340 sites under pervasive purifying selection at <code>p &le; 0.05</code> and zero under pervasive positive selection, paired with weak episodic diversification (14 <code>MEME</code> sites at <code>p &le; 0.10</code>, <code>BUSTED p = 0.0209</code>). Property constraints target the catalytic core. <code>PRIME</code> identifies nine sites under significant amino-acid property constraint (<code>q &le; 0.10</code>), led by strict residue-volume conservation at <code>S26</code> and <code>S165</code> within the 100% invariant <code>SGGKDS</code> PP-loop pyrophosphatase motif.
+    </p>
+    <p>
+      Partner modules show matching active-site preservation alongside modular horizontal shuffling across phage genomes. Seventeen <code>IbrB</code> homologs maintain 150 purifying codons out of 236 and 100% invariance across the ParB/CTPase <code>TIRHNRARGSH</code> motif, while twelve cassette-linked <code>SNF2</code> motors retain 213 purifying sites out of 589 with completely invariant Walker A (<code>MGTGKTR</code>), Walker B (<code>DESI</code>), and Motif VI (<code>Q353..R357..G362</code>) motifs. Tree comparisons built with <code>BUSHWHACKER</code> show close co-inheritance between <code>IbrA</code> and <code>IbrB</code> (normalized Robinson-Foulds distance 0.25 across 15 shared loci), contrasted against elevated topological discordance between <code>IbrA</code> and <code>SNF2</code> (0.67 across 9 shared loci), confirming that <code>IbrAB</code> operates as a tight two-subunit biochemical pair that swaps motors across cassettes.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_98_fig2_selection_concordance.png" alt="Four-panel Probe 2 evolutionary analysis: Panel A compares FEL purifying, MEME episodic, and PRIME property-constrained codon percentages across IbrA, IbrB, SNF2, and Adaptor; Panel B maps FEL dN/dS across 496 IbrA codons highlighting invariant SGGKDS S26 and S165 PRIME volume sites; Panel C plots dominant PRIME lambda parameters across all nine significant IbrA sites; Panel D contrasts normalized Robinson-Foulds distances showing tight IbrA-IbrB co-inheritance (0.25) versus frequent SNF2 shuffling (0.67)." />
+      <figcaption>
+        <strong>Figure 2. Catalytic purifying selection, <code>PRIME</code> volume constraints, and modular tree concordance.</strong> Codon alignments built with <code>WALRUS</code> and analyzed with <code>HyPhy 3</code> span 21 <code>IbrA</code>, 17 <code>IbrB</code>, 12 <code>SNF2</code>, and 3 adaptor sequences. Panel B locates <code>S26</code> (alignment codon 51, <code>lambda = +2.08</code>, Holm-adjusted <code>p = 0.0015</code>) and <code>S165</code> (codon 209, <code>lambda = +2.18</code>, <code>adj_p = 0.0001</code>) in the conserved <code>SGGKDS</code> PP-loop; Panel C prints all nine <code>IbrA</code> <code>PRIME</code> sites at omnibus <code>q &le; 0.10</code>.
+      </figcaption>
+    </figure>
+
+    <p>
+      Uncoupled homologs fail the same test. Three-dimensional structural modeling with <code>OmegaFold</code> and custom Kabsch superposition separates functional cassette enzymes from uncoupled bacterial paralogs. Superposing cassette-linked <code>IbrA</code> models onto the adenine-nucleotide-bound PP-loop pyrophosphatase template leaves an open catalytic pocket of 400.8 to 563.5 cubic angstroms with only three to seven steric clashes below 2.5 angstroms—matching the experimentally solved PAPS-bound reference fold at four clashes and 528.6 cubic angstroms. Uncoupled chromosomal and prophage <code>IbrA</code> paralogs lacking a linked <code>SNF2</code> motor pack tightly inward to 321.4 and 386.0 cubic angstroms and suffer eighteen to twenty severe pocket clashes.
+    </p>
+    <p>
+      Structural metrics on the remaining operon partners clarify both catalytic stability and physical assembly requirements. Full-length cassette <code>SNF2</code> models align strongly to chromatin-remodeling ATPase templates with high pocket confidence (pLDDT 81.1 to 87.7) and broad positively charged DNA-binding surfaces (22.7 to 28.8% of total solvent-accessible area), whereas a 240-residue C-terminal truncation control loses 30.9% of total surface area (14,930 vs. 21,614 square angstroms) and collapses to TM-score 0.290. Full-length <code>IbrB</code> retains a recognizable ParB/CTPase fold (TM-score 0.450 to 0.453; pocket pLDDT 85.0 to 86.3), while putative Cas-adaptor proteins fold poorly as isolated monomers (TM-score 0.032 to 0.038), consistent with obligate co-folding onto host Cas9 or Cascade ribonucleoproteins.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_98_fig3_structural_pockets.png" alt="Four-panel Probe 2 structural summary: Panel A separates SNF2-coupled IbrA models (3-7 clashes, 400.8-563.5 A^3) from SNF2-free paralogs (18-20 clashes) around the 2GOY:B/1SUR nucleotide pocket; Panel B ranks global TM-scores across all modules; Panel C illustrates the 30.9% SASA loss upon SNF2 C-terminal truncation; Panel D compares positively charged DNA-cleft surface area against active-site pocket pLDDT." />
+      <figcaption>
+        <strong>Figure 3. Three-dimensional catalytic pockets distinguish <code>SNF2</code>-coupled <code>IbrA</code> from uncoupled paralogs.</strong> Superposition and 92-point Shrake-Rupley SASA scoring compare <code>OmegaFold</code> monomers against solved PDB cofactors (<code>2GOY:B</code> ADX, <code>1SUR:A</code> PAPS, <code>6IY3:O</code> SNF2, <code>7BM8:A</code> ParB, and <code>4UN3:B</code> Cas9). Panel A shows that <em>F. columnare</em>, <code>FCL2</code> phage, <em>M. canis</em>, and <em>C. scindens</em> <code>IbrA</code> preserve unobstructed nucleotide pockets (3–7 clashes &lt;2.5 &Aring;) while <code>SNF2</code>-free <code>PhiR5_2</code> (20 clashes) and <em>E. coli</em> <code>YbdN</code> (18 clashes) occlude ligand binding.
+      </figcaption>
+    </figure>
+
+    <h2>Probe 3: Native Operon Transcription, Strand Polarity, and Offline Verification</h2>
+    <p>
+      Raw read streaming across twenty-five isolate RNA-seq, control DNA, and metatranscriptome libraries demonstrates active, sense-polarized polycistronic transcription in culturable carriers rather than dormant prophage carriage. Native <em>Flavobacterium columnare</em> ATCC 49512 RNA yields 17,577 reads across all six operon genes—adaptor, V-type ATPase-related protein, <code>SNF2</code>, <code>IbrA</code>, <code>IbrB</code>, and methylase—bridged by 765 exact <code>SNF2-IbrA</code> and <code>IbrA-IbrB</code> intergenic junction reads alongside 8,548 host <code>cas9</code> reads. Non-prophage <em>F. columnare</em> control isolates generate 3,570 to 11,461 host <code>cas9</code> reads with zero cassette matches.
+    </p>
+    <p>
+      Strand bias rules out DNA contamination. Four independent <em>Clostridium scindens</em> ATCC 35704 RNA runs accumulate 3,170 to 4,633 cassette reads and 120 to 199 operon junction reads at 97.1% to 98.5% sense-strand polarity, whereas the matched whole-genome DNA control distributes reads evenly across strands (52.4% vs. 47.6%). Directional transcription replicates in <em>Actinobacillus pleuropneumoniae</em> (94.4% sense polarity) and <em>Streptococcus agalactiae</em> carriers (83.4% to 88.0% sense polarity, vs. zero cassette reads in cassette-negative control strains). Sealing counts from twenty-four samples and seventy-seven panel genes into an offline 86.5-kilobyte <code>Focaloop v0.5.8</code> state archive preserves these differences across five chained zero-new-byte contrasts with all network sockets blocked.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_98_fig4_operon_polarity_focaloop.png" alt="Four-panel Probe 3 expression and Focaloop summary: Panel A compares cassette and host CRISPR-Cas log10 read counts across carrier and non-carrier isolates; Panel B contrasts 88.0-98.5% sense-strand RNA polarity against unstranded WGS DNA (52.4%); Panel C tallies 765 F. columnare and 120-199 C. scindens polycistronic junction reads; Panel D tracks Focaloop v0.5.8 differentially expressed genes and online alpha-wealth decay across five offline queries." />
+      <figcaption>
+        <strong>Figure 4. Active polycistronic transcription, strand-specific RNA polarity, and sealed <code>Focaloop v0.5.8</code> contrasts.</strong> Panel A summarizes native RNA and WGS controls (<code>SRR1122817</code>, <code>SRR24520070</code>, <code>SRR8281634</code>, <code>SRR15171223</code>, <code>ERR3667108</code>, <code>SRR15279010</code>, <code>SRR19760166</code>, <code>SRR29306883</code>). Panel B verifies directional synthesis on dUTP libraries (<code>SRR8281632</code>, <code>SRR8281633</code>, <code>SRR8281634</code>, <code>SRR8281636</code>). Panel D reports five chained offline queries on <code>c98.focaloop.tar.zst</code> (86,536 bytes, <code>zstd -tv</code> exit 0, <code>network_sockets_blocked = true</code>, <code>new_bytes = 0</code>, alpha wealth 0.05 &rarr; 0.0295).
+      </figcaption>
+    </figure>
+
+    <h2>Wet-Lab Budget Triage and Decisive Falsification Experiments</h2>
+    <p>
+      Blind metagenomic prospecting wastes $185,000. Because two readily culturable type strains—<em>F. columnare</em> ATCC 49512 and <em>C. scindens</em> ATCC 35704—already express the entire polycistronic cassette natively alongside host CRISPR-Cas systems, bench validation no longer requires costly environmental phage enrichment or blind shotgun screening. Replacing de novo metagenomic isolation, whole-proteome scans, and uncoupled paralog screens with direct LC-MS/MS nucleoside profiling, native-versus-WGA long-read sequencing, and targeted catalytic-pocket point mutations narrows validation costs 7.1-fold from $185,000 (range $140,000–$235,000) to $26,000 ($19,000–$34,000), saving 85.9%. Direct mass spectrometry on native versus PCR-amplified target DNA from these active strains will decisively resolve whether the observed PAM anomalies represent a covalent chemical modification or site-specific DNA damage intermediates.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Validation Stage</th>
+            <th>Standard Plan</th>
+            <th>Triaged Plan</th>
+            <th>Computational Elimination &amp; Targeted Experiment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Chemistry &amp; Sequencing Direct Test</td>
+            <td class="num">$70,000</td>
+            <td class="num">$11,000</td>
+            <td>Skip pig-gut/digester phage isolation; run nucleoside digestion LC-MS/MS and native-vs-WGA Nanopore/PacBio on culturable <em>F. columnare</em> ATCC 49512 (17,577 operon reads, 765 junctions) and <em>C. scindens</em> ATCC 35704 (97–98.5% sense polarity)</td>
+          </tr>
+          <tr>
+            <td>Catalytic Site Mutagenesis</td>
+            <td class="num">$60,000</td>
+            <td class="num">$9,000</td>
+            <td>Skip uncoupled paralogs (18–20 pocket clashes); engineer point mutants in <code>IbrA</code> <code>S26/K29</code> (<code>SGGKDS</code>), <code>IbrB</code> <code>R102</code> (<code>TIRHNRARGSH</code>), and <code>SNF2</code> <code>K31/D115</code></td>
+          </tr>
+          <tr>
+            <td>Cleavage Blockade &amp; Complex Assay</td>
+            <td class="num">$55,000</td>
+            <td class="num">$6,000</td>
+            <td>Skip blind proteomics on silent prophages and uncomplexed adaptor crystallization; assay plasmid transformation protection against cognate host Cas9 guides</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td class="num"><strong>$185,000</strong></td>
+            <td class="num"><strong>$26,000</strong></td>
+            <td><strong>7.1&times; ROI ($159,000 / 85.9% saved; ranges $140k&ndash;$235k vs. $19k&ndash;$34k)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Evaluation Note &middot; Conjecture #98 &middot; Offline Focaloop v0.5.8 archive verified</span>
+      <div class="pill-row">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
