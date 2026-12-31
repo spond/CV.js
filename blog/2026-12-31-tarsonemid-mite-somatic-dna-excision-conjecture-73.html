@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do Tarsonemid Mites Restore Reading Frames by Excising Somatic DNA? | Conjecture #73 | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Independent comparative-genomics evaluation of Claude Conjecture #73 across six tarsonemid mites, PacBio HiFi phasing, 416.3M paired RNA reads, C. elegans Tc1, BioGRID ORCS Screen 633, HyPhy 3, OmegaFold, and Focaloop v0.5.8." />
+  <meta property="og:title" content="Do Tarsonemid Mites Restore Reading Frames by Excising Somatic DNA? (Conjecture #73)" />
+  <meta property="og:description" content="Fresh (79/100): Tarsonemid RGAAAWAARTTWTG TIR excision runs at 0.00-0.09% indels (96x sharper than C. elegans Tc1), spares essential genes 9.7-14.4x, drops 404x in RNA without GT-AG, and pairs with intensified DD41E transposases; single-individual HiFi splits somatic vs. germline loss." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-31-tarsonemid-mite-somatic-dna-excision-conjecture-73.html" />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_73_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@sergeilkp" />
+  <meta name="twitter:title" content="Tarsonemid Mites Excise TIR Elements to Restore Frames (#73)" />
+  <meta name="twitter:description" content="Sub-0.1% junction precision, 9.7x-14.4x fitness-gene sparing, 0.142% non-GT-AG RNA retention, DD41E RELAX K=2.72, OmegaFold 3D triads, and Focaloop v0.5.8." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_73_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfcfb;
+      --surface: #ffffff;
+      --surface-alt: #f5f3ef;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --border: #e5e0d8;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --indigo: #1e40af;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { max-width: 100%; height: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a:hover { color: #0d5c55; }
+    code, pre { font-family: var(--mono); font-size: 0.88em; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; color: #991b1b; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253, 252, 251, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .link-pill-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .link-pill-primary:hover {
+      background: #0d5c55;
+      color: #ffffff;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 3.5rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.35rem;
+      max-width: 72ch;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.45rem;
+    }
+    .verdict-card {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 4px 4px 0 #e5e0d8;
+    }
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: #065f46;
+      border: 1px solid #059669;
+    }
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin: 0.95rem 0;
+    }
+    .evo-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      text-align: center;
+    }
+    .evo-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .evo-val {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .verdict-summary {
+      margin: 0.5rem 0 0;
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.35rem 0 2rem;
+    }
+    .key-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+    }
+    .key-box h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .key-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 400;
+      margin: 2.35rem 0 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 1.08rem;
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 1.75rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.35rem 0 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 0.62rem 0.78rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); white-space: nowrap; }
+    .callout {
+      background: var(--warn-soft);
+      border-left: 3.5px solid var(--warn);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .callout-teal {
+      background: #f0fdfa;
+      border-left: 3.5px solid var(--accent);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 2.6rem;
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .evometer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .key-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">SERGEI L. KOSAKOVSKY POND</a>
+      <nav class="pill-row" aria-label="Primary navigation">
+        <a class="link-pill" href="../index.html">Home</a>
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Conjectures Scorecard</a>
+        <a class="link-pill link-pill-primary" href="https://biomed.bot/conjectures/problem_73/" target="_blank" rel="noopener">Original Conjecture #73</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Independent Comparative Genomics · Conjecture #73 · December 31, 2026</div>
+    <h1>Do Tarsonemid Mites Restore Reading Frames by Excising Short Transposons From Somatic DNA?</h1>
+    <p class="subtitle">Testing terminal inverted repeat precision, flanking-SNP phasing, essential-gene sparing, non-spliceosomal RNA loss, and single-copy DD41E transposase evolution across six tarsonemid lineages and sister outgroups.</p>
+
+    <div class="meta-strip">
+      <span>Stack: SQUINT v0.2.5 · BUSHWHACKER · HyPhy 3 · OmegaFold · Focaloop v0.5.8</span>
+      <span>Data: 19 genomic, HiFi &amp; RNA libraries · 416.3M paired RNA reads · 1.61M HiFi reads</span>
+    </div>
+
+    <section class="verdict-card" aria-label="Verdict and EvoMeter score">
+      <div class="verdict-top">
+        <span class="verdict-badge">VERDICT: FRESH</span>
+        <span class="score-pill">EvoMeter: 79 / 100 · Formula: 8H + 5·min(I, H+1) + 4N + 2T + D</span>
+      </div>
+      <div class="evometer-grid">
+        <div class="evo-cell"><span class="evo-label">H (Hits)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">I (Indep.)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">N (Novelty)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">T (Triang.)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">D (Direct.)</span><span class="evo-val">3 / 5</span></div>
+      </div>
+      <div class="verdict-summary">
+        <strong>Summary judgment:</strong> Four independent lines of genomic, transcriptomic, and structural evidence back Conjecture #73—0.00–0.09% TIR excision indels (96x sharper than <em>C. elegans</em> Tc1), 9.7x–14.4x sparing of essential genes, a 404x DNA-to-RNA drop in retained sequence without <code>GT-AG</code> splice motifs, and single-copy <code>DD41E</code> transposases under intensified purifying selection (RELAX <code>K = 2.72</code>, <code>p = 2.98e-14</code>). Yet two built-in risks bite back as predicted: matched expressed-exon controls erase raw coding-domain enrichment (<code>0.68x</code>), and single-individual PacBio HiFi phasing in PlaneTree shows zero clean both-allele decoupling (<code>0/4</code>), leaving somatic excision versus rapid germline turnover open until tissue-separated long reads are sequenced.
+      </div>
+    </section>
+
+    <div class="key-grid">
+      <div class="key-box">
+        <h3>Precision Beats Canonical Tc1 96x</h3>
+        <div class="key-note">Mite 2 TIR junctions show 2/9,051 (0.022%) indels and Mite 1 plus Mite 4 canonical <code>RGAAAWAARTTWTG</code> elements hit 0.000%, while <em>C. elegans</em> Tc1 yields 2.11% (126/5,978) staggered footprints.</div>
+      </div>
+      <div class="key-box">
+        <h3>Essential Genes Spared 9.7x–14.4x</h3>
+        <div class="key-note">Matching against expressed Mite 2 exons collapses raw domain enrichment to 0.68x, yet TIR insertions avoid core housekeeping proteins (0.69% vs. 10.0%) and ORCS S2R+ fitness genes (3.5% vs. 34.2%).</div>
+      </div>
+      <div class="key-box">
+        <h3>404x DNA-to-RNA Drop Without GT-AG</h3>
+        <div class="key-note">Clean paired RNA reads (416.3M pairs) retain only 0.142% unexcised TIR junctions versus 57.40% in genomic DNA, even though only 2.28% carry DR-shifted <code>GT-AG</code> sites (0/54 in domains).</div>
+      </div>
+      <div class="key-box">
+        <h3>Single-Copy Intensified DD41E</h3>
+        <div class="key-note"><code>DD41E-A/B</code> transposases appear exclusively in the six TIR-bearing tarsonemids (0 in <em>P. latus</em> or <em>P. zhonghuajia</em>), transcribe in Mite 2 RNA, and fold their 41-aa spacer to a canonical triad.</div>
+      </div>
+    </div>
+
+    <h2>What Claude Conjecture #73 Claims</h2>
+    <p>Programmed DNA elimination normally clears repetitive sequence in ciliates, nematodes, or lampreys. Conjecture #73 proposes something far more surgical in terrestrial mites. It claims tarsonemid mites harbor hundreds of 80–250 bp elements flanked by 4–14 bp direct repeats and conserved <code>RGAAAWAARTTWTG</code> terminal inverted repeats. These elements stay unexcised in roughly half of DNA molecules yet vanish from mRNA, restoring coding frames without leaving Tc1-style junction scars.</p>
+    <p>Two built-in traps could still break that story. Pooled short reads blur somatic excision inside one mite against rapid germline turnover across individuals. Similarly, high expression alone can inflate raw coding-domain hits without true coding rescue. Every probe below confronts those hazards directly using pure in-house tools, matched expressed exons, and single-individual long reads.</p>
+
+    <h2>Sub-0.1% Excision Precision Beats Canonical Tc1 by Nearly Two Orders of Magnitude</h2>
+    <p>De novo k-mer bubble assemblies isolate canonical <code>RGAAAWAARTTWTG</code> elements strictly in six tarsonemids. Broad mites, pyemotid sisters, honeybees, and nematodes yield zero copies. In Mite 2 genomic DNA, 568 of 569 TIR loci preserve at least four molecules in both forms, averaging 57.40% unexcised DNA. Across that identical read stream, 132 neighboring <code>GT-AG</code> introns show zero DNA excisions and 100.00% (5,170/5,170) intact genomic retention, ruling out cDNA contamination.</p>
+    <p>Deduplicated junctions expose a sharp mechanistic gap between mite excision and classical transposition. Across 9,051 excised Mite 2 molecules, only two carry flanking indels (0.022%). Mite 1 TIRs (0/449) and canonical Mite 4 elements (0/698) show zero junction errors across independent libraries. Scanning 41 native <em>C. elegans</em> Tc1 loci instead uncovers 126 imprecise footprints across 5,978 excisions (2.11%), dominated by +4 bp staggered cuts and -24 bp microhomology deletions. PlaneTree PacBio HiFi TIRs remain at 0.091% (1/1,101), confirming nearly 96-fold sharper junction repair than Tc1.</p>
+
+    <figure>
+      <img src="images/conjecture_73_fig1_excision_precision_phasing.png" alt="Figure 1: Junction indel rates across Mite 1, Mite 2, Mite 4, PlaneTree HiFi, and C. elegans Tc1 alongside flanking-SNP allele decoupling" />
+      <figcaption><strong>Figure 1.</strong> (A) Imprecise junction indel percentages across deduplicated TIR and ordinary indel loci compared against 41 <em>C. elegans</em> Tc1 copies. (B) Fraction of single-copy flanking-SNP loci showing both excised and unexcised forms on both homologous alleles across pooled Mite 4 short reads versus clean single-individual PlaneTree HiFi reads.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Lineage &amp; Locus Class</th>
+            <th>Source Accessions</th>
+            <th>Loci</th>
+            <th>Excised Exact</th>
+            <th>Excised Indel</th>
+            <th>Indel %</th>
+            <th>Unexcised DNA %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Mite 2 TIR (DNA)</td><td class="num">ERR1212566</td><td class="num">569</td><td class="num">9,049</td><td class="num">2</td><td class="num">0.022%</td><td class="num">57.40%</td></tr>
+          <tr><td>Mite 2 GT-AG Introns (DNA)</td><td class="num">ERR1212566</td><td class="num">132</td><td class="num">0</td><td class="num">0</td><td class="num">0.000%</td><td class="num">100.00%</td></tr>
+          <tr><td>Mite 1 TIR (DNA, 3 libs)</td><td class="num">SRR16940183/184/196</td><td class="num">29</td><td class="num">449</td><td class="num">0</td><td class="num">0.000%</td><td class="num">44.50%</td></tr>
+          <tr><td>Mite 4 Strict14 TIR (5 libs)</td><td class="num">SRR31223576/88/93/94, SRR38119040</td><td class="num">19</td><td class="num">698</td><td class="num">0</td><td class="num">0.000%</td><td class="num">49.38%</td></tr>
+          <tr><td>Mite 4 All TIR (5 libs)</td><td class="num">SRR31223576/88/93/94, SRR38119040</td><td class="num">189</td><td class="num">5,383</td><td class="num">123</td><td class="num">2.234%</td><td class="num">55.58%</td></tr>
+          <tr><td>PlaneTree HiFi TIR</td><td class="num">ERR15282590</td><td class="num">539</td><td class="num">1,100</td><td class="num">1</td><td class="num">0.091%</td><td class="num">41.28%</td></tr>
+          <tr><td>PlaneTree HiFi Indels</td><td class="num">ERR15282590</td><td class="num">2,108</td><td class="num">4,464</td><td class="num">13</td><td class="num">0.290%</td><td class="num">40.07%</td></tr>
+          <tr><td><em>C. elegans</em> Tc1 (N2)</td><td class="num">SRR12770908/23/34</td><td class="num">41</td><td class="num">5,852</td><td class="num">126</td><td class="num">2.108%</td><td class="num">51.65%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Pooled Short Reads vs. Single-Individual HiFi Split the Somatic-vs-Germline Test</h2>
+    <p>Germline polymorphisms stay linked to flanking SNPs. Somatic excision breaks that linkage, placing excised and unexcised molecules on both parental haplotypes. Across five pooled Mite 4 DNA libraries filtered to single-copy coverage (&le;750 molecules), 10 of 16 canonical <code>RGAAAWAARTTWTG</code> loci (62.5%) and 67 of 128 broader TIR loci (52.3%) display both forms on both alleles, giving 53.5% combined decoupling. Ordinary non-TIR indels decouple at just 12.5% (48/385), and single-library tests preserve a 46.4% versus 10.0% gap.</p>
+    <p>Single-individual PlaneTree PacBio HiFi reads tell a stricter story. After removing homopolymer shifts across oriented 200 bp flanks, only four dimorphic TIR loci retain clean flanking SNPs and zero show both-allele decoupling (0/4 versus 0/32 for HiFi indels). One locus (<code>PT_1397</code>) varies on a single haplotype while its homolog stays unexcised, and three segregate strictly by allele (Fisher <code>p = 0.0022–0.0286</code>). Mite 2 offers just six SNP-tested loci (one single-copy decoupled, three strictly linked). Somatic excision fits pooled Mite 4 data strongly, yet single-individual HiFi data leave rapid germline turnover unresolved.</p>
+
+    <h2>Expression Controls Erase Raw Domain Enrichment While Essential Genes Are 10–14x Spared</h2>
+    <p>Measured with <code>SQUINT v0.2.5</code> biophysical searches requiring &ge;3 residues inside matched <em>Drosophila</em> domains, Mite 2, Mite 3, and Mite 4 TIR elements interrupt conserved proteins at 9.5% (54/570), 10.9% (82/752), and 7.2% (8/111). Random genomic DNA reaches 1.6% (odds ratio 6.44, <code>p = 1.51e-12</code>) and Mite 4 indels hit 0.3% (odds ratio 29.05, <code>p = 4.41e-5</code>). Every Mite 2 domain hit (54/54) and 81/82 Mite 3 hits disrupt reading frames before excision.</p>
+    <p>Matched expressed exons reverse that raw rate comparison. Expressed Mite 2 exons hit <em>Drosophila</em> domains at 14.0% (140/1,000), pulling Mite 2 TIRs down to 0.68x (<code>&lt; 2x</code>) and confirming the original expression-bias warning. Inside coding folds, however, gene identity splits cleanly. Only 1 of 144 domain-disrupting TIR loci (0.69%) enters core housekeeping proteins versus 14 of 140 (10.0%) in expressed controls (14.4x depletion, <code>p = 3.25e-4</code>), and only 4 of 114 hits (3.5%) hit lethal BioGRID ORCS Screen 633 S2R+ fitness genes versus 41 of 120 (34.2%) in expressed exons (9.7x depletion, <code>p = 4.69e-10</code>).</p>
+
+    <figure>
+      <img src="images/conjecture_73_fig2_sparing_and_splicing.png" alt="Figure 2: SQUINT coding-domain rates, essential-gene sparing, and DNA vs RNA splicing confound results" />
+      <figcaption><strong>Figure 2.</strong> (A) <code>SQUINT v0.2.5</code> domain interruption across mite TIRs, indels, and three genomic/expressed controls. (B) Depletion of core housekeeping proteins and ORCS Screen 633 S2R+ fitness genes among domain-disrupting TIRs relative to controls. (C) <code>Focaloop v0.5.8</code> contrast <code>q1</code> (Mite 2 RNA vs. DNA) showing canonical introns jumping +10.22 log2FC between spliced and retained forms while TIR junctions remain non-spliceosomal.</figcaption>
+    </figure>
+
+    <h2>Clean RNA-Seq and Focaloop Rule Out Canonical Splicing Confounds</h2>
+    <p>Mixed-mate RNA files bias paired mappers, so both Mite 2 transcriptomes were re-split into 416,257,520 paired reads prior to junction scanning. Across those 416.3 million clean pairs, unexcised TIR retention plunges 404-fold from 57.40% in DNA to 0.142% in RNA (6/2,865 in one library and 2/2,764 in the replicate), matching the 0.035% (1/2,890) baseline of true introns. None of those eight retained TIR reads carry splice motifs. Even allowing direct-repeat shifts yields <code>GT-AG</code> edges in only 13 of 569 TIR loci (2.28%; 0/54 in coding domains) against 132 of 132 introns (100.0%).</p>
+    <p>Streaming 33.98 GB (25.0%, 163.4M reads, zero unpaired skips) across nine DNA and RNA libraries into an offline <code>Focaloop v0.5.8</code> archive (<code>strobealign_N16</code> kernel, <code>269 KB</code> compressed state) confirms that separation across four zero-byte queries with sockets blocked. In contrast <code>q1</code> (Mite 2 RNA vs. DNA, 82 DEGs at FDR &lt; 0.05), canonical introns swing +10.22 log2FC between spliced (+4.79) and retained (-5.43) states while housekeeping controls climb +2.98 log2FC. Both excised and unexcised TIR targets sit at -3.85 log2FC, consistent with low steady-state transcription of non-essential hosts plus pre-mRNA DNA loss.</p>
+
+    <div class="callout">
+      <strong>Why non-spliceosomal RNA loss holds without splice sites:</strong> Eight retained Mite 2 TIR transcripts across 416.3 million clean RNA pairs carry zero <code>GT-AG</code> or <code>GC-AG</code> motifs, and U12 <code>AT-AC</code> edges reach only 8.8%, ruling out standard spliceosome rescue across the remaining 91% of excised coding loci.
+    </div>
+
+    <h2>Single-Copy DD41E Transposases Co-Segregate, Purify, and Fold to a Canonical Triad</h2>
+    <p>A 22-gene <code>BUSHWHACKER</code> supermatrix spanning 15,479 aligned amino acids resolves the six TIR-excising tarsonemids alongside <em>P. latus</em>, <em>P. zhonghuajia</em>, and <em>C. elegans</em> outgroups. Two <code>Tc1</code> subfamilies, <code>DD41E-A</code> and <code>DD41E-B</code>, co-occur strictly with all six TIR-bearing taxa (69.8–96.9% within-clade amino acid identity) and disappear in both outgroup mites, whose native <code>DD34E</code> copies share 28.2–44.1% core identity. Both genes sit at single-copy genomic dosage in Mite 2 (0.96x and 1.02x), Mite 3 (0.93x and 0.99x), and PlaneTree (0.93x and 0.71x), transcribe in Mite 2 RNA (MDL gains 372.9 and 485.1 nats), and share contigs with subterminal TIR clusters.</p>
+
+    <figure>
+      <img src="images/conjecture_73_fig3_dd41e_phylogeny_structure.png" alt="Figure 3: BUSHWHACKER 22-gene phylogeny, DD41E co-segregation, HyPhy 3 RELAX, and OmegaFold active-site distances" />
+      <figcaption><strong>Figure 3.</strong> (A) 22-gene <code>BUSHWHACKER</code> species tree showing strict co-segregation of <code>strict14</code> TIRs and single-copy <code>DD41E-A/B</code> transposases (0 copies in outgroups), paired with <code>HyPhy 3 RELAX</code> selection intensification (<code>K = 2.72</code>). (B) <code>OmegaFold</code> active-site residue triangle distances showing exact spatial convergence despite a +9-residue insertion between D2 and E.</figcaption>
+    </figure>
+
+    <p>Selection profiling across six <code>HyPhy 3</code> models detects deep purifying conservation rather than pseudogenization. Global codon <code>dN/dS</code> drops to 0.0520 in <code>DD41E-A</code> (152 <code>FEL</code> purifying sites, 82 Simes purifying sites in <code>WALRUS</code>, <code>BUSTED</code> <code>p = 0.252</code>) and 0.0954 in <code>DD41E-B</code> (120 purifying sites, <code>BUSTED</code> <code>p = 0.066</code>), with zero <code>PRIME</code> property shifts. Contrasting <code>DD41E</code> against <code>DD34E</code> outgroups via <code>RELAX</code> confirms intense constraint amplification (<code>K = 2.7203</code>, LRT = 57.75, <code>p = 2.98e-14</code>). In full-length <code>OmegaFold</code> structures (mean pLDDT 77.8–84.3), the 41-aa D2–E insertion bulges outward cleanly, locking D1–D2–E C&alpha; geometry (7.40–7.73 / 11.27–11.87 / 7.75–8.26 &Aring;) and OD1–OE1 spacing (4.58–4.97 &Aring;) onto the <em>P. latus</em> <code>DD34E</code> active site (8.00 / 12.15 / 8.02 &Aring;; OD1–OE1 4.68 &Aring;).</p>
+
+    <h2>Pre-Lab Comparative Triage</h2>
+    <p>An untriaged wet-lab campaign across four mite species would spend $64,000 on culturing and blind DNA/RNA/Ribo-seq, $58,000 cloning unspared background insertions, and $56,000 expressing broad <code>DD34E</code> and <code>DD41E</code> proteins, totaling $178,000 ($135,000–$225,000). Pre-lab comparative triage removes 85.1% of that cost immediately. Focusing directly on single-mite tissue phasing, five non-essential coding targets, and recombinant <code>DD41E-A/B</code> cuts the wet-lab campaign 6.7-fold to $26,500 ($20,000–$34,000), saving $151,500.</p>
+
+    <figure>
+      <img src="images/conjecture_73_fig4_prelab_triage_roi.png" alt="Figure 4: Pre-Lab Comparative Triage budget reduction from $178,000 to $26,500 across three experimental arms" />
+      <figcaption><strong>Figure 4.</strong> Pre-lab wet-lab budget comparison (pure reagents, sequencing, and biochemical assays; zero CPU cost), illustrating the 6.7x cost compression unlocked by comparative triage.</figcaption>
+    </figure>
+
+    <div class="callout-teal">
+      <strong>Triaged three-arm experimental plan ($26,500 total):</strong> (1) Sequence single-individual ovary/egg versus leg/gnathosoma long-read amplicons across the 10 SNP-decoupled <code>M4_STRICT14</code> loci and <code>PT_1397</code>/<code>PT_1917</code> ($9,500), bypassing bulk multi-species RNA-seq; (2) run focused RT-PCR and frame-restoration reporter assays on five non-essential Mite 2 domain loci lacking <code>GT-AG</code> ($7,000), skipping core and random expressed genes; (3) express codon-optimized Mite 2 <code>DD41E-A/B</code> with <code>D158A</code>/<code>E200A</code> catalytic mutants on synthetic <code>RGAAAWAARTTWTG</code> substrates ($10,000), skipping all <code>DD34E</code> paralogs.
+    </div>
+
+    <h2>What Remains Open &amp; Primary Sequence Ledger</h2>
+    <p>Two crisp experiments settle what comparative genomics leaves open. Tissue-separated germline versus somatic long reads from single Mite 4 and PlaneTree mites will distinguish post-zygotic somatic excision from rapid germline loss. Meanwhile, recombinant cleavage assays with purified Mite 2 <code>DD41E-A/B</code> on <code>RGAAAWAARTTWTG</code> substrates will test whether the domesticated <code>41</code>-aa spacer protein acts directly as an error-free excisase.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset / Assembly</th>
+            <th>Accession / Identifier</th>
+            <th>Role in Evaluation</th>
+            <th>Focaloop / Probe Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Mite 2 Genomic DNA (PE)</td><td class="num">ERR1212566</td><td>569 TIRs + 132 introns precision &amp; linkage</td><td>Probe 1, Probe 2, Focaloop (<code>M2_DNA</code>)</td></tr>
+          <tr><td>Mite 2 Transcriptomes (Clean PE)</td><td class="num">SRR1171630, SRR1174792</td><td>416.3M pairs RNA retention &amp; splicing test</td><td>Probe 2, Focaloop (<code>M2_RNA</code>)</td></tr>
+          <tr><td>Mite 1 Genomic DNA (3 libs)</td><td class="num">SRR16940183, SRR16940184, SRR16940196 (+210)</td><td>29 TIRs (0% indels) + clonal co-existence</td><td>Probe 1, Focaloop (<code>M1_DNA</code>)</td></tr>
+          <tr><td>Mite 3 Genomic DNA</td><td class="num">PRJNA1046380 (SRR27065982/6119/130/162, SRR37067689)</td><td>82 coding TIRs + 9.7x ORCS sparing</td><td>Probe 1, Probe 2, Probe 3</td></tr>
+          <tr><td>Mite 4 Genomic DNA (5 libs)</td><td class="num">SRR31223576/88/93/94, SRR38119040</td><td>62.5% strict14 SNP decoupling vs. 12.5% indels</td><td>Probe 1, Probe 2, Probe 3</td></tr>
+          <tr><td>PlaneTree PacBio HiFi</td><td class="num">ERR15282590 (+ERR15282591)</td><td>1.61M long reads: 0.091% indels, 0/4 clean phasing</td><td>Probe 1, Probe 3</td></tr>
+          <tr><td><em>Acarapis woodi</em> Assembly &amp; Reads</td><td class="num">GCA_023170135.1, DRR397617</td><td>2,647 strict14 copies, <code>DD41E-A/B</code> seeds</td><td>Probe 3, Focaloop (<code>AW_DNA</code>)</td></tr>
+          <tr><td>Tarsonemid Sister Outgroups</td><td class="num">GCA_040055235.1, GCA_056881665.1, SRR19264175; GCA_025170145.1, SRR12261228/30</td><td><em>P. latus</em> &amp; <em>P. zhonghuajia</em> (0 strict14, 0 DD41E)</td><td>Probe 1, Probe 3, Focaloop (<code>SISTER_NEG</code>)</td></tr>
+          <tr><td><em>C. elegans</em> Tc1 &amp; Bee Controls</td><td class="num">GCA_000002985.3, SRR12770908/23/34; SRR17332505</td><td>41 N2 Tc1 loci (2.11% indels) + <em>A. mellifera</em></td><td>Probe 1, Probe 3</td></tr>
+          <tr><td><em>D. melanogaster</em> Proteome &amp; ORCS</td><td class="num">FlyBase r6 + BioGRID ORCS Screen 633</td><td><code>SQUINT</code> domain enrichment &amp; S2R+ sparing</td><td>Probe 2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sergei L. Kosakovsky Pond · Independent Comparative-Genomics Report · Conjecture #73</span>
+      <div class="pill-row">
+        <a class="link-pill" href="../index.html">Home</a>
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="2026-12-31-bdelloid-rotifer-dna-excision-conjecture-60.html">Conjecture #60</a>
+        <a class="link-pill" href="2026-12-27-naidid-worms-direct-repeat-dna-excision-conjecture-54.html">Conjecture #54</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
