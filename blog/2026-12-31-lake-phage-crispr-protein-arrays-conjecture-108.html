@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Lake Phages Encode Part of a Protein in Host-Derived CRISPR-Like Spacers? | Conjecture #108 | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Lake Phage Coding CRISPR-Like Arrays: Testing Conjecture #108">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-31-lake-phage-crispr-protein-arrays-conjecture-108.html">
+    <meta name="twitter:description" content="Across 240 lake metagenomes, 1,337 Bacteroidota genomes, 906M raw reads, HyPhy 3 codon models, OmegaFold, and Focaloop v0.5.8, coding lake-phage spacer arrays preserve frame and purify codons in specific families while single-chain folding stays disordered.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_108_card.png">
+
+    <meta property="og:title" content="Do Lake Phages Encode Part of a Protein in Host-Derived CRISPR-Like Spacers? (#108)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-31-lake-phage-crispr-protein-arrays-conjecture-108.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_108_card.png">
+    <meta property="og:description" content="Independent pure-stack evaluation of Claude Conjecture #108 using SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, and Focaloop v0.5.8.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --core-indigo: #1e40af;
+            --core-indigo-deep: #1e3a8a;
+            --clade-teal: #0f766e;
+            --bubble-ochre: #d97706;
+            --switch-terracotta: #b91c1c;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --border-gray: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.72; color: var(--text-dark); background: #ffffff; margin: 0; padding: 0; }
+        .container-narrow { width: 100%; max-width: min(820px, 100vw); margin: 0 auto; padding: 0 24px; }
+        header.blog-header { border-bottom: 1px solid var(--border-gray); padding: 1.3rem 0; margin-bottom: 2.5rem; background: var(--bg-light); }
+        .header-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .back-link { font-weight: 600; color: var(--core-indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+        .back-link:hover { text-decoration: underline; }
+        .post-meta { font-size: 0.84rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.7rem; }
+        h1.post-title { font-family: 'Instrument Serif', serif; font-size: 2.75rem; line-height: 1.12; font-weight: 400; margin-bottom: 1.2rem; color: #000000; }
+        .lead { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 1.6rem; line-height: 1.62; }
+        .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 2rem; }
+        .link-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; padding: 7px 12px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a !important; text-decoration: none !important; transition: all 0.14s ease; }
+        .link-pill:hover { border-color: var(--core-indigo); background: #eff6ff; color: var(--core-indigo) !important; }
+        .link-pill-primary { background: var(--core-indigo); border-color: var(--core-indigo); color: #ffffff !important; }
+        .link-pill-primary:hover { background: var(--core-indigo-deep); color: #ffffff !important; }
+        h2 { font-weight: 700; font-size: 1.52rem; margin-top: 2.7rem; margin-bottom: 1rem; letter-spacing: -0.02em; color: #000000; border-bottom: 2px solid var(--border-gray); padding-bottom: 0.45rem; }
+        h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+        p { margin-bottom: 1.15rem; font-size: 1.03rem; }
+        ul, ol { margin-bottom: 1.25rem; padding-left: 1.35rem; }
+        li { margin-bottom: 0.5rem; font-size: 1.01rem; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; color: #991b1b; overflow-wrap: anywhere; }
+        .callout-box { background: #eff6ff; border-left: 4px solid var(--core-indigo); padding: 1.2rem 1.4rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-amber { background: #fffbeb; border-left: 4px solid var(--bubble-ochre); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-teal { background: #f0fdfa; border-left: 4px solid var(--clade-teal); padding: 1.15rem 1.35rem; margin: 1.75rem 0; border-radius: 0 8px 8px 0; }
+        .callout-title { font-weight: 700; color: var(--core-indigo); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .evometer-strip { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0 2rem; background: #f8fafc; }
+        .evometer-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .evometer-score { font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--core-indigo); }
+        .evometer-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+        .evo-axis { background: #ffffff; border: 1px solid var(--border-gray); border-radius: 6px; padding: 0.45rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+        .figure-container { margin: 2rem -20px; text-align: center; background: #ffffff; padding: 16px; border: 1px solid var(--border-gray); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        img, svg { max-width: 100%; height: auto; }
+        .figure-container img, .figure-container svg, figure img, figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .figure-caption { margin-top: 0.85rem; font-size: 0.89rem; color: var(--text-muted); text-align: left; padding: 0 0.4rem; line-height: 1.55; }
+        .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.25rem 0 1.75rem; }
+        table.blog-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+        table.blog-table th { background: var(--bg-light); border-bottom: 2px solid var(--border-gray); padding: 8px 7px; text-align: left; font-weight: 700; color: #0f172a; }
+        table.blog-table td { border-bottom: 1px solid var(--border-gray); padding: 7px 7px; vertical-align: top; }
+        details.source-box { border: 1px solid var(--border-gray); border-radius: 8px; padding: 0.85rem 1.1rem; background: #f8fafc; margin: 1.25rem 0; }
+        details.source-box summary { font-weight: 600; cursor: pointer; color: var(--core-indigo); font-size: 0.94rem; }
+        footer.blog-footer { margin-top: 4rem; padding: 2.2rem 0; border-top: 1px solid var(--border-gray); background: var(--bg-light); color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 860px) {
+            .container-narrow { padding: 0 16px; }
+            .figure-container { margin: 1.6rem 0; padding: 12px; }
+            h1.post-title { font-size: 2.05rem; overflow-wrap: break-word; }
+            p, li { overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+<header class="blog-header">
+    <div class="container-narrow">
+        <div class="header-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Sergei L. Kosakovsky Pond</a>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <div class="post-meta">Conjecture #108 &middot; Chapter II / XXI &middot; December 31, 2026 &middot; Verification Report Card</div>
+    <h1 class="post-title">Some Lake Phages Encode Part of a Protein in Host-Derived CRISPR-Like Spacers</h1>
+    <p class="lead">Testing whether freshwater bacteriophages embed captured bacterial chromosome fragments directly inside translated reading frames—or whether frame-blind arrays, mirror-strand codon echoes, and disordered single-chain folds undercut a uniform protein-engineering mechanism.</p>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+        <a href="https://conjectures.claude.com/genome-gazing/108" target="_blank" rel="noopener" class="link-pill">Original Conjecture #108 &#8599;</a>
+    </div>
+
+    <div class="evometer-strip">
+        <div class="evometer-head">
+            <span style="font-weight:700; font-size:0.95rem; color:#0f172a;">EvoMeter Verdict: <strong>Partially Supported (Refined)</strong></span>
+            <span class="evometer-score">80 / 100</span>
+        </div>
+        <div class="evometer-axes">
+            <div class="evo-axis"><strong>H=4</strong> Hypothesis</div>
+            <div class="evo-axis"><strong>I=4</strong> Independence</div>
+            <div class="evo-axis"><strong>N=4</strong> Negative Ctl</div>
+            <div class="evo-axis"><strong>T=4</strong> Triangulation</div>
+            <div class="evo-axis"><strong>D=4</strong> Detail/Mech</div>
+        </div>
+    </div>
+
+    <div class="callout-box">
+        <div class="callout-title">Bottom Line Up Front</div>
+        <p style="margin-bottom:0;"><strong>Core coding arrays hold up; three secondary mechanisms split.</strong> Across 1,159 coding-array phage spacers and 1,337 Bacteroidota genomes, chromosomal matches peak at 21.4% in young identical-repeat spacers beside 3&prime; <code>RR[A/T]</code> flanks (47.0% vs. 16.5% matched background). Specific repeat families—led by <code>Fam1_VEDTIQ</code>—enforce <code>mod-3</code> spacer lengths (98.5% vs. 0.8% in host CRISPR), eliminate in-frame stop codons (100.0%), transcribe heavily on the sense strand (90.7%), and experience 23-fold stronger purifying selection under <code>HyPhy 3 RELAX</code> (<code>K = 22.97, p = 2.48 &times; 10<sup>&minus;6</sup></code>) than ordinary conspecific Bacteroidota CRISPR. Yet unseeded lake families drop to 46.7% frame preservation, the mirror-frame <code>dN/dS</code> dip tracks third-codon-position sharing, upstream-anchored raw reads erase the putative position-1 insertion spike (10.3% vs. 8.7% internal), and <code>OmegaFold</code> yields zero structured residues above 70 pLDDT.</p>
+    </div>
+
+    <h2>1. Bacteroidota Host Origin and the Purine Flank</h2>
+    <p>CRISPR arrays normally stay out of protein coding. Lake phages break that rule. Across 1,159 distinct 30-nucleotide spacers drawn from coding phage arrays in 240 lake metagenomes, 4.31% match a Bacteroidota chromosome within one mismatch and 9.92% match within two mismatches over 28 bases. Every negative control drops near zero.</p>
+    <p>Reversed decoys hit 0.09%, non-spacer phage DNA hits 1.12%, non-self lake contigs hit 0.09%, and foreign hypersaline viral contigs yield zero hits. Age sharpens the gradient. Spacers flanked by identical young repeats match Bacteroidota chromosomes at 21.4% (9 of 42), mid-age arrays drop to 11.2% (92 of 819), and diverged arrays fall to 4.7% (14 of 298). Nearly half of those chromosomal target sites (47.0%, or 54 of 115) sit beside a purine-rich <code>RR[A/T]</code> flank—predominantly 3&prime; downstream at 39.1%—versus 16.5% across 3,450 genome-, strand-, and codon-phase-matched host control loci. That signal is no housekeeping artifact. An elongation factor spacer hitting 194 host genomes carries zero flanking <code>RR[A/T]</code> motifs.</p>
+    <p>Critically, acquisition machinery sits on the host side rather than the phage. Whereas one reference aquifer phage contig encodes its own <code>Cas1</code>, <code>Cas2</code>, and <code>Cas9</code> beside a small array, lake-phage coding arrays lack detectable <code>Cas1</code>, <code>Cas2</code>, or <code>Cas9</code> altogether, pointing toward host-supplied type II-C adaptation in trans. Better still, 35.7% of best host hits sit out of frame inside Bacteroidota genes, yet 92.7% of those discordant sequences remain completely free of stop codons in the phage reading frame.</p>
+
+    <figure class="figure-container">
+        <img src="images/conjecture_108_fig1.png" alt="Bacteroidota spacer match decay by repeat age and RR[A/T] flank enrichment">
+        <figcaption class="figure-caption"><strong>Figure 1. Host origin signal and type II-C PAM-like motif enrichment across 1,337 Bacteroidota assemblies.</strong> (A) Spacer matching (&le;2 mismatches over 28 nt) peaks in young identical-repeat spacers (21.4%) while reversed decoys, non-self lake contigs, and hypersaline viral controls (<code>PRJEB35371</code>) sit at 0%–0.09%. (B) Host target loci carry 3&prime; <code>RR[A/T]</code> flanks at 47.0% across both broad and narrow host ranges versus 16.5% matched random sites and 0.0% on housekeeping <code>SP_1118</code>.</figcaption>
+    </figure>
+
+    <h2>2. Length-mod-3 Constraint Is Real—and Strictly Family-Specific</h2>
+    <p>Open reading frames alone prove little without indel discipline. Here the contrast between lineages splits wide open. When spacers deviate from 30 nucleotides inside <code>Fam1_VEDTIQ</code>, 201 of 204 preserve a length divisible by three (98.5%), joined by 19 of 23 in <code>Fam9_TYLITN</code> (82.6%). Ordinary modal-30-nt Bacteroidota CRISPR arrays beside <code>cas</code> genes stay divisible by three in just 2 of 256 outlier spacers (0.8%), and long host arrays with eight or more repeats preserve a single reading frame in only 1 of 238 cases (0.4%).</p>
+    <p>Still, frame preservation is far from universal across phage arrays. Other clusters inside the lake cohort—such as <code>Fam2_WSVF_CladeA</code> at 14.3% and <code>Fam6_VHCRVG</code> at 6.8%—behave like noncoding arrays. Repeating array discovery without seeding on open reading frames confirms why ascertainment matters. Only one of three recovered unseeded lake families preserves reading frame across half its arrays, and just 7 of 15 array lineages keep a continuous open frame (46.7%).</p>
+    <p>Inside coding families, however, stop-codon avoidance is airtight. Across 1,105 thirty-nucleotide spacers in <code>Fam1_VEDTIQ</code>, 100.0% lack stop codons in the gene frame (<code>+0</code>), versus 38.2% to 70.6% in the five alternative reading frames and 56.2% across <code>RR[A/T]</code>-matched host background sites.</p>
+
+    <figure class="figure-container">
+        <img src="images/conjecture_108_fig2.png" alt="Length mod-3 spacer indel constraint and six-frame stop depletion">
+        <figcaption class="figure-caption"><strong>Figure 2. Reading-frame discipline separates coding phage families from noncoding arrays.</strong> (A) Non-30-nt spacers enforce length-<code>mod-3</code> constraint in <code>Fam1_VEDTIQ</code> (98.5%) and <code>Fam9_TYLITN</code> (82.6%), whereas <code>Fam6_VHCRVG</code> (6.8%), unseeded lake lineages (46.7%), and ordinary Bacteroidota CRISPR (0.4%–0.8%) fall away. (B) Six-frame stop-free rates in <code>Fam1_VEDTIQ</code> reach 100.0% solely in the <code>+0</code> phage ORF.</figcaption>
+    </figure>
+
+    <h2>3. HyPhy 3 Solves the Mirror-Frame Echo</h2>
+    <p>Counting substitutions misses transition biases and branch lengths, so we built codon alignments with <code>WALRUS</code> and <code>BUSHWHACKER</code> and tested all six reading frames with <code>HyPhy 3</code>. Across 24 <code>Fam1_VEDTIQ</code> genes, global <code>MG94</code> <code>&omega;</code> drops to 0.182 (<code>FEL &Sigma;&beta;/&Sigma;&alpha; = 0.055</code>, 56 purifying sites, <code>BUSTED p = 0.00101</code>, <code>WALRUS BUSTED-E p = 4.54 &times; 10<sup>&minus;7</sup></code>). Purifying selection does not stop at the conserved repeat. Partitioning domains reveals strong constraint inside variable <code>Spacer 1</code> itself (<code>FEL &Sigma;&beta;/&Sigma;&alpha; = 0.073</code>, 3 purifying codons, 0 diversifying), nearly matching the upstream N-terminal gene body (0.041) while both repeats evolve faster (0.269 and 0.343) and carry episodic diversifying sites under <code>MEME</code> and biophysical shifts under <code>PRIME</code>.</p>
+    <p>Why did the mirror frame previously look nearly as constrained as the coding frame? Codon geometry gives the exact answer. Evaluating 24 orthologous phage spacer clusters shows <code>Gene +0</code> at <code>MG94 &omega; = 0.367</code> (<code>FEL = 0.055</code>, 36 purifying sites). Only one reverse reading frame drops alongside it: <code>Mirror &minus;1</code> (<code>MG94 = 0.513, FEL = 0.056</code>, 16 purifying sites). That frame directly pairs its wobble positions with the third codon positions of <code>Gene +0</code>, turning synonymous wobble conservation on the coding strand into passive amino-acid preservation on the antisense shadow. The remaining four phage control frames run neutral to elevated (<code>MG94 = 1.269–2.182</code>).</p>
+    <p>Ordinary CRISPR spacers behave completely differently. Across 23 clusters extracted from 320 conspecific Bacteroidota genomes, selection vanishes (<code>MG94 = 1.494</code> best-open, <code>1.737</code> fixed-frame). Direct testing via <code>HyPhy 3 RELAX</code> confirms a 23-fold intensification of selection on <code>Gene +0</code> relative to conspecific bacterial CRISPR (<code>K = 22.97, LRT = 22.18, p = 2.48 &times; 10<sup>&minus;6</sup></code>).</p>
+
+    <figure class="figure-container">
+        <img src="images/conjecture_108_fig3.png" alt="HyPhy 3 six-frame dN/dS comparison and Fam1_VEDTIQ domain constraint">
+        <figcaption class="figure-caption"><strong>Figure 3. Full codon-model selection across reading frames, host controls, and repeat-spacer domains.</strong> (A) <code>HyPhy 3 MG94</code> and <code>FEL</code> separate purifying phage arrays from neutral conspecific Bacteroidota CRISPR (<code>RELAX K = 22.97, p = 2.48e-6</code>) while exposing <code>Mirror &minus;1</code> as a third-codon-position phase shadow. (B) Within <code>Fam1_VEDTIQ</code>, purifying selection extends cleanly into <code>Spacer 1</code> (<code>FEL = 0.073</code>).</figcaption>
+    </figure>
+
+    <h2>4. Transcription, 20-Year Persistence, Raw-Read Pos-1, and 3D Folding</h2>
+    <p>Does the array actually get expressed and stay stable in nature? Yes—and time series make that clear. Across 668 coding-array spacers tracked through the 20-year Lake Mendota metagenome series, 53.3% recur across multiple dates and 20.8% persist for 10 to 17 years. Across 16 strand-specific Lake Mendota metatranscriptomes, genuine N-terminal coding phage arrays transcribe 90.7% on the sense strand (49 of 54 reads, led by one lake locus at 45 of 49 sense reads across 11 samples plus a spanning junction read), closely tracking control phage ORFs (99.0%) while non-N-terminal arrays drop to random strand parity (48.6%).</p>
+    <p>Packing all 16 RNA libraries alongside 78 lake metagenomes into a 194 KB <code>Focaloop v0.5.8</code> state archive lets us query ecology offline with zero new network bytes. Five chained hypothesis tests track RNA versus DNA prevalence, anoxic enrichment (top coding lake array <code>coef = +4.328, p = 0.0135</code>), autumn seasonality, and global versus Lake Mendota community composition (<code>PERMANOVA R<sup>2</sup> = 0.074, p = 0.005</code>).</p>
+    <p>Two mechanistic surprises tempered that ecological confirmation. First, scanning 906.4 million raw lake reads shows that the reported spike in alternative spacers at position 1 (40.0% without upstream anchoring) collapses to 10.3% (6 of 58, only 1 supported by two or more reads) once reads are anchored 14 nucleotides upstream—indistinguishable from internal positions at 8.7%. Second, folding five complete N-terminal-plus-array proteins with <code>OmegaFold</code> places zero of 1,199 residues above the 70 pLDDT confidence threshold (array means 21.1–44.6), yielding unstructured tails that likely fold only when engaging a partner molecule rather than forming autonomous solenoids.</p>
+
+    <figure class="figure-container">
+        <img src="images/conjecture_108_fig4.png" alt="Strand-specific transcription, 20-year Mendota persistence, raw-read Pos-1 control, and OmegaFold per-residue pLDDT">
+        <figcaption class="figure-caption"><strong>Figure 4. Lake expression, time-series persistence, positional controls, and single-chain 3D confidence.</strong> (A) Genuine N-terminal arrays transcribe sense-dominant (90.7%, <code>PRJNA758276</code>) and persist for &ge;10 years (20.8%, <code>PRJNA1056043</code>), whereas upstream-anchored raw reads erase the position-1 excess (10.3% vs. 8.7% internal). (B) Single-sequence <code>OmegaFold</code> curves stay disordered across all 1,199 residues (0 &ge; 70 pLDDT).</figcaption>
+    </figure>
+
+    <h2>5. Pre-Lab Comparative Triage Cuts Validation Spend by ~83%</h2>
+    <p>These controls redirect wet-lab budgets before anyone orders a single primer. A naive experimental campaign on Conjecture #108 would run shotgun ribosome profiling across mixed repeat families ($65k–$140k), attempt recombinant solo-protein crystallization or cryo-EM ($75k–$140k), and perform deep amplicon re-sequencing of putative position-1 acquisition hotspots ($55k–$100k), totaling $210k–$380k.</p>
+    <p>Primary-data verification retires all three tracks immediately. Shotgun expression across mixed families wastes depth on noncoding clades, apo crystallization fails when single-chain proteins contain zero ordered core residues, and upstream-anchored raw reads prove position-1 entry bursts are largely recombination artifacts.</p>
+    <p>Focused follow-up shrinks spend to $35k–$65k, saving roughly 83% ($175k–$315k). Half goes to targeted ribosome footprinting and proteomics solely on actively transcribed <code>Fam1_VEDTIQ</code> loci in anoxic Lake Mendota samples, and half goes to host Bacteroidota co-expression pull-downs testing whether host receptors induce structure in the disordered array tail and whether host type II-C Cas proteins supply trans adaptation.</p>
+
+    <div class="callout-amber">
+        <div class="callout-title" style="color: #92400e;">Limitations &amp; Open Mechanistic Gaps</div>
+        <ul style="margin-bottom:0;">
+            <li><strong>Direct protein translation remains unmeasured:</strong> Sense transcription (90.7%) and <code>HyPhy 3 RELAX</code> purifying selection (<code>K = 22.97</code>) strongly support peptide translation in <code>Fam1_VEDTIQ</code>, yet ribosome footprints and mass-spectrometry peptides are still required for physical proof.</li>
+            <li><strong>Trans-acquisition enzymes remain inferred:</strong> Because coding lake phages lack <code>Cas1</code>, <code>Cas2</code>, and <code>Cas9</code> while matching 3&prime; <code>RR[A/T]</code> flanks on Bacteroidota chromosomes, host type II-C trans-adaptation is the leading model rather than an experimentally demonstrated activity.</li>
+            <li><strong>Subfamily mixing in Clade A &amp; single-chain disorder:</strong> Pooling divergent subfamilies in <code>fam2_cladeA</code> saturates synonymous branch lengths (<code>mean_a = 90.8</code>), while single-sequence <code>OmegaFold</code> cannot resolve partner-induced folding upon host binding.</li>
+        </ul>
+    </div>
+
+    <h3>6. Reference &amp; Sample Ledger</h3>
+    <div class="table-wrap">
+        <table class="blog-table">
+            <thead>
+                <tr>
+                    <th>Verification Plank</th>
+                    <th>Datasets &amp; Exact Accessions</th>
+                    <th>Pure In-House Stack</th>
+                    <th>Verified Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Host Origin, <code>RR[A/T]</code> PAM-Like Flanks &amp; <code>Cas</code> Scan</td>
+                    <td>1,337 Bacteroidota genomes (incl. <code>GCA_009924735.1</code>, <code>GCA_044350155.1</code>), <code>PRJEB35371</code> (<code>RIF_PHAGE_CU_29_17</code> / <code>CACVIJ010000001.1</code>, <code>RIF_PHAGE_29_7</code>), <code>IMG/VR v4.1</code> (<code>IMGVR_UViG_3300009155_000406</code>, <code>3300020562_000235</code>, <code>3300049595_002883</code>), 240 lake metagenomes</td>
+                    <td>Custom C++17 OpenMP k-mer/spacer matcher &amp; Cas profile scanner</td>
+                    <td>Young spacers hit Bacteroidota at 21.4% (9/42) vs. 0.09% reversed decoy &amp; 0.00% <code>PRJEB35371</code> viral; 47.0% <code>RR[A/T]</code> flank vs. 16.5% random &amp; 0.0% EF-Tu (<code>SP_1118</code>); 92.7% stop-free in phage frame despite host-frame discordance; phage arrays lack <code>Cas1/2/9</code></td>
+                </tr>
+                <tr>
+                    <td>Frame Discipline, <code>mod-3</code> Indels &amp; Stop Depletion</td>
+                    <td>3,425 <code>Fam1_VEDTIQ</code> arrays, <code>Fam9_TYLITN</code>, <code>Fam2_WSVF_CladeA</code>, <code>Fam6_VHCRVG</code>, 281 Bacteroidota ordinary CRISPR arrays, 53 unseeded lake arrays</td>
+                    <td>Custom six-frame spacer &amp; unseeded repeat-cluster extractor</td>
+                    <td>Non-30-nt <code>mod-3</code>: 98.5% (<code>Fam1</code>, 201/204), 82.6% (<code>Fam9</code>), 14.3% (<code>Fam2_A</code>), 6.8% (<code>Fam6</code>) vs. 0.8% (host CRISPR); 100.0% (1,105/1,105) stop-free in <code>+0</code>; unseeded lake lineages only 46.7% (7/15) open95</td>
+                </tr>
+                <tr>
+                    <td>Codon Selection &amp; Mirror-Frame Control</td>
+                    <td>24 <code>Fam1_VEDTIQ</code> loci, 24 phage spacer clusters (all 6 frames), 23 conspecific clusters from 320 <em>B. fragilis</em> / <em>F. psychrophilum</em> / <em>B. uniformis</em> genomes</td>
+                    <td><code>SQUINT v0.2.5</code>, <code>WALRUS</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code> (<code>MG94</code>, <code>FEL</code>, <code>MEME</code>, <code>BUSTED</code>, <code>RELAX</code>, <code>PRIME</code>)</td>
+                    <td><code>Fam1_VEDTIQ</code> <code>MG94 = 0.182</code>, <code>Spacer 1 FEL = 0.073</code>; <code>Gene +0</code> <code>MG94 = 0.367</code> vs. <code>Mirror &minus;1 = 0.513</code> (shares 3rd codon position) vs. 4 controls (<code>1.269–2.182</code>) vs. conspecific CRISPR (<code>1.494–1.737</code>); <code>RELAX K = 22.97, p = 2.48e-6</code></td>
+                </tr>
+                <tr>
+                    <td>RNA Transcription, 20-Yr Persistence, Raw Pos-1 &amp; 3D Folds</td>
+                    <td><code>PRJNA758276</code> (16 RNA-seq), <code>PRJNA1056043</code> (Mendota 20-yr), <code>PRJEB75477</code> + 4 lakes (906.4M raw reads: <code>SRR10955549</code>, <code>SRR27419809</code>, <code>ERR13340377</code>, <code>ERR13340428</code>), 5 fusion proteins (1,199 aa), <code>PRJCA005626</code> context</td>
+                    <td>C++17 OpenMP strand/junction mapper, <code>Focaloop v0.5.8</code> (<code>c108.focaloop.tar.zst</code>, 194 KB), <code>OmegaFold</code></td>
+                    <td>90.7% sense RNA on N-term coding arrays (49/54); 20.8% persist &ge;10 yr; anchored Pos-1 alt spacers collapse to 10.3% vs. 8.7% internal; <code>OmegaFold</code> 0/1,199 residues &ge;70 pLDDT; 5 offline <code>0</code>-new-byte <code>Focaloop</code> queries (<code>q0002–q0006</code>) verify RNA/DNA, anoxic (<code>p = 0.0135</code>), &amp; basin structure (<code>R<sup>2</sup> = 0.074</code>)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <details class="source-box">
+        <summary>Primary Sources &amp; Related Conjectures Ledger (7 Sources &middot; 21 Cited Works Referenced in Conjecture #108)</summary>
+        <ul style="margin-top:0.75rem; margin-bottom:0; font-size:0.9rem;">
+            <li><strong>IMG/VR v4.1 Phage Records:</strong> <code>IMGVR_UViG_3300009155_000406</code>, <code>IMGVR_UViG_3300020562_000235</code>, <code>IMGVR_UViG_3300049595_002883</code> (Camargo et al. 2023, <em>Nucleic Acids Research</em>).</li>
+            <li><strong>GenBank Bacteroidota Chromosomes:</strong> Including <code>GCA_009924735.1</code>, <code>GCA_044350155.1</code>, and 1,335 additional assemblies across Bacteroidota plus 320 conspecific assemblies.</li>
+            <li><strong>Lake Mendota Time Series &amp; RNA-Seq:</strong> <code>PRJNA1056043</code> (Rohwer et al. 2025, <em>Nature Microbiology</em>) and <code>PRJNA758276</code> (16 strand-specific 2020 metatranscriptomes; Tran et al. 2023).</li>
+            <li><strong>Freshwater &amp; Aquifer Comparative Metagenomes:</strong> <code>PRJEB75477</code> (freshwater metagenome reads), <code>PRJEB35371</code> (Rifle aquifer huge phage <code>RIF_PHAGE_CU_29_17</code> / <code>CACVIJ010000001.1</code>; Al-Shayeb et al. 2020, <em>Nature</em>), and <code>PRJCA005626</code> (Qinghai-Tibet salt-lake viral reads; Gu et al. 2021, <em>iScience</em>).</li>
+            <li><strong>Key Mechanistic Literature (Works 1–21):</strong> Seed et al. 2013 (<em>Nature</em>), Zheng et al. 2016 (<em>PLoS ONE</em>), Shmakov et al. 2020 (<em>Commun. Biol.</em>), Medvedeva et al. 2019 (<em>Nat. Commun.</em>), Zhou et al. 2025 (<em>Nature</em>), Hoikkala et al. 2021 (<em>mBio</em>), Hooton &amp; Connerton 2015 (<em>Front. Microbiol.</em>), Ogata et al. 2000 (<em>Science</em>), Claverie &amp; Abergel 2016 (<em>Virol. Sin.</em>), Xu et al. 2026 (<em>bioRxiv</em>), Varble et al. 2019 (<em>Nat. Microbiol.</em>), Yosef et al. 2012 (<em>Nucleic Acids Res.</em>), Nivala et al. 2018 (<em>Nat. Microbiol.</em>), Trojet et al. 2011 (<em>Genome Biol. Evol.</em>), Han et al. 2008 (<em>Science</em>), Camacho-Aguilar et al. 2026 (<em>Pathogens</em>).</li>
+            <li><strong>Related Conjectures:</strong> <code>#189</code> (CRISPR-like arrays inside phage TnpB/Cas12f-like genes), <code>#218</code> (Bacillota prophage type III CRISPR arrays), and <code>#77</code> (Tunicate polinton antisense CRISPR-like arrays).</li>
+        </ul>
+    </details>
+
+    <div class="pill-row">
+        <a href="2026-12-18-claude-conjectures-scorecard.html" class="link-pill link-pill-primary">&larr; Back to Claude Conjectures Report Card</a>
+        <a href="https://conjectures.claude.com/genome-gazing/108" target="_blank" rel="noopener" class="link-pill">Original Conjecture #108 &#8599;</a>
+    </div>
+</main>
+
+<footer class="blog-footer">
+    <div class="container-narrow">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+            <span>&copy; 2026 Sergei L. Kosakovsky Pond &middot; Pure In-House Stack Verification (<code>SQUINT v0.2.5</code>, <code>WALRUS</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>OmegaFold</code>, <code>Focaloop v0.5.8</code>)</span>
+            <a href="2026-12-18-claude-conjectures-scorecard.html" class="back-link">&larr; Claude Conjectures Report Card</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
