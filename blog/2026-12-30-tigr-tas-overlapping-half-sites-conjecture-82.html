@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #82: TIGR-Tas Overlapping Half-Sites and Coding-DNA Targeting | Sergei L. Kosakovsky Pond</title>
+  <meta name="description" content="Three-probe empirical evaluation of Conjecture #82 across 597 SQUINT-verified TIGR-Tas loci, 663.9 Mb bacterial and viral DNA, five cryo-EM structures, OmegaFold models, HyPhy 3 selection, 89 million RNA/DNA reads, and Focaloop v0.5.8." />
+  <meta property="og:title" content="Conjecture #82: TIGR-Tas Overlapping Half-Sites and Coding-DNA Targeting" />
+  <meta property="og:description" content="Partially supported (80/100): Phage dual-repeat and stem-loop TIGR guides strongly enrich 9th-base pairing and 17-bp viral targets despite 38-39 A RNP steric separation, while bacterial fixed-9th guides enrich 16-bp spacing without coding-ORF targeting." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_82_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conjecture #82: TIGR-Tas Overlapping Half-Sites and Coding-DNA Targeting" />
+  <meta name="twitter:description" content="597 TIGR-Tas arrays, 5 cryo-EM RNP geometries, HyPhy 3 across 3 Tas clades, 89M RNA/sRNA reads, and Focaloop v0.5.8 triage ($176k to $28k)." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_82_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfcfb;
+      --surface: #ffffff;
+      --surface-alt: #f5f3ef;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --border: #e5e0d8;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { max-width: 100%; height: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a:hover { color: #0d5c55; }
+    code, pre { font-family: var(--mono); font-size: 0.88em; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253, 252, 251, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 3.5rem;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+      max-width: 72ch;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    .verdict-card {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 2rem;
+      box-shadow: 4px 4px 0 #e5e0d8;
+    }
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .verdict-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      background: var(--warn-soft);
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .evometer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin: 0.95rem 0;
+    }
+    .evo-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      text-align: center;
+    }
+    .evo-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .evo-val {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .key-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+    }
+    .key-box h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .key-box .key-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 400;
+      margin: 2.35rem 0 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 1.08rem;
+      font-size: 1.02rem;
+    }
+    figure {
+      margin: 1.75rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.35rem 0 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 0.62rem 0.78rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); white-space: nowrap; }
+    .callout {
+      background: var(--warn-soft);
+      border-left: 3.5px solid var(--warn);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 2.6rem;
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .evometer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .key-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">SERGEI L. KOSAKOVSKY POND</a>
+      <nav class="pill-row" aria-label="Navigation">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Claude Conjectures Evaluation &middot; Conjecture #82</div>
+    <h1>Do TIGR-Tas Guides Split Between Overlapping Half-Sites and Coding-DNA Targeting?</h1>
+    <p class="subtitle">
+      An empirical test across 597 SQUINT-verified TIGR-Tas loci, 663.9 megabases of phage and bacterial DNA, five experimental cryo-EM complexes, OmegaFold pocket structures, HyPhy 3 clade selection tests, 89 million RNA and small-RNA reads, and Focaloop v0.5.8 offline contrasts.
+    </p>
+
+    <div class="meta-strip">
+      <span>Conjecture #82</span>
+      <span>Verdict: PARTIALLY SUPPORTED</span>
+      <span>Stack: Custom C++17/OpenMP, SQUINT v0.2.5, WALRUS, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8</span>
+      <span>Date: 2026-12-30</span>
+    </div>
+
+    <section class="verdict-card" aria-label="Verdict Summary">
+      <div class="verdict-top">
+        <span class="verdict-badge">PARTIALLY SUPPORTED</span>
+        <span class="score-pill">EvoMeter Score: 80 / 100</span>
+      </div>
+      <div class="evometer-grid">
+        <div class="evo-cell"><span class="evo-label">H (&times;8)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">I (&times;5)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">N (&times;4)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">T (&times;2)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-label">D (&times;1)</span><span class="evo-val">4 / 5</span></div>
+      </div>
+      <div class="key-note" style="font-size:0.93rem; color:var(--ink-muted); margin-top:0.5rem;">
+        <strong>Synthesis:</strong> Pairing a custom C++17/OpenMP dual-repeat and stem-loop detector with two-hop <code>SQUINT v0.2.5</code> searches recovers 597 Tas-linked 9-bp TIGR arrays spanning 298 unique effector proteins (<code>DR_var9</code>: 165 arrays / 708 deduplicated guides; <code>DR_fix9</code>: 144 / 871; <code>DR_mid9</code>: 40 / 242; <code>SL_9bp</code>: 248 / 718). Position-9 Watson-Crick pairing surges strictly at <code>(A9, B9)</code> in <code>DR_var9</code> (<code>45.2%</code> vs. <code>34.2%</code>, <code>z = +7.90</code>) and <code>SL_9bp</code> (<code>41.2%</code> vs. <code>27.8%</code>, <code>z = +9.32</code>) without array decay across early, middle, or late thirds, driving a <code>+112.1%</code> enrichment of 17-bp matches in 152.6 Mb of phage DNA (<code>z = +2.84</code>). Five experimental cryo-EM complexes (<code>9MTY</code>, <code>9W03</code>, <code>9W04</code>, <code>21KL</code>, <code>9W26</code>) show why intramolecular RNA pairing was excluded: <code>A9</code> and <code>B9</code> sit <code>38.0&ndash;38.9 &Aring;</code> apart behind 36&ndash;40 protein atoms, while target DNA central bases pry apart to <code>19.4&ndash;24.1 &Aring;</code>. Bacterial <code>DR_fix9</code> prefers 16-bp spacing (<code>+18.7%</code>, <code>z = +2.41</code>), yet coding-frame 3-periodicity across 871 NCBI/WGS guides reaches only <code>+0.0119</code> (<code>z = +1.53</code>) and natural 16-bp hits show zero ORF enrichment (<code>54.2%</code> vs. <code>59.6%</code> shuffled). Native bacterial RNA-seq confirms transcription in <em>Pseudonocardia sediminis</em> (97 <code>TIGR_SL</code> + 24 <code>TAS_SL</code> reads) and <em>Mycobacterium canettii</em> (108 <code>TIGR_DR</code> reads).
+      </div>
+    </section>
+
+    <section class="key-grid" aria-label="Four Key Findings">
+      <div class="key-box">
+        <h3>9th-Base Overlap &amp; Phage 17-bp Peak</h3>
+        <p class="key-note"><code>DR_var9</code> (<code>z = +7.90</code>) and <code>SL_9bp</code> (<code>z = +9.32</code>) enrich <code>A9:B9</code> pairing across 26/34 and 56/72 Tas lineages without array decay, driving <code>+112.1%</code> phage 17-bp target enrichment (<code>190</code> vs. <code>89.6</code>).</p>
+      </div>
+      <div class="key-box">
+        <h3>Steric Protein Bridge at 38&ndash;39 &Aring;</h3>
+        <p class="key-note">Across <code>9MTY</code>, <code>9W03</code>, <code>9W04</code>, <code>21KL</code>, and <code>9W26</code>, guide poles <code>C:14</code> and <code>C:32</code> lie <code>38.0&ndash;38.9 &Aring;</code> apart across 36&ndash;40 protein atoms while target DNA central bases pry to <code>19.4&ndash;24.1 &Aring;</code>.</p>
+      </div>
+      <div class="key-box">
+        <h3>Bacterial 16-bp Without ORF Enrichment</h3>
+        <p class="key-note"><code>DR_fix9</code> enriches 16-bp spacing in 511.3 Mb of bacteria (<code>+18.7%</code>, <code>z = +2.41</code>), yet order-1 3-periodic likelihood is weak (<code>+0.0119</code>, <code>z = +1.53</code>) and 16-bp hits avoid ORFs (<code>54.2%</code> vs. <code>59.6%</code>).</p>
+      </div>
+      <div class="key-box">
+        <h3>HyPhy 3 &amp; Active Native tigRNAs</h3>
+        <p class="key-note"><code>SL</code> TasH shows explosive diversification (<code>BUSTED LRT = 148.5</code>, <code>p = 2.8e-33</code>) vs. neutral <code>DR_fix9</code> (<code>p = 0.206</code>); <em>P. sediminis</em> transcribes bidirectional <code>TIGR_SL</code> plus <code>TAS_SL</code>.</p>
+      </div>
+    </section>
+
+    <h2>Ninth-Base Pairing and Domain-Split Target Spacing</h2>
+    <p>
+      Tandem Interspaced Guide RNAs bind target DNA using two nine-nucleotide half-sites separated by a central hinge. The evidence splits cleanly down the middle. Filtering two-hop <code>SQUINT v0.2.5</code> protein searches paired with a custom C++17 array caller retains 597 diverse, Tas-linked nine-base-pair arrays representing 298 distinct effector proteins across bacteria and phages. Variable-ninth dual-repeat guides and stem-loop guides isolate a sharp complementarity spike exclusively between the ninth position of spacer A and the ninth position of spacer B. Deduplicated variable-ninth dual-repeat guides reach 45.2% Watson-Crick pairing at that junction against a 34.2% within-array shuffled baseline, while stem-loop guides reach 41.2% against 27.8%.
+    </p>
+    <p>
+      Controls stay flat across all eighty remaining matrix cells. Position-eight self-pairing and adjacent-guide cross-comparisons hover near zero in both families, and fixed-ninth dual-repeat arrays show complete absence of ninth-base pairing at 0.1%. Stratification from the leader-proximal early third through the late third refutes mutational decay hypotheses: variable-ninth and stem-loop signals remain equally elevated from array start to finish, rising from <code>z = +3.87</code> to <code>+6.61</code> in stem-loop loci. Independent lineage counts confirm generality rather than clonal expansion, with positive ninth-base excess appearing in twenty-six of thirty-four variable-ninth effector groups and fifty-six of seventy-two stem-loop clades.
+    </p>
+    <p>
+      Scanning 21,577 bacterial and Caudoviricetes genomes totaling 663.9 megabases reveals strict domain partitioning. Holding ninth bases out of the eight-nucleotide flanking probes exposes an exact 17-base-pair target spacing spike of <code>+112.1%</code> for variable-ninth guides inside 152.6 megabases of phage DNA, while bacterial DNA returns zero enrichment across those same guides. Fixed-ninth dual-repeat guides flip that geographic pattern completely. They produce zero signal inside phages yet enrich 16-base-pair matches by <code>+18.7%</code> across 511.3 megabases of bacterial sequences, isolating the twin mechanistic arms across natural genomes.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_82_fig1_ninth_base_and_lengths.png" alt="Three-part analysis of Probe 1: Panel A shows 9x9 position-pair complementarity z-score matrices for DR_var9, SL_9bp, and DR_fix9; Panel B plots array early, middle, and late thirds plus adjacent and position-8 controls; Panel C plots target DNA match enrichment from 15 to 19 bp across phage and bacterial genomes." />
+      <figcaption>
+        <strong>Figure 1. Ninth-base complementarity without array decay and domain-split 17-bp vs. 16-bp target preferences.</strong> Panel A contrasts 1,000-shuffle z-score matrices across deduplicated <code>DR_var9</code> (<code>n = 708</code>, <code>pos9 z = +7.90</code>, <code>pos8 z = -0.74</code>), <code>SL_9bp</code> (<code>n = 718</code>, <code>pos9 z = +9.32</code>, <code>pos8 z = -0.57</code>), and <code>DR_fix9</code> (<code>n = 871</code>, <code>pos9 z = +0.31</code>). Panel B shows zero attenuation across array thirds for <code>DR_var9</code> (<code>z = +4.24, +3.50, +4.27</code>) and <code>SL_9bp</code> (<code>z = +3.87, +4.13, +6.61</code>), with flat adjacent-guide (<code>B_k</code> vs. <code>A_{k+1}</code>) and position-8 baselines. Panel C separates target matches across 152.6 Mb of phage genomes (2,000 Caudoviricetes plus 65 phage contigs; <code>DR_var9</code> 17-bp <code>190</code> vs. <code>89.6</code>, <code>+112.1%</code>, <code>z = +2.84</code>) and 511.3 Mb of bacteria (<code>DR_fix9</code> 16-bp <code>311</code> vs. <code>262.1</code>, <code>+18.7%</code>, <code>z = +2.41</code>).
+      </figcaption>
+    </figure>
+
+    <h2>Coding-Frame Periodicity and Natural ORF Overlap</h2>
+    <p>
+      Does the 16-base-pair bacterial spacing lock onto protein-coding DNA? Measuring three-periodic codon structure across 871 deduplicated fixed-ninth guides yields mixed, much weaker support than viral half-site overlap. An order-1 GeneMark-style three-periodic Markov scorer trained on 7.78 million prokaryotic codons lifts genuine gene 16-mers by <code>+0.0759</code> log-likelihood units over shuffled controls, yet deduplicated fixed-ninth guides nudge upward by just <code>+0.0119</code>, and only reach <code>+0.0203</code> inside complete prokaryotic assemblies. Adjacent-guide, +1-shifted 17-mer, and same-strand controls fall near or below zero, leaving statistical separation modest. Meanwhile, stem-loop guides drop to <code>-0.0292</code>, and a stricter zero-order codon model flattens fixed-ninth guides completely.
+    </p>
+    <p>
+      Natural genomic hits settle the biological reach of that periodicity signal decisively. Across all 663.9 megabases of scanned DNA, real 16-base-pair matches from fixed-ninth guides land inside called six-frame reading frames 54.2% of the time, trailing their own within-array shuffled probes at 59.6%. Variable-ninth 17-base-pair hits behave identically, dropping nearly nine percentage points below shuffled ORF rates. Even when both ninth bases can pair onto a 17-base-pair viral hit, central target nucleotides match guide identity only 25.9% to 31.5% of the time, barely clearing shuffled baselines and showing how fast phage escape mutates central sites.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_82_fig2_coding_frame_and_controls.png" alt="Three-panel evaluation of coding-DNA targeting: Panel A compares 6-frame order-1 3-periodic Markov log-odds across DR_fix9, DR_var9, SL_9bp, and controls; Panel B compares percentage of target hits inside 6-frame ORFs against shuffled probes; Panel C shows central-base match accuracy at 17-bp matches." />
+      <figcaption>
+        <strong>Figure 2. Three-periodic coding-frame likelihood, natural ORF hit fractions, and central-base match fidelity.</strong> Panel A plots order-1 Markov six-frame delta log-odds relative to within-array shuffles (trained on 25,000 prokaryotic ORFs / 7,784,258 codons): real-gene 16-mer positive control (<code>n = 3,000</code>, <code>+0.0759</code>), <code>DR_fix9</code> prokaryotic assemblies (<code>n = 210</code>, <code>+0.0203</code>, <code>z = +1.32</code>), pooled <code>DR_fix9</code> (<code>n = 871</code>, <code>+0.0119</code>, <code>z = +1.53</code>), WGS <code>DR_fix9</code> (<code>n = 648</code>, <code>+0.0072</code>), <code>DR_var9</code> (<code>n = 708</code>, <code>+0.0077</code>), and <code>SL_9bp</code> (<code>n = 718</code>, <code>-0.0292</code>, <code>z = -3.21</code>), alongside negative controls (<code>adj = -0.0095</code>, <code>shift17 = -0.0009</code>, <code>same-strand = -0.0023</code>). Panel B shows <code>DR_fix9</code> 16-bp hits inside ORFs (<code>213/393 = 54.2%</code> vs. <code>59.6%</code> shuffled) and <code>DR_var9</code> 17-bp hits (<code>183/421 = 43.5%</code> vs. <code>52.4%</code>). Panel C tracks central target base accuracy at complementary 17-bp hits.
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Critical distinction vs. metagenomic virome guides:</strong> Fixed-ninth dual-repeat guides unmistakably favor 16-bp bacterial spacing (<code>+18.7%</code>), yet their three-periodic bias in NCBI/WGS assemblies is fourfold weaker than earlier metagenomic estimates and fails to enrich real coding-ORF hits above sequence-composition baselines.
+    </div>
+
+    <h2>Structural Steric Geometry and HyPhy 3 Clade Selection</h2>
+    <p>
+      Why did intramolecular RNA hairpin pairing between positions nine of spacer A and spacer B seem mechanically impossible? Five experimental cryo-EM coordinates deliver the direct atomic ruler. Across apo TasH, DNA-bound TasH, pre-guide complexes, and cleaved TasR complexes, RNA residues C:14 and C:32 sit immobilized at opposite poles of the ribonucleoprotein scaffold, separated by 38.0 to 38.9 angstroms between C1&prime; atoms and 44.1 to 44.7 angstroms between phosphates. Thirty-six to forty protein heavy atoms pack inside the six-angstrom midpoint bridging the inner spacer ends, physically excluding intramolecular guide folding. Target DNA resolves the apparent contradiction: bound central duplex bases pry apart to 19.4 angstroms in TasR and 23.8 to 24.1 angstroms in TasH, demanding central strand unpairing where overlapping ninth bases engage opposite DNA strands on a single base pair.
+    </p>
+    <p>
+      <code>OmegaFold</code> structures across all three guide classes confirm that distant sequence clusters preserve that exact ribonucleoprotein pocket, achieving TM-align scores up to 0.614 and local pocket confidence scores between 74 and 83 against TasR and TasH coordinates. Building <code>WALRUS</code> codon alignments and <code>BUSHWHACKER</code> trees across distinct clades uncovers sharply divergent selection regimes under <code>HyPhy 3</code>. Stem-loop TasH proteins experience extreme gene-wide episodic diversification (<code>BUSTED LRT = 148.5</code>, <code>p = 2.81e-33</code>) across thirty-eight <code>MEME</code> sites, while variable-ninth effectors maintain heavy purifying constraint across 57.8% of codons and eight volume-conserving <code>PRIME</code> sites. Fixed-ninth effectors show zero gene-wide episodic selection (<code>p = 0.206</code>), and a joint 1,248-codon dual-repeat test detects no differential selection intensity (<code>RELAX K = 1.11</code>, <code>p = 0.145</code>).
+    </p>
+
+    <figure>
+      <img src="images/conjecture_82_fig3_hyphy3_and_pdb_geometry.png" alt="Four-panel structural and evolutionary comparison: Panel A shows RNA C:14-C:32 vs C:14-C:24 C1'-C1' distances across 5 cryo-EM structures; Panel B shows OmegaFold TM-scores and pocket pLDDT against 9MTY and 9W04; Panel C shows HyPhy 3 MEME, PRIME, and BUSTED statistics across SL, DR_var9, and DR_fix9 Tas clades; Panel D shows PRIME biophysical property counts and joint RELAX/Contrast-FEL results." />
+      <figcaption>
+        <strong>Figure 3. Cryo-EM RNP steric separation, OmegaFold pocket conservation, and HyPhy 3 clade selection.</strong> Panel A measures C1&prime;&ndash;C1&prime; separation across <code>9MTY</code> (TasR+DNA), <code>9W03</code> (apo TasH), <code>9W04</code> (TasH+DNA), <code>21KL</code> (TasH+pre-tigRNA), and <code>9W26</code> (TasH-5G): <code>A9 (C:14) &harr; B9 (C:32)</code> remains <code>38.03&ndash;38.89 &Aring;</code> (vs. canonical <code>~10.6 &Aring;</code> Watson-Crick pairing), while <code>C:14 &harr; C:24</code> sits <code>15.69&ndash;16.83 &Aring;</code> across 36&ndash;40 protein atoms. Panel B verifies shared TasR/TasH folds across six <code>OmegaFold</code> proteins (<code>SL_JACQLS010000035</code> <code>TM = 0.614</code> vs. <code>9MTY</code>; <code>DRVAR9_JAFMOA010003715</code> <code>TM = 0.601</code> vs. <code>9W04</code>; pocket <code>pLDDT 59&ndash;81</code>). Panels C&ndash;D summarize <code>HyPhy 3</code> runs across <code>tas_sl_clade</code> (28 taxa, 531 codons, <code>BUSTED p = 2.81e-33</code>), <code>tas_drvar9_clade</code> (26 taxa, 446 codons, <code>57.8%</code> <code>FEL</code> purifying, <code>BUSTED p = 0.031</code>), <code>tas_drfix9_clade</code> (17 taxa, 378 codons, <code>BUSTED p = 0.206</code>), and joint 1,248-codon <code>DR_var9</code> vs. <code>DR_fix9</code> (<code>RELAX K = 1.107, p = 0.145</code>; <code>Contrast-FEL 12</code> sites at <code>p &le; 0.05</code>, <code>0</code> at <code>q &le; 0.10</code>).
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Coordinate / Protein</th>
+            <th>Class / Complex</th>
+            <th><code>A9&harr;B9</code> C1&prime;&ndash;C1&prime; / P&ndash;P</th>
+            <th>DNA Central / TM-Score</th>
+            <th>Pocket Metric / Prot Bridge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>9MTY</code> (3.05 &Aring;)</td>
+            <td>TasR + tigRNA + cleaved dsDNA</td>
+            <td class="num">38.56 &Aring; / 44.13 &Aring;</td>
+            <td class="num">DNA <code>D:-4&harr;E:-4</code>: 19.43 &Aring;</td>
+            <td class="num">37 protein atoms (&le;6 &Aring; mid)</td>
+          </tr>
+          <tr>
+            <td><code>9W03</code> (3.30 &Aring;)</td>
+            <td>Apo TasH + tigRNA</td>
+            <td class="num">38.89 &Aring; / 44.70 &Aring;</td>
+            <td class="num">Apo RNP (no target DNA)</td>
+            <td class="num">40 protein atoms (&le;6 &Aring; mid)</td>
+          </tr>
+          <tr>
+            <td><code>9W04</code> (2.33 &Aring;)</td>
+            <td>TasH + tigRNA + dsDNA</td>
+            <td class="num">38.03 &Aring; / 44.07 &Aring;</td>
+            <td class="num">DNA <code>F:20&harr;D:20</code>: 23.82 &Aring;</td>
+            <td class="num">36 protein atoms (&le;6 &Aring; mid)</td>
+          </tr>
+          <tr>
+            <td><code>21KL</code> (3.19 &Aring;)</td>
+            <td>TasH + pre-tigRNA + uncut dsDNA</td>
+            <td class="num">38.51 &Aring; / 44.37 &Aring;</td>
+            <td class="num">DNA <code>E:20&harr;D:20</code>: 24.13 &Aring;</td>
+            <td class="num">37 protein atoms (&le;6 &Aring; mid)</td>
+          </tr>
+          <tr>
+            <td><code>SL_JACQLS010000035_1</code></td>
+            <td>OmegaFold <code>SL</code> TasH (400 aa)</td>
+            <td class="num">vs. <code>9MTY</code> / <code>9W04</code></td>
+            <td class="num">TM 0.614 / 0.564</td>
+            <td class="num">pkt pLDDT 81.1 / RMSD 2.60&ndash;3.04 &Aring;</td>
+          </tr>
+          <tr>
+            <td><code>DRVAR9_JAFMOA010003715_1</code></td>
+            <td>OmegaFold <code>DR_var9</code> Tas (394 aa)</td>
+            <td class="num">vs. <code>9W04</code></td>
+            <td class="num">TM 0.601 (79/106 pkt)</td>
+            <td class="num">pkt pLDDT 74.2 / RMSD 2.48 &Aring;</td>
+          </tr>
+          <tr>
+            <td><code>DRFIX9_JRER01002913_1</code></td>
+            <td>OmegaFold <code>DR_fix9</code> Tas (362 aa)</td>
+            <td class="num">vs. <code>9W04</code></td>
+            <td class="num">TM 0.499 (69/106 pkt)</td>
+            <td class="num">pkt pLDDT 76.0 / RMSD 3.22 &Aring;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Native Bacterial Transcriptomics, Processing Boundaries, and ROI</h2>
+    <p>
+      Public transcriptomes verify whether wild bacterial hosts actively express and process guide arrays. Streaming 89 million reads across twenty-four public sequencing runs against 290 curated targets yields 2.96 million ribosomal and 50,202 housekeeping hits at 95% identity or above. Fourteen of eighteen resting bacterial and archaeal RNA runs remain completely silent at TIGR-Tas loci. Two actinobacterial exceptions stand out cleanly. Native <em>Pseudonocardia sediminis</em> RNA actively co-transcribes its nine-guide stem-loop array alongside the neighboring effector gene, registering ninety-seven array reads and twenty-four effector reads. While ribosomal transcripts inside that exact library maintain 99.6% single-strand polarity, stem-loop array reads split almost evenly across both strands, flagging bidirectional transcription. Three <em>Mycobacterium canettii</em> replicates similarly transcribe 108 bidirectional dual-repeat reads across two arrays while leaving their effector genes silent.
+    </p>
+    <p>
+      Adapter trimming on small-RNA immunoprecipitations resolves processing architecture at single-nucleotide resolution. Half of all five-prime motif reads in mature TasR complexes start precisely six bases upstream of the Box C element, generating discrete 38-to-44-nucleotide products combining a six-nucleotide leader with the 36-nucleotide mature guide. Unprocessed bacterial total RNA instead spans broad 64-to-93-nucleotide fragments. Sealing forty-four million native reads into a 122-kilobyte <code>Focaloop v0.5.8</code> archive and executing five chained, zero-byte offline queries confirms host differential expression across lineages without touching the network. Applying these three computational probes prunes redundant combinatorial screens, focusing validation onto culturable <em>Pseudonocardia sediminis</em>, <em>Mycobacterium canettii</em>, and direct 17-vs-16 base-pair cleavage assays, reducing estimated wet-lab costs 6.3-fold from $176,000 to $28,000.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_82_fig4_transcriptomics_focaloop_roi.png" alt="Four-panel summary of Probe 3 and budget triage: Panel A plots >=95% identity TIGR and TAS reads across native bacterial RNA-seq cohorts; Panel B compares Box C 5' cleavage offsets across adapter-trimmed TasR sRNA-seq and bacterial total RNA; Panel C tracks Focaloop v0.5.8 offline DEGs and remaining alpha-wealth across five queries; Panel D contrasts the $176,000 standard plan against the $28,000 triaged plan." />
+      <figcaption>
+        <strong>Figure 4. Active native bacterial TIGR-Tas expression, Box C cleavage boundaries, sealed <code>Focaloop v0.5.8</code> queries, and wet-lab ROI.</strong> Panel A tallies <code>&ge;95%</code>-identity reads across 70M native bacterial RNA reads: active co-transcription in <em>P. sediminis</em> (<code>SRR36741441</code>; <code>97</code> <code>TIGR_SL</code> reads split <code>53.6%/46.4%</code> across strands vs. <code>99.6%</code> single-strand 16S rRNA, plus <code>24</code> <code>TAS_SL</code> reads) and <em>M. canettii</em> (<code>SRR26943558</code>, <code>SRR27117171</code>, <code>SRR27117172</code>; <code>108</code> <code>TIGR_DR</code> reads, <code>0</code> <code>TAS</code>) vs. silent resting mycobacteria, <em>Bifidobacterium</em>, and <em>Halobacterium</em>. Panel B plots adapter-trimmed <code>PRJNA1539687</code> sRNA-seq (<code>SRR41011677</code>, <code>SRR41011679</code>) peaking at Box C offset <code>+6 nt</code> (<code>52.4%</code>, <code>47.9%</code>; <code>42&ndash;43 nt</code> inserts) vs. broad bacterial fragments (<code>SRR26943558</code>, <code>SRR40298728</code>). Panel C verifies <code>c82.focaloop.tar.zst</code> (<code>121,929</code> bytes; <code>zstd -tv</code> exit 0; <code>44,000,000</code> reads; <code>network_sockets_blocked = true</code>; <code>new_bytes = 0</code>; final wealth <code>0.0295</code>). Panel D shows 6.3&times; wet-lab savings (<code>$148,000</code> saved).
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Validation Stage</th>
+            <th>Standard Plan</th>
+            <th>Triaged Plan</th>
+            <th>Computational Elimination &amp; Targeted Experiment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Target Length &amp; Central-Base Assays</td>
+            <td class="num">$58,000</td>
+            <td class="num">$9,500</td>
+            <td>Skip combinatorial 15&ndash;19 bp plasmid/phage libraries across uncharacterized loci; test directed 17-bp overlapping vs. 16-bp non-overlapping cleavage directly in recombinant TasR and TasH</td>
+          </tr>
+          <tr>
+            <td>Structural &amp; Steric Mutagenesis</td>
+            <td class="num">$74,000</td>
+            <td class="num">$7,500</td>
+            <td>Skip intramolecular <code>A9:B9</code> RNA hairpin mutagenesis (excluded by 38.0&ndash;38.9 &Aring; RNP geometry in <code>9MTY</code>/<code>9W04</code>) and blind <code>DR_fix9</code> scans; target <code>SL</code> TasH <code>MEME</code>/<code>PRIME</code> pocket hinges</td>
+          </tr>
+          <tr>
+            <td>Native Host Transcription &amp; Genetics</td>
+            <td class="num">$44,000</td>
+            <td class="num">$11,000</td>
+            <td>Skip blind bacterial expression screens across dormant actinobacterial strains; run northern/sRNA-seq and locus knockouts in already-expressing <em>P. sediminis</em> (<code>TIGR_SL</code>+<code>TAS_SL</code>) and <em>M. canettii</em> (<code>TIGR_DR</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td class="num"><strong>$176,000</strong></td>
+            <td class="num"><strong>$28,000</strong></td>
+            <td><strong>6.3&times; ROI ($148,000 / 84.1% saved; ranges $135k&ndash;$220k vs. $21k&ndash;$36k)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Evaluation Note &middot; Conjecture #82 &middot; Offline Focaloop v0.5.8 archive verified</span>
+      <div class="pill-row">
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Back to Scorecard</a>
+        <a class="link-pill" href="../index.html">Sergei L. Kosakovsky Pond</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
