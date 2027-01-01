@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permuted Group II Ribozyme &amp; AcpG Plasmid Nicking (Conjecture #172) | Sergei L. Kosakovsky Pond</title>
+    <meta name="description" content="Independent computational evaluation of Conjecture #172 across 3,537 RefSeq VirD4 plasmids, 47,416 permuted group II ribozymes, HyPhy 3 selection scans, OmegaFold structures, 40 Nanopore runs, isolate and metagenome Illumina libraries, and 47 RNA-seq datasets.">
+    <meta property="og:title" content="Permuted Group II Ribozyme &amp; AcpG Plasmid Nicking (Conjecture #172)">
+    <meta property="og:description" content="EvoMeter 72/100 (PARTIAL): 0/18 acpG+ plasmids encode MOB relaxase, 922/924 match 8-nt upstream pairing sites, and 6 isolates show 72-96% single-bond Illumina 5' cliffs — yet 4/4 canonical IncI1 controls reproduce Nanopore 3' stops and Thermus RNA chimeras reflect an 87x transcript excess.">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_172_card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_172_card.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #ffffff;
+            --bg-card: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --accent: #0f766e;
+            --accent-bg: #f0fdfa;
+            --accent-border: #99f6e4;
+            --warn-bg: #fffbeb;
+            --warn-border: #fde68a;
+            --warn-text: #92400e;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Newsreader', Georgia, serif;
+            color: var(--text-main);
+            background: var(--bg-body);
+            line-height: 1.72;
+            font-size: 18px;
+            margin: 0;
+            padding: 0;
+        }
+        img, svg { max-width: 100%; height: auto; }
+        .wrap { max-width: 980px; margin: 0 auto; padding: 36px 24px 72px; }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        .top-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .top-nav a:hover { text-decoration: underline; }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+        .pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .pill-cid { background: #e2e8f0; color: #1e293b; }
+        .pill-verdict { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+        .pill-score { background: #0f172a; color: #ffffff; }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0 22px;
+            font-family: 'Inter', sans-serif;
+        }
+        .link-pill {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-bg);
+            border: 1px solid var(--accent-border);
+            text-decoration: none;
+        }
+        .link-pill:hover { background: #ccfbf1; }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(1.9rem, 3.3vw, 2.5rem);
+            line-height: 1.18;
+            margin: 6px 0 12px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 15.5px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+        .triage-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin: 22px 0 28px;
+        }
+        @media (max-width: 780px) { .triage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .tcard {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-family: 'Inter', sans-serif;
+        }
+        .tcard .tk { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+        .tcard .tv { font-size: 1.32rem; font-weight: 700; color: var(--text-main); margin: 4px 0; }
+        .tcard .ts { font-size: 12.2px; color: var(--text-muted); line-height: 1.4; }
+        .callout {
+            background: var(--accent-bg);
+            border: 1px solid var(--accent-border);
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            padding: 16px 20px;
+            margin: 22px 0;
+        }
+        .callout-warn {
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            border-left: 4px solid #d97706;
+            color: var(--warn-text);
+        }
+        h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.32rem;
+            font-weight: 700;
+            margin: 40px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        p { margin: 0 0 16px; }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84em;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+        figure {
+            margin: 26px 0 32px;
+            padding: 14px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
+        figcaption {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+        .table-wrap { overflow-x: auto; margin: 20px 0 28px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th {
+            background: var(--bg-card);
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .num { text-align: right; font-variant-numeric: tabular-nums; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+        .status-pass { color: #047857; font-weight: 700; }
+        .status-mixed { color: #b45309; font-weight: 700; }
+        .status-fail { color: #be1239; font-weight: 700; }
+        .foot-nav {
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .foot-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header class="top-nav">
+        <span><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to EvoMeter Scorecard</a></span>
+        <span>Independent Verification Report &bull; Conjecture #172</span>
+    </header>
+
+    <div class="badge-row">
+        <span class="pill pill-cid">Conjecture #172</span>
+        <span class="pill pill-score">EvoMeter: 72 / 100 (PARTIAL)</span>
+        <span class="pill pill-verdict">Verdict: Single-Bond Nick Holds; ONT &amp; Chimeras Confounded, Transfer Open</span>
+    </div>
+
+    <h1>Permuted Group II Ribozymes, <em>acpG</em>, and Relaxase-Free Plasmid Nicking</h1>
+    <p class="subtitle">
+        Blind computational evaluation of Conjecture #172 (<em>&ldquo;A permuted group II ribozyme and its partner protein may nick plasmid DNA to initiate conjugation&rdquo;</em>) using 100% pure in-house tooling: <code>SQUINT v0.2.5</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3</code>, <code>OmegaFold</code>, custom C++17/OpenMP Kabsch, plasmid, ribozyme, Illumina pileup, de novo cliff, Nanopore stall, and RNA chimera scanners, plus <code>Focaloop v0.5.8</code>.
+    </p>
+
+    <nav class="pill-row" aria-label="Report sections">
+        <a class="link-pill" href="#triage">Pre-Lab Comparative Triage</a>
+        <a class="link-pill" href="#refseq">RefSeq Exclusion &amp; VirD4</a>
+        <a class="link-pill" href="#illumina">Illumina 5&prime; Pileups</a>
+        <a class="link-pill" href="#nanopore">40/40 ONT &amp; Kit Controls</a>
+        <a class="link-pill" href="#chimeras">RNA Chimeras &amp; Focaloop</a>
+        <a class="link-pill" href="#ledger">Evidence Ledger</a>
+    </nav>
+
+    <div class="triage-grid">
+        <div class="tcard">
+            <div class="tk">RefSeq VirD4 Plasmids</div>
+            <div class="tv">0 / 18 vs 70.2%</div>
+            <div class="ts">0/18 acpG+ carry MOBC anywhere; 922/924 (99.8%) match 8-nt upstream site vs 0 decoy.</div>
+        </div>
+        <div class="tcard">
+            <div class="tk">Illumina 5&prime; Cliffs</div>
+            <div class="tv">72.0% &ndash; 95.6%</div>
+            <div class="ts">6 isolate loci &amp; runoff metagenomes vs 0/71 IncI1 controls; 17 Drad +7 staggered; T. igniterrae 3.8%.</div>
+        </div>
+        <div class="tcard">
+            <div class="tk">Nanopore 40/40 Runs</div>
+            <div class="tv">80.5% IncI1</div>
+            <div class="ts">4/4 MobC+ IncI1 controls show 70.6%&ndash;89.7% Rapid +3&prime; stops; heavy Ligation erases bias.</div>
+        </div>
+        <div class="tcard">
+            <div class="tk">RNA &amp; Offline Focaloop</div>
+            <div class="tv">87&times; Rz Excess</div>
+            <div class="ts">Thermus 1,018/1,188 GAGG-2 vs TAC125 0/17 AAGA-2 &amp; E. coli 0; q5 padj=8.49e-5 (0 new bytes).</div>
+        </div>
+    </div>
+
+    <div class="callout">
+        <strong>Executive Summary.</strong> Bacterial conjugation usually requires a relaxase protein to nick double-stranded DNA at an origin of transfer before coupling to a <code>VirD4</code> ATPase. Across 3,537 <code>VirD4</code> plasmid loci from 18 RefSeq shards, every <code>acpG</code>-positive plasmid (<strong>18 of 18</strong>) lacks canonical MOB relaxase genes anywhere on the replicon, whereas <strong>2,469 of 3,519 (70.2%)</strong> <code>acpG</code>-negative plasmids carry them. In parallel, <strong>922 of 924 (99.8%)</strong> complete permuted group II ribozymes with an annotated 8-nt exon-binding sequence match a reverse-complement pairing target immediately upstream against <strong>0 of 924</strong> internal decoys, and six isolate loci exhibit crisp <strong>72.0%&ndash;95.6%</strong> single-bond Illumina 5&prime; read-start cliffs against <strong>0 of 71</strong> negative-control reads. Yet three mechanistic assumptions break down under verification. Monomeric <code>OmegaFold</code> models exclude a reverse-transcriptase fold in AcpG (<code>TM &le; 0.28</code>, zero <code>YxDD</code> motifs), four canonical relaxase-bearing <code>IncI1</code> Nanopore libraries reproduce <strong>70.6%&ndash;89.7%</strong> strand-specific 3&prime; read stops under Rapid transposase chemistry, and <em>Thermus</em> <code>GAGG-2</code> RNA chimeras reflect an <strong>87-fold</strong> ribozyme transcript excess absent from <em>Pseudoalteromonas</em> <code>TAC125</code> and <em>E. coli</em> plasmids.
+    </div>
+
+    <figure>
+        <img src="images/conjecture_172_card.png" alt="Conjecture 172 summary card showing EvoMeter 72 out of 100 and four verification metrics">
+        <figcaption><strong>Summary Card.</strong> Evaluation scorecard for Conjecture #172 (EvoMeter 72/100, PARTIAL tier) integrating 3,537 RefSeq <code>VirD4</code> plasmids, 47,416 permuted ribozymes, <code>HyPhy 3</code> selection modeling, <code>OmegaFold</code> 3D structures, isolate/metagenome Illumina pileups, 40 Nanopore sequencing runs, and 47 RNA-seq libraries.</figcaption>
+    </figure>
+
+    <h2 id="triage">Pre-Lab Comparative Triage &amp; EvoMeter Breakdown</h2>
+    <p>
+        Testing an uncharacterized RNA-directed plasmid mobilization system in the wet lab demands multi-strain cloning, conjugative mating panels, and primer extension. Running those assays without stratifying DNA breaks, Nanopore chemistry artifacts, and RNA chimera hosts wastes substantial bench budget on non-specific signals.
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Triage Dimension</th>
+                    <th>Unprioritized Wet-Lab Path ($142k&ndash;$224k)</th>
+                    <th>Targeted Pre-Lab Pivot ($20k&ndash;$36k)</th>
+                    <th class="num">Estimated Impact</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>DNA Nick &amp; Control Assay</strong></td>
+                    <td>Nanopore Rapid re-sequencing panels across clinical strains treating +3&prime; read termination as a ribozyme-specific signature.</td>
+                    <td>Skip unstratified ONT 3&prime; stop screens (<code>IncI1</code> <code>MobC</code> controls hit 80.5%); run primer extension &amp; ligation-free 5&prime;-end mapping on active <em>E. coli</em>/<em>A. indicus</em> carriers.</td>
+                    <td class="num">Saves ~$46k&ndash;$72k</td>
+                </tr>
+                <tr>
+                    <td><strong>Host &amp; Ribozyme System</strong></td>
+                    <td>Chasing <em>Thermus</em> arsenite-stress <code>GAGG-2</code> RNA chimeras or <em>Deinococcus</em> chromosomal cleavage in recombinant conjugation assays.</td>
+                    <td>Bypass <em>Thermus igniterrae</em> (intact 3.8% 5&prime; signal) and staggered <em>Deinococcus</em> breaks (+7 offset); test intact <em>E. coli</em> <code>CP061000.1</code> / <code>CP088440.1</code> WT vs <code>&Delta;ribozyme</code> &amp; EBS-swap mutants.</td>
+                    <td class="num">Saves ~$52k&ndash;$78k</td>
+                </tr>
+                <tr>
+                    <td><strong>Partner Protein Hypothesis</strong></td>
+                    <td>Purifying monomeric AcpG for biochemical reverse-transcriptase and maturase-catalysis assays alongside full truncation libraries.</td>
+                    <td>Abandon RT-active-site mutagenesis (0/19 <code>YxDD</code>, <code>TM &le; 0.28</code>); prioritize AcpG&ndash;VirD4 co-IP and mutagenesis at <code>Contrast-FEL</code> sites <code>c181</code>/<code>c221</code> in conjugation mating tests.</td>
+                    <td class="num">Saves ~$24k&ndash;$38k</td>
+                </tr>
+                <tr>
+                    <td><strong>Total ROI Summary</strong></td>
+                    <td><strong>$142k&ndash;$224k</strong> unprioritized expenditure</td>
+                    <td><strong>$20k&ndash;$36k</strong> focused validation</td>
+                    <td class="num"><strong>$122k&ndash;$188k net</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="callout callout-warn">
+        <strong>EvoMeter Breakdown: <code>8*H + 5*min(I,H+1) + 4*N + 2*T + D = 72 / 100</code> (PARTIAL Tier).</strong>
+        <strong>H = 3 (24/40):</strong> Relaxase exclusion (0/18 vs 70.2%), 99.8% EBS pairing covariation, <code>VirD4</code> episodic diversification, and single-bond Illumina 5&prime; cliffs (72%&ndash;96%) hold independently, but monomeric AcpG excludes an RT fold, 4/4 canonical <code>IncI1</code> plasmids mimic ONT +3&prime; stops, <em>T. igniterrae</em> lacks the 5&prime; cliff, and <em>Thermus</em> RNA chimeras reflect transcript abundance.
+        <strong>I = 4 (20/25, eff_I = 4):</strong> A ribozyme-coupled mobilization module replacing canonical relaxases would reshape bacterial plasmid genetics once mating dependence is established.
+        <strong>N = 4 (16/20):</strong> Passes internal 120-nt decoys, 6 <code>IncI1</code> Illumina negative controls, 4 <code>IncI1</code> ONT positive controls, 17 <em>Deinococcus</em> staggered controls, 6 ribozyme-minus <em>Thermus</em> strains, and <code>TAC125</code>/<em>E. coli</em> comparisons, lacking only mating knockouts.
+        <strong>T = 4 (8/10):</strong> Directly testable via plasmid conjugation assays in <em>E. coli</em> with EBS/IBS compensatory swaps.
+        <strong>D = 4 (4/5):</strong> Grounded in 47,416 RefSeq ribozymes, 40 ONT libraries, 31 Illumina runs, 47 RNA-seq datasets, and 5 offline <code>Focaloop</code> contrasts, with 3 slow RefSeq shards truncated and wet-lab transfer data absent.
+    </div>
+
+    <h2 id="refseq">RefSeq Plasmid Exclusion, Pairing Specificity, and VirD4 Evolution</h2>
+    <p>
+        We scanned 18 RefSeq plasmid sequence shards with a custom C++17 detector built from <code>SQUINT v0.2.5</code> profiles. Out of <strong>3,537</strong> recovered <code>VirD4</code> coupling-ATPase loci, the 18 <code>acpG</code>-positive plasmids spanning <em>Escherichia coli</em>, <em>Klebsiella</em>, <em>Ralstonia</em>, <em>Paraburkholderia</em>, <em>Burkholderia</em>, <em>Gluconacetobacter</em>, and <em>Pseudoduganella</em> contain <strong>zero</strong> MOB relaxase genes within 10 kb or anywhere on the replicon. Seventeen of those 18 carry an adjacent permuted group II ribozyme 644&ndash;755 bp away. Across the 3,519 <code>acpG</code>-negative <code>VirD4</code> plasmids, by contrast, <strong>970 (27.6%)</strong> encode a MOB relaxase within 10 kb and <strong>2,469 (70.2%)</strong> encode one somewhere on the plasmid.
+    </p>
+    <p>
+        Scanning complete ribozymes across the same RefSeq shards recovers <strong>47,416</strong> intact domains, including <strong>924</strong> carrying a canonical 8-nt exon-binding motif. Exactly <strong>922 of 924 (99.8%)</strong> match an exact reverse-complement 8-nt pairing site directly upstream, whereas length-matched 120-nt internal decoys produce <strong>0 of 924</strong> matches.
+    </p>
+
+    <figure>
+        <img src="images/conjecture_172_fig1.png" alt="Figure 1 showing RefSeq VirD4 MOBC exclusion, 8-nt pairing-site covariation, HyPhy 3 Contrast-FEL, and OmegaFold TM-scores">
+        <figcaption><strong>Figure 1. Mutual relaxase exclusion, pairing-site specificity, coupling-ATPase adaptation, and AcpG fold exclusion.</strong> <strong>A</strong>, Prevalence of MOB relaxases across 3,537 RefSeq <code>VirD4</code> plasmids (0/18 in <code>acpG+</code> vs 70.2% in <code>acpG&minus;</code>) alongside exact 8-nt upstream pairing-site matches (922/924) versus internal 120-nt decoys (0/924). <strong>B</strong>, <code>HyPhy 3</code> <code>Contrast-FEL</code> scan across 335 core <code>VirD4</code> codons comparing 13 <code>acpG+</code> plasmids (Test) against 27 MOB+ plasmids (Reference), highlighting codons <code>c181</code> and <code>c221</code> (p&le;0.05) and episodic selection (<code>BUSTED</code> p=0.0088). <strong>C</strong>, Monomeric <code>OmegaFold</code> models for five diverse AcpG proteins score well below the <code>TM=0.50</code> fold threshold against four Group II RT crystal structures (<code>5HHJ</code>, <code>6AR1</code>, <code>6ME0</code>, <code>7KFT</code>).</figcaption>
+    </figure>
+
+    <p>
+        To test whether <code>VirD4</code> adapts to a non-canonical partner, we built an alignment of 13 <code>acpG</code>-positive and 27 MOB-positive <code>VirD4</code> sequences spanning 335 core codons with <code>BUSHWHACKER</code> (<code>Tree MDL = 6,268.55</code> nats vs <code>18,121.00</code> star). Branch-site <code>BUSTED</code> detects significant episodic diversifying selection on <code>acpG</code>-associated branches (<code>LRT = 8.074</code>, <code>p = 0.00882</code>), while <code>Contrast-FEL</code> identifies elevated nonsynonymous rates at codons 181 (<code>0.210 vs 0.026</code>, <code>p = 0.0465</code>) and 221 (<code>0.172 vs 0.022</code>, <code>p = 0.0315</code>), with seven sites at <code>p &le; 0.10</code> (though zero survive <code>q &le; 0.20</code>). Across 19 <code>acpG</code> orthologs, <code>FEL</code> finds overwhelming purifying constraint (92 purifying vs 1 diversifying codon at <code>p &le; 0.10</code>) with zero <code>S-PRIME</code> property-shifting sites and zero <code>YxDD</code> catalytic triads. <code>OmegaFold</code> predictions for five representative AcpG proteins show low monomeric confidence (<code>pLDDT 33.3&ndash;47.9</code> vs <code>83.0</code> for a <em>Thermus</em> MerR control) and maximum Kabsch <code>TM_query</code> scores of <code>0.22&ndash;0.28</code> against Group II reverse transcriptase crystal structures, ruling out an autonomous RT fold.
+    </p>
+
+    <h2 id="illumina">Single-Bond Illumina 5&prime; Read-Start Cliffs vs Staggered Controls</h2>
+    <p>
+        If plasmid DNA carries a constitutive single-strand nick at the predicted pairing site before library construction, end-repair and blunting during Illumina preparation should generate sharp 5&prime; read-start pileups at one exact phosphodiester bond without matching breaks on the complementary strand. Strand-resolved mapping across six positive loci in five isolates confirms this signature strongly. Exact single-bond 5&prime; starts reach <strong>95.6%</strong> in <em>A. lubricus</em>, <strong>91.5%</strong> and <strong>81.8%</strong> across two loci in <em>A. indicus</em>, <strong>82.0%</strong> in <em>Synechococcus</em>, <strong>80.5%</strong> in <em>Photobacterium</em>, and <strong>72.0%</strong> in <em>A. gandensis</em>, while complementary-strand 5&prime; starts stay near baseline at <code>1.1%&ndash;9.1%</code>. Six relaxase-bearing <code>IncI1</code> and paired control libraries yield <strong>0 of 71 (0.0%)</strong> 5&prime; starts at the <code>IncI1</code> nic bond.
+    </p>
+
+    <figure>
+        <img src="images/conjecture_172_fig2.png" alt="Figure 2 showing Illumina single-bond 5-prime read-start pileups, Deinococcus staggered cleavage, and metagenome TT|CC cliffs">
+        <figcaption><strong>Figure 2. Single-bond Illumina 5&prime; cleavage cliffs across isolates, staggered chromosomal controls, and runoff metagenomes.</strong> <strong>A</strong>, Fraction of reads initiating at the predicted cut bond on the nick strand (red) versus the complementary strand (blue) across six positive isolate loci, <em>Thermus igniterrae</em> (<code>SRR3951453</code>, 4/105), 17 <em>D. radiodurans</em> libraries, and six <code>IncI1</code> negative controls (0/71). <strong>B</strong>, Single-nucleotide offset profile showing a pure one-bond spike in <em>Photobacterium</em> (<code>SRR8902871</code>, 80.5% at 0) versus an 8-nt staggered double-strand break in <em>D. radiodurans</em> (<code>SRR12013185</code>, 42.6% +5&prime; at 0 and 16.5% &minus;5&prime; at +7). <strong>C</strong>, Reference-free 21-mer de novo cliffs terminating in <code>...TT|CC</code> from runoff metagenome <code>SRR15221277</code>.</figcaption>
+    </figure>
+
+    <p>
+        Reference-free 21-mer scanning of an environmental runoff metagenome extends this observation outside cultured isolates, uncovering over 20 independent sharp cliffs terminating at <code>...TT|CC</code> at <code>53.7%&ndash;99.1%</code> start purity, including an exact match to the <em>A. indicus</em> site. Two major caveats nevertheless emerge from negative and geometric controls. First, in <em>Thermus igniterrae</em>, deep paired coverage crosses the predicted <code>GAGGTT|TCC</code> locus completely intact at 89&ndash;107&times;, with only <strong>4 of 105 (3.8%)</strong> reads starting at the predicted bond. Second, across all <strong>17</strong> genuine <em>Deinococcus radiodurans</em> irradiation libraries, the chromosomal <code>GCCGCGCT|G</code> site displays a sharp +5&prime; cliff (<code>23.3%&ndash;62.5%</code>, median 45.1%) paired with a complementary &minus;5&prime; peak offset by 7&ndash;9 nucleotides downstream (16.5% at <code>rel=+7</code>), demonstrating that staggered double-strand breaks produce single-bond cliffs on one strand unless opposite-strand offsets are checked.
+    </p>
+
+    <h2 id="nanopore">Nanopore 3&prime;-End Termination Tracks Sequencing Chemistry and IncI1 Controls</h2>
+    <p>
+        Conjecture #172 interpreted asymmetric 3&prime;-end Nanopore read termination on the nick-bearing strand as direct confirmation of ribozyme cleavage. Testing <strong>40 Nanopore sequencing runs</strong> across five projects and empirically classifying kit adapter motifs on all 18 covered libraries falsifies specificity for that metric.
+    </p>
+
+    <figure>
+        <img src="images/conjecture_172_fig3.png" alt="Figure 3 showing 40-run Nanopore 3-prime stop asymmetry across Rapid IncI1 controls, Ligation runs, and kit adapter classifications">
+        <figcaption><strong>Figure 3. Nanopore 3&prime;-end stop asymmetry across Rapid <code>IncI1</code> positive controls and Ligation-prepped libraries.</strong> <strong>A</strong>, Rapid transposase libraries produce strong +3&prime; strand stops in both canonical <code>MobC+</code> <code>IncI1</code> controls (<code>SRR23803328&ndash;31</code>, 70.6%&ndash;89.7% on <code>AP005147.1</code>) and <code>acpG+</code> carriers (<code>ERR14041809</code> 76.6%). <strong>B</strong>, Heavy Ligation libraries erase strand asymmetry (<code>DRR932742</code> 18.2% vs 14.7%; <code>DRR932744</code> 0.0% vs 3.8%), whereas trimmed Ligation runs retain plasmid-specific cliffs on <code>CP088440.1</code> (65.2%&ndash;86.7%). <strong>C</strong>, Empirical Rapid versus Ligation adapter counts per 5,000-read sample across all 18 covered runs.</figcaption>
+    </figure>
+
+    <p>
+        In Rapid transposase libraries, pre-existing single-strand nicks halt strand translocation and cleave or terminate the nicked strand cleanly. That creates a trap. All <strong>four canonical <code>IncI1</code> control runs</strong> carrying classical <code>MobC</code> relaxase and no permuted ribozyme exhibit <strong>70.6% to 89.7%</strong> +3&prime; stops at the <code>IncI1</code> nic site (pooled <strong>215 of 267, 80.5%</strong>) against just <strong>2 of 143 (1.4%)</strong> on the complementary strand. Conversely, heavy Ligation-kit preparation eliminates strand bias in both covered libraries (18.2% vs 14.7% and 0.0% vs 3.8%), whereas three adapter-trimmed Ligation runs still retain 65.2%&ndash;86.7% asymmetry on <code>CP088440.1</code>. Nanopore 3&prime;-stop asymmetry therefore reports Rapid-kit nick sensitivity regardless of whether a relaxase or a candidate ribozyme cut the DNA.
+    </p>
+
+    <h2 id="chimeras">RNA-Host Chimeras and Offline Focaloop Abundance Normalization</h2>
+    <p>
+        A final line of evidence in Conjecture #172 drew on covalent ribozyme&ndash;host RNA chimeras in <em>Thermus thermophilus</em>. Re-analyzing all <strong>24 <em>Thermus</em></strong> RNA-seq runs, <strong>21 <em>Pseudoalteromonas haloplanktis</em></strong> libraries spanning 0&deg;C to 30&deg;C, and two high-coverage <em>E. coli</em> carrier transcriptomes confirms the <em>Thermus</em> junction signal while overturning its generality.
+    </p>
+
+    <figure>
+        <img src="images/conjecture_172_fig4.png" alt="Figure 4 showing Thermus GAGG-2 RNA chimeras vs TAC125 and E. coli alongside offline Focaloop normalization">
+        <figcaption><strong>Figure 4. <em>Thermus</em> <code>GAGG-2</code> RNA chimeras reflect an 87-fold ribozyme transcript excess absent in <code>TAC125</code> and <em>E. coli</em>.</strong> <strong>A</strong>, Arsenite stress triples the <code>DVI_3p</code> chimera-to-ribozyme ratio in <em>Thermus</em> (8.8% mid, 7.9% late vs 2.7%&ndash;3.6% early/control), while six ribozyme-minus strains yield only four reads. <strong>B</strong>, Globally deduplicated <em>Thermus</em> junctions enrich <code>GAGG-2</code> at 85.7% (1,018/1,188; 70.1&times; over genome background), whereas 21 <code>TAC125</code> runs (307.5M reads) yield 0/17 <code>AAGA-2</code> chimeras and <em>E. coli</em> yields zero true chimeras. <strong>C</strong>, Offline <code>Focaloop v0.5.8</code> contrasts (0 new bytes) measure 2,060.3 vs 23.6 normalized ribozyme counts between <em>Thermus</em> and <code>TAC125</code> (<code>padj=8.49e-5</code>).</figcaption>
+    </figure>
+
+    <p>
+        Across 18 ribozyme-positive <em>Thermus</em> runs, we recover 163,189 <code>DVI_3p</code> chimeras mapping to 1,188 unique host loci, with <strong>1,018 (85.7%)</strong> ligating two bases downstream of <code>GAGG</code> (70.1-fold above the 1.223% genomic background). Across 307.5 million reads from 21 <code>TAC125</code> libraries, however, the native <code>pMtBL</code> ribozyme yields only 17 chimeras total and <strong>0 of 17</strong> at <code>AAGA-2</code>, while deeply sequenced <em>E. coli</em> plasmid carriers produce zero true ribozyme chimeras. Five chained offline <code>Focaloop v0.5.8</code> contrasts consuming zero new bytes explain this gap directly: <em>Thermus</em> expresses <strong>87-fold</strong> more permuted ribozyme RNA than <code>TAC125</code> (<code>padj = 8.49e-5</code>), while arsenite stress elevates the <em>Thermus</em> chimera ratio without raising ribozyme abundance (<code>padj = 0.79</code>).
+    </p>
+
+    <h2 id="ledger">Evidence Ledger</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Dataset / Locus</th>
+                    <th>Assay &amp; Tool</th>
+                    <th class="num">Measured Signal</th>
+                    <th class="num">Control / Baseline</th>
+                    <th>Evaluation Call</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>RefSeq Plasmid Shards 1&ndash;20 (<code>3,537 VirD4</code>)</td>
+                    <td>Pure C++17 + <code>SQUINT v0.2.5</code></td>
+                    <td class="num">0/18 MOBC in acpG+</td>
+                    <td class="num">2,469/3,519 (70.2%) MOBC in acpG&minus;</td>
+                    <td class="status-pass">Mutual exclusion confirmed</td>
+                </tr>
+                <tr>
+                    <td>RefSeq Complete Ribozymes (<code>47,416</code> total; <code>NZ_CBTJ020000116.1</code> sole miss)</td>
+                    <td>C++17 8-nt EBS covariation scan</td>
+                    <td class="num">922/924 (99.8%)</td>
+                    <td class="num">0/924 internal 120-nt decoy</td>
+                    <td class="status-pass">Site specificity confirmed</td>
+                </tr>
+                <tr>
+                    <td>40-Taxon <code>VirD4</code> Core (335 codons) &amp; 5 AcpG Folds</td>
+                    <td><code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>OmegaFold</code> + Kabsch</td>
+                    <td class="num">BUSTED p=0.00882; TM 0.22&ndash;0.28</td>
+                    <td class="num">acpG FEL 92 pur / 1 div; 0/19 YxDD</td>
+                    <td class="status-mixed">VirD4 adapts; RT fold excluded</td>
+                </tr>
+                <tr>
+                    <td><code>SRR6994166</code>, <code>SRR960191</code>, <code>SRR1798194</code>, <code>SRR8902871</code>, <code>SRR3659420</code></td>
+                    <td>Illumina single-bond 5&prime;-start pileup</td>
+                    <td class="num">72.0%&ndash;95.6% (+5&prime;)</td>
+                    <td class="num">0/71 (0.0%) in 6 IncI1 controls (<code>DRR932741</code>, <code>SRR28441171</code>, <code>SRR28640861/65/68/70</code>)</td>
+                    <td class="status-pass">Crisp single-bond nicking</td>
+                </tr>
+                <tr>
+                    <td><em>T. igniterrae</em> (<code>SRR3951453</code>) &amp; 17 <em>D. radiodurans</em> (<code>PRJNA639414</code>)</td>
+                    <td>Direct <code>GAGGTT|TCC</code> &amp; <code>NC_001263_216198</code> pileup</td>
+                    <td class="num">T.ign 4/105 (3.8%); Drad 23%&ndash;62.5%</td>
+                    <td class="num">T.ign 89&ndash;107&times; intact; Drad +7 &minus;5&prime; 16.5%</td>
+                    <td class="status-mixed">Condition-gated &amp; staggered caveat</td>
+                </tr>
+                <tr>
+                    <td>Runoff Metagenome (<code>SRR15221277</code>)</td>
+                    <td>De novo 21-mer cliff scanner</td>
+                    <td class="num">20+ ...TT|CC cliffs (54%&ndash;99%)</td>
+                    <td class="num">Top <code>TAATAAGTAGTT|CC</code> 108/109 (99.1%)</td>
+                    <td class="status-pass">Environmental cleavage verified</td>
+                </tr>
+                <tr>
+                    <td>40 ONT Runs incl. <code>SRR23803328&ndash;31</code>, <code>DRR932742/44</code>, <code>SRR37292690/761/886</code></td>
+                    <td>OpenMP ONT 3&prime;-stop + kit tag classifier</td>
+                    <td class="num">IncI1 Rapid 215/267 (80.5%)</td>
+                    <td class="num">Ligation 0/47 &amp; 6/33 vs 3/79 &amp; 5/34</td>
+                    <td class="status-fail">Non-specific &amp; kit-confounded</td>
+                </tr>
+                <tr>
+                    <td>24 <em>Thermus</em> (<code>PRJNA744652</code>), 21 <code>TAC125</code>, 2 <em>E. coli</em> (<code>ERR14088132</code>, <code>SRR12779466</code>)</td>
+                    <td>C++17 RNA chimera + <code>Focaloop v0.5.8</code></td>
+                    <td class="num">Thermus 85.7% GAGG-2; q5 87&times;</td>
+                    <td class="num">TAC125 0/17 AAGA-2; E. coli 0 true</td>
+                    <td class="status-mixed">Abundance-driven ligation artifact</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="callout">
+        <strong>Decisive Bench Experiment.</strong> Clone the intact <code>acpG</code>&ndash;ribozyme&ndash;<code>VirD4</code> module from <em>E. coli</em> plasmid <code>CP061000.1</code> or <code>CP088440.1</code> into a conjugative donor and compare wild-type plasmid transfer rates alongside primer-extension nicking against three minimal perturbations: (1) ribozyme catalytic core deletion, (2) <code>acpG</code> frameshift knockout plus VirD4 <code>c181</code>/<code>c221</code> point mutants, and (3) a mismatched upstream pairing site rescued by a compensatory 8-nt ribozyme EBS swap. Restoration of both single-bond cleavage and conjugation efficiency exclusively under the compensatory EBS&ndash;target double mutant will definitively establish ribozyme-initiated plasmid conjugation.
+    </div>
+
+    <footer class="foot-nav">
+        <span><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Return to EvoMeter Scorecard</a></span>
+        <span>Pure In-House Evaluation &bull; Conjecture #172 &bull; December 31, 2026</span>
+    </footer>
+</div>
+</body>
+</html>
