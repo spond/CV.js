@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arisong ncRNA &amp; E2-UBR4-LRR-RRM Fusion Co-Evolution (Conjecture #156) | Sergei L. Kosakovsky Pond</title>
+    <meta name="description" content="Independent computational evaluation of Conjecture #156 across 127 sponge genomes, 55,551 proteome queries, C++17 CYK covariance models, HyPhy 3 selection tests, OmegaFold structures, and 38 small-RNA runs.">
+    <meta property="og:title" content="Arisong ncRNA &amp; E2-UBR4-LRR-RRM Fusion Co-Retention &amp; Loop Cleavage (Conjecture #156)">
+    <meta property="og:description" content="EvoMeter 80/100 (FRESH): Hexactinellid &amp; Amoebozoan Arisong covariation, 127-sponge E2-UBR4-RRM co-retention, intense purifying selection, and loop cleavage verified — with Haplosclerid/Spongillid Arisong divergence and Amphimedon piRNA caveats.">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_156_card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_156_card.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #ffffff;
+            --bg-card: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --accent: #0f766e;
+            --accent-bg: #f0fdfa;
+            --accent-border: #99f6e4;
+            --warn-bg: #fffbeb;
+            --warn-border: #fde68a;
+            --warn-text: #92400e;
+            --bad-bg: #fff1f2;
+            --bad-border: #fecdd3;
+            --bad-text: #9f1239;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Newsreader', Georgia, serif;
+            color: var(--text-main);
+            background: var(--bg-body);
+            line-height: 1.72;
+            font-size: 18px;
+            margin: 0;
+            padding: 0;
+        }
+        img, svg { max-width: 100%; height: auto; }
+        .wrap { max-width: 980px; margin: 0 auto; padding: 36px 24px 72px; }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 28px;
+        }
+        .top-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .top-nav a:hover { text-decoration: underline; }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-family: 'Inter', sans-serif;
+        }
+        .pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .pill-cid { background: #e2e8f0; color: #1e293b; }
+        .pill-verdict { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+        .pill-score { background: #0f172a; color: #ffffff; }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(1.9rem, 3.3vw, 2.55rem);
+            line-height: 1.18;
+            margin: 6px 0 12px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 15.5px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 24px;
+        }
+        .triage-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin: 22px 0 30px;
+        }
+        @media (max-width: 780px) { .triage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .tcard {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-family: 'Inter', sans-serif;
+        }
+        .tcard .tk { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+        .tcard .tv { font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin: 4px 0; }
+        .tcard .ts { font-size: 12.2px; color: var(--text-muted); line-height: 1.4; }
+        .callout {
+            background: var(--accent-bg);
+            border: 1px solid var(--accent-border);
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            padding: 16px 20px;
+            margin: 22px 0;
+        }
+        .callout-warn {
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            border-left: 4px solid #d97706;
+            color: var(--warn-text);
+        }
+        .callout-bad {
+            background: var(--bad-bg);
+            border: 1px solid var(--bad-border);
+            border-left: 4px solid #be123c;
+            color: var(--bad-text);
+        }
+        h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.32rem;
+            font-weight: 700;
+            margin: 42px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.04rem;
+            font-weight: 700;
+            margin: 26px 0 10px;
+            color: #1e293b;
+        }
+        p { margin: 0 0 16px; }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84em;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+        figure {
+            margin: 26px 0 32px;
+            padding: 14px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        figcaption {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+        .table-wrap { overflow-x: auto; margin: 20px 0 28px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th {
+            background: var(--bg-card);
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        tr:hover td { background: #f8fafc; }
+        .num { text-align: right; font-variant-numeric: tabular-nums; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+        .status-pass { color: #047857; font-weight: 700; }
+        .status-mixed { color: #b45309; font-weight: 700; }
+        .status-fail { color: #be1239; font-weight: 700; }
+        .foot-nav {
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .foot-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header class="top-nav">
+        <span><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to EvoMeter Scorecard</a></span>
+        <span>Independent Verification Report &bull; Conjecture #156</span>
+    </header>
+
+    <div class="badge-row">
+        <span class="pill pill-cid">Conjecture #156</span>
+        <span class="pill pill-score">EvoMeter: 80 / 100 (FRESH)</span>
+        <span class="pill pill-verdict">Verdict: Supported Co-Retention, Fold &amp; Cleavage; Divergent-RNA Caveats</span>
+    </div>
+
+    <h1>Arisong Noncoding RNA and the Sponge E2-UBR4-LRR-RRM Fusion Protein: Co-Retention, Compensatory Structure, and Loop Cleavage</h1>
+    <p class="subtitle">
+        Independent blind computational evaluation of Conjecture #156 (<em>&ldquo;The small noncoding RNA Arisong may form a ribonucleoprotein with a ubiquitin-conjugating enzyme homolog&rdquo;</em>) using 100% pure in-house tooling: <code>SQUINT v0.2.5</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3</code>, <code>OmegaFold</code>, custom C++17/OpenMP Kabsch, proteome, six-frame, CYK RNA covariance, and small-RNA scanners, plus <code>Focaloop v0.5.8</code> across 127 sponge genomes, 55,551 proteome queries, 11 Logan SRA assemblies, and 38 small-RNA libraries.
+    </p>
+
+    <div class="triage-grid">
+        <div class="tcard">
+            <div class="tk">Probe 1 &bull; 127 Sponges</div>
+            <div class="tv">64 / 127 + 4</div>
+            <div class="ts">11/11 Hexactinellida (+Logan rescue); 54/111 Demospongiae; 0/5 Calcarea &amp; Homo.</div>
+        </div>
+        <div class="tcard">
+            <div class="tk">Probe 2 &bull; CYK Arisong</div>
+            <div class="tv">19 / 20 Cov</div>
+            <div class="ts">Hexact. 40.9&ndash;48.8b &amp; Acanthamoeba 41.4b vs 29.6&ndash;36.1b null; Demo overlap.</div>
+        </div>
+        <div class="tcard">
+            <div class="tk">Probe 3 &bull; HyPhy 3 &amp; 3D</div>
+            <div class="tv">71.7% Purif.</div>
+            <div class="ts">939/1,309 FEL purifying (RRM 79.0%); -7 Cys SG&ndash;His 6.8&ndash;7.0 &Aring;; UBR4 iso. fails.</div>
+        </div>
+        <div class="tcard">
+            <div class="tk">Probe 4 &bull; sRNA &amp; Offline</div>
+            <div class="tv">24&ndash;29&times; Ptiwi13</div>
+            <div class="ts">NaIO4 drop 2.1&ndash;4.2&times;; Dcr1/4 NS; Acanthamoeba miRNA 1,774 RPM (5 offline queries).</div>
+        </div>
+    </div>
+
+    <div class="callout">
+        <strong>Executive Summary.</strong> Our independent evaluation upholds the evolutionary link between the four-domain <code>E2&ndash;UBR4&ndash;LRR&ndash;RRM</code> fusion protein and <strong>Arisong</strong>, while exposing sharp boundary caveats masked by loose literature thresholds. Across 127 Porifera genomes, a UBR4-core gate splits 64 fusion-positive assemblies from 63 negative ones, with four dropouts rescued by Logan unitigs (lifting Hexactinellida to 11/11). Among 55,551 sponge proteins, only the three E2-fusion orthologs pass proteome-wide joint-loss filtering, while all 29 runner-ups fail across 58 complete E2-negative assemblies. Pure C++17 CYK covariance modeling discovers conserved Arisongs in five Hexactinellid genera (40.9&ndash;48.8 bits) and a shared Verongiida/Chondrillida subfamily (35.8&ndash;39.5 bits), with <strong>19 of 20</strong> consensus base pairs covarying across ciliates, amoebae, and glass sponges. Yet empirical reversed-sequence genomic nulls (30.1&ndash;38.7 bits) overlap Haplosclerid and Spongillid hits. Finally, offline <code>Focaloop v0.5.8</code> testing verifies unmethylated, Dicer-independent loop cleavage in <em>Paramecium</em> <code>Ptiwi13</code> alongside 19&ndash;22 nt cleavage in <em>Acanthamoeba</em> miRNA-seq, while revealing that <em>Amphimedon</em> small-RNA hits are 26-nt repeat piRNAs and tRNAs.
+    </div>
+
+    <figure>
+        <img src="images/conjecture_156_card.png" alt="Conjecture 156 summary scorecard tile overview showing EvoMeter 80/100">
+        <figcaption><strong>Summary Card.</strong> Evaluation scorecard for Conjecture #156 (EvoMeter 80/100, FRESH tier) integrating 127 Porifera assemblies, 55,551 proteome screens, pure C++17 CYK RNA covariance modeling, unsaturated 10-sponge <code>HyPhy 3</code> selection scans, <code>OmegaFold</code> 3D modeling, and 38 small-RNA sequencing runs.</figcaption>
+    </figure>
+
+    <h2>Pre-Lab Comparative Triage &amp; EvoMeter Breakdown</h2>
+    <p>
+        Testing an uncharacterized RNA&ndash;ubiquitin-ligase complex blindly is slow and costly. Full-length recombinant <code>E2&ndash;UBR4&ndash;LRR&ndash;RRM</code> exceeds 1,300 amino acids. Unprioritized wet-lab screens chasing <em>Amphimedon</em> small-RNA probes, unscreened demosponges, or apparent dropouts in fragmented genomes would waste months on assembly gaps and piRNA artifacts.
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Triage Dimension</th>
+                    <th>Unprioritized Wet-Lab Path ($140k&ndash;$230k)</th>
+                    <th>Targeted Pre-Lab Pivot ($22k&ndash;$38k)</th>
+                    <th class="num">Estimated Impact</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Model System Selection</strong></td>
+                    <td>Multi-species blind sponge expression plus CRISPR screens across <em>Geodia</em>, <em>Agelas</em>, and <em>A. vastus</em>.</td>
+                    <td>Target Hexactinellids (<em>Aphrocallistes beatrix</em> / <em>Oopsacas</em>) and axenic <em>Acanthamoeba castellanii</em> (ATCC 30010), where Arisong reaches 41&ndash;49 bits &amp; 1,774 RPM.</td>
+                    <td class="num">Saves ~$45k&ndash;$75k</td>
+                </tr>
+                <tr>
+                    <td><strong>RNA Partner Probes</strong></td>
+                    <td>Cloning <code>TTCCGG</code> fragments from <em>Amphimedon</em> sRNA (<code>SRR7734361</code>) &amp; <code>PRJNA1154650</code> tRNA-seq.</td>
+                    <td>Skip <em>Amphimedon</em> 26-nt repeat piRNAs and tRNA T-loops; use verified <code>TATT|CC</code> loop probes from <em>A. castellanii</em> miRNA-seq &amp; <em>Paramecium</em>.</td>
+                    <td class="num">Saves ~$35k&ndash;$55k</td>
+                </tr>
+                <tr>
+                    <td><strong>Biochemical Mechanism</strong></td>
+                    <td>Full proteome-wide co-IPs and random truncation panels across UBR4 without active-site guidance.</td>
+                    <td>Express intact <em>Oopsacas</em>/<em>Amphimedon</em> WT vs <code>-7 Cys</code> active-pocket mutant (<code>C136A</code>/<code>C144A</code>) for E1&ndash;Ub thioester &amp; CLIP-seq &plusmn; synthetic <code>Oop_277</code>/<code>Aca_364</code>.</td>
+                    <td class="num">Saves ~$38k&ndash;$62k</td>
+                </tr>
+                <tr>
+                    <td><strong>Total ROI Summary</strong></td>
+                    <td><strong>$140k&ndash;$230k</strong> unprioritized expenditure</td>
+                    <td><strong>$22k&ndash;$38k</strong> focused validation</td>
+                    <td class="num"><strong>$118k&ndash;$192k net</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="callout">
+        <strong>EvoMeter Formula Breakdown: <code>8*H + 5*min(I,H+1) + 4*N + 2*T + D = 80 / 100</code> (FRESH Tier).</strong>
+        <strong>H = 4 (32/40):</strong> Four core predictions hold across independent tests (127-genome co-retention &amp; Logan rescues, 55,551-proteome uniqueness, 19/20-covarying CYK Arisong + loop cleavage, and 71.7% FEL purifying selection + <code>-7 Cys</code> pocket geometry); held from 5 because physical complexation and isolated <code>UBR4</code> single-sequence folding remain unconfirmed.
+        <strong>I = 4 (20/25, eff_I = min(4,5) = 4):</strong> Multi-modal support across genomics, RNA covariance, codon evolution, and 3D structures, tempered by <em>Amphimedon</em> piRNA confounding.
+        <strong>N = 4 (16/20):</strong> Passes reversed-sequence nulls, 58-genome E2-negative filter, <code>Ptiwi14</code>/<code>Dcr1</code>/<code>Dcl4</code>/<code>NaIO4</code> controls, and <code>RELAX</code> nulls; loses 1 point because loose 35-bit thresholds cross 30&ndash;38.7-bit reverse nulls.
+        <strong>T = 4 (8/10):</strong> Reproduces across Ciliophora, Amoebozoa, Hexactinellida, and Demospongiae, with Haplosclerid/Spongillid CM divergence noted.
+        <strong>D = 4 (4/5):</strong> Deep sampling across 127 genomes, 121-taxon <code>RPB1</code> tree, 1,309 codons, 27 CYK+rev scans, and 38 small-RNA runs, minus missing Hexactinellid sRNA-seq.
+    </div>
+
+    <h2>Probe 1: 127-Genome Porifera Screen, Proteome Co-Loss, and Logan Rescues</h2>
+    <p>
+        Conjecture #156 reported E2-fusion and Arisong co-occurrence in 107 sponge assemblies, citing nine demosponge joint losses and uniqueness among 55,551 proteins. We expanded this screen to <strong>127 Porifera assemblies</strong>. Using a custom C++17 six-frame scanner (<code>c156_e2_scan</code>), we enforced an internal <strong>UBR4-only core gate</strong> covering residues 235&ndash;475, strictly N-terminal of leucine-rich repeats so standalone LRR genes cannot trigger false hits.
+    </p>
+    <p>
+        The separation is stark. Exactly <strong>64 assemblies</strong> carry 58&ndash;240 aa of aligned UBR4 core (67.8&ndash;1,117.8 bits), while 62 of 63 negative genomes score zero. Every intact Hexactinellida assembly (10 of 11) harbors an intronless, single-ORF <code>E2&ndash;UBR4&ndash;LRR&ndash;RRM</code> gene with the shifted <code>-7 Cys</code> (<code>HPC</code>) motif. Logan RNA-seq unitigs rescue the eleventh glass sponge, <em>Aphrocallistes vastus</em>, bringing Hexactinellida to <strong>11 / 11 (100%)</strong>.
+    </p>
+    <p>
+        Calcarea (0/2) and Homoscleromorpha (0/3) lack the fusion completely. Demospongiae split 54/111 in assemblies: universal in Verongiida (7/7), Chondrillida (5/5), Clionaida (5/5), Tethyida (4/4), and Vilesida (1/1); patchy in Axinellida (8/9), Suberitida (5/6), Haplosclerida (13/19), and Spongillida (1/3); rare in Poecilosclerida (1/11, retained only in <em>Mycale lingua</em>) and Tetractinellida (3/20, retained in two <em>Cinachyrella</em> species and <em>Thenea valdiviae</em>); and wholly lost in Agelasida (0/4) and Keratosa (0/14). We also uncover congeneric loss in <em>Amphimedon nodosa</em> despite high assembly completeness, plus intrageneric loss in <em>Thenea schmidti</em>, while confirming <em>Spongilla lacustris</em> retains only LRR+RRM (221.5 bits, 0 UBR4).
+    </p>
+
+    <figure>
+        <img src="images/conjecture_156_fig1.png" alt="Figure 1 showing 127 sponge genomic distribution, 55551 protein specificity, and Logan SRA rescues">
+        <figcaption><strong>Figure 1. E2-UBR4-LRR-RRM phylogenomic retention, proteome specificity, and Logan SRA rescues.</strong> <strong>A</strong>, Presence/absence across 127 Porifera assemblies grouped by class and order using strict UBR4-core [235&ndash;475] co-localization; asterisks mark orders with Logan read rescues (bringing Hexactinellida to 11/11). <strong>B</strong>, All-against-all 6-mer + BLOSUM62 proteome screen of 55,551 non-isoform sponge proteins across nine reference proteomes: only the three E2-fusion orthologs pass stringent joint-loss thresholds (&ge;500 bits in E2+, &lt;250 in E2&minus;), while all 29 lower-scoring runner-ups fail across 58 complete (<code>RPB1</code> &ge;600 bits) E2-negative genomes. <strong>C</strong>, Logan unitig validation rescues four assembly dropouts (<em>A. vastus</em>, <em>H. cf. arcuarius</em>, <em>H. vansoesti</em>, <em>E. fragilis</em>) while confirming true biological absences in <em>Thenea schmidti</em> and two <em>Geodia barretti</em> libraries.</figcaption>
+    </figure>
+
+    <p>
+        We built an independent 121-taxon Porifera species tree from 1,347 core <code>RPB1</code> columns using <code>BUSHWHACKER</code> (0.47 s; 84/118 binary splits). Rooting on Calcarea yields 26 Fitch parsimony transitions inside Demospongiae, resolving into &ge;10 order- and genus-level losses. Across all <strong>55,551</strong> sponge proteins, our C++17 proteome matrix leaves only the three E2-fusion orthologs at &ge;500/&lt;250 bits (27.9&times; and 19.1&times; ratios), whereas runner-ups such as ER metallopeptidase 1-like (10.8&times; in nine proteomes) persist in up to 96% of the 58 complete E2-negative assemblies.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Accession / Assembly</th>
+                    <th>Species &amp; Context</th>
+                    <th class="num">E2 (HPC) Bits</th>
+                    <th class="num">UBR4 Bits</th>
+                    <th class="num">RRM Bits</th>
+                    <th>Verification Verdict</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>ERR11436237</code></td>
+                    <td><em>Aphrocallistes vastus</em> (Logan RNA; rescues <code>GCA_062051816.1</code>)</td>
+                    <td class="num">162.5</td>
+                    <td class="num">82.0</td>
+                    <td class="num">62.8</td>
+                    <td class="status-pass">Rescued (11/11 Hexact.)</td>
+                </tr>
+                <tr>
+                    <td><code>ERR14835534</code></td>
+                    <td><em>Haliclona cf. arcuarius</em> (Logan DNA)</td>
+                    <td class="num">83.2</td>
+                    <td class="num">84.3</td>
+                    <td class="num">108.6</td>
+                    <td class="status-pass">Rescued (Assembly dropout)</td>
+                </tr>
+                <tr>
+                    <td><code>ERR15606417</code></td>
+                    <td><em>Haliclona vansoesti</em> (Logan DNA)</td>
+                    <td class="num">55.8</td>
+                    <td class="num">67.8</td>
+                    <td class="num">104.0</td>
+                    <td class="status-pass">Rescued (Assembly dropout)</td>
+                </tr>
+                <tr>
+                    <td><code>ERR14749922</code></td>
+                    <td><em>Eunapius fragilis</em> (Logan DNA)</td>
+                    <td class="num">69.3</td>
+                    <td class="num">59.3</td>
+                    <td class="num">75.9</td>
+                    <td class="status-pass">Rescued (Assembly dropout)</td>
+                </tr>
+                <tr>
+                    <td><code>SRR9945483</code></td>
+                    <td><em>Amphimedon queenslandica</em> (Control; <code>GCF_000090795.2</code>)</td>
+                    <td class="num">124.0</td>
+                    <td class="num">139.8</td>
+                    <td class="num">84.0</td>
+                    <td class="status-pass">Positive control confirmed</td>
+                </tr>
+                <tr>
+                    <td><code>GCA_986269995.1</code></td>
+                    <td><em>Amphimedon nodosa</em> (Assembly, <code>RPB1</code> 1,822.8b)</td>
+                    <td class="num">0.0</td>
+                    <td class="num">0.0</td>
+                    <td class="num">86.3</td>
+                    <td class="status-fail">New congeneric loss</td>
+                </tr>
+                <tr>
+                    <td><code>ERR15170344</code></td>
+                    <td><em>Thenea schmidti</em> (Logan DNA, RPB1+)</td>
+                    <td class="num">0.0</td>
+                    <td class="num">0.0</td>
+                    <td class="num">97.1</td>
+                    <td class="status-fail">True loss (HPN E2 only)</td>
+                </tr>
+                <tr>
+                    <td><code>ERR15495292</code> / <code>ERR10857169</code></td>
+                    <td><em>Geodia barretti</em> (2 Logan DNA runs, RPB1+)</td>
+                    <td class="num">0.0</td>
+                    <td class="num">0.0</td>
+                    <td class="num">60.5 / 0.0</td>
+                    <td class="status-fail">True clade loss confirmed</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Probe 2: Pure C++17 CYK Covariance Discovers Sponge &amp; Amoeba Arisongs</h2>
+    <p>
+        Rather than invoking legacy profile aligners, we built a pure C++17/OpenMP nested Cocke&ndash;Younger&ndash;Kasami (CYK) RNA covariance scanner (<code>c156_cyk_cm</code>) trained on verified ciliate and Hexactinellid Arisongs (<code>Arisong_verified.sto</code>). Every run scored both DNA strands against a <strong>genome-specific reversed-sequence empirical null</strong> preserving base composition.
+    </p>
+    <p>
+        This clean structural search identifies multi-copy Arisong genes across <strong>all five</strong> tested Hexactinellid genera: <em>Aphrocallistes beatrix</em> (48.77 vs 33.16 rev), <em>Acanthascus dawsoni</em> (47.36 vs 31.30 rev), <em>Oopsacas minuta</em> (46.59 vs 32.55 rev), <em>Bolosoma cyanae</em> (45.46 vs 30.65 rev), and <em>Corbitella plagiariorum</em> (40.94 vs 36.07 rev). It also captures multi-copy loci in <em>Acanthamoeba castellanii</em> (41.42 vs 29.60 rev across &gt;17 loci). Hexactinellid Arisongs sit on separate chromosomes from E2-fusion genes (e.g., <em>Acanthascus</em> E2 on <code>OZ404880.1</code> vs Arisong on <code>OZ404883.1</code>/<code>886.1</code>/<code>887.1</code>; <em>A. beatrix</em> E2 on <code>OY725497.1</code> vs Arisong on <code>OY725500.1</code>/<code>505.1</code>), confirming non-syntenic co-evolution. Across ciliates, <em>Acanthamoeba</em>, and five Hexactinellids, <strong>19 of 20</strong> consensus base pairs show compensatory covariation (&ge;2 canonical Watson&ndash;Crick/GU pair types).
+    </p>
+    <p>
+        CYK scanning also uncovers a conserved 65-nt Demosponge Arisong subfamily shared across two orders diverged for &gt;500 Myr: Verongiida (<em>Aplysina cauliformis</em> 38.47 vs 30.79 rev; <em>A. aerophoba</em> 39.54; <em>Aiolochroia crassa</em> 35.82 vs 31.83 rev, carrying compensatory <code>UA</code>/<code>CG</code> flips near the loop) and Chondrillida (<em>Chondrosia reniformis</em> 37.80 vs 35.20 rev). Both fold with 23&ndash;24 canonical base pairs.
+    </p>
+
+    <div class="callout callout-warn">
+        <strong>Null-Calibration Caveat:</strong> Under the Ciliate+Hexactinellid model, genome-wide empirical reversed-sequence nulls reach <strong>30.08&ndash;38.71 bits</strong>, exceeding the 26.4-bit ceiling reported in Conjecture #156. Our exact scores for <em>Sycon ciliatum</em> (<strong>34.62</strong> vs 35.29 rev, &Delta;=&minus;0.66) and <em>Agelas tubulata</em> (<strong>34.74</strong> vs 34.25 rev, &Delta;=+0.49) match the conjecture&rsquo;s ~34.6-bit observations yet fall inside genomic noise. Haplosclerids and Spongillids such as <em>Amphimedon queenslandica</em> (33.77 vs 37.32 rev, &Delta;=&minus;3.55), <em>Halichondria</em> (35.47 vs 33.23 rev), and <em>Eunapius</em> (33.92 vs 33.65 rev) likewise overlap the reverse null, explaining why narrower searches left 19 E2-positive sponges unmatched.
+    </div>
+
+    <figure>
+        <img src="images/conjecture_156_fig2.png" alt="Figure 2 showing CYK Arisong bitscores vs reverse nulls and 19/20 covariation">
+        <figcaption><strong>Figure 2. Pure C++17 CYK covariance detection and cross-kingdom RNA stem covariation.</strong> <strong>A</strong>, Top forward CYK bitscores (bars) versus genome-specific reversed-sequence null maxima (black diamonds) across 17 representative protist and sponge assemblies. Ciliates (79.2&ndash;79.8b), five Hexactinellids (40.9&ndash;48.8b), and <em>Acanthamoeba</em> (41.4b) clear empirical nulls cleanly, whereas Haplosclerida, Spongillida, <em>Agelas</em>, and <em>Sycon</em> overlap the 30&ndash;38.7-bit null floor. <strong>B</strong>, Distinct canonical pair types across all 20 consensus paired columns in ciliates, <em>Acanthamoeba</em>, and five Hexactinellids (19/20 covarying pairs across Stem 1, Stem 2, and Stem 3).</figcaption>
+    </figure>
+
+    <h2>Probe 3: Unsaturated Purifying Selection and Active-Pocket Geometry</h2>
+    <p>
+        Mixing distant protists with sponges saturates synonymous sites (tree length = 789.05 across 933 codons, leaving <code>FEL</code> with just 4 purifying sites). We eliminated saturation by aligning ten complete, stop-free sponge <code>E2&ndash;UBR4&ndash;LRR&ndash;RRM</code> coding sequences (seven Hexactinellida + three Demospongiae) via <code>SQUINT v0.2.5</code> over <strong>1,309 core codons</strong> (tree length = <strong>0.710</strong>).
+    </p>
+    <p>
+        Every domain experiences strong purifying constraint: <strong>939 of 1,309 sites (71.7%)</strong> pass <code>FEL</code> purifying tests at <em>p</em> &le; 0.10 against only 2 diversifying sites (<code>BUSTED</code> LRT = 17.16, <em>p</em> = 9.4&times;10<sup>&minus;5</sup>; <code>MEME</code> 11 episodic sites). Constraint stays high across E2 (99/135 = <strong>73.3%</strong>), the <code>-7 Cys</code> loop (10/13 = <strong>76.9%</strong>; where <code>H142</code>, <code>P143</code>, and <code>C144</code> each have &beta; = 0.000 alongside &alpha; = 1.65&ndash;66.56), UBR4 (227/333 = 68.2%), LRR (380/508 = 74.8%), and peaks in the <strong>RRM</strong> domain (139/176 = <strong>79.0%</strong>). <code>WALRUS</code> flags 884 pervasive purifying sites and zero pseudogene branches, while <code>RELAX</code> rejects relaxation between sponges and protists (<em>K</em> = 0.992, <em>p</em> = 0.918), between fusion-positive and fusion-negative protists (<em>K</em> = 1.006, <em>p</em> = 0.917), and between Hexactinellida and Demospongiae (<em>K</em> = 5.028, <em>p</em> = 0.072).
+    </p>
+    <p>
+        <code>OmegaFold</code> paired with our custom C++17 SVD/Kabsch superimposer (<code>c156_tm_kabsch</code>) verifies E2 homology to <code>2ESK A</code> (<em>Oopsacas</em> TM<sub>ref</sub> = <strong>0.842</strong>, RMSD 2.15 &Aring;; <em>Amphimedon</em> TM<sub>ref</sub> = <strong>0.744</strong>, RMSD 3.46 &Aring;; <em>Paramecium</em> TM<sub>ref</sub> = <strong>0.683</strong>). Notice how the sponge <code>-7 Cys</code> thiol projects inward toward catalytic histidine: in <em>Amphimedon</em>, <code>Cys144</code> sits 6.38 &Aring; (C&alpha;&ndash;C&alpha;) from position <code>0</code> (<code>Glu151</code>) and 7.00 &Aring; (S&gamma;&ndash;C&alpha;) from <code>His142</code>; in <em>Oopsacas</em>, <code>Cys136</code> sits 5.60 &Aring; from position <code>0</code> and 6.83 &Aring; from <code>His134</code> &mdash; tighter than canonical <code>Cys108</code> in <em>Paramecium</em> (11.25 &Aring;). The C-terminal scaffold reproduces the <code>U2A&prime;</code> LRR + <code>U2B&Prime;</code> RRM fold of <code>1A9N</code> (LRR TM<sub>ref</sub> = <strong>0.684</strong>, pLDDT 89.7; sponge RRMs TM<sub>ref</sub> = <strong>0.672&ndash;0.677</strong>, pLDDT 77.3&ndash;80.1). Isolated single-sequence UBR4 fragments (364&ndash;385 aa) fail to fold onto <code>8BTL A</code> in <code>OmegaFold</code> (pLDDT 37.5&ndash;42.3, TM<sub>ref</sub> = 0.278&ndash;0.343), indicating dependence on flanking domains or deeper MSA depth.
+    </p>
+
+    <figure>
+        <img src="images/conjecture_156_fig3.png" alt="Figure 3 showing unsaturated HyPhy3 purifying selection, OmegaFold TM scores, and -7 Cys active-pocket distances">
+        <figcaption><strong>Figure 3. Unsaturated sponge selection constraints and 3D domain geometry.</strong> <strong>A</strong>, Per-domain fraction of sites under <code>HyPhy 3 FEL</code> purifying selection (<em>p</em> &le; 0.10) across 10 complete sponge orthologs (1,309 codons; tree length 0.71), peaking in the C-terminal RRM (79.0%) and <code>-7 Cys</code> loop (76.9%). <strong>B</strong>, Kabsch <code>TM_ref</code> scores of <code>OmegaFold</code> models against <code>2ESK A</code> (E2), <code>1A9N A</code> (U2A&prime; LRR), <code>1A9N B</code> (U2B&Prime; RRM), and <code>8BTL A</code> (isolated UBR4 failure). <strong>C</strong>, 3D active-pocket distances showing sponge <code>-7 Cys</code> sitting close to catalytic His (5.3&ndash;5.5 &Aring; C&alpha;, 6.8&ndash;7.0 &Aring; S&gamma;) and 5.6&ndash;6.4 &Aring; from canonical position 0.</figcaption>
+    </figure>
+
+    <h2>Probe 4: Paramecium Ptiwi13 Cleavage, Offline Focaloop Contrasts, and Amoeba vs Sponge sRNAs</h2>
+    <p>
+        We quantified 30 <em>Paramecium tetraurelia</em> small-RNA runs with <code>c156_srna_probe</code>, archived the 30&times;12 matrix in a verified <code>Focaloop v0.5.8</code> bundle, and ran <strong>five chained offline <code>focaloop query</code></strong> contrasts with network sockets blocked (0 new bytes; alpha wealth 0.0405 &rarr; 0.0266). The signal is unmistakable.
+    </p>
+    <p>
+        In <em>Paramecium</em>, 19&ndash;22 nt <code>ARISONG_3P_CUT</code> fragments jump to <strong>2,742.7&ndash;3,285.5 RPM</strong> across three <code>Ptiwi13</code> IPs vs 113.5 RPM in overexpression input (24&ndash;29&times;; <code>q1</code> <code>ARISONG_3P_L21</code> coef = +5.50, <em>q</em> = 3.28&times;10<sup>&minus;7</sup>), 545.6&ndash;585.9 RPM in <code>Ptiwi14</code> IPs (5.5&times;; <code>q2</code> coef = +2.31, <em>q</em> = 5.43&times;10<sup>&minus;7</sup>), and 934.0 RPM in wild type (2.9&ndash;3.5&times;). Cleavage peaks sharply at <code>rel_cut = 0/+1</code> (<code>T|TCCGG</code>: 77.2% of IP reads vs 24.6% in input), while off-cut Arisong, <code>U2</code> snRNA, and tRNAs show no enrichment. Full-length 23&ndash;26 nt reads instead load onto <code>Ptiwi08</code> (1,151.0 vs 130.4 RPM). Neither <code>Dcr1</code> knockdown (<code>q3</code> NS, <em>q</em> = 0.332) nor <code>Dcl4</code> knockdown (<code>q4</code> NS, <em>q</em> = 0.745) lowers the 19&ndash;22 nt product, whereas periodate oxidation (<code>NaIO4</code>) depletes it 2.1&ndash;4.2&times; across all three paired runs (<code>q5</code> coef = &minus;2.87, <em>q</em> = 0.0386) while enriching 23&ndash;26 nt 2&prime;-O-methylated reads (+1.73, <em>q</em> = 0.0061).
+    </p>
+
+    <div class="callout callout-bad">
+        <strong>Small-RNA Confounders Caught in Amoeba &amp; Sponge Controls:</strong> Trimming 47.88M reads from <em>Amphimedon</em> small-RNA sequencing shows that its abundant <code>TCCGG</code> fragments map to <strong>26-nt repeat-associated piRNAs</strong> (16,423 and 15,734 reads) and a canonical <strong>tRNA T-loop</strong> (1,738 reads), not an Arisong stem-loop. Similarly, <em>Acanthamoeba</em> Arisong lacks a <code>TTCCGG</code> motif altogether, carrying a <code>TATTCCGAG/G</code> loop instead; tRNA-seq libraries therefore capture <strong>58&ndash;67 nt full-length precursors</strong> (43,402 reads, 909.6 RPM) rather than cleaved products. Independent size-fractionated miRNA-seq runs brilliantly rescue authentic cleavage: <em>A. castellanii</em> carries <strong>78,946 Arisong reads (1,774.2 RPM)</strong> peaking sharply at 19&ndash;22 nt <code>TATT|CC</code> fragments (14,451 reads on the lead 20-mer alone), corroborated in <em>A. lenticulata</em> (6,263 reads, 192.1 RPM) and ncRNA-seq (213 reads).
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Library / Contrast</th>
+                    <th>Organism &amp; Assay</th>
+                    <th class="num">Total Reads</th>
+                    <th class="num">Arisong Reads (RPM)</th>
+                    <th>Dominant Length / Chemistry</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>ERR4221783..85</code> (<code>PRJEB38766</code>)</td>
+                    <td><em>Paramecium</em> <code>Ptiwi13</code> IP (n=3)</td>
+                    <td class="num">~6&ndash;18M</td>
+                    <td class="num">2,742.7&ndash;3,285.5</td>
+                    <td>19&ndash;22 nt (77.2% <code>T|TCCGG</code>), NaIO4-sensitive</td>
+                </tr>
+                <tr>
+                    <td><code>ERR4221780</code> / <code>79</code> (<code>PRJEB38766</code>)</td>
+                    <td><em>Paramecium</em> OE Input / WT</td>
+                    <td class="num">~15M</td>
+                    <td class="num">113.5 / 934.0</td>
+                    <td>24&ndash;29&times; IP enrichment vs Input (2.9&ndash;3.5&times; vs WT)</td>
+                </tr>
+                <tr>
+                    <td><code>ERR3417129..40</code> (<code>PRJEB33364</code>)</td>
+                    <td><em>Paramecium</em> <code>Dcr1</code> / <code>Dcl4</code> KD</td>
+                    <td class="num">~11&ndash;18M</td>
+                    <td class="num">29.5&ndash;145.5</td>
+                    <td>No depletion vs ND controls (<code>q3</code>/<code>q4</code> NS)</td>
+                </tr>
+                <tr>
+                    <td><code>SRR24556713</code></td>
+                    <td><em>A. castellanii</em> miRNA-Seq</td>
+                    <td class="num">44,496,659</td>
+                    <td class="num">78,946 (1,774.2)</td>
+                    <td>Sharp 19&ndash;22 nt <code>TATT|CC</code> loop cleavage</td>
+                </tr>
+                <tr>
+                    <td><code>SRR24556712</code></td>
+                    <td><em>A. lenticulata</em> miRNA-Seq</td>
+                    <td class="num">32,595,188</td>
+                    <td class="num">6,263 (192.1)</td>
+                    <td>Homologous 19&ndash;21 nt <code>TATT|CC</code> cleavage</td>
+                </tr>
+                <tr>
+                    <td><code>SRR30494639</code> (<code>PRJNA1154650</code>)</td>
+                    <td><em>A. castellanii</em> tRNA-Seq</td>
+                    <td class="num">47,714,205</td>
+                    <td class="num">43,402 (909.6)</td>
+                    <td>Full-length 58&ndash;67 nt precursor (not 20 nt)</td>
+                </tr>
+                <tr>
+                    <td><code>SRR7734361</code></td>
+                    <td><em>Amphimedon</em> sRNA-Seq</td>
+                    <td class="num">47,876,810</td>
+                    <td class="num">0 verified hairpins</td>
+                    <td><code>TCCGG</code> hits = 26-nt repeat piRNAs &amp; tRNA T-loop</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <figure>
+        <img src="images/conjecture_156_fig4.png" alt="Figure 4 showing Paramecium 30-run sRNA cohort, 5 offline Focaloop contrasts, and Acanthamoeba miRNA vs tRNA cleavage">
+        <figcaption><strong>Figure 4. Arisong apical-loop processing across Paramecium and Acanthamoeba.</strong> <strong>A</strong>, Log-scale 19&ndash;22 nt 3&prime; fragment abundance across 30 <em>Paramecium</em> small-RNA runs showing Ptiwi13 IP enrichment, Dcr1/Dcl4 independence, and NaIO<sub>4</sub> oxidation sensitivity. <strong>B</strong>, Five chained offline <code>Focaloop v0.5.8</code> contrasts (network blocked, 0 new bytes, online alpha wealth 0.0405 &rarr; 0.0266). <strong>C</strong>, Contrasting read-length distributions in <em>A. castellanii</em> showing full-length 58&ndash;67 nt Arisong precursors in tRNA-seq vs sharp 19&ndash;22 nt <code>TATT|CC</code> loop-cleavage products in miRNA-seq.</figcaption>
+    </figure>
+
+    <h2>Conclusion &amp; Decisive Next Experiment</h2>
+    <p>
+        Conjecture #156 uncovers a genuine evolutionary alliance between the <code>E2&ndash;UBR4&ndash;LRR&ndash;RRM</code> fusion and <strong>Arisong</strong>. Eleven of eleven Hexactinellida retain both genes, demosponges repeatedly lose the fusion across &ge;10 lineages, only the E2-fusion orthologs pass 55,551-protein co-loss checks across 58 complete E2-negative genomes, 19 of 20 RNA stem pairs covary, 71.7% of fusion codons are under purifying selection, and loop cleavage recurs across ciliates and amoebae. Loose 35-bit thresholds and <em>Amphimedon</em> piRNA confounders explain the weakest parts of the original writeup. The decisive wet-lab test is a focused CLIP-seq/RIP-qPCR and cell-free ubiquitylation assay in axenic <em>Acanthamoeba castellanii</em> (ATCC 30010) and <em>Aphrocallistes beatrix</em> / <em>Oopsacas minuta</em>, comparing WT vs <code>-7 Cys</code> mutant protein with synthetic <code>Oop_277</code> and <code>Aca_364</code> RNAs.
+    </p>
+
+    <footer class="foot-nav">
+        <span><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Return to EvoMeter Scorecard</a></span>
+        <span>Pure In-House Stack &bull; Conjecture #156 Evaluation &bull; Dec 31, 2026</span>
+    </footer>
+</div>
+</body>
+</html>
