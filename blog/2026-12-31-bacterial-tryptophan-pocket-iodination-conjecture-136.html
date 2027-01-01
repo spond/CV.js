@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #136: Bacterial Trp and Phe Iodination in Sugar Pockets</title>
+  <meta name="description" content="Independent primary-data verification of Conjecture #136 across 45 raw MS2 runs, 48 SQUINT genomes, 12 OmegaFold Kabsch superpositions, HyPhy 3 selection scans, and offline Focaloop RNA-seq contrasts.">
+  <meta property="og:title" content="Conjecture #136: Site-Specific Bacterial Trp/Phe Iodination Near Sugar Pockets">
+  <meta property="og:description" content="EvoMeter 78/100: +125.8966 Da MS2 hits across unalkylated C. baltica (6/6 cultures) and alkylated Sargasso Sea depths, 4/5 sugar pockets <= 6 A (p = 0.0045), and 0/2,250 negative-control Trps.">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_136_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_136_card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffff8;
+      --fg: #111111;
+      --muted: #555555;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --border: #d6d3c9;
+      --warn: #b91c1c;
+      --card-bg: #f9f8f2;
+    }
+    * { box-sizing: border-box; }
+    img, svg { max-width: 100%; height: auto; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    article {
+      max-width: min(920px, 100%);
+      margin: 0 auto;
+      padding: 2.2rem 1.4rem 4rem;
+    }
+    nav.crumb {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    nav.crumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav.crumb a:hover { text-decoration: underline; }
+    h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      line-height: 1.18;
+      margin: 0.3rem 0 0.7rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin: 0 0 1.2rem;
+      max-width: 780px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 1.6rem;
+    }
+    .link-pill {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .evometer {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.2rem 0 1.5rem;
+      border-left: 6px solid #14b8a6;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .evometer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+    .evometer-score {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #5eead4;
+    }
+    .evometer-verdict {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.55rem;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 78%;
+      background: linear-gradient(90deg, #0d9488, #34d399);
+    }
+    .evometer-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .evometer code {
+      background: rgba(255, 255, 255, 0.12);
+      color: #5eead4;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+      margin: 1.2rem 0 2rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.85rem 0.95rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card.warn { border-top-color: #d97706; }
+    .card-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .card-val {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--fg);
+      margin: 0.25rem 0;
+    }
+    .card-note {
+      font-size: 0.8rem;
+      color: #334155;
+      line-height: 1.4;
+    }
+    h2 {
+      font-size: 1.55rem;
+      margin: 2.3rem 0 0.75rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 1.18rem;
+      margin: 1.5rem 0 0.5rem;
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 1.05rem;
+      font-size: 1.06rem;
+    }
+    .callout {
+      background: #f3f6f4;
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      margin: 1.3rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout.caution {
+      background: #fef7f2;
+      border-left-color: #d97706;
+    }
+    figure {
+      margin: 1.7rem 0;
+      padding: 0.75rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    figcaption {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+      line-height: 1.45;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0 1.8rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1efe7;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+      background: #f1efe7;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    footer a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    @media (max-width: 640px) {
+      article { padding: 1.4rem 0.95rem 3rem; overflow-wrap: break-word; }
+      .cards { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<article>
+  <header>
+    <nav class="crumb">
+      <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Claude Conjectures Scorecard</a>
+      <span>Conjecture #136 &bull; Dec 31, 2026</span>
+    </nav>
+    <h1>Bacterial Sugar-Binding Pockets Host Specific Trp and Phe Iodination</h1>
+    <p class="subtitle">Blind re-scoring of 1.06 million MS2 spectra, 48-genome <code>SQUINT v0.2.5</code> synteny checks, <code>OmegaFold</code> Kabsch pocket geometry, <code>HyPhy 3</code> selection scans, and offline <code>Focaloop v0.5.8</code> contrasts verify targeted iodination while refuting universal haloperoxidase clustering.</p>
+    <div class="pill-row">
+      <a class="link-pill" href="https://www.ebi.ac.uk/pride/archive/projects/PXD010000" target="_blank" rel="noopener">PRIDE PXD010000</a>
+      <a class="link-pill" href="https://www.ebi.ac.uk/pride/archive/projects/PXD018067" target="_blank" rel="noopener">PRIDE PXD018067</a>
+      <a class="link-pill" href="https://www.ebi.ac.uk/pride/archive/projects/PXD034365" target="_blank" rel="noopener">PRIDE PXD034365</a>
+      <a class="link-pill" href="https://www.ebi.ac.uk/pride/archive/projects/PXD017153" target="_blank" rel="noopener">PRIDE PXD017153</a>
+      <a class="link-pill" href="https://www.ebi.ac.uk/ena/browser/view/PRJEB19413" target="_blank" rel="noopener">ENA PRJEB19413</a>
+      <a class="link-pill" href="https://www.rcsb.org/structure/6ZAZ" target="_blank" rel="noopener">PDB 6ZAZ / 5J6Y / 7VEW</a>
+    </div>
+  </header>
+
+  <div class="evometer">
+    <div class="evometer-top">
+      <span class="evometer-score">EvoMeter 78 / 100</span>
+      <span class="evometer-verdict">Core Mechanism Supported; Universal Enzyme Operon Fails Outside <em>Cellulophaga</em></span>
+    </div>
+    <div class="bar-track"><div class="bar-fill"></div></div>
+    <div class="evometer-sub">
+      <strong>H=4</strong> (32) + <strong>I=5</strong> (25) + <strong>N=3</strong> (12) + <strong>T=3</strong> (6) + <strong>D=3</strong> (3) &bull;
+      <code>+125.8966 Da</code> across unalkylated &amp; IAA-treated runs &bull;
+      4/5 sugar pockets &le; 6.0 &Aring; (Fisher <em>p</em> = 0.0045) &bull;
+      MAG synteny null (0.71x, <em>p</em> = 0.93)
+    </div>
+  </div>
+
+  <section class="cards">
+    <div class="card">
+      <div class="card-kicker">Probe 1 &bull; Raw MS2</div>
+      <div class="card-val">6/6 Cultures &amp; 6 Depths</div>
+      <div class="card-note">Exact +125.8966 Da hits on exposed Trp/Phe (0/9 on adjacent buried W97; 0/2,250 neg-ctrl Trps).</div>
+    </div>
+    <div class="card warn">
+      <div class="card-kicker">Probe 2 &bull; Synteny</div>
+      <div class="card-val">2.31x vs. 0.71x</div>
+      <div class="card-note">Beta-propeller &amp; VHPO clustering holds in <em>C. baltica</em> (<em>p</em> = 0.0020) but fails across marine MAGs (<em>p</em> = 0.93).</div>
+    </div>
+    <div class="card">
+      <div class="card-kicker">Probe 3 &bull; Kabsch 3D</div>
+      <div class="card-val">4/5 Pockets &le; 6.0 &Aring;</div>
+      <div class="card-note">Iodinated rings sit 0.81&ndash;5.96 &Aring; from sugars vs. 20.30 &Aring; surface controls (MW <em>p</em> = 0.0025).</div>
+    </div>
+    <div class="card">
+      <div class="card-kicker">Probe 4 &bull; HyPhy 3 &amp; RNA</div>
+      <div class="card-val">F &harr; W &amp; Early Active</div>
+      <div class="card-note"><em>Latescibacterota</em> F184 toggles only F&harr;W; <em>SusD</em> peaks early (<em>p</em> = 0.0014), not during phage lysis.</div>
+    </div>
+  </section>
+
+  <h2>The Conjecture &amp; Why It Looked Like an Artifact</h2>
+  <p>Halogenated amino acids are textbook eukaryotic thyroid chemistry, not bacterial surface biology. Claude Conjecture #136 inverted that dogma by claiming specific marine and soil bacteria covalently iodinate exposed tryptophan and phenylalanine side chains in carbohydrate-binding pockets rather than on canonical tyrosines.</p>
+  <p>Skepticism starts with sample prep. Standard proteomics reduces and alkylates cysteines with iodoacetamide (+57.0215 Da), a reagent packed with labile iodine that can sporadically tag tyrosines or distort peptide masses in open searches. Without raw spectra and unalkylated controls, a +125.8966 Da jump looks indistinguishable from stray iodination or mis-assigned background.</p>
+
+  <div class="callout">
+    <strong>Bottom-Line Verdict:</strong> Primary MS2 fragmentation cleanly validates high-occupancy covalent iodination (+125.8966 Da) at solvent-exposed carbohydrate-binding Trp/Phe sites across both unalkylated <em>Cellulophaga baltica</em> cultures and 100%-alkylated Sargasso Sea mesopelagic depth profiles, while matched negative-control bacteria show zero modified Trps. What fails is the universal enzyme operon model: vanadium haloperoxidase (VHPO) proximity holds only in <em>Cellulophaga</em> and not across open-ocean carrier MAGs.
+  </div>
+
+  <h2>Probe 1: Sub-Dalton Mass Defect &amp; Alkylation Controls</h2>
+  <p>To test the chemistry blind, I scored 1,061,866 raw MS2 spectra across 45 runs from eight public PRIDE studies using a custom C++17 variable-modification and unbiased open-modification engine against each dataset&rsquo;s native proteome. Because iodine has a large negative nuclear mass defect, true +I &minus; H shifts land at +125.8966 Da rather than the +126.04 Da organic peptide-noise ridge.</p>
+  <p>First, the artifact hypothesis collapsed in <em>Cellulophaga baltica</em>. Direct cystine checks showed 567 free cysteines versus 15 carbamidomethylated cysteines (97.4% unalkylated), yet every single one of six independent cultures carried monoisotopic <code>Iodo_W@3</code> on the SusD peptide <code>GTDWGDNGVWR</code> (score 50.7&ndash;54.2, <em>q</em> = 0.0015&ndash;0.0041, &minus;1.17 to +0.19 ppm) alongside three later-eluting +1 isotope tail scans.</p>
+  <p>Even sharper was the internal control inside that same nine-residue tryptic peptide. While exposed Trp3 (position 91) showed 9/9 iodinated scans and zero unmodified scans, Trp9 six residues downstream (position 97) showed 0/9 iodinated scans, and 2,177 unique unmodified Trp peptides across the same proteome stayed clean.</p>
+
+  <figure>
+    <img src="images/conjecture_136_fig1.png" alt="Figure 1: Sub-Dalton +125.8966 Da open-modification spectrum and peptide occupancy across 45 runs">
+    <figcaption><strong>Figure 1.</strong> <em>A.</em> Sub-Dalton open-modification precursor shifts (0.02-Da bins, normalized per 10,000 unmodified PSMs) resolve the +125.88&ndash;125.90 Da halogen mass-defect peak (+I &minus; H = +125.8966 Da) from common +126.04 Da organic noise. <em>B.</em> Iodinated occupancy reaches 100% of detected target peptide scans in unalkylated <em>C. baltica</em> and alkylated Sargasso Sea Clio metaproteomes, versus 5.9% stray Tyr iodination on bovine aprotinin in equine cartilage and 0/2,250 Trps in the marine control <em>Ruegeria pomeroyi</em>.</figcaption>
+  </figure>
+
+  <p>Open-ocean metaproteomes confirmed the pattern under 100% iodoacetamide alkylation (3,072 IAA-Cys, 0 free Cys). In Sargasso Sea Clio profiles spanning 175 m to 800 m depth, the <em>Latescibacterota</em> peptide <code>GFVGNDNFLTTGR</code> carried covalent iodine on Phe1 in 8/8 spectra across six depths (score 55.0&ndash;61.7, 0 unmodified, 0 on Phe7), joined by <em>Chloroflexota</em> Trp9 (5/5 scans, score 53.3&ndash;72.8) and <em>Spirochaetota</em> Trp4 (2/2 scans).</p>
+  <p>Meanwhile, matched controls behaved cleanly. Three alkylated runs of the marine alphaproteobacterium <em>Ruegeria pomeroyi</em> (82,877 unmodified PSMs; 2,250 unique Trp peptides) yielded exactly zero iodinated PSMs, and nine alkylated equine cartilage runs showed zero target hits and only 1/17 (5.9%) trace Tyr iodination on bovine aprotinin.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Dataset</th>
+        <th>Taxa / Matrix</th>
+        <th>Runs / Spectra</th>
+        <th>IAA-Cys Status</th>
+        <th>Target &amp; Control Signal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>PXD010000</code></td>
+        <td><em>Cellulophaga baltica</em> cultures</td>
+        <td>6 / 274,209</td>
+        <td>97.4% unalkylated</td>
+        <td><code>GTDWGDNGVWR</code> Iodo-W3 in 6/6 cultures (6 <em>q</em>&le;0.004 + 3 iso-tail; 0 unmod; 0 W9)</td>
+      </tr>
+      <tr>
+        <td><code>PXD018067</code></td>
+        <td>Sargasso Sea Clio metaproteome</td>
+        <td>10 / 140,352</td>
+        <td>100% alkylated</td>
+        <td><code>GFVGNDNFLTTGR</code> Iodo-F1 (8/8, 6 depths); <code>AQNVSSAGGWPEPTNK</code> Iodo-W9 (5/5); <code>STDGWGGLQSVR</code> Iodo-W4 (2/2)</td>
+      </tr>
+      <tr>
+        <td><code>PXD034365</code></td>
+        <td><em>Ruegeria pomeroyi</em> DSS-3 (ctrl)</td>
+        <td>3 / 104,455</td>
+        <td>100% alkylated</td>
+        <td>82,877 unmod PSMs; 2,250 unmod Trp peptides; <strong>0 iodinated PSMs</strong></td>
+      </tr>
+      <tr>
+        <td><code>PXD017153</code></td>
+        <td>Equine cartilage (ctrl)</td>
+        <td>9 / 27,449</td>
+        <td>100% alkylated</td>
+        <td>0 target hits; aprotinin <code>P00974</code> 1/17 (5.9%) stray Tyr8 (<em>q</em>=0.0455)</td>
+      </tr>
+      <tr>
+        <td><code>PXD005440</code></td>
+        <td><em>C. baltica</em> T0 phage prep</td>
+        <td>9 / 270,416</td>
+        <td>Unalkylated</td>
+        <td>13,754 unmod PSMs (252 Trp peptides); 0 <code>GTDWGDNGVWR</code> hits at T0</td>
+      </tr>
+      <tr>
+        <td><code>PXD045395</code> / <code>019912</code> / <code>008895</code></td>
+        <td>Seawater, bog &amp; soil metagenomes</td>
+        <td>8 / 244,985</td>
+        <td>100% alkylated</td>
+        <td>837 unmod PSMs in seawater (0 iodo); 0 PSMs in bog/soil without JGI ORFs</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Probe 2: Haloperoxidase Synteny Holds in <em>Cellulophaga</em>, Fails in MAGs</h2>
+  <p>Next I asked which genomes supply the halogenase machinery. Using a custom C++17 non-overlapping ORF caller (<code>orf_call</code>) on unannotated MAGs and <code>SQUINT v0.2.5</code> protein searches across 10 carrier/target assemblies and 38 matched comparators, vanadium haloperoxidases (VHPOs) showed zero enrichment in carriers: 7/10 carriers versus 28/38 comparators (Fisher <em>p</em> = 1.0).</p>
+  <p>Beta-propeller domains (<code>CRTAC1/UnbV</code>-like) trended only modestly higher in carriers (median 49.0, range 7&ndash;111) than comparators (median 20.0, range 3&ndash;189; Mann-Whitney <em>p</em> = 0.0654). Two carrier MAGs, including the iodinated <em>Chloroflexota</em> and one <em>Latescibacterota</em> assembly, carry zero detectable VHPO genes.</p>
+
+  <figure>
+    <img src="images/conjecture_136_fig2.png" alt="Figure 2: SQUINT v0.2.5 co-occurrence, within-contig permutation synteny, and BUSHWHACKER SusD trait check">
+    <figcaption><strong>Figure 2.</strong> <em>A.</em> Genome-wide beta-propeller (<code>CRTAC1</code>-like) counts and VHPO presence across 48 genomes show no VHPO separation (Fisher <em>p</em> = 1.0) and marginal beta-propeller elevation (MW <em>p</em> = 0.0654). <em>B.</em> Within-contig gene-order permutation tests show 2.31x transporter-neighborhood enrichment in <em>C. baltica</em> targets (<em>p</em> = 0.0020, including VHPO adjacent to <code>WP_029444996.1</code>) versus null ratios in carrier MAGs (0.71x) and comparators (0.92x). <em>C.</em> Across 24 <code>SusD</code> orthologs ordered by <code>BUSHWHACKER</code>, Trp91 tracks VHPO adjacency (2/2 vs. 4/22, Fisher <em>p</em> = 0.054).</figcaption>
+  </figure>
+
+  <p>Within-contig gene-order permutations split the mechanism in two. In <em>Cellulophaga baltica</em>, transporters cluster tightly beside beta-propeller and haloperoxidase loci (20 observed vs. 8.67 expected, 2.31x enrichment, permutation <em>p</em> = 0.0020), placing the modified SusD protein just two genes away from an intact vanadium haloperoxidase.</p>
+  <p>Across the eight pelagic carrier MAGs, that linkage evaporated. Carrier MAGs yielded 13 transporter neighbors against 18.27 expected (0.71x, <em>p</em> = 0.9261, zero VHPO neighbors), matching the 0.92x background in 38 comparators (<em>p</em> = 0.8323). Either marine bacteria iodinate via unlinked or periplasmic haloperoxidases, or the catalytic chemistry diverges outside Bacteroidota.</p>
+
+  <h2>Probe 3: Exposed Aromatic Rings Line Sugar-Binding Pockets</h2>
+  <p>Why do enzymes pick Trp91 over Trp97 six amino acids away? I generated 12 full-length structures on <code>silverback</code> with <code>OmegaFold</code>, added the reference PA14 structure, and superposed every model onto eight ligand-bound experimental crystal structures using pure SVD/Kabsch alignment (<code>tm_kabsch</code>).</p>
+  <p>Every experimentally detected iodinated carrier matched a sugar-binding crystal fold cleanly (<code>TM_model</code> = 0.5133&ndash;0.7994, RMSD 2.56&ndash;3.75 &Aring;), whereas overlays against the unrelated TonB iron transporter control <code>1KMP</code> collapsed to noise (<code>TM_model</code> &le; 0.12). In 4/5 (80%) cognate overlays, the iodinated aromatic ring sits within 6.0 &Aring; of the bound sugar: 0.81 &Aring; to fructose in <em>C. baltica</em> SusD, 3.58 &Aring; to glucose in marine PA14, 5.60 &Aring; to cellobiose in <em>Latescibacterota</em> CBM9-like protein, and 5.96 &Aring; to trigalacturonate in <em>Chloroflexota</em>, with <em>Spirochaetota</em> just outside at 7.68 &Aring;.</p>
+
+  <figure>
+    <img src="images/conjecture_136_fig3.png" alt="Figure 3: OmegaFold and tm_kabsch cognate sugar distances and steric iodine clearance">
+    <figcaption><strong>Figure 3.</strong> <em>A.</em> Minimum heavy-atom ring distance to cognate sugars across five modeled carriers versus 66 non-iodinated surface-exposed Trp/Phe residues (RSA &ge; 0.15) within those exact structures (4/5 vs. 10/66 &le; 6.0 &Aring;; Fisher <em>p</em> = 0.0045; Mann-Whitney <em>p</em> = 0.0025). <em>B.</em> All five modified sites expose high relative solvent accessibility (RSA 0.32&ndash;0.67) and 3.61&ndash;7.02 &Aring; clearance for a ~1.98 &Aring; covalent iodine, whereas unmodified same-peptide <em>C. baltica</em> Trp97 sits buried (RSA = 0.07).</figcaption>
+  </figure>
+
+  <p>Non-iodinated surface controls settled the localization bias. Across the exact same five structures, only 10/66 (15.2%) exposed control Trp or Phe rings came within 6.0 &Aring; of the bound sugar, and their median separation reached 20.30 &Aring; versus 5.60 &Aring; for iodinated targets (Fisher <em>p</em> = 0.00454; Mann-Whitney <em>p</em> = 0.00252). All five iodinated rings sit fully exposed (RSA 0.32&ndash;0.67) with 3.61&ndash;7.02 &Aring; protein clearance for a ~1.98 &Aring; iodine atom, whereas unmodified Trp97 on the same <em>C. baltica</em> peptide sits buried at RSA = 0.07.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Target Protein</th>
+        <th>Modified Site</th>
+        <th>Cognate Crystal Fold</th>
+        <th>TM / RMSD</th>
+        <th>Sugar Distance &amp; Clearance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><em>C. baltica</em> SusD (<code>WP_029444996.1</code>)</td>
+        <td>Trp91 (vs. Trp97 ctrl)</td>
+        <td><code>6ZAZ</code> (BT1762 SusD + FRU)</td>
+        <td>0.6424 / 3.75 &Aring;</td>
+        <td><strong>0.81 &Aring;</strong> to FRU (RSA 0.67, clr 4.25 &Aring;; W97 RSA 0.07)</td>
+      </tr>
+      <tr>
+        <td>Marine PA14 (<code>A0A2E9RBD2</code>)</td>
+        <td>Trp278</td>
+        <td><code>5J6Y</code> (MpAFP PA14 + GLC)</td>
+        <td>0.6360 / 2.94 &Aring;</td>
+        <td><strong>3.58 &Aring;</strong> to GLC (RSA 0.54, clr 7.02 &Aring;)</td>
+      </tr>
+      <tr>
+        <td><em>Latescibacterota</em> (<code>OZ242214.1_5333</code>)</td>
+        <td>Phe184</td>
+        <td><code>1I82</code> (CBM9 + BGC)</td>
+        <td>0.5133 / 2.56 &Aring;</td>
+        <td><strong>5.60 &Aring;</strong> to BGC (RSA 0.37, clr 3.76 &Aring;)</td>
+      </tr>
+      <tr>
+        <td><em>Chloroflexota</em> (<code>CAZDRU010000008.1_0</code>)</td>
+        <td>Trp191</td>
+        <td><code>7VEW</code> (Sph1118 + ADA)</td>
+        <td>0.7994 / 2.83 &Aring;</td>
+        <td><strong>5.96 &Aring;</strong> to ADA (RSA 0.40, clr 4.56 &Aring;)</td>
+      </tr>
+      <tr>
+        <td><em>Spirochaetota</em> (<code>CBDCDL010000001.1_134</code>)</td>
+        <td>Trp559</td>
+        <td><code>7VEW</code> (Sph1118 + ADA)</td>
+        <td>0.6900 / 3.24 &Aring;</td>
+        <td>7.68 &Aring; to ADA (RSA 0.32, clr 3.61 &Aring;)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Probe 4: Constitutive Early Transcription &amp; Aromatic Toggling</h2>
+  <p>Codon-level selection analyses with <code>BUSHWHACKER</code> and <code>HyPhy 3</code> (<code>WALRUS</code>, <code>FEL</code>, <code>BUSTED</code>, <code>RELAX</code>, and 5-property <code>S-PRIME</code>) revealed selective pressure at the modified pockets without wholesale catalytic divergence. Across 22 <em>Latescibacterota</em> homologs (<code>WALRUS</code> <em>p</em> = 1.40&times;10<sup>&minus;4</sup>; <code>BUSTED</code> <em>p</em> = 0.0167), Phe184 exclusively toggles between Phe and Trp via seven two-nucleotide transitions while completely excluding non-aromatic residues.</p>
+  <p>In <em>Cellulophaga</em> <code>SusD</code> (24 taxa, 529 codons; <code>BUSTED</code> <em>p</em> = 1.52&times;10<sup>&minus;7</sup>; 12 <code>S-PRIME</code> sites), Trp91 stays strictly invariant in all six loop-bearing homologs while unmodified Trp97 swaps between Trp and Tyr. Testing VHPO-adjacent versus distant homologs with <code>RELAX</code> yielded no selection shift across any of the four families (<em>K</em> = 0.93&ndash;1.15, all <em>p</em> = 1.0).</p>
+
+  <figure>
+    <img src="images/conjecture_136_fig4.png" alt="Figure 4: HyPhy 3 evolutionary regimes and offline Focaloop RNA-seq expression contrasts">
+    <figcaption><strong>Figure 4.</strong> <em>A.</em> Codon selection profiles from <code>HyPhy 3</code> <code>FEL</code>, <code>BUSTED</code>, and <code>S-PRIME</code> across four focal families. <em>B.</em> Five chained zero-new-byte offline contrasts in <code>Focaloop v0.5.8</code> across <em>C. baltica</em> RNA-seq (<code>PRJEB19413</code>) and marine vent libraries (<code>PRJNA454888</code>) show <code>Cb_SusD_VHPOadj</code> peaks in early growth (q2 <code>log2fc</code> = &minus;1.73, <em>p</em><sub>adj</sub> = 0.0056) with no phage induction (q1 <em>p</em> = 0.61).</figcaption>
+  </figure>
+
+  <p>Offline transcriptomics pinned down when the system runs. Streaming 23.86 MB into a self-contained <code>Focaloop v0.5.8</code> archive and executing five chained zero-new-byte contrasts with network sockets blocked showed <em>C. baltica</em> <code>Cb_SusD_VHPOadj</code> is constitutively expressed during active early culture (mean 3.87 vs. 0.97 late, <code>log2fc</code> = &minus;1.73, <em>p</em><sub>adj</sub> = 0.00557) and never induced by phage infection (<em>p</em> = 0.61).</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Focaloop Query (<code>new_bytes=0</code>)</th>
+        <th>Cohort Contrast</th>
+        <th><code>Cb_SusD_VHPOadj</code> Effect</th>
+        <th>Control / Wealth Check</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>q0001</code> Phage Stress</td>
+        <td><code>Phage</code> vs. <code>Control</code> (5 vs. 5)</td>
+        <td><code>log2fc</code> = &minus;0.34, <em>p</em> = 0.610 (flat)</td>
+        <td><code>alpha_wealth</code> = 0.0450; <code>Cb_Housekeeping</code> <em>p</em> = 0.81</td>
+      </tr>
+      <tr>
+        <td><code>q0002</code> Growth Phase</td>
+        <td><code>Late</code> vs. <code>Early</code> (4 vs. 6)</td>
+        <td><code>log2fc</code> = &minus;1.73, <em>p</em><sub>adj</sub> = 0.00557</td>
+        <td><code>Cb_SusC_VHPOadj</code> co-drops (&minus;1.44, <em>p</em><sub>adj</sub> = 0.030); <code>wealth</code> = 0.0405</td>
+      </tr>
+      <tr>
+        <td><code>q0003</code> Assay Specificity</td>
+        <td><code>RNA</code> vs. <code>DNA</code> (12 vs. 2)</td>
+        <td><code>log2fc</code> = +2.00, <em>p</em> = 0.086</td>
+        <td><code>Cb_Housekeeping</code> +5.22 (<em>p</em><sub>adj</sub> = 2.85e-5); <code>wealth</code> = 0.0365</td>
+      </tr>
+      <tr>
+        <td><code>q0004</code> Cohort Specificity</td>
+        <td><code>Baltic</code> vs. <code>Marine_Vent</code> (10 vs. 4)</td>
+        <td><code>log2fc</code> = +2.40, <em>p</em><sub>adj</sub> = 4.66e-4</td>
+        <td>Zero <em>C. baltica</em> SusD reads in vent libraries; <code>wealth</code> = 0.0328</td>
+      </tr>
+      <tr>
+        <td><code>q0005</code> Reciprocal Specificity</td>
+        <td><code>VentMeta</code> vs. <code>Control</code> (4 vs. 5)</td>
+        <td><code>log2fc</code> = &minus;2.57, <em>p</em><sub>adj</sub> = 1.63e-4</td>
+        <td><code>Cb_SusC_VHPOadj</code> &minus;3.14 (<em>p</em><sub>adj</sub> = 1.49e-5); <code>wealth</code> = 0.0295</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Pre-Lab Comparative Triage</h2>
+  <p>Before running any wet-lab experiment, these four computational filters slash experimental spend by eliminating unlinked marine MAG culturing, phage-induction screening, and bog/soil extraction, concentrating the first test on purified recombinant <em>C. baltica</em> proteins.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Campaign Design</th>
+        <th>Scope &amp; Eliminated Waste</th>
+        <th>Targeted First Assay</th>
+        <th>Estimated Cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Unprioritized Blind Campaign</strong></td>
+        <td>Multi-phylum marine/bog culturing, phage challenge screens, untargeted open DDA proteomics, and 8-genome haloperoxidase knockouts</td>
+        <td>Broad discovery without pocket or enzyme specificity</td>
+        <td>$135k&ndash;$215k</td>
+      </tr>
+      <tr>
+        <td><strong>Triage-Guided First Assay</strong></td>
+        <td>Drop phage induction, bog/soil culturing, and unlinked MAG KOs; test <code>WP_029444996.1</code> SusD (WT, W91F, W97A) +/- <code>WP_029444998.1</code> VHPO</td>
+        <td>Cell-free KI/H<sub>2</sub>O<sub>2</sub> reaction + targeted PRM-MS (+125.8966 Da) + fructose ITC binding</td>
+        <td><strong>$22k&ndash;$38k</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Net Wet-Lab Savings</strong></td>
+        <td colspan="2">Direct elimination of redundant culturing, phage assays, and negative genetic screens</td>
+        <td><strong>$113k&ndash;$177k</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>What Remains Open</h2>
+  <div class="callout caution">
+    <strong>Public Data &amp; Access Boundaries:</strong> Four sources could not be independently re-scored: the hypersaline salt-lake archive (<code>PXD066074</code> / <code>MSV000098485</code>) returned 404 or timeouts from PRIDE, ProteomeCentral, and MassIVE anonymous FTP; the marine phototroph archive (<code>PXD011738</code>) holds vendor raw files without Linux conversion; the bog and soil metagenomes (<code>PXD019912</code>, <code>PXD008895</code>) require JGI IMG/M login for custom ORF FASTAs (yielding zero PSMs against isolate DBs); and the <code>Focaloop</code> RNA-seq archive contained technical cohort replicates without an external holdout split (<code>holdout_available = false</code>). Biochemically, heterologous reconstitution of <code>WP_029444996.1</code> SusD with VHPO <code>WP_029444998.1</code> remains the decisive catalytic proof.
+  </div>
+
+  <footer>
+    <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Claude Conjectures Scorecard</a>
+    <span>Pure In-House Stack: SQUINT v0.2.5 &bull; WALRUS &bull; BUSHWHACKER &bull; HyPhy 3 &bull; OmegaFold + <code>tm_kabsch</code> &bull; Focaloop v0.5.8</span>
+  </footer>
+</article>
+</body>
+</html>
