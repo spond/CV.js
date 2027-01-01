@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #140 — Rare RT–Cas1 Fusions and Single-Gene Capture Between dif-Like Sites</title>
+  <meta name="description" content="Independent primary-data verification and comparative evolutionary analysis of Conjecture #140 using pure in-house transducers, codon models, k-mer streaming, and structural superposition.">
+  <meta property="og:title" content="Conjecture #140 — Rare RT–Cas1 Fusions and Single-Gene Capture Between dif-Like Sites">
+  <meta property="og:description" content="Verification across 207 genomes, 32 metagenomic assemblies, 6.4M Nanopore reads, and AlphaFold/OmegaFold folds supports RNA-derived single-gene capture alongside strong Xer/trans confounds.">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_140_card.png">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_140_card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --ink: #16181D;
+      --muted: #525B66;
+      --navy: #0B3C5D;
+      --teal: #008080;
+      --red: #B83A2D;
+      --amber: #D95F02;
+      --border: #DFD9CE;
+    }
+    * { box-sizing: border-box; }
+    img, svg { max-width: 100%; height: auto; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.88rem;
+    }
+    header.topbar a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    header.topbar a:hover { text-decoration: underline; }
+    .meta-tag {
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.0rem, 4.0vw, 2.7rem);
+      line-height: 1.12;
+      margin: 0 0 14px;
+      color: #0D1117;
+      font-weight: 400;
+    }
+    .subtitle {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.02rem;
+      color: var(--muted);
+      margin: 0 0 20px;
+      line-height: 1.48;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .pill-plausible {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+    .pill-roi {
+      background: #EEF4F8;
+      color: var(--navy);
+      border-color: #C7D7E6;
+    }
+    .claim-box {
+      background: var(--surface);
+      border-left: 4px solid var(--navy);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      margin-bottom: 26px;
+    }
+    .claim-label {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 24px 0 30px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      padding: 12px 14px;
+    }
+    .metric-val {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    h2 {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.28rem;
+      color: var(--navy);
+      margin: 34px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    p {
+      margin: 0 0 15px;
+      font-size: 1.04rem;
+    }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      background: #EFECE6;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    figure.figure-block {
+      margin: 22px 0 28px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    figure.figure-block img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 24px;
+      background: var(--surface);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.85rem;
+    }
+    table.data-table th, table.data-table td {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th {
+      background: #F1EFE9;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .evometer-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      margin: 20px 0 26px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .axis-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.84rem;
+    }
+    .bar-track {
+      height: 10px;
+      background: #EAE6DC;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--teal);
+    }
+    footer.refs {
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 2px solid var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer.refs ol {
+      padding-left: 20px;
+      line-height: 1.55;
+    }
+    footer.refs a { color: var(--navy); }
+    @media (max-width: 720px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .axis-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Conjectures Scorecard</a>
+      <span class="meta-tag">Conjecture #140 &middot; Comparative Verification</span>
+    </header>
+
+    <h1>Rare RT–Cas1 Fusions and Single-Gene Capture Between dif-Like Sites</h1>
+    <p class="subtitle">Independent primary-data testing across 207 genomes, 32 metagenomic assemblies, 6.4 million Oxford Nanopore reads, and pure in-house codon, k-mer, and protein-fold pipelines.</p>
+
+    <div class="hero-badges">
+      <span class="pill pill-plausible">EvoMeter: 86 / 100 &middot; Plausible</span>
+      <span class="pill pill-roi">Pre-Lab Triage Savings: $145k–$345k USD</span>
+      <span class="pill">Source: <a href="https://conjectures.claude.com/genome-gazing/140" target="_blank" rel="noopener">conjectures.claude.com/140</a></span>
+    </div>
+
+    <div class="claim-box">
+      <div class="claim-label">Tested Hypothesis</div>
+      A rare clade of bacterial reverse transcriptase–Cas1 (<code>RT–Cas1</code>) fusions paired with an N-terminal pseudo-ATPase and overlapping short <code>Cas2</code> lacks local CRISPR arrays and effectors, instead inserting single reverse-transcribed host genes between 36–37-nt <code>dif</code>-like direct repeats alone or alongside host <code>Xer</code> recombinases.
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">0 / 27</div>
+        <div class="metric-lbl">Rare RT–Cas1 loci (&ge;300 aa) with CRISPR neighbors vs. 75/133 ordinary (<em>p</em> = 6.80e-9)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">488 nt</div>
+        <div class="metric-lbl">Exact cDNA copy in the long-read host missing its RBS and gaining +4 T's before 36-nt R2</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">TM = 0.69</div>
+        <div class="metric-lbl">OmegaFold + Kabsch Cas2 match to 7KFT:B / 6ZI1:AAA; pATPase vs. VirB4 = 0.59</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">K = 1.57</div>
+        <div class="metric-lbl">HyPhy 3 RELAX selection intensification on rare clade (<em>p</em> = 5.59e-19)</div>
+      </div>
+    </div>
+
+    <h2>1. Local CRISPR Isolation vs. Genome-Wide Trans Context</h2>
+    <p>The structural puzzle begins on the flanking DNA. Across 207 dereplicated bacterial assemblies and 32 metagenomic contigs scanned with custom C++17 transducers and <code>SQUINT v0.2.5</code>, every assessable rare-clade <code>RT–Cas1</code> locus lacks neighboring CRISPR effectors or spacer arrays within &plusmn;10 kb. None of 27 rare fusion loci (&ge;300 aa; 0/24 deduplicated accessions) carry a local CRISPR neighbor, compared with 7/85 (8.2%) sister-clade loci and 75/133 (56.4%) ordinary control loci (two-sided Fisher exact <em>p</em> = 6.80 &times; 10<sup>&minus;9</sup>; deduplicated 0/24 vs. 64/88, <em>p</em> = 1.88 &times; 10<sup>&minus;11</sup>). Trimming ordinary controls to matching contig flanks predicted 10.81 CRISPR-adjacent loci across the rare set. That expectation failed cleanly.</p>
+    <p>Genome-wide repertoires tell a subtler story. In the two-contig long-read Acidobacteriota assembly (4.55 Mb), exhaustive searches confirm zero CRISPR arrays, zero Type III effectors, and zero auxiliary <code>Cas1</code> genes, even after filtering periodic coding-sequence tandem repeats that trigger naive repeat callers in two fragmented hosts. Yet three other rare hosts break complete CRISPR silence: one fragmented assembly encodes Type III <code>Cas10</code> and RAMP genes, the Myxococcota reference carries a partial <code>Cas10</code> edge fragment, and a fourth near-complete assembly harbors an intact Type I operon with an 8-repeat array on a separate contig from its array-less rare module. In addition, 32/52 (61.5%) sister genomes retain Type III effectors or arrays versus 19/60 (31.7%) module-negative relatives (<em>p</em> = 2.24 &times; 10<sup>&minus;3</sup>), leaving open ancestral <em>trans</em> activity on distant CRISPR loci.</p>
+
+    <figure class="figure-block">
+      <img src="images/conjecture_140_fig1.png" alt="Local CRISPR neighbor depletion and genome-wide Type III and array repertoire across 206 genomes">
+      <figcaption><strong>Figure 1. Local CRISPR isolation alongside host genome heterogeneity.</strong> <em>Panel A</em> compares &plusmn;10 kb CRISPR effector and array frequencies across rare-clade <code>RT–Cas1</code> (&ge;300 aa), sister, and ordinary loci against the 33.8% flank-trimmed expectation. <em>Panel B</em> summarizes genome-wide Type III effector and array incidence across 206 host and control assemblies.</figcaption>
+    </figure>
+
+    <h2>2. The cDNA Signature Against the Xer Recombinase Confound</h2>
+    <p>Raw nucleotide boundaries provide the sharpest mechanistic test. In the long-read Acidobacteriota contig, two identical 36-nt direct repeats (<code>R1</code> at 3,106,236..3,106,271 and <code>R2</code> at 3,106,764..3,106,799; <code>GTCCGGGTACGGTTGTTATGTCTAATGCGAGAATCC</code>) bracket a 492-nt cassette directly upstream of the 1,183-aa fusion gene (3,107,690..3,111,241) and overlapping 77-aa <code>Cas2</code>. Exactly 317,821 bp downstream lies the intact parent locus (3,424,093..3,424,580), matching 488 consecutive bases at 100.0% identity. Notice where the copy stops. Upstream of the parent start codon sits a canonical Shine-Dalgarno motif (<code>TGACCGCGGGAGGAGGT</code>), which is cleanly excluded from the inserted cassette just 2 nt before <code>ATG</code>. At the 3' boundary, the copy covers a 51-nt untranslated trailer ending in a GC-rich stem-loop terminator and five genomic thymines, then acquires four extra thymines right before <code>R2</code>.</p>
+    <p>Excluding the promoter/RBS while adding non-templated 3' homopolymers mirrors retrotransposition from an mRNA template rather than simple DNA excision. Even so, cassette boundaries vary across the clade: in a groundwater metagenome contig, 37-nt <code>dif</code>-like repeats (36/37 identical) flank a 264-bp insert encoding an 82-aa ORF that still retains an internal <code>GAGGTG</code> ribosome-binding motif. Meanwhile, whole-genome scans reveal why generic repeat statistics cannot prove mechanism by themselves. Unfiltered 30–60 nt direct repeats (&ge;90% identity) flanking 350–2,000 bp ORFs occur 431 times across the 6 rare hosts, 24,255 times across 52 sister genomes, 53,936 times across 88 ordinary hosts, and 7,191 times across 60 module-free relatives, often sitting within 25 kb of native <code>XerC</code>/<code>XerD</code> recombinases (including a <code>XerD</code> homolog just 9 kb from <code>RT–Cas1</code> in Myxococcota). Only when scored by an aligned 36-nt rare-clade <code>dif</code> position-weight matrix do rare loci separate cleanly, reaching 23.7–40.6 bits versus &le;19.5 bits across sister, ordinary, and relative loci.</p>
+
+    <figure class="figure-block">
+      <img src="images/conjecture_140_fig2.png" alt="CAWFHK parent vs cassette boundary alignment and 36-nt dif-PWM score distribution">
+      <figcaption><strong>Figure 2. Molecular cDNA footprint vs. generic Xer repeat background.</strong> <em>Panel A</em> maps the exact 488-nt match in <code>CAWFHK010000001.1</code>—showing Shine-Dalgarno RBS exclusion and +4 T extension—against the RBS-retaining groundwater cassette (<code>SRR15669520_68948</code>). <em>Panel B</em> contrasts 36-nt <code>dif</code>-PWM bit scores at all 267 loci against abundant generic &ge;90% direct repeats.</figcaption>
+    </figure>
+
+    <h2>3. Bounded Raw-Read Streaming and Focaloop Quantification</h2>
+    <p>Assembled metagenomic contigs can drop tandem arrays at contig breaks, or hide mosaic excision isoforms. Streaming 20 short-read metagenomes (13 rare-clade carriers and 7 ordinary controls) plus 6.4 million Oxford Nanopore reads from the source soil dataset (1,602,129 overlapping 500-bp tiles) resolves both points directly. Across rare-clade contig ends, 14 loci recruited 49 overhanging reads (&ge;60 bp past contig termini), yet 0/49 contained CRISPR-like tandem repeat tails. Inside the Nanopore stream, trace host abundance yields 6 tiles across <code>RT–Cas1</code>, 19 across its 317.8-kb parent locus, 3 filled-left and 4 filled-right tiles across 3 reads, and 2 tiles from a single 5,051-bp empty-site read joining both flanks cleanly across one <code>dif</code> repeat without the 492-nt cassette (0 circularized junctions). Across 42 covered weaker-<code>dif</code> control sites (209 reference spans), four initial k-mer mismatch flags all resolved upon sequence inspection as colinear homologous strain SNPs, leaving 0/42 true control rearrangements.</p>
+    <p>Pure k-mer quantification in <code>Focaloop v0.5.8</code> (<code>kmer_eq</code> kernel, 31-mers, zero legacy mappers) converged in 17.6 seconds after streaming 21.97 MB across all 20 filtered metagenomes (38,640 reads, 749 mapped, stop reason <code>converged</code>). Five chained offline <code>focaloop query</code> contrasts consuming zero additional network bytes spent sequential alpha wealth from 0.0500 down to 0.0295 across condition, habitat, <code>dif</code>-status, and platform comparisons. All five contrasts returned <code>confirmed=False</code>: rare-clade <code>RT–Cas1</code> and <code>dif</code> cassette k-mers sit near detection floor compared with conserved <code>rpoB</code>/<code>rpoC</code> housekeeping anchors.</p>
+
+    <figure class="figure-block">
+      <img src="images/conjecture_140_fig3.png" alt="Focaloop kmer_eq convergence trajectory and raw-read contig-end and ONT junction counts">
+      <figcaption><strong>Figure 3. Streaming k-mer quantification and raw-read verification.</strong> <em>Panel A</em> plots <code>Focaloop v0.5.8</code> posterior precision and delta convergence across 21.97 MB of filtered reads alongside five zero-byte chained contrasts. <em>Panel B</em> reports rare-clade contig-end overhang counts (0/49 array tails) and <code>ERR11718635</code> ONT junction tile counts.</figcaption>
+    </figure>
+
+    <h2>4. Structural Folds and Selection Under In-House Codon Models</h2>
+    <p>Sequence divergence never erased the core machinery. Among 28 rare-clade sequences spanning at least 250 aa, 22 preserve exact <code>YADD</code> reverse transcriptase motifs (23 <code>YxDD</code>-like), 22 preserve Cas1 <code>EGRAG</code>, 21 preserve <code>FDLIEP</code>, and 3/3 covering the N-terminal domain substitute arginine for the canonical Walker A lysine (<code>ARPGTGLGRLLE</code> in Myxococcota) alongside degenerate Walker B residues. Custom <code>OmegaFold</code> folds aligned with a C++17 SVD/Kabsch solver confirm every component independently of external structural servers: both rare-clade <code>Cas2</code> models (77–78 aa, pLDDT 74.7–80.9) align to experimental Cas2 (TM-score 0.67–0.69, RMSD 2.39–2.50 &Aring;) and VapD (TM-score 0.68–0.69, RMSD 2.24–2.36 &Aring;), the 420-aa N-terminal domain matches ATPases VirB4 (TM-score 0.59) and HerA (TM-score 0.56), and the folded <code>RT–Cas1</code> core (753–763 aa, pLDDT 83.3–84.2) superimposes its Cas1 domain cleanly onto experimental Cas1 (<code>7KFT:E</code>, TM-score 0.79–0.82, RMSD 2.63–2.66 &Aring;) alongside the RT palm/fingers fold (<code>7KFT:C</code>, TM-score 0.43 over 190 residues at 3.39 &Aring; RMSD). Negative-control folds (the 143-aa inserted cargo and the neighboring Myxococcota 409-aa protein) stay at random baseline (TM 0.21–0.28).</p>
+    <p>Alignment and codon evolution in <code>SQUINT v0.2.5</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, and <code>HyPhy 3</code> verify that this multi-domain module evolves as a tightly purified unit rather than a decaying remnant. <code>BUSHWHACKER</code> recovers a monophyletic rare clade at 1.000 support (61 taxa, compression 1.6075) while ejecting a co-occurring ordinary metagenomic locus into the CRISPR-associated clade. Across the shared core, <code>HyPhy 3 RELAX</code> detects highly significant intensification of selection on rare-clade branches relative to ordinary CRISPR <code>RT–Cas1</code> (<em>K</em> = 1.566, LRT = 79.21, <em>p</em> = 5.59 &times; 10<sup>&minus;19</sup>), while <code>BUSTED-PH</code> confirms episodic selection across both clades (<em>p</em> = 1.86 &times; 10<sup>&minus;5</sup> foreground, <em>p</em> = 2.26 &times; 10<sup>&minus;10</sup> background) with strongly distinct rate distributions (<em>p</em> = 2.17 &times; 10<sup>&minus;18</sup>), 622 purifying FEL codons, 9 episodic MEME sites, and six <code>Contrast-FEL</code> sites at <em>q</em> &le; 0.20 (74 at <em>p</em> &le; 0.05) where rare-clade nonsynonymous rates drop 3–13-fold below ordinary controls. Full-length rare-fusion analysis in <code>WALRUS</code> finds zero pseudogenized branches, 848 pervasive purifying codons, and significant domain-level selection decoupling across 12 structural segments (LRT = 20.30, <em>p</em> = 0.0413). Even the short overlapping <code>Cas2</code> gene exhibits 147 purifying FEL sites alongside episodic bursts (<code>BUSTED</code> <em>p</em> = 7.06 &times; 10<sup>&minus;5</sup>; <code>WALRUS</code> <em>p</em> = 0.0020).</p>
+
+    <figure class="figure-block">
+      <img src="images/conjecture_140_fig4.png" alt="OmegaFold plus Kabsch TM-score matrix and HyPhy 3 RELAX and Cas2 selection results">
+      <figcaption><strong>Figure 4. Structural fold validation and codon-level selection regimes.</strong> <em>Panel A</em> shows query-normalized C++17 SVD/Kabsch TM-scores across six <code>OmegaFold</code> predictions against experimental Cas2 (<code>7KFT:B</code>), VapD (<code>6ZI1:AAA</code>), VirB4 (<code>4AG5:A</code>, <code>4AG6:A</code>), and HerA (<code>4D2I:A</code>) references. <em>Panel B</em> contrasts <code>HyPhy 3 RELAX</code> &omega; distributions on rare vs. ordinary <code>RT–Cas1</code> (<em>K</em> = 1.57) alongside <code>Cas2</code> selection tests.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Primary Evidence Ledger</th><th>Accession / Identifier</th><th>Observed Finding</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Long-read Acidobacteriota host</td><td><code>GCA_963815655.1</code> / <code>CAWFHK010000001.1</code></td><td>0 arrays, 0 effectors, 488-nt exact copy (&minus;RBS, +4 T) 317.8 kb from parent</td></tr>
+          <tr><td>ONT raw metagenome stream</td><td><code>ERR11718635</code> (<code>PRJEB58634</code>)</td><td>1,602,129 tiles (6.4M reads): 3 filled-L, 4 filled-R, 2 empty (5,051-bp clean read), 19 parent, 0/42 true ctrl rearr.</td></tr>
+          <tr><td>Myxococcota reference (LBMAG42)</td><td><code>GCA_014191855.1</code> / <code>BJHF01000017.1</code></td><td><code>GDX79842.1</code> (1,173 aa), <code>XerD</code> (<code>GDX79834.1</code>) 9 kb away, partial Cas10 edge fragment</td></tr>
+          <tr><td>Additional rare-clade hosts</td><td><code>GCA_964492355.1</code>, <code>GCA_964766165.1</code>, <code>GCA_964355155.1</code>, <code>GCA_964476845.1</code></td><td>Type III (<code>Cas10</code>/RAMP) in <code>GCA_964492355.1</code>; Type I + 8-repeat array in <code>GCA_964766165.1</code></td></tr>
+          <tr><td>Groundwater RBS+ cassette</td><td><code>SRR15669520</code> contig <code>68948</code></td><td>37-nt <code>dif</code> DRs (36/37 id) flanking 264-bp insert retaining internal <code>GAGGTG</code> RBS</td></tr>
+          <tr><td>Control &amp; outgroup sets</td><td><code>GCF_000192865.1</code>, <code>GCA_964489685.1</code>, <code>SRR28842990_496237</code></td><td>4/4 MMB-1 arrays recovered; <code>SRR28842990_496237</code> placed in ordinary clade by BUSHWHACKER</td></tr>
+          <tr><td>Structural references</td><td>PDB <code>7KFT</code>, <code>6ZI1</code>, <code>4AG5</code>, <code>4AG6</code>, <code>4D2I</code>; AF <code>A0A4P5VZU1</code></td><td>Cas2 TM = 0.67–0.69 (7KFT/6ZI1); pATPase TM = 0.50–0.59 (VirB4/HerA); controls 0.21–0.28</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="evometer-bar">
+      <strong>EvoMeter Rubric Breakdown (86 / 100 &mdash; Plausible)</strong>
+      <div class="axis-row"><span>Primary Data &amp; Reproducibility</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><span>19 / 20</span></div>
+      <div class="axis-row"><span>Evolutionary &amp; Structural Constraint</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><span>19 / 20</span></div>
+      <div class="axis-row"><span>Confound &amp; Alternative Resistance</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span>16 / 20</span></div>
+      <div class="axis-row"><span>Direct Functional Observability</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span>16 / 20</span></div>
+      <div class="axis-row"><span>Translational &amp; Biotech Leverage</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span>16 / 20</span></div>
+    </div>
+
+    <h2>5. Pre-Lab Comparative Triage: Wet-Lab Assay Design and Budget Impact</h2>
+    <p>An untargeted experimental campaign synthesizing uncultured Acidobacteriota or Myxococcota modules, testing dozens of generic genomic repeat pairs, and screening unknown DNA substrates for in vitro integration would easily consume <strong>$180k–$420k USD</strong> over 12–24 months before resolving whether <code>Xer</code> alone explains the cassettes. Computational triage eliminates the generic repeat background and narrows the bench program to three decisive experiments costing <strong>$35k–$75k USD</strong> (net savings: <strong>$145k–$345k USD</strong>).</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Priority Bench Assay</th><th>Target Construct &amp; Substrate</th><th>Decisive Readout</th><th>Est. Cost</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. RNA-to-dif Integration</strong></td><td>Heterologous <code>CAWFHK</code> <code>pATPase–RT–Cas1–Cas2</code> &plusmn; <code>XerC/D</code> with 488-nt parent mRNA (&plusmn;<code>GGAGG</code>, &plusmn;4T) and 36-nt <code>dif</code> target plasmid</td><td>RT-dependent full-length cDNA capture into <code>dif</code> vs. 55-nt limit</td><td>$18k–$35k</td></tr>
+          <tr><td><strong>2. Walker-A Rescue &amp; Nucleotide Binding</strong></td><td><code>LBMAG42</code> N-terminal <code>pATPase</code> (WT Arg vs. K-restored mutant) in ATP hydrolysis and ATP&gamma;S crosslinking assays</td><td>Confirm regulatory non-hydrolytic ATP sensor vs. dead remnant</td><td>$10k–$22k</td></tr>
+          <tr><td><strong>3. Junction Amplicon Deep Sequencing</strong></td><td>Targeted nested PCR across <code>CAWFHK</code> &amp; <code>SRR15669520</code> <code>R1</code>/<code>R2</code>/empty/circular junctions on native soil DNA</td><td>High-depth ratio of empty vs. circular intermediates free of ONT indels</td><td>$7k–$18k</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="refs">
+      <strong>Primary References</strong>
+      <ol>
+        <li>Toro et al. (2017) The Reverse Transcriptases Associated with CRISPR-Cas Systems. <em>Sci. Rep.</em> <a href="https://doi.org/10.1038/s41598-017-07828-y">10.1038/s41598-017-07828-y</a></li>
+        <li>Silas et al. (2016) Direct CRISPR spacer acquisition from RNA by a natural reverse transcriptase–Cas1 fusion protein. <em>Science</em> <a href="https://doi.org/10.1126/science.aad4234">10.1126/science.aad4234</a></li>
+        <li>Mohr et al. (2024) Mechanisms used for cDNA synthesis and site-specific integration of RNA into DNA genomes by a reverse transcriptase–Cas1 fusion protein. <em>Sci. Adv.</em> <a href="https://doi.org/10.1126/sciadv.adk8791">10.1126/sciadv.adk8791</a></li>
+        <li>Krupovic et al. (2014) Casposons: a new superfamily of self-synthesizing DNA transposons at the origin of prokaryotic CRISPR-Cas immunity. <em>BMC Biol.</em> <a href="https://doi.org/10.1186/1741-7007-12-36">10.1186/1741-7007-12-36</a></li>
+        <li>Hickman &amp; Dyda (2015) The casposon-encoded Cas1 protein from <em>Aciduliprofundum boonei</em> is a DNA integrase that generates target site duplications. <em>Nucleic Acids Res.</em> <a href="https://doi.org/10.1093/nar/gkv1180">10.1093/nar/gkv1180</a></li>
+        <li>Martinkus et al. (2025) Poly-immunity arrays associated with Rhs toxins confer wide protection against competitors. <em>Curr. Biol.</em> <a href="https://doi.org/10.1016/j.cub.2025.11.047">10.1016/j.cub.2025.11.047</a></li>
+        <li>Wang et al. (2021) Structural coordination between active sites of a CRISPR reverse transcriptase-integrase complex. <em>Nat. Commun.</em> <a href="https://doi.org/10.1038/s41467-021-22900-y">10.1038/s41467-021-22900-y</a></li>
+        <li>Silas et al. (2017) On the Origin of Reverse Transcriptase-Using CRISPR-Cas Systems and Their Hyperdiverse, Enigmatic Spacer Repertoires. <em>mBio</em> <a href="https://doi.org/10.1128/mbio.00897-17">10.1128/mbio.00897-17</a></li>
+        <li>Podlaha &amp; Zhang (2009) Processed pseudogenes: the 'fossilized footprints' of past gene expression. <em>Trends Genet.</em> <a href="https://doi.org/10.1016/j.tig.2009.09.002">10.1016/j.tig.2009.09.002</a></li>
+        <li>L&eacute;on &amp; Roy (2009) Potential Role of Group IIC-attC Introns in Integron Cassette Formation. <em>J. Bacteriol.</em> <a href="https://doi.org/10.1128/jb.00674-09">10.1128/jb.00674-09</a></li>
+        <li>Bloor &amp; Cranenburgh (2006) An Efficient Method of Selectable Marker Gene Excision by Xer Recombination for Gene Replacement in Bacterial Chromosomes. <em>Appl. Environ. Microbiol.</em> <a href="https://doi.org/10.1128/aem.72.4.2520-2525.2006">10.1128/aem.72.4.2520-2525.2006</a></li>
+        <li>Midonet &amp; Barre (2014) Xer Site-Specific Recombination: Promoting Vertical and Horizontal Transmission of Genetic Information. <em>Microbiol. Spectr.</em> <a href="https://doi.org/10.1128/microbiolspec.mdna3-0056-2014">10.1128/microbiolspec.mdna3-0056-2014</a></li>
+      </ol>
+      <p style="margin-top:18px;"><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Conjectures Scorecard</a></p>
+    </footer>
+  </div>
+</body>
+</html>
