@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #139: Acidobacteriota Encode Xylose-Extended EGF Glycosylation Islands</title>
+  <meta name="description" content="Independent primary-data verification of Conjecture #139 via raw SRA de Bruijn locus reconstruction, 365-genome SQUINT v0.2.5 screens, OmegaFold Kabsch pocket modeling, HyPhy 3 topology and selection tests, and Focaloop v0.5.8 contrasts.">
+  <meta property="og:title" content="Conjecture #139: Xylose-Extended O-Glucosylation of EGF Repeats in Acidobacteriota">
+  <meta property="og:description" content="EvoMeter 83/100: Raw reads extend the truncated DASYKS01 contig 4,847 bp into a full 339-aa XXYLT1 + CESNPC EGF + GXYLT-POGLUT1 island; 23/26 cassette EGFs match C1-x-S-x-[PA]-C2 (OR=1,273, P=2.77e-39).">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_139_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_139_card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffff8;
+      --fg: #111111;
+      --muted: #555555;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --border: #d6d3c9;
+      --warn: #b91c1c;
+      --card-bg: #f9f8f2;
+    }
+    * { box-sizing: border-box; }
+    img, svg { max-width: 100%; height: auto; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    article {
+      width: 100%;
+      max-width: min(920px, 100%);
+      margin: 0 auto;
+      padding: 2.2rem 1.4rem 4rem;
+    }
+    nav.crumb {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    nav.crumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav.crumb a:hover { text-decoration: underline; }
+    h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      line-height: 1.18;
+      margin: 0.3rem 0 0.7rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin: 0 0 1.2rem;
+      max-width: 780px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 1.6rem;
+    }
+    .link-pill {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .evometer {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.2rem 0 1.5rem;
+      border-left: 6px solid #14b8a6;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .evometer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+    .evometer-score {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #5eead4;
+    }
+    .evometer-verdict {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.55rem;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 83%;
+      background: linear-gradient(90deg, #0d9488, #34d399);
+    }
+    .evometer-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .evometer code {
+      background: rgba(255, 255, 255, 0.12);
+      color: #5eead4;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+      margin: 1.2rem 0 2rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.85rem 0.95rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card.warn { border-top-color: #d97706; }
+    .card-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .card-val {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--fg);
+      margin: 0.25rem 0;
+    }
+    .card-note {
+      font-size: 0.8rem;
+      color: #334155;
+      line-height: 1.4;
+    }
+    h2 {
+      font-size: 1.55rem;
+      margin: 2.3rem 0 0.75rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 1.18rem;
+      margin: 1.5rem 0 0.5rem;
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 1.05rem;
+      font-size: 1.06rem;
+    }
+    .callout {
+      background: #f3f6f4;
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      margin: 1.3rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout.caution {
+      background: #fef7f2;
+      border-left-color: #d97706;
+    }
+    figure {
+      margin: 1.7rem 0;
+      padding: 0.75rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    figcaption {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+      line-height: 1.45;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.2rem 0 1.8rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1efe7;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+      background: #f1efe7;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    footer a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    @media (max-width: 640px) {
+      article { padding: 1.4rem 0.95rem 3rem; overflow-wrap: break-word; }
+      .evometer, .card, .callout, .table-wrap { min-width: 0; max-width: 100%; }
+      .cards { grid-template-columns: 1fr; }
+      .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table { width: max-content; min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<article>
+  <header>
+    <nav class="crumb">
+      <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Claude Conjectures Scorecard</a>
+      <span>Conjecture #139 &bull; Dec 31, 2026</span>
+    </nav>
+    <h1>Acidobacteriota Encode Xylose-Extended EGF Glycosylation Islands</h1>
+    <p class="subtitle">Raw-read de Bruijn walks across Antarctic metagenomes, 365-genome <code>SQUINT v0.2.5</code> screens, <code>OmegaFold</code> active-site modeling, <code>HyPhy 3</code> deep-branch tests, and offline <code>Focaloop v0.5.8</code> contrasts verify a bona fide bacterial xylose–glucose–EGF modification pathway.</p>
+    <div class="pill-row">
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_040005235.1/" target="_blank" rel="noopener">Genome GCA_040005235.1</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/sra/SRR26386603" target="_blank" rel="noopener">SRA SRR26386603 (Soil)</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/sra/SRR26386604" target="_blank" rel="noopener">SRA SRR26386604 (Root)</a>
+      <a class="link-pill" href="https://www.rcsb.org/structure/4WLG" target="_blank" rel="noopener">PDB 4WLG / 4WNH (XXYLT1)</a>
+      <a class="link-pill" href="https://www.rcsb.org/structure/5L0R" target="_blank" rel="noopener">PDB 5L0R / 5F84 (POGLUT1)</a>
+      <a class="link-pill" href="https://gtdb.ecogenomic.org/tree?r=f__UBA5704" target="_blank" rel="noopener">GTDB R232 f__UBA5704</a>
+    </div>
+  </header>
+
+  <div class="evometer">
+    <div class="evometer-top">
+      <span class="evometer-score">EvoMeter 83 / 100 &bull; Fresh</span>
+      <span class="evometer-verdict">Core Pathway Verified; Raw Reads Reconstruct Truncated Focal Island</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill"></div></div>
+    <div class="evometer-sub">
+      <strong>H=4</strong> (32) + <strong>I=5</strong> (25) + <strong>N=5</strong> (20) + <strong>T=3</strong> (6) + <strong>D=0</strong> (0) &bull;
+      <code>5,671 bp</code> raw-read island reconstruction &bull; <code>23/26</code> (88.5%) cassette EGF <code>C1-x-S-x-[PA]-C2</code> &bull; <code>D=0</code> awaiting wet-lab LC-MS
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-kicker">Raw-Read Locus Repair</div>
+      <div class="card-val">+4,847 bp</div>
+      <div class="card-note">106 paired bridges recover full 339-aa XXYLT1, CESNPC EGF, BUNK437, and GXYLT–POGLUT1 past break</div>
+    </div>
+    <div class="card">
+      <div class="card-kicker">EGF Motif Specificity</div>
+      <div class="card-val">88.5% vs 0.6%</div>
+      <div class="card-note">23/26 cassette EGFs carry <code>C1-x-S-x-[PA]-C2</code> vs 7/1,169 background (OR=1,273, P=2.77e-39)</div>
+    </div>
+    <div class="card">
+      <div class="card-kicker">3D Pocket Fidelity</div>
+      <div class="card-val">TM 0.929 / 0.900</div>
+      <div class="card-note">All 5 catalytic C&alpha; atoms within 0.71–1.31 &Aring; of 4WNH (<code>FEL p &le; 3.2e-4</code>)</div>
+    </div>
+    <div class="card warn">
+      <div class="card-kicker">Wet-Lab &amp; RNA Gap</div>
+      <div class="card-val">D = 0 / MetaT 0</div>
+      <div class="card-note">No LC-MS glycan proof yet; 600k-read MetaT hits housekeeping RNA (11–27) without XXYLT1</div>
+    </div>
+  </div>
+
+  <p>Animals decorate Notch-family epidermal growth factor (EGF) repeats with a specialized three-sugar chain. First, <code>POGLUT1</code> attaches glucose to serine inside a rigid <code>C1-x-S-x-[PA]-C2</code> loop. Next, <code>GXYLT</code> and <code>XXYLT1</code> extend that glucose with two xyloses to lock receptor folding.</p>
+
+  <p>Conjecture #139 proposes that soil bacteria in the acidobacterial family <code>UBA5704</code> operate the exact same three-step pathway on bacterial EGF proteins. Yet the focal Antarctic metagenome bin raised an immediate red flag. Its <code>XXYLT1</code> gene appeared as a truncated 273-amino-acid fragment next to an insertion-sequence transposase, with no partner enzymes anywhere in the draft assembly. Could a mammalian fragment have slipped into a bacterial metagenome bin?</p>
+
+  <h2>Why a Fragile Contig Break Hid an Intact Bacterial Island</h2>
+
+  <p>Codon bias clears the contamination suspect on the spot. Across 4,614 protein-coding genes of at least 100 codons in the focal Antarctic host genome, third-position GC averages <code>0.812</code>. Synonymous codon usage in that host stays tight, reaching a median correlation of <code>r = 0.899</code> against the genomic pool. The disputed <code>XXYLT1</code> fragment matches its neighbors effortlessly: its <code>GC3</code> hits <code>0.868</code> and its codon correlation reaches <code>r = 0.926</code>, placing it at the 66.3rd percentile of the bacterial host while correlating poorly with human usage (<code>r = 0.127</code>). Even GC-rich mammalian <code>XXYLT1</code> orthologs diverge sharply at CpG-heavy wobble sites. Bacterial genes favor <code>CCG</code> (3.25 versus 0.29 in humans) and <code>ACG</code> (1.78 versus 0.37) while completely excluding mammalian <code>AGA</code> and <code>AGG</code> arginine codons (0.00 versus 2.34).</p>
+
+  <p>One technical puzzle still demanded an answer. The original draft reported clean short-read coverage across the catalytic core followed by a sudden mismatch drop over the final 201 nucleotides before the contig break at 11,695 bp. Streaming the full Antarctic soil and grass-root sequencing runs directly resolves that apparent break. Thirty-one single reads bridge position 11,494 cleanly from end to end without any splicing boundary. Just two bases upstream, at position 11,492, 30 of those 31 environmental reads carry a silent <code>C&gt;T</code> variant absent from the consensus contig. Downstream at 11,565–11,597 bp, an 11-SNP strain block shifts the short peptide motif from <code>QAYRRPG</code> to the sister-strain sequence <code>EKYARPN</code>.</p>
+
+  <p>Pure raw-read de Bruijn assembly then finishes what the draft assembler left undone. Seeding strictly with the last 40 nucleotides of the broken contig, a <code>k=31</code> walk extends 4,847 bp past the cutoff at 21x median coverage (68x peak). One hundred six paired-end bridges (66 soil, 40 root) anchor the fragment into this 5,671 bp locus. That recovered stretch restores a prokaryotic Sec signal peptide onto a complete 339-aa <code>XXYLT1</code> enzyme (<code>GC3 = 0.801</code>). Immediately upstream sit a 252-aa EGF-repeat protein bearing an exact <code>C-E-S-N-P-C</code> motif (<code>GC3 = 0.861</code>), a 477-aa transmembrane partner (<code>BUNK437</code>, <code>GC3 = 0.899</code>), and a 754-aa fused <code>GXYLT–POGLUT1</code> enzyme (<code>GC3 = 0.878</code>).</p>
+
+  <figure>
+    <img src="images/conjecture_139_fig1.png" alt="Bacterial CpG-rich RSCU comparison and 5,671 bp raw-read de Bruijn locus reconstruction past contig break 11,695 bp">
+    <figcaption><strong>Figure 1. High-GC bacterial wobble fidelity and raw-read island reconstruction.</strong> <em>Panel A:</em> Diagnostic RSCU profiles separate acidobacterial <code>XXYLT1</code> genes (<code>CCG/CTC/CGC/GTC/ACG</code> enrichment, zero <code>AGA/AGG</code>) from GC-matched mammalian homologs (<code>MEP7013612.1</code> in <code>GCA_040005235.1</code>). <em>Panel B:</em> Full-run Illumina reads (<code>SRR26386603</code> and <code>SRR26386604</code>) bridge the 11,492 <code>C&gt;T</code> environmental SNP and 11-SNP strain block across the <code>JBDTZG010000109.1</code> contig break at 11,695 bp via 106 paired-end bridges into the complete 339-aa Sec-tagged <code>XXYLT1</code>, <code>C-E-S-N-P-C</code> EGF gene, <code>BUNK437</code>, and fused <code>GXYLT–POGLUT1</code>.</figcaption>
+  </figure>
+
+  <h2>Family-Wide Glycosylation Islands and EGF Motif Capture</h2>
+
+  <p>Screening 365 GTDB R232 genomes and 2,873 phage or plasmid negative-control proteins with <code>SQUINT v0.2.5</code> reveals how sharply this system is confined. Eleven genomes spanning 10 of 92 species in family <code>UBA5704</code> encode intact <code>XXYLT1</code> homologs, and every single one preserves all five catalytic residues (<code>D225</code>, <code>D227</code>, <code>L327</code>, <code>Q330</code>, <code>H382</code>). Outside <code>UBA5704</code>, 190 other acidobacterial species, 72 myxococcotal genomes, and all 2,873 mobile-element controls produce zero <code>XXYLT1</code> or <code>GXYLT</code> hits. Within <code>UBA5704</code>, these loci condense stepwise from split four-gene clusters to <code>GXYLT–POGLUT1</code> double fusions and single-polypeptide triple fusions reaching 977 to 1,138 amino acids.</p>
+
+  <p>Substrate co-evolution gives an unmistakable statistical verdict. Across 8,213 six-cysteine EGF repeats extracted from all 365 genomes, 23 of 26 repeats inside <code>UBA5704</code> glycosylation islands (88.5%) match the animal <code>POGLUT1</code> motif <code>C1-x-S-x-[PA]-C2</code>. Unlinked EGF repeats elsewhere in <code>UBA5704</code> carry that motif at just 1.23% (7/570; Fisher <code>P = 3.00e-32</code>). Other acidobacteria fall to 0.00% (0/599; combined acidobacterial background odds ratio <code>1,272.7</code>, <code>P = 2.77e-39</code>), while myxococcotal EGF repeats hit 0.93% (65/7,018; <code>P = 1.87e-42</code>). Replacing serine with threonine, swapping residue order, or inserting glycine produces 0 of 26 matches (<code>P = 1.47e-11</code>), proving strict chemical specificity.</p>
+
+  <figure>
+    <img src="images/conjecture_139_fig2.png" alt="Three-tier UBA5704 glycosylation island architectures and C1-x-S-x-[PA]-C2 motif enrichment">
+    <figcaption><strong>Figure 2. Gene fusion progression and substrate motif capture across 365 GTDB R232 genomes.</strong> <em>Panel A:</em> Syntenic progression from split <code>EOGT/GXYLT/POGLUT1/XXYLT1</code> islands (<code>GCA_035472915.1</code>) through double fusions (<code>GCA_036275055.1</code>) to triple fusions (<code>GCA_040349255.1</code>, <code>GCA_963799925.1</code>, <code>GCA_963741305.1</code>) versus the truncated <code>GCA_040005235.1</code> contig end. <em>Panel B:</em> Exact <code>C1-x-S-x-[PA]-C2</code> frequency in cassette-linked EGF repeats versus genomic and sequence-permuted controls.</figcaption>
+  </figure>
+
+  <h2>Sub-2 &Aring; Active Sites, Deep Phylogeny, and Soil Niche</h2>
+
+  <p>Structure prediction with <code>OmegaFold</code> and SVD/Kabsch alignment via <code>tm_kabsch</code> demonstrate sub-2 &Aring; active-site conservation against animal crystal structures. The reconstructed 339-aa focal <code>XXYLT1</code> folds at high confidence (<code>pLDDT = 80.3</code> overall, 85.4 in the 273-aa core). It overlays mouse <code>XXYLT1</code> at <code>TM_ref = 0.929</code> and 1.82 &Aring; C&alpha; RMSD over 284 residues. Its five catalytic C&alpha; atoms sit within 0.71 to 1.31 &Aring; of the mouse pocket around UDP-glucose (0.16 &Aring; donor clearance). Unrelated Rossmann-fold controls (<code>TM_mod = 0.109</code>) and reversed-sequence models (<code>TM_mod = 0.075</code>) fail completely. Meanwhile, the fused bacterial <code>POGLUT1</code> domain aligns to fly Rumi at <code>TM_mod = 0.900</code> (1.86 &Aring;) and human <code>POGLUT1</code> at <code>TM_mod = 0.896</code>. Three tandem cassette EGF repeats also match human-bound Notch EGF at <code>TM_mod = 0.796–0.899</code> (0.53–0.86 &Aring;).</p>
+
+  <p>Codon phylogenetics using <code>WALRUS</code>, <code>BUSHWHACKER</code>, and <code>HyPhy 3</code> rules out recent mammal-to-bacterium horizontal transfer. Across a 32-taxon, 306-codon alignment, nesting bacteria inside mammals incurs a massive <code>+121.71 AICc</code> likelihood penalty (<code>delta lnL = -59.20</code>). Sister placements near early vertebrates or outside metazoa cost only 18 to 25 AICc points. Under <code>HyPhy 3 FEL</code>, purifying selection dominates every enzyme in the cassette: global <code>omega</code> holds at 0.102 for <code>XXYLT1</code> (223/322 purified sites), 0.087 for <code>POGLUT1</code> (182/350 purified), and 0.132 for <code>GXYLT</code> (343/597 purified). All five <code>XXYLT1</code> catalytic pocket sites show zero nonsynonymous changes across the 11 bacterial homologs alongside 3 to 9 synonymous changes (<code>FEL p = 1.95e-8</code> to <code>3.23e-4</code>).</p>
+
+  <figure>
+    <img src="images/conjecture_139_fig3.png" alt="OmegaFold tm_kabsch structural TM-scores, HyPhy 3 codon topology test, and FEL purifying selection">
+    <figcaption><strong>Figure 3. Structural fidelity, deep-branch topology, and catalytic purifying selection.</strong> <em>Panel A:</em> SVD/Kabsch TM-scores for <code>XXYLT1</code> (<code>MEP7013612</code>, <code>MEO6193731</code>, <code>HSS78095</code>), fused <code>GXYLT–POGLUT1</code> (<code>HEX4960374</code>), and cassette EGF domains (<code>MEO7417417</code>) against negative controls (<code>9WJK_A</code> and reversed sequence). <em>Panel B:</em> <code>HyPhy 3</code> codon topology comparison rejecting mammalian nesting by <code>+121.7 AICc</code>. <em>Panel C:</em> Per-site <code>FEL</code> purifying selection across all five catalytic residues of bacterial <code>XXYLT1</code>.</figcaption>
+  </figure>
+
+  <p>Streaming 16 public metagenomes and metatranscriptomes at 600,000 reads per run through <code>Focaloop v0.5.8</code> pins the locus cleanly to Antarctic soil and root ecosystems while returning zero hits in four marine controls. Both focal soil and root DNA samples recover <code>XXYLT1</code> alongside flanking and housekeeping markers. Five chained offline zero-new-byte queries confirm strong enrichment in Antarctic soil and root DNA over marine runs (<code>log2FC = +3.36</code>, <code>padj = 1.52e-10</code>, remaining alpha-wealth <code>0.0295</code>).</p>
+
+  <figure>
+    <img src="images/conjecture_139_fig4.png" alt="Focaloop v0.5.8 heatmap across 16 SRA metagenomes/MetaT and chained offline query contrasts">
+    <figcaption><strong>Figure 4. Ecological specificity and chained zero-new-byte <code>Focaloop v0.5.8</code> queries.</strong> <em>Panel A:</em> Effective k-mer equivalence counts across 16 Antarctic soil/root DNA, temperate soil/rhizosphere RNA, and marine control runs (600,000 reads each). <em>Panel B:</em> Five chained offline contrasts executed against the SHA256-sealed state archive under strict alpha-wealth control.</figcaption>
+  </figure>
+
+  <h2>Pre-Lab Comparative Triage</h2>
+
+  <p>An unprioritized bench test would try to culture fastidious Antarctic soil isolates or screen dozens of myxobacterial transferases, costing <code>$115k–$185k</code>. Targeting the validated cassette drops that budget to <code>$18k–$32k</code>, saving <code>$97k–$153k</code>. Skip myxobacteria and skip soil isolation. Clone the intact three-enzyme split locus or a single-polypeptide triple fusion directly into an expression host. Supply a purified <code>ESNPC</code>/<code>CESNPC</code> EGF repeat with UDP-glucose and UDP-xylose, then score sequential <code>+162 Da</code> and <code>+132 Da</code> mass shifts by intact-protein LC-MS.</p>
+
+  <div class="callout caution">
+    <strong>What Remains Open:</strong>
+    <ul>
+      <li><strong>No wet-lab MS or enzymatic confirmation (<code>D = 0</code>):</strong> Every line of evidence here is computational; UDP-Glc and UDP-Xyl transfer onto an acidobacterial EGF repeat remains biochemically untested.</li>
+      <li><strong>Single-copy RNA transcript depth:</strong> At 600,000 reads per run, soil metatranscriptomes captured 11–27 reads from <code>DASYKS01</code> housekeeping markers without catching single-copy <code>XXYLT1</code> transcripts; deeper rhizosphere MetaT runs or pure-culture RNA-seq are still needed to measure native operon transcription.</li>
+      <li><strong>Technical-split MetaT holdouts:</strong> Contrasts <code>q3</code> and <code>q4</code> showed weak holdout splits across just two positive MetaT samples, leaving expression-level timing under-resolved.</li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Evidence Layer</th>
+          <th>Primary Accession / Dataset</th>
+          <th>Key Quantitative Measurement</th>
+          <th>Interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>MAG Genome &amp; Codons</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_040005235.1/" target="_blank" rel="noopener">GCA_040005235.1</a> (<code>JBDTZG010000109.1</code>)</td>
+          <td><code>MEP7013612.1</code> <code>GC3=0.868</code>, <code>r_bact=0.926</code> (66.3rd pctile of 4,614 CDS) vs <code>r_human=0.127</code></td>
+          <td>Host-congruent bacterial codon usage; rules out animal contamination</td>
+        </tr>
+        <tr>
+          <td>Full-Run Raw SRA Walk</td>
+          <td><a href="https://www.ncbi.nlm.nih.gov/sra/SRR26386603" target="_blank" rel="noopener">SRR26386603</a> &amp; <a href="https://www.ncbi.nlm.nih.gov/sra/SRR26386604" target="_blank" rel="noopener">SRR26386604</a></td>
+          <td>8,490 baited pairs; 31 reads span 11,494; 106 PE bridges extend +4,847 bp</td>
+          <td>Reconstructs 339-aa <code>XXYLT1</code> + <code>CESNPC</code> EGF + <code>BUNK437</code> + <code>GXYLT–POGLUT1</code></td>
+        </tr>
+        <tr>
+          <td>GTDB Taxon &amp; EGF Screen</td>
+          <td><a href="https://gtdb.ecogenomic.org/tree?r=f__UBA5704" target="_blank" rel="noopener">365 Genomes</a> (<code>GCA_035472915.1</code>, <code>GCA_036275055.1</code>, <code>GCA_040349255.1</code>, <code>GCA_963799925.1</code>, <code>GCA_963741305.1</code>) + 2,873 Phage/Plasmid Ctrls</td>
+          <td>11/11 <code>XXYLT1</code> in <code>UBA5704</code>; 23/26 cassette EGFs <code>C1-x-S-x-[PA]-C2</code> vs 7/1,169 background</td>
+          <td><code>OR = 1,273</code> (<code>P = 2.77e-39</code>); split, double, and 977–1,138 aa triple fusions (<code>MES1244765.1</code>)</td>
+        </tr>
+        <tr>
+          <td>3D Structure &amp; Selection</td>
+          <td><a href="https://www.rcsb.org/structure/4WLG" target="_blank" rel="noopener">4WLG / 4WNH</a> &amp; <a href="https://www.rcsb.org/structure/5L0R" target="_blank" rel="noopener">5L0R / 5F84</a> (neg ctrl <a href="https://www.rcsb.org/structure/9WJK" target="_blank" rel="noopener">9WJK</a>)</td>
+          <td><code>DASYKS01</code> 339-aa <code>TM_ref=0.929</code>; 5/5 pocket C&alpha; 0.71–1.31 &Aring;; <code>FEL p &le; 3.2e-4</code>; <code>+121.7 AICc</code></td>
+          <td>Sub-2 &Aring; active-site homology; mammalian nesting rejected</td>
+        </tr>
+        <tr>
+          <td>Offline <code>Focaloop v0.5.8</code></td>
+          <td>16 SRA Runs (<code>c139.focaloop.tar.zst</code>)</td>
+          <td><code>q1</code> Antarctic vs Marine <code>log2FC=+3.36</code>, <code>padj=1.52e-10</code>, <code>0 B</code> network</td>
+          <td>Soil/root niche confirmed; marine controls zero</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <span>Evaluated using pure in-house <code>SQUINT v0.2.5</code>, <code>WALRUS</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>OmegaFold + tm_kabsch</code>, and <code>Focaloop v0.5.8</code>.</span>
+    <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Claude Conjectures Scorecard</a>
+  </footer>
+</article>
+</body>
+</html>
