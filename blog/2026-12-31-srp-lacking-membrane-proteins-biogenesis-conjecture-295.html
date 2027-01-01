@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #295: SRP-Lacking Bacteria Preserve Hydrophobic TM1 Cores</title>
+  <meta name="description" content="Independent primary-data evaluation of Claude Conjecture #295 across 4,687 GTDB R232 bacterial genomes, 35 sister-clade contrasts, 11 HyPhy 3 codon datasets, 23 OmegaFold models, and 18 Focaloop transcriptomic/Ribo-seq runs.">
+  <meta property="og:title" content="Conjecture #295: Membrane Biogenesis After Losing the Signal Recognition Particle">
+  <meta property="og:description" content="EvoMeter 77/100: 35 sister contrasts show zero TM1 hydrophobicity decay (p=0.169 vs 3-point decay p=3.8e-7), uL29 25-41 remains locked at 0.57-0.74 A via SecYEG, and RELAX K >= 0.93 across 11 genes.">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_295_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_295_card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffff8;
+      --fg: #111111;
+      --muted: #555555;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --border: #d6d3c9;
+      --warn: #b91c1c;
+      --card-bg: #f9f8f2;
+    }
+    * { box-sizing: border-box; }
+    img, svg { max-width: 100%; height: auto; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    article {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.2rem 1.4rem 4rem;
+    }
+    nav.crumb {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    nav.crumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav.crumb a:hover { text-decoration: underline; }
+    h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      line-height: 1.18;
+      margin: 0.3rem 0 0.7rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin: 0 0 1.2rem;
+      max-width: 780px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 1.6rem;
+    }
+    .link-pill {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .evometer {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.2rem 0 1.5rem;
+      border-left: 6px solid #14b8a6;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .evometer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+    .evometer-score {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #5eead4;
+    }
+    .evometer-verdict {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.55rem;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 77%;
+      background: linear-gradient(90deg, #0d9488, #34d399);
+    }
+    .evometer-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+      margin: 1.2rem 0 2rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.85rem 0.95rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card.warn { border-top-color: #d97706; }
+    .card-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .card-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--fg);
+      margin: 0.2rem 0;
+    }
+    .card-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    h2 {
+      font-size: 1.48rem;
+      margin: 2.2rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    p {
+      margin: 0 0 1.05rem;
+      font-size: 1.06rem;
+    }
+    .callout {
+      background: var(--card-bg);
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1.15rem;
+      margin: 1.3rem 0;
+      border-radius: 0 8px 8px 0;
+      font-size: 1rem;
+    }
+    .callout.caution {
+      border-left-color: #d97706;
+      background: #fffbeb;
+    }
+    figure {
+      margin: 1.6rem 0 2rem;
+      padding: 0.85rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    figcaption {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+      line-height: 1.45;
+    }
+    .table-wrap { max-width: 100%; overflow-x: auto; margin: 1.2rem 0 1.8rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: var(--card-bg);
+      font-weight: 700;
+      color: #0f172a;
+      border-top: 2px solid #0f172a;
+    }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      padding: 0.1rem 0.32rem;
+      border-radius: 4px;
+    }
+    .triage-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.05rem 1.25rem;
+      margin: 1.5rem 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+    }
+    @media (max-width: 640px) {
+      article { padding: 1.2rem 0.95rem 2.8rem; width: 100%; }
+      .cards { grid-template-columns: 1fr; }
+      .link-pill { font-size: 0.74rem; }
+      table { font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+<article>
+  <header>
+  <nav class="crumb">
+    <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Claude Conjectures Scorecard</a>
+    <span>Conjecture #295 &bull; Bacterial Membrane Biogenesis</span>
+  </nav>
+
+  <h1>Membrane Proteins from SRP-Lacking Bacteria Preserve Hydrophobic TM1 Cores</h1>
+  <p class="subtitle">Blind comparative evaluation of Claude Conjecture #295 across 4,687 GTDB R232 bacterial genomes, 35 independent sister-clade contrasts, 11 HyPhy 3 codon alignments, 23 OmegaFold models, and 18 Focaloop sequencing runs.</p>
+
+  <div class="pill-row">
+    <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/" target="_blank" rel="noopener">E. coli GCF_000005845.2</a>
+    <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_003966975.1/" target="_blank" rel="noopener">Pelolinea GCF_003966975.1</a>
+    <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009905215.1/" target="_blank" rel="noopener">Tichowtungia GCF_009905215.1</a>
+    <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000017685.1/" target="_blank" rel="noopener">L. biflexa GCF_000017685.1</a>
+    <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA769692" target="_blank" rel="noopener">PRJNA769692 Ribo-seq</a>
+    <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/bioproject/PRJEB44661" target="_blank" rel="noopener">PRJEB44661 RNA-seq</a>
+    <a class="link-pill" href="https://www.rcsb.org/structure/5GAF" target="_blank" rel="noopener">PDB 5GAF (Ffh-uL29)</a>
+    <a class="link-pill" href="https://www.rcsb.org/structure/5GAE" target="_blank" rel="noopener">PDB 5GAE (SecY-uL29)</a>
+  </div>
+  </header>
+
+  <div class="evometer">
+    <div class="evometer-top">
+      <div class="evometer-score">EvoMeter 77 / 100</div>
+      <div class="evometer-verdict">Core Biophysical &amp; Structural Claims Corroborated; Wet-Lab Heterologous Assay Untested</div>
+    </div>
+    <div class="bar-track"><div class="bar-fill"></div></div>
+    <div class="evometer-sub">Subscores: H=4 (32) &bull; I=4 (20) &bull; N=4 (16) &bull; T=4 (8) &bull; D=1 (1) &bull; Formula: 8H + 5min(I,H+1) + 4N + 2T + D</div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-kicker">GTDB R232 Biophysical Scan</div>
+      <div class="card-val">+0.0234 vs +0.0233</div>
+      <div class="card-note">Zero TM1 hydrophobicity decay across 412 non-Patesci SRP-lacking vs 3,423 SRP-replete genomes.</div>
+    </div>
+    <div class="card">
+      <div class="card-kicker">35 Sister Contrasts</div>
+      <div class="card-val">p = 0.169 vs 3.8e-7</div>
+      <div class="card-note">Paired SRP- minus SRP+ matches zero decay (-0.0020) and strongly rejects 3-pt drift (-0.018).</div>
+    </div>
+    <div class="card warn">
+      <div class="card-kicker">uL29 Loop Geometry</div>
+      <div class="card-val">0.57 &ndash; 0.74 &Aring;</div>
+      <div class="card-note">Residues 25-41 stay locked to 5GAF/5GAE; sequence rank (0.202) fails GreA/Rnc control specificity.</div>
+    </div>
+    <div class="card">
+      <div class="card-kicker">HyPhy 3 RELAX &amp; S-PRIME</div>
+      <div class="card-val">K = 0.93 &ndash; 1.88</div>
+      <div class="card-note">Zero relaxed selection across 11 genes; S-PRIME preserves TM hydrophobicity inside SRP- clades.</div>
+    </div>
+  </div>
+
+  <h2>Core Verdict in Plain Terms</h2>
+  <p>Wait: does losing the signal recognition particle (SRP) erase the hydrophobic signature that routes bacterial inner-membrane proteins to SecYEG? No. Claude Conjecture #295 proposes that membrane proteins from SRP-lacking bacteria retain SRP-compatible N-terminal transmembrane (TM1) cores and therefore still engage host SRP if heterologously expressed. Tested blindly across 4,687 quality-filtered GTDB R232 bacterial proteomes, 35 independent sister-clade pairs, 11 codon alignments in HyPhy 3, 23 OmegaFold models, and 18 Focaloop sequencing runs, the evolutionary conservation arm holds completely.</p>
+  <p>Two caveats sharpen that headline. First, ribosomal protein uL29 divergence is not an SRP-specific scar: control losses such as GreA and Rnc push uL29 toward the same top-quartile divergence rank, while its 3D docking loop stays locked at 0.57&ndash;0.74 &Aring; because SecYEG binds the exact same hairpin. Second, public ribosome-profiling and RNA-seq data verify native SecA/membrane coupling in <em>Escherichia coli</em> and robust polytopic transcription in SRP-lacking <em>Leptospira biflexa</em>, leaving the direct heterologous knock-in assay in an <em>E. coli</em> SRP-depletion strain unmeasured in public repositories.</p>
+
+  <h2>Probe 1 &amp; 2: TM1 Hydrophobicity Across 4,687 Genomes and 35 Contrasts</h2>
+  <p>I scanned 5,758 stratified GTDB R232 bacterial genomes across 160 phyla using <code>SQUINT v0.2.5</code>, a pure C++17 Smith-Waterman detector (<code>sw_scan</code>), and a sliding 19-residue Hessa biological hydrophobicity integrator (<code>tm_biophys</code>). Filtering to assemblies with at least 25 ribosomal markers and 40 polytopic membrane proteins yielded 4,687 high-quality genomes: 3,423 <code>SRP_RETAIN</code> (<code>Ffh</code> with C-terminal M-domain plus <code>FtsY</code>), 1,060 <code>SRP_LACK</code>, and 204 intermediate calls. Closed-chromosome synteny checks across 11 finished references verified clean excision of <code>ffh</code> between <code>rpsP</code> and <code>rimM</code>/<code>trmD</code> in closed SRP-lacking isolates such as <em>Pelolinea submarina</em> and <em>Tichowtungia aerotolerans</em>.</p>
+  <p>Stratifying by phylum removes an important potential artifact. Outside Patescibacteriota, 412 SRP-lacking genomes across 15 phyla show a mean TM1 minus later-TM Hessa excess of +0.02340 (median +0.02297), virtually indistinguishable from 3,423 SRP-replete genomes at +0.02329 (median +0.02308), with identical SRP-compatible TM1 fractions (62.7% versus 62.4%). Patescibacteriota (648 genomes) exhibit a smaller relative excess (+0.01060) not because TM1 decayed, but because their later TMs grew slightly more hydrophobic while TM1 itself became <em>more</em> hydrophobic (-0.01687 versus -0.03615, 73.3% SRP-compatible).</p>
+
+  <figure>
+    <img src="images/conjecture_295_fig1.png" alt="TM1 hydrophobicity conservation across 4,687 GTDB genomes and 35 sister-clade contrasts">
+    <figcaption><strong>Figure 1.</strong> (A) TM1 minus later-TM biological hydrophobicity across SRP-replete (n=3,423), non-Patescibacteriota SRP-lacking (n=412), Patescibacteriota (n=648), and 3-point/10-point decay baselines. (B) Paired differences across 35 independent GTDB R232 sister-clade contrasts overlap zero (Wilcoxon p=0.169) and reject 3-point decay (p=3.82&times;10<sup>-7</sup>).</figcaption>
+  </figure>
+
+  <p>Phylogenetic pairing confirms that invariance across independent evolutionary replicates. Using the GTDB R232 backbone and a 100-taxon four-gene <code>BUSHWHACKER</code> species tree resolving 97/97 binary splits, I extracted 35 non-overlapping sister-clade contrasts spanning Spirochaetota, Chloroflexota, Verrucomicrobiota, Margulisbacteria, Omnitrophota, Hydrothermota, Bdellovibrionota, and Pseudomonadota. Mean paired <code>diff_rel_hb</code> across all 35 contrasts sits at -0.00196 (Wilcoxon W=231, p=0.169; non-Patescibacteriota 34 pairs: -0.00148, p=0.248), whereas comparing real SRP-lacking clades against a modest 3-point (-0.018) biophysical decay yields a +0.01604 surplus (W=5, z=-5.08, p=3.82&times;10<sup>-7</sup>). Post-TM1 codon slowdown (<code>ramp_delta_cai</code>) shows zero systematic loss across sister contrasts (p=0.471), and orthologous polytopic families align at identical TM1 hydrophobicity (<code>SecY</code>: -0.189 vs -0.181; <code>MurJ</code>: -0.299 vs -0.306; <code>MraY</code>: -0.239 vs -0.239).</p>
+
+  <h2>Probe 2 &amp; 4: The uL29 Specificity Trap and Dual-Partner Structural Lock</h2>
+  <p>Does losing SRP leave a targeted evolutionary scar on ribosomal tunnel-exit protein uL29? Yes in raw rank, no in specificity. Across 32 evaluable SRP-loss sister contrasts, uL29 ranks near the very top of ~50 ribosomal proteins (mean normalized rank 0.202, below median in 27/32 pairs), with 2.18-fold elevated sequence mismatch across Ffh-contacting residues 25&ndash;41 relative to sisters. Yet running the identical ribosomal divergence screen on non-SRP control gene losses among SRP-replete bacteria produces the exact same uL29 behavior: <code>GreA</code> loss gives 0.239 (n=14), <code>Rnc</code> loss gives 0.075 (n=3), and <code>RuvB</code> loss gives 0.128 (n=1). Small peripheral exit-tunnel proteins simply evolve rapidly whenever bacterial genomes remodel translation.</p>
+
+  <figure>
+    <img src="images/conjecture_295_fig2.png" alt="uL29 divergence rank in control losses vs OmegaFold 3D loop preservation">
+    <figcaption><strong>Figure 2.</strong> (A) Normalized divergence rank of uL29 (rpl29) and uL23 across SRP loss versus non-SRP control losses (GreA, Rnc, RuvB). (B) OmegaFold backbone C&alpha; RMSD across residues 25&ndash;41 superposed via <code>ul29_patch</code> onto PDB 5GAF (Ffh-bound) and 5GAE (SecY-bound).</figcaption>
+  </figure>
+
+  <p>Three-dimensional folding exposes why sequence drift in uL29 fails to disrupt its Ffh-binding geometry. I folded 23 models across <code>uL29</code>, <code>SecY</code>, <code>YidC</code>, <code>AtpB</code>, and <code>AtpF</code> (plus sequence-reversed decoys) with OmegaFold and evaluated backbone RMSD and heavy-atom contacts via pure C++17 <code>tm_kabsch_chain</code> and <code>ul29_patch</code>. SRP-lacking uL29 from <em>Pelolinea submarina</em> and <em>Tichowtungia aerotolerans</em> aligns onto Ffh-bound 5GAF chain Z over residues 25&ndash;41 at 0.57 &Aring; and 0.74 &Aring; C&alpha; RMSD (pLDDT 91.6 and 91.4), tighter than SRP-replete sister <em>Pontiella</em> (1.56 &Aring;) while making 6&ndash;8 native heavy-atom contacts within 5 &Aring; of Ffh, whereas the reversed control collapses (6.62 &Aring; overall, 24 clashes). That same hairpin also contacts SecY chain g directly in 5GAE at 0.45&ndash;0.58 &Aring; RMSD, locking the Ffh interface geometrically even after SRP disappears.</p>
+
+  <h2>Probe 3: HyPhy 3 Codon Selection and S-PRIME Constraint</h2>
+  <p>If TM1 hydrophobicity only lingered by phylogenetic inertia after SRP loss, purifying selection on membrane cores should relax in SRP-lacking lineages. Protein-guided <code>SQUINT</code> codon alignments and <code>BUSHWHACKER</code> trees across 11 translocation and polytopic substrate datasets refute relaxation cleanly in <code>HyPhy 3</code>. Across core translocase components (<code>SecY_prot</code> K=0.996, p=0.844; <code>SecA_full</code> K=1.009, p=0.693; <code>YidC_long</code> K=0.946, p=0.392; <code>YidC_short</code> K=1.000, p=1.000; <code>rpl29</code> K=0.927, p=0.343) and six conserved membrane substrates (<code>AtpB_F0a</code> K=1.884, p=0.785; <code>AtpF</code> K=1.026, p=0.306; <code>MurJ</code> K=1.005, p=0.713; <code>MraY</code> K=1.005, p=0.964; <code>LepB</code> K=1.003, p=0.884; <code>FtsH</code> K=1.023, p=0.399), zero genes show significant relaxation, and full-length <code>AtpB</code> intensifies selection (K=1.067, p=0.015).</p>
+
+  <figure>
+    <img src="images/conjecture_295_fig3.png" alt="HyPhy 3 RELAX K values and S-PRIME hydrophobicity constraints">
+    <figcaption><strong>Figure 3.</strong> (A) HyPhy 3 RELAX intensity parameter K (SRP-lacking foreground versus SRP-replete background) across 11 protein-guided codon alignments. (B) S-PRIME median Kyte-Doolittle hydrophobicity constraint (&lambda;<sub>H</sub>) stratified onto <em>E. coli</em> TM1 and TM2+ coordinates inside SRP-lacking and SRP-replete clades.</figcaption>
+  </figure>
+
+  <p>Site-level biophysical testing in <code>S-PRIME</code> (<code>5PROP</code>) isolates that constraint directly to transmembrane segments inside SRP-lacking clades. Evaluating foreground SRP-lacking branches alone yields strongly positive median hydrophobicity conservation (&lambda;<sub>H</sub> &gt; 0) and sub-0.05 median <code>dN/dS</code> across TM1 helices in <code>AtpF</code> (&lambda;<sub>H</sub>=+1.21, dN/dS=0.030) and <code>MraY</code> (&lambda;<sub>H</sub>=+0.92, dN/dS=0.001) as well as internal TM2+ cores of <code>LepB</code> (+1.14), <code>YidC_short</code> (+0.74), <code>FtsH</code> (+0.66), <code>SecY_prot</code> (+0.37), and <code>MurJ</code> (+0.36). Purifying membrane biophysics—not SRP binding alone—enforces hydrophobic TM1 cores throughout bacterial evolution.</p>
+
+  <h2>Probe 4: Focaloop Expression Coupling and Translocon Stoichiometry</h2>
+  <p>Why might an SRP-lacking membrane protein still depend on SRP when moved into <em>E. coli</em>? Streaming 18 public sequencing runs—14 <em>E. coli</em> Ribo-seq fractions and 4 <em>L. biflexa</em> RNA-seq libraries—through <code>Focaloop v0.5.8</code> into a 235,520-byte verified archive with five zero-new-byte offline contrasts exposes the host-side bottleneck. In <em>E. coli</em>, polytopic SRP substrates enrich 12.87-fold on membrane monosomes over cytosolic monosomes and 1.95-fold in SecA-crosslinked ribosome interactomes (log<sub>2</sub>FC=+0.957, p<sub>adj</sub>=4.58&times;10<sup>-6</sup>), remaining completely untouched by <code>secB</code> deletion (p<sub>adj</sub>=0.543) while outer-membrane SecB clients drop 15.6% (p<sub>adj</sub>=0.011). Meanwhile, SRP-lacking <em>L. biflexa</em> transcribes its own polytopic TM1 substrates (mean depth 1529.15, p<sub>adj</sub>=2.69&times;10<sup>-23</sup>) alongside an intact SecYEG/SecA/YidC/SecDF translocon.</p>
+
+  <figure>
+    <img src="images/conjecture_295_fig4.png" alt="Focaloop Ribo-seq/RNA-seq contrasts and translocon retention/folds">
+    <figcaption><strong>Figure 4.</strong> (A) Five chained offline <code>Focaloop v0.5.8</code> contrasts comparing <em>E. coli</em> membrane/SecA Ribo-seq fractions against <em>L. biflexa</em> polytopic expression. (B) Translocon subunit retention across 35 sister pairs and OmegaFold structural TM-scores for <code>SecY</code>, <code>AtpB</code>, and <code>YidC</code> (reversed decoys: <code>SecY_REV</code> TM=0.33, RMSD=14.3 &Aring;).</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Probe / Evidence Stream</th>
+        <th>Sample &amp; Primary Tool</th>
+        <th>Measured Outcome</th>
+        <th>Verdict Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Phyletic TM1 Scan</td>
+        <td>4,687 HQ GTDB R232 (<code>tm_biophys</code>)</td>
+        <td>non-Pat SRP- +0.0234 vs SRP+ +0.0233</td>
+        <td>Zero hydrophobic decay</td>
+      </tr>
+      <tr>
+        <td>Sister-Clade Contrasts</td>
+        <td>35 pairs, 100-taxon <code>BUSHWHACKER</code></td>
+        <td>diff=-0.0020 (p=0.169); vs sim3 p=3.8e-7</td>
+        <td>Rejects neutral drift</td>
+      </tr>
+      <tr>
+        <td>uL29 Specificity Control</td>
+        <td>32 SRP- vs 14 GreA / 3 Rnc controls</td>
+        <td>rank 0.202 vs GreA 0.239 / Rnc 0.075</td>
+        <td>Non-specific sequence drift</td>
+      </tr>
+      <tr>
+        <td>3D Structural Docking</td>
+        <td>23 OmegaFold + <code>ul29_patch</code></td>
+        <td>uL29 25-41: 0.57-0.74 &Aring;; AtpB TM=0.85</td>
+        <td>SecYEG locks uL29 patch</td>
+      </tr>
+      <tr>
+        <td>Codon Selection</td>
+        <td>11 genes in <code>HyPhy 3</code> RELAX / S-PRIME</td>
+        <td>K=0.93-1.88; FG TM &lambda;<sub>H</sub>=+0.36 to +1.21</td>
+        <td>Purifying constraint intact</td>
+      </tr>
+      <tr>
+        <td>Expression &amp; Ribo-seq</td>
+        <td>18 runs in <code>Focaloop v0.5.8</code> (5 queries)</td>
+        <td>Ec SecA +0.96 (p=4.6e-6); Lb TM1 1529.2</td>
+        <td>Host bottleneck confirmed</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Pre-Lab Comparative Triage</h2>
+  <div class="triage-box">
+    <p style="margin-bottom:0.6rem;"><strong>Estimated Wet-Lab Cost Avoided:</strong> Screening unstratified SRP-lacking membrane candidates (including Patescibacteriota MAGs) alongside uL29 chimeras costs roughly <strong>$140k&ndash;$210k</strong> across <em>E. coli</em> CRISPRi-<em>ffh</em> depletion strains, expression libraries, protease-protection assays, and ribosome crosslinking. Restricting validation to 3&ndash;5 conserved orthologs (<code>AtpB</code>, <code>MurJ</code>, <code>MraY</code>, <code>SecY</code>) from closed diderms (<em>Pelolinea</em>, <em>Tichowtungia</em>, <em>L. biflexa</em>) trims the campaign to <strong>$26k&ndash;$42k</strong>, saving <strong>$114k&ndash;$168k</strong>.</p>
+    <ul style="margin:0;padding-left:1.2rem;">
+      <li><strong>Test first:</strong> Express <em>Pelolinea</em> <code>AtpB</code> and <em>L. biflexa</em> <code>MurJ</code> in conditional <code>ffh</code>-depletion versus <code>&Delta;secB</code> <em>E. coli</em> strains with <sup>35</sup>S-pulse-chase membrane insertion readouts.</li>
+      <li><strong>Do not build:</strong> Chimeric <em>Pelolinea</em> uL29 swaps; structural preservation at 0.57 &Aring; leaves the Ffh docking geometry already intact.</li>
+    </ul>
+  </div>
+
+  <div class="callout caution">
+    <strong>What remains open for wet-lab proof:</strong> Computational conservation proves that SRP-lacking membrane proteins retain SRP-compatible TM1 physics, SecYEG/SecA/YidC partners, and ribosome-docking geometry. Only direct heterologous expression in an <em>E. coli</em> SRP-depletion strain can establish whether host SRP physically captures those incoming nascent chains co-translationally or whether host SecA/YidC rescues them.
+  </div>
+
+  <p style="margin-top:2rem;font-size:0.9rem;color:var(--muted);">
+    Back to <a href="2026-12-18-claude-conjectures-scorecard.html" style="color:var(--accent);font-weight:600;">Claude Conjectures Evaluation Scorecard</a>.
+  </p>
+</article>
+</body>
+</html>
