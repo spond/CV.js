@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcellinid 15-aa Helical Repeats &amp; Mitochondrial RNA Editing (Conjecture #93) | Sergei L. Kosakovsky Pond</title>
+    <meta name="description" content="Independent computational evaluation of Conjecture #93 across 1.03 billion streamed SRA reads, 21 Logan assemblies, 237 arcellinid repeat arrays, 12 OmegaFold structures, HyPhy 3 selection tests, and Focaloop v0.5.8.">
+    <meta property="og:title" content="Arcellinid 15-aa Helical Repeats &amp; Mitochondrial RNA Editing (Conjecture #93)">
+    <meta property="og:description" content="EvoMeter 57/100 (PARTIALLY SUPPORTED): 196 RNA-only A/U/C/G doublings, sharp position-0 DNA breaks, and diversifying 15-aa repeats hold, yet DNA breaks are base-agnostic (p=0.758), zero ligase-only arrays exist, 15-aa repeats form single helices (TM<=0.20), and out-of-fold code specificity collapses.">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_93_card.png">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_93_card.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #ffffff;
+            --bg-card: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --accent: #0f766e;
+            --accent-bg: #f0fdfa;
+            --accent-border: #99f6e4;
+            --warn-bg: #fffbeb;
+            --warn-border: #fde68a;
+            --warn-text: #92400e;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Newsreader', Georgia, serif;
+            color: var(--text-main);
+            background: var(--bg-body);
+            line-height: 1.72;
+            font-size: 18px;
+            margin: 0;
+            padding: 0;
+        }
+        img, svg { max-width: 100%; height: auto; }
+        .wrap { max-width: 980px; margin: 0 auto; padding: 36px 24px 72px; }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        .top-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .top-nav a:hover { text-decoration: underline; }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+        .pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .pill-cid { background: #e2e8f0; color: #1e293b; }
+        .pill-verdict { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+        .pill-score { background: #0f172a; color: #ffffff; }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0 22px;
+            font-family: 'Inter', sans-serif;
+        }
+        .link-pill {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-bg);
+            border: 1px solid var(--accent-border);
+            text-decoration: none;
+        }
+        .link-pill:hover { background: #ccfbf1; }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(1.9rem, 3.3vw, 2.5rem);
+            line-height: 1.18;
+            margin: 6px 0 12px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 15.5px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+        .triage-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin: 22px 0 28px;
+        }
+        @media (max-width: 780px) { .triage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .tcard {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-family: 'Inter', sans-serif;
+        }
+        .tcard .tk { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+        .tcard .tv { font-size: 1.28rem; font-weight: 700; color: var(--text-main); margin: 4px 0; }
+        .tcard .ts { font-size: 12.2px; color: var(--text-muted); line-height: 1.4; }
+        .callout {
+            background: var(--accent-bg);
+            border: 1px solid var(--accent-border);
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            padding: 16px 20px;
+            margin: 22px 0;
+        }
+        .callout-warn {
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            border-left: 4px solid #d97706;
+            color: var(--warn-text);
+        }
+        h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.32rem;
+            font-weight: 700;
+            margin: 40px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        p { margin: 0 0 16px; }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84em;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+        }
+        figure {
+            margin: 26px 0 32px;
+            padding: 14px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
+        figcaption {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+        .table-wrap { overflow-x: auto; margin: 20px 0 28px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th {
+            background: var(--bg-card);
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .num { text-align: right; font-variant-numeric: tabular-nums; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+        .foot-nav {
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .foot-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header class="top-nav">
+        <span><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to EvoMeter Scorecard</a></span>
+        <span>Independent Evaluation &bull; Conjecture #93</span>
+    </header>
+
+    <div class="badge-row">
+        <span class="pill pill-cid">Conjecture #93</span>
+        <span class="pill pill-score">EvoMeter: 57 / 100 (PARTIAL)</span>
+        <span class="pill pill-verdict">Verdict: Breaks &amp; Repeats Hold; A-Specific PPR Targeting Refuted</span>
+    </div>
+
+    <h1>Arcellinid 15-aa Helical Repeats and Mitochondrial Insertion Editing</h1>
+    <p class="subtitle">
+        Blind evaluation of <a href="https://conjectures.claude.com/genome-gazing/93" target="_blank" rel="noopener">Conjecture #93</a> (<em>&ldquo;Helical-repeat proteins of some testate amoebae may mark sites where editing adds adenosines to mitochondrial RNA&rdquo;</em>) using 100% pure in-house tools: <code>SQUINT v0.2.5</code>, <code>WALRUS</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>OmegaFold</code>, custom C++17/OpenMP Kabsch, Logan, and raw-read scanners, plus <code>Focaloop v0.5.8</code>.
+    </p>
+
+    <nav class="pill-row" aria-label="Report sections">
+        <a class="link-pill" href="#triage">Pre-Lab Comparative Triage</a>
+        <a class="link-pill" href="#probe1">RNA Editing &amp; DNA Breaks</a>
+        <a class="link-pill" href="#probe2">Code Nulls &amp; 3D Fold</a>
+        <a class="link-pill" href="#probe4">Selection &amp; Focaloop</a>
+        <a class="link-pill" href="#ledger">Evidence Ledger</a>
+    </nav>
+
+    <div class="triage-grid">
+        <div class="tcard">
+            <div class="tk">Mitochondrial Breaks</div>
+            <div class="tv">p = 0.758 (A vs GC)</div>
+            <div class="ts">196 sites show 98.3% RNA doubling and 207.5x DNA breaks, yet U (275.7) and G+C (193.4) match or exceed A (131.9).</div>
+        </div>
+        <div class="tcard">
+            <div class="tk">Out-of-Fold Code</div>
+            <div class="tv">0 / 58 | p = 0.273</div>
+            <div class="ts">A. intermedia hits 0/58 LOLO-A on the 19,331-site pool; uncultured 12/129 equals helix-swapped nulls (10.0/129).</div>
+        </div>
+        <div class="tcard">
+            <div class="tk">OmegaFold + Kabsch</div>
+            <div class="tv">TM &le; 0.20 vs PPR</div>
+            <div class="ts">15-aa arrays form continuous ~20 &Aring;-pitch single helices, indistinguishable from swapped decoys (TM 0.22).</div>
+        </div>
+        <div class="tcard">
+            <div class="tk">HyPhy 3 &amp; Domains</div>
+            <div class="tv">BUSTED p = 6.58e-6</div>
+            <div class="ts">0/411 assemblies are ligase-only; repeat units diversify (&omega;3=5.60) while the nuclease domain stays purifying.</div>
+        </div>
+    </div>
+
+    <div class="callout">
+        <strong>Executive Summary.</strong> Streaming <strong>1.029 billion</strong> raw sequencing reads across 14 arcellinid libraries confirms genuine post-transcriptional nucleotide doubling in <em>Arcella intermedia</em> mitochondria alongside massive, strand-biased DNA read-start breaks right at the edited base. Expanded nuclear families fusing tandem 15-amino-acid repeats to conserved <code>E[LMIVF]D[IVL]</code> nucleases and tripartite ATP-dependent DNA ligases also replicate cleanly, with <code>HyPhy 3</code> detecting strong episodic diversification across the repeat units. Yet every mechanistic pillar linking those proteins to adenosine-specific RNA marking collapses under negative controls. Position-0 DNA breaks occur at equal or higher density across uridine, cytidine, and guanosine insertions than across adenosines, zero standalone helix-ligase proteins appear in any transcriptome, <code>OmegaFold</code> shows each 15-aa array forms a continuous single alpha-helix rather than a pentatricopeptide-repeat hairpin groove, and out-of-fold recognition-code prediction scores zero rank-1 matches in <em>A. intermedia</em> while matching helix-swapped decoys in uncultured relatives.
+    </div>
+
+    <figure>
+        <img src="images/conjecture_93_card.png" alt="Conjecture 93 summary card showing EvoMeter 57 out of 100 and four verification metrics">
+        <figcaption><strong>Summary Card.</strong> Evaluation scorecard for Conjecture #93 (EvoMeter 57/100, PARTIAL tier) integrating 21 Logan assemblies, 14 streamed SRA runs (1.029B reads), 237 clean repeat arrays across 14 arcellinid lineages, 12 <code>OmegaFold</code> structural models, <code>HyPhy 3</code> codon selection tests, and an offline <code>Focaloop v0.5.8</code> state archive.</figcaption>
+    </figure>
+
+    <section id="triage">
+    <h2>Pre-Lab Comparative Triage</h2>
+    <p>
+        Reconstructing an enigmatic amoeba RNA-editing pathway at the bench requires axenic culturing, mitochondrial DNA-end mapping, and recombinant nuclease purification. Launching those assays on the wrong targeting premise burns months of reagent spend on synthetic repeat arrays that cannot recognize single bases.
+    </p>
+    </section>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Triage Dimension</th>
+                    <th>Unprioritized Wet-Lab Path ($130k&ndash;$205k)</th>
+                    <th>Targeted Pre-Lab Pivot ($20k&ndash;$38k)</th>
+                    <th class="num">Estimated Impact</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>DNA Break Specificity</strong></td>
+                    <td>Whole-cell break mapping and mutagenesis screens designed strictly around adenosine-insertion hotspots ($48,000).</td>
+                    <td>Run pan-base mitochondrial 5&prime;/3&prime;-END-seq in <em>A. intermedia</em> spanning <code>A</code>, <code>U</code>, <code>C</code>, and <code>G</code> insertion loci ($13,000).</td>
+                    <td class="num">Saves ~$35,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Synthetic Readout Arrays</strong></td>
+                    <td>Gene synthesis and gel-shift panels testing putative 1-to-1 15-aa repeat recognition codes plus ligase-only fusions ($67,000).</td>
+                    <td>Cancel synthetic code libraries (<code>0/58</code> LOLO, <code>scram_p=0.273</code>) and standalone ligase constructs (<code>0</code> found); test native tripartite fusions directly ($15,000).</td>
+                    <td class="num">Saves ~$52,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Structural Crystallography</strong></td>
+                    <td>X-ray co-crystallization trials assuming a pentatricopeptide-repeat hairpin RNA-binding solenoid ($50,000).</td>
+                    <td>Defer hairpin-groove screens (all 15-aa arrays fold as single ~20 &Aring;-pitch helices, <code>TM &le; 0.20</code>); verify catalytic pocket residues first.</td>
+                    <td class="num">Saves ~$50,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Total ROI Summary</strong></td>
+                    <td><strong>$165,000</strong> ($130k&ndash;$205k unprioritized)</td>
+                    <td><strong>$28,000</strong> ($20k&ndash;$38k focused, 5.9&times; cut)</td>
+                    <td class="num"><strong>$137,000 saved (83.0%)</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="callout callout-warn">
+        <strong>EvoMeter Calibration: <code>8*H + 5*min(I,H+1) + 4*N + 2*T + D = 57 / 100</code> (PARTIAL Tier).</strong>
+        <strong>H = 2 (16/40):</strong> RNA-only base doubling (98.3% vs 0.04%), sharp position-0 DNA breaks (207.5 vs 4.7/site), tripartite nuclease-ligase fusions, and modular repeat diversification (<code>BUSTED p = 6.58e-6</code>) replicate cleanly, whereas adenosine-specific breaks, standalone ligase arrays, PPR solenoid geometry, and sequence-specific targeting all fail.
+        <strong>I = 4 (15/25, eff_I = 3):</strong> Resolving break-coupled mitochondrial editing would establish a rare mechanism linking DNA lesion repair to transcript extension, though without a 1-to-1 PPR-like code.
+        <strong>N = 4 (16/20):</strong> Evaluated against 200 unedited sites, <code>U/C/G</code> break stratification, 19,331-site out-of-fold splits, matched-composition unedited windows, helix-swapped nulls, reversed <code>OmegaFold</code> decoys, crystal benchmarks, and five zero-byte <code>Focaloop</code> contrasts, missing only bench cleavage assays.
+        <strong>T = 3 (6/10):</strong> Tripartite cleavage biochemistry is directly testable in vitro, whereas in vivo transformation of testate amoebae remains unestablished.
+        <strong>D = 4 (4/5):</strong> Grounded in 1.029B streamed reads, 237 clean arrays, 12 3D models, and <code>HyPhy 3</code> scans, lacking direct long-read nuclear genome closure for <em>A. intermedia</em>.
+    </div>
+
+    <h2 id="probe1">1. RNA-Only Doubling Holds, While DNA Breaks Ignore Base Identity</h2>
+    <p>
+        Mitochondrial base addition in <em>Arcella intermedia</em> is unmistakably post-transcriptional. On a deduplicated 45,389-bp assembly of 18 mitochondrial contigs, strict single-homopolymer screening isolates <strong>196 confirmed doubled positions</strong> comprising 66 adenosines, 83 uridines, 15 cytidines, and 32 guanosines. Four culture RNA libraries carry <strong>129,457 doubled reads</strong> against 2,188 single-base reads (<strong>98.34%</strong> edited). Three genomic DNA libraries reverse that ratio cleanly, showing <strong>249,027 single-base reads</strong> versus 89 doubled molecules (<strong>99.96%</strong> unedited).
+    </p>
+    <p>
+        Position-zero DNA read-start enrichment is equally real. Across those 196 confirmed loci, genomic DNA libraries average <strong>207.54 template-strand starts per site</strong> versus 102.86 on the coding strand and just <strong>4.68 starts per site</strong> across 200 unedited control positions (173 of 196 vs 106 of 200 reaching at least four starts, Fisher <code>p = 1.47&times;10<sup>&minus;12</sup></code>). Individual DNA runs reproduce 26.5-fold to 103.6-fold spikes at position zero relative to four nucleotides upstream.
+    </p>
+    <p>
+        Stratifying breaks by inserted base breaks the adenosine-targeting hypothesis. Template-strand DNA starts average <strong>131.92 per site at adenosines</strong> (58/66 reaching four or more breaks, 87.9%), compared with <strong>275.66 at uridines</strong> (72/83, 86.7%), <strong>215.93 at cytidines</strong> (13/15, 86.7%), and <strong>182.84 at guanosines</strong> (30/32, 93.8%). Pooling guanosine and cytidine insertions gives 193.40 template breaks per site and 91.5% break prevalence, statistically indistinguishable from adenosines (Fisher <code>p = 0.758</code>). Whatever creates or marks these mitochondrial DNA lesions acts across all four nucleotides without favoring adenosine.
+    </p>
+
+    <figure>
+        <img src="images/conjecture_93_fig1.png" alt="Figure 1 showing RNA-only doubling across 196 sites, sharp DNA read-start spikes at position 0, and base-agnostic break rates across A, U, C, and G">
+        <figcaption><strong>Figure 1. Post-transcriptional nucleotide doubling and base-agnostic mitochondrial DNA breaks in <em>A. intermedia</em>.</strong> <strong>A</strong>, Percentage of doubled reads across 196 strict single-homopolymer editing sites in four RNA-seq runs (98.15%&ndash;98.37%) versus three genomic DNA runs (0.01%&ndash;0.18%). <strong>B</strong>, Positional profile of DNA 5&prime; read starts from &minus;5 to +5 nt showing sharp template-strand (40,677 starts) and coding-strand (20,160 starts) spikes at position 0 against 200 unedited controls. <strong>C</strong>, Mean position-0 read starts per site stratified by inserted base (<code>A</code>, <code>U</code>, <code>C</code>, <code>G</code>, pooled <code>G+C</code>, and unedited controls; Fisher <code>A</code> vs <code>G+C</code> <code>p = 0.758</code>).</figcaption>
+    </figure>
+
+    <h2 id="probe2">2. Recognition Codes Collapse Under Nulls, and Repeats Form Single Helices</h2>
+    <p>
+        We tested whether a helical-repeat recognition code predicts the 16&ndash;18 nt upstream window across <strong>237 clean arrays</strong> (&ge;4 repeats each) spanning 14 arcellinid lineages and 227 homology-clustered families at 62% amino-acid identity. Across all 45 residue-position-by-nucleotide pairs in <em>A. intermedia</em>, maximum mutual information reaches just <strong>0.00264 bits</strong> (permutation <code>p = 0.095</code>). Evaluating out-of-fold scoring across the 19,331-site genomic and alignment-inferred pool yields <strong>0 of 58 rank-1 matches</strong> in <em>A. intermedia</em> under leave-one-lineage-out, 62%-identity family-disjoint, and biophysical splits, whereas 16 hits land on uridine, guanosine, or cytidine insertions instead.
+    </p>
+    <p>
+        Cross-lineage apparent signal fares no better against permutation controls. Among uncultured relatives, leave-one-lineage-out scoring hits <strong>12 of 129 rank-1</strong> adenosine windows (34 top-4), matching 62%-identity holdouts (10/129). Yet shuffling repeat order within the same proteins—preserving length and amino-acid composition while scrambling the putative reading frame—achieves <strong>10.04 of 129 rank-1</strong> and 32.06 top-4 hits (<code>p = 0.273</code>), alongside 8 rank-1 matches on composition-matched unedited adenosine windows. Outgroup <em>Cyclopyxis</em> arrays show the same pattern (1/24 native vs 2.28/24 helix-swapped, <code>p = 0.818</code>).
+    </p>
+    <p>
+        Three-dimensional modeling with <code>OmegaFold</code> and custom SVD/Kabsch alignment (<code>c93_tm_kabsch</code>) explains why no modular readout groove exists. Native 15-aa arrays fold with high local confidence (<code>pLDDT 71.6&ndash;85.5</code> versus <code>53.4&ndash;54.2</code> for reversed decoys), forming a single continuous, gently curved alpha-helix with 19.66&ndash;21.52 &Aring; axial pitch per 15-residue repeat and 52.5&ndash;66.5&deg; helical twist. Unlike 35-aa pentatricopeptide hairpins that fold back into an RNA-binding superhelix, these 15-aa units align poorly to solved PPR structures (<code>TM 0.099&ndash;0.202</code> against <code>4M57</code> and <code>0.106&ndash;0.173</code> against <code>5I9G</code>), while a helix-swapped decoy yields an identical curved alpha-helix (<code>pLDDT 86.8</code>, <code>TM 0.217</code>). Meanwhile, nuclease catalytic triads maintain tight 5.45&ndash;6.49 &Aring; E&ndash;D and 5.09&ndash;5.36 &Aring; D&ndash;E2 spacing yet diverge from T7 Endonuclease I (<code>TM 0.176&ndash;0.250</code>) and phage GIY-YIG folds (<code>TM 0.154&ndash;0.257</code>).
+    </p>
+
+    <figure>
+        <img src="images/conjecture_93_fig2.png" alt="Figure 2 showing out-of-fold recognition code failure against helix-swapped and composition controls plus OmegaFold Kabsch TM-scores against PPR and nuclease structures">
+        <figcaption><strong>Figure 2. Out-of-fold recognition-code collapse and single-helix structural geometry.</strong> <strong>A</strong>, Rank-1 accuracy across the 19,331-site evaluation pool comparing leave-one-lineage-out (<code>LOLO-A</code>), 62%-identity family-disjoint (<code>LOFO-A</code>), non-adenosine edited sites (<code>U/G/C</code>), matched unedited adenosine controls, and helix-swapped nulls (<code>p = 0.273&ndash;1.0</code>). <strong>B</strong>, Kabsch TM-scores and array <code>pLDDT</code> across 12 <code>OmegaFold</code> models aligned to PPR crystals (<code>4M57</code>, <code>5I9G</code>) and T7 Endonuclease I (<code>1M0I</code>), showing all arrays stay well below the <code>TM = 0.50</code> same-fold threshold.</figcaption>
+    </figure>
+
+    <h2 id="probe4">3. Tripartite Domains, Repeat Diversification, and Offline Focaloop Contrasts</h2>
+    <p>
+        Domain-architecture profiling across 7 assembled transcriptomes refutes the claim of opposing nuclease-linked versus ligase-linked array classes. Of <strong>411 assembled nuclear repeat proteins</strong>, 352 pair 15-aa arrays solely with the nuclease domain and 59 form <strong>tripartite fusions</strong> (array &rarr; nuclease &rarr; ATP-dependent DNA ligase). Exactly <strong>zero proteins</strong> across all seven transcriptomes carry a helix array linked to a DNA ligase without the intervening nuclease.
+    </p>
+    <p>
+        Codon-level selection modeling on a <code>BUSHWHACKER</code>-resolved phylogeny (16-taxon <code>cox1</code> tree placing the uncultured clade at 1.000 MDL support) separates structural catalysis from repeat surface plasticity. Across 395 codons of 42 arcellinid nucleases, <code>HyPhy 3</code> <code>FEL</code> flags <strong>138 purifying versus 3 diversifying</strong> sites (<code>BUSTED p = 0.078</code>), and <code>RELAX</code> detects no intensity shift between tripartite ligase fusions and nuclease-only homologs (<code>K = 1.181</code>, <code>p = 0.257</code>). Across 150 unique 15-codon repeat units, however, <code>BUSTED</code> uncovers highly significant episodic diversifying selection (<code>LRT = 22.48</code>, <code>p = 6.58&times;10<sup>&minus;6</sup></code>), placing 24.9% of codons under <code>&omega;<sub>3</sub> = 5.60</code>. Anchors at repeat positions 3 (<code>FEL p = 7&times;10<sup>&minus;5</sup></code>, <code>S-PRIME q = 0.0096</code>) and 6 (<code>FEL</code> and <code>S-PRIME p &lt; 10<sup>&minus;6</sup></code>) resist change, whereas exposed positions 1 (<code>FEL p = 0.030</code>, <code>MEME p = 0.044</code>), 4 (<code>S-PRIME Vol p = 0.012</code>), 7 (<code>pI p = 0.0029</code>), and 12 (<code>Hyd p = 0.0079</code>) diversify or shift biophysical properties.
+    </p>
+
+    <figure>
+        <img src="images/conjecture_93_fig3.png" alt="Figure 3 showing HyPhy 3 BUSTED domain comparison and per-position 15-aa repeat FEL, MEME, and S-PRIME selection profiles">
+        <figcaption><strong>Figure 3. Contrasting evolutionary regimes between catalytic nucleases and modular 15-aa repeats.</strong> <strong>A</strong>, Unconstrained <code>BUSTED</code> rate-class proportions across 395 nuclease codons (89.5% purifying, <code>p = 0.078</code>) versus 150 unique 15-codon repeat units (24.9% at <code>&omega;<sub>3</sub> = 5.60</code>, <code>p = 6.58&times;10<sup>&minus;6</sup></code>). <strong>B</strong>, Site-wise <code>FEL</code> <code>dN/dS</code> across positions 1&ndash;15 of the repeat motif annotated with <code>MEME</code> and <code>S-PRIME</code> property-shift peaks.</figcaption>
+    </figure>
+
+    <p>
+        Five chained zero-new-byte offline queries inside <code>Focaloop v0.5.8</code> (<code>c93.focaloop.tar.zst</code>, 14 samples &times; 339 features, network sockets blocked) confirm bulk transcriptomic separation without linking repeat abundance to adenosine break strength. Nuclear helix-mapped read depth distinguishes RNA from DNA globally (<code>NUC_HELIX_MAPPED_READS coef = &minus;5.79</code>, <code>padj = 7.14&times;10<sup>&minus;6</sup></code>, concordant on technical split). Yet stratifying <em>A. intermedia</em> transcriptomes by high versus low repeat expression fails selection-adjusted significance across every mitochondrial editing and break metric (<code>padj = 1.0</code>, <code>technical_concordant = false</code>), leaving repeat diversification best explained by generalized nucleic-acid or host-pathogen turnover rather than base-specific RNA marking.
+    </p>
+
+    <figure>
+        <img src="images/conjecture_93_fig4.png" alt="Figure 4 showing nuclear helix-array domain architectures across 7 RNA runs and 5 chained zero-new-byte offline Focaloop v0.5.8 contrasts">
+        <figcaption><strong>Figure 4. Domain co-fusion architecture and offline <code>Focaloop v0.5.8</code> expression contrasts.</strong> <strong>A</strong>, Counts of assembled nuclear repeat-nuclease proteins versus tripartite repeat-nuclease-ligase fusions across seven RNA-seq assemblies, with zero ligase-only arrays observed. <strong>B</strong>, Discovery coefficients and selection-adjusted p-values across five chained offline <code>metaloop</code> queries (14 samples &times; 339 features, <code>new_bytes = 0</code>).</figcaption>
+    </figure>
+
+    <h2 id="ledger">4. Primary Evidence Ledger</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Probe / Resource</th><th>Accessions &amp; Scope</th><th>Key Verified Result</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><em>A. intermedia</em> Culture RNA vs DNA</td><td>RNA: <code>SRR8447379</code>, <code>SRR8447378</code>, <code>SRR5396453</code>, <code>SRR8447778</code>; DNA: <code>SRR30507790</code>, <code>SRR14932599</code>, <code>SRR38145046</code> (45,389 bp mtDNA)</td><td>196 strict sites (66 A, 83 U, 15 C, 32 G): 129,457/131,645 (98.34%) RNA doubled vs 249,027/249,116 (99.96%) DNA single; pos-0 DNA template starts 207.54/site vs 4.68 unedited (<code>p = 1.47e-12</code>), yet <code>A</code> (131.9) trails <code>U</code> (275.7) and <code>G+C</code> (193.4; Fisher <code>p = 0.758</code>).</td></tr>
+                <tr><td>Comparators &amp; Uncultured Clade</td><td>Comparators: <code>SRR33745826</code> (<em>Arcella</em> sp.), <code>SRR8447768</code> (<em>Netzelia</em>), <code>SRR8447779</code> (<em>Cyclopyxis</em>); eDNA: <code>SRR26590653</code>, <code>SRR11830844</code>, <code>SRR22372508</code>, <code>SRR37794294</code>, <code>SRR35066829</code>, <code>SRR22746140</code>, <code>ERR15371723</code>, <code>SRR22388220</code>, <code>SRR31947664</code>, <code>SRR28154514</code></td><td>21 Logan scans + 14 raw SRA streams (1.029B reads); 237 clean arrays (227 62%-ID families). <code>MI max = 0.00264 bits</code> (<code>p = 0.095</code>); LOLO-A rank-1 = 0/58 (<em>A. int.</em>) and 12/129 (uncultured) vs 10.04/129 helix-swapped (<code>p = 0.273</code>).</td></tr>
+                <tr><td>3D Modeling &amp; PDB Controls</td><td>12 <code>OmegaFold</code> structures + RCSB PDBs <code>4M57</code>, <code>5I9G</code>, <code>1M0I</code>, <code>1MK0</code>, <code>1A0I</code>, <code>3S0X</code> via <code>c93_tm_kabsch</code></td><td>Native 15-aa single helices (<code>pLDDT 63.2&ndash;85.5</code>, pitch 19.7&ndash;21.5 &Aring;) score <code>TM &le; 0.202</code> vs PPR hairpins, matching <code>Decoy_34707_HSWAP</code> (<code>pLDDT 86.8</code>, <code>TM 0.217</code>); E&ndash;D pocket 5.45&ndash;6.49 &Aring;.</td></tr>
+                <tr><td>Selection &amp; Offline <code>Focaloop</code></td><td><code>BUSHWHACKER</code> <code>cox1</code> (16 taxa, 3,780 nt); <code>HyPhy 3</code> (42 nucleases, 150 units); <code>silverback:c93.focaloop.tar.zst</code> (<code>zstd -tv</code> exit 0)</td><td><code>BUSHWHACKER</code> tree MDL 13,883.5 nats; repeat <code>BUSTED p = 6.58e-6</code> vs nuclease <code>p = 0.078</code> &amp; <code>RELAX K = 1.18</code> (<code>p = 0.257</code>); 5 offline queries (<code>new_bytes = 0</code>, sockets blocked): q2 <code>NUC_HELIX_MAPPED_READS padj = 7.14e-6</code>, q5 high-vs-low helix <code>padj = 1.0</code>.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="foot-nav">
+        <span><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to EvoMeter Scorecard</a> &bull; <a href="../index.html">Home</a></span>
+        <span>Pure In-House Stack: SQUINT v0.2.5 &bull; WALRUS &bull; BUSHWHACKER &bull; HyPhy 3 &bull; OmegaFold &bull; Focaloop v0.5.8</span>
+    </footer>
+</div>
+</body>
+</html>
