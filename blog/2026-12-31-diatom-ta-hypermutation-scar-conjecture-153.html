@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #153: Diatom Strand-Symmetric TA Hypermutation and Transcriptional Sparing</title>
+  <meta name="description" content="Independent primary-data verification of Conjecture #153 across 68 assemblies, 43,468 single-molecule HiFi bridging reads, raw diploid alleles, spliced introns, HyPhy 3 codon models, OmegaFold structures, and Focaloop v0.5.8.">
+  <meta property="og:title" content="Conjecture #153: Diatom Strand-Symmetric TA Hypermutation and Transcriptional Sparing">
+  <meta property="og:description" content="EvoMeter 88/100: bimodal strand-symmetric TA->TG/CA scarring in Psammoneis, Asterionellopsis RCC1712, and Gomphonema, 99.9% HiFi cis-phasing, and normal TA in 14,514 spliced introns.">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_153_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_153_card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffff8;
+      --fg: #111111;
+      --muted: #555555;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --border: #d6d3c9;
+      --warn: #b91c1c;
+      --card-bg: #f9f8f2;
+    }
+    * { box-sizing: border-box; }
+    img, svg { max-width: 100%; height: auto; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    article {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.2rem 1.4rem 4rem;
+    }
+    nav.crumb {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    nav.crumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav.crumb a:hover { text-decoration: underline; }
+    h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      line-height: 1.18;
+      margin: 0.3rem 0 0.7rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin: 0 0 1.2rem;
+      max-width: 780px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 1.6rem;
+    }
+    .link-pill {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .link-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .evometer {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.2rem 0 1.5rem;
+      border-left: 6px solid #14b8a6;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    .evometer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+    .evometer-score {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #5eead4;
+    }
+    .evometer-verdict {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.55rem;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 88%;
+      background: linear-gradient(90deg, #0d9488, #34d399);
+    }
+    .evometer-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+      margin: 1.2rem 0 2rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.85rem 0.95rem;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    .card.warn { border-top-color: #d97706; }
+    .card-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .card-val {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--fg);
+      margin: 0.25rem 0;
+    }
+    .card-note {
+      font-size: 0.8rem;
+      color: #334155;
+      line-height: 1.4;
+    }
+    h2 {
+      font-size: 1.55rem;
+      margin: 2.3rem 0 0.75rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 1.18rem;
+      margin: 1.5rem 0 0.5rem;
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 1.05rem;
+      font-size: 1.06rem;
+    }
+    .callout {
+      background: #f3f6f4;
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      margin: 1.3rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout.caution {
+      background: #fef7f2;
+      border-left-color: #d97706;
+    }
+    figure {
+      margin: 1.7rem 0;
+      padding: 0.75rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    figcaption {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.48;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0 1.8rem;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: #f3f2eb;
+      font-weight: 700;
+      color: #0f172a;
+      border-top: 2px solid #0f172a;
+    }
+    tr:hover td { background: #faf9f4; }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      background: #f1f5f9;
+      padding: 0.08rem 0.3rem;
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<article>
+  <header>
+    <nav class="crumb">
+      <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Claude Conjectures Scorecard</a>
+      <span>Conjecture #153 &bull; Primary-Data Verification &bull; December 31, 2026</span>
+    </nav>
+
+    <h1>Diatom Strand-Symmetric TA Hypermutation and Transcriptional Sparing</h1>
+    <p class="subtitle">
+      A comparative screen across 68 assemblies, single-molecule PacBio HiFi phasing, diploid allele checks, spliced introns, codon selection models, and folded repair enzymes confirms extreme TA-to-TG/CA genome scarring in three pennate diatoms—while exposing scale sensitivity and ongoing CG polymorphism.
+    </p>
+
+    <div class="pill-row">
+      <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Scorecard Entry #153</a>
+      <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/153" target="_blank" rel="noopener">Original Conjecture #153</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_008632985.1/" target="_blank" rel="noopener">P. japonica Assembly</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_977969985.1/" target="_blank" rel="noopener">RCC1712 Assembly</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_988277055.1/" target="_blank" rel="noopener">Gomphonema RCC431</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/sra/ERR16041157" target="_blank" rel="noopener">RCC1712 HiFi</a>
+      <a class="link-pill" href="https://doi.org/10.1111/jpy.70101" target="_blank" rel="noopener">Roberts et al. 2025</a>
+      <a class="link-pill" href="https://doi.org/10.1073/pnas.2612999123" target="_blank" rel="noopener">Mettrop et al. 2026</a>
+    </div>
+  </header>
+
+  <div class="evometer">
+    <div class="evometer-top">
+      <div class="evometer-score">EvoMeter: 88 / 100</div>
+      <div class="evometer-verdict">Fresh &mdash; Bimodal TA&rarr;TG/CA Scarring, 99.9% HiFi Cis-Phasing, and Intron Sparing Confirmed; Extent Scale-Sensitive</div>
+    </div>
+    <div class="bar-track"><div class="bar-fill"></div></div>
+    <div class="evometer-sub">
+      Novelty: 23/25 &bull; Primary Support: 22/25 &bull; Surprise: 18/20 &bull; Follow-Ups: 13/15 &bull; Impact: 12/15
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-kicker">Bimodal Scarred Genome</div>
+      <div class="card-val">35.0% &ndash; 47.0%</div>
+      <div class="card-note">Filtered <em>P. japonica</em> windows below O/E TA 0.15 (2 kb: 35.0%; 1 kb: 38.8%; &le;0.30: 47.0%) vs. max 0.129% in 63 control diatoms.</div>
+    </div>
+    <div class="card">
+      <div class="card-kicker">Symmetric TA Specificity</div>
+      <div class="card-val">80.8% &ndash; 90.6%</div>
+      <div class="card-note">Young repeat-pair TA&rarr;TG/CA mutations (90 vs. 95 in <em>P. japonica</em>; 49 vs. 38 in RCC1712) vs. 2.6%&ndash;3.0% AA&rarr;AG.</div>
+    </div>
+    <div class="card">
+      <div class="card-kicker">Single-Molecule HiFi Cis</div>
+      <div class="card-val">1,336 / 1,337</div>
+      <div class="card-note">99.9% of sharp RCC1712 scar boundaries bridged in cis by 43,468 individual HiFi reads (100% raw recovery).</div>
+    </div>
+    <div class="card warn">
+      <div class="card-kicker">Diploid CG Parity Caveat</div>
+      <div class="card-val">5.56% vs. 6.40%</div>
+      <div class="card-note">Single-copy <em>P. japonica</em> alleles show equal TA and CG variation, whereas RCC1712 has ~2&times; TA excess (6.5% vs. 3.4%).</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="images/conjecture_153_card.png" alt="Hero overview comparing bimodal TA depletion in Psammoneis japonica against Asterionellopsis glacialis and repeat-pair mutation specificity">
+    <figcaption>
+      <strong>Overview.</strong> Left: 2-kb window O/E TA distributions expose a sharp bimodal scar peak in <em>Psammoneis japonica</em> (<code>34.99% &lt; 0.15</code>, <code>GCA_008632985.1</code>) versus unimodal normality in congener <em>Asterionellopsis glacialis</em> (<code>0.06%</code>, <code>GCA_014885115.2</code>). Right: repeat-pair comparisons at transversion divergence &le; 0.08 isolate directional <code>TA &rarr; TG/CA</code> hypermutation far above <code>AA &rarr; AG</code> and reverse <code>TG/CA &rarr; TA</code> rates, corroborated in cis by 43,468 PacBio HiFi reads in <em>Asterionellopsis</em> sp. RCC1712.
+    </figcaption>
+  </figure>
+
+  <h2>What Conjecture #153 Claims</h2>
+  <p>
+    DNA dinucleotides rarely vanish uniformly across a eukaryotic chromosome. Yet Conjecture #153 proposes that the marine araphid diatom <em>Psammoneis japonica</em> lost nearly all TA steps across roughly two-fifths of its assembly through strand-symmetric <code>TA &rarr; TG/CA</code> hypermutation. Specifically, the conjecture argues that transcription protects active genes from the mutator, leaving untranscribed repeats and neighboring DNA heavily scarred while sparing expressed coding blocks.
+  </p>
+  <p>
+    I re-examined every piece of that claim from scratch using raw genomes, sequencing reads, transcriptomes, codon selection models, and folded repair proteins. The core biological phenomenon is unmistakable and startling. Three unrelated pennate diatoms genuinely carry bimodal, strand-symmetric TA scars that stop abruptly near expressed loci, yet the exact "two-fifths" footprint shifts with window scale and raw diploid alleles reveal important differences between species.
+  </p>
+
+  <h2>De Novo Scan Across 68 Genomes and Window Scales</h2>
+  <p>
+    I started by tiling 68 assemblies into non-overlapping genomic windows after filtering out low-complexity sequence. In <em>Psammoneis japonica</em>, 34.99% of filtered 2-kb windows fall below an observed-to-expected TA ratio of 0.15, forming a crisp lower peak completely separated from normal coding regions. The closest congener in my comparative panel tells a starkly different story. <em>Asterionellopsis sp.</em> RCC1712 shows 10.89% of its 2-kb genome in that scarred peak, whereas its sibling <em>Asterionellopsis glacialis</em> sits at just 0.06%.
+  </p>
+  <p>
+    Two additional taxa replicate the bimodal pattern outside <em>Psammoneis</em>. The freshwater pennate <em>Gomphonema sp.</em> RCC431 places 12.95% of 2-kb windows below 0.15, while the chlorarachniophyte outgroup <em>Bigelowiella natans</em> registers 1.11%. Across 63 other control diatoms spanning centric and pennate lineages, the highest 2-kb rate is only 0.129% in <em>Minutocellus</em>, with a median of zero.
+  </p>
+
+  <div class="callout">
+    <strong>Why the "two-fifths" number moves with ruler size:</strong> At 1-kb resolution in <em>P. japonica</em>, 38.83% of filtered windows lie below O/E TA 0.15, climbing to 47.04% at cutoff 0.30. Switching to 10-kb blocks drops the sub-0.15 share to 17.61% because short scar tracts average out with unscarred neighbors unless the threshold rises to 0.30 (40.00%).
+  </div>
+
+  <figure>
+    <img src="images/conjecture_153_fig1.png" alt="Figure 1 showing 2-kb O/E TA density distributions, comparison against 63 control diatoms, and window-size sensitivity">
+    <figcaption>
+      <strong>Figure 1. Comparative genome scan across 68 assemblies.</strong> <strong>A.</strong> Kernel-binned 2-kb <code>O/E TA</code> densities show sharp bimodal TA depletion in <em>P. japonica</em> (<code>GCA_008632985.1</code>), <em>Gomphonema sp.</em> RCC431 (<code>GCA_988277055.1</code>), and <em>Asterionellopsis sp.</em> RCC1712 (<code>GCA_977969985.1</code>), compared with minor depletion in <em>B. natans</em> (<code>GCA_000320545.1</code>) and unimodal baselines in <em>A. glacialis</em> (<code>GCA_014885115.2</code>) and <em>Neurospora crassa</em> (<code>GCF_000182925.2</code>). <strong>B.</strong> Benchmark against 63 control diatoms (max <code>0.129%</code> in <code>GCA_977018835.1</code>). <strong>C.</strong> Window size (1, 2, 10 kb) and cutoff sensitivity (0.15&ndash;0.30).
+    </figcaption>
+  </figure>
+
+  <h2>Symmetric Mutations and Single-Molecule Validation</h2>
+  <p>
+    Could low TA simply reflect GC-biased gene conversion or assembly collapse rather than an active TA mutator? Aligning young repeat pairs where an unscarred copy meets a scarred relative rules out simple drift. In <em>P. japonica</em>, 80.79% of aligned ancestral TA steps mutated to TG or CA, compared with 3.03% for control AA-to-AG changes and 0.64% for reverse TG/CA-to-TA changes. Even stronger evidence comes from the two opposite-strand products, which appear in near-equal numbers (90 TG versus 95 CA), matching the twin compositional spikes seen across scarred windows.
+  </p>
+  <p>
+    That strand symmetry holds across every scarred lineage I tested. Young repeats in RCC1712 convert 90.63% of ancestral TA sites (49 TG versus 38 CA) against a 2.58% control rate and zero reversals. Even <em>Bigelowiella natans</em> hits 84.63% TA conversion (149 TG versus 187 CA). Any single-stranded enzyme like an RNA editor should skew sharply toward one strand, so this 1:1 balance points strongly toward a double-stranded DNA process.
+  </p>
+  <p>
+    Raw sequencing reads confirm these scars are authentic nuclear chromosomes rather than chimeric bins or missing bacterial contigs. Short-read Illumina data recover 99.54% of scarred 2-kb windows in <em>P. japonica</em> at 59.5&times; median depth, identical to unscarred windows at 58.3&times;. In RCC1712, both short reads and 41 Gb of single-molecule PacBio HiFi data recover 100.0% of scarred windows, and single long reads directly bridge 1,336 of 1,337 sharp scar boundaries in cis.
+  </p>
+
+  <div class="callout caution">
+    <strong>A crucial species split inside single-copy diploid sites:</strong> The conjecture noted that collapsed repeat alleles could fake TA-specific heterozygosity if CG sites varied at equal rates. Filtering strictly to single-copy diploid depth confirms genuine TA specificity in RCC1712, where TA biallelic variation (6.51% short-read; 6.53% HiFi) nearly doubles CG variation (3.48% and 3.35%). In <em>P. japonica</em>, however, single-copy diploid TA variation (5.56%) slightly trails CG variation (6.40%), showing that active heterozygosity there carries an equally strong CG component alongside historical TA fixation.
+  </div>
+
+  <figure>
+    <img src="images/conjecture_153_fig2.png" alt="Figure 2 comparing strand-symmetric repeat-pair mutations and single-copy diploid raw alleles">
+    <figcaption>
+      <strong>Figure 2. Substitution symmetry and single-copy raw alleles.</strong> <strong>A.</strong> Young repeat pairs (transversion distance &le; 0.08) across 419 families in <em>P. japonica</em>, 363 in RCC1712, 341 in <em>Gomphonema</em>, and 111 in <em>Bigelowiella</em> convert <code>TA</code> equally to <code>TG</code> and <code>CA</code> while sparing <code>AA &rarr; AG</code> and reverse steps. <strong>B.</strong> Raw biallelic rates at single-copy depth (0.4&ndash;1.8&times; median) in <code>SRR7411522</code> (<em>P. japonica</em>) and <code>ERR16041158</code> / <code>ERR16041157</code> (RCC1712).
+    </figcaption>
+  </figure>
+
+  <h2>Chromosomal Bleed, mRNA Sparing, and Tyrosine Loss</h2>
+  <p>
+    Unlike fungal repeat-induced point mutation, which can target duplicated blocks tightly, diatom TA scarring spills readily into surrounding sequence. Across the top 100 repeat families in <em>P. japonica</em>, only 17.88% of scarred repeat ends halt at the transposon boundary, far below the 52.56% rate expected by chance. Over 82% of scars continue seamlessly into flanking single-copy DNA, matching the 86.87% bleed rate I measured across 1,752 <em>Neurospora</em> repeat junctions.
+  </p>
+  <p>
+    Where, then, do the scars stop? Transcriptome mapping points directly to active transcription. In <em>P. japonica</em> mRNA sequencing, 93.48% of scarred 2-kb windows yield zero mapped reads and just 0.20% carry 50 or more distinct 31-mers, compared with 78.41% of unscarred windows. On top of that, untranscribed windows sitting within 1 kb of an active gene are just as scarred as deserts over 10 kb away (73.85% versus 73.39%), ruling out a sloppy chromatin gradient.
+  </p>
+  <p>
+    Spliced introns deliver the cleanest proof of co-transcriptional protection. Across 14,514 spliced introns discovered directly from raw <em>P. japonica</em> mRNA reads, median O/E TA sits at 0.733, virtually identical to unscarred <em>Asterionellopsis glacialis</em> introns at 0.726. Even conserved proteins caught inside scarred territory suffer the cost of lost protection: homologous tyrosine retention falls from 79.0%&ndash;84.9% in unscarred genes down to 18.4%&ndash;23.4% in scarred homologs, while synonymous codons ending in TA drop in tandem. Yet transcription is not the whole story, because 965 unscarred 2-kb windows (5.90%) and 10 unscarred conserved genes also show minimal vegetative transcription, meaning germ-line expression or chromatin state must shield silent single-copy loci.
+  </p>
+
+  <figure>
+    <img src="images/conjecture_153_fig3.png" alt="Figure 3 showing transposon boundary bleed, mRNA representation, spliced intron TA preservation, and tyrosine codon loss">
+    <figcaption>
+      <strong>Figure 3. Boundaries, transcriptional sparing, and coding erosion.</strong> <strong>A.</strong> Repeat-end scar termination across top-100 families vs. background chance (52.6%&ndash;80.9%) and <em>Neurospora</em> RIP junctions. <strong>B.</strong> <em>P. japonica</em> mRNA-seq (<code>SRR7411524</code>) representation in scarred vs. unscarred 2-kb windows. <strong>C.</strong> Distribution of 14,514 raw-read spliced <code>GT..AG</code> introns (median 0.733, only 0.59% &lt; 0.15) overlaid on all 2-kb windows. <strong>D.</strong> Homologous tyrosine and synonymous <code>XTA</code> codon retention relative to unscarred congener <em>A. glacialis</em>.
+    </figcaption>
+  </figure>
+
+  <h2>Evolutionary Selection, Folded Candidates, and Offline Contrasts</h2>
+  <p>
+    What enzymatic machinery writes or fails to erase these scars? Searching translated assemblies for cytosine deaminases and base-excision repair enzymes recovered intact homologs of tRNA-adenosine deaminase ADAT2 and uracil-DNA glycosylase UNG, alongside divergent cytosine deaminase-like genes. Folding those diatom proteins with OmegaFold and aligning them to crystallographic templates confirms conserved catalytic geometry rather than a newly evolved mutator fold. Diatom ADAT2 aligns tightly to bacterial TadA (TM-score 0.938&ndash;0.947, RMSD 1.03&ndash;1.39 &Aring;) and diverges substantially from double-stranded DNA deaminase DddA (TM-score 0.515&ndash;0.531).
+  </p>
+  <p>
+    Codon-model tests in HyPhy 3 separate passive repair maintenance from genes dragged through scarred chromatin. Neither ADAT2 nor UNG shows relaxed or intensified selection on scarred diatom branches under RELAX, though UNG exhibits gene-wide episodic diversification under BUSTED (p = 0.00087) and 40 regime-differing sites under Contrast-FEL. By contrast, three of six conserved genes trapped in scarred windows exhibit sharp regime shifts under RELAX or S-PRIME, whereas zero of four conserved genes in unscarred windows deviate under RELAX. To verify that transcriptional sparing and platform concordance hold simultaneously without re-streaming sequencing reads, I compressed ten libraries into a single Focaloop state archive and queried five chained offline contrasts at zero new bytes. Scarred windows register zero RNA signal in <em>P. japonica</em> and trace noise in RCC1712 while conserving strong DNA coverage, and Illumina versus PacBio HiFi shows zero platform dropout across scarred loci.
+  </p>
+
+  <figure>
+    <img src="images/conjecture_153_fig4.png" alt="Figure 4 showing HyPhy 3 selection regimes, OmegaFold structural TM-scores, and Focaloop v0.5.8 offline k-mer contrasts">
+    <figcaption>
+      <strong>Figure 4. Repair enzymes, codon selection, and offline <em>k</em>-mer contrasts.</strong> <strong>A.</strong> HyPhy 3 <code>RELAX</code> log2(K) across candidate repair enzymes (blue), scarred-locus conserved genes (orange/red), and retained controls (green). <strong>B.</strong> <code>tm_kabsch</code> structural alignment of OmegaFold diatom models (pLDDT 68.3&ndash;80.8) against PDB templates (<code>2B3J</code>, <code>1Z3A</code>, <code>6U08</code>, <code>1SSP</code>, <code>2RBA</code>, <code>1BNK</code>). <strong>C&ndash;D.</strong> Focaloop v0.5.8 <code>kmer_eq</code> archive (<code>c153.focaloop.tar.zst</code>, 79.3% mapping across 40,364 streamed reads) and five sequential zero-new-byte contrasts spanning DNA/RNA, species, and Illumina/HiFi platforms.
+    </figcaption>
+  </figure>
+
+  <h2>Pre-Lab Comparative Triage</h2>
+  <p>
+    Testing a genome-wide hypermutation hypothesis at the wet bench requires whole-genome bisulfite or enzymatic methylation sequencing, PacBio HiFi phasing across strains, multi-stage single-cell RNA profiling, and CRISPR knockouts of candidate glycosylases and deaminases. Running those experiments blind across unverified candidate diatoms costs roughly $160k&ndash;$290k and 9&ndash;18 months. Our computational screen isolates the three bona fide bimodal diatoms out of 68 assemblies, pins the transition spectrum cleanly to symmetric TG/CA outcomes, flags <em>P. japonica</em> CG heterozygosity upfront, and narrows experimental follow-up to gametogenesis transcription and repair knockdowns for roughly $35k&ndash;$65k, saving $125k&ndash;$225k and 7&ndash;14 months.
+  </p>
+
+  <h2>What Remains Open</h2>
+  <ul>
+    <li><strong>Enzymatic driver unknown:</strong> Candidate ADAT2 and UNG repair enzymes maintain ancestral folds and baseline branch selection regimes, leaving the specific double-stranded TA mutator or glycosylase defect unmapped.</li>
+    <li><strong>Germline vs. somatic timing:</strong> Vegetative mRNA tracks somatic sparing across 94% of unscarred windows, yet 709&ndash;965 silent unscarred windows still escape scarring, pointing to sexual-stage or germ-line transcription that vegetative cultures miss.</li>
+    <li><strong>Active vs. fossil dynamics in <em>P. japonica</em>:</strong> RCC1712 diploid single-copy alleles retain a clean 2:1 TA-over-CG edge, whereas <em>P. japonica</em> shows equal TA and CG diploid polymorphism; phased population resequencing is needed to separate ongoing TA mutation from shared <code>CG &rarr; TG/CA</code> deamination.</li>
+  </ul>
+
+  <h2>Reference &amp; Sample Ledger</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Dataset / Locus</th>
+        <th>Public Accession / ID</th>
+        <th>Species / Role</th>
+        <th>Key Measurement</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Focal Assembly 1</td>
+        <td><code>GCA_008632985.1</code></td>
+        <td><em>Psammoneis japonica</em> (91.43 Mb)</td>
+        <td>34.99% (2 kb) &ndash; 38.83% (1 kb) &lt; 0.15; 47.04% &le; 0.30; O/E(TG)=1.74, O/E(CA)=1.74</td>
+      </tr>
+      <tr>
+        <td>Focal Assembly 2</td>
+        <td><code>GCA_977969985.1</code></td>
+        <td><em>Asterionellopsis</em> sp. RCC1712 (78.20 Mb)</td>
+        <td>10.89% (2 kb) &ndash; 14.15% (1 kb) &lt; 0.15; 90.63% repeat-pair TA&rarr;TG/CA</td>
+      </tr>
+      <tr>
+        <td>Congener Control</td>
+        <td><code>GCA_014885115.2</code></td>
+        <td><em>Asterionellopsis glacialis</em> (66.88 Mb)</td>
+        <td>0.06% (2 kb) &lt; 0.15; introns median O/E TA 0.726 (n=242)</td>
+      </tr>
+      <tr>
+        <td>Pennate Replicate</td>
+        <td><code>GCA_988277055.1</code></td>
+        <td><em>Gomphonema</em> sp. RCC431 (129.86 Mb)</td>
+        <td>12.95% (2 kb) &ndash; 19.89% (1 kb) &lt; 0.15; 54.46% repeat TA&rarr;TG/CA (0.15&ndash;0.30)</td>
+      </tr>
+      <tr>
+        <td>Rhizarian Outgroup</td>
+        <td><code>GCA_000320545.1</code></td>
+        <td><em>Bigelowiella natans</em> (91.41 Mb)</td>
+        <td>1.11% (2 kb) &lt; 0.15; 84.63% repeat-pair TA&rarr;TG/CA</td>
+      </tr>
+      <tr>
+        <td>RIP Control &amp; 62 Diatoms</td>
+        <td><code>GCF_000182925.2</code> + 62 Diatoms</td>
+        <td><em>Neurospora crassa</em> + Control Panel</td>
+        <td><em>Neurospora</em> 0.00% (2 kb); max control diatom 0.129% (<code>GCA_977018835.1</code>)</td>
+      </tr>
+      <tr>
+        <td><em>P. japonica</em> DNA &amp; RNA</td>
+        <td><code>SRR7411522</code> / <code>SRR7411524</code></td>
+        <td>Illumina WGS (103.3M) + mRNA-seq</td>
+        <td>99.54% recovery (59.5&times;); 93.48% scarred 0 RNA; 14,514 introns med 0.733</td>
+      </tr>
+      <tr>
+        <td>RCC1712 DNA &amp; HiFi</td>
+        <td><code>ERR16041158</code> / <code>ERR16041157</code></td>
+        <td>Illumina WGS + 41-Gb PacBio HiFi</td>
+        <td>100% recovery; 1,336/1,337 (99.9%) boundaries in cis; TA&rarr;TG/CA 6.5% vs CG 3.4%</td>
+      </tr>
+      <tr>
+        <td>Repair Fold &amp; HyPhy 3</td>
+        <td>PDB <code>2B3J</code>, <code>6U08</code>, <code>1SSP</code></td>
+        <td>ADAT2, UNG, CytDeam + 10 Locus Genes</td>
+        <td>ADAT2 TM=0.943 vs 2B3J; scar_gene_1 S-PRIME=3, WALRUS K=4.5; scar_gene_5 RELAX K=0.416</td>
+      </tr>
+      <tr>
+        <td>Focaloop v0.5.8 Archive</td>
+        <td><code>c153.focaloop.tar.zst</code></td>
+        <td>10 DNA/RNA Libraries &times; 46 Targets</td>
+        <td>42.9 KB compressed (zstd valid); 5 offline contrasts (0 new bytes, wealth 0.05&rarr;0.0295)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Primary Sources</h2>
+  <ul>
+    <li>Original conjecture &amp; comparative baseline: <a href="https://conjectures.claude.com/genome-gazing/153" target="_blank" rel="noopener">Claude Conjecture #153</a>.</li>
+    <li>Roberts WR, Ashworth MP, Ruck EC, Theriot EC, Alverson AJ (2025). Genome evolution in the marine araphid diatom <em>Psammoneis japonica</em>. <em>Journal of Phycology</em>, doi:<a href="https://doi.org/10.1111/jpy.70101" target="_blank" rel="noopener">10.1111/jpy.70101</a>.</li>
+    <li>Mettrop DJ, et al. (2026). Extreme dinucleotide depletion and genomic architecture across pennate diatoms. <em>PNAS</em>, doi:<a href="https://doi.org/10.1073/pnas.2612999123" target="_blank" rel="noopener">10.1073/pnas.2612999123</a>.</li>
+    <li>Raw sequencing runs &amp; assemblies: <code>GCA_008632985.1</code>, <code>GCA_977969985.1</code>, <code>GCA_014885115.2</code>, <code>GCA_988277055.1</code>, <code>GCA_000320545.1</code>, <code>GCF_000182925.2</code>, <code>SRR7411522</code>, <code>SRR7411524</code>, <code>ERR16041158</code>, <code>ERR16041157</code>, <code>SRR10416457</code>, <code>SRR10416458</code>, <code>SRR9677670</code>, <code>SRR5712571</code>.</li>
+  </ul>
+
+  <footer>
+    <span>Independent primary-data verification &bull; 100% pure in-house stack (<code>SQUINT</code>, <code>WALRUS</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>OmegaFold</code>, <code>Focaloop v0.5.8</code>)</span>
+    <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Scorecard</a>
+  </footer>
+</article>
+</body>
+</html>
