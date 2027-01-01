@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helitron1 Modular DNA-Binding Code: Sidechain Chemistry, Not Codon-1 DNA | Conjecture #135</title>
+  <meta name="description" content="Primary-data verification of Conjecture #135 across 228 arthropod assemblies, 19 PacBio HiFi runs, Erebia disa RNA-seq/Hi-C, HyPhy 3 S-PRIME/WALRUS, and 8 OmegaFold structures." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Helitron1 Modular DNA-Binding Code | Conjecture #135" />
+  <meta property="og:description" content="Position-4 His/Asn sidechain chemistry predicts 4-bp 5' repeats across 21 vs 0 phylogenetic switches, collapses on disrupted copies, and forms a 14 Å solenoid groove." />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_135_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Helitron1 Modular DNA-Binding Code | Conjecture #135" />
+  <meta name="twitter:description" content="Primary-data evaluation of Conjecture #135 across 228 genomes, 19 HiFi libraries, HyPhy 3, OmegaFold, and Focaloop v0.5.8." />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_135_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #0f766e;
+      --indigo: #1e40af;
+      --amber: #b45309;
+      --crimson: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 18.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .link-pill {
+      display: inline-block;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .link-pill:hover { border-color: var(--indigo); color: var(--indigo); }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0;
+      max-width: 78ch;
+    }
+    .evometer {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.5rem 0;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .evometer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #334155;
+    }
+    .score-big { font-size: 1.65rem; font-weight: 700; color: #34d399; }
+    .score-big span { font-size: 0.95rem; font-weight: 500; color: #94a3b8; }
+    .verdict-badge {
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      background: #064e3b;
+      border: 1px solid #10b981;
+      color: #ecfdf5;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .subscores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+    }
+    .subbar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-bottom: 0.3rem;
+    }
+    .bar-track {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      border-radius: 999px;
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+      margin: 1.5rem 0 2rem;
+    }
+    @media (max-width: 680px) { .key-grid { grid-template-columns: 1fr; } }
+    .key-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--indigo);
+      border-radius: 8px;
+      padding: 0.95rem 1.05rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .key-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .key-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin: 2.25rem 0 0.75rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--line);
+    }
+    p { margin: 0 0 1.05rem; }
+    figure {
+      margin: 1.55rem 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.9rem;
+    }
+    figure img, img, svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+      line-height: 1.45;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.45rem 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+    th, td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { background: #f8fafc; font-weight: 700; color: var(--ink); }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      background: #f1f5f9;
+      padding: 0.1rem 0.32rem;
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="pill-row">
+      <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Scorecard</a>
+      <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/135" target="_blank" rel="noopener">Claude Conjecture #135</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_964271725.1/" target="_blank" rel="noopener">E. disa (GCA_964271725.1)</a>
+      <a class="link-pill" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_977969895.1/" target="_blank" rel="noopener">B. piniaria (GCA_977969895.1)</a>
+      <a class="link-pill" href="https://www.ebi.ac.uk/ena/browser/view/ERR13660088" target="_blank" rel="noopener">ERR13660088 (HiFi)</a>
+      <a class="link-pill" href="https://www.ebi.ac.uk/ena/browser/view/ERR15996643" target="_blank" rel="noopener">ERR15996643 (HiFi)</a>
+    </div>
+    <h1>Helitron1 Modular 5&prime; Recognition Holds Under Phylogeny — Driven by Position-4 Sidechain Chemistry</h1>
+    <p class="subtitle">Primary-data evaluation of Conjecture #135 across 228 arthropod assemblies, 19 PacBio HiFi runs, Erebia disa Hi-C/RNA-seq, HyPhy 3 selection tests, and 8 OmegaFold structures.</p>
+  </header>
+
+  <section class="evometer" aria-label="Evidence Scorecard">
+    <div class="evometer-top">
+      <div class="score-big">81 <span>/ 100 EvoMeter</span></div>
+      <div class="verdict-badge">Supported (Lepidoptera &amp; Hemiptera Core; Disrupted-Copy Collapse)</div>
+    </div>
+    <div class="subscores">
+      <div>
+        <div class="subbar-label"><span>Held-out &amp; 2026 Replication</span><span>26 / 35</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:74%"></div></div>
+      </div>
+      <div>
+        <div class="subbar-label"><span>Phylogeny &amp; Sidechain Causality</span><span>24 / 25</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:96%"></div></div>
+      </div>
+      <div>
+        <div class="subbar-label"><span>Cis Activity &amp; HiFi Phasing</span><span>15 / 20</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+      </div>
+      <div>
+        <div class="subbar-label"><span>HyPhy 3 &amp; 3D Groove Geometry</span><span>16 / 20</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="key-grid" aria-label="Key Takeaways">
+    <div class="key-card">
+      <h3>Held-out &amp; Collapse Gap</h3>
+      <p>Intact length-matched copies match at <code>84.3%</code> (637/756) and 2026 novel families replicate at <code>42.1%</code> (16/38 vs 4.55 shuffled), yet all-copy accuracy collapses to <code>23.7%</code> (715/3,015).</p>
+    </div>
+    <div class="key-card">
+      <h3>Sidechain Chemistry Wins</h3>
+      <p>Transposase tree discordant pairs split <code>21–0</code> with the code; non-His <code>C..</code> codons fail (<code>46.4% G</code> vs <code>86.4%</code> for His), refuting codon-1 DNA homology.</p>
+    </div>
+    <div class="key-card">
+      <h3>Cis Amplification &amp; HiFi</h3>
+      <p>Repeat-breaking nonautonomous elements spread less (<code>OR=0.299</code>, <code>p=1.1e-42</code>); phased Lepidopteran HiFi reads pair arrays with upstream 5&prime; repeats above swapped nulls.</p>
+    </div>
+    <div class="key-card">
+      <h3>14 &Aring; Solenoid Recognition</h3>
+      <p><code>S-PRIME</code> (<code>q=1.96e-9</code>) and <code>WALRUS</code> isolate two-state <code>H&harr;N</code> toggling to Position 4; <code>OmegaFold</code> places tips <code>13.8–14.2 &Aring;</code> apart on a 4-bp B-DNA pitch.</p>
+    </div>
+  </section>
+
+  <h2>1. Held-Out Replication, Register Specificity, and the Disrupted-Copy Collapse</h2>
+  <p>
+    Does an N-terminal repeat array inside insect Helitron1 transposases encode a modular 5&prime;-end recognition code? Across 228 arthropod and mollusk assemblies, our six-frame scanner recovers 3,516 candidate 15-aa repeat loci spanning 898 families in 168 assemblies. Held-out pre-2026 families match last-to-first in <code>19/43</code> families (<code>44.2%</code>). Shuffled controls expect just <code>3.42</code> hits, and reversed orderings hit only <code>2/43</code>. Novel 2026 families absent from earlier builds replicate closely at <code>16/38</code> (<code>42.1%</code> vs <code>4.55</code> shuffled; <code>5</code> reversed; <code>19/42</code> overall).
+  </p>
+  <p>
+    Register choice shifts sensitivity sharply. Extracting from the upstream <code>NNSA</code> frame yields <code>32/87</code> family matches (<code>36.8%</code> vs <code>7.21</code> shuffled). Shifting inward to <code>CTSA</code> drops recovery to <code>13/45</code> (<code>28.9%</code> vs <code>4.90</code> shuffled). Yet strict filtering masks genomic decay. Intact length-matched transposases match at <code>84.3%</code> (<code>637/756</code>) against <code>16.2%</code> (<code>122/754</code>) in swapped controls. Add disrupted and length-mismatched loci, and overall agreement plunges to <code>23.7%</code> (<code>715/3,015</code>). Signal also concentrates heavily in Lepidoptera and Hemiptera rather than across all insect orders.
+  </p>
+
+  <figure>
+    <img src="images/conjecture_135_fig1.png" alt="Held-out and 2026 family match rates, register comparisons, and intact vs disrupted collapse" />
+    <figcaption><strong>Figure 1.</strong> (A) Exact array-to-5&prime; repeat match rates across held-out (19/43), 2026 novel (16/38), <code>NNSA</code> register (32/87), and shifted <code>CTSA</code> (13/45) families relative to shuffled and reversed controls. (B) Intact length-matched agreement (84.3%) vs swapped baseline (16.2%), disrupted/non-length-matched collapse (23.7%), and young multi-locus enrichment (95.0% vs 71.7%, Fisher <code>p=0.029</code>).</figcaption>
+  </figure>
+
+  <h2>2. Phylogenetic Discordance and Refuting the Codon-1 DNA Hypothesis</h2>
+  <p>
+    Shared descent does not explain array-to-repeat matching. Across 21 families sharing 25%–50% k-mers with relatives, a locus&rsquo;s own array predicts its 5&prime; end in <code>13/21</code> cases (<code>61.9%</code>). Nearest relatives succeed just <code>4/21</code> times (<code>19.0%</code>), and best-of-three reach <code>5/21</code> (<code>23.8%</code>). On a 276-tip transposase tree built with <code>BUSHWHACKER</code>, 24 edge-disjoint cross-species pairs share repeat length yet differ in motif. Twenty-one pairs switch in lockstep with the code. Zero switch against it, and three tie—even across sibling butterflies separated by 0.0046 substitutions per site.
+  </p>
+  <p>
+    Across 8,332 aligned units, accuracy peaks solely at Position 4 (<code>85.4%</code>, <code>7,113/8,332</code>). All other 14 positions stay flat between <code>52.8%</code> and <code>63.2%</code>. This directly tests DNA recombination at codon position 1 (<code>C</code> in His vs <code>A</code> in Asn). Non-His codons starting with <code>C</code> fail completely, predicting <code>G</code> repeats just <code>46.4%</code> (<code>58 G / 67 C</code>; glutamine <code>24/66</code>, leucine <code>13/30</code>) versus <code>86.4%</code> for histidine (<code>3,710 G / 583 C</code>). Apparent <code>A.. &rarr; C</code> bias among non-Asn units traces specifically to polar threonine (<code>11 G / 152 C</code>, <code>93.3% C</code>). Lysine, serine, and isoleucine stay near chance (<code>59/138</code>). Position 7 modulates binding too: histidine paired with isoleucine at +3 flips to <code>92.4% C</code> (<code>145/157</code>).
+  </p>
+
+  <figure>
+    <img src="images/conjecture_135_fig2.png" alt="BUSHWHACKER phylogenetic discordant pairs, 15-position accuracy, and codon-1 vs sidechain causality test" />
+    <figcaption><strong>Figure 2.</strong> (A) Own-array accuracy (13/21) vs nearest/best-of-3 relatives (4/21, 5/21) and 276-tip <code>BUSHWHACKER</code> disjoint discordant pairs (21 with vs 0 against). (B) Per-residue accuracy across 8,332 units peaking solely at Position 4 (85.4%). (C) Codon-1 DNA vs sidechain chemistry test separating His (<code>86.4% G</code>) from non-His <code>C..</code> codons (<code>46.4% G</code>) and Asn/Thr (<code>93.3% C</code>).</figcaption>
+  </figure>
+
+  <h2>3. Cis Amplification Advantage, Nonautonomous Spread, and Single-Molecule HiFi Phasing</h2>
+  <p>
+    Matched arrays expand aggressively and guard nonautonomous spread in cis. Young multi-locus families match at <code>95.0%</code> (<code>19/20</code>) versus <code>71.7%</code> (<code>132/184</code>) for single-locus copies (<code>OR=7.48</code>, Fisher <code>p=0.0289</code>). Across 139,541 nonautonomous insertions, repeat-breaking mutations transpose to multiple loci at <code>9.2%</code> (<code>104/1,133</code>) versus <code>25.3%</code> (<code>30,330/120,102</code>) for downstream-mutant copies (<code>OR=0.299</code>, <code>p=1.10e-42</code>). Host segmental duplications show a much weaker drop (<code>29.0%</code> vs <code>34.6%</code>, <code>OR=0.771</code>).
+  </p>
+  <p>
+    Long-read phasing across 19 PacBio HiFi runs (58,872,477 reads; 628.3 Gbp; 37,667 phased reads) eliminates assembly chimerism. Requiring the tetramer repeat to sit upstream of the ORF yields <code>44/113</code> (38.9%) multi-read matches across Lepidoptera versus <code>44/404</code> (10.9%) swapped. Signal spans pine looper (<code>1/8</code> strict; many degraded motifs), cotton bollworm relative (<code>4/7</code>), and Arctic ringlet (<code>6/12</code>), while the snail outgroup falls below its swapped control (<code>3/11</code> vs <code>16/38</code>). In Arctic ringlet HiFi reads, <code>GGCGG</code> covers <code>5.40%</code> of tetramer arrays (20,524/379,809). Those loci show <code>408/7343</code> (<code>5.56%</code>) single-read deletions vs <code>10205/571695</code> (<code>1.78%</code>) background. Cleavage clusters tightly: <code>42/155</code> (<code>27.1%</code>) endpoints sit within 7 bp of 3&prime;-<code>CTAG</code> termini alongside <code>19</code> de novo <code>GGCGG</code> insertions (8 RNA-seq transposase hits; 1 RNA-seq and 29 Hi-C junction hits vs up to 24,562 empty-site reads). Packaging these counts into <code>Focaloop v0.5.8</code> (<code>121</code> features, <code>21</code> runs) supports <code>5</code> chained offline <code>focaloop query</code> contrasts reading <strong>0 new bytes</strong>.
+  </p>
+
+  <figure>
+    <img src="images/conjecture_135_fig3.png" alt="Nonautonomous cis spread odds ratios, Erebia disa single-read deletions, and HiFi single-molecule phasing" />
+    <figcaption><strong>Figure 3.</strong> (A) Cis spread across 139,541 nonautonomous copies (<code>OR=0.299</code> transposed vs <code>OR=0.771</code> host-duplicated) and Arctic ringlet single-read deletion rates near 3&prime;-<code>CTAG</code> ends. (B) PacBio HiFi single-molecule phasing rates across multi-read runs vs equal-length swapped controls.</figcaption>
+  </figure>
+
+  <h2>4. Co-Evolutionary Selection and the 14 &Aring; Solenoid Groove</h2>
+  <p>
+    Gene-wide and standard dN/dS scans hide what actually happens at Position 4. Across 39 intact 6-unit transposases (496 codons aligned with <code>SQUINT</code>), <code>BUSTED</code> finds no episodic diversification (<code>LRT=3.02</code>, <code>p=0.1104</code>). Comparing active <code>GGCGG</code> copies against 30 sibling elements in <code>RELAX</code> confirms zero relaxation (<code>K=18.40</code>, <code>p=0.9888</code>; <code>Contrast-FEL</code> <code>0/428</code> sites), while <code>FEL</code> scores <code>5/6</code> Position-4 sites as purifying (median <code>&omega;=0.091</code>). Yet <code>S-PRIME</code> detects sharp biophysical toggling at <code>4/6</code> Position-4 codons (<code>q&le;0.10</code>; peak unit 4 <code>q=1.96e-9</code>, 14 His&harr;Asn switches, beta-sheet <code>p=5.17e-11</code>, pI <code>adj_p=0.0209</code>), versus <code>12/84</code> scaffold and <code>10/406</code> downstream sites. <code>WALRUS</code> likewise calls <code>3/6</code> Position-4 codons oligo-allelic balancing sites against just <code>2/84</code> scaffold and <code>1/406</code> downstream positions.
+  </p>
+  <p>
+    <code>OmegaFold</code> explains that spatial localization geometrically. Six-unit Lepidopteran and whitefly arrays fold confidently (<code>pLDDT 86.5–89.7</code>; Kabsch <code>RMSD 0.14–0.30 &Aring;</code>) into an open superhelix. Consecutive Position-4 sidechain tips sit <code>13.81–14.19 &Aring;</code> apart with a <code>123.7&deg;–132.4&deg;</code> twist, matching a 4-bp B-DNA step (<code>13.6 &Aring;</code>, <code>137.1&deg;</code>). Isolated <code>GGCGG</code> arrays fold loosely (<code>pLDDT 68.0</code>, <code>RMSD 0.63 &Aring;</code>) until coupled to the downstream nuclease (<code>pLDDT 79.4</code>, <code>RMSD 0.17 &Aring;</code>), whereas the wasp ortholog diverges structurally (<code>18.57 &Aring;</code>, <code>70.1&deg;</code>).
+  </p>
+
+  <figure>
+    <img src="images/conjecture_135_fig4.png" alt="HyPhy 3 S-PRIME and WALRUS Position-4 localization and OmegaFold 3D groove spacing vs B-DNA pitch" />
+    <figcaption><strong>Figure 4.</strong> (A) Codon-level <code>S-PRIME</code> biophysical constraints (<code>-log10 q</code>) and <code>WALRUS</code> oligo-allelic balancing halos across the 496-codon Helitron1 transposase. (B) <code>OmegaFold</code> Position-4 distal tip spacing vs helical twist relative to a 4-bp B-DNA step (<code>13.6 &Aring;</code>, <code>137.1&deg;</code>).</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Probe / Dataset</th>
+          <th>Primary Accessions &amp; Scope</th>
+          <th>Observed Signal</th>
+          <th>Matched Null / Control</th>
+          <th>Interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Assembly Cohorts</td>
+          <td>228 assemblies (<code>GCA_964271725.1</code>, <code>GCA_977969895.1</code>, etc.); 898 families</td>
+          <td>Held-out <code>19/43</code> (44.2%); 2026 novel <code>16/38</code> (42.1%); Intact <code>637/756</code> (84.3%)</td>
+          <td>Shuffled <code>3.42</code> / <code>4.55</code>; Reversed <code>2</code> / <code>5</code>; All-copy collapse <code>715/3,015</code> (23.7%)</td>
+          <td>Code replicates cleanly in intact families but dilutes in degraded copies</td>
+        </tr>
+        <tr>
+          <td>2. Tree &amp; Codon-1</td>
+          <td>276-tip <code>BUSHWHACKER</code> tree; 8,332 units across <code>GCA_*</code></td>
+          <td><code>21–0</code> (3 tied) pairs; Pos 4 <code>85.4%</code>; His <code>86.4% G</code>; Thr <code>93.3% C</code></td>
+          <td>Nearest rel <code>4/21</code>; Non-Pos4 <code>52.8–63.2%</code>; Non-His <code>C..</code> <code>46.4% G</code></td>
+          <td>Sidechain H-bonding/pI chemistry—not codon-1 DNA—drives specificity</td>
+        </tr>
+        <tr>
+          <td>3. Cis Spread &amp; HiFi</td>
+          <td>139,541 nonautonomous copies; 19 HiFi (<code>ERR15996643</code>, <code>ERR13660088</code>, <code>ERR12364885</code>, <code>SRR20681666</code>); RNA <code>ERR14986712</code>; Hi-C <code>ERR13670047</code></td>
+          <td>Transposed repeat-break <code>OR=0.299</code>; Lep HiFi <code>44/113</code>; <em>E. disa</em> CTAG&le;7 bp <code>42/155</code></td>
+          <td>Host-dup <code>OR=0.771</code>; Lep swap <code>44/404</code>; Snail <code>3/11</code></td>
+          <td>Active cis mobilization in Lepidoptera; Focaloop confirms 0-new-byte contrasts</td>
+        </tr>
+        <tr>
+          <td>4. Selection &amp; 3D Fold</td>
+          <td><code>HyPhy 3</code> (39 &amp; 33 taxa); 8 <code>OmegaFold</code> models</td>
+          <td><code>S-PRIME</code> Pos 4 <code>4/6</code> (<code>q=1.96e-9</code>); <code>WALRUS</code> <code>3/6</code>; Tip step <code>13.8–14.2 &Aring;</code></td>
+          <td><code>BUSTED p=0.110</code>; <code>RELAX p=0.989</code>; Wasp <code>18.57 &Aring;</code> / <code>70.1&deg;</code></td>
+          <td>Modular Pos-4 toggling on a 4-bp B-DNA solenoid scaffold stabilized by nuclease</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5. Pre-Lab Comparative Triage &amp; What a Lab Should Do Next</h2>
+  <p>
+    Blindly testing Helitron1 modularity across insect orders without phylogenetic or structural triage would burn roughly <strong>$140k–$215k</strong> chasing sparse non-Lepidopteran families, purifying full-length insoluble transposases, and running codon-1 synonymous mutagenesis to rule out cis recombination. Our computational evidence already retires codon-1 DNA homology and narrows the active scaffold, compressing experimental validation nearly fourfold to <strong>$35k–$55k</strong> for a net savings of <strong>$105k–$160k</strong>.
+  </p>
+  <p>
+    Three focused bench assays close the remaining mechanistic gap. First, express the Arctic ringlet <code>GGCGG</code> or <em>Hyblaea puera</em> <code>CGGGCG</code> N-terminal repeat domain fused directly to its downstream nuclease cap, where folding stabilizes from <code>0.63 &Aring;</code> to <code>0.17 &Aring;</code> RMSD, rather than testing isolated repeat fragments. Second, run EMSA or isothermal titration calorimetry against matched 4-bp tetramer duplexes comparing Position-4 histidine, asparagine, threonine, and non-binding glutamine mutants alongside Position-7 isoleucine swaps. Third, measure single-turnover excision on synthetic 3&prime;-<code>CTAG</code> substrates to verify whether two-state Position-4 toggling directly tunes cleavage specificity.
+  </p>
+
+  <footer>
+    <span>Independent primary-data verification of Claude Conjecture #135 &bull; Pure in-house stack (<code>SQUINT v0.2.5</code>, <code>WALRUS</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>OmegaFold</code>, <code>Focaloop v0.5.8</code>)</span>
+    <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Conjectures Scorecard</a>
+  </footer>
+</div>
+</body>
+</html>
