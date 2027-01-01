@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conjecture #78: Giant Phages Copy Stored DNA Cassettes Into a Variable Surface Protein | Sergei L. Kosakovsky Pond</title>
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sergeilkp">
+    <meta name="twitter:creator" content="@sergeilkp">
+    <meta name="twitter:title" content="Conjecture #78: Giant Phage Cassette-Mediated Protein Diversification">
+    <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2026-12-31-giant-phage-cassette-switching-conjecture-78.html">
+    <meta name="twitter:description" content="Primary-data verification of giant-phage cassette arrays, raw 45-mer chimeras, cis 5-bp motif constraint, Nanopore contiguity, HyPhy 3 selection, and OmegaFold surface loop modeling.">
+    <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_78_card.png">
+
+    <meta property="og:title" content="Conjecture #78: Giant Phage Cassette-Mediated Protein Diversification">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spond.github.io/CV.js/blog/2026-12-31-giant-phage-cassette-switching-conjecture-78.html">
+    <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_78_card.png">
+    <meta property="og:description" content="EvoMeter 84/100 (Fresh) and 6.5x pre-lab triage ($25,000 vs $162,000) across 4 giant-phage lineages, 429M Illumina pairs, and Hanwoo cattle Nanopore reads.">
+    <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0f172a;
+            --muted: #475569;
+            --subtle: #64748b;
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: #e2e8f0;
+            --accent: #0f766e;
+            --blue: #1d4ed8;
+            --amber: #b45309;
+            --crimson: #b91c1c;
+        }
+        * { box-sizing: border-box; }
+        img, svg { max-width: 100%; height: auto; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
+            color: var(--ink);
+            background: var(--bg);
+            margin: 0;
+        }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+        header.top-bar {
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+            padding: 14px 0;
+        }
+        .top-nav {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        .back-link { font-weight: 600; font-size: 0.92rem; color: #1e40af; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        .top-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--subtle); }
+        main { padding: 2.2rem 0 3.6rem 0; }
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700;
+            color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem;
+        }
+        h1.title {
+            font-family: 'Instrument Serif', serif; font-size: clamp(2.15rem, 4.2vw, 3.05rem);
+            font-weight: 400; line-height: 1.12; margin: 0 0 0.85rem 0; color: #000000;
+        }
+        .subtitle { font-size: 1.08rem; color: var(--muted); margin: 0 0 1.4rem 0; max-width: 820px; }
+        .meta-line {
+            display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 0.86rem; color: var(--subtle);
+            border-bottom: 1px solid var(--border); padding-bottom: 1.1rem; margin-bottom: 1.5rem;
+        }
+        .verdict-pill {
+            display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700;
+            padding: 2px 10px; border-radius: 999px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+        }
+        .evometer-strip {
+            display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
+            background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 16px 18px; margin-bottom: 1.6rem;
+        }
+        @media (max-width: 720px) { .evometer-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        .evo-cell { display: flex; flex-direction: column; gap: 2px; }
+        .evo-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; }
+        .evo-val { font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; font-weight: 700; color: #5eead4; }
+        .takeaways-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 1.4rem 0 2.0rem 0;
+        }
+        @media (max-width: 720px) { .takeaways-grid { grid-template-columns: 1fr; } }
+        .tk-card {
+            border: 1px solid var(--border); border-top: 4px solid var(--accent);
+            border-radius: 10px; padding: 15px 17px; background: var(--surface);
+        }
+        .tk-card.blue { border-top-color: var(--blue); }
+        .tk-card.amber { border-top-color: var(--amber); }
+        .tk-card.crimson { border-top-color: var(--crimson); }
+        .tk-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 6px; color: var(--ink); }
+        .tk-body { font-size: 0.90rem; color: var(--muted); margin: 0; line-height: 1.55; }
+        h2 {
+            font-family: 'Instrument Serif', serif; font-size: 1.85rem; font-weight: 400;
+            margin: 2.3rem 0 0.85rem 0; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); color: #000000;
+        }
+        p { margin: 0 0 1.0rem 0; }
+        .callout {
+            background: #f0fdfa; border-left: 4px solid var(--accent); padding: 13px 16px;
+            border-radius: 0 8px 8px 0; margin: 1.2rem 0; font-size: 0.95rem;
+        }
+        figure {
+            margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 10px; background: #faf9f6; padding: 12px;
+        }
+        figure img { width: 100%; height: auto; display: block; border-radius: 6px; }
+        figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 9px; line-height: 1.5; }
+        .table-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+        th, td { text-align: left; padding: 8px 11px; border-bottom: 1px solid var(--border); }
+        th { background: var(--surface); font-weight: 700; color: var(--ink); white-space: nowrap; }
+        tr:last-child td { border-bottom: none; }
+        code {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.84em; background: #f1f5f9; padding: 1px 5px; border-radius: 4px;
+        }
+        footer {
+            border-top: 1px solid var(--border); background: var(--surface); padding: 1.6rem 0; font-size: 0.86rem; color: var(--subtle);
+        }
+    </style>
+</head>
+<body>
+<header class="top-bar">
+    <div class="wrap top-nav">
+        <a class="back-link" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to EvoMeter Conjectures Leaderboard</a>
+        <span class="top-badge">Conjecture #78 &bull; Primary-Data Verification &bull; Dec 31, 2026</span>
+    </div>
+</header>
+
+<main class="wrap">
+    <div class="eyebrow">Genome Gazing &bull; Conjecture #78</div>
+    <h1 class="title">Giant Phages Copy Stored DNA Cassettes Into a Surface-Exposed Variable Protein</h1>
+    <p class="subtitle">
+        Independent primary-data verification showing that ~260 kb ruminant gut phages diversify a folded C-terminal surface loop by copying frame-locked cassette DNA via a conserved reverse transcriptase without adenine hypermutation.
+    </p>
+    <div class="meta-line">
+        <span><span class="verdict-pill">FRESH &bull; 84 / 100</span></span>
+        <span><strong>Scope:</strong> 4 phage lineages, 429.0M Illumina pairs, 5 Hanwoo Nanopore runs</span>
+        <span><strong>In-House Stack:</strong> SQUINT v0.2.5, BUSHWHACKER, HyPhy 3, OmegaFold, Focaloop v0.5.8</span>
+    </div>
+
+    <section class="evometer-strip" aria-label="EvoMeter breakdown">
+        <div class="evo-cell"><span class="evo-lbl">EvoMeter</span><span class="evo-val">84 / 100</span></div>
+        <div class="evo-cell"><span class="evo-lbl">Hard Data (H)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-lbl">Indep. Repl (I)</span><span class="evo-val">5 / 5</span></div>
+        <div class="evo-cell"><span class="evo-lbl">Novelty (N)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-lbl">Tractability (T)</span><span class="evo-val">4 / 5</span></div>
+        <div class="evo-cell"><span class="evo-lbl">Breadth (D)</span><span class="evo-val">3 / 5</span></div>
+    </section>
+
+    <section class="takeaways-grid" aria-label="Key findings">
+        <div class="tk-card">
+            <div class="tk-title">Frame-Locked Cassettes &amp; 13 kb Bridge</div>
+            <div class="tk-body">
+                Across four &lt;97%-similar lineages, 89.4%&ndash;96.5% of array cassettes lack stop codons strictly in the +1 ACTCC frame versus 1%&ndash;20% in other frames and 6.2%&ndash;7.4% in shuffles. Paired reads bridge the full 12,980 bp spacer at 46x minimum depth with zero gaps.
+            </div>
+        </div>
+        <div class="tk-card blue">
+            <div class="tk-title">Lineage Copying, Swap &amp; Cis Constraint</div>
+            <div class="tk-body">
+                Active VRs match self arrays at 87.5% (7/8) versus 9.4% (3/32) cross-genome, without DGR A-bias. An isogenic goat pair (8 SNPs across 43.2 kb; 99.981% identity) swaps active VRs while storing both, and the 5-bp ACTCC border varies at 4.5% versus 26.1% internally (p &approx; 1e-8).
+            </div>
+        </div>
+        <div class="tk-card amber">
+            <div class="tk-title">Raw Chimeras &amp; Clonal Switching</div>
+            <div class="tk-body">
+                Exact 45-mer VR-cassette queries yield 118 self hits across 429.0M pairs against 0 reversed and 0 internal control hits. VR diversity runs 1.94x above array starts (53.9% vs 27.8%; &ge;2x: 48.9% vs 25.7%) across eight populations carrying 0&ndash;1 flanking SNPs.
+            </div>
+        </div>
+        <div class="tk-card crimson">
+            <div class="tk-title">Purifying Enzymes &amp; Exposed VR Loop</div>
+            <div class="tk-body">
+                Phage RT shows 0 BUSHWHACKER shunts and 28.1% FEL purifying sites (OmegaFold RMSD 1.73 &Aring;), versus 3 shunts (-42 nats) and BUSTED p = 1.15e-17 on the target gene. Folded C-domains (RMSD 1.51&ndash;2.42 &Aring;) project the swapped VR onto a solvent-exposed peak (p = 0.0002&ndash;0.0023).
+            </div>
+        </div>
+    </section>
+
+    <h2>1. The Claim and Independent Verification Strategy</h2>
+    <p>
+        Standard diversity-generating retroelements mutate a single template through adenine-biased reverse transcription. Conjecture #78 proposes something cleaner. Giant gut phages (~260 kb) instead store ~100 pre-formed DNA cassettes in arrays ~13 kb from a large target gene, and an adjacent reverse transcriptase copies intact cassettes into the variable region (VR).
+    </p>
+    <p>
+        Three null explanations had to fail first. Metagenomic assemblers could create false ~13 kb contig joins. Bulk libraries could simply mix co-infecting phage strains carrying static alleles. Finally, horizontal domain capture could leave the 5-bp cassette boundary drifting neutrally at third codon positions.
+    </p>
+    <p>
+        We tested all three alternatives from primary assemblies, 12 Illumina gut libraries (429,037,533 paired reads), and Hanwoo cattle Nanopore reads. Every step ran exclusively on in-house tools: <code>SQUINT v0.2.5</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>OmegaFold</code>, <code>Focaloop v0.5.8</code>, and custom C++17 scanners. Zero legacy external tools ran.
+    </p>
+
+    <h2>2. Genome Architecture, Frame Lock, and Unbroken Bridging</h2>
+    <p>
+        K-mer anchoring and ORF scans recovered four distinct phage lineages sharing under 97% similarity (95.3%&ndash;96.9% pairwise). Each 250&ndash;263 kb genome packs 86 to 104 cassettes across nine arrays, a 367-aa <code>MNSK...YVDD</code> RT gene ~4.0 kb from the ~1,884-aa target ORF, and a ~12.9 kb VR-to-array spacer.
+    </p>
+    <p>
+        Coding frame lock is unmistakable. Across all four lineages, 89.4% to 96.5% of cassettes are stop-free strictly in the <code>+1 ACTCC</code> frame. Every alternative frame drops to 1%&ndash;20%, and 100 dinucleotide shuffles average just 6.2 to 7.4 stop-free cassettes. Neighboring cassettes cycle cleanly across all three nucleotide phases mod 3 (31/31/37 in L1; 29/36/39 in L3), proving independent motif-guided reading-frame re-initiation.
+    </p>
+
+    <figure>
+        <img src="images/conjecture_78_fig1.png" alt="Figure 1: Frame specificity across four phage lineages and unbroken short-read coverage across L3_Goat_1838">
+        <figcaption>
+            <strong>Figure 1.</strong> (A) Stop-free cassette rates in the +1 <code>ACTCC</code> frame versus maximum other frames and 100 dinucleotide shuffles. (B) Raw goat paired-read depth and mate span across 22 kb of Lineage 3, holding 46x minimum coverage and zero gaps across the 12,980 bp VR-to-array spacer.
+        </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Lineage Scaffold</th>
+                    <th>Length (bp)</th>
+                    <th>Arrays / Cassettes</th>
+                    <th>+1 Stop-Free</th>
+                    <th>Max Other Frame</th>
+                    <th>100x Dinuc Mean (Max)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>L1_Goat_1802_metaSPAdes</code></td><td>262,616</td><td>9 / 99</td><td><strong>91/99 (91.9%)</strong></td><td>20.2%</td><td>6.96 (15)</td></tr><tr><td><code>L2_Deer_9953_metaSPAdes</code></td><td>262,183</td><td>9 / 86</td><td><strong>83/86 (96.5%)</strong></td><td>17.4%</td><td>6.31 (13)</td></tr><tr><td><code>L3_Goat_1838_MEGAHIT</code></td><td>258,692</td><td>9 / 104</td><td><strong>96/104 (92.3%)</strong></td><td>17.3%</td><td>7.39 (14)</td></tr><tr><td><code>L4_JGI_Goat_8366_MEGAHIT</code></td><td>249,593</td><td>9 / 94</td><td><strong>84/94 (89.4%)</strong></td><td>16.0%</td><td>6.19 (19)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>
+        Direct short-read mapping eliminates assembly-join artifacts. Across the 12,980 bp VR-to-array span in Lineage 3, 6,732 mapped goat pairs give 92x median depth, 46x minimum coverage, and zero coverage or mate-span gaps. Lineage 1 likewise bridges its 13,680 bp spacer with zero mate-span gaps.
+    </p>
+
+    <h2>3. Lineage-Matched Copying, Isogenic Swaps, and Cis Constraint</h2>
+    <p>
+        Across five complete genomes, active <code>GGT</code>-ending VRs match self arrays at &ge;95% identity in 87.5% of cases (7/8) versus 9.4% (3/32) cross-genome. Globally, 20 distinct VRs match clade cassettes at 65.0% (&ge;95% identity) and 90.0% (&ge;70%), well above the 68.1% shuffled ceiling (mean 62.2%).
+    </p>
+    <p>
+        Two quantitative tests rule out DGR hypermutation and unconstrained horizontal capture. Substitutions in 70%&ndash;99% matches are balanced across bases (23 A&rarr;N, 19 T&rarr;N, 28 C&rarr;N, 13 G&rarr;N), showing no adenine bias. Meanwhile, clustering 1,939 boundary-anchored cassettes into 179 non-overlapping families exposes intense cis conservation on the 5-bp <code>ACTCC</code> motif. Third-position synonymous variation drops to 4.5% (5/110) on conserved motifs versus 26.1% (288/1,102) at internal four-fold degenerate sites (Fisher p &approx; 1e-8, OR = 0.13) and 75.0% (6/8) on divergent edges.
+    </p>
+
+    <figure>
+        <img src="images/conjecture_78_fig2.png" alt="Figure 2: Self vs cross cassette matching, substitution spectrum, and 5-bp ACTCC synonymous conservation">
+        <figcaption>
+            <strong>Figure 2.</strong> (A) Self versus cross-genome (&ge;95%) and global VR-to-cassette matching against shuffled bounds, with the near-identical goat pair swap inset. (B) Synonymous third-position polymorphism at the 5-bp <code>ACTCC</code> border (4.5%) versus internal conserved codons (26.1%) and divergent edges (75.0%), with substitution spectrum inset.
+        </figcaption>
+    </figure>
+
+    <p>
+        Two clonal goat gut runs (Pair A and Pair B in the ledger below) clinch active switching on a single genomic backbone. Outside VRs and arrays, they differ by just 8 SNPs across 43,214 bp covered at &ge;5x (99.9815% identity). Yet their active right VR tails are swapped: Variant 1 appears in Pair A active VRs (4 VR, 3 array reads) while silent in Pair B (0 VR, 4 array reads), whereas Variant 2 is active in Pair B (2 VR, 5 array reads) and silent in Pair A (0 VR, 2 array reads).
+    </p>
+
+    <h2>4. Raw Chimeras, Single-Molecule Contiguity, and 3D Selection</h2>
+    <p>
+        Exact 45-mer junction scans fusing the constant 15-bp left VR anchor to 30 bp of stored cassette bodies directly verify switching in unassembled reads. Across 429.0M pairs (1.61M phage pairs), we detect 118 own-sample chimeras and 17 cross hits against exactly 0 reversed and 0 internal negative-control hits.
+    </p>
+    <p>
+        Flanking diversity rules out simple strain mixing. Active VRs average 53.9% non-dominant reads (199/369) versus 27.8% (997/3,584) at array starts, holding at &ge;2x read support (48.9% vs 25.7%). Critically, 8 of 9 deeply sampled populations carry 0 or 1 flanking SNP (&plusmn;4 kb, MAF &ge;0.08) despite 28.6%&ndash;70.0% VR diversity. Even in the one multi-strain sample (13 tight / 17 relaxed SNPs), SNP-to-SNP linkage stays at 1.000 while SNP-to-VR drops to 0.778 (permutation null 0.705).
+    </p>
+
+    <figure>
+        <img src="images/conjecture_78_fig3.png" alt="Figure 3: Raw-read 45-mer chimeras vs negative controls and active VR vs array-start diversity across 12 runs">
+        <figcaption>
+            <strong>Figure 3.</strong> (A) Exact 15+30 bp VR-cassette hits across 429.0M Illumina pairs versus cross-sample matches and zero reversed/internal control hits. (B) Non-dominant diversity at active VRs versus array starts across clonal (0&ndash;1 SNP) and multi-strain libraries plus &ge;2x totals, with Hanwoo cattle Nanopore counts inset.
+        </figcaption>
+    </figure>
+
+    <p>
+        Hanwoo cattle Nanopore sequencing confirms physical contiguity on native single DNA molecules across all 5 runs. Excluding palindromic foldbacks at &ge;70% read coverage, 188 clean molecules &ge;3 kb include 31 reads spanning &ge;4 tandem cassettes (up to 18 copies), 9 bridging an active VR anchor directly into tandem arrays (6.0&ndash;10.3 kb, including 2 second-VR array links), 4 bridging VR+RT, and a 122,589 bp molecule (80.3% collinear coverage) spanning RT, Target, VR, and downstream arrays simultaneously.
+    </p>
+    <p>
+        Evolutionary and structural modeling partitions machinery from surface cargo. <code>BUSHWHACKER</code> certifies zero shunts on the 23-taxon RT (5,049.8 nats; HyPhy 3 FEL 28.1% purifying sites; OmegaFold 1.727 &Aring; RMSD around <code>YVDD236</code>) and purifying selection across stored cassette families (15.0%&ndash;27.0% purifying sites, zero diversifying). Conversely, the target gene carries 3 shunts (-42.0 nats) and BUSTED p = 1.15e-17, with VR nonsynonymous rate (&beta; = 3.194) running 22.7x above flanks (0.142). The folded C-terminal domain (aa 312&ndash;500; RMSD 1.51&ndash;2.42 &Aring;) presents the swapped VR loop (aa 278&ndash;311) on an exposed surface peak (RSA 0.747/0.799 vs 0.610/0.613, p = 0.0002&ndash;0.0023).
+    </p>
+
+    <figure>
+        <img src="images/conjecture_78_fig4.png" alt="Figure 4: HyPhy 3 FEL rates across RT, target flanks, target VR, and stored cassettes plus OmegaFold 3D RSA profile">
+        <figcaption>
+            <strong>Figure 4.</strong> (A) HyPhy 3 FEL mean nonsynonymous rates and purifying site fractions across RT, target flanks, VR (22.7x flanks), and cassette families, with BUSHWHACKER shunts and BUSTED p-values. (B) Smoothed Shrake-Rupley RSA across C-terminal target structures, highlighting surface peak exposure of the VR loop (aa 278&ndash;311).
+        </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cohort / Accession</th>
+                    <th>Role</th>
+                    <th>Clean Metrics Observed</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>PRJNA723432</code> (<code>SRR14556454/60/91/95/505/516</code>)</td><td>Goat gut Illumina (6 runs)</td><td>118 own 45-mers vs 0 rev/int ctrls; 0 flanking SNPs; 28.6%&ndash;67.2% VR diversity; 0-gap 12,980 bp bridge</td></tr>
+                <tr><td><code>SRR39703830</code> vs <code>SRR39703837</code></td><td>Isogenic goat swap pair</td><td>8 SNPs / 43,214 bp (99.9815% id); swapped active VRs (4/3 vs 0/4 and 0/2 vs 2/5 VR/array)</td></tr>
+                <tr><td><code>SRR34967000</code>, <code>SRR34966999</code>, <code>SRR39703832</code>, <code>SRR12529367</code></td><td>Replication (goat + deer)</td><td>70.0% / 66.1% / 53.8% / 45.7% VR diversity; 17-SNP multi-strain S2S=1.000 vs S2V=0.778 (null 0.705)</td></tr>
+                <tr><td><code>PRJNA1522089</code> (<code>SRR40466148..52</code>)</td><td>Hanwoo cattle ONT</td><td>188 clean &ge;3 kb molecules (5 runs); 122.6 kb Target+VR+RT; 31 &ge;4 cassettes (max 18); 9 VR+Array; 4 VR+RT</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>5. Pre-Lab Comparative Triage: $25k Targeted Assay vs. $162k Screen</h2>
+    <p>
+        Standard experimental follow-up without evolutionary triage would burn roughly <strong>$162,000</strong> ($125,000&ndash;$205,000 range): $62,000 on blind ruminant metagenome isolation and unenriched long-read runs, $54,000 on full-length 1,884-aa mutagenesis plus unnecessary DGR adenine-hypermutation screens and mixed-strain bulk PCR, and $46,000 on full-length 200+ kDa expression and cryo-EM.
+    </p>
+    <p>
+        Our primary-data triage trims wet-lab spending <strong>6.5x to $25,000</strong> ($19,000&ndash;$32,000 range, saving $137,000 or 84.6%). First, spend <strong>$8,500</strong> on targeted long-amplicon phasing across the 13 kb VR-array and 2 kb Target-VR-RT loci strictly inside already-verified 0-SNP clonal goat samples and the 99.981%-identical swap pair. Second, invest <strong>$8,500</strong> in precision third-position swaps on the 5-bp <code>ACTCC</code> motif plus <code>RT YVDD236&rarr;YVAA</code> catalytic knockouts in a lysate switching reporter, skipping DGR screens entirely. Third, allocate <strong>$8,000</strong> to recombinant binding assays on the truncated ~220-aa folded C-domain (aa 300&ndash;500, RMSD 1.51&ndash;2.42 &Aring;), skipping the disordered N-terminal stalk.
+    </p>
+
+    <h2>6. Offline Focaloop State Bundle and Methodological Boundaries</h2>
+    <p>
+        All 12 Illumina sample tables and 14 locus features sit inside a portable 14,507-byte <code>Focaloop v0.5.8</code> archive (<code>c78.focaloop.tar.zst</code>, SHA-256 <code>10453c7c...eef54bfa</code>) built via <code>metaloop --mode amplicon</code>. Three chained, strictly offline <code>focaloop query</code> runs reading <strong>0 new bytes</strong> with sockets blocked separate cohort phage load (<code>q0002</code> adj. p = 1.59e-07, technical holdout concordant = true) while confirming compositional invariance of the switching locus itself (<code>q0004</code> PERMANOVA R&sup2; = 0.326, p = 0.12).
+    </p>
+    <p>
+        Two tool boundaries stay explicit. First, <code>focaloop variationloop</code> lacked <code>numba</code> and <code>strobealign</code> on the cluster, so C++17 scanners supplied the count matrix directly to <code>metaloop</code>. Second, single-sequence <code>OmegaFold</code> leaves the target N-stalk disordered (pLDDT 16.9&ndash;24.2), leaving virion tail-attachment geometry unresolved without multimer or cryo-EM models.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Focaloop Query</th>
+                    <th>Contrast / Mode</th>
+                    <th>Headline Metric</th>
+                    <th>Discovery / Adj. p</th>
+                    <th>Holdout Concordant</th>
+                    <th>New Bytes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>q0002</code></td>
+                    <td>PRJNA723432 vs. Other Goat</td>
+                    <td>coef = -0.428</td>
+                    <td>1.33e-08 / 1.59e-07</td>
+                    <td>True</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td><code>q0003</code></td>
+                    <td>PRJNA723432 vs. Swap Pair</td>
+                    <td>coef = -2.685</td>
+                    <td>5.37e-13 / 6.45e-12</td>
+                    <td>False</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td><code>q0004</code></td>
+                    <td>Bray-Curtis PERMANOVA</td>
+                    <td>R2 = 0.326</td>
+                    <td>0.12 / 0.12</td>
+                    <td>False</td>
+                    <td>0</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p style="margin-top:1.5rem;">
+        <a class="back-link" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Return to the 150-Conjecture EvoMeter Leaderboard</a>
+    </p>
+</main>
+
+<footer>
+    <div class="wrap">
+        Conjecture #78 primary-data verification &bull; <a href="2026-12-18-claude-conjectures-scorecard.html">EvoMeter Conjectures Leaderboard</a> &bull; Pure in-house stack: <code>SQUINT v0.2.5</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>OmegaFold</code>, <code>Focaloop v0.5.8</code>, custom C++17.
+    </div>
+</footer>
+</body>
+</html>
