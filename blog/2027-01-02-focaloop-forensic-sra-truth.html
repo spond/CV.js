@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Why trusting SRA metadata breaks biology—and the six physical checks inside Focaloop Forensic | Sergei L. Kosakovsky Pond</title>
+    <title>What Public Sequencing Runs Actually Contain: The Six Physical Checks Inside Focaloop Forensic | Sergei L. Kosakovsky Pond</title>
 
     <!-- Twitter Card metadata -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@sergeilkp">
     <meta name="twitter:creator" content="@sergeilkp">
-    <meta name="twitter:title" content="Why trusting SRA metadata breaks biology—and the six physical checks inside Focaloop Forensic">
+    <meta name="twitter:title" content="What Public Sequencing Runs Actually Contain: The Six Physical Checks Inside Focaloop Forensic">
     <meta name="twitter:url" content="https://spond.github.io/CV.js/blog/2027-01-02-focaloop-forensic-sra-truth.html">
-    <meta name="twitter:description" content="Across 192 independent hypothesis checks, 107 of 182 tooling notes hit raw-read, prep-chemistry, or sample-identity traps hidden by archive XML labels. Here is why we built a ~5 MiB per-run reference-free truth classifier.">
+    <meta name="twitter:description" content="Across nearly two hundred public sequencing re-analyses, XML archive labels repeatedly hid DNA in RNA-Seq, Tn5 in PCR, wild pools, and Mycoplasma cobionts. Here is the physical mechanism behind each Stage-0 test in Focaloop Forensic.">
     <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/sra_truth_card.png">
 
     <!-- Open Graph metadata -->
-    <meta property="og:title" content="Why trusting SRA metadata breaks biology—and the six physical checks inside Focaloop Forensic">
+    <meta property="og:title" content="What Public Sequencing Runs Actually Contain: The Six Physical Checks Inside Focaloop Forensic">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://spond.github.io/CV.js/blog/2027-01-02-focaloop-forensic-sra-truth.html">
     <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/sra_truth_card.png">
-    <meta property="og:description" content="Across 192 independent hypothesis checks, 107 of 182 tooling notes hit raw-read, prep-chemistry, or sample-identity traps hidden by archive XML labels. Here is why we built a ~5 MiB per-run reference-free truth classifier.">
+    <meta property="og:description" content="Across nearly two hundred public sequencing re-analyses, XML archive labels repeatedly hid DNA in RNA-Seq, Tn5 in PCR, wild pools, and Mycoplasma cobionts. Here is the physical mechanism behind each Stage-0 test in Focaloop Forensic.">
     <meta property="og:site_name" content="Sergei L. Kosakovsky Pond">
 
     <link rel="stylesheet" href="../style.css">
@@ -59,6 +59,15 @@
         .post-meta a { color: var(--text-main); font-weight: 700; text-decoration: underline; }
         .post-content { font-family: 'Merriweather', Georgia, serif; font-size: 1.04rem; line-height: 1.8; color: #111827; }
         .post-content p { margin-bottom: 1.4rem; }
+        .post-content h2 {
+            font-family: var(--font-family); font-size: 1.25rem; font-weight: 800;
+            color: var(--text-main); margin: 2.4rem 0 0.9rem 0; letter-spacing: -0.01em;
+            border-bottom: 1px solid #d1d5db; padding-bottom: 0.35rem;
+        }
+        .post-content h3 {
+            font-family: var(--font-family); font-size: 1.02rem; font-weight: 800;
+            color: #1e293b; margin: 1.8rem 0 0.55rem 0;
+        }
         .post-content a { color: #000000; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
         .post-content a:hover { background: #000000; color: #ffffff; text-decoration: none; }
         .post-content code { font-family: var(--font-family); font-size: 0.88em; background: #f3f4f6; padding: 0.15rem 0.4rem; border: 1px solid #d1d5db; }
@@ -72,7 +81,7 @@
         .blog-figure { margin: 2.5rem 0; border: 2px solid var(--border-color); padding: 1.25rem; background: #ffffff; }
         .blog-figure img { width: 100%; height: auto; display: block; }
         .blog-figure figcaption {
-            font-family: var(--font-family); font-size: 0.78rem; line-height: 1.5;
+            font-family: var(--font-family); font-size: 0.78rem; line-height: 1.55;
             color: var(--text-muted); margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #e5e7eb;
         }
         /* Brutalist 2x2 Key Takeaways Grid */
@@ -100,8 +109,8 @@
         }
         .takeaway-card { border-right: 2px solid var(--border-color); border-bottom: 2px solid var(--border-color); padding: 1.35rem 1.5rem; }
         .takeaway-stat {
-            font-family: var(--font-family); font-size: 1.4rem; font-weight: 900;
-            line-height: 1.1; color: var(--text-main); margin-bottom: 0.35rem; letter-spacing: -0.02em;
+            font-family: var(--font-family); font-size: 1.35rem; font-weight: 900;
+            line-height: 1.15; color: var(--text-main); margin-bottom: 0.35rem; letter-spacing: -0.02em;
         }
         .takeaway-label {
             font-family: var(--font-family); font-size: 0.72rem; font-weight: 800;
@@ -113,7 +122,7 @@
         }
         /* Brutalist Technical Table */
         .forensic-table-wrap { margin: 2rem 0 2.4rem 0; overflow-x: auto; border: 2px solid var(--border-color); background: #ffffff; }
-        .forensic-table { width: 100%; border-collapse: collapse; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.84rem; line-height: 1.45; }
+        .forensic-table { width: 100%; border-collapse: collapse; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.84rem; line-height: 1.48; }
         .forensic-table th {
             background: var(--text-main); color: #ffffff; font-family: var(--font-family); font-size: 0.72rem;
             font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; padding: 0.7rem 0.9rem;
@@ -177,12 +186,12 @@
                 </div>
 
                 <header class="post-header">
-                    <span class="post-tag">Raw-Read Forensics &amp; Sequence Archives</span>
-                    <h1>Why trusting SRA metadata breaks biology—and the six physical checks inside Focaloop Forensic</h1>
+                    <span class="post-tag">Sequence Archive Forensics &amp; Reference-Free QC</span>
+                    <h1>What Public Sequencing Runs Actually Contain: The Six Physical Checks Inside Focaloop Forensic</h1>
                     <div class="post-meta">
                         <span><i>2 Jan 2027, by Sergei</i></span>
                         <span>&middot;</span>
-                        <span>5 min read</span>
+                        <span>10 min read</span>
                         <span>&middot;</span>
                         <span><i>Preprint: Forthcoming &middot; Technical note</i></span>
                     </div>
@@ -192,144 +201,206 @@
                     <div class="takeaways-section">
                         <span class="takeaways-header">Key Takeaways</span>
                         <p class="takeaways-zinger">
-                            <strong>Standard sequencing quality tools verify base syntax while trusting submitter XML labels as biology—a blind spot that repeatedly manufactures false mechanisms from intact-looking public runs.</strong>
-                            Testing 50,000 streamed spots (~5 MiB) per run against six physical sequence signatures replaces blind trust in archive metadata and freezes reproducible ablation tensors offline inside <code>.focaloop.tar.zst</code>.
+                            <strong>Standard sequencing quality tools check base syntax while trusting submitter XML labels as biology&mdash;a blind spot that repeatedly manufactures false mechanisms out of clean-looking public runs.</strong>
+                            Testing 50,000 streamed spots (~5 MiB) per run against six physical sequence signatures replaces blind trust in archive labels and freezes reproducible sensitivity tables offline inside <code>.focaloop.tar.zst</code>.
                         </p>
                         <div class="takeaways-grid">
                             <div class="takeaway-card">
-                                <div class="takeaway-stat">107 / 182 (58.8%)</div>
-                                <div class="takeaway-label">Raw-Read Traps Surfaced</div>
-                                <p class="takeaway-desc">Nearly three in five open engineering notes from 192 hypothesis verifications hit raw-read, prep-chemistry, or provenance traps.</p>
-                            </div>
-                            <div class="takeaway-card">
-                                <div class="takeaway-stat">Intra-Study Poisons</div>
+                                <div class="takeaway-stat">84.4&times; vs. 12.3&times;</div>
                                 <div class="takeaway-label">Sibling Runs Diverge</div>
-                                <p class="takeaway-desc">Clean and contaminated runs sit inside the exact same BioProject—from 84.4&times; vs. 12.3&times; gDNA bleed to PCR-free vs. chimera-prone HiFi.</p>
+                                <p class="takeaway-desc">Clean RNA and heavy genomic-DNA contamination sit side by side under identical BioProject XML labels inside the same study (<code>PRJNA1460268</code>).</p>
                             </div>
                             <div class="takeaway-card">
-                                <div class="takeaway-stat">53%–100% &rarr; Clean</div>
-                                <div class="takeaway-label">Physics Beats Labels</div>
-                                <p class="takeaway-desc">Endogenous 16S/23S RT-modification clocks catch bacterial RNA without introns, while cohort-matched baselines strip raw pore noise.</p>
+                                <div class="takeaway-stat">44.7% &amp; 66.8% RT</div>
+                                <div class="takeaway-label">Intron-Free RNA Clocks</div>
+                                <p class="takeaway-desc">Chemical modifications on mature bacterial rRNA (<code>16S m3U1498</code> and <code>23S U1915</code>) stall reverse transcriptase, separating RNA from DNA without introns.</p>
+                            </div>
+                            <div class="takeaway-card">
+                                <div class="takeaway-stat">53%&ndash;100% &rarr; Clean</div>
+                                <div class="takeaway-label">Kit &amp; Pore Calibration</div>
+                                <p class="takeaway-desc">Read-start cleavage patterns expose <code>Tn5</code> filed as <code>PCR</code>, while cohort-subtracted <code>Delta-Delta-Q</code> strips sequence-context false alarms in Nanopore reads.</p>
                             </div>
                             <div class="takeaway-card">
                                 <div class="takeaway-stat">0.566 &rarr; 0.192 (0 B)</div>
                                 <div class="takeaway-label">Frozen Ablation Tensor</div>
-                                <p class="takeaway-desc">Storing microhomology, span, and flank strata inside <code>.focaloop.tar.zst</code> resolves a 4&times; pipeline discrepancy offline in milliseconds.</p>
+                                <p class="takeaway-desc">Saving exact blunt-cut (<code>mh = 0</code>) vs. microhomology-slipped junctions inside <code>.focaloop.tar.zst</code> resolves a 5&times; discrepancy offline in milliseconds.</p>
                             </div>
                         </div>
                     </div>
 
-                    <p>When a lab downloads sequencing runs from NCBI SRA or ENA, nearly every downstream pipeline begins with an act of faith. It reads the submitter's XML fields—<code>LIBRARY_STRATEGY</code>, <code>LIBRARY_SOURCE</code>, <code>LIBRARY_SELECTION</code>, and <code>TaxID</code>—and assumes a run labeled <code>RNA-Seq</code> actually contains RNA, a run labeled <code>PCR</code> was actually amplified with primers, and a sample labeled with one species or mouse cell line actually came from that organism.</p>
+                    <p>When a lab pulls sequencing data from NCBI SRA or ENA, nearly every downstream workflow starts with an act of faith. It parses the submitter&rsquo;s XML fields&mdash;<code>LIBRARY_STRATEGY</code>, <code>LIBRARY_SOURCE</code>, <code>LIBRARY_SELECTION</code>, and <code>TaxID</code>&mdash;and assumes that a run tagged <code>RNA-Seq</code> actually came from RNA, a run tagged <code>PCR</code> was amplified with primers, and a sample tagged with one animal or murine cell line actually came from that organism.</p>
 
-                    <p>Conventional quality control does not catch these mistakes. <code>FastQC</code> inspects base syntax—whether Phred scores look sharp, adapters remain at read tails, or GC composition spikes. It has no idea whether the underlying molecules are genomic DNA masquerading as RNA, wild population pools filed as one animal, or transposase fragments mislabeled as standard PCR.</p>
+                    <p>Conventional quality control never questions those labels. <code>FastQC</code> inspects syntax: whether Phred quality scores hold across read length, adapter stubs linger at 3&prime; ends, or GC content looks skewed. A tube of mouse genomic DNA misfiled as yeast RNA-Seq passes every syntax test with flying colors.</p>
 
-                    <p>While independently verifying nearly two hundred published claims on the <a href="2026-12-18-claude-conjectures-scorecard.html">EvoMeter leaderboard</a> using our pure in-house stack (<a href="https://github.com/veg/squint" target="_blank" rel="noopener noreferrer">SQUINT</a>, <a href="https://github.com/veg/bushwhacker" target="_blank" rel="noopener noreferrer">BUSHWHACKER</a>, <a href="https://github.com/veg/hyphy-3" target="_blank" rel="noopener noreferrer">HyPhy 3 / WALRUS</a>, and <a href="https://github.com/nekrut/focaloop" target="_blank" rel="noopener noreferrer">Focaloop</a>), we hit this failure mode over and over again. Across 182 open tooling records documented in our manifesto, <strong>107 entries (58.8%)</strong> required custom raw-read, chemistry, or provenance forensics that no standard pipeline checks (Fig. 1A).</p>
+                    <p>Over the past few months, while re-analyzing primary public sequencing datasets across nearly two hundred studies for the <a href="2026-12-18-claude-conjectures-scorecard.html">EvoMeter leaderboard</a> using our pure in-house stack (<a href="https://github.com/veg/squint" target="_blank" rel="noopener noreferrer">SQUINT</a>, <a href="https://github.com/veg/bushwhacker" target="_blank" rel="noopener noreferrer">BUSHWHACKER</a>, <a href="https://github.com/veg/hyphy-3" target="_blank" rel="noopener noreferrer">HyPhy 3 / WALRUS</a>, and <a href="https://github.com/nekrut/focaloop" target="_blank" rel="noopener noreferrer">Focaloop</a>), we learned the hard way that checking public metadata at the study level is not enough.</p>
 
-                    <hr class="fine-line-divider" />
-
-                    <p><span class="dropcap">T</span>he surprise is not merely that public archives contain errors—anyone who works with public repositories expects noise. What caught us off guard is how often contamination or library-prep switches occur <strong>between sibling runs inside a single clean BioProject</strong>, invisible to study-level metadata (Fig. 1B).</p>
+                    <p><span class="dropcap">T</span>he surprise is not merely that public archives contain clerical mistakes. What caught us off guard is how often assay switches, library-prep changes, and heavy genomic contamination happen <strong>between sibling accessions inside a single BioProject</strong> that looks spotless in the XML browser (Fig. 1).</p>
 
                     <figure class="blog-figure">
-                        <img src="images/sra_truth_fig1.png" alt="Empirical frequency of raw archive traps across 182 open tooling notes and four paired within-cohort sibling failures">
+                        <img src="images/sra_truth_fig1.png" alt="Metadata-driven ingestion versus 50,000-spot physical preflight and four real sibling run divergences">
                         <figcaption>
-                            <strong>Figure 1. Why trusting BioProject-level XML metadata fails.</strong>
-                            (A) Share of 182 open tooling notes in <code>TOOLS.md</code> encountering each physical read, prep, or provenance trap (107/182 overall, 58.8%). (B) Four within-study or within-cohort comparisons where sibling accessions carry identical high-level expectations yet behave oppositely on disk: single-cell MDA vs. bulk transitions (<code>#283</code>), misfiled seawater DNA inside marine RNA-Seq (<code>#261</code>), severe intergenic gDNA bleed inside one BioProject (<code>#95</code>), and <code>RANDOM PCR</code> vs. <code>PCR-free</code> PacBio HiFi from the exact same sea anemone (<code>#104</code>).
+                            <strong>Figure 1. Why trusting archive XML labels fails&mdash;and how physical preflight catches sibling traps.</strong>
+                            <strong>(A)</strong> Status-quo pipelines check base syntax while blindly forwarding submitter XML fields, allowing DNA-in-RNA, prep-kit switches, and pooled wild samples to corrupt downstream expression and variant callers. Streaming 50,000 spots (~5 MiB per run) through six reference-free physical checks assigns each run an empirical verdict (<code>PASS</code>, <code>RECALIBRATE</code>, or <code>QUARANTINE</code>) before alignment begins. <strong>(B)</strong> Four empirical sibling or paired comparisons where public labels predict identical behavior yet primary reads behave oppositely on disk.
                         </figcaption>
                     </figure>
 
-                    <p>Consider four real pairs we uncovered from primary reads. In marine Parmales algae (<code>#261</code>), seawater metatranscriptome run <code>SRR28418986</code> shows 99.72% stranded RNA and discrete small-RNA starts, whereas another marine <code>RNA-Seq</code> run in the same comparison, <code>SRR17562246</code>, is 58.65% unstranded and 67.35% unspliced—pure genomic DNA that drags down every RNA baseline if left in the pool. Conversely, in glass sponges (<code>#296</code>), run <code>SRR23032957</code> is labeled <code>WGS</code> even though its transcripts carry spliced exon–exon junctions across retrocopies.</p>
+                    <p>Four concrete pairs show what goes wrong when pipelines read XML instead of molecules (Fig. 1B). In marine plankton comparisons, seawater metatranscriptome run <code>SRR28418986</code> from the Parmales alga <em>Triparma</em> shows <code>99.72%</code> single-strand polarity and tight small-RNA start clustering, whereas a companion marine <code>RNA-Seq</code> accession, <code>SRR17562246</code>, is <code>58.65%</code> stranded and <code>67.35%</code> unspliced&mdash;pure genomic DNA that drags down every RNA baseline in the pool. In the opposite direction, glass sponge accession <code>SRR23032957</code> (<em>Oopsacas minuta</em>) is labeled <code>WGS</code> genomic DNA even though its reads carry intact spliced exon&ndash;exon junctions across expressed retrocopies.</p>
 
-                    <p>Sometimes the poison splits a single BioProject down the middle. Inside equine gut BioProject <code>PRJNA1460268</code> (<code>#95</code>), half the runs achieve an 84.4&times; coding-to-intergenic depth ratio, while sibling runs drop to 12.3&times; under massive genomic DNA carryover. In sea anemones from the exact same specimen (<code>SAMEA112859157</code>, <code>#104</code>), <code>RANDOM PCR</code> HiFi run <code>ERR15170327</code> manufactures five fake chimeric DNA joins via polymerase template switching, whereas <code>PCR-free</code> HiFi run <code>ERR14209126</code> yields zero.</p>
+                    <p>Sometimes the split runs right down the middle of a single BioProject. Inside equine gut BioProject <code>PRJNA1460268</code>, clean RNA-Seq siblings focus <code>84.4&times;</code> more read depth inside protein-coding exons than in intergenic spacers, whereas sibling runs in the same project fall to <code>12.3&times;</code> under heavy genomic DNA bleed. Even sequencing runs generated from the <strong>exact same individual animal</strong> can diverge sharply: for sea anemone specimen <code>SAMEA112859157</code> (<em>Actinia verrucosa</em>), <code>PCR-free</code> PacBio HiFi run <code>ERR14209126</code> yields zero false gene fusions, while <code>RANDOM PCR</code> HiFi run <code>ERR15170327</code> manufactures five artificial chimeric joins when DNA polymerases jump between templates during amplification.</p>
 
-                    <hr class="fine-line-divider" />
-
-                    <p>Why test six specific physical signatures in <a href="https://github.com/nekrut/focaloop" target="_blank" rel="noopener noreferrer">Focaloop</a> rather than adding a few ad-hoc filters? Because each check isolates one conserved chemical or biological invariant directly from <strong>~50,000 streamed spots (~5 MiB)</strong> via AWS Open Data or ENA byte-range slices, with <strong>zero reference alignment required</strong>:</p>
+                    <p>Those failures pushed us to build <strong>Focaloop Forensic</strong> (<code>focaloop preflight</code>): a fast, reference-free Stage-0 classifier that streams just <strong>~50,000 spots (~5 MiB)</strong> per accession from AWS Open Data or ENA byte-range slices and verifies what the molecules physically are before any downstream tool touches them. Below is a detailed breakdown of each test, why it is designed that way, and what biological illusions it stops.</p>
 
                     <div class="forensic-table-wrap">
                         <table class="forensic-table">
                             <thead>
                                 <tr>
-                                    <th>Operator</th>
-                                    <th>Physical Signal Measured</th>
-                                    <th>Biological Trap Caught</th>
+                                    <th>Test &amp; Target</th>
+                                    <th>Physical Signature Measured</th>
+                                    <th>False Biological Claim Prevented</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>1. RNA Clocks</td>
-                                    <td>Conserved <code>EE/(EE+EI)</code> splicing; <code>16S m3U1498</code> / <code>23S U1915</code> RT mismatches; <code>ka:</code> Gini &amp; <code>CDS/IG</code>; 3-nt <code>F0</code> frame periodicity</td>
-                                    <td>DNA viromes/gDNA filed as <code>RNA-Seq</code>, spliced RNA filed as <code>WGS</code>, and non-translating RNA smears mimicking Ribo-seq</td>
+                                    <td>1A. Eukaryotic Splicing &amp; Strand</td>
+                                    <td>Housekeeping exon&ndash;exon vs. exon&ndash;intron junction ratio (<code>EE/(EE+EI)</code>) and paired read orientation (<code>F1R2/F2R1</code>)</td>
+                                    <td>Genomic DNA misfiled as <code>RNA-Seq</code>, spliced RNA misfiled as <code>WGS</code>, and unlogged strand-specific bleed</td>
                                 </tr>
                                 <tr>
-                                    <td>2. Prep &amp; Kit EM</td>
-                                    <td>4-component <code>5' [-2..+8]</code> cleavage matrix; 12-channel <code>C&rarr;T/G&rarr;A</code>; ONT Rapid/Ligation tags; <code>Dam/Dcm</code> <code>Q&le;15</code>; HiFi foldbacks</td>
-                                    <td><code>Tn5</code> DNA labeled as <code>PCR</code>, <code>WGA</code> loss, bisulfite <code>C&rarr;T</code>, pooled ONT transposase stalls, internal oligo(dT) <code>A8+</code> priming</td>
+                                    <td>1B. Intronless RNA Clocks</td>
+                                    <td>Reverse-transcriptase mismatch spikes at <code>16S m3U1498</code> / <code>23S U1915</code>, unitig coverage inequality (<code>ka:</code> Gini), and coding-to-intergenic ratio (<code>CDS/IG</code>)</td>
+                                    <td>DNA phages or bacterial gDNA masquerading as bacterial/viral transcriptomes where no introns exist</td>
                                 </tr>
                                 <tr>
-                                    <td>3. Strand Bleed</td>
-                                    <td><code>F1R2/F2R1</code> orientation across universal core peptide syncmers &amp; rRNA anchors</td>
-                                    <td>Unlogged strandedness and mixed RNA/gDNA runs diluting differential expression and editing ratios</td>
+                                    <td>2. Translation Phasing</td>
+                                    <td>3-nucleotide <code>Frame-0</code> (<code>F0</code>) ribosome-footprint codon periodicity and cut-site geometry checks</td>
+                                    <td>Nuclease-resistant noncoding or circular RNA smears mistaken for active protein translation</td>
                                 </tr>
                                 <tr>
-                                    <td>4. Pore &amp; Base Null</td>
-                                    <td>Cohort-subtracted <code>Delta-Delta-Q</code> plus strand-concordant (<code>f_err = r_err</code>) vs. discordant errors</td>
-                                    <td>Raw ONT low-Q rules firing on 53–100% of unmodified reads; strain SNPs &amp; MDA deamination mimicking base editors</td>
+                                    <td>3. Prep &amp; Kit Chemistry</td>
+                                    <td><code>5&prime; [-2..+8]</code> cleavage bases, bisulfite <code>C&rarr;T</code> asymmetry, <code>Dam/Dcm</code> retention, Nanopore <code>+3&prime;</code> kit stalls, oligo(dT) <code>A8+</code> priming, and PCR chimeras</td>
+                                    <td><code>Tn5</code> libraries filed as <code>PCR</code>, Rapid vs. Ligation Nanopore mixups, native DNA called <code>PCR</code>, and false gene fusions</td>
                                 </tr>
                                 <tr>
-                                    <td>5. Allele Ploidy</td>
-                                    <td>Symmetric <code>(10+1+10)</code> <code>Q&ge;25</code> haplotype multiplicity across single-copy core loci &amp; <code>COI</code></td>
-                                    <td>Pooled wild animals (&ge;3 alleles) masquerading as single-individual somatic DNA rearrangement</td>
+                                    <td>4. Pore &amp; Base Nulls</td>
+                                    <td>Cohort-subtracted quality shift (<code>Delta-Delta-Q</code>) plus Watson vs. Crick strand comparison</td>
+                                    <td>Unmodified k-mer pore noise firing on 53%&ndash;100% of reads; strain SNPs or <code>MDA</code> deamination mimicking base editors</td>
                                 </tr>
                                 <tr>
-                                    <td>6. DotHash &amp; Stock</td>
-                                    <td><code>2048</code>-dim Rademacher hypervectors + sentinel <code>k=21</code> RPM counts + <code>BF_discord</code></td>
-                                    <td>MD5-identical SRA duplicates, lake/species swaps, <code>MC38</code>/<code>CT26</code> impostors, and hidden <code>Mycoplasma</code></td>
+                                    <td>5. Allele Multiplicity</td>
+                                    <td>Distinct <code>(10+1+10)</code> <code>Q&ge;25</code> haplotypes across universal single-copy nuclear genes and mitochondrial <code>COI</code></td>
+                                    <td>Pooled wild animals carrying &ge;3 alleles passed off as somatic DNA rearrangement in one organism</td>
+                                </tr>
+                                <tr>
+                                    <td>6. Identity, Cobionts &amp; Ablation</td>
+                                    <td><code>2048</code>-dim Rademacher <code>DotHash</code> sketches, sentinel <code>k=21</code> RPM burdens, and offline <code>mh=0</code> microhomology tensors</td>
+                                    <td>MD5-duplicate runs, species/lake swaps, <code>MC38</code>/<code>CT26</code> tumor impostors, hidden <code>Mycoplasma</code>, and RT-slippage gaps</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
 
-                    <p>Two of those checks show why biological intuition alone misleads without raw-molecule physics (Fig. 2). First, detecting RNA in eukaryotes is straightforward once you count conserved housekeeping exon–exon junctions versus exon–intron borders (e.g., 12.5&times; exon–exon enrichment vs. zero intron border reads in Parmales algae, or 2,269 spliced micro-exon mRNAs vs. 0/312 DNA reads in ciliates). Bacteria and phages have almost no spliceosomal introns. How do you distinguish a bacterial RNA library from a mislabeled bacterial genome or DNA virome without a host reference? We use an <strong>endogenous reverse-transcriptase clock</strong>: cellular bacteria chemically methylate specific conserved ribosomal bases (such as <code>16S m3U1498</code> and <code>23S U1915</code>) that cause reverse transcriptase to stumble or misincorporate bases at 18–72% rates in RNA, while DNA polymerases copying genomic rDNA read cleanly across the same bases near 0% (Fig. 2A).</p>
+                    <h2>1. Separating RNA from DNA&mdash;Even When No Introns Exist</h2>
+
+                    <h3>A. Universal exon&ndash;exon splicing (<code>EE / (EE + EI)</code>) and strand polarity</h3>
+                    <p>In eukaryotes, protein-coding genes are interrupted by introns. Genomic DNA still carries every intron sitting right next to its neighboring exons, so a DNA read crossing a splice site traverses an <strong>exon&ndash;intron boundary (<code>EI</code>)</strong>. Mature messenger RNA has already been spliced by the spliceosome, stitching adjacent exons seamlessly together; an RNA read crossing that spot spans an <strong>exon&ndash;exon junction (<code>EE</code>)</strong>.</p>
+
+                    <p>You do not need a species-specific reference genome to measure that physical difference. Core housekeeping genes&mdash;elongation factor <code>EF1A</code>, beta-actin <code>ACTB</code>, tubulins, and ribosomal proteins <code>RPL3</code>/<code>RPS3</code>&mdash;conserve both their amino-acid sequences and canonical exon boundaries across huge evolutionary distances. Streaming 50,000 reads against compact conserved <code>25+25 nt</code> anchor pairs gives two immediate counts: spliced exon&ndash;exon hits (<code>n_EE</code>) and unspliced exon&ndash;intron hits (<code>n_EI</code>). The ratio <code>EE / (EE + EI)</code> separates authentic spliced mRNA from chromosomal DNA in one pass (Fig. 2A).</p>
+
+                    <p>Paired with read orientation&mdash;checking whether Read 1 and Read 2 align strictly on the sense or antisense coding strand (<code>F1R2</code> vs. <code>F2R1</code>) across those same core peptides rather than splitting 50:50&mdash;this resolves biological contamination fast. In <em>Triparma</em> algae, clean <code>SRR28418986</code> shows <code>12.50&times;</code> enrichment at exon&ndash;exon junctions with zero exon&ndash;intron hits and <code>99.72%</code> strand polarity; across ciliates, micro-exon transcripts deliver <code>2,269</code> error-free spliced RNA reads against <code>0/312</code> in seven genomic DNA controls. Meanwhile, seawater <code>SRR17562246</code> drops to <code>58.65%</code> strand polarity and <code>67.35%</code> unspliced DNA boundaries despite its <code>RNA-Seq</code> XML tag.</p>
+
+                    <h3>B. Endogenous ribosomal RT clocks (<code>16S m3U1498</code> and <code>23S U1915</code>)</h3>
+                    <p>Splice-junction counting hits an obvious biological wall in bacteria, archaea, plastids, and bacteriophages: they have practically no spliceosomal introns. If an environmental virome or bacterial run has no introns, how can a short-read check tell biological RNA apart from genomic DNA without cheating by looking up the submitter&rsquo;s metadata?</p>
+
+                    <p>Living cells leave a permanent chemical timestamp on their ribosomes. As bacterial and organellar ribosomal RNAs mature, dedicated methyltransferases and pseudouridine synthases attach bulky modifications directly onto the Watson&ndash;Crick base-pairing face of specific invariant nucleotides&mdash;most famously <strong>3-methyluridine at position 1498 of small-subunit <code>16S</code> rRNA (<code>m3U1498</code>)</strong> and a methylated pseudouridine at <strong>position 1915 of large-subunit <code>23S</code> rRNA (<code>U1915</code>)</strong>.</p>
+
+                    <p>Those chemical groups create an <strong>endogenous reverse-transcriptase (RT) clock</strong> (Fig. 2A):</p>
+                    <ul>
+                        <li><strong>In true RNA-Seq:</strong> converting RNA into cDNA requires reverse transcriptase. When RT hits the methyl group on the base-pairing edge of <code>16S m3U1498</code> or <code>23S U1915</code>, it stalls or misincorporates wrong bases at massive frequencies&mdash;<code>44.73%</code> mismatch/stop signal in host <em>Polynucleobacter</em> <code>16S</code> versus <code>0/10</code> in unmodified phage-encoded <code>16S</code>, <code>66.84%</code> misreads at marine nitroplast <code>23S U1915</code> versus <code>0/187</code> in genomic DNA ($p = 1.16 \times 10^{-71}$), and <code>18.0%&ndash;72.0%</code> RT errors across <code>1,697</code> modified plastid rRNA positions in green alga <em>Cladophora</em> against a <code>0.0906%</code> background floor.</li>
+                        <li><strong>In mislabeled genomic DNA:</strong> standard DNA polymerases copy the unmodified chromosomal <code>rDNA</code> gene cleanly, leaving mismatch rates near zero at those exact coordinates. A run filed as bacterial <code>RNA-Seq</code> with abundant ribosomal reads and a <code>0%</code> RT mismatch rate at <code>16S 1498</code> and <code>23S 1915</code> was never reverse-transcribed from mature ribosomes.</li>
+                    </ul>
+
+                    <h3>C. Transcriptional inequality (<code>ka:</code> Gini) and coding-to-intergenic drop-offs (<code>CDS/IG</code>)</h3>
+                    <p>In shotgun genomic DNA, sequencing fragments land almost evenly across a microbe&rsquo;s chromosome: active operons, silent genes, and noncoding intergenic spaces receive roughly comparable coverage. In bacterial RNA-Seq, transcription is wildly unequal&mdash;a handful of highly expressed operons dominate the read pool, while transcription drops sharply right after stop codons.</p>
+
+                    <p>We measure both physical laws directly without a reference genome by assembling the 50,000 spots into lightweight k-mer unitigs tagged with mean coverage (<code>ka:</code>) and classifying unitigs via universal prokaryotic coding profiles:</p>
+                    <ul>
+                        <li><strong>Unitig abundance inequality (<code>ka:</code> Gini):</strong> Computing the Gini coefficient across unitig depths asks how concentrated the read pool is. Flat shotgun DNA hovers low; genuine transcriptomes spike above <code>0.65</code> because a few ribosomal and metabolic operons hoard the reads.</li>
+                        <li><strong>Coding-to-intergenic depth cliff (<code>CDS/IG</code>):</strong> Comparing median depth across conserved coding segments versus noncoding intergenic flanks immediately spots genomic DNA carryover inside RNA preps. Inside equine gut BioProject <code>PRJNA1460268</code>, clean RNA runs hit <code>CDS/IG = 84.37</code>, whereas sibling runs carrying residual genomic DNA plunge to <code>12.29</code>. In deadwood metatranscriptomes, stranded run <code>SRR10968249</code> hits <code>338&times;</code> coding dominance while sibling <code>SRR10968250</code> drops to a 50:50 strand mixture matching <code>4.2&ndash;13.8</code> reads/kb of intergenic DNA bleed. Paired with zero housekeeping mRNAs, this same screen exposed entire freshwater virome projects (<code>PRJNA1475440</code> and <code>PRJNA1137933</code>) filed as <code>RNA-Seq</code> despite containing pure DNA phages.</li>
+                    </ul>
 
                     <figure class="blog-figure">
-                        <img src="images/sra_truth_fig2.png" alt="Physical signals separating RNA from DNA without introns, library chemistry signatures, and ONT Delta-Delta-Q calibration">
+                        <img src="images/sra_truth_fig2.png" alt="Empirical performance of splicing clocks, 3-nt Frame-0 Ribo-seq phasing, 5-prime kit signatures, and Nanopore Delta-Delta-Q">
                         <figcaption>
-                            <strong>Figure 2. Physical signatures settle assay identity, library chemistry, and basecall baselines without trusting XML labels.</strong>
-                            (A) Eukaryotic exon–exon splicing (<code>#261</code>) alongside endogenous rRNA reverse-transcriptase mismatch clocks (<code>16S m3U1498</code> in <code>#68</code>, <code>23S U1915</code> in <code>#219</code>, and modified plastid rRNA sites in <code>#2</code>) that distinguish biological RNA from genomic DNA even in intronless bacteria and phages. (B) Empirical <code>5'</code> cleavage and terminal-adapter measurements expose <code>WGA</code> loss (<code>95.0%</code> vs. <code>0–0.2%</code> clean <code>Tn5</code> in <code>#27</code>), <code>Tn5</code> mislabeled as <code>PCR</code> (<code>#126</code>), and ONT Rapid-transposase <code>+3'</code> stalls vs. Ligation kits (<code>#172</code>). (C) Un-normalized ONT quality-drop thresholds flag <code>53%–100%</code> of reads across six cohorts until cohort-wide k-mer baseline subtraction (<code>Delta-Delta-Q</code>) isolates authentic strand-asymmetric modification (<code>#126</code>).
+                            <strong>Figure 2. Four physical signatures that settle assay type, active translation, prep chemistry, and pore baselines.</strong>
+                            <strong>(A)</strong> Conserved housekeeping exon&ndash;exon splicing (<code>EE/(EE+EI)</code>) separates algal mRNA (<code>SRR28418986</code>) from misfiled seawater DNA (<code>SRR17562246</code>), while modified <code>16S m3U1498</code>, <code>23S U1915</code>, and plastid rRNA reverse-transcriptase errors separate mature biological RNA from unmodified genomic rDNA even when introns do not exist. <strong>(B)</strong> Translating ribosome footprints concentrate strongly in codon position <code>Frame 0</code> (<code>62.0%</code> in mouse 23-nt coding footprints; up to <code>78.8%</code> in <em>Symbiodiniaceae</em> <code>PRJNA517819</code>), whereas nuclease-protected circular RNA smears in <code>PRJNA942264</code> distribute flatly across all three frames (<code>315 : 387 : 328</code>). <strong>(C)</strong> Measuring adapter and cut-end motifs identifies Whole-Genome Amplification (<code>WGA</code>) dropout (<code>95.0%</code>), unlogged <code>Tn5</code> inside <code>&ldquo;PCR&rdquo;</code> runs (<code>SRR29871630</code>), and Nanopore Rapid-transposase <code>+3&prime;</code> plasmid stalls absent from Ligation kits. <strong>(D)</strong> Across six public Nanopore cohorts, naive local-flank thresholds flag <code>53.3%&ndash;100.0%</code> of background reads until cohort-subtracted <code>Delta-Delta-Q</code> strips k-mer baseline quality structure.
                         </figcaption>
                     </figure>
 
-                    <p>Second, raw long-read modification proxies are treacherous without same-run baseline calibration. In Nanopore DNA modification screens (<code>#126</code>), a seemingly sensible raw rule—flagging 3-mers whose low-quality read rate sits at least 8 percentage points above their immediate flanks—fires on <strong>53.3% to 100.0% of ordinary background reads</strong> across six public cohorts because sequencing pores already exhibit strong sequence-context quality structure (Fig. 2C). Subtracting the cohort's own baseline k-mer error surface (<code>Delta-Delta-Q</code>) plus separating strand-concordant alleles from strand-asymmetric errors eliminates more than 70% of false positives while preserving true enzymatic marks. The same chemistry-blind check on read starts catches <code>Tn5</code> libraries filed as <code>PCR</code> (<code>0.229</code> cut ratio in <code>SRR29871630</code>) and Rapid-transposase ONT runs creating artificial 80.5% <code>+3'</code> cleavage stalls erased in Ligation runs (<code>#172</code>, Fig. 2B).</p>
+                    <h2>2. Separating Translating Ribosomes from Protected RNA Smears</h2>
 
-                    <p>Once all five empirical signals are inferred independently of file labels, Operator 6 evaluates how sharply the molecules contradict the archive's claimed metadata via a log-Bayes factor:</p>
+                    <h3>3-Nucleotide <code>Frame-0</code> (<code>F0</code>) periodicity and cut-site geometry</h3>
+                    <p>Ribosome profiling (<code>Ribo-seq</code>) isolates <code>~28&ndash;30 nt</code> RNA fragments physically shielded from ribonuclease inside active ribosomes. Because an elongating ribosome translocates along messenger RNA strictly <strong>three bases (one codon) at a time</strong>, the 5&prime; ends of genuine ribosome footprints fall overwhelmingly onto a single codon phase&mdash;by convention calibrated to <strong>Frame 0 (<code>F0</code>)</strong>, rather than spreading evenly across all three reading frames (<code>33.3% : 33.3% : 33.3%</code>).</p>
+
+                    <p>Testing <code>F0</code> enrichment across conserved housekeeping genes prevents a classic mistake: confusing ribonuclease-protected noncoding structures with translated peptides (Fig. 2B). Across dinoflagellate Ribo-seq datasets (<code>PRJNA517819</code>), <code>10</code> of <code>12</code> runs exceed <code>65%</code> Frame-0 purity (reaching <code>78.75%</code>) once stray 5&prime; linker bases are trimmed. By contrast, when we tested a proposed small-protein-encoding <code>207-nt</code> <em>Lactobacillus murinus</em> circular RNA across 27 mouse cecal Ribo-seq runs (<code>PRJNA942264</code>), host housekeeping 23-nt coding footprints achieved crisp <code>62%</code> Frame-0 periodicity, whereas reads mapping to the bacterial circle formed a broad <code>18&ndash;83 nt</code> smear split evenly across all three frames (<code>315 : 387 : 328</code>, or <code>30.6% : 37.6% : 31.8%</code>, $p = 0.0137$ favoring the wrong frame). The circle resisted RNase via tight RNA secondary structure, not active translation.</p>
+
+                    <p>Equally treacherous is nuclease cleavage bias at footprint ends (<code>c0..c0+3</code>). In <code>24</code> human Ribo-seq runs re-examining <code>RNASEL</code> cleavage sites, a naive 5&prime;-deduplicated test flagged an apparent ribosomal stop-codon pause (<code>28.6%</code> vs. <code>10.9%</code>, $p = 0.00105$). That pause evaporated completely (<code>100%</code> vs. <code>91.9%</code>, $p = 0.342$) once controls were matched for the <code>28-nt</code> spanning geometry: RNase cuts preferentially after <code>3&prime;-UA</code>, supplying the <code>TA</code> of <code>TAA/TAG</code> stop codons automatically whenever the footprint spans <code>15 nt</code> downstream to <code>c0..c0+3</code>.</p>
+
+                    <h2>3. Reading Library Chemistry Directly from Molecule Ends</h2>
+
+                    <p>Library kits leave physical scars at read ends and across transition channels. Focaloop tests four complementary chemistry invariants directly on raw bases:</p>
+                    <ul>
+                        <li><strong>5&prime; Cleavage Matrix (<code>[-2..+8]</code>):</strong> The <code>Tn5</code> transposase used for tagmentation binds DNA as a dimer and creates a staggered <strong>9-bp target-site cut</strong>. In genuine <code>Tn5</code> libraries (such as clean wastewater cohorts like <code>ERR14847235</code>), position <code>0</code> enriches strongly for <code>AT</code> (<code>16.2%&ndash;22.6%</code>) paired with <code>TT</code> at <code>+4</code> (<code>16.2%&ndash;21.6%</code>), giving an Expectation-Maximization (EM) loss score of <code>0.000&ndash;0.002</code>. Whole-genome amplification (<code>WGA</code>) dropout alters that cleavage profile dramatically (<code>ERR12949664</code> hits <code>0.950</code> loss with <code>40.9% CG</code> at <code>+4</code>, mirrored in Brazil <code>0.889</code> and Biogas <code>0.959</code> runs). Measuring the cut ratio against physical shear controls immediately caught metagenome <code>SRR29871630</code>: submitted as <code>&ldquo;PCR&rdquo;</code>, its read ends carry an unmistakable <code>Tn5</code> signature (<code>0.229</code> cut ratio vs. <code>0.915&ndash;1.300</code> in sheared controls, Fig. 2C).</li>
+                        <li><strong>Nanopore Adapter &amp; Transposase Stalls:</strong> Rapid Sequencing Kits use a transposase to cleave plasmids and genomes at preferred motifs, producing artificial <code>+3&prime;</code> read-end cliffs (averaging <code>80.5%</code> across four <code>IncI1</code> plasmid Rapid controls) that disappear in Ligation-kit runs (<code>0%&ndash;18%</code>). Mixing Rapid and Ligation Nanopore accessions inside one case-control test fabricates bacterial cleavage motifs out of kit differences unless every run is empirically typed by its adapter motifs first.</li>
+                        <li><strong>Native Methylation Survival Inside &ldquo;PCR&rdquo; Claims &amp; Random-PCR Foldbacks:</strong> Standard PCR replaces genomic nucleotides with unmodified dNTPs, erasing endogenous bacterial <code>Dam</code> (<code>GATC</code>) and <code>Dcm</code> (<code>CCWGG</code>) basecall signatures. Across Nanopore runs in <code>PRJNA1156938</code> labeled <code>&ldquo;PCR-amplified&rdquo;</code>, native <code>Dam</code> (<code>12.1%</code>) and <code>Dcm</code> (<code>14.8%</code>) modifications persisted at <code>2.5&ndash;2.6&times;</code> enrichment&mdash;proving native unamplified DNA. Conversely, in PacBio HiFi DNA from a single sea anemone (<code>SAMEA112859157</code>), checking foldback hairpin chimeras exposed five artificial fused unitigs in <code>RANDOM PCR</code> run <code>ERR15170327</code> vs. zero in <code>PCR-free</code> sibling <code>ERR14209126</code>.</li>
+                        <li><strong>12-Channel Substitutions, Bisulfite Asymmetry, &amp; Oligo(dT) Internal Priming:</strong> Scanning the 12 nucleotide substitution spectra catches unflagged bisulfite/EM-seq libraries where Read 1 cytidines convert nearly completely to thymidine (<code>SRR32089622</code>), detects single-cell multiple displacement amplification (<code>MDA</code>) symmetric transition bursts (<code>SRR35552949</code> at <code>60.50/kb C&rarr;T</code> and <code>56.84/kb A&rarr;G</code> vs. bulk <code>SRR3948210</code> at <code>3.93/kb</code>), and flags genomic <code>A8&ndash;A10</code> stretches masquerading as real 3&prime; transcript ends after oligo(dT) internal mispriming.</li>
+                    </ul>
+
+                    <h2>4. Subtracting Nanopore Context Noise (<code>Delta-Delta-Q</code>) and Variant Bleed</h2>
+
+                    <p>In Oxford Nanopore sequencing, five to nine nucleotides sit inside the protein pore reader head simultaneously, altering current levels and Phred basecall qualities systematically even on <strong>completely unmodified DNA</strong>. Because a GC-rich trimer naturally scores differently from its AT-rich neighbors, an un-normalized local threshold&mdash;flagging any motif whose low-quality fraction exceeds its immediate flank by at least <code>+8</code> percentage points&mdash;breaks down completely (Fig. 2D).</p>
+
+                    <p>Across six public Nanopore cohorts (<code>SRR40218710</code>, <code>SRR37829895</code>, <code>SRR37062729</code>, <code>DRR596271</code>, <code>SRR34720678</code>, and <code>SRR35831521</code>), that naive rule fires on <strong><code>53.28%</code> to <code>100.0%</code> of ordinary background reads</strong>. Computing the cohort-wide baseline quality offset for each k-mer first and subtracting it before testing candidate sites&mdash;our <strong><code>Delta-Delta-Q</code> baseline correction</strong>&mdash;collapses false-positive cohorts by over <code>70%</code> while cleanly isolating genuine strand-asymmetric epigenetic marks such as <code>GTC</code> (<code>28.89%</code> at <code>+5.54 pp</code> in <code>SRR37829895</code>; <code>33.33%</code> at <code>+4.05 pp</code> in <code>DRR596271</code>).</p>
+
+                    <p>Finally, every Nanopore quality drop must pass a <strong>Watson-versus-Crick strand test</strong>. Real germline SNPs and indels exist on both strands equally (<code>f_err = r_err</code>); in unphased pig-gut Nanopore metagenomes (<code>ERR15939766</code>), <code>39.5%</code> of apparent base-modification sites turned out to be ordinary biallelic strain polymorphisms distorting local quality scores symmetrically on both DNA strands.</p>
+
+                    <h2>5. Single-Copy Allele Multiplicity, <code>DotHash</code> Identity, Cobionts &amp; Bayes Tiers</h2>
+
+                    <p>Physical truth fails in two final ways that base quality never reveals: <strong>hidden sample pooling</strong> and <strong>misidentified biological material</strong> (Fig. 3A).</p>
+
+                    <ul>
+                        <li><strong>Single-Copy Allele Multiplicity (<code>(10+1+10) Q&ge;25</code> windows):</strong> A single diploid individual can carry at most two alleles at a single-copy nuclear gene. Counting distinct <code>Q&ge;25</code> haplotypes inside strictly flanked <code>21-mer</code> windows across <code>80</code> conserved single-copy nuclear genes immediately flags wild population mixtures. Across marine copepod runs <code>ERR16662438&ndash;40</code> (<em>Oncaea</em>), <code>20.0%</code> to <code>63.6%</code> of single-copy nuclear loci carried <code>&ge; 3</code> distinct haplotypes (with <code>9.55%</code> of large inserts sharing alleles across separate runs), proving multi-individual zooplankton pooling rather than somatic DNA rearrangement inside one animal.</li>
+                        <li><strong><code>DotHash</code> Similarity Sketches &amp; Sentinel <code>k=21</code> Screens:</strong> Compressing each run&rsquo;s canonical open syncmers (and raw first-1,024-read sequence heads) into a <code>4 KB</code>, <code>2048</code>-dimensional signed Rademacher vector (<code>DotHash</code>) catches identical duplicate SRA depositions (such as byte-identical <code>SRR27281043</code> and <code>SRR13392931</code>, or <code>SRR24987865</code> and <code>SRR31920640</code>) and ecological sample swaps (<code>SRR6823694</code> labeled <code>Trout Bog</code> but matching <code>Lake Mendota</code> across <code>99</code> element ORFs and <code>41</code> host genes; <code>SRR12518621</code> mapping <code>11.01%</code> to <em>Limnephilus flavicornis</em> vs. <code>0.41%</code> to its declared caddisfly species). Meanwhile, diagnostic sentinel k-mers (<code>k = 21</code>) quantify cryptic cobionts and impostor stocks: human T24 bladder RNA-Seq runs in <code>SRP278535</code> harbor <code>181.7&ndash;421.5 RPM</code> of <em>Mycoplasma hyorhinis</em>&mdash;dwarfed target <code>MITD1</code> expression (<code>6.1&ndash;30.0 RPM</code>)&mdash;while across <code>92</code> public murine <code>MC38</code> cancer studies, only <code>2</code> match authentic colon adenocarcinoma origin against six+ unrelated tumors and two swapped <code>CT26</code> lines.</li>
+                    </ul>
+
+                    <p>To turn all six empirical measurements into one consistent routing decision without hardcoding ad-hoc cutoffs, Stage 0 scores how strongly the physical evidence contradicts the submitted archive model via a log-Bayes factor:</p>
 
                     <div class="math-box">
                         $$\log_{10}\mathrm{BF}_{\text{discord}} = \log_{10}\frac{\max_{m \neq m_{\text{claimed}}} P(\mathbf{x}_{\text{reads}} \mid m)}{P(\mathbf{x}_{\text{reads}} \mid m_{\text{claimed}})}$$
                     </div>
 
-                    <p>Mild, repairable mismatches (<code>Tier 1</code>: an unlogged stranded library, an inline 10x barcode, or spliced RNA filed under <code>WGS</code>) pass downstream pipelines after emitting a sanitized <code>recalibrated_manifest.tsv</code>. Fundamental contradictions (<code>Tier 2</code>: genomic DNA filed as <code>RNA-Seq</code>, byte-identical duplicate SRAs, or wrong-species swaps) are quarantined upfront unless explicitly overridden.</p>
+                    <p>Mild, repairable mismatches (<code>WARN_RECALIBRATE</code>: unlogged strand specificity, <code>Tn5</code> in a <code>PCR</code> column, Rapid vs. Ligation kit imbalance, or spliced RNA filed under <code>WGS</code>) pass downstream tools alongside an automatically corrected <code>recalibrated_manifest.tsv</code>. Fundamental contradictions (<code>QUARANTINE</code>: genomic DNA filed as <code>RNA-Seq</code> at $\log_{10}\mathrm{BF}_{\text{discord}} \ge 3.0$, byte-identical duplicates, species/stock swaps, heavy &ge;40% gDNA bleed, or unflagged bisulfite runs) are blocked automatically from distorting expression or variant analyses.</p>
 
                     <hr class="fine-line-divider" />
 
-                    <p>Even with clean metadata, a single fixed threshold cannot settle scientific disagreements. During a recent independent re-derivation of <code>#322</code> (<a href="https://viniburilux.github.io/conjectures-observatory/" target="_blank" rel="noopener noreferrer">Vinícius Buri at <em>Observatório das Conjecturas</em></a>), his preregistered gap detector reported a modest knockdown-to-control deletion ratio (<code>0.836</code>) in T24 bladder cells (<code>SRP278535</code>), whereas ours reported a five-fold drop (<code>0.192</code> vs. negative control, <code>0.296</code> vs. blank).</p>
+                    <h2>6. Settling Cutoffs Without Re-Downloading Data: Frozen <code>mh = 0</code> Tensors</h2>
+
+                    <p>Clean preflight inputs still leave room for legitimate analytical disagreement&mdash;and saving full multi-axis read strata makes those disagreements solvable on disk in seconds. During a recent independent re-derivation by <a href="https://viniburilux.github.io/conjectures-observatory/" target="_blank" rel="noopener noreferrer">Vin&iacute;cius Buri at <em>Observat&oacute;rio das Conjecturas</em></a> on human T24 bladder RNA-Seq knockdown runs (<code>SRP278535</code>), his preregistered split-read caller reported a modest knockdown-to-control deletion ratio (<code>0.836</code>), whereas ours reported a five-fold motif-specific drop (<code>0.192</code> vs. negative control, <code>0.296</code> vs. blank).</p>
 
                     <figure class="blog-figure">
-                        <img src="images/sra_truth_fig3.png" alt="Hidden Mycoplasma hyorhinis cobiont burden across T24 libraries and four-step offline microhomology ablation resolving Conjecture 322">
+                        <img src="images/sra_truth_fig3.png" alt="Hidden Mycoplasma hyorhinis in SRP278535 T24 libraries, MC38/Oncaea provenance screens, and four-step mh=0 offline ablation">
                         <figcaption>
-                            <strong>Figure 3. Cobiont detection and zero-download microhomology ablations inside a frozen state bundle.</strong>
-                            (A) Built-in sentinel counts expose heavy <em>Mycoplasma hyorhinis</em> burdens (<code>181.7–421.5 RPM</code>, exceeding target <code>MITD1</code> expression) inside standard human T24 RNA-Seq runs (<code>SRP278535</code>, <code>#322</code>), alongside broader stock swaps (only <code>2/92</code> public <code>MC38</code> studies match authentic colon identity, <code>#290</code>) and wild-pool mixing (<code>#164</code>). (B) Stratifying junction calls across microhomology and deletion-length axes inside a single frozen <code>.focaloop.tar.zst</code> bundle explains how <code>80%</code> microhomology-driven noise (<code>mh &ge; 1</code>) masks the <code>5&times;</code> exact zero-microhomology (<code>mh == 0</code>) drop, while matched non-motif controls remain flat (<code>0.822–0.919</code>).
+                            <strong>Figure 3. Exposing hidden cobionts, stock swaps, wild pools, and resolving junction discrepancies offline.</strong>
+                            <strong>(A)</strong> Across all five T24 bladder RNA-Seq accessions in <code>SRP278535</code>, <em>Mycoplasma hyorhinis</em> burden (<code>181.7&ndash;421.5 RPM</code>) exceeds the intended <code>MITD1</code> knockdown target (<code>6.1&ndash;30.0 RPM</code>); inset summaries highlight murine <code>MC38</code> stock divergence (<code>2/92</code> colon origin) and marine <em>Oncaea</em> wild pooling (<code>20.0%&ndash;63.6%</code> loci carrying &ge;3 alleles). <strong>(B)</strong> Stratifying deletion junctions offline inside one frozen <code>.focaloop.tar.zst</code> bundle explains the 5&times; divergence: roughly <code>80%</code> of raw calls share repeat bases at deletion borders (<code>mh &ge; 1</code>, driven by reverse-transcriptase template slippage), burying the true blunt-cut (<code>mh = 0</code>) drop from <code>0.566</code> down to <code>0.192</code> while matched non-motif controls remain flat (<code>0.822&ndash;0.919</code>).
                         </figcaption>
                     </figure>
 
-                    <p>Because our verification saved full read-level tables rather than discarding intermediate counts, we ran a four-step filter ablation directly on disk (Fig. 3B). Length and low-count caps alone barely changed the ratio (<code>0.566 &rarr; 0.496</code> vs. NC). Enforcing strict zero-microhomology junctions (<code>mh == 0</code>) dropped it straight into our published regime (<code>0.219</code> across 10–1,000 nt and <code>0.192</code> across 10–200 nt), while simultaneously revealing a 181.7–421.5 RPM <em>Mycoplasma hyorhinis</em> infection inside the same T24 RNA-Seq libraries (Fig. 3A). Storing this multi-axis forensic tensor—by microhomology band, read span, flank uniqueness, and sentinel RPM—inside <code>.focaloop.tar.zst</code> lets any collaborator sweep cutoffs offline in milliseconds with zero network downloads.</p>
+                    <p>Because the state archive preserved exact junction attributes across all five <code>SRP278535</code> libraries rather than collapsing them to one global count, we swept the four filter axes offline in a single pass (Fig. 3B). Restricting deletion length and read count without controlling junction microhomology barely budged the knockdown ratio (<code>0.566 &rarr; 0.496</code> vs. <code>NC</code>; <code>0.771 &rarr; 0.713</code> vs. <code>BLANK</code>). Physically, whenever short homologous bases sit at both edges of a candidate deletion (<code>mh &ge; 1</code>, bottom zoom box), reverse transcriptase can jump directly across an intact transcript during cDNA synthesis, flooding raw calls with <code>~80%</code> enzymatic slippage noise. Enforcing exact zero-microhomology cuts (<code>mh = 0</code>) dropped the ratio immediately into the five-fold depletion regime (<code>0.219</code> for <code>10&ndash;1,000 nt</code>; <code>0.192</code> for <code>10&ndash;200 nt</code>), while matched <code>mh = 0</code> non-motif deletions stayed flat (<code>0.822 / 0.919</code>).</p>
 
-                    <hr class="fine-line-divider" />
-
-                    <p>Streaming ~5 MiB per accession at Stage 0 is not just armor for downstream bioinformatics tools. Across hundreds of thousands of public SRA and ENA submissions, running six cheap physical checks turn archive QC from a passive syntax log into an empirical map of where sequencing repositories hold—and where their labels quietly fail.</p>
+                    <p>Packaging these six Stage-0 physical sensors alongside frozen stratified tensors inside <code>.focaloop.tar.zst</code> turns sequencing quality control from a passive syntax check into an empirical guarantee&mdash;telling us not only whether base calls look sharp, but what molecules actually went into the sequencer, how they were prepared, and which cutoff choices change the biology.</p>
 
                     <div class="callout-box">
-                        <strong>Inspect the Spec, Open Stack, &amp; Empirical Dossiers</strong>
-                        Full implementation plans for <code>focaloop preflight</code> live in the <a href="https://github.com/nekrut/focaloop" target="_blank" rel="noopener noreferrer">Focaloop repository</a> (branch <code>feat/preflight-sra-truth-v0.6.0</code> in development), alongside the <a href="2026-12-18-claude-conjectures-scorecard.html">EvoMeter Leaderboard</a> and our open CPU-first evolutionary tools (<a href="https://github.com/veg/squint" target="_blank" rel="noopener noreferrer">SQUINT</a>, <a href="https://github.com/veg/bushwhacker" target="_blank" rel="noopener noreferrer">BUSHWHACKER</a>, and <a href="https://github.com/veg/hyphy-3" target="_blank" rel="noopener noreferrer">HyPhy 3 / WALRUS</a>).
+                        <strong>Inspect the Code, Spec, &amp; Live Re-Analyses</strong>
+                        The Stage-0 preflight design and C99/OpenMP implementation are being integrated into the <a href="https://github.com/nekrut/focaloop" target="_blank" rel="noopener noreferrer">Focaloop repository</a>, alongside the <a href="2026-12-18-claude-conjectures-scorecard.html">EvoMeter Leaderboard</a> and our open CPU-first evolutionary tools (<a href="https://github.com/veg/squint" target="_blank" rel="noopener noreferrer">SQUINT</a>, <a href="https://github.com/veg/bushwhacker" target="_blank" rel="noopener noreferrer">BUSHWHACKER</a>, and <a href="https://github.com/veg/hyphy-3" target="_blank" rel="noopener noreferrer">HyPhy 3 / WALRUS</a>).
                     </div>
                 </div>
             </article>
