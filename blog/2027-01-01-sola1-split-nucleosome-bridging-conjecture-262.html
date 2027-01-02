@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #262: Do Split Nucleosome Signals Bridge Sola1 Transposon Ends?</title>
+  <meta name="description" content="Independent blind test of Claude Conjecture #262 across 21 genomes, 29 chromatin runs, 14 Micro-C/Hi-C libraries, 270M butterfly reads, 13 OmegaFold models, and HyPhy 3.">
+  <meta property="og:title" content="Conjecture #262: Sola1 Terminal Nucleosome Asymmetry vs Single-Octamer End-Bridging">
+  <meta property="og:description" content="EvoMeter Score 50/100 (Partially Supported; Bridging Mechanism Falsified). Sola1 ends carry real 10.5-bp periodicity and long-part chromatin positioning in moths and mosquitoes, yet zero 3D end-bridging or circular excision.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_262_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_262_card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --ink: #17191c;
+      --muted: #555e68;
+      --border: #e1dfd6;
+      --teal: #0f766e;
+      --crimson: #be123c;
+      --amber: #b45309;
+      --navy: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.7;
+    }
+    header {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 2.2rem 1.25rem 2.6rem;
+      border-bottom: 4px solid var(--amber);
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .crumb {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 0.85rem;
+    }
+    .crumb a { color: #fbbf24; text-decoration: none; font-weight: 600; }
+    .crumb a:hover { text-decoration: underline; }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.7rem, 3.3vw, 2.45rem);
+      line-height: 1.18;
+      margin: 0.3rem 0 0.8rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
+      color: #cbd5e1;
+      margin: 0 0 1.1rem;
+      max-width: 760px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+    .badge, .link-pill {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .badge-score { background: #fbbf24; color: #0f172a; }
+    .badge-verdict { background: #be123c; color: #ffffff; }
+    .badge-stack { background: #0f766e; color: #ffffff; }
+    .link-pill { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .link-pill:hover { border-color: #fbbf24; color: #fbbf24; }
+    main { padding: 2.2rem 0 3.5rem; }
+    h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.42rem;
+      color: var(--navy);
+      margin: 2.4rem 0 0.85rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--border);
+    }
+    h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      color: var(--teal);
+      margin: 1.6rem 0 0.55rem;
+    }
+    p { margin: 0 0 1.15rem; }
+    .callout {
+      background: var(--surface);
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 1.1rem 1.35rem;
+      margin: 1.5rem 0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .callout-warn { border-left-color: var(--crimson); }
+    .callout strong { font-family: 'Plus Jakarta Sans', sans-serif; }
+    figure {
+      margin: 1.8rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    figcaption {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-top: 0.7rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.4rem 0 1.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.62rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1efe7;
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      background: #efede4;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+    footer {
+      border-top: 2px solid var(--border);
+      padding: 1.8rem 0 2.8rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--teal); font-weight: 600; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="crumb">
+        <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Claude Conjectures Scorecard</a>
+        &middot; <span>Pre-Lab Comparative Triage</span> &middot; <span>Conjecture #262</span>
+      </div>
+      <h1>Does a Split Nucleosome Sequence Bridge Sola1 Transposon Ends?</h1>
+      <p class="subtitle">Blind computational verification of Claude Conjecture #262 across 21 eukaryotic assemblies, raw chromatin occupancy, Micro-C/Hi-C contacts, wild butterfly genomes, OmegaFold structures, and HyPhy 3.</p>
+      <div class="pill-row">
+        <span class="badge badge-score">EvoMeter: 50 / 100</span>
+        <span class="badge badge-verdict">Partially Supported (Bridging Mechanism Falsified)</span>
+        <span class="badge badge-stack">100% In-House Stack</span>
+        <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Scorecard Index</a>
+        <a class="link-pill" href="#evometer">EvoMeter Breakdown</a>
+        <a class="link-pill" href="#data-tables">Verification Tables</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="callout callout-warn">
+      <strong>Bottom Line:</strong> Two sequence patterns in Sola1 are real, yet the core 3D octamer-bridging hypothesis fails under direct testing. Sola1 subterminal regions carry genuine 10.5-bp rotational periodicity and a strand-biased asymmetric signature, and silkworm plus mosquito chromatin runs show dyad enrichment on the longer (~114-bp) segment. Even so, the essential ~33-bp partner is completely unenriched in raw chromatin, every candidate Micro-C and Hi-C contact collapses into orientation artifacts or polymorphic empty sites, and 270 million wild butterfly read pairs contain zero excised circles.
+    </div>
+
+    <figure>
+      <img src="images/conjecture_262_card.png" alt="Conjecture 262 executive summary card showing EvoMeter score 50 out of 100 and outcomes across four probes">
+      <figcaption><strong>Summary Scorecard for Conjecture #262.</strong> Under the EvoMeter formula <code>8*H + 5*min(I, H+1) + 4*N + 2*T + D</code>, Sola1 terminal sequence asymmetry and single-end chromatin positioning earn <code>H=2</code>, while independent null failures across 3D contacts, circular excision, structural mimicry, and phylogenetics yield <code>50 / 100</code>.</figcaption>
+    </figure>
+
+    <h2>The Claim Under Scrutiny</h2>
+    <p>Cut-and-paste DNA transposons must bring distant terminal inverted repeats (TIRs) into physical contact before excision. Claude Conjecture #262 proposes an ingenious shortcut for Sola1 elements: instead of encoding a massive clamp protein, Sola1 supposedly splits a 147-bp nucleosome-positioning sequence across opposite ends into a short (~33-bp) subterminal segment at one TIR and a long (~114-bp) segment at the other. Wrapping both halves around one core histone octamer would snap the two transposon ends together across kilobases of internal sequence. That is an audacious hypothesis.</p>
+    <p>Testing a mechanism this specific requires moving well beyond dinucleotide motif matching on isolated contigs. We built an end-to-end pipeline strictly from our in-house toolkit—custom C++17 OpenMP scanners, <code>SQUINT v0.2.5</code>, <code>BUSHWHACKER</code>, <code>WALRUS</code>, <code>HyPhy 3</code>, <code>OmegaFold</code> paired with quaternion-Kabsch <code>tm_kabsch_sola1</code>, and offline <code>Focaloop v0.5.8</code>—to interrogate genomic boundaries, raw chromatin fragments, 3D proximity ligation, protein structures, and codon selection regimes.</p>
+
+    <h2>Terminal Asymmetry Without Independent Nucleosome Specificity</h2>
+    <p>Across 21 metazoan and microbial eukaryote genome assemblies plus 2,934 Dfam 4.0 consensus families, our boundary scanner recovered 121,431 DNA transposon copies spanning nine superfamilies. Among these, 5,224 were Sola1 elements (4,465 flanked by clean TIRs and 4-bp target-site duplications), collapsing into 1,012 unique genomic families and 17 Dfam consensus families after complexity filtering. Sola1 subterminal ends indeed exhibit strong rotational periodicity. Sliding weak-base dinucleotide profiles against an empirical yeast MNase 147-bp template peaks at <code>r = +0.561</code> on the short end, matching a 9.58-bp helical pitch, and reaches <code>r = +0.425</code> (10.45-bp pitch) against an independent Widom-601 and satellite template.</p>
+    <p>Yet a striking divergence appears when we separate generic nucleosome affinity from Sola1-specific sequence motifs. Trained directly on Sola1 terminal profiles under five-fold species-grouped cross-validation, asymmetric split assignments dominate at loose cutoffs (932 asymmetric versus 62 symmetric at 2,3 bits) and remain elevated at 4,6 bits (35 versus 19; 64.8%), outperforming hAT (26.7%) and Tc1/Mariner (23.5%). Direct cross-validation also uncovers a clear 5' ORF-strand polarity: 571 families (61.3%) place the short motif at the 5' TIR versus 361 (38.7%) at the 3' TIR (binomial <code>p = 6.2e-12</code>). Switch to independent non-Sola1 nucleosome models, however, and Sola1 vanishes into the pack. Yeast MNase scoring yields asymmetric preference in 46.6% of genome families (<code>Z &ge; 1</code>: 35 diff versus 45 same) and 23.5% of Dfam Sola1 families (0 versus 0), while Widom/satellite profiles score 53.5% (39 versus 35), indistinguishable from Kolobok, hAT, P, or PiggyBac controls. Short non-autonomous copies (150–300 bp, 23,165 insertions) show no 172–180 bp enrichment spike either (8.2% of unique families).</p>
+
+    <figure>
+      <img src="images/conjecture_262_fig1.png" alt="Probe 1 showing 10.5-bp periodicity in Sola1 ends, failure of independent nucleosome models versus Sola1-trained cross-validation, and taxonomic split-end counts">
+      <figcaption><strong>Genomic Split-147bp Architecture Across 16,372 Families.</strong> (A) Weak-dinucleotide correlation confirms 10.5-bp rotational phasing in Sola1 ends. (B) Independent yeast MNase and Widom/satellite profiles hover near the 50% baseline across all superfamilies, whereas direct 5-fold Sola1 training isolates a Sola1-specific polarity at stringent 4,6-bit cutoffs. (C) Fraction of direct-CV in-register (&le;2 bp) Sola1 families across representative species.</figcaption>
+    </figure>
+
+    <h2>Raw Chromatin, Empty-Site Artifacts, and Missing Circles</h2>
+    <p>Chromatin immunoprecipitation and CUT&amp;Tag/CUT&amp;RUN datasets give the single most illuminating clue to what Sola1 ends are actually doing in vivo. Across 21 paired-end runs in four species, 140–165 bp nucleosome dyad enrichment rejects joint two-part bridging. In silkworm (four runs), the ~114-bp long segment reaches a massive <code>3.64x</code> enrichment over random genomic controls (<code>p = 2.3e-57</code>), peaking at <code>3.95x</code> in H3K9ac CUT&amp;Tag, and mosquito runs show a consistent <code>1.69x</code> excess (<code>p = 1.8e-7</code>). Look at the mandatory ~33-bp partner, though, and the signal evaporates everywhere: <code>1.09x</code> in silkworm (<code>p = 0.61</code>), <code>0.67x</code> in mosquito, <code>1.28x</code> in zebrafish, and <code>0.30x</code> in Indianmeal moth testes. That pattern matches a self-contained ~114-bp positioning tract occupying one end rather than one octamer bridging both TIRs.</p>
+    <p>Micro-C and nuclease Hi-C experiments deliver an even sharper refutation—and expose a subtle genomic artifact. Naive proximity counts across 10 runs initially looked promising, yielding 38 inward flanking contacts in <em>Mnemiopsis leidyi</em> and 40 in <em>Onthophagus sagittarius</em>. Enforcing exact strand-orientation checks immediately cut true internal inward TE-to-TE bridges to zero across every dataset. Still more revealing, screening flanking reads against synthetic 24-mer empty-insertion junctions demonstrated that 35 of 38 inward flank contacts in <em>Mnemiopsis</em> and 27 of 40 in <em>Onthophagus</em> originate from polymorphic empty alleles where the transposon is absent in the sequenced individual (up to 1,528 empty-site reads at a single locus). Across all occupied dual-part insertions with both sequence motifs intact, inward contacts stand at exactly zero.</p>
+    <p>Nor could we detect excised circular Sola1 intermediates in the wild. Scanning 270 million read pairs across 18 diploid <em>Lysandra coridon</em> butterflies with a strict 48-bp contiguous junction detector produced zero flush or TSD circle reads, regardless of whether elements carried both positioning parts or neither. In contrast, checking resident linear Sola1 ends in just 5 million read pairs from a single individual recovered 4,627 exact 48-mer matches across 89 Sola1 targets.</p>
+
+    <figure>
+      <img src="images/conjecture_262_fig2.png" alt="Probe 2 chromatin occupancy enrichment showing long-part enrichment in Bombyx and Aedes, empty-site decomposition of Hi-C inward contacts, and zero excised circles in wild L. coridon">
+      <figcaption><strong>Direct Chromatin, 3D Bridging, and Circle Excision Tests.</strong> (A) Paired 140–165 bp dyad enrichment concentrates on the ~114-bp long segment in <em>Bombyx</em> and <em>Aedes</em> while leaving the ~33-bp partner unenriched across all four species. (B) Orientation and empty-site checks eliminate all candidate Micro-C/Hi-C 3D bridges (<code>TE_inward = 0</code>). (C) Wild <em>L. coridon</em> Hi-C libraries yield 4,627 resident linear Sola1 reads in 5M pairs yet zero excised circle junctions across 270M pairs.</figcaption>
+    </figure>
+
+    <h2>Sola1 Encodes a Basic Mariner-Like Transposase Clamp</h2>
+    <p>If Sola1 does not rely on a shared histone octamer to bridge its TIRs, what folds its ends together? Folding 13 candidate proteins and decoys with <code>OmegaFold</code> and aligning them against eight solved transpososome and histone references via <code>tm_kabsch_sola1</code> provides a straightforward answer. Full-length beetle and moth Sola1 transposases fold confidently (<code>pLDDT = 77.1–78.5</code>) onto the canonical Mos1 mariner transpososome crystal structure (<code>3HOS:A</code>, <code>TM_ref = 0.467–0.517</code>, <code>RMSD5 = 2.80–3.21 &Aring;</code>), dramatically above reversed and shuffled decoys (<code>TM_ref = 0.144–0.193</code>, <code>pLDDT = 28.3–29.7</code>) and a <em>Kolobok</em> outgroup (<code>0.220</code>). The folded N-terminal 240-residue module from <em>Tetropium</em> maps onto a CENP-B helix-turn-helix DNA-binding fold (<code>3F8B:A</code>, <code>TM_ref = 0.369</code>) and carries a striking excess of basic over acidic side chains (<code>+32</code> in N-term240; <code>+59</code> full-length). That looks like a transposon-encoded clamp. Notice also a critical decoy caution: because core histone bundles span only 77–98 residues, completely unstructured scrambled decoys reach <code>TM_ref = 0.305–0.344</code> against <code>1AOI:A</code>, confirming no authentic histone-fold homology in Sola1.</p>
+
+    <figure>
+      <img src="images/conjecture_262_fig3.png" alt="OmegaFold and tm_kabsch structural comparison against Mos1 transpososome and histone H3 plus pLDDT versus basic charge excess">
+      <figcaption><strong>3D Transposase Architecture and Decoy Calibration.</strong> (A) Full-length beetle and moth Sola1 transposases fold cleanly onto the Mos1 transpososome (<code>3HOS:A</code>), whereas apparent matches to histone <code>1AOI:A</code> fail to clear the scrambled decoy ceiling (<code>0.344</code>). (B) Sola1 polypeptides pair high fold confidence with strongly positive net charge (<code>+29</code> to <code>+59</code> basic minus acidic residues), characteristic of autonomous DNA-binding clamps.</figcaption>
+    </figure>
+
+    <h2>Flat Trans-End Covariation and Absent Selection Shifts</h2>
+    <p>Phylogenetic comparative modeling closes the door on functional two-end co-evolution. Using <code>SQUINT v0.2.5</code> and <code>BUSHWHACKER</code>, we built an 86-taxon, 224-codon core DDE alignment contrasting 13 intact dual-part in-register Sola1 lineages against 73 background transposases. Across 43 disjoint sister Sola1 contrasts, rate-residualized dinucleotide covariation between the 5' short register and 3' long positions sits flat near zero throughout the predicted 65–115 bp octamer contact zone (<code>mean r = -0.0111</code> versus <code>-0.0118</code> outside; Mann-Whitney <code>p = 0.341</code>). Meanwhile, <code>HyPhy 3</code> finds intense conserved catalytic constraint (<code>FEL</code>: 165/224 purifying sites; <code>WALRUS</code> gene-wide <code>p = 9.75e-13</code>) without any clade shift tied to gain or loss of split nucleosome parts: <code>BUSTED-PH</code> shows no foreground selection (<code>p = 0.194</code>), <code>RELAX</code> estimates <code>K = 0.971</code> (<code>p = 1.00</code>), <code>Contrast-FEL</code> yields zero sites at <code>FDR q &le; 0.20</code>, and <code>S-PRIME</code> detects zero biophysical property shifts at <code>q &le; 0.10</code>. Five chained offline <code>Focaloop v0.5.8</code> queries (<code>new_bytes = 0</code>, <code>fork_detected = false</code>) confirm that genome-wide split ratios and chromatin marks do not validate as an integrated bridging signature.</p>
+
+    <figure>
+      <img src="images/conjecture_262_fig4.png" alt="Phylogeny-corrected trans-end covariation across 43 sister contrasts and HyPhy 3 codon selection regime counts">
+      <figcaption><strong>Phylogenetic Independence and HyPhy 3 Codon Regimes.</strong> (A) Rate-residualized trans-end correlations across 43 sister contrasts show no elevation inside the predicted 65–115 bp octamer contact band. (B) Across 224 core DDE codons, purifying selection dominates (<code>165/224</code>) while all clade-differential and property-informed tests remain null.</figcaption>
+    </figure>
+
+    <h2 id="evometer">EvoMeter Breakdown</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Axis</th><th>Score</th><th>Weight</th><th>Weighted</th><th>Empirical Basis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>H</strong> (Empirical Hold)</td><td>2 / 5</td><td>8</td><td>16</td><td>10.5-bp periodicity, 5'-Short polarity, and silkworm/mosquito long-part enrichment hold; short-part enrichment, 3D bridging, and circle excision fail.</td></tr>
+          <tr><td><strong>I</strong> (Independent Consistency)</td><td>2 / 5</td><td>5 &times; min(I, H+1)</td><td>10</td><td>Long-part dyad positioning replicates in two insects only; independent MNase/Widom models, Micro-C, and covariation falsify bridging.</td></tr>
+          <tr><td><strong>N</strong> (Novelty)</td><td>3 / 5</td><td>4</td><td>12</td><td>Split 147-bp octamer phasing across distant transposon termini is an original structural hypothesis.</td></tr>
+          <tr><td><strong>T</strong> (Testability)</td><td>4 / 5</td><td>2</td><td>8</td><td>Directly falsifiable via paired chromatin dyad mapping, Micro-C orientation checks, and terminal circle sequencing.</td></tr>
+          <tr><td><strong>D</strong> (Control Rigor)</td><td>4 / 5</td><td>1</td><td>4</td><td>Adversarial controls across 8 TE superfamilies, empty-site 24-mers, linear resident standards, scrambled decoys, and 43 sister contrasts.</td></tr>
+          <tr><td><strong>Total</strong></td><td>&mdash;</td><td>&mdash;</td><td><strong>50 / 100</strong></td><td><strong>Partially Supported (Bridging Mechanism Falsified)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="data-tables">Representative Datasets and Offline Verification Ledger</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Probe / Resource</th><th>Accession / Scope</th><th>Key Quantitative Outcome</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Genome Assemblies &amp; Dfam</td><td>21 assemblies + Dfam 4.0 + <code>JBMBYB010001155.1</code>, <code>CP137041.2</code>, <code>OZ060250.1</code></td><td>121,431 DNA TEs; 1,012 genome + 17 Dfam Sola1 families; 571 vs 361 5'-Short polarity; MNase indep. 46.6%.</td></tr>
+          <tr><td>Chromatin Occupancy (21 Runs)</td><td><code>Bombyx</code> (<code>SRR28607937..38</code>, <code>SRR28637178</code>, <code>SRR7002306</code>), <code>Aedes</code> (<code>SRR34300756..68</code>), <code>Danio</code> (8 runs), <code>Plodia</code> (5 runs)</td><td>Long part: 3.64x (<em>Bombyx</em>), 1.69x (<em>Aedes</em>); Short part: 1.09x, 0.67x, 1.28x, 0.30x (no bridging enrichment).</td></tr>
+          <tr><td>Micro-C &amp; Nuclease Hi-C</td><td><code>Danio</code> (<code>SRR39037084..87</code>), <code>Mnemiopsis</code> (<code>SRR28164569..72</code>), <code>Onthophagus</code> (<code>SRR24422128</code>), <code>Ostrinia</code> (<code>DRR462672</code>)</td><td><code>TE_inward = 0</code> across all 10 runs; 35/38 (<em>Mnemiopsis</em>) and 27/40 (<em>Onthophagus</em>) inward flank contacts trace to empty sites.</td></tr>
+          <tr><td>Wild Butterfly Circles</td><td><code>PRJEB50432</code> (18 <em>L. coridon</em> individuals; 270M pairs) + <code>ERR13599625</code> linear control</td><td>0 excised circle 48-mer reads versus 4,627 linear resident Sola1 end reads across 89 targets in 5M pairs.</td></tr>
+          <tr><td>OmegaFold + Focaloop v0.5.8</td><td>13 folded PDBs + 5 chained <code>FOCALOOP_OFFLINE=1</code> contrasts</td><td>Mos1 <code>3HOS:A</code> <code>TM_ref = 0.467–0.517</code>; offline archive verified (<code>new_bytes = 0</code>, <code>alpha_after = 0.0295</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Provenance &amp; Cross-Link:</strong> Compiled for the <a href="2026-12-18-claude-conjectures-scorecard.html">Claude Conjectures Pre-Lab Comparative Triage Scorecard</a> using exclusively in-house genomic, structural, phylogenetic, and archive-replay verification tools.</p>
+    </div>
+  </footer>
+</body>
+</html>
