@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #245: Inherited Bacterial Phage Terminases — Multi-Ome Evaluation</title>
+  <meta name="description" content="Independent computational evaluation of Claude Conjecture #245 testing inherited bacterial phage terminases across 2,039 GTDB genomes, 25 virome runs (3.93M reads), recombination tracts, OmegaFold/Kabsch TM-scores, and HyPhy 3 codon selection.">
+  <meta property="og:title" content="Conjecture #245: Inherited Bacterial Phage Terminases — Conserved Motor, Missing Particles">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_245_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_245_card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #0f172a;
+      --accent: #0072B2;
+      --warn: #D55E00;
+      --ok: #009E73;
+      --gold: #E69F00;
+    }
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.65; }
+    .container { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header.hero { border: 3px solid var(--border); background: var(--surface); padding: 1.75rem 2rem; box-shadow: 6px 6px 0 var(--border); margin-bottom: 2rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
+    .pill { display: inline-block; font-family: 'Space Mono', monospace; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.65rem; border: 2px solid var(--border); background: #e2e8f0; color: var(--ink); text-decoration: none; }
+    .pill.verdict { background: #fef3c7; border-color: #b45309; color: #92400e; }
+    h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); line-height: 1.18; margin: 0.25rem 0 0.75rem; font-weight: 700; }
+    .subtitle { font-size: 1.05rem; color: var(--muted); margin: 0; }
+    h2 { font-size: 1.45rem; margin: 2.4rem 0 0.85rem; padding-bottom: 0.35rem; border-bottom: 3px solid var(--border); }
+    p { margin: 0.95rem 0; font-size: 1.02rem; }
+    .evometer-box { border: 3px solid var(--border); background: #0f172a; color: #f8fafc; padding: 1.4rem 1.6rem; margin: 1.75rem 0; box-shadow: 6px 6px 0 #f59e0b; }
+    .evometer-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #334155; padding-bottom: 0.8rem; margin-bottom: 0.9rem; }
+    .evo-score { font-family: 'Space Mono', monospace; font-size: 2.1rem; font-weight: 700; color: #f59e0b; }
+    .evo-formula { font-family: 'Space Mono', monospace; font-size: 0.88rem; color: #94a3b8; }
+    .evo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+    .evo-cell { background: #1e293b; border: 1px solid #334155; padding: 0.65rem 0.8rem; font-family: 'Space Mono', monospace; font-size: 0.82rem; }
+    .takeaways-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .tk-card { border: 2px solid var(--border); background: var(--surface); padding: 1rem 1.15rem; box-shadow: 4px 4px 0 var(--border); }
+    .tk-card h3 { margin: 0 0 0.45rem; font-size: 1rem; font-family: 'Space Mono', monospace; color: var(--accent); }
+    .tk-card.warn h3 { color: var(--warn); }
+    .tk-zinger { border-left: 5px solid var(--warn); background: #fff7ed; padding: 0.85rem 1.1rem; margin: 1rem 0 1.8rem; font-weight: 600; }
+    .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.9rem; margin: 1.5rem 0; }
+    .scard { border: 2px solid var(--border); background: var(--surface); padding: 0.9rem 1rem; }
+    .scard .val { font-family: 'Space Mono', monospace; font-size: 1.45rem; font-weight: 700; color: var(--accent); }
+    .scard .lbl { font-size: 0.84rem; color: var(--muted); margin-top: 0.25rem; }
+    figure { margin: 1.8rem 0; border: 2px solid var(--border); background: var(--surface); padding: 0.85rem; box-shadow: 4px 4px 0 var(--border); }
+    figure img { width: 100%; max-width: 100%; height: auto; display: block; }
+    figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.65rem; line-height: 1.45; }
+    .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.4rem 0; border: 2px solid var(--border); background: var(--surface); }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-family: 'Space Mono', monospace; }
+    table.data-table th, table.data-table td { padding: 0.55rem 0.7rem; border-bottom: 1px solid #cbd5e1; text-align: left; white-space: nowrap; }
+    table.data-table th { background: #0f172a; color: #f8fafc; font-weight: 700; }
+    .triage-box { border: 3px solid var(--border); background: #f0fdf4; padding: 1.25rem 1.45rem; margin: 1.5rem 0; box-shadow: 5px 5px 0 var(--border); }
+    footer.foot { margin-top: 3rem; padding-top: 1.25rem; border-top: 2px solid var(--border); font-size: 0.88rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    @media (max-width: 640px) { .container { padding: 1.1rem 0.85rem 2.5rem; } header.hero { padding: 1.1rem; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="pill-row">
+      <a class="pill" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Conjectures Scorecard</a>
+      <span class="pill">CONJECTURE #245</span>
+      <span class="pill verdict">EVOMETER 50 / 100 • PARTIAL CORE / MAJOR TRAPS</span>
+    </div>
+    <h1>Inherited Bacterial Phage Terminases Retain Structural Fold and Purifying Selection, Yet Lack Complete Particle Suites and Virome Replication</h1>
+    <p class="subtitle">Blind computational evaluation across 2,039 GTDB r232 genomes, 3.93 million long reads across 25 virome runs, MEM-anchored recombination tracts, 12 OmegaFold + Kabsch structural alignments, and 5 HyPhy 3 codon loci.</p>
+  </header>
+
+  <section class="evometer-box">
+    <div class="evometer-top">
+      <div>
+        <div class="evo-score">EvoMeter: 50 / 100</div>
+        <div class="evo-formula">Formula: 8*H + 5*min(I, H+1) + 4*N + 2*T + D = 24 + 20 + 4 + 2 + 0</div>
+      </div>
+      <div style="font-size:0.9rem; color:#cbd5e1; max-width:440px;">
+        Real motor, missing vehicle: intact Clostridia <em>TerL</em> folds match transducing phage terminases under strong purifying constraint, yet 99.4% of non-alpha genomes lack full particle suites and raw virome/tract signals collapse under proper nulls.
+      </div>
+    </div>
+    <div class="evo-grid">
+      <div class="evo-cell"><strong>H = 3</strong> (24/40)<br>393/2,039 inherited TerL; omega=0.050 purifying</div>
+      <div class="evo-cell"><strong>I = 4</strong> (20/25)<br>TM=0.703 Faecali vs PBSX; 0.666 RcGTA/BaGTA</div>
+      <div class="evo-cell"><strong>N = 1</strong> (4/20)<br>0.6% (1/168) closed non-alpha full suites</div>
+      <div class="evo-cell"><strong>T = 1</strong> (2/10)<br>0/30 Quebec ONT peaks; 0/13 exp-null steps</div>
+      <div class="evo-cell"><strong>D = 0</strong> (0/5)<br>No non-alpha GTA particle wet-lab proof</div>
+    </div>
+  </section>
+
+  <figure>
+    <img src="images/conjecture_245_card.png" alt="Conjecture 245 EvoMeter 50 out of 100 scorecard summary">
+    <figcaption>Scorecard overview summarizing Conjecture #245 across evolutionary conservation, three-dimensional structural fold matching, closed-genome neighborhood synteny, multi-cohort virome replication, and experimental support.</figcaption>
+  </figure>
+
+  <div class="takeaways-grid">
+    <div class="tk-card">
+      <h3>1. The Motor Is Real</h3>
+      <p>Single-copy phage large terminase genes sit intact away from integrases in 19.3% of screened species across 25 phyla. In Clostridia, 80.9% of codons evolve under purifying selection and OmegaFold structures match <em>Bacillus</em> PBSX (TM = 0.703).</p>
+    </div>
+    <div class="tk-card warn">
+      <h3>2. Particle Suites Vanish</h3>
+      <p>Outside Alphaproteobacteria, only 1 of 168 closed inherited-terminase genomes preserves portal, capsid, neck, and tail genes together. Most non-alpha loci carry orphan terminases or partial fragments rather than intact gene-transfer particles.</p>
+    </div>
+    <div class="tk-card warn">
+      <h3>3. Virome Peaks Collapse</h3>
+      <p>Across 3.93 million raw long reads, stool VLP genera track PacBio library read length regardless of carrier status (11.1% vs 10.0%). Quebec sewage nanopore runs yield zero carrier peaks, with zero shared peaks between sewage and stool.</p>
+    </div>
+    <div class="tk-card warn">
+      <h3>4. Tract Steps Are Exponential Artifacts</h3>
+      <p>Under the conjecture's uniform-density baseline, 8 of 10 non-carrier control genera trigger false recombination steps above z = 3. Switching to a standard exponential tract-length null drops carrier step detections to zero of 13.</p>
+    </div>
+  </div>
+  <div class="tk-zinger">Bottom line: Conjecture #245 uncovers genuinely domesticated terminase and portal remnants in Clostridia, but stretches a sparse packaging motor into a phantom 41-phylum gene-transfer-agent ecosystem propped up by flat statistical nulls and low-read virome peaks.</div>
+
+  <div class="summary-cards">
+    <div class="scard"><div class="val">1 / 168</div><div class="lbl">Closed non-alpha genomes with full 4-gene particle suite (0.6%)</div></div>
+    <div class="scard"><div class="val">0 / 30</div><div class="lbl">Quebec ONT sewage carrier peaks at &ge;3 clean host reads</div></div>
+    <div class="scard"><div class="val">0 / 13</div><div class="lbl">Carrier genera passing recombination step test under exponential null</div></div>
+    <div class="scard"><div class="val">444 / 549</div><div class="lbl">Clostridia/phage TerL codons under purifying selection (RELAX k=1.028)</div></div>
+  </div>
+
+  <h2>Probe 1: Phylogenomics &amp; Missing Particle Suites</h2>
+  <p>Claude Conjecture #245 proposes that roughly 15% of bacterial species across 41 phyla vertically inherit an intact phage large terminase away from prophage replication machinery to package and export chromosomal DNA. Screening 2,039 RefSeq species representatives spanning 47 GTDB r232 phyla with our curated 1,950-protein seed index recovers single-copy intact terminases at least 25 open reading frames away from integrase, MuA, or phage replicase markers in 393 genomes (19.3%) across 25 phyla. Class enrichment matches the broad pattern, reaching 31.8% in Alphaproteobacteria (113 of 355), 38.0% in Clostridia (71 of 187), and 16.6% outside Alphaproteobacteria (280 of 1,684).</p>
+  <p>Closer inspection exposes two structural weaknesses in the phylogenetic claim. First, shifting the phage-marker exclusion boundary from 25 to 40 open reading frames immediately trims 42 borderline genomes from the inherited pool, dropping the count from 393 to 351 and catching 8 Enterobacteriaceae prophage relics in the boundary zone. Second, a 60-taxon terminase phylogeny built from protein-seeded codon alignments recovers 53.7% quartet congruence against the GTDB bacterial species tree overall, yet plunges to 40.5% within taxonomic classes against a 34.6% shuffled null.</p>
+  <p>More critically, closed-genome neighborhood checks show that non-alphaproteobacterial bacteria almost never retain an assembled capsid, portal, neck, and tail apparatus alongside their terminase. Whereas 16 of 98 closed inherited-terminase Alphaproteobacteria retain all four structural partners (16.3%), only 1 of 168 closed non-alphaproteobacterial carriers (0.6%) and 1 of 63 closed Clostridia (1.6%) carry a full suite.</p>
+
+  <figure>
+    <img src="images/conjecture_245_fig1.png" alt="Probe 1 particle suite completeness, prophage distance sensitivity, and quartet congruence">
+    <figcaption><strong>Figure 1. Phylogenomic screen across 2,039 RefSeq genomes.</strong> (A) Percentage of closed inherited-terminase genomes retaining portal or capsid genes versus complete four-gene particle suites across Alphaproteobacteria (n = 98), Clostridia (n = 63), and all non-alpha lineages (n = 168). (B) Distribution of all 551 terminase-positive genomes by distance to nearest integrase, MuA, or phage replication gene, with inset showing TerL versus GTDB r232 quartet congruence (53.7% overall, 40.5% within class).</figcaption>
+  </figure>
+
+  <h2>Probe 2: Raw Virome Screening &amp; Offline Focaloop</h2>
+  <p>To test whether carrier genera release discrete 3.7 to 17 kb chromosomal packets into real environmental particle fractions, I streamed 3.93 million raw long reads across 25 runs covering sewage influent and effluent, twelve stool virus-like particle PacBio libraries, four Quebec City sewage nanopore slices, activated sludge negative controls, and positive gene-transfer and transducing-phage controls. Before subtracting phage reads, shallow three-read thresholds produce almost identical peak frequencies between carriers (28.6%) and non-carriers (25.0%) in sewage.</p>
+  <p>Applying strict viral subtraction and requiring at least five non-viral chromosomal reads leaves only two carrier genera peaking in sewage influent: <em>Faecalibacterium</em> (17 reads centered at 8,823 bp) and <em>Vescimonas</em> (12 reads centered at 5,647 bp), while all three effluent runs hold at most six clean chromosomal reads apiece. That fragile sewage pattern never replicates in human gut viromes. Across twelve stool PacBio libraries, carriers peak at 11.1% versus 10.0% for non-carriers at three reads, collapsing to 4.2% versus 3.7% at five reads because genus medians mirror background library length (3,213 bp versus 3,505 bp).</p>
+  <p>Independent deep nanopore sequencing from Quebec sewage fails completely, yielding zero carrier peaks across 30 testable genera at three clean reads, and zero shared peaks connect sewage to stool. Indexing thirteen staged runs into an offline equivalence-class state archive and executing five chained zero-new-byte queries confirms zero biological hypotheses (all five contrasts return confirmed = false, leaving alpha wealth at 0.0295).</p>
+
+  <figure>
+    <img src="images/conjecture_245_fig2.png" alt="Probe 2 virome length peak rates and Focaloop differential abundance contrasts">
+    <figcaption><strong>Figure 2. Raw virome length-peak replication and offline differential k-mer contrasts.</strong> (A) Carrier versus non-carrier genus peak rates across PRJNA853368 sewage (influent and effluent), PRJNA835720 stool VLP PacBio runs, and PRJNA1134722 Quebec sewage ONT runs before and after viral subtraction and depth filtering. (B) Five chained offline Focaloop v0.5.8 contrasts (zero new bytes, technical holdout validation) across staged runs including SRR15980077, SRR29839314, and SRR14802947.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Cohort / Control (Accessions)</th>
+          <th>Runs</th>
+          <th>Reads Scanned</th>
+          <th>Carrier Peaks</th>
+          <th>Non-Carrier Peaks</th>
+          <th>Median / Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Sewage Raw &ge;3 (PRJNA853368: SRR20000434–39)</td><td>6</td><td>872,683</td><td>4 / 14 (28.6%)</td><td>6 / 24 (25.0%)</td><td>Influent bg 6.9–8.1 kb; Effl 8.4–14.4 kb</td></tr>
+        <tr><td>Sewage Viral-Clean &ge;5 (PRJNA853368)</td><td>6</td><td>872,683</td><td>2 / 4 (50.0%)</td><td>1 / 11 (9.1%)</td><td>Faecali 17@8,823 bp; Vescimonas 12@5,647 bp</td></tr>
+        <tr><td>Stool VLP Clean &ge;3 (PRJNA835720: SRR19487416–844)</td><td>12</td><td>2,084,475</td><td>3 / 27 (11.1%)</td><td>3 / 30 (10.0%)</td><td>Medians: Car 3,213 bp vs Non 3,505 bp</td></tr>
+        <tr><td>Stool VLP Clean &ge;5 (PRJNA835720)</td><td>12</td><td>2,084,475</td><td>1 / 24 (4.2%)</td><td>1 / 27 (3.7%)</td><td>0 / 0 shared peaks with sewage</td></tr>
+        <tr><td>Quebec ONT Clean &ge;3 (PRJNA1134722: SRR29786044,49,51,52)</td><td>4</td><td>437,269</td><td>0 / 30 (0.0%)</td><td>2 / 44 (4.5%)</td><td>&ge;5 reads: 0 / 27 carriers</td></tr>
+        <tr><td>Sludge Neg Ctrl (SRR14802947) &amp; Controls (SRR15980077, SRR29839314)</td><td>3</td><td>509,123</td><td>1 / 6 (sludge)</td><td>1 / 11 (sludge)</td><td>PBSX Bacillus 139@4,270 bp; Caulo win1 = 38.7 in Focaloop</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Probe 3: Tract-Step Artifacts, Competence Cutoffs &amp; Structural Folds</h2>
+  <p>The clearest methodological trap lies in how recombination tract "steps" are scored across conspecific bacterial genomes. Scanning 528 conspecific assemblies across 44 species and 23 genera with exact maximal-exact-match anchors reproduces strong positive z-scores above 3.0 in 8 of 13 carrier genera under a uniform-density window ratio. Yet the very same formula fires in 8 of 10 negative non-carrier control genera, peaking highest in <em>Parabacteroides</em> (z = 13.48), <em>Bacteroides</em> (z = 9.19), <em>Escherichia</em> (z = 7.19), and <em>Streptococcus</em> (z = 6.97), while canonical GTA hosts <em>Rhodobacter</em> (z = -1.33) and <em>Ruegeria</em> fail.</p>
+  <p>Why do deep non-carrier controls trigger giant step statistics? Because natural chromosomal recombination tracts decay roughly exponentially with length, so comparing a shorter genomic interval against an adjacent longer interval under a flat uniform baseline guarantees positive z-scores whenever tract counts are large. Replacing that flat expectation with each genus's empirically fitted exponential decay rate drives carrier step detections down to zero of 13.</p>
+  <p>Competence co-loss shows a similar sensitivity to post-hoc filtering across 75 carrier families. Losing <em>ComEC</em> plus one partner leaves terminase retention at 17.4% (15 of 86) against a 22.0% sister baseline and a 22.3% flagellum-loss control (116 of 521); only tightening the threshold to three lost competence genes drops retention to 10.2% (5 of 49). By contrast, three-dimensional structural modeling strongly validates the enzymatic motor itself: all eleven bacterial, GTA, and phage proteins fold confidently (pLDDT 76.3 to 89.3 versus 25.1 for a reversed decoy), and custom Kabsch superposition pairs <em>Faecalibacterium</em> terminase closely with <em>Bacillus</em> PBSX (TM = 0.703/0.765, 3.17 A) alongside <em>Novisyntrophococcus</em> versus nitrobacter prophage (TM = 0.758/0.763) and portal homology (TM = 0.515/0.574).</p>
+
+  <figure>
+    <img src="images/conjecture_245_fig3.png" alt="Probe 3 recombination tract uniform versus exponential null artifact and competence co-loss cutoffs">
+    <figcaption><strong>Figure 3. Recombination tract artifacts and competence co-loss sensitivity.</strong> (A) Comparison across 21 testable genera of step z-scores computed under the conjecture's uniform-density null (circles) versus each genus's fitted exponential-decay null (diamonds); 8/10 non-carrier controls pass z &gt; 3 under the uniform null, while 0/13 carriers pass under the exponential null. (B) Inherited TerL retention rates after pre-specified (ComEC + &ge;1) versus post-hoc (&ge;3/4) competence loss alongside flagellum and sporulation controls.</figcaption>
+  </figure>
+
+  <h2>Probe 4: Codon-Aware Selection Across Clostridia &amp; Alphaproteobacteria</h2>
+  <p>If orphan Clostridia terminases were neutrally decaying prophage junk, their coding sequences would display relaxed nonsynonymous rates compared with active phage motors. Instead, codon-aware analyses using our native phylogenomic pipeline establish intense purifying constraint across 28 Clostridia and phage terminase taxa (549 codons, global omega = 0.0496). Fixed-effects likelihood modeling detects 444 purifying sites and zero diversifying sites, while formal branch relaxation testing shows zero relaxation relative to functional phage terminases (RELAX k = 1.028, p = 0.493).</p>
+  <p>Comparing Alphaproteobacteria GTA terminases directly against Clostridia homologs (23 taxa, 862 codons) shows that canonical alphaproteobacterial GTAs experience episodic broadening and rate shifts (RELAX k &lt; 0.001, p = 8.75e-16), whereas inherited portal proteins (524 codons, omega = 0.139, 301 purifying sites, k = 1.00) and the competence transporter DprA (317 codons, 99 property-constrained sites) evolve under conserved functional constraints.</p>
+
+  <figure>
+    <img src="images/conjecture_245_fig4.png" alt="OmegaFold Kabsch TM-scores and HyPhy 3 purifying selection across five codon loci">
+    <figcaption><strong>Figure 4. Structural fold matching and codon-level selection regimes.</strong> (A) Pairwise OmegaFold + custom SVD/Kabsch TM-scores and 8 A RMSD across Clostridia inherited TerL/Portal proteins, canonical Alphaproteobacteria GTAs (RcGTA, BaGTA), Brachyspira VSH-1, Bacillus PBSX, divergent Acetobacteroides TerL, and the reversed-sequence decoy. (B) HyPhy 3 FEL purifying fractions, global omega, S-PRIME property-constrained proportions, and RELAX k values across five codon alignments.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Codon Locus</th>
+          <th>Taxa / Codons</th>
+          <th>Global &omega;</th>
+          <th>FEL Purifying / Pos</th>
+          <th>RELAX k (p-value)</th>
+          <th>BUSTED p / C-FEL / S-PRIME</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>TerL: Clostridia vs Phage</td><td>28 / 549</td><td>0.0496</td><td>444 / 0 (80.9%)</td><td>1.028 (0.493)</td><td>1.84e-13 / 25 p&le;0.05 / 74 sig</td></tr>
+        <tr><td>TerL: Alpha vs Clostridia</td><td>23 / 862</td><td>0.0471</td><td>506 / 5 (58.7%)</td><td>1.02e-5 (8.75e-16)</td><td>2.12e-7 / 33 p&le;0.05 / 3 sig</td></tr>
+        <tr><td>Portal: Inherited vs Phage</td><td>19 / 524</td><td>0.1388</td><td>301 / 1 (57.4%)</td><td>1.000 (1.000)</td><td>2.32e-24 / 6 p&le;0.05 / 5 sig</td></tr>
+        <tr><td>ComEC Competence Channel</td><td>29 / 641</td><td>0.1222</td><td>316 / 13 (49.3%)</td><td>0.962 (0.725)</td><td>1.12e-15 / 5 p&le;0.05 / 10 sig</td></tr>
+        <tr><td>DprA Competence Loader</td><td>28 / 317</td><td>0.2519</td><td>190 / 2 (59.9%)</td><td>0.855 (0.0247)</td><td>1.46e-45 / 14 p&le;0.05 / 99 sig</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pre-Lab Comparative Triage</h2>
+  <div class="triage-box">
+    <p><strong>Unprioritized wet-lab follow-up ($260k–$420k):</strong> Launching multi-phylum anaerobic particle purifications, electron microscopy screens, competence double-knockouts, and fresh long-read VLP virome sequencing on the premise that ~15% of bacteria deploy full GTA particles across 41 phyla wastes two to three postdoc-years on missing capsid-tail suites and non-replicating stool peaks.</p>
+    <p><strong>Prioritized targeted validation ($40k–$75k):</strong> Bypass bulk PacBio VLP peak hunting and tract-step screens altogether. Focus genetic and structural assays strictly on rare full-suite non-alpha candidates with high structural fidelity and purifying constraint—specifically <em>Faecalibacterium</em> (TM = 0.703 vs PBSX; 17 sewage reads at 8.8 kb) or <em>Vescimonas</em>—or test whether orphan terminase-portal pairs serve phage-defense or DNA-processing roles independently of exported particles. Net savings: <strong>$220k–$345k</strong>.</p>
+  </div>
+
+  <footer class="foot">
+    <span><a class="pill" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Claude Conjectures Scorecard</a></span>
+    <span>Evaluated independently • EvoMeter 50 / 100 • Pure In-House Stack</span>
+  </footer>
+</div>
+</body>
+</html>
