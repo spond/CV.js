@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjecture #95 Evaluation: Equid Gut DGR Peptide Core Rewriting Behind a Conserved Leader</title>
+  <meta name="description" content="Independent blind primary-data verification of Claude Conjecture #95 across 839 DGR peptide cores, 28 RNA-seq runs, HiFi plasmids, 1.095M ONT reads, 15 OmegaFold models, HyPhy 3 selection tests, and offline Focaloop v0.5.8 contrasts." />
+  <meta property="og:title" content="Conjecture #95 Evaluation: Equid Gut DGR Peptide Core Rewriting" />
+  <meta property="og:description" content="EvoMeter 71/100 (MIXED / SPLIT): Adenine-targeted core rewriting, circular 9.28-kb plasmids, and 94.6% coding-strand RNA replicate cleanly, while mosaic templates collapse 173/173 indels, AAC/AAT selection fails, and ONT C39 support misses 6-in-2." />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_95_card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_95_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --navy: #0B2545;
+      --teal: #0F766E;
+      --amber: #B45309;
+      --crimson: #B91C1C;
+      --border: #E5E7EB;
+      --code-bg: #F3F4F6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.66;
+      font-size: 16.5px;
+    }
+    header {
+      background: var(--navy);
+      color: #F8FAFC;
+      padding: 14px 20px;
+      border-bottom: 3px solid var(--amber);
+    }
+    .hdr-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    header a {
+      color: #93C5FD;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    header a:hover { text-decoration: underline; }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 34px 20px 60px;
+    }
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 2.55rem;
+      line-height: 1.12;
+      color: var(--navy);
+      margin: 0 0 12px;
+      font-weight: 400;
+    }
+    .subtitle {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+    }
+    .link-pill.split {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #F59E0B;
+    }
+    .link-pill.roi {
+      background: #EEF4F8;
+      color: var(--navy);
+      border-color: #C7D7E6;
+    }
+    .link-pill:hover { opacity: 0.9; }
+    .claim-box, .callout-box {
+      background: var(--surface);
+      border-left: 4px solid var(--navy);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      margin: 20px 0 26px;
+    }
+    .callout-amber {
+      background: #FFFBEB;
+      border-left: 4px solid var(--amber);
+      border-top: 1px solid #FDE68A;
+      border-right: 1px solid #FDE68A;
+      border-bottom: 1px solid #FDE68A;
+      padding: 15px 18px;
+      margin: 22px 0;
+    }
+    .callout-teal {
+      background: #F0FDFA;
+      border-left: 4px solid var(--teal);
+      border-top: 1px solid #CCFBF1;
+      border-right: 1px solid #CCFBF1;
+      border-bottom: 1px solid #CCFBF1;
+      padding: 15px 18px;
+      margin: 22px 0;
+    }
+    .claim-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .evometer-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--amber);
+      padding: 16px 20px;
+      margin: 22px 0 28px;
+    }
+    .evometer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .evometer-score {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .evometer-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 24px 0 30px;
+    }
+    @media (max-width: 760px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      padding: 12px 14px;
+    }
+    .metric-val {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    h2 {
+      font-size: 1.32rem;
+      color: var(--navy);
+      margin: 34px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+    p { margin: 0 0 15px; }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.88em;
+    }
+    .figure-container {
+      margin: 24px 0 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+    img, svg { max-width: 100%; height: auto; display: block; }
+    .fig-cap {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #F8FAFC;
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 0.84em; }
+    footer {
+      background: #F3F4F6;
+      border-top: 1px solid var(--border);
+      padding: 22px 20px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .ftr-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--navy); font-weight: 600; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="hdr-inner">
+    <span><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Claude Conjectures Verification Scorecard</a></span>
+    <span>Conjecture #95 · Independent Blind Evaluation</span>
+  </div>
+</header>
+
+<main>
+  <h1>A Gut Retroelement Rewrites Peptide Cores Behind a Conserved Leader, Without Clear Post-Copy Selection</h1>
+  <p class="subtitle">Blind re-testing of equid and elephant metagenomes, raw HiFi plasmids, 1.095M horse Nanopore reads, 28 RNA-seq datasets, 15 OmegaFold models, HyPhy 3 codon tests, and offline Focaloop v0.5.8 contrasts.</p>
+
+  <div class="pill-row">
+    <a class="link-pill split" href="#triage">Verdict: MIXED / SPLIT · EvoMeter 71 / 100</a>
+    <a class="link-pill roi" href="#triage">Medium-High ROI: Plasmid RT-Mutant Assay</a>
+    <a class="link-pill" href="https://conjectures.claude.com/genome-gazing/95" target="_blank" rel="noopener">Source Conjecture #95</a>
+    <a class="link-pill" href="2026-12-18-claude-conjectures-scorecard.html">Scorecard Leaderboard</a>
+  </div>
+
+  <div class="claim-box">
+    <div class="claim-label">Target Conjecture Under Independent Evaluation</div>
+    <p style="margin:0;">Equid gut bacteria harbor a compact diversity-generating retroelement (DGR) cassette (<code>peptide gene &rarr; hp1/hp2 + 16-bp end motif &rarr; avd &rarr; template &rarr; RT</code>) on <code>9.28-kb</code> circular plasmids and <code>14-kb</code> phage-satellite loci near C39 peptidases. The cassette is proposed to diversify both amino-acid identity and sequence length across the entire C-terminal peptide core behind a conserved double-glycine leader by adenine-specific miscopying, producing actively transcribed and functionally selected cores.</p>
+  </div>
+
+  <div class="evometer-strip">
+    <div class="evometer-top">
+      <div class="evometer-score">EvoMeter: 71 / 100 &nbsp;|&nbsp; MIXED / SPLIT</div>
+      <div class="evometer-sub">H3 · I4 · N4 · T4 · D3 &nbsp;|&nbsp; 8(3) + 5&middot;min(4,4) + 4(4) + 2(4) + 3 = 71</div>
+    </div>
+    <p style="margin:0;font-size:0.9rem;color:#374151;">Adenine-restricted core rewriting, single-locus <code>avd+RT</code> clonality, circular <code>9.28-kb</code> plasmids, coding-strand RNA transcription, and intact RT/Avd/C39 folds all replicate strongly. However, 100% of core indels collapse under two-template mosaics, <code>AAC</code>/<code>AAT</code> codon selection fails, and Nanopore C39 linkage peaks at two reads per horse.</p>
+  </div>
+
+  <div class="figure-container">
+    <img src="images/conjecture_95_card.png" alt="Conjecture 95 summary card showing 71 out of 100 Mixed Split score across four empirical probes" />
+    <div class="fig-cap">Executive verification card summarizing primary-data outcomes across raw read scans, circular plasmids, protein folds, codon models, and offline k-mer indices.</div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-val">326 / 839</div>
+      <div class="metric-lbl">Cores fit A-varying TRs vs 12–36 for C/G/T/Random</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">173 / 173</div>
+      <div class="metric-lbl">Indel cores reduced to zero indels via 2-TR mosaics</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">94.6%</div>
+      <div class="metric-lbl">Coding-strand 16-bp RNA reads (1,830 vs 104)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">0 / 1,467</div>
+      <div class="metric-lbl">Wild-ass avd+RT sites &ge;10% minor allele at 107x</div>
+    </div>
+  </div>
+
+  <h2>Adenine-Restricted Rewriting Replicates, While Mosaic Templates Explain Indels</h2>
+  <p>The adenine-targeting signature holds tightly across raw metagenomic assemblies. Using a pure C++17 banded Gotoh scanner across 839 unique peptide cores (&ge;30 nt) and 19 de novo template regions (<code>TR</code>s) from 26 equid, elephant, and zoo datasets, 326 cores (38.9%) match an adenine-varying template with &le;10% non-variable error. That hit count collapses to 12, 17, 18, and 36 when adenines are swapped for cytosines, guanines, thymines, or equal-sized random masks. Within those 326 matching cores, template adenines mutate at 59.2% (4,305 of 7,270 aligned positions) versus just 4.6% (532 of 11,577) for non-adenines, representing a 12.9-fold preference.</p>
+  <p>Both claimed mechanistic extensions fail rigorous negative controls. First, singletons (<code>obs = 1</code>) occur at 82.8% (270/326) among adenine-fitting cores versus 79.9% (410/513) among non-fitting cores (Fisher exact <code>P = 0.3208</code>), showing no recent diversification bias. Second, while 53.1% (173/326) of adenine-fitting cores carry apparent insertions or deletions relative to the best single <code>TR</code>, every single one of those 173 cores collapses to zero indels when aligned against pairwise single-crossover chimeric templates formed from the 19 observed <code>TR</code>s. Third, <code>AAC</code> and <code>AAT</code> variable codons show zero stop-codon enrichment (0/116 new vs 2/1,459 retained, <code>P = 1.0</code>) and fail every &ge;1.5-fold, <code>P &lt; 0.001</code> chemical-class shift threshold.</p>
+
+  <div class="callout-amber">
+    <strong>Why Stops Do Not Enrich in AAC/AAT:</strong> Because adenine-only mutagenesis converts <code>AAC</code>/<code>AAT</code> into codons beginning with A, C, G, or T at positions 1 and 2 while keeping C/T at position 3, reaching ochre/amber/opal stops requires simultaneous third-position transversion. Blind observation confirms 0/116 stops in intact singletons versus 2/1,459 in retained cores (Fisher <code>P = 1.0</code>), refuting active stop purging at those codons.
+  </div>
+
+  <div class="figure-container">
+    <img src="images/conjecture_95_fig1.png" alt="Probe 1 four-panel bar chart comparing A-varying fits, mutation bias, singletons, mosaic indel collapse, and AAC AAT codon classes" />
+    <div class="fig-cap"><strong>Figure 1.</strong> Adenine-restricted Gotoh alignments isolate genuine TR&rarr;VR rewriting (A, B), whereas singleton rates do not differ from background (C), 2-TR mosaic templates eliminate 173/173 indels (B), and no amino-acid chemical class exceeds 1.28x or P &lt; 0.001 (D).</div>
+  </div>
+
+  <h2>Single-Locus Clonality and Stranded Transcription Hold, but Cohort Controls Split</h2>
+  <p>Raw paired-end wild ass reads establish within-locus diversification against a monomorphic enzymatic scaffold. Across 1,467 positions spanning <code>avd</code> and <code>RT</code> at 106.95x mean coverage, zero sites exceed 10% minor-allele frequency (maximum 8.42%). Paired mates anchored directly inside <code>avd</code> yield 17 unique 24-nt variable-region (<code>VR</code>) tails with an 8.46-fold adenine-substitution bias, while downstream-DNA flank pairs capture 53 unique tails at a 6.97-fold adenine bias. Strict downstream-anchored donkey controls show eight unique <code>VR</code> tails at the active <code>avd</code>-linked locus versus only two and one unique tails at two non-<code>avd</code> control loci.</p>
+  <p>Long reads and RNA-seq confirm cassette mobility and genuine coding-strand transcription while exposing sharp dataset heterogeneity. In HiFi reads, 26 full plasmid molecules include 20 direct concatemers spanning <code>9,262–9,280 bp</code> monomers up to <code>18,543 bp</code> dimers. Across 1,095,251 scanned horse Nanopore reads, 2,895 carry DGR motifs and 10 bridge the cassette to a downstream <code>C39</code> peptidase-ABC neighborhood across seven horses, yet individual horse depth peaks at two reads and fails the six-reads-in-two-horses threshold. Meanwhile, 7 reverse-stranded RNA-seq libraries deliver 1,830 coding-strand 16-bp cassette motif fragments versus 104 antisense (94.6%, 17.6:1), and unstranded gut RNA shows genuine enrichment across <code>hp1/hp2</code> (20.0x RT), <code>avd</code> (11.9x), <code>TR</code> (7.6x), and spacer (14.9x) relative to flat genomic DNA (0.93–1.32x). Within the contested unstranded cohort, five runs behave as high-specificity RNA (coding-to-intergenic ratio 75.1–101.6, <code>TR</code> up to 7.8x RT), whereas three sibling runs show 50–100x elevated intergenic DNA-like background.</p>
+
+  <div class="figure-container">
+    <img src="images/conjecture_95_fig2.png" alt="Probe 2 results for wild ass clonality, donkey controls, stranded RNA coding bias, cassette region enrichment, and PRJNA1460268 internal split" />
+    <div class="fig-cap"><strong>Figure 2.</strong> Wild-ass and donkey locus controls confirm adenine-targeted VR diversity behind invariant avd+RT (A). Reverse-stranded RNA preserves 94.6% coding-strand orientation (B), cassette regions peak over RT unlike flat DNA (C), and PRJNA1460268 splits cleanly into three high-intergenic runs and five clean RNA runs alongside the ONT horse ceiling (D).</div>
+  </div>
+
+  <h2>Catalytic RT, Avd, and C39 Folds Contrast Sharply With ONT Frameshift Collapse</h2>
+  <p>Three-dimensional structure prediction via OmegaFold and custom SVD/Kabsch alignment validates the enzymatic machinery behind the cassette. Both plasmid and wild-ass <code>DGR RT</code> models fold at mean pLDDT 88.83 and 88.65, aligning tightly to crystal structure <code>8UB9_A</code> (<code>TM_t = 0.914</code> and <code>0.905</code>, RMSD 1.82 and 1.95 &Aring; over 317/322 residues). Their palm triad preserves native active geometry, placing motif-A <code>D138</code> (pLDDT 96.2) 6.04 &Aring; from motif-C <code>D219</code> inside <code>YMDD</code> (pLDDT 92.7–97.0), closely matching 5.47 &Aring; in <code>8UB9_A</code>. Accessory <code>Avd</code> models fold at pLDDT 91.80–92.67 and match <code>8UB9_B</code> and <code>4DWL_B</code> (<code>TM_t = 0.803–0.868</code>), while the reversed <code>RT</code> decoy collapses completely (pLDDT 32.58, <code>TM_q = 0.257</code>).</p>
+  <p>Neighboring <code>C39</code> peptidase domains and leader-core peptides highlight both biological organization and raw Nanopore error limits. Three assembled bacterial <code>C39</code> domains align to crystal <code>3K8U_A</code> (<code>TM_t = 0.824–0.895</code>, RMSD 1.25–2.33 &Aring;), and one retains an intact <code>C23-H97-D113</code> catalytic triad (6.48 and 8.94 &Aring; vs 5.88 and 8.76 &Aring; in <code>3K8U_A</code>). By contrast, a <code>C39</code> ORF pulled directly from a raw unpolished horse Nanopore read suffers frameshift truncation and collapses (pLDDT 35.48, <code>TM_q = 0.217</code>). Across six folded peptide alleles, conserved double-glycine leaders consistently out-fold hypervariable cores (mean pLDDT 63.8–72.0 vs 46.0–58.6 in diversified variants), fitting disordered or flexible cargo behavior.</p>
+
+  <div class="figure-container">
+    <img src="images/conjecture_95_fig3.png" alt="Probe 3 OmegaFold pLDDT and tm_kabsch structural alignments for RT, Avd, C39, ONT frameshift, and GG-leader peptides" />
+    <div class="fig-cap"><strong>Figure 3.</strong> Assembled RT, Avd, and C39 proteins match reference crystal structures at high confidence, whereas the reversed RT decoy and raw Nanopore frameshifted C39 collapse below TM = 0.26 (A). Across all six folded peptides, double-glycine leaders (residues 1–35) maintain higher structural confidence than hypervariable cores (B).</div>
+  </div>
+
+  <h2>Selection Regimes Diverge Between Conserved Export Leaders and Rewritten Cores</h2>
+  <p>In-house codon-aware MSAs built with SQUINT and BUSHWHACKER and tested under HyPhy 3 separate purifying cassette maintenance from episodic core diversification. Across 26 aligned 28-codon double-glycine leaders, FEL detects eight purifying sites and zero positive sites (mean &beta;/&alpha; = 0.341), closely matching the original 0.35 leader constraint claim. Across the full 25-sequence <code>PEPTIDE</code> alignment (353 codons), BUSTED finds decisive episodic diversifying selection (<code>LRT = 30.555</code>, <code>p = 1.62e-8</code>, &omega;<sub>3</sub> = 30.26 on 9.40% of sites). Both <code>DGR_RT</code> (173 purifying sites, mean &beta;/&alpha; = 0.014) and <code>AVD</code> (19 purifying sites, mean &beta;/&alpha; = 0.078) evolve under strong conservation, with <code>AVD</code> showing relaxed selection intensity on plasmid/elephant branches relative to equid cassettes (RELAX <code>K = 0.140</code>, <code>p = 0.0248</code>), while satellite <code>TerL</code> exhibits moderate constraint (&beta;/&alpha; = 0.438) plus two MEME episodic sites.</p>
+  <p>Socket-blocked offline queries against the compressed Focaloop v0.5.8 archive (34,614 bytes zstd, 92,160 uncompressed, 18 samples, 25 targets) quantify cohort enrichment under zero new network bytes. Across five sequential alpha-wealth contrasts (<code>W = 0.045 &rarr; 0.0295</code>), real RNA elevates <code>hp1_hp2</code> strongly over DNA-like controls (<code>+3.86 log2FC</code>, discovery <code>p = 0.074</code>; technical holdout <code>+8.64 log2FC</code>, <code>p = 1.11e-5</code>) and over long reads (<code>+2.84 log2FC</code>), though strict sequential alpha budgeting leaves cross-cohort confirmation conservative.</p>
+
+  <div class="figure-container">
+    <img src="images/conjecture_95_fig4.png" alt="Probe 4 HyPhy 3 FEL ratios across five loci and five offline Focaloop v0.5.8 contrast log2 fold changes" />
+    <div class="fig-cap"><strong>Figure 4.</strong> HyPhy 3 FEL site-mean &beta;/&alpha; ratios and BUSTED/RELAX summaries across five loci (A), paired with five chained offline Focaloop v0.5.8 discovery contrasts showing RNA hairpin enrichment without network access (B).</div>
+  </div>
+
+  <h2>Evidence Ledger Across Probes and Cohorts</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Probe / Dataset</th>
+          <th>Primary Sample / Contrast</th>
+          <th>Key Quantitative Metric</th>
+          <th>Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Probe 1 · DP Fit</strong></td>
+          <td>839 cores (&ge;30 nt), 26 runs, 19 TRs</td>
+          <td class="mono">A: 326 (59.2% A vs 4.6% non-A) | C/G/T/R: 12/17/18/36</td>
+          <td>Confirmed</td>
+        </tr>
+        <tr>
+          <td><strong>Probe 1 · Singletons</strong></td>
+          <td>obs=1 in A-fit vs non-fit</td>
+          <td class="mono">270/326 (82.8%) vs 410/513 (79.9%), Fisher P=0.3208</td>
+          <td>Refuted</td>
+        </tr>
+        <tr>
+          <td><strong>Probe 1 · Indels</strong></td>
+          <td>1-TR indels vs 2-TR mosaics</td>
+          <td class="mono">173/326 (53.1%) single-TR &rarr; 0/173 (100% collapsed)</td>
+          <td>Explained by Mosaics</td>
+        </tr>
+        <tr>
+          <td><strong>Probe 1 · Codons</strong></td>
+          <td>AAC/AAT New (116) vs Retained (1,459)</td>
+          <td class="mono">Stops: 0/116 vs 2/1,459 (P=1.0); max ratio 1.28x (P=0.015)</td>
+          <td>Refuted</td>
+        </tr>
+        <tr>
+          <td><strong>Probe 1 · Elephant</strong></td>
+          <td>SRR22576120 vs SRR38067765/67</td>
+          <td class="mono">6,745 motif11, 21 cores (3 intact fitA) vs 0 cores</td>
+          <td>Confirmed in 1/3 runs</td>
+        </tr>
+        <tr>
+          <td><strong>Probe 2 · Wild Ass</strong></td>
+          <td>SRR19135263 avd+RT vs VR tails</td>
+          <td class="mono">0/1,467 SNPs &ge;10% (107.0x) | 17 avd-VR (8.46x) / 53 flank (6.97x)</td>
+          <td>Confirmed</td>
+        </tr>
+        <tr>
+          <td><strong>Probe 2 · Donkey</strong></td>
+          <td>SRR22093164 880445 vs 657018/1070822</td>
+          <td class="mono">8/13 unique DGR tails vs 2/16 and 1/7 control tails</td>
+          <td>Confirmed</td>
+        </tr>
+        <tr>
+          <td><strong>Probe 2 · HiFi &amp; ONT</strong></td>
+          <td>ERR11658728 HiFi &amp; PRJNA788958 ONT</td>
+          <td class="mono">26 HiFi plasmids (9,276–9,280 bp) | ONT C39: 10 reads / 7 horses (max 2)</td>
+          <td>HiFi Yes / ONT Fails 6-in-2</td>
+        </tr>
+        <tr>
+          <td><strong>Probe 2 · RNA</strong></td>
+          <td>28 RNA runs (stranded vs PRJNA1460268)</td>
+          <td class="mono">7 stranded: 1,830:104 (94.6%) | 1460268: 5 clean (CDS/IG 84.4) vs 3 IG+ (12.3)</td>
+          <td>Confirmed / Intra-Split</td>
+        </tr>
+        <tr>
+          <td><strong>Probe 3 · Structures</strong></td>
+          <td>15 OmegaFold models + tm_kabsch</td>
+          <td class="mono">RT TMt=0.914 (D138-D219 6.04 &Aring;), Avd 0.868, C39 0.895, ONT_FS 0.217</td>
+          <td>Confirmed / Error Trap</td>
+        </tr>
+        <tr>
+          <td><strong>Probe 4 · HyPhy 3</strong></td>
+          <td>LEADER, PEPTIDE, DGR_RT, AVD, TERL</td>
+          <td class="mono">LEADER 0.341, PEPTIDE BUSTED p=1.62e-8 (&omega;3=30.3), AVD RELAX p=0.025</td>
+          <td>Confirmed</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pre-Lab Comparative Triage</h2>
+  <div class="callout-teal" id="triage">
+    <p style="margin:0 0 10px;"><strong>Disposition: MIXED / SPLIT (71 / 100 · Medium-High ROI for Targeted Plasmid Experimentation).</strong> Independent data verify the core DGR biology: an invariant <code>avd+RT</code> engine diversifies C-terminal cores behind a conserved double-glycine leader via ~59% adenine miscopying on circular <code>9.28-kb</code> plasmids, transcribed at 94.6% on the coding strand.</p>
+    <p style="margin:0;"><strong>Recommended Next Bench Step:</strong> Stop mining short-read indels or sparse ONT reads for indirect selection statistics. Clone the circular <code>ERR11658728</code> cassette (with an adjacent <code>GCA_030527645.1</code>-like <code>C39</code> transporter) alongside a catalytic <code>YMDD&rarr;YMAA</code> RT mutant in a heterologous host, and assay full-length cDNA amplicons plus leader cleavage directly.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="ftr-inner">
+    <span><a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Scorecard</a> · Conjecture #95 Evaluation</span>
+    <span>Archive: <code>c95.focaloop.tar.zst</code> (34.6 KB zstd, verified) · Cluster: 22 MB, 0 active jobs</span>
+  </div>
+</footer>
+</body>
+</html>
