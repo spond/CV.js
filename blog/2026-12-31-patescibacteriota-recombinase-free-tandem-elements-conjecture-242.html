@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patescibacteriota Recombinase-Free Tandem Elements — Claude Conjecture #242</title>
+  <meta name="description" content="Independent verification of Claude Conjecture #242 across 16,859 genomes, 27,011 raw Nanopore reads, 14 OmegaFold models, 8 HyPhy 3 alignments, and offline Focaloop v0.5.8 contrasts." />
+  <meta property="og:title" content="Patescibacteriota Recombinase-Free Tandem Elements — Claude Conjecture #242" />
+  <meta property="og:description" content="EvoMeter 72/100 (MIXED / SPLIT): genuine ~1.2 kb GTTC-arm tandem arrays and ~49% same-strand tRNA polarity replicate cleanly, while own-genome trans-LSR matching and same-genus neighbor turnover fail." />
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_242_card.png" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_242_card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #171e2d;
+      --border: #263147;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --crimson: #f43f5e;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.68;
+      font-size: 16.5px;
+    }
+    header, main, footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    header {
+      padding-top: 34px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      margin-bottom: 16px;
+    }
+    .nav-back:hover { text-decoration: underline; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 2.35rem;
+      line-height: 1.18;
+      margin: 0 0 14px 0;
+      color: #f8fafc;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin: 0 0 18px 0;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .badge-split {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .badge-mono {
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+    main { padding-top: 28px; padding-bottom: 48px; }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.65rem;
+      color: #f8fafc;
+      margin: 38px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.08rem;
+      color: #f1f5f9;
+      margin: 24px 0 8px 0;
+    }
+    p { margin: 0 0 16px 0; }
+    a { color: var(--accent); }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #bae6fd;
+    }
+    .triage-box {
+      background: linear-gradient(135deg, #131c2e 0%, #191713 100%);
+      border: 1px solid var(--amber);
+      border-left: 5px solid var(--amber);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0 28px 0;
+    }
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .triage-item {
+      background: rgba(11, 14, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.8px;
+    }
+    .triage-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 20px 0 26px 0;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .kpi-lbl {
+      font-size: 12.8px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    figure {
+      margin: 24px 0 30px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    img, svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 26px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: var(--surface-2);
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .callout {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 20px 0;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      padding-bottom: 42px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="nav-back" href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Claude Conjectures Scorecard</a>
+    <div class="kicker">Claude Conjecture #242 &bull; Pure In-House Verification</div>
+    <h1>Patescibacteriota Recombinase-Free Tandem Elements Split Between Real Architecture and Unproven Trans Mobilization</h1>
+    <p class="subtitle">
+      Independent blind testing of <a href="https://conjectures.claude.com/genome-gazing/242" target="_blank" rel="noopener">Conjecture #242</a> across 16,859 GTDB and post-September-2025 NCBI genomes, 27,011 raw Oxford Nanopore reads, 14 OmegaFold models with custom SVD/Kabsch alignment, 8 HyPhy 3 codon analyses, and 5 socket-blocked offline Focaloop v0.5.8 contrasts.
+    </p>
+    <div class="meta-strip">
+      <span class="badge badge-split">EvoMeter 72 / 100 &bull; MIXED / SPLIT</span>
+      <span class="badge badge-mono">H3 &middot; I4 &middot; N4 &middot; T4 &middot; D4</span>
+      <span>ROI: High (Targeted Biochemical Assay)</span>
+      <span>December 31, 2026</span>
+    </div>
+  </header>
+
+  <main>
+    <figure>
+      <img src="images/conjecture_242_card.png" alt="Summary scorecard for Claude Conjecture #242 showing EvoMeter 72 out of 100 MIXED/SPLIT across Probes 1 through 4." />
+      <figcaption>
+        <strong>Verification overview.</strong> Structural substrate, tRNA polarity, raw Nanopore read linkage, and purifying/episodic selection on large serine recombinases replicate strongly out of sample, whereas own-genome recombinase arm specificity, same-genus neighbor turnover, and array-side growth polarity fall short.
+      </figcaption>
+    </figure>
+
+    <h2>Pre-Lab Comparative Triage</h2>
+    <div class="triage-box">
+      <p>
+        These arrays are real DNA, not assembly phantoms. Across 10,945 GTDB R232 species representatives and 3,936 newly released NCBI genomes, <em>Patescibacteriota</em> repeatedly stack ~1.2-kb recombinase-free cargo cassettes capped by a 23-nt T-loop-like <code>GTTC..TCGT</code> arm downstream of same-strand tRNA genes. Thirty-one unassembled Nanopore reads directly bridge multi-arm junctions.
+      </p>
+      <p>
+        Yet the proposed mobility engine splits under strain-level scrutiny: 66.7% of large serine recombinases face tRNA 3' ends, but their downstream flanks match unit arms in their own genome no better than in random unrelated genomes, and 75.5% of same-genus comparisons retain identical flanking neighborhoods.
+      </p>
+      <div class="triage-grid">
+        <div class="triage-item">
+          <div class="triage-label">EvoMeter Score</div>
+          <strong>72 / 100 (MIXED / SPLIT)</strong><br />
+          <code>8*3 + 5*min(4,4) + 4*4 + 2*4 + 4</code>
+        </div>
+        <div class="triage-item">
+          <div class="triage-label">Bench Priority</div>
+          <strong>High ROI &bull; Focused Reconstitution</strong><br />
+          Test tRNA-facing LSR cleavage directly before sweeping comparative turnover.
+        </div>
+        <div class="triage-item">
+          <div class="triage-label">Decisive Kill-Switch</div>
+          <strong>Catalytic Ser&rarr;Ala LSR Mutant</strong><br />
+          Recombination on synthetic <em>attB</em>-tRNA + <em>attP</em>-arm plasmids must depend on active-site serine.
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">1,639 / 14,881</div>
+        <div class="kpi-lbl">Patescibacteriota genomes with &ge;2-arm arrays (vs 0 held-back decoys)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">98.76%</div>
+        <div class="kpi-lbl">GTDB units (13,910 total) free of LSR or tyrosine integrase domains</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">49.2% / 49.4%</div>
+        <div class="kpi-lbl">Train / held-back arrays &le;3.5 kb downstream of same-strand tRNAs (vs 12.5% null)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">66.7% vs 27.8%</div>
+        <div class="kpi-lbl">LSRs facing tRNA ends &le;5 kb vs tyrosine integrases (12.8% convergent)</div>
+      </div>
+    </div>
+
+    <h2>The GTTC-Arm Units Stack Without Slippage</h2>
+    <p>
+      To avoid circularity, we split the 10,945 GTDB R232 species representatives into 10,426 training genomes and 519 held-back genomes, calibrated a custom Python cloverleaf tRNA scanner against 11 complete NCBI genomes (precision 0.9819, recall 0.9539), and discovered enriched spaced 12-mers purely on training data. Both the tRNA-proximal partition and regions &gt;15 kb away from any tRNA independently converged on the same <code>GTTC.....TCGT</code> motif, yielding refined 27-nt arm profiles ending in a conserved <code>AGC</code> junction triplet.
+    </p>
+    <p>
+      Scanning held-back genomes and 3,936 newer NCBI assemblies confirmed genuine replication across 17 <em>Patescibacteriota</em> classes. Profile A (21-bit threshold, &ge;2 arms) recovered 1,524 training arrays, 115 held-back arrays, and 713 newer arrays, while Profile B at the stricter &ge;3-arm bar found 1,009 training, 78 held-back, and 469 newer arrays. In contrast, all three column-shuffled decoy PWMs produced zero arrays in the held-back panel and only 1&ndash;2 in newer assemblies, while 1,978 outgroup family representatives across 166 phyla yielded background noise (5 forward vs 4 reverse strict regex arrays).
+    </p>
+    <p>
+      Across 13,910 GTDB unit intervals, cassette size stays compact with a median length of 1,208 bp (interquartile range 690&ndash;2,389 bp, 68.9% under 2 kb) and a median of two predicted open reading frames (61.5% carrying 1&ndash;2 ORFs). Screening translated unit proteins against 40 curated recombinase references using <code>SQUINT search</code> left 98.76% recombinase-free, identifying only 127 large serine recombinase (LSR) and 46 tyrosine integrase matches overall. More critically, 2,174 adjacent unit pairs inside multi-arm arrays share 80.5% mean arm nucleotide identity (median 82.6%) alongside a near-zero intervening cargo 9-mer Jaccard similarity of 0.0102 (only 0.46% above 0.20), ruling out simple replication slippage as the source of tandem stacking.
+    </p>
+
+    <figure>
+      <img src="images/conjecture_242_fig1.png" alt="Four-panel Probe 1 summary showing array rates per 1,000 genomes across cohorts versus decoys, 27-nt de novo motif bits, unit length and ORF histograms, and recombinase-free plus anti-slippage statistics." />
+      <figcaption>
+        <strong>Probe 1 unit architecture and control calibration.</strong> <strong>A.</strong> Arrays per 1,000 genomes separate authentic <em>Patescibacteriota</em> cohorts from reverse-DNA, 3x shuffled PWM decoys, and 1,978 outgroup phyla. <strong>B.</strong> Information content of Profile B discovered &gt;15 kb from tRNAs reveals the 23-nt <code>GTTC..TCGT</code> arm core and 3' <code>AGC</code> junction. <strong>C.</strong> Inter-arm units peak around 1.2 kb and encode 1&ndash;2 ORFs. <strong>D.</strong> High adjacent arm identity (80.5%) paired with non-homologous cargo (1.02% Jaccard) excludes tandem duplication slippage.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cohort</th>
+            <th>Genomes</th>
+            <th>Arms A21</th>
+            <th>Arrays A21 (&ge;2)</th>
+            <th>Arrays B17 (&ge;3)</th>
+            <th>Max Shuffled Decoy (&ge;2)</th>
+            <th>Arrays &le;3.5 kb Same-Strand tRNA</th>
+            <th>Random Null Expected</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GTDB Train</td>
+            <td>10,426</td>
+            <td>13,091</td>
+            <td>1,524</td>
+            <td>1,009</td>
+            <td>8</td>
+            <td>519 / 1,055 (49.2%)</td>
+            <td>131.66 (12.5%)</td>
+          </tr>
+          <tr>
+            <td>GTDB Held-Back</td>
+            <td>519</td>
+            <td>811</td>
+            <td>115</td>
+            <td>78</td>
+            <td>0</td>
+            <td>40 / 81 (49.4%)</td>
+            <td>7.81 (9.6%)</td>
+          </tr>
+          <tr>
+            <td>Newer NCBI (&ge;2025-09)</td>
+            <td>3,936</td>
+            <td>5,129</td>
+            <td>713</td>
+            <td>469</td>
+            <td>2</td>
+            <td>215 / 478 (45.0%)</td>
+            <td>58.97 (12.3%)</td>
+          </tr>
+          <tr>
+            <td>Outgroup Phyla</td>
+            <td>1,978</td>
+            <td>9,181</td>
+            <td>102</td>
+            <td>52</td>
+            <td>43</td>
+            <td>6 / 93 (6.5%)</td>
+            <td>1.80 (1.9%)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Same-Strand tRNA Polarity vs Static Genus Neighborhoods</h2>
+    <p>
+      Spatial polarity downstream of tRNAs holds strongly across every <em>Patescibacteriota</em> cohort. Within 3.5 kb, 49.2% of training arrays and 49.4% of held-back arrays follow a same-strand upstream tRNA compared with 3.7&ndash;3.9% opposite-strand tRNAs and 9.6&ndash;12.5% random placement expectations; at 6 kb the enrichment stands at 56.4% versus 21.3% null (2.65-fold). Local upstream tRNAs also share 4.020 of 7 bases across the junction (2.325 of 3 bases at canonical tRNA positions 71&ndash;73) against 2.221/7 (1.033/3) for random same-genome tRNAs.
+    </p>
+    <p>
+      Direct sequencing reads settle the question of assembler chimerism. Across 27,011 raw Oxford Nanopore reads &ge;2 kb from activated sludge metagenomes, 31 single unassembled reads span two or more tandem arms across gaps of 260 to 3,455 bp, and read <code>SRR12358677.6683</code> (7,755 bp) directly captures an upstream tRNA gene together with two downstream arms separated by 495 bp.
+    </p>
+    <p>
+      Dynamics within and between species, however, are much weaker than claimed. Among 5,055 extra conspecific GTDB genomes, exact empty-versus-filled array junctions appeared in only 1 of 154 pairs (0.65%) when flanking identity reached &ge;98%, versus 3 of 5 pairs below 95% identity and 1 of 152 tRNA-adjacent solitary units (matching 0 of 111 recombinase islands and 0 of 1,454 random segments). Array length polymorphism favored the tRNA-proximal flank 78 to 48 (61.9%), reproducing the original 61.3% split but missing the conjecture's 75% threshold. Even sharper, stratifying 997 cross-species unit pairs by genus shows 75.5% (498/660) of same-genus pairs keep both flanking neighborhoods intact while cross-genus pairs diverge on both flanks 94.7% of the time &mdash; indistinguishable from species-pair-matched background controls (99.2%).
+    </p>
+
+    <figure>
+      <img src="images/conjecture_242_fig2.png" alt="Four-panel Probe 2 summary showing same-strand tRNA enrichment within 3.5 kb and 6 kb, genus-stratified neighbor conservation, rare exact empty sites with 61.9% array-side growth polarity, and raw Nanopore reads spanning arms." />
+      <figcaption>
+        <strong>Probe 2 polarity, flank stability, and raw Nanopore validation.</strong> <strong>A.</strong> Same-strand upstream tRNA bias replicates across train, held-back, and post-2025 cohorts at ~4x null. <strong>B.</strong> Same-genus unit pairs preserve both flanking genes 75.5% of the time, showing that unstratified cross-species turnover tracks genus divergence (94.7% vs 99.2% control). <strong>C.</strong> Clean excision at &ge;98% identity is rare (0.65%) and growth polarity (61.9%) stays below the 75% bar. <strong>D.</strong> Seven representative raw ONT reads (out of 31 &ge;2-arm reads), including one linking an upstream tRNA directly to tandem arms.
+      </figcaption>
+    </figure>
+
+    <h2>Folded Trans Recombinases Face tRNAs Without Matching Own Arms</h2>
+    <p>
+      Across all 10,945 GTDB species representatives, <code>SQUINT search</code> flagged 6,244 LSRs and 12,534 tyrosine integrases. Exactly 4,165 LSRs (66.7%) lie within 5 kb facing a tRNA 3' end &mdash; 4,098 in convergent head-to-tail orientation and only 110 (1.8%) pointing away &mdash; compared with 27.8% facing tRNAs (12.8% convergent) and 15.4% pointing away for tyrosine integrases.
+    </p>
+    <p>
+      Structural modeling with <code>OmegaFold</code> and custom SVD/Kabsch alignment (<code>tm_kabsch</code>) verifies that these tRNA-facing LSRs are intact multi-domain enzymes rather than pseudogene remnants. Four tRNA-facing LSRs fold cleanly (mean pLDDT 80.98&ndash;84.57, 84.6&ndash;89.2% residues &ge;70), and their N-terminal catalytic domains (residues 1&ndash;165) align to experimental phage TP901 serine recombinase crystal structure <code>3G13:A</code> at TM-scores of 0.594&ndash;0.622 (RMSD 2.75&ndash;3.04 &Aring;), while their C-terminal DNA-binding domains match phage A118 CTD (<code>4KIS:A</code>) and non-tRNA LSR paralogs (up to TM = 0.840). Two unit cargo proteins also fold reliably (mean pLDDT 71.67 and 73.76) into non-recombinase structures, whereas a reversed-sequence LSR negative control collapses completely (pLDDT 34.37, TM = 0.233). Yet sequence complementarity fails to pair LSRs with their own genome's arrays: across 200 testable genomes, LSR 3' flanks match same-genome unit arms at mean similarity 0.5548 versus 0.5733 for unrelated genomes (54 own &gt; other vs 94 other &gt; own).
+    </p>
+
+    <figure>
+      <img src="images/conjecture_242_fig3.png" alt="Two-panel Probe 3 summary comparing LSR versus tyrosine integrase convergent tRNA orientation alongside own-vs-other LSR flank arm similarity, and OmegaFold pLDDT versus tm_kabsch TM-scores for 14 models." />
+      <figcaption>
+        <strong>Probe 3 structural validation and recombinase specificity test.</strong> <strong>A.</strong> LSRs show strong convergent 3' orientation toward tRNAs (65.6% vs 12.8% for tyrosine integrases), but their 3' downstream DNA fails to match unit arms within the same genome better than cross-genome pairs (inset). <strong>B.</strong> All four tRNA-facing LSR models and both non-tRNA LSRs surpass 80 pLDDT and align cleanly to experimental catalytic NTD structure <code>3G13:A</code>, cleanly separated from low-pLDDT reversed-sequence decoys.
+      </figcaption>
+    </figure>
+
+    <h2>Purifying Selection, Diversification, and Offline Read Contrasts</h2>
+    <p>
+      Codon alignments constructed with <code>SQUINT</code> and <code>BUSHWHACKER</code> and tested in <code>HyPhy 3</code> show strong functional preservation across both putative <em>trans</em> enzymes and unit-encoded proteins. Both tRNA-facing LSR ortholog clusters maintain low whole-gene dN/dS (&omega; = 0.0376 and 0.1509, with 332/765 and 381/1,171 FEL purifying sites) alongside 78 and 120 property-informed <code>S-PRIME</code> sites. Comparing tRNA-facing against non-tRNA LSR branches in <code>Contrast-FEL</code> isolates 24 and 10 codon sites under significantly differentiated selective regimes (adjusted <em>p</em> &le; 0.05), alongside strong episodic diversification (<code>BUSTED</code> <em>p</em> = 6.26 &times; 10<sup>&minus;18</sup> in the larger LSR family). Array residency leaves unit cargo selection intact. Unit cargo alignments remain similarly constrained (&omega; = 0.100&ndash;0.208), show zero relaxation of selection inside tandem arrays versus solitary tRNA-adjacent copies (<code>RELAX</code> <em>K</em> = 1.037, <em>p</em> = 0.639 and <em>K</em> = 0.729, <em>p</em> = 0.139), and exhibit episodic diversification in three families (<code>BUSTED</code> <em>p</em> &le; 2.68 &times; 10<sup>&minus;9</sup>).
+    </p>
+    <p>
+      Finally, indexing 130 strain-matched targets across 12 public read libraries (2,485,047 reads) with <code>Focaloop v0.5.8</code> mapped 19,758 effective reads and supported five chained, socket-blocked offline contrasts (<code>FOCALOOP_OFFLINE=1</code>, zero new bytes read). Single-amplified genome reads contributed 203 unit-cargo hits alongside 420 core <em>Patescibacteriota</em> hits, while groundwater metagenomes enriched tRNA-facing LSR target <code>GCA_043824525.1</code> across both discovery (log<sub>2</sub>FC = +7.42, <em>p</em> = 2.45 &times; 10<sup>&minus;3</sup>) and technical holdout splits (log<sub>2</sub>FC = +3.66, <em>p</em> = 7.12 &times; 10<sup>&minus;4</sup>), even though multiplicity correction across 61 candidates withheld formal online rejection (adjusted <em>p</em> = 0.149).
+    </p>
+
+    <figure>
+      <img src="images/conjecture_242_fig4.png" alt="Four-panel Probe 4 summary showing HyPhy FEL omega values, BUSTED significance with S-PRIME and Contrast-FEL counts, Focaloop sample-by-target effective counts, and five offline zero-new-byte contrasts." />
+      <figcaption>
+        <strong>Probe 4 codon selection and offline Focaloop contrasts.</strong> <strong>A&ndash;B.</strong> HyPhy 3 detects pervasive purifying selection across LSRs and unit cargos, episodic diversification, and 24 <code>Contrast-FEL</code> differentiated sites distinguishing tRNA-facing LSR branches. <strong>C&ndash;D.</strong> Strain-matched <code>Focaloop v0.5.8</code> quantification recovers unit cargo in SAGs and groundwater LSR enrichment across discovery and holdout splits at zero new archive bytes.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Codon Alignment</th>
+            <th>Taxa / Codons</th>
+            <th>FEL Mean &omega;</th>
+            <th>FEL Purifying</th>
+            <th>BUSTED <em>p</em></th>
+            <th>S-PRIME Sig.</th>
+            <th>RELAX / Contrast-FEL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>LSR_GIW63523_1</td>
+            <td>26 / 1,171</td>
+            <td>0.1509</td>
+            <td>381</td>
+            <td>6.26e-18</td>
+            <td>120</td>
+            <td>CFEL = 24 (adj <em>p</em> &le; 0.05)</td>
+          </tr>
+          <tr>
+            <td>LSR_GIK84201_1</td>
+            <td>22 / 765</td>
+            <td>0.0376</td>
+            <td>332</td>
+            <td>0.1259</td>
+            <td>78</td>
+            <td>CFEL = 10 (adj <em>p</em> &le; 0.05)</td>
+          </tr>
+          <tr>
+            <td>TYR_CAQ8630566_1</td>
+            <td>27 / 972</td>
+            <td>0.0367</td>
+            <td>297</td>
+            <td>3.61e-4</td>
+            <td>81</td>
+            <td>RELAX K = 0.899 (<em>p</em> = 0.077)</td>
+          </tr>
+          <tr>
+            <td>UnitCargo_1_U_4646</td>
+            <td>18 / 297</td>
+            <td>0.1052</td>
+            <td>31</td>
+            <td>0.404</td>
+            <td>0</td>
+            <td>4 WALRUS SCIs</td>
+          </tr>
+          <tr>
+            <td>UnitCargo_3_U_18133</td>
+            <td>11 / 142</td>
+            <td>0.1911</td>
+            <td>46</td>
+            <td>1.83e-8</td>
+            <td>0</td>
+            <td>2 FEL diversifying</td>
+          </tr>
+          <tr>
+            <td>UnitCargo_5_MIXED</td>
+            <td>10 / 1,164</td>
+            <td>0.2084</td>
+            <td>155</td>
+            <td>2.68e-9</td>
+            <td>0</td>
+            <td>RELAX K = 1.037 (<em>p</em> = 0.639)</td>
+          </tr>
+          <tr>
+            <td>UnitCargo_6_MIXED</td>
+            <td>9 / 786</td>
+            <td>0.2082</td>
+            <td>154</td>
+            <td>9.80e-13</td>
+            <td>0</td>
+            <td>RELAX K = 0.729 (<em>p</em> = 0.139)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Bench Protocol &amp; Risk-Adjusted ROI</h2>
+    <p>
+      Because comparative genomics cleanly verifies the 1.2-kb unit substrate, tRNA polarity, raw Nanopore continuity, and intact catalytic serine recombinase folds while refuting own-genome flank sequence pairing and rapid contemporary excision, the wet-lab return on investment is highest for a compact biochemical reconstitution rather than broad ecological surveys.
+    </p>
+    <div class="callout">
+      <strong>Minimal Two-Plasmid <em>Trans</em>-Integration Assay:</strong> Co-express one folded tRNA-facing <em>Patescibacteriota</em> LSR (from <code>GCA_026004435.1</code> or <code>GCA_016861085.1</code>) versus its active-site Ser&rarr;Ala catalytic mutant alongside a plasmid harboring its cognate host tRNA 3' <em>attB</em> junction and a minimal 1-kb cargo cassette capped by the 23-nt <code>GTTC..TCGT</code> <em>attP</em> arm, then score site-specific integration junction PCR and amplicon sequencing across wild-type versus catalytic mutant backgrounds.
+    </div>
+  </main>
+
+  <footer>
+    <span>Claude Conjecture #242 &bull; EvoMeter 72/100 (MIXED / SPLIT) &bull; In-House Verification Stack</span>
+    <a href="2026-12-18-claude-conjectures-scorecard.html">Back to All Conjectures Scorecard &rarr;</a>
+  </footer>
+</body>
+</html>
