@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjecture #266: Divergent Bacterial Spacers &amp; Whole DNA Helical Turns — EvoMeter Pre-Lab Comparative Triage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta property="og:title" content="Conjecture #266: Spacing Between Divergently Transcribed Bacterial Genes Evolves by Whole DNA Helical Turns">
+  <meta property="og:description" content="Independent verification of Claude Conjecture #266 across 500 GTDB sister-species pairs, 4 clonal strain sets, 6 ChIP/dRNA-seq runs, OmegaFold 3D complexes, HyPhy 3, and offline Focaloop v0.5.8.">
+  <meta property="og:image" content="https://spond.github.io/CV.js/blog/images/conjecture_266_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spond.github.io/CV.js/blog/images/conjecture_266_card.png">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #111827;
+      --accent: #0f766e;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    img, svg { max-width: 100%; height: auto; }
+    body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    main { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header.top-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+      border-bottom: 2px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.5rem;
+      font-family: var(--mono); font-size: 0.85rem;
+    }
+    header.top-bar a {
+      color: var(--ink); text-decoration: none; font-weight: 700;
+      border: 2px solid var(--border); padding: 0.25rem 0.65rem; background: var(--surface);
+    }
+    header.top-bar a:hover { background: var(--ink); color: var(--surface); }
+    .hero {
+      background: var(--surface); border: 3px solid var(--border); box-shadow: 6px 6px 0 var(--border);
+      padding: 1.75rem; margin-bottom: 2rem;
+    }
+    .eyebrow { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; margin-bottom: 0.45rem; }
+    h1 { font-family: var(--serif); font-size: 2.3rem; line-height: 1.15; margin: 0 0 1rem; font-weight: 400; }
+    .verdict-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1.2rem; }
+    .badge { font-family: var(--mono); font-weight: 700; font-size: 0.85rem; padding: 0.3rem 0.75rem; border: 2px solid var(--border); }
+    .badge-fresh { background: #065f46; color: #ecfdf5; }
+    .badge-score { background: var(--ink); color: #ffffff; }
+    .badge-triage { background: var(--warn-soft); color: #78350f; }
+    .takeaways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+    @media (max-width: 700px) { .takeaways { grid-template-columns: 1fr; } }
+    .tk-card { border: 2px solid var(--border); padding: 0.85rem 1rem; background: #f8fafc; }
+    .tk-num { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+    .tk-warn { color: var(--warn); }
+    .tk-title { font-weight: 700; font-size: 0.95rem; margin: 0.15rem 0; }
+    .tk-desc { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    h2 { font-size: 1.35rem; margin: 2.2rem 0 0.75rem; padding-bottom: 0.35rem; border-bottom: 2px solid var(--border); }
+    p { margin: 0 0 1rem; }
+    figure { margin: 1.5rem 0 2rem; background: var(--surface); border: 2px solid var(--border); padding: 0.75rem; box-shadow: 4px 4px 0 var(--border); }
+    figure img { width: 100%; display: block; }
+    figcaption { margin-top: 0.65rem; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+    .table-wrap { overflow-x: auto; margin: 1.25rem 0 1.75rem; border: 2px solid var(--border); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: #f8fafc; font-family: var(--mono); font-size: 0.78rem; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code { font-family: var(--mono); font-size: 0.85em; background: #e2e8f0; padding: 0.1rem 0.3rem; border-radius: 3px; }
+    .callout { border-left: 4px solid var(--accent); background: #f0fdfa; padding: 0.85rem 1.1rem; margin: 1.25rem 0; font-size: 0.92rem; }
+    .callout-warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 2px solid var(--border); font-size: 0.82rem; color: var(--muted); font-family: var(--mono); }
+  </style>
+</head>
+<body>
+<main>
+  <header class="top-bar">
+    <a href="2026-12-18-claude-conjectures-scorecard.html">&larr; Back to Conjectures Scorecard</a>
+    <span>CONJECTURE #266 &bull; PRE-LAB COMPARATIVE TRIAGE</span>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Independent Verification Report &bull; Pure In-House Stack</div>
+    <h1>Spacing Between Divergently Transcribed Bacterial Genes Evolves by ~11.3-bp Helical Turns</h1>
+    <div class="verdict-row">
+      <span class="badge badge-fresh">FRESH</span>
+      <span class="badge badge-score">EVOMETER: 80 / 100</span>
+      <span class="badge badge-triage">Pre-Lab Comparative Triage</span>
+    </div>
+    <p>Does the DNA helix itself govern how bacterial noncoding spacers grow and shrink? Claude Conjecture #266 argues that intergenic DNA between divergently transcribed genes evolves preferentially in whole ~11.3-bp turns so bound regulators stay on the same DNA face. I rebuilt the test from raw RefSeq assemblies across 500 disjoint GTDB sister-species pairs, 80 clonal genomes, six ChIP-seq and dRNA-seq datasets, and 3D regulator folds. The ~11.3-bp periodic signature in bacterial promoters is unmistakably real, yet clonal polymorphism data still cannot cleanly separate gradual selection from promoter-linked turn-sized mutation.</p>
+
+    <div class="takeaways">
+      <div class="tk-card">
+        <div class="tk-num">+0.1686 Excess (11.25 bp)</div>
+        <div class="tk-title">Divergent vs. Convergent Contrast</div>
+        <p class="tk-desc">Across 44,386 divergent changes in 500 sister pairs, 11–12 bp steps jump to 1.412&times; (+41.2%) while 16–17 bp half-turns drop to 0.763–0.814&times;, whereas convergent controls stay flat (+0.0053).</p>
+      </div>
+      <div class="tk-card">
+        <div class="tk-num">+0.362 vs. +0.076 UTR</div>
+        <div class="tk-title">Upstream Promoter vs. 5&prime; UTR Drop</div>
+        <p class="tk-desc">Experimental <em>Streptomyces griseus</em> dRNA-seq places the median tandem 5&prime; UTR at 44.0 bp (Q75 = 65.5 bp); indels upstream of Q75 keep +0.362 amplitude, while transcribed 5&prime; UTRs collapse 4.75-fold.</p>
+      </div>
+      <div class="tk-card">
+        <div class="tk-num">TM 0.972 / 28.73 &Aring;</div>
+        <div class="tk-title">3D HTH Phasing &amp; Constraint</div>
+        <p class="tk-desc">OmegaFold + Kabsch alignments match crystal CAP/Vfr complexes (TM 0.839–0.975) with 28.73 &Aring; recognition-helix spacing, and HyPhy 3 shows 77.4% FEL purifying density in the CRP DNA-reading domain.</p>
+      </div>
+      <div class="tk-card">
+        <div class="tk-num tk-warn">+0.074 &plusmn; 0.088 Clonal</div>
+        <div class="tk-title">Selection vs. Mutation Remains Open</div>
+        <p class="tk-desc">Pooled intra-species excess across four clonal clades drops below half the inter-species signal, <em>E. coli</em> CRP-bound strains look flat (6.5% turn vs. 6.0% half-turn), and <em>P. aeruginosa</em> shows +0.67 convergent periodicity at 9.4 bp.</p>
+      </div>
+    </div>
+  </section>
+
+  <h2>1. The Helical Turn Claim &amp; Blind Strategy</h2>
+  <p>Bacterial transcription factors frequently loop DNA or contact RNA polymerase across dozens of base pairs. Rotating one binding site by half a helical turn twists its partner onto the opposite face of the DNA cylinder, breaking protein-protein contacts that a full ~11-bp insertion restores. Conjecture #266 generalizes those classic locus experiments—like the <em>E. coli</em> <em>araBAD</em> switch—into a genome-wide evolutionary rule across prokaryotes.</p>
+  <p>To test that claim without reusing any existing scripts or coordinates, I built an independent C++17 and OpenMP pipeline around 500 disjoint sister-species cherry pairs from GTDB release 232 (1,000 RefSeq assemblies) plus 80 complete clonal genomes across four model species. Four questions drove the design. First, does an ~11.2–11.3 bp oscillation survive when start-codon annotations, 3-bp coding biases, short tandem repeats, and 11-bp A/T composition rhythms are stripped out? Second, how sharply does the signal track experimental transcription start sites and transcription factor ChIP-seq peaks? Third, why do <em>Bacillota</em> and <em>Archaea</em> behave differently from <em>Streptomyces</em>? Fourth, do recent clonal variants already exhibit the same preference?</p>
+
+  <div class="callout">
+    <strong>Zero-Legacy Toolchain:</strong> Syntenic ortholog extraction, Needleman-Wunsch single-indel localization, 25-mer SRA read mapping, and harmonic Poisson/logistic regressions ran in pure C++17/Python alongside <code>SQUINT v0.2.5</code>, <code>BUSHWHACKER</code>, <code>HyPhy 3</code>, <code>OmegaFold</code> + SVD <code>tm_kabsch</code>, and strictly offline <code>Focaloop v0.5.8</code>.
+  </div>
+
+  <h2>2. Multi-Phylum Sister Pairs Isolate an ~11.3-bp Pitch</h2>
+  <p>Across 500 sister pairs (379,907 changed syntenic spacers in six-gene blocks on contigs &ge;20 kb), divergent spacers trace a crisp harmonic ladder peaking at 11–12 bp (<strong>1.412&times;</strong> smooth background; <strong>+41.2%</strong>) and dipping into deep half-turn troughs at 16–17 bp (<strong>0.763–0.814&times;</strong>; <strong>&minus;18.6%</strong> at 17 bp), followed by secondary echoes near 24, 36, and 48 bp. Scanning candidate periods from 9.0 to 14.0 bp locks onto <strong>11.30 bp</strong> for divergent spacers (log-amplitude <code>+0.1689 &plusmn; 0.0072</code>, deviance drop 559.0) and <strong>11.35 bp</strong> at roughly half strength for tandem spacers (<code>+0.0790 &plusmn; 0.0041</code>, deviance drop 385.8). Convergent control spacers, which lack promoters inside the intergenic gap, sit dead flat at zero (<code>+0.0053 &plusmn; 0.0074</code>; 1.026&times; at 11–12 bp; 0.996&times; at 17 bp).</p>
+
+  <figure>
+    <img src="images/conjecture_266_fig1.png" alt="Probe 1 harmonic spacing spectrum, period scan, and multi-phylum forest plot">
+    <figcaption><strong>Figure 1.</strong> <em>A</em>, Observed-to-smooth-background frequency ratio across 44,386 divergent vs. 40,923 convergent spacer changes (4–48 bp) in 500 GTDB sister-species pairs shows 1-turn excess (1.412&times; at 11–12 bp) and 1.5-turn depletion (0.763–0.814&times; at 16–17 bp). <em>B</em>, Poisson GLM period scans (9.0–14.0 bp) peak at 11.30 bp (divergent) and 11.35 bp (tandem) against a flat convergent baseline. <em>C</em>, Cluster-bootstrapped divergent-minus-convergent log amplitude (7–60 bp, 95% CIs) across bacterial phyla, Archaea, start-independent core anchors, propensity-matched strata, and changes beyond one turn (15–60 bp).</figcaption>
+  </figure>
+
+  <p>Every sequence and annotation control in our multi-phylum sample holds firmly. Pair-bootstrapped binomial logistic regression (300 draws over sister pairs, 7–60 bp) yields an overall divergent-minus-convergent excess of <strong>+0.1686</strong> (95% CI <code>0.1439–0.1908</code>, best period <strong>11.25 bp</strong>), and restricting strictly beyond the first helical turn (15–60 bp) retains <strong>+0.0989</strong> (CI <code>0.0703–0.1260</code>). Re-anchoring boundaries to conserved 7-mer coding cores up to 36 bp inside flanking genes—completely independent of annotated start codons—actually raises the excess to <strong>+0.2049 &plusmn; 0.0123</strong> (11.25 bp). Stratifying convergent spacers to match divergent spacers across 180 joint bins of spacer length, GC content, short tandem repeat fraction, and 11-bp A/T dinucleotide spectral power preserves <strong>+0.1543 &plusmn; 0.0110</strong> (91.5% of the raw contrast), ruling out simple repeat slippage or A/T periodicity as the sole driver.</p>
+
+  <p>Taxonomic stratification reproduces the phylum hierarchy while clarifying where the effect vanishes. <em>Streptomyces</em> leads at <strong>+0.2404</strong> (CI <code>0.2081–0.2697</code>, 90 pairs), followed closely by <em>Bacteroidota</em> (<strong>+0.1890</strong>) and non-<em>Streptomyces</em> <em>Actinomycetota</em> (<strong>+0.1864</strong>, CI <code>0.1332–0.2369</code>)—proving this is a phylum-wide actinobacterial trait rather than a single-genus quirk. A class-balanced pooled estimate across 31 GTDB classes settles at <strong>+0.1356 &plusmn; 0.0210</strong>. Both <em>Bacillota</em> (<strong>+0.1072</strong>, CI <code>0.0480–0.1620</code>) and <em>Pseudomonadota</em> (<strong>+0.0934</strong>, CI <code>0.0391–0.1531</code>) remain modestly positive with flat convergent controls (<code>+0.0008</code> and <code>+0.0017</code>), whereas <em>Archaea</em> collapses to zero (<strong>+0.0060</strong>, CI <code>&minus;0.0761 to +0.0819</code>, 49 pairs).</p>
+
+  <h2>3. Indel Position &amp; Experimental TSS/ChIP Phasing</h2>
+  <p>If selection preserves transcription factor geometry relative to core promoters, single indels inside tandem spacers should favor whole turns mainly upstream of the promoter rather than inside the transcribed 5&prime; untranslated region (UTR). Banded Needleman-Wunsch alignment of every changed spacer separates clean single indels cleanly. Across all 500 sister pairs, single indels located &gt;65 bp upstream of the downstream start codon exhibit strong phasing (<strong>+0.2423 &plusmn; 0.0183</strong>, n = 7,088), whereas proximal indels &lt;45 bp from the start codon drop to zero (<strong>&minus;0.0108 &plusmn; 0.0216</strong>, n = 5,441). Meanwhile, tandem spacers directly upstream of tRNA genes—which carry intense promoters—jump to <strong>+0.3493 &plusmn; 0.0594</strong> (n = 696), while riboswitch/leader spacers sit much lower (<strong>+0.0869 &plusmn; 0.0448</strong>, n = 1,180).</p>
+
+  <figure>
+    <img src="images/conjecture_266_fig2.png" alt="Probe 2 indel position relative to dRNA-seq TSS, E. coli CRP ChIP-seq enrichment, and clonal vs fixed age contrast">
+    <figcaption><strong>Figure 2.</strong> <em>A</em>, 11.2-bp cosine log amplitude (&plusmn;95% CI) for clean single indels stratified by distance from downstream start codons, tRNA promoters, riboswitches, and empirical <em>S. griseus</em> dRNA-seq 5&prime; UTR boundaries. <em>B</em>, In-house 25-mer mapping of <em>E. coli</em> CRP ChIP-seq shows 6.5-fold higher binding in divergent vs. convergent spacers, yet clonal polymorphisms remain flat between CRP-bound and unbound loci. <em>C</em>, Inter-species fixed excess (+0.168) compared against four 20-genome clonal panels.</figcaption>
+  </figure>
+
+  <p>Streaming public <em>Streptomyces griseus</em> dRNA-seq (TAP+ vs. TAP&minus;) and <em>E. coli</em> CRP ChIP-seq runs through our in-house 25-mer mapper anchors those coordinate cuts to live transcriptional architecture. Comparing TAP+ against TAP&minus; 5&prime; starts calls 122 primary transcription start sites (TSSs) in <em>S. griseus</em>: 51 in divergent spacers, 71 in tandem spacers, and <strong>zero in convergent controls</strong>. Those empirical tandem TSSs yield a median 5&prime; UTR of <strong>44.0 bp</strong> and a 75th percentile of <strong>65.5 bp</strong>—explaining the 45-to-65 bp boundary from first principles. Applying those empirical landmarks to <em>Streptomyces</em> tandem indels lifts upstream amplitude (&gt;65.5 bp) to <strong>+0.3622 &plusmn; 0.0257</strong> (n = 3,472) while dropping inside-UTR indels (&lt;44 bp) 4.75-fold to <strong>+0.0763 &plusmn; 0.0338</strong> (n = 2,068).</p>
+
+  <p>Yet clonal strain comparisons sound a critical note of caution. In <em>E. coli</em> CRP ChIP-seq (1.81M in vivo and 1.91M in vitro uniquely mapped reads), <strong>30.2%</strong> of divergent spacers (181/599; 132.2&times; mean vitro peak coverage, including <em>araB&ndash;araC</em> at 160&times;, <em>malE&ndash;malK</em> at 1,628&times;, and <em>yibI&ndash;mtlA</em> at 3,784&times;) fall in the top decile of CRP binding compared to <strong>4.7%</strong> of convergent controls (22/473). Still, across 20 complete <em>E. coli</em> genomes, polymorphic indels inside CRP-bound spacers show nearly identical whole-turn (6.52%) and half-turn (5.98%) frequencies as unbound spacers (7.05% vs. 6.37%). Pooling unique polymorphic spacers across all four 20-genome clonal species panels yields an excess of just <strong>+0.0737 &plusmn; 0.0878</strong> (43.7% of the fixed sister-species value), with <em>S. albidoflavus</em> peaking at <strong>10.5 bp</strong> (<code>+0.202</code>), <em>B. subtilis</em> turning negative (<code>&minus;0.138</code>, 9.0 bp), and <em>P. aeruginosa</em> displaying strong 9.4-bp periodicity inside its convergent controls (<code>+0.670</code>). Just as the original conjecture warned, recent polymorphisms alone cannot yet decide between selection and turn-stepped mutation.</p>
+
+  <h2>4. 3D Regulator Geometry, HyPhy 3 &amp; Offline Focaloop</h2>
+  <p>Single-sequence <code>OmegaFold</code> folds aligned via custom SVD/Kabsch superposition verify why half-turn shifts break divergent complexes. Predicted <em>E. coli</em> CRP (pLDDT 93.2, <strong>TM<sub>ref</sub> = 0.9721</strong> vs. crystal complex <code>1CGP</code>), <em>P. aeruginosa</em> Vfr (<strong>0.9745</strong> vs. <code>1CGP</code>; <strong>0.9708</strong> vs. <code>2OZ6</code>), <em>S. coelicolor</em> CRP (<strong>0.8724</strong>), <em>S. griseus</em> CRP (<strong>0.8388</strong>), and RNAP alpha subunit RpoA (<strong>0.8809</strong> vs. <code>4G7Z</code>) faithfully recover experimental DNA-reading folds, whereas shuffled composition decoys collapse completely (pLDDT 20.8–33.1; TM<sub>ref</sub> 0.261–0.304). Comparing <em>S. griseus</em> and <em>E. coli</em> AraC across their C-terminal helix-turn-helix (HTH) DNA-binding domains yields <strong>TM<sub>ref</sub> = 0.8746</strong> across 115 residues. On the solved <code>1CGP</code> CRP-DNA dimer, the two DNA-reading &alpha;-F helices sit <strong>28.73 &Aring;</strong> apart across adjacent major grooves; under an 11.2-bp in vivo pitch, a +11 bp insertion rotates a downstream operator by 353.6&deg; (cos = +0.994, 2.8 &Aring; lever offset), whereas a +17 bp half-turn twists it 186.4&deg; (cos = &minus;0.994, 49.9 &Aring; opposite-face steric clash).</p>
+
+  <figure>
+    <img src="images/conjecture_266_fig3.png" alt="Probe 3 OmegaFold Kabsch TM-scores and 3D recognition-helix phasing model">
+    <figcaption><strong>Figure 3.</strong> <em>A</em>, Single-sequence OmegaFold pLDDT vs. SVD/Kabsch TM-score against experimental complexes (<code>1CGP</code>, <code>2OZ6</code>, <code>4G7Z</code>, and <em>E. coli</em> AraC HTH) separates folded bacterial regulators (0.839–0.975) from shuffled decoys (0.261–0.304). <em>B</em>, Helical face alignment under a 11.2-bp in vivo pitch vs. 10.5-bp canonical B-DNA calibrated against the 28.73 &Aring; CRP &alpha;-F dimer spacing.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="images/conjecture_266_fig4.png" alt="Probe 4 HyPhy 3 selection constraint and 5 chained offline Focaloop v0.5.8 contrasts">
+    <figcaption><strong>Figure 4.</strong> <em>A</em>, <code>SQUINT v0.2.5</code> + <code>BUSHWHACKER</code> + <code>HyPhy 3</code> FEL purifying-site proportions across divergent regulators (<code>crp</code> whole gene and C-terminal HTH domain; <code>lexA</code>) vs. convergent housekeeping control <code>cysS</code>, annotated with BUSTED and RELAX tests. <em>B</em>, Five strictly offline, socket-blocked (<code>new_bytes = 0</code>) <code>Focaloop v0.5.8</code> queries across 1,433 pair-by-spacer-type samples verify discovery and held-out split concordance with sequential alpha-wealth tracking.</figcaption>
+  </figure>
+
+  <p>Codon selection models built from <code>SQUINT v0.2.5</code> alignments and <code>BUSHWHACKER</code> MDL trees reinforce that DNA-contacting constraint. Across 12 free-living <em>Actinomycetota</em> and <em>Pseudomonadota</em> genomes, divergent global regulator <code>crp</code> keeps <strong>64.8%</strong> purifying sites (195/301 FEL; 0 diversifying; BUSTED <em>p</em> = 0.112; WALRUS <em>p</em> = 1.0). Constraint rises to <strong>77.4%</strong> inside its C-terminal HTH DNA-binding domain versus 58.0% in the cAMP effector domain, while RELAX detects 2.5-fold stronger selection intensity in <em>Pseudomonadota</em> (<em>K</em> = 0.405, <em>p</em> = 2.06&times;10<sup>&minus;4</sup>). Divergent SOS repressor <code>lexA</code> likewise shows zero diversifying selection (43.7% purifying, 177 invariant codons; BUSTED <em>p</em> = 0.475). Convergent control <code>cysS</code> behaves differently, showing significant episodic diversification (BUSTED <em>p</em> = 0.0002, WALRUS <em>p</em> = 0.0057, 4 MEME sites, 29 Contrast-FEL <em>p</em> &le; 0.05 sites). Finally, packing 1,433 pair-by-spacer-type split observations into <code>out/c266.focaloop.tar.zst</code> enabled five chained, socket-blocked offline <code>Focaloop v0.5.8</code> contrasts (<code>new_bytes = 0</code>; alpha-wealth 0.050 &rarr; 0.0295). Those offline queries confirm whole-turn enrichment in divergent vs. convergent spacers (discovery +0.392, <em>p</em> = 2.75&times;10<sup>&minus;14</sup>; holdout +0.406, <em>p</em> = 4.77&times;10<sup>&minus;15</sup>), in <em>Actinomycetota</em> vs. <em>Bacillota</em> (<em>p</em> = 1.31&times;10<sup>&minus;5</sup> / 0.0034), and in Bacteria vs. Archaea (<em>p</em> = 5.30&times;10<sup>&minus;6</sup>).</p>
+
+  <h2>5. Comparative Sample Ledger &amp; EvoMeter Triage (80 / 100 &mdash; FRESH)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Probe / Dataset</th>
+          <th>Primary Accessions &amp; Scope</th>
+          <th>Key Quantitative Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Probe 1 Multi-Phylum Sister Pairs</td><td>500 disjoint GTDB v232 pairs (1,000 RefSeq assemblies across 7 clades; e.g. <code>GCF_036013645.1</code>, <code>GCF_001011035.1</code>, <code>GCF_000005845.2</code>)</td><td>44,386 divergent (<code>+0.1689</code>, best 11.30 bp), 138,610 tandem (<code>+0.0790</code>), 40,923 convergent (<code>+0.0053</code>); excess <code>+0.1686</code> [0.1439, 0.1908]; core-anchor <code>+0.2049</code>; matched <code>+0.1543</code>; Archaea <code>+0.0060</code>.</td></tr>
+        <tr><td>Probe 2 Clonal Strain Panels</td><td>4 &times; 20 Complete Genomes (<em>E. coli</em> <code>GCF_000005845.2</code>, <em>B. subtilis</em> <code>GCF_000009045.1</code>, <em>P. aeruginosa</em> <code>GCF_000006765.1</code>, <em>S. albidoflavus</em>)</td><td>26,682 clonal rows; pooled unique excess <code>+0.0737 &plusmn; 0.0878</code> (43.7% of fixed); <em>P. aeruginosa</em> convergent control <code>+0.670</code> (9.4 bp); <em>B. subtilis</em> <code>&minus;0.138</code>.</td></tr>
+        <tr><td>Probe 2 Experimental SRA Runs</td><td><code>ERR4704300</code>, <code>ERR4704302</code>, <code>ERR4704298</code> (<em>S. griseus</em> <code>GCF_000010605.1</code>); <code>ERR15607541</code>, <code>SRR40213584</code> (<em>E. coli</em>); <code>SRR35012937</code> (<em>B. subtilis</em>)</td><td>122 <em>S. griseus</em> TSSs (0 convergent; median UTR 44.0 bp, Q75 65.5 bp) separate +0.362 upstream vs. +0.076 UTR; <em>E. coli</em> CRP binds 30.2% divergent vs. 4.7% convergent, clonal CRP-bound turn = 6.52%.</td></tr>
+        <tr><td>Probe 3 &amp; 4 3D / Selection / Focaloop</td><td>PDB <code>1CGP</code>, <code>2OZ6</code>, <code>3K6C</code>, <code>4G7Z</code>; RefSeq <code>NP_417816.1</code>, <code>NP_414606.1</code>, <code>CAB45551.1</code>, <code>WP_003967450.1</code>; <code>out/c266.focaloop.tar.zst</code></td><td>OmegaFold TM 0.839–0.975 vs. decoys 0.261–0.304; CRP HTH 77.4% purifying vs. <code>cysS</code> BUSTED <em>p</em> = 0.0002; 5 offline Focaloop contrasts <code>new_bytes = 0</code> (alpha 0.05 &rarr; 0.0295).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>EvoMeter Criterion</th>
+          <th>Weight</th>
+          <th>Score</th>
+          <th>Points</th>
+          <th>Quantitative Basis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>H</strong> &mdash; Hypothesis Support</td><td>8&times;H (max 40)</td><td>4 / 5</td><td>32</td><td>Core ~11.3-bp whole-turn enrichment, divergent &gt; tandem &gt; convergent ordering, multi-phylum gradient, start-independent core (+0.205), propensity matching (+0.154), and <em>S. griseus</em> dRNA-seq TSS stratification (+0.362 vs. +0.076) all hold cleanly; tempered by inconclusive clonal/mutation separation (+0.074 &plusmn; 0.088) and flat <em>E. coli</em> CRP-bound clonal polymorphisms.</td></tr>
+        <tr><td><strong>I</strong> &mdash; Independent Probes</td><td>5&times;min(I, H+1)</td><td>4 / 5</td><td>20</td><td>Cross-verified across 500 sister pairs, 4 clonal clades, 6 SRA ChIP/dRNA-seq runs, OmegaFold + Kabsch 3D geometry, HyPhy 3 selection, and 5 offline Focaloop queries.</td></tr>
+        <tr><td><strong>N</strong> &mdash; Novelty</td><td>4&times;N (max 20)</td><td>4 / 5</td><td>16</td><td>Elevates isolated promoter-phasing cases into a quantified genome-wide evolutionary unit across bacterial phyla while mapping its promoter-zone limits.</td></tr>
+        <tr><td><strong>T</strong> &mdash; Bench Tractability</td><td>2&times;T (max 10)</td><td>4 / 5</td><td>8</td><td>Directly testable via pooled +5/+6 vs. +11/+12 bp promoter mutagenesis + reporter/ChIP-seq in <em>E. coli</em> and <em>Streptomyces</em>.</td></tr>
+        <tr><td><strong>D</strong> &mdash; Trap Difficulty</td><td>1&times;D (max 5)</td><td>4 / 5</td><td>4</td><td>Controls start-codon annotation artifacts, 3-bp coding steps, A/T 11-bp periodicity, short repeats, clonal convergent 9.4-bp phasing, and Archaea null.</td></tr>
+        <tr><td><strong>Total EvoMeter Score</strong></td><td>Max 100</td><td><strong>FRESH</strong></td><td><strong>80 / 100</strong></td><td><code>8*4 + 5*min(4,5) + 4*4 + 2*4 + 4 = 80</code> (&ge;65 &amp; H&ge;4).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Conjecture #266 Independent Verification &bull; Pure In-House Stack (C++17/OpenMP, SQUINT v0.2.5, BUSHWHACKER, HyPhy 3, OmegaFold + tm_kabsch, Focaloop v0.5.8) &bull; <a href="2026-12-18-claude-conjectures-scorecard.html">Return to Conjectures Scorecard</a>
+  </footer>
+</main>
+</body>
+</html>
